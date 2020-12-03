@@ -1,4 +1,4 @@
-// LINT_TAG 80E3AAA3B1A758511128A5687DA8F247D4A6127C2B8C138701055DC5ACDCE281
+// LINT_TAG F223946902557AA36AA45F91E69615C401D1B25C117DC35CDBA7CE09720D1A67
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -38,7 +38,7 @@ import com.tiptech.tipqaservices.dto.MmmsrltInvttrnlnsrltCommon;
 import com.tiptech.tipqaservices.dto.RcminspInsphdrQcinspections;
 import com.tiptech.tipqaservices.dto.RcminspInsplnInspdetails;
 import com.tiptech.tipqaservices.dto.RcminspInsplnrejRejectioninf;
-import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
+import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -78,7 +78,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     private SrPartNumberStatusDAO srPartNumberStatusDAO;
 
     @Autowired
-    private TipcpintfxsServiceClient tipcpintfxsServiceClient;
+    private CpwwsgenericmoduleServiceClient cpwwsgenericmoduleServiceClient;
 
     @Autowired
     private GHostTransDAO gHostTransDAO;
@@ -189,11 +189,11 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         return response;
     }
 
-    public TipcpintfxsServiceClientBaseResponseDTO testSoapMethod(String companyId, String systemName, String wsTokenUserName,
-                                                                  String wsTokenPassword, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) throws Exception {
-        TipcpintfxsServiceClientBaseResponseDTO soapResponse = null;
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO testSoapMethod(String companyId, String systemName, String wsTokenUserName,
+                                                                         String wsTokenPassword, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) throws Exception {
+        CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = null;
         try {
-            soapResponse = tipcpintfxsServiceClient.testSoapMethod(
+            soapResponse = cpwwsgenericmoduleServiceClient.testSoapMethod(
                     companyId, systemName, wsTokenUserName, wsTokenPassword, vendorId, soapMethodXml, agentInfo);
 
             soapResponse.setSuccess(soapResponse.getMessage().toLowerCase().contains("row not found") ? true: false);
@@ -210,7 +210,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 //            }
 
         } catch (Exception ex) {
-            soapResponse = new TipcpintfxsServiceClientBaseResponseDTO();
+            soapResponse = new CpwwsgenericmoduleServiceClientBaseResponseDTO();
             soapResponse.setSuccess(false);
             soapResponse.setSoapMethodResponse(ex.getMessage());
             //throw ex;
@@ -224,7 +224,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
 
         try {
-            response.setMessage(TipcpintfxsServiceClient.processXMLStringForDocumentOfTestSoapConnection("TESTVENDOR"));
+            response.setMessage(CpwwsgenericmoduleServiceClient.processXMLStringForDocumentOfTestSoapConnection("TESTVENDOR"));
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         } catch (Exception ex) {
             throw ex;
@@ -239,7 +239,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                                                    List<AgentLogDTO> logs) {
         boolean deltekRequestComplete = false;
         try {
-            TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateVendorApproval(
+            CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = cpwwsgenericmoduleServiceClient.updateVendorApproval(
                     vendorApproval.getVNumber(), vendorApproval.getVStatus(), vendorApproval.getHostOrganization(), agentInfo);
             switch(soapResponse.getSeverity()) {
                 case WARNING:
@@ -276,7 +276,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     private void processSingleTipQaAslRecord(TipQaAslOut tipQaAslOut, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
         boolean deltekRequestComplete = false;
         try {
-            TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateTipQaAsl(
+            CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = cpwwsgenericmoduleServiceClient.updateTipQaAsl(
                     tipQaAslOut.getPartNumber(), tipQaAslOut.getPartRevision(), tipQaAslOut.getPnAslStatus(), tipQaAslOut.getSupplierNumber(), tipQaAslOut.getTransType(), tipQaAslOut.getHostOrganizationAsl(), agentInfo);
             switch (soapResponse.getSeverity()) {
                 case WARNING:
@@ -354,7 +354,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     private void processSingleManufacturingRecord(GHostTrans manufacturingRecord, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
         boolean deltekRequestComplete = false;
         try {
-            TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateManufacturing(manufacturingRecord, agentInfo);
+            CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = cpwwsgenericmoduleServiceClient.updateManufacturing(manufacturingRecord, agentInfo);
             switch (soapResponse.getSeverity()) {
                 case WARNING:
                     manufacturingRecord.setErrorMsg(soapResponse.getMessage());
@@ -422,7 +422,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     private void processSingleOperationRecord(GHostTrans operationInsp, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
         boolean deltekRequestComplete = false;
         try {
-            TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.insertOperationInspection(operationInsp, agentInfo);
+            CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = cpwwsgenericmoduleServiceClient.insertOperationInspection(operationInsp, agentInfo);
             switch (soapResponse.getSeverity()) {
                 case WARNING:
                     operationInsp.setErrorMsg(soapResponse.getMessage());
@@ -506,7 +506,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             List<String> serialIds = hostSerialAssignments.stream().map(item -> item.getSerialnum()).collect(Collectors.toList());
             String workOrder = hostSerialAssignments.get(0).getWorkOrder();
             String hostOrg = hostSerialAssignments.get(0).getHostOrganization();
-            TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.insertSnAssignOut(serialIds, workOrder, hostOrg, agentInfo);
+            CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = cpwwsgenericmoduleServiceClient.insertSnAssignOut(serialIds, workOrder, hostOrg, agentInfo);
             String transStatTobeSaved = "";
 
             switch(soapResponse.getSeverity()) {
@@ -710,7 +710,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 throw ex;
             }
 
-            TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateReceiverOut(receiverOutSoapRequestDTO, hostTrans.getHostOrganization(), agentInfo);
+            CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = cpwwsgenericmoduleServiceClient.updateReceiverOut(receiverOutSoapRequestDTO, hostTrans.getHostOrganization(), agentInfo);
             logger.debug("InterfaceTIipQaToDeltekService.processSingleReceiverOutHostTrans wsRequest: " + soapResponse.getSoapMethodRequest());
             boolean hasWarning = false;
             switch(soapResponse.getSeverity()) {
@@ -771,7 +771,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         return hostSerialLotSubKey == null || hostSerialLotSubKey.equals(0L);
     }
 
-    private void setGHostTransErrorMsgFromDeltekResponseForReceiver(TipcpintfxsServiceClientBaseResponseDTO soapResponse,
+    private void setGHostTransErrorMsgFromDeltekResponseForReceiver(CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse,
                                                                     GHostTrans hostTrans,
                                                                     AgentInfoDTO agentInfo) {
 

@@ -1,4 +1,4 @@
-// LINT_TAG 378ED636411705FBE012E69D55F6A76B08878E41373460E3330F98B0EEF4D5BC
+// LINT_TAG A8685F6F8EC2DC39B60EE6578EC2AAB722182BD6DAF04CA29E45946876C2A582
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.RiMasterDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
@@ -132,6 +133,9 @@ import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
+import com.tiptech.tipqadatamodel.dto.NcWorkflowHoldSerialsDTO;
+import com.tiptech.tipqadatamodel.dto.NcWorkflowHoldStatusRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcWorkflowHoldStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -261,6 +265,7 @@ import java.math.RoundingMode;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
@@ -466,6 +471,9 @@ public class NonconformanceService {
 
     @Autowired
     private WoCloseUtilService woCloseUtilService;
+
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
 
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
@@ -1769,9 +1777,12 @@ public class NonconformanceService {
         Boolean valid = true;
         String field = "";
         GWorkOrders gWorkOrders = (GWorkOrders) workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
-        Long routeRev = gWorkOrders.getRouteRev();
-        List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(request.getWorkOrder(), request.getBusinessUnit(), routeRev);
-        if (!gWorkOrderOperationStepsList.isEmpty()){
+        List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = new ArrayList<>();
+        if (!isNull(gWorkOrders)) {
+            Long routeRev = gWorkOrders.getRouteRev();
+            gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(request.getWorkOrder(), request.getBusinessUnit(), routeRev);
+        }
+        if (!isNull(gWorkOrderOperationStepsList) && !gWorkOrderOperationStepsList.isEmpty()){
             if (!isNullorEmpty(request.getHoldOperationCode())) {
                 valid = false;
                 field = "holdOperationCode";
@@ -1797,6 +1808,9 @@ public class NonconformanceService {
                     }
                 }
             }
+        } else {
+            valid = false;
+            field = !isNullorEmpty(request.getHoldOperationCode()) ? "holdOperationCode" : "reworkOperationCode";
         }
 
         if (!valid) {
@@ -3015,12 +3029,6 @@ public class NonconformanceService {
         }
         fetched.setNcWhoResp(whoResp);
         fetched.setNcDeptResp(userDAO.getDeptForUser(businessUnit, whoResp));
-        fetched.setReworkOperationCode(null);
-        fetched.setReworkStepOrder(null);
-        fetched.setReworkStepOrderSub(null);
-        fetched.setHoldOperationCode(fetched.getOperationCode());
-        fetched.setHoldStepOrder(fetched.getStepOrder());
-        fetched.setHoldStepOrderSub(fetched.getStepOrderSub());
         if("WCL".equals(newNcStatus) || "WA".equals(newNcStatus) || "WD".equals(newNcStatus) || "WCA".equals(newNcStatus) || "NEW".equals(newNcStatus)) {
             fetched.setNcDateCls(null);
         }
@@ -7777,5 +7785,59 @@ public class NonconformanceService {
         // update w/o
         woCloseUtilService.updateWOAndWOOperationStepRecords(ncRec.getWorkOrder(), ncRec.getBusinessUnit(), "", ncRec.getOperationCode(),
                 ncRec.getStepOrder().intValue(), ncRec.getStepOrderSub().intValue(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(), dateUtils.getCurrentDBDate() );
+    }
+
+    public NcWorkflowHoldStatusResponseDTO checkSerialsForNcHoldStatusWorkflow(NcWorkflowHoldStatusRequestDTO request) {
+        NcWorkflowHoldStatusResponseDTO response = new NcWorkflowHoldStatusResponseDTO();
+
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+
+        if ("SFE".equals(request.getModuleType())) {
+
+            long stepSn = shopFloorDAO.getMinStepSn(request.getWorkOrder(), request.getOperationCode(),
+                    request.getStepOrder(), request.getStepOrderSub(), request.getBusinessUnit());
+
+            GWorkOrderOperationSteps workOrderOpStep = shopFloorDAO.getOperationSteps(stepSn, request.getBusinessUnit());
+            if(request.getSerialList() == null || request.getSerialList().isEmpty()
+                    || isNull(workOrderOpStep) || "C".equals(workOrderOpStep.getOperationStatus())) {
+                return response;
+            }
+        }
+        // TODO: Do we need to break serial list and query like TWJ-1739
+        List<NcWorkflowHoldSerialsDTO> serialList = nonconformanceDAO.getNcWorkFlowHoldSerials(request.getOperationCode(), request.getStepOrder(),
+                request.getStepOrderSub(), request.getSerialList(), Arrays.asList("VD", "CLS"), businessUnitList, request.getModuleType());
+
+        if (serialList.isEmpty()) {
+            return response;
+        }
+
+        List<NcWorkflowHoldSerialsDTO> filteredSerialList = new ArrayList<>();
+
+        for (NcWorkflowHoldSerialsDTO serial : serialList) {
+            if (!isNull(request.getStepOrder()) && !isNull(request.getStepOrderSub())) {
+                int stepCmp;
+                int stepSubCmp;
+                if (Arrays.asList("WCA", "WCL").contains(serial.getNcStatus())) {
+                    stepCmp = request.getStepOrder().compareTo(serial.getReworkStepOrder());
+                    stepSubCmp = request.getStepOrderSub().compareTo(serial.getReworkStepOrderSub());
+                    if ((stepCmp == 1 && serial.getReworkStepOrder() > 0)
+                            || (stepCmp == 0 && stepSubCmp >= 0 && serial.getReworkStepOrderSub() > 0)) {
+                        serial.setHold(true);
+                        serial.setReworkFailed(true);
+                    }
+                } else {
+                    stepCmp = request.getStepOrder().compareTo(serial.getHoldStepOrder());
+                    stepSubCmp = request.getStepOrderSub().compareTo(serial.getHoldStepOrderSub());
+                    if ((stepCmp == 1 && serial.getHoldStepOrder() > 0)
+                            || (stepCmp == 0 && stepSubCmp >= 0 && serial.getHoldStepOrderSub() > 0)) {
+                        serial.setHold(true);
+                        serial.setHoldFailed(true);
+                    }
+                }
+            }
+            filteredSerialList.add(serial);
+        }
+        response.setSerialList(filteredSerialList);
+        return response;
     }
 }

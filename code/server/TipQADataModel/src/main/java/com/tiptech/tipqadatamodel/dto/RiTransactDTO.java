@@ -1,4 +1,4 @@
-// LINT_TAG 3C99D526CE297AF16C01159BB6BAC2019A94741869F5C73351EB98AABAC75036
+// LINT_TAG BE3FDBF5832E992237E2F80B01AB6161AB6D003C5DF8869A4790C2F5AFC1E430
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -51,6 +51,8 @@ public class RiTransactDTO {
     private String manufacturer;
     private String systemLot;
     private String hostOrderNumber;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date shelfLifeExpire;
     private String inventoryItemNumber;
     

@@ -1,4 +1,4 @@
-// LINT_TAG C32A084F0851B4A7119325A5BD98DBDFAEB73696D6830954B60BF72444DB3029
+// LINT_TAG BC5738500A0BF31044DEEC456096E0B1F5F6ADAC739C5EF0659D8EC2CE433128
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -102,8 +102,6 @@ public class SnTransHist  extends DomainBase {
      protected String supervisor;
      protected Long commentsMtsn; 
      protected String batchNumber;
-     protected long groupNoteMtsn;
-     protected long groupNoteAttachGrp;
      
      // Non Db fields
      protected String commentText;
@@ -880,21 +878,5 @@ public class SnTransHist  extends DomainBase {
 
     public void setBatchNumber(String batchNumber) {
         this.batchNumber = batchNumber;
-    }
-
-    public long getGroupNoteMtsn() {
-        return groupNoteMtsn;
-    }
-
-    public void setGroupNoteMtsn(long groupNoteMtsn) {
-        this.groupNoteMtsn = groupNoteMtsn;
-    }
-
-    public long getGroupNoteAttachGrp() {
-        return groupNoteAttachGrp;
-    }
-
-    public void setGroupNoteAttachGrp(long groupNoteAttachGrp) {
-        this.groupNoteAttachGrp = groupNoteAttachGrp;
     }
 }

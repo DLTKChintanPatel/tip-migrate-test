@@ -1,4 +1,4 @@
-// LINT_TAG 5D25C41FD29485722F80B1369AB6E9B4634AB7E210B1EADE8E43C02FC52A3868
+// LINT_TAG 212EA1C706380D75467C8D53B94F68180451F1C9774B296064106648B146FDFE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -130,7 +130,7 @@ import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
-import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
+import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 
 import java.io.IOException;
 import java.sql.Connection;
@@ -2410,7 +2410,7 @@ public class InterfaceService {
                     if(!stgVendorData.isEmpty()) {
                         List<FilterOptionsDTO> vendorChildTablesFilterOptions = new ArrayList<>();
                         FilterOptionsDTO childFilter = new FilterOptionsDTO("vNumber", "=", "string");
-                        List<String> filterChildValues = stgVendorData.stream().map(StgVendor::getvNumber).collect(Collectors.toList());
+                        List<String> filterChildValues = stgVendorData.stream().map(StgVendor::getVNumber).collect(Collectors.toList());
                         childFilter.setStringValues(filterChildValues);
                         AgentMaintenanceGridDataQueryDTO<StgVendorSites> vendorSitesGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgVendorSites.class, request, false);
                         vendorSitesGridDataQueryDTO.setHostMrpType(null);
@@ -2877,8 +2877,8 @@ public class InterfaceService {
         return false;
     }
 
-    public TipcpintfxsServiceClientBaseResponseDTO testSoapMethod(SoapConnectionRequestDTO request) throws Exception {
-        TipcpintfxsServiceClientBaseResponseDTO soapResponse = null;
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO testSoapMethod(SoapConnectionRequestDTO request) throws Exception {
+        CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = null;
         try {
 
             List<AgentInfoDTO> angentInfoList = interfaceDAO.getAgentsInfo(request.getBusinessUnit(), request.getMrpType());

@@ -1,4 +1,4 @@
-// LINT_TAG 95D4681F3EA3B7921CEB90ADB11954A6AA0002BC44B9BC17727FC624F134F221
+// LINT_TAG 495417E2805427BBAAB39BA422E7F08D88FEEA7ACE023E81C9131C9C2CD638EE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
@@ -304,6 +304,7 @@ public class DeviceApprovalService {
         snUpperLevel.setUlDateCode(snLowerLevel.getDateCode());
         snUpperLevel.setUlHeatCode(snLowerLevel.getHeatCode());
         snUpperLevel.setUlTraceCode(snLowerLevel.getTraceCode());
+        snUpperLevel.setInventoryItemNumber(!isNull(snLowerLevel.getSnLowerLevelExt()) ? snLowerLevel.getSnLowerLevelExt().getInventoryItemNumber() : null);
         snUpperLevel.setDeviceApproved(null);
 
         return snUpperLevel;
@@ -430,7 +431,7 @@ public class DeviceApprovalService {
             newRequest.setLotCode(newSnLowerLevel.getLotCode());
             newRequest.setTraceCode(newSnLowerLevel.getTraceCode());
             newRequest.setOrderNum(newSnLowerLevel.getWorkOrder());
-            newRequest.setInventoryItemNumber(aRequest.getInventoryItemNumber());
+            newRequest.setInventoryItemNumber(!isNull(newSnLowerLevel.getSnLowerLevelExt()) ? newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber() : null);
             lowerUpperLevel = deviceApprovalDAO.getSnUpperLevel(newRequest, true, snSetup);
 
             if(lowerUpperLevel == null) {
@@ -721,6 +722,8 @@ public class DeviceApprovalService {
                         .append(denull(receiver.getDateCode()))
                         .append("  Heat Code: ")
                         .append(denull(receiver.getHeatCode()))
+                        .append("  Inventory Item Number: ")
+                        .append(denull(receiver.getInventoryItemNumber()))
                         .append("  Date Completed: ")
                         .append(denull(formatDateTime(receiver.getDateCompleted())))
                         .append("  Completed By: ")
@@ -970,6 +973,9 @@ public class DeviceApprovalService {
             }
             if(Objects.equals(snLowerLevel.getTraceByWorkOrder(), "T") && nullOrEmpty(snLowerLevel.getWorkOrder())) {
                 sbMsg.append("Work Order, ");
+            }
+            if(!isNull(snLowerLevel.getSnLowerLevelExt()) && Objects.equals(snLowerLevel.getSnLowerLevelExt().getTraceByInventoryItemNumber(), "T") && nullOrEmpty(snLowerLevel.getSnLowerLevelExt().getInventoryItemNumber())) {
+                sbMsg.append("Inventory Item Number, ");
             }
             if(Objects.equals(snLowerLevel.getTraceByUid(), "T") && (nullOrEmpty(snLowerLevel.getStoredUid()) && nullOrEmpty(snLowerLevel.getRawUid()) && nullOrEmpty(snLowerLevel.getConcatenatedUid()))) {
                 sbMsg.append("UID, ");

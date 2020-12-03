@@ -1,4 +1,4 @@
-// LINT_TAG 6679CCF244683D198B712AAC1AD7FEDFA1B1226AA8E36AE7B699E1971D4CFFF6
+// LINT_TAG 2C2246182C31FF97F5E5E4375A4AE02DBA75F0C134CFEA9CE3C181051BC730A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1360,8 +1360,12 @@ public class ComplaintHandlingService {
             chProduct.setAttachmentGrp(0);
         }
         chProduct.setToBeReturned("T");
-        chProduct.setIsTextRevised("F");
-        chProduct.setIsAttachmentRevised("F");
+        if(isNullorEmpty(chProduct.getIsTextRevised())) {
+            chProduct.setIsTextRevised("F");
+        }
+        if(isNullorEmpty(chProduct.getIsAttachmentRevised())) {
+            chProduct.setIsAttachmentRevised("F");
+        }
         chProduct.setIsLetterDeleted("F");
     }
     
@@ -1415,8 +1419,12 @@ public class ComplaintHandlingService {
         chEvaluation.setComplaintValid("F");
         chEvaluation.setPopupComplete("F");
         chEvaluation.setIsPopupRevised("F");
-        chEvaluation.setIsTextRevised("F");
-        chEvaluation.setIsAttachmentRevised("F");
+        if(isNullorEmpty(chEvaluation.getIsTextRevised())) {
+            chEvaluation.setIsTextRevised("F");
+        }
+        if(isNullorEmpty(chEvaluation.getIsAttachmentRevised())) {
+            chEvaluation.setIsAttachmentRevised("F");
+        }
         chEvaluation.setIsLetterDeleted("F");
     }
     

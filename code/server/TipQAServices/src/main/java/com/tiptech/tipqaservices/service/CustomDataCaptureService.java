@@ -1,4 +1,4 @@
-// LINT_TAG DFA4B3EE018A0E6F767A5BE522EC67481F27275BAC28CB72533D4822F9DF49DB
+// LINT_TAG CC7D8A6F2784BD548724F5D400F5B63FF77CDAE1B0E30A878E46D3F78AC3A581
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,6 +67,8 @@ import com.tiptech.tipqadatamodel.dto.GtCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
+import com.tiptech.tipqadatamodel.dto.LayoutViewDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
@@ -238,6 +240,12 @@ public class CustomDataCaptureService {
 
     @Autowired
     private GtMasterDAO gtMasterDAO;
+
+    @Autowired
+    private UiLayoutService uiLayoutService;
+
+    @Autowired
+    private ReportService reportService;
     
     public class AttributeClass {
         
@@ -2748,5 +2756,31 @@ public class CustomDataCaptureService {
             respone = false;
         }
         return respone;
+    }
+
+    public CustomElementGetResponseDTO getCustomElementsWithoutDrawerElements(CustomElementGetResponseDTO customElementResponse, String screenName, String drawerView, String typeCode, long typeRev, String businessUnit) {
+        List<CustomElementDTO> customElements = customElementResponse.getElements();
+        CustomElementGetResponseDTO customElementResponseWithElementsFromUiConfig = new CustomElementGetResponseDTO();
+
+        List<Long> excludeCustom = null;
+        LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(screenName, typeCode, typeRev, businessUnit);
+
+        if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
+            LayoutViewDTO excludeView = layoutObject.getLayoutViewByName(drawerView);
+            excludeCustom = reportService.getCustomId(excludeView);
+        }
+
+        if (excludeCustom != null && !excludeCustom.isEmpty() && customElements != null && !customElements.isEmpty()) {
+            List<Long> finalExcludeCustom = excludeCustom;
+            List<CustomElementDTO> elist = customElements.stream().filter(cr -> (finalExcludeCustom.contains(cr.getElementId()))).collect(Collectors.toList());
+            if (elist != null) {
+                customElements.removeAll(elist);
+            }
+        }
+
+        customElementResponseWithElementsFromUiConfig.setElements(customElements);
+        customElementResponseWithElementsFromUiConfig.setCustomRecordDetail(customElementResponse.getCustomRecordDetail());
+
+        return customElementResponseWithElementsFromUiConfig;
     }
 }

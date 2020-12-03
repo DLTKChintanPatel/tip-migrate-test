@@ -1,35 +1,20 @@
-// LINT_TAG 63BBD327E9AB95083C7249B32395C6003D01E1BB602463B6B759DA7D5AEC1F07
+// LINT_TAG 168D3C98038F16D75DB3BD42FEC97DBF4652A9EE45746A6C91C824D29FD5E00E
 
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
 
 public class StgVendor extends StgMasterBase {
-    private String vNumber;
-    private String vName;
+    private String VNumber;
+    private String VName;
     private BigDecimal poYrToDateAmt;
     private BigDecimal pymntYrToDateAmt;
     private BigDecimal prevsYrPoTotalAmt;
     private String parentVNumber;
     private String subtierType;
-    private String vType;
+    private String VType;
     private long vendorId;
 
-    public String getvNumber() {
-        return vNumber;
-    }
-
-    public void setvNumber(String vNumber) {
-        this.vNumber = vNumber;
-    }
-
-    public String getvName() {
-        return vName;
-    }
-
-    public void setvName(String vName) {
-        this.vName = vName;
-    }
 
     public BigDecimal getPoYrToDateAmt() {
         return poYrToDateAmt;
@@ -71,14 +56,6 @@ public class StgVendor extends StgMasterBase {
         this.subtierType = subtierType;
     }
 
-    public String getvType() {
-        return vType;
-    }
-
-    public void setvType(String vType) {
-        this.vType = vType;
-    }
-
     public long getVendorId() {
         return vendorId;
     }
@@ -87,9 +64,34 @@ public class StgVendor extends StgMasterBase {
         this.vendorId = vendorId;
     }
 
+    public String getVNumber() {
+        return VNumber;
+    }
+
+    public void setVNumber(String VNumber) {
+        this.VNumber = VNumber;
+    }
+
+    public String getVName() {
+        return VName;
+    }
+
+    public void setVName(String VName) {
+        this.VName = VName;
+    }
+
+    public String getVType() {
+        return VType;
+    }
+
+    public void setVType(String VType) {
+        this.VType = VType;
+    }
+
+
     @Override
     public String toString() {
-        return "StgVendor{" + "vNumber=" + vNumber + ", vName=" + vName + ", poYrToDateAmt=" + poYrToDateAmt + ", pymntYrToDateAmt=" + pymntYrToDateAmt + ", prevsYrPoTotalAmt=" + prevsYrPoTotalAmt + ", parentVNumber=" + parentVNumber + ", subtierType=" + subtierType + ", vType=" + vType + ", vendorId=" + vendorId + '}';
+        return "StgVendor{" + "vNumber=" + VNumber + ", vName=" + VName + ", poYrToDateAmt=" + poYrToDateAmt + ", pymntYrToDateAmt=" + pymntYrToDateAmt + ", prevsYrPoTotalAmt=" + prevsYrPoTotalAmt + ", parentVNumber=" + parentVNumber + ", subtierType=" + subtierType + ", vType=" + VType + ", vendorId=" + vendorId + '}';
     }
     
 }

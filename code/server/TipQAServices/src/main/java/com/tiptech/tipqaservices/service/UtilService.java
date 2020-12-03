@@ -1,4 +1,4 @@
-// LINT_TAG E7FFEACF2D08C0E4D92C7A7292DFA3A5830BA08B928E7FF7EF21DED99BCFFC87
+// LINT_TAG C6A47172CDBD2278E6D0964363A9E62A5EF69D35882902EC2603CB73D1BE16E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.apache.maven.shared.utils.StringUtils;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -122,5 +124,14 @@ public class UtilService {
             loginId = EnumTypes.LOG_MESSAGE.SYSTEM.getValue();
         }
         return loginId;
+    }
+
+    /*
+        this method is written to remove image tag from memo text html under issue TWJ-2192
+        this is a temporary solution. we need to find a better and permanent solution to include image in the pdf
+     */
+    public String removeImageTagFromHtml(String htmlText) {
+        String regexToRemoveImage = "<img .*?>";
+        return isNullorEmpty(htmlText) ? htmlText : htmlText.replaceAll(regexToRemoveImage, "");
     }
 }

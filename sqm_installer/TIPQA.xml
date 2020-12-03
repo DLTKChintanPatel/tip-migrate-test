@@ -2306,7 +2306,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
 &lt;Connector port="80" maxHttpHeaderSize="8192"
                maxThreads="150" minSpareThreads="25" maxSpareThreads="75"
                enableLookups="false" redirectPort="${sslPort}" acceptCount="100"
-               connectionTimeout="20000" disableUploadTimeout="true" server = " " allowTrace="false" xpoweredby="false" /&gt;
+               connectionTimeout="20000" disableUploadTimeout="true" /&gt;
 </value>
                     <ruleList>
                         <isFalse>

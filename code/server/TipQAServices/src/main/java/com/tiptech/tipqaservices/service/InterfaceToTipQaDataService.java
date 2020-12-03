@@ -1,4 +1,4 @@
-// LINT_TAG AF77939E92096B0BC3BD6E89499302F61B5D60AD2C553A25FEA5803B982580BF
+// LINT_TAG 176320E24ED8E5EC68D255E3CE8FF5DA9871AEEEC23F130195D3013F524EA23F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1191,7 +1191,7 @@ public class InterfaceToTipQaDataService {
 
             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                     stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                    refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
+                    refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId);
 
             snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
 
@@ -1215,7 +1215,7 @@ public class InterfaceToTipQaDataService {
             if (shouldExplodeBom && stgBomlower.getLlRefDesignator() != null && newLowerRecord) {
                 snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                         stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                        "N/A", hostItemId, stgBomlower.getLlPartRev());
+                        "N/A", hostItemId);
                 snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
                 snBomLower.setLlRefDesignator(stgBomlower.getLlRefDesignator());
                 String nullRefDegKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null, true);
@@ -4621,8 +4621,8 @@ public class InterfaceToTipQaDataService {
                     }
                     for (StgVendor stgVendor : stgVendors) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Vendor record: " + stgVendor.getvNumber(), logs);
-                        GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgVendor.getvNumber());
+                                "Vendor record: " + stgVendor.getVNumber(), logs);
+                        GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgVendor.getVNumber());
                         Boolean newRecord = !(gVendor.getGVendorPk() > 0L);
 
                             gVendor.setRStatus("A");
@@ -4672,13 +4672,13 @@ public class InterfaceToTipQaDataService {
                             if (saveResult && newRecord && "F".equals(ASBSC)) {
 
                                 GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit,
-                                        stgVendor.getvNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(),
+                                        stgVendor.getVNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(),
                                         false);
                                 if (gVendorSites.getGVendorSitesPk() == 0) {
                                     gVendorSites = getDefaultVendorSite(
                                             EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
                                     gVendorSites.setBusinessUnit(businessUnit);
-                                    gVendorSites.setVNumber(stgVendor.getvNumber());
+                                    gVendorSites.setVNumber(stgVendor.getVNumber());
                                     gVendorSitesDAO.saveOrUpdateGVendorSites(gVendorSites);
                                 }
                                 updateChildVendorsSites(businessUnit, gVendor.getVNumber(),
@@ -4686,7 +4686,7 @@ public class InterfaceToTipQaDataService {
                             }
 
                             ///if vendor type is not in SR_VENDOR_TYPE table then insert into SR_VENDOR_TYPE
-                            String vType = gVendor.getVType();
+                            String vType = gVendor.getVType().trim();
                             if (!isNull(vType) && !vendorTypeList.contains(vType)) {
                                 insetSrVendorType(vType, businessUnit);
                                 vendorTypeList.add(vType);
@@ -5509,7 +5509,7 @@ public class InterfaceToTipQaDataService {
                                 ROUTE_DESC, MRP_ROUTE_REV, ALTERNATE
                             are changed
                         */
-                        if (newRecord || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) ||
+                        if (newRecord || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && "D".equals(stgRouting.getTransType()))||
                                 checkIfRoutingInfoChanged(stgRouting, gRouting)) {
                             propertiesToSkip = getNullPropertyNames(stgRouting);
                             if (newRecord) {
@@ -5524,7 +5524,7 @@ public class InterfaceToTipQaDataService {
                                 isRouteRevisionChanged = true;
 
                             }
-                            String[] defaultProperties = {"routeRev", "workOrder"};
+                            String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
                             propertiesToSkip = Stream.concat(Arrays.stream(propertiesToSkip),
                                     Arrays.stream(defaultProperties)).toArray(String[]::new);
                             applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord, new HashMap<>(),
@@ -9251,7 +9251,7 @@ stgSpecificCriteria.getSiteCode() : null,
         Boolean success;
         SnBomLower templateLower = itemDAO.getSnBomLower(templateBomUpper.getUlsn(), templateBomUpper.getUlRev(),
                 snBomLower.getLlPartNumber(), snBomLower.getLlOrder(), templateBomUpper.getBusinessUnit(),
-                snBomLower.getLlRefDesignator(), snBomLower.getHostItemid(), snBomLower.getLlPnRev(), templateBomUpper.getWorkOrder());
+                snBomLower.getLlRefDesignator(), snBomLower.getHostItemid(), null, templateBomUpper.getWorkOrder());
 
         SnBomLowerExt templateLowerExt = !isNull(templateLower.getSnBomLowerExt()) ?
                 templateLower.getSnBomLowerExt() : itemDAO.getSnBomLowerExt(templateLower.getSnBomLowerPk());

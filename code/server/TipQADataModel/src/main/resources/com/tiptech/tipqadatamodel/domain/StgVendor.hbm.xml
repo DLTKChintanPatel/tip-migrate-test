@@ -10,10 +10,10 @@
                 <param name="sequence">STG_VENDOR_SEQ</param>
             </generator>
         </id>
-        <property name="vNumber" type="string">
+        <property name="VNumber" type="string">
             <column name="V_NUMBER" length="30" not-null="true"/>
         </property>
-        <property name="vName" type="string">
+        <property name="VName" type="string">
             <column name="V_NAME" length="80"/>
         </property>
         <property name="poYrToDateAmt" type="big_decimal">
@@ -31,7 +31,7 @@
         <property name="subtierType" type="string">
             <column name="SUBTIER_TYPE" length="1" not-null="true" default="'P'"/>
         </property>
-        <property name="vType" type="string">
+        <property name="VType" type="string">
             <column name="V_TYPE" length="25"/>
         </property>
         <property name="rStatus" type="string">

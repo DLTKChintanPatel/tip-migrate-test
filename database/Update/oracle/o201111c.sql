@@ -11,8 +11,9 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  column_not_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  v_column_exists number := 0;
+  allready_not_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(allready_not_null, -1442);
   
 BEGIN
   filename := 'o201111c';
@@ -30,13 +31,20 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 
-	  BEGIN
-		Execute Immediate 'UPDATE STG_WORK_ORDER SET WORK_ORDER_NOTE_MTSN = 0 WHERE WORK_ORDER_NOTE_MTSN IS NULL';
-		Execute Immediate 'ALTER TABLE STG_WORK_ORDER MODIFY WORK_ORDER_NOTE_MTSN NUMBER(10, 0) DEFAULT 0 NOT NULL';
-	  EXCEPTION
-		WHEN column_not_exists THEN
-		NULL;
-	  END;
+    Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'WORK_ORDER_NOTE_MTSN'
+		  and upper(table_name) = 'STG_WORK_ORDER';
+	  
+	  if (v_column_exists > 0) then
+      Execute Immediate 'UPDATE STG_WORK_ORDER SET WORK_ORDER_NOTE_MTSN = 0 WHERE WORK_ORDER_NOTE_MTSN IS NULL';
+      BEGIN
+        Execute Immediate 'ALTER TABLE STG_WORK_ORDER MODIFY WORK_ORDER_NOTE_MTSN NUMBER(10, 0) DEFAULT 0 NOT NULL';
+        EXCEPTION
+      WHEN allready_not_null THEN
+      NULL;
+      END;
+	  end if;
 
     -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

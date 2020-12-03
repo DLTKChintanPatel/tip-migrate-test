@@ -1,4 +1,4 @@
-// LINT_TAG 73517D68049E57C5974638C3C6B431E2DF2ED4C571FFBF31578F00190A39958E
+// LINT_TAG A861A1E5C4F371F6CF248642182EEEF6BD2FF791F352FC62E28FB00B34BA7A5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroupsHist;
 import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -1522,6 +1523,7 @@ public class ShopFloorDAO extends BaseDAO {
                 + "         AND (SN_TRANS_HIST.WORK_ORDER = :workOrder)\n"
                 + "         AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit)\n"
                 + "         AND (SN_TRANS_HIST.R_STATUS = 'A')\n"
+                + "         AND (SN_TRANS_HIST.DATE_CODE_QUANTITY > 0) \n"
                 + "ORDER BY SN_TRANS_HIST.SERIALNUM,\n"
                 + "         SN_TRANS_HIST.PART_NUMBER,\n"
                 + "         SN_TRANS_HIST.OPDATETIME \n" );
@@ -2743,5 +2745,32 @@ public class ShopFloorDAO extends BaseDAO {
 
         List<SnTransSpecInstRel> result = query.list();
         return result;
+    }
+
+    public List<SfeWorkOrderGroups> getAllOpenWoGroupsByBu(String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "groupStatus", "O"));
+        return queryList(SfeWorkOrderGroups.class, conditions);
+    }
+
+    public List<SfeBatchRecordsHist> getBatchRecordsHistoryByBatchPk(long sfeBatchRecordsPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "sfeBatchRecordsPk", sfeBatchRecordsPk));
+        return queryList(SfeBatchRecordsHist.class, conditions);
+    }
+
+    public List<SnCustomData> getCustomDataListBySnsnAndBatchNumber(long snsn, String batchNumber, String businessUnit) {
+        List<QueryCondition>  conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "batchNumber", batchNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(SnCustomData.class, conditions);
+    }
+
+    public List<SfeWorkOrderGroupsHist> getGroupRecordsHistByGroupPk(long sfeWorkOrderGroupsPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "sfeWorkOrderGroupsPk", sfeWorkOrderGroupsPk));
+        return queryList(SfeWorkOrderGroupsHist.class, conditions);
     }
 }

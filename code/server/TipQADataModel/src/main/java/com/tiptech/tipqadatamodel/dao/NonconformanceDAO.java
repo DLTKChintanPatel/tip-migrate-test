@@ -1,4 +1,4 @@
-// LINT_TAG 7984DE54E51EB086463223CB9EB469501F5F46148E1EF9885302B6162E53471F
+// LINT_TAG B61FED9AD742E0C0C7F4CEB138C31C2F0A5B86F66945238CDFFA2F7D5C28FCDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,6 +79,7 @@ import com.tiptech.tipqadatamodel.dto.NcToCaRelDataSourceDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.NcTraceableHistObj;
+import com.tiptech.tipqadatamodel.dto.NcWorkflowHoldSerialsDTO;
 import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
@@ -127,6 +128,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -694,6 +696,59 @@ public class NonconformanceDAO extends BaseDAO {
     public List<NclineD> getNclinesD(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getNclinesD(session, ncsn, businessUnit);
+    }
+
+    public List<NclineD> getNclineDReportable(long ncsn, String businessUnit, String ncLetter, String customerReportable) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineD.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncLetter", ncLetter));
+        cr.add(Restrictions.eq("customerReportable", customerReportable));
+        List<NclineD> nclineDRecords = cr.list();
+        return nclineDRecords;
+    }
+
+    public boolean getNcLineCountForTcReport(long ncsn, String businessUnit, String sn, String lotCode, String dateCode, String heatCode) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT COUNT(nnd.NCSN)   \n");
+        sql.append(" FROM NCLINE_D nnd, nc_serial_master nsm, NC_SERIAL_DISP nsd  \n");
+        sql.append(" WHERE nnd.business_unit = :BUSINESS_UNIT   \n");
+        sql.append(" AND nnd.business_unit = nsm.business_unit  \n");
+        sql.append(" AND  nnd.ncsn = nsd.ncsn   \n");
+        sql.append(" AND nnd.business_unit = nsd.business_unit   \n");
+        sql.append(" AND  nnd.ncsn = nsm.ncsn  \n");
+        if(!StringHelper.isNullorEmpty(sn)) {
+            sql.append(" AND nsm.sn = :SN  \n");
+        }
+        if(!StringHelper.isNullorEmpty(lotCode)) {
+            sql.append(" AND nsm.LOT_CODE  = :LOT_CODE  \n");
+        }
+        if(!StringHelper.isNullorEmpty(dateCode)) {
+            sql.append(" AND nsm.DATE_CODE = :DATE_CODE  \n");
+        }
+        if(!StringHelper.isNullorEmpty(heatCode)) {
+            sql.append(" AND nsm.HEAT_CODE = :HEAT_CODE  \n");
+        }
+        sql.append(" AND nnd.ncsn = :NCSN  \n");
+        sql.append(" AND nsm.NC_TRANSACT_SN = nsd.NC_TRANSACT_SN  \n");
+        sql.append(" AND nsd.NC_LETTER = nnd.NC_LETTER   \n");
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        if(!StringHelper.isNullorEmpty(sn)) {
+            query.setParameter("SN", sn);
+        }
+        if(!StringHelper.isNullorEmpty(lotCode)) {
+            query.setParameter("LOT_CODE", lotCode);
+        }
+        Object result = (Number)query.uniqueResult();
+        long count = Long.parseLong(result.toString());
+
+
+        return count > 0 ? true : false;
     }
 
     public List<NclineD> getNclinesD(Session session, long ncsn, String businessUnit) {
@@ -5830,5 +5885,78 @@ public class NonconformanceDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(NcSerialCls.class, conditions);
+    }
+
+    public List<NcWorkflowHoldSerialsDTO> getNcWorkFlowHoldSerials(String operationCode, Long stepOrder, Long stepOrderSub,
+                                                                   List<String> serialList, List<String> ncStatusList,
+                                                                   List<String> businessUnitList, String moduleType) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT \n");
+        sql.append("	nsm.SN, \n");
+        sql.append("	non.NCNUMBER, \n");
+        sql.append("	non.NC_STATUS, \n");
+        sql.append("	non.NC_TYPE, \n");
+        sql.append("    non.BUSINESS_UNIT, \n");
+        sql.append("	non.NC_TYPE_REV, \n");
+        sql.append("	non.STEP_ORDER, \n");
+        sql.append("	non.STEP_ORDER_SUB, \n");
+        sql.append("	non.HOLD_STEP_ORDER, \n");
+        sql.append("	non.HOLD_STEP_ORDER_SUB, \n");
+        sql.append("	non.REWORK_STEP_ORDER, \n");
+        sql.append("	non.REWORK_STEP_ORDER_SUB \n");
+        sql.append("FROM \n");
+        sql.append("	NONCONFORM non \n");
+        sql.append("LEFT JOIN NC_SERIAL_MASTER nsm ON \n");
+        sql.append("	nsm.NCSN = non.NCSN \n");
+        sql.append("LEFT JOIN NC_TYPE_HIST nct ON \n");
+        sql.append("	nct.TYPE_CODE = non.NC_TYPE AND nct.TYPE_REV = non.NC_TYPE_REV \n");
+        sql.append("WHERE \n");
+        if (!isNull(serialList) && serialList.size() > 0) {
+            sql.append("	nsm.SN IN :serialList \n");
+        } else {
+            sql.append("    1 = 0 \n");
+        }
+        sql.append("	AND nct.ENABLE_NC_HOLD = 'T' \n");
+        sql.append("	AND (nct.ACTIVATE_NCA = 'F' OR non.NC_STATUS <> 'WCA') \n");
+
+        if ("SFE".equals(moduleType)) {
+            sql.append("	AND non.OPERATION_CODE = :operationCode \n");
+            sql.append("	AND non.STEP_ORDER = :stepOrder \n");
+            sql.append("	AND non.STEP_ORDER_SUB = :stepOrderSub \n");
+        }
+        if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
+            sql.append("	AND non.NC_STATUS NOT IN :ncStatusList \n");
+        } else {
+            sql.append("    AND 1 = 0 \n");
+        }
+        if (!isNull(businessUnitList) && businessUnitList.size() > 0) {
+            sql.append("	AND nsm.BUSINESS_UNIT IN :businessUnitList \n");
+        } else {
+            sql.append("    AND 1 = 0 \n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if ("SFE".equals(moduleType)) {
+            query.setParameter("operationCode", operationCode);
+            query.setParameter("stepOrder", stepOrder);
+            query.setParameter("stepOrderSub", stepOrderSub);
+        }
+        if (!isNull(serialList) && serialList.size() > 0) {
+            query.setParameterList("serialList", serialList);
+        }
+        if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
+            query.setParameterList("ncStatusList", ncStatusList);
+        }
+        if (!isNull(businessUnitList) && businessUnitList.size() > 0) {
+            query.setParameterList("businessUnitList", businessUnitList);
+        }
+
+        List<Object[]> queryResult = query.list();
+        List<NcWorkflowHoldSerialsDTO> ncWorkflowHoldSerialsList = queryResult.stream()
+                .map(x -> new NcWorkflowHoldSerialsDTO(x))
+                .collect(Collectors.toList());
+
+        return ncWorkflowHoldSerialsList;
     }
 }

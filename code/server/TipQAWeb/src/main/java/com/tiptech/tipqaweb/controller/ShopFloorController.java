@@ -1,4 +1,4 @@
-// LINT_TAG 34DA66E65CAD92D02E0BB6DDFF63A46FC358BC6EB61C47D74BA561750C0CD0CA
+// LINT_TAG BC517BE8615B1792E64AD7499EA3DB8DB688C210199C3F45A14FADD1CD408E91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
@@ -1352,6 +1353,22 @@ public class ShopFloorController {
             }
         } catch(Exception e) {
             response = new GetOpStepsInfoListForGroupCreationResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getAllOpenGroupsByBu", method = RequestMethod.PUT)
+    public GetAllOpenGroupsResponseDTO getAllOpenGroupsByBusinessUnit(@RequestBody BaseRequestDTO request) {
+        GetAllOpenGroupsResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.getAllOpenGroupsByBusinessUnit(request);
+            }
+        } catch (Exception e) {
+            response = new GetAllOpenGroupsResponseDTO();
+            logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
         return response;

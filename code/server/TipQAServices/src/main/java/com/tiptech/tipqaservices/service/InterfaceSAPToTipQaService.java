@@ -504,13 +504,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private StgVendor populateVendorFromJSON(JsonNode vendorObject, AgentInfoDTO agentInfo) {
         StgVendor stgVendor = new StgVendor();
         stgVendor.generateDefaultValues(agentInfo);
-        stgVendor.setvNumber(vendorObject.get("Lifnr").asText());
-        stgVendor.setvName(vendorObject.get("Name1").asText());
+        stgVendor.setVNumber(vendorObject.get("Lifnr").asText());
+        stgVendor.setVName(vendorObject.get("Name1").asText());
         stgVendor.setPoYrToDateAmt(getFieldAsBigDecimal(vendorObject.get("Um01s").asLong()));
         stgVendor.setPymntYrToDateAmt(getFieldAsBigDecimal(vendorObject.get("Um01h").asLong()));
         stgVendor.setPrevsYrPoTotalAmt(getFieldAsBigDecimal(vendorObject.get("Um01s1").asLong()));
         stgVendor.setSubtierType("P"); //default value
-        stgVendor.setvType(vendorObject.get("Ktokk").asText());
+        stgVendor.setVType(vendorObject.get("Ktokk").asText());
         stgVendor.setTransType(getTransType(vendorObject.get("Loevm").asText()));
         Date hostLastCreatedDate = parseDateFromJSON(vendorObject.get("Erdat").asText());
         Date hostLastUpdateDate = parseDateFromJSON(vendorObject.get("Updat").asText());
@@ -578,7 +578,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     for (JsonNode vendor : hostVendors) {
                         StgVendor stgVendor = populateVendorFromJSON(vendor, agentInfo);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Vendor record: " + stgVendor.getvNumber(), logs);
+                                "Vendor record: " + stgVendor.getVNumber(), logs);
                         stgVendor.setHostOrganization(vendorOrganizationItem.companyCode);
                         response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logs);
 

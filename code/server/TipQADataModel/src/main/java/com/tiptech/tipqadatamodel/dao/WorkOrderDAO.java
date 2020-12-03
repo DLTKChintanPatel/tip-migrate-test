@@ -1,4 +1,4 @@
-// LINT_TAG 292949F001D2761437089DBCA992F8387376EA4C4D10A175CA769A520456951E
+// LINT_TAG 92B900DB653F1F96355E7CA33BF3ED5498FB802F18F4049E41893F5707A42489
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -193,14 +193,10 @@ public class WorkOrderDAO extends BaseDAO {
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select * from G_WORK_ORDER_OPERATION_STEPS op ");
-        sql.append("where STEP_SN in (select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos");
-        sql.append(" where (WORK_ORDER = :WORK_ORDER)");
-        sql.append(" and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', '')))");
-        sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
-        sql.append(" and (CHANGE_EVENT_NUM = :CHANGE_EVENT_NUM)");
-        sql.append(" group by GROUP_ID) ");
-        sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) and (R_STATUS = 'A')");
-        sql.append("order by STEP_ORDER, STEP_ORDER_SUB");
+        sql.append("where WORK_ORDER = :WORK_ORDER \n");
+        sql.append("and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', ''))) \n");
+        sql.append("and BUSINESS_UNIT = :BUSINESS_UNIT \n");
+        sql.append("and CHANGE_EVENT_NUM = :CHANGE_EVENT_NUM ");
 
         NativeQuery query = session.createSQLQuery(sql.toString());
         query.addEntity(GWorkOrderOperationSteps.class);
@@ -520,7 +516,8 @@ public class WorkOrderDAO extends BaseDAO {
         criteria.select(root).orderBy(
                 builder.asc(root.get("changeEventNum")),
                 builder.asc(root.get("stepOrder")),
-                builder.asc(root.get("stepOrderSub"))
+                builder.asc(root.get("stepOrderSub")),
+                builder.desc(root.get("stepSn"))
         );
 
         List<GWorkOrderOperationSteps> rlist = session.createQuery(criteria).getResultList();

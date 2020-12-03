@@ -1,4 +1,4 @@
-// LINT_TAG 75A636E12F9C4D477C21B0A56B831F7856A0E2D68C349FB354CDFA80A2EA4FF0
+// LINT_TAG 19073BC2D66E439A7498EB5BA9CCEA6D5F3A25DA73BBB6C4565F122D8073C025
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,8 @@ import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
+import com.tiptech.tipqadatamodel.dto.NcWorkflowHoldStatusRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcWorkflowHoldStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -2243,4 +2245,18 @@ public class NonconformanceController {
         }
         return response;
     }
+
+   @RequestMapping(value = "/nc/checkSerialsForNcHoldStatusWorkflow", method = RequestMethod.PUT)
+   public @ResponseBody NcWorkflowHoldStatusResponseDTO checkSerialsForNcHoldStatusWorkflow(@RequestBody NcWorkflowHoldStatusRequestDTO request) {
+       NcWorkflowHoldStatusResponseDTO response = null;
+       try {
+           response = nonconformanceService.checkSerialsForNcHoldStatusWorkflow(request);
+       } catch (Exception e) {
+           logger.error(e.getMessage(), e);
+           response = new NcWorkflowHoldStatusResponseDTO();
+           response.setMessage(e.getMessage());
+           response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+       }
+       return response;
+   }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 1CEAD9C00419FBFBE4B63682431CAFB3BCBBD43783AEDE258522C92C51A6347
+// LINT_TAG 3D127B4174C634ABE9A38C81CE080C3B5237BE353109C6A000CE30026A541CC4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -302,6 +302,9 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     @Autowired
     private RiSetupDAO riSetupDAO;
+
+    @Autowired
+    private UtilService utilService;
     
 
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
@@ -1556,6 +1559,9 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (isNullorEmpty(riMaster.getSupplier())) {
                 riMaster.setSupplier(dfltKeyValue);
             }
+            if (isNullorEmpty(riMaster.getSiteCode())) {
+                riMaster.setSiteCode(dfltKeyValue);
+            }
             if (isNullorEmpty(riMaster.getManufacturer())) {
                 riMaster.setManufacturer(dfltKeyValue);
             }
@@ -1874,8 +1880,10 @@ public class ReceivingInspectionCodeMaintenanceService {
                         if(criteria.getResultMtsn() == null) {
                             criteria.setResultMtsn(0L);
                         }
-                        criteria.setResultComments(getMemoHtmlForRI(criteria.getResultMtsn(), measure.getBusinessUnit()));
-                        criteria.setInstructionComments(getMemoHtmlForRiInstruction(criteria.getInstMtsn(), measure.getBusinessUnit(), criteria.getCritCode(), criteria.getCritRev(), measure.getCritSn(), measure.getCritType(), riSetup.getReqCritApproval()));
+                        String resultComment = getMemoHtmlForRI(criteria.getResultMtsn(), measure.getBusinessUnit());
+                        String instructionComment = getMemoHtmlForRiInstruction(criteria.getInstMtsn(), measure.getBusinessUnit(), criteria.getCritCode(), criteria.getCritRev(), measure.getCritSn(), measure.getCritType(), riSetup.getReqCritApproval());
+                        criteria.setResultComments(utilService.removeImageTagFromHtml(resultComment));
+                        criteria.setInstructionComments(utilService.removeImageTagFromHtml(instructionComment));
                         if (criteria.getResultAttachmentGrp() != 0) {
                             criteria.setResultAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getResultAttachmentGrp()), "G"));
                             if(request.isIncludeInspectionCriteria()) {
@@ -2166,7 +2174,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             if ( !isNullorEmpty(qifPartInfo.getPartNumber())) {
                 partNumber = qifPartInfo.getPartNumber();
             }
-            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision()) && "F".equals(riSetup.getIgnorePartRev())) {
                 partRevision = qifPartInfo.getPartRevision();
             } else {
                 if ( !isNullorEmpty(riSetup.getSubstPartRev())) {
@@ -2216,7 +2224,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             if ( !isNullorEmpty(qifPartInfo.getPartNumber())) {
                 riCriteria.setPartNumber(qifPartInfo.getPartNumber());
             }
-            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision())  && "F".equals(riSetup.getIgnorePartRev())) {
                 riCriteria.setPartRevision(qifPartInfo.getPartRevision());
             }
         
@@ -2422,4 +2430,5 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         return riMaster;
     }
+
 }

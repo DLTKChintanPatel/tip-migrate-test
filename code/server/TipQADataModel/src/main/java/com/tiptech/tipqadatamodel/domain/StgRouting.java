@@ -1,4 +1,4 @@
-// LINT_TAG 8F45BE1FFC59ABEFB4D58F5EC031FA2E74077889ED3905139AB3DB384A818625
+// LINT_TAG 23EF7DC6D267F6C95AD5F31336C68C803E13FB10CDAED1C0BD19CDC11DBFB8E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ public class StgRouting extends StgMasterBase {
     private long routeNumber;
 
     public StgRouting() {
+        this.routeNumber = 1L;
     }
 
     public long getRouteCodeId() {

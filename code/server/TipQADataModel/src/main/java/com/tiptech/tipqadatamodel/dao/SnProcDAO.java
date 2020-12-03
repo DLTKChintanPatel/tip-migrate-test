@@ -1,4 +1,4 @@
-// LINT_TAG 66483D1BF2D0CB4982BA7E983C14733A5A958AAB88E9657C3EA433B89DC330DE
+// LINT_TAG 8AFB6DA427CA6B55ACD0179503B40EDC23F66CADF939471AA78417BD785D8C63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -251,8 +251,10 @@ public class SnProcDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         ZNextId zNextId = null;
         snTransCurr.setRevision( snTransCurr.getRevision() + 1L );
-        snTransCurr.setWhoModified( "system" );
-        
+        if(snTransCurr.getWhoModified() == null) {
+            snTransCurr.setWhoModified( "system" );
+        }
+
         setSnTransCurrDefault( snTransCurr );
         
         if ( snTransCurr.getSnsn() == 0 ) {
@@ -287,7 +289,9 @@ public class SnProcDAO extends BaseDAO {
             snTransHist.setDefectnum( "0" );
             snTransHist.setRetestInsp( snTransCurr.getReworkStep() );
             if (!isNull(sfeParams)) {
-                PropertyHelper.copyProperties( sfeParams, snTransHist );
+                snTransHist.setBatchNumber(sfeParams.getBatchNumber());
+                snTransHist.setTransHistMtsn(sfeParams.getGroupNoteMtsn());
+                snTransHist.setAttachmentGrp(sfeParams.getGroupNoteAttachGrp());
             }
             
             if(aRequest != null){

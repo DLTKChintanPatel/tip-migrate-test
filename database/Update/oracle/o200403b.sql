@@ -16,6 +16,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  allready_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(allready_null, -1451);
 BEGIN
   filename := 'o200403b';
   res := update_begin_step(filename, '10.0.0.11');
@@ -31,8 +33,14 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  	
-	  Execute Immediate
-	  'ALTER TABLE STG_SN_CONFIG MODIFY UL_WORK_ORDER VARCHAR2(50 CHAR) NULL';
+	  
+
+    BEGIN
+      Execute Immediate 'ALTER TABLE STG_SN_CONFIG MODIFY UL_WORK_ORDER VARCHAR2(50 CHAR) NULL';
+    EXCEPTION
+      WHEN allready_null THEN
+          NULL;
+    END;
 		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

@@ -1,18 +1,19 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
+   Copyright (C) TIP Technologies, Inc. 1989-2017
     mods by: Enosis
-       date: 11/26/2020
+       date: 11/24/2020
    versions: 10.0.0.15
-      issue: TWJ-2166
-       desc: Update column length in multiple tables
+      issue: TWJ-1718
+       desc: Update script to udpate CONTROL_INSPECTIONS_AT_MBU flag values for old data in G_BUSINESS_UNIT
+       
 */
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o201126a';
+  filename := 'o201124b';
   res := update_begin_step(filename, '10.0.0.15');
   if res = 1 then
     Begin
@@ -26,18 +27,18 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-	  Execute Immediate 'alter table G_EMAIL_MSG_WEB modify PRIMARY_LOGINS varchar2(255 char)';
+	  BEGIN
+	
+        FOR parentBu in (select BUSINESS_UNIT, CONTROL_INSPECTIONS_AT_MBU from G_BUSINESS_UNIT WHERE BU_IS_MASTER_BU ='T')
+        LOOP
+            
+            UPDATE G_BUSINESS_UNIT SET CONTROL_INSPECTIONS_AT_MBU = parentBu.CONTROL_INSPECTIONS_AT_MBU 
+            where BU_IS_MASTER_BU ='F' AND PARENT_BU = parentBu.BUSINESS_UNIT AND R_STATUS = 'A';
 
-    Execute Immediate 'alter table APQ_SUBSCRIPTION_RELATION modify SUBSCRIPTION_IDENT varchar2(20 char)';
+        END LOOP;
 
-    Execute Immediate 'alter table AM_AUDIT_TO_PN modify PART_REVISION varchar2(20 char)';
+      END;
 
-    Execute Immediate 'alter table LABEL_GT_CAL modify PART_NUMBER varchar2(50 char)';
-
-    Execute Immediate 'alter table G_DASHBOARD_CONFIG_WEB modify TREND_LOW NUMERIC(10,4)';
-
-    Execute Immediate 'alter table G_DASHBOARD_CONFIG_WEB modify TREND_HIGH NUMERIC(10,4)';
-	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
@@ -48,3 +49,5 @@ BEGIN
   End If;	 
 END;
 /
+
+Exit;

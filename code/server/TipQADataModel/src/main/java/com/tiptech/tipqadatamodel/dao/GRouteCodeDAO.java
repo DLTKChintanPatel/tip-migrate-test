@@ -1305,9 +1305,9 @@ public class GRouteCodeDAO extends BaseDAO{
             sql.append(" AND rc.PLAN_REVISION = :planRevision ");
         }
         
-        if (req.getParentPlanNumber() != -1) {
+        /*if (req.getParentPlanNumber() != -1 ) {
             sql.append(" AND rc.PLAN_NUMBER <> :parentPlanNumber ");
-        }
+        }*/
         
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
             if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")){
@@ -1391,9 +1391,9 @@ public class GRouteCodeDAO extends BaseDAO{
             query.setParameter("partRevision", req.getPartRevision());
         }
         
-        if (req.getParentPlanNumber() != -1) {
+        /*if (req.getParentPlanNumber() != -1) {
             query.setParameter("parentPlanNumber", req.getParentPlanNumber());
-        }
+        }*/
 
         List<Object[]> queryResult = query.list();
         List<RouteCodeDTO> response = new ArrayList<>();

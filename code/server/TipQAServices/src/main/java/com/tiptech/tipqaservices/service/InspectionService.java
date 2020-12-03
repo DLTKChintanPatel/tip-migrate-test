@@ -1,4 +1,4 @@
-// LINT_TAG 1AF9FB4D33C62ABFCAFE0B3B1EB29980C220332FA9D17CE0A7735F195E7CC79A
+// LINT_TAG 4A68271E1EF81716989B8AB0051E0C2C99609E6D6CF5726F87E13E60B0F57948
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -436,6 +436,9 @@ public class InspectionService {
 
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
+
+    @Autowired
+    private UtilService utilService;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -1908,6 +1911,9 @@ public class InspectionService {
         if ( isNull( inspectionResponseDTO ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( inspectionResponseDTO, InspectionResponseDTO.class ) );
         }
+        if (isNullorEmpty(inspectionResponseDTO.getOrderNum())) {
+            return;
+        }
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
         BeanUtils.copyProperties( gHostTrans, inspectionResponseDTO );
@@ -3026,6 +3032,7 @@ public class InspectionService {
                     //    }
                     boolean isPassed = ( serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase( "A" ) );
                     if ( serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase( "A" ) || serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase( "S" ) ) {
+                        BigDecimal serialQty = !isNull(serialNumberSaveDTO.getQuantity()) ? serialNumberSaveDTO.getQuantity() : BigDecimal.ONE;
                         BigDecimal qty = snProcService.quantityToAddOrRemoveForIp(
                                 ipRecord.getWorkOrder(),
                                 ipRecord.getOperationCode(),
@@ -3034,7 +3041,13 @@ public class InspectionService {
                                 serialNumberSaveDTO.getSerialNum(),
                                 ipRecord.getBusinessUnit(),
                                 isPassed );
-                        inspectionQtyToAddOrRemove = inspectionQtyToAddOrRemove.add( qty );
+                        if ( req.getQtyAccepted() == null || !req.getQtyAccepted().equals( BigDecimal.ZERO ) ) {
+                            if ( qty.equals( BigDecimal.ONE ) ) {
+                                inspectionQtyToAddOrRemove = inspectionQtyToAddOrRemove.add(serialQty);
+                            } else if ( qty.equals( ( BigDecimal.ZERO ).subtract( BigDecimal.ONE ) ) ) {
+                                inspectionQtyToAddOrRemove = inspectionQtyToAddOrRemove.subtract(serialQty);
+                            }
+                        }
                         if(!isPassed) { //Don't worry if qty is accepted
                             BigDecimal qtyToScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(ipRecord.getWorkOrder(), 
                                                     ipRecord.getOperationCode(), 
@@ -3043,7 +3056,11 @@ public class InspectionService {
                                                     serialNumberSaveDTO.getSerialNum(), 
                                                     ipRecord.getBusinessUnit(), 
                                                     isPassed);
-                            inspectionQtyToScrap = inspectionQtyToScrap.add(qtyToScrap);
+                            if ( qtyToScrap.equals( BigDecimal.ONE ) ) {
+                                inspectionQtyToScrap = inspectionQtyToScrap.add(serialQty);
+                            } else if ( qtyToScrap.equals( ( BigDecimal.ZERO ).subtract( BigDecimal.ONE ) ) ) {
+                                inspectionQtyToScrap = inspectionQtyToScrap.subtract(serialQty);
+                            }
                         }
                     }
                 }
@@ -5523,7 +5540,7 @@ public class InspectionService {
             } else {
                 critRequest.setPartNumber(ipSetup.getDfltKeyValue());
             }
-            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision()) && "F".equals(ipSetup.getIgnorePartRev())) {
                 critRequest.setPartRevision(qifPartInfo.getPartRevision());
             }
             if ( !isNullorEmpty(traceabilityData.getCustomerNumber())) {
@@ -5569,7 +5586,7 @@ public class InspectionService {
             } else {
                 ipCriteria.setPartNumber(ipSetup.getDfltKeyValue());
             }
-            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision()) && "F".equals(ipSetup.getIgnorePartRev())) {
                 ipCriteria.setPartRevision(qifPartInfo.getPartRevision());
             }
         
@@ -6019,7 +6036,7 @@ public class InspectionService {
                 memoRequest.setBusinessUnit(ipRecord.getBusinessUnit());
                 MemoResponseDTO memoResponseDTO = memoService.getMemoText( memoRequest, ipRecord.getBusinessUnit(), false );
                 if (!isNull(memoResponseDTO) && !isNullorEmpty(memoResponseDTO.getText())) {
-                    inspectorRemarks = memoResponseDTO.getText();
+                    inspectorRemarks = utilService.removeImageTagFromHtml(memoResponseDTO.getText());
                 }
             }
             for (InspectionCriteriaDTO ipCriteria : ipRecordDetail.getSpecificCriteriaDTOList()) {
@@ -6703,4 +6720,5 @@ public class InspectionService {
 
         return response;
     }
+
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A3EE66B1CC870A871BBF91A1E0B38F1C83FBBDCC9E2CB7C1AD65DDBAC3265A4C
+// LINT_TAG 4544109CAF3AB757B139F6E678016EE15A056B2786D097A7EBA7DC913797CB0E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordRequestDTO;
@@ -69,7 +70,6 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
-import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SnBOMResponse;
 import com.tiptech.tipqaservices.dto.SnBOMResponseListDTO;
@@ -2186,6 +2186,7 @@ public class TraceableConfigurationListService {
             lowerRecordExt.setSnLowerLevel(lowerRecord);
             lowerRecord.setUlRev(upperLevel.getUlRev());
             lowerRecord.setSnLowerLevelPk(0);
+            lowerRecordExt.setSnLowerLevelPk(0);
             itemDAO.insertSnLowerLevel(lowerRecord);
         }
 
@@ -3465,6 +3466,7 @@ public class TraceableConfigurationListService {
                 writeCsv(topLevelFolderPath + File.separator + csvReport.getFilename(), csvReport.getAttachment());
                 populateSubFoldersWithReport(printableList, request);
                 File topLevelDir = new File(topLevelTempFolderPath);
+                deleteEmptyDirectorys(topLevelDir);
                 ZipOutputStream configZip = new ZipOutputStream(new FileOutputStream(topLevelTempFolderPath+".zip"));
                 reportService.convertToZipIncludingSubFolders(topLevelDir, configZip, topLevelTempFolderPath);
                 configZip.close();
@@ -3486,6 +3488,19 @@ public class TraceableConfigurationListService {
         }
         return response;
     }
+
+    private void deleteEmptyDirectorys(File levelDir) {
+        File[] listofFiles = levelDir.listFiles();
+        for (int j = 0; j < listofFiles.length; j++) {
+            File file = listofFiles[j];
+            if(file.isDirectory()) {
+                deleteEmptyDirectorys(file);
+            }
+            if (file.length() == 0) {
+                file.delete();
+            }
+        }
+    }
     
     public Long findLevelForLowerRecord(TraceableIndenturedTreeView currentRecord, List<TraceableIndenturedTreeView> treeList) {
         Long level = new Long(0);
@@ -3499,6 +3514,12 @@ public class TraceableConfigurationListService {
     }
 
     private void populateSubFoldersWithReport(List<Pair <TraceableIndenturedTreeView, String>> printableList, TraceableConfigurationReportRequestDTO request) throws Exception, IOException, Throwable {
+        Map<Long, ReportResponseDTO> ncReportMap = new HashMap<>();
+        Map<Long, ReportResponseDTO> riReportMap = new HashMap<>();
+        Map<Long, ReportResponseDTO> ipReportMap = new HashMap<>();
+        Map<Long, List<AttachmentRequestDTO> > ncAttachmentMap = new HashMap<>();
+        Map<Long, List<AttachmentRequestDTO> > riAttachmentMap = new HashMap<>();
+        Map<Long, List<AttachmentRequestDTO> > ipAttachmentMap = new HashMap<>();
         for(Pair <TraceableIndenturedTreeView, String> printableItem : printableList) {
             if(printableItem.getLeft().getParentId() != 0) {
                 String partNumber = printableItem.getLeft().getUlsn() == 0 ? printableItem.getLeft().getLlPartNumber() : printableItem.getLeft().getUlPartNumber();
@@ -3511,58 +3532,91 @@ public class TraceableConfigurationListService {
                     if (request.isGenerateNC()) {
                         List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                         for (Nonconform nc : ncList) {
-                            List<Long> attachmentList = new ArrayList<>();
-                            NcBaseDTO ncReq = new NcBaseDTO();
-                            ncReq.setNcsn(nc.getNcsn());
-                            ncReq.setNcType(nc.getNcType());
-                            ncReq.setBusinessUnit(request.getBusinessUnit());
-                            ReportResponseDTO response = nonconformanceReportService.generateNcReport(ncReq, attachmentList);
-                            String filePath = printableItem.getRight() + File.separator + nc.getNcPn() + "_" + nc.getNcnumber();
-                            writePdf(filePath + ".pdf", response.getAttachment());
-                            List<AttachmentRequestDTO> attachmentRequestList = prepareAttachmentRequestDTO(attachmentList, request.getBusinessUnit(), "NC");
-                            downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
+                            String filePath = printableItem.getRight() + File.separator + nc.getNcPn() + "_" + "NC" + "_" + nc.getNcnumber();
+                            if(ncReportMap.containsKey(nc.getNcsn())) {
+                                ReportResponseDTO reportResponse = ncReportMap.get(nc.getNcsn());
+                                List<AttachmentRequestDTO> attachmentRequestList = ncAttachmentMap.get(nc.getNcsn());
+                                writePdf(filePath + ".pdf", reportResponse.getAttachment());
+                                downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
+                            } else {
+                                List<Long> attachmentList = new ArrayList<>();
+                                NcKeyDataDTO ncReq = new NcKeyDataDTO();
+                                ncReq.setNcsn(nc.getNcsn());
+                                ncReq.setNcType(nc.getNcType());
+                                ncReq.setBusinessUnit(request.getBusinessUnit());
+                                ncReq.setSerialNum(serialNumber);
+                                ncReq.setDateCode(dateCode);
+                                ncReq.setHeatCode(heatCode);
+                                ncReq.setLotCode(lotCode);
+                                ReportResponseDTO response = nonconformanceReportService.generateNcReport(ncReq, attachmentList);
+                                if("SKIP".equals(response.getMessage())){
+                                    continue;
+                                }
+                                writePdf(filePath + ".pdf", response.getAttachment());
+                                List<AttachmentRequestDTO> attachmentRequestList = prepareAttachmentRequestDTO(attachmentList, request.getBusinessUnit(), "NC");
+                                downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
+                                ncReportMap.put(nc.getNcsn(), response);
+                                ncAttachmentMap.put(nc.getNcsn(), attachmentRequestList);
+                            }
                         }
 
                     }
                     if (request.isGenerateRI()) {
                         List<RiRecord> riList = itemDAO.getRiRecordsForTraceeableConfigurationReport(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                         for (RiRecord ri : riList) {
-                            List <AttachmentRequestDTO> attachmentList = new ArrayList<>();
-                            ReceivingInspectionRecordRequestDTO riReportRequest = new ReceivingInspectionRecordRequestDTO();
-                            String webAppContextPath = context.getRealPath("");
-                            String riCompiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"riReport" + File.separator + "RIReport_1.jasper";
-                            riReportRequest.setBusinessUnit(request.getBusinessUnit());
-                            List risnList = new ArrayList<>();
-                            risnList.add(ri.getRisn());
-                            // The previous report had identification, result, purchase details and sql query sections
-                            // Stopping other sections from showing
-                            riReportRequest.setIncludeInspectionCriteria(true);
-                            riReportRequest.setIncludeImageOnHeader(false);
-                            riReportRequest.setIncludeToolNumbersList(false);
-                            riReportRequest.setPrintRelatedAttachments(false);
-                            riReportRequest.setIncludePurchasingDetail(true);
-                            riReportRequest.setShowSqlQueryOnReport(true);
-                            riReportRequest.setIncludeDetailedMeasurement(false);
-                            riReportRequest.setRisnList(risnList);
-                            riReportRequest.setReportOption("selectedCurRi");
-                            riReportRequest.setRisn(ri.getRisn());
-                            ReportResponseDTO response = receivingInspectionCodeMaintenanceService.fillRiReport(riCompiledReportFilePath, riReportRequest, attachmentList);
-                            String filePath =  printableItem.getRight() + File.separator + ri.getPartNumber() + "_" + ri.getReceiverNum();
-                            downloadAttachments(filePath, request.getBusinessUnit(), attachmentList);
-                            writePdf(filePath + ".pdf", response.getAttachment());
+                            String filePath =  printableItem.getRight() + File.separator + ri.getPartNumber() + "_" + "RI" + "_" + ri.getReceiverNum();
+                            if(riReportMap.containsKey(ri.getRisn())) {
+                                ReportResponseDTO reportResponse = riReportMap.get(ri.getRisn());
+                                List<AttachmentRequestDTO> attachmentRequestList = riAttachmentMap.get(ri.getRisn());
+                                writePdf(filePath + ".pdf", reportResponse.getAttachment());
+                                downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
+                            } else {
+                                List <AttachmentRequestDTO> attachmentList = new ArrayList<>();
+                                ReceivingInspectionRecordRequestDTO riReportRequest = new ReceivingInspectionRecordRequestDTO();
+                                String webAppContextPath = context.getRealPath("");
+                                String riCompiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"riReport" + File.separator + "RIReport_1.jasper";
+                                riReportRequest.setBusinessUnit(request.getBusinessUnit());
+                                List risnList = new ArrayList<>();
+                                risnList.add(ri.getRisn());
+                                // The previous report had identification, result, purchase details and sql query sections
+                                // Stopping other sections from showing
+                                riReportRequest.setIncludeInspectionCriteria(true);
+                                riReportRequest.setIncludeImageOnHeader(false);
+                                riReportRequest.setIncludeToolNumbersList(false);
+                                riReportRequest.setPrintRelatedAttachments(false);
+                                riReportRequest.setIncludePurchasingDetail(true);
+                                riReportRequest.setShowSqlQueryOnReport(true);
+                                riReportRequest.setIncludeDetailedMeasurement(false);
+                                riReportRequest.setRisnList(risnList);
+                                riReportRequest.setReportOption("selectedCurRi");
+                                riReportRequest.setRisn(ri.getRisn());
+                                ReportResponseDTO response = receivingInspectionCodeMaintenanceService.fillRiReport(riCompiledReportFilePath, riReportRequest, attachmentList);
+                                downloadAttachments(filePath, request.getBusinessUnit(), attachmentList);
+                                writePdf(filePath + ".pdf", response.getAttachment());
+                                riReportMap.put(ri.getRisn(), response);
+                                riAttachmentMap.put(ri.getRisn(), attachmentList);
+                            }
                         }
                     }
                     if (request.isGenerateIP()) {
                         List<Long> ipList = itemDAO.getIp(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                         for (Long ipsn : ipList) {
-                            List<Long> attachmentList = new ArrayList<>();
-                            ReportResponseDTO response = inspectionService.generateRiReport(ipsn, printableItem.getLeft().getBusinessUnit(), attachmentList);
-                            String filePath = printableItem.getRight()  + File.separator + printableItem.getLeft().getLlPartNumber() + "_" + ipsn;
-                            writePdf(filePath + ".pdf", response.getAttachment());
-                            List<AttachmentRequestDTO> attachmentRequestList = prepareAttachmentRequestDTO(attachmentList, request.getBusinessUnit(), "IP");
-                            downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
+                            String filePath = printableItem.getRight()  + File.separator + printableItem.getLeft().getLlPartNumber() + "_" + "IP" + "_" + ipsn;
+                            if (ipReportMap.containsKey(ipsn)) {
+                                ReportResponseDTO reportResponse = ipReportMap.get(ipsn);
+                                List<AttachmentRequestDTO> attachmentRequestList = ipAttachmentMap.get(ipsn);
+                                writePdf(filePath + ".pdf", reportResponse.getAttachment());
+                                downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
+                            } else {
+                                List<Long> attachmentList = new ArrayList<>();
+                                ReportResponseDTO response = inspectionService.generateRiReport(ipsn, printableItem.getLeft().getBusinessUnit(), attachmentList);
+                                writePdf(filePath + ".pdf", response.getAttachment());
+                                List<AttachmentRequestDTO> attachmentRequestList = prepareAttachmentRequestDTO(attachmentList, request.getBusinessUnit(), "IP");
+                                downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
+                                ipReportMap.put(ipsn, response);
+                                ipAttachmentMap.put(ipsn, attachmentRequestList);
+                            }
                         }
-
                     }
                 }
             }
