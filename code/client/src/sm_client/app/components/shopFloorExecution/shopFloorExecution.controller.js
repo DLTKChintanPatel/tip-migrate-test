@@ -1,4 +1,4 @@
-// LINT_TAG 1F7348A0CB4C050B1EB94422D97FD80FCFCA79DB4B9C66A2B1886E40F3020DD5
+// LINT_TAG E63A21C8CA80245D22260A6C0677C798B3853F9CC395354634C1BBDCE0FE2711
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10911,7 +10911,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     let itemMaster = result.itemMaster;
                                     if (itemMaster.shelfLifeDaysWip && itemMaster.shelfLifeDaysWip > 0) {
                                         this.tempshelfLifeDaysWip = itemMaster.shelfLifeDaysWip;
-                                        this.tempInventoryItemData.dateContainerOpened = new Date();
+                                        this.tempInventoryItemData.dateContainerOpened = new Date().toLocaleString();
                                         this.tempInventoryItemData.shelfLifeWipExpirationDate = new Date();
                                         this.tempInventoryItemData.shelfLifeWipExpirationDate.setDate(this.tempInventoryItemData.shelfLifeWipExpirationDate.getDate() + this.tempshelfLifeDaysWip);
                                         this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
