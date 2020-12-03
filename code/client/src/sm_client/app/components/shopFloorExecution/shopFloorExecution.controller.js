@@ -1,4 +1,4 @@
-// LINT_TAG 50F903D171227EFA6CE7D6E2EDFB67A5158E81E86AC786673A609DF983E7D172
+// LINT_TAG 8AFDFE6CF9D94461FB4AB7F77D2323F4E534643AC63E74F944B5862A9DF83D8C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12233,6 +12233,16 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.domain.tcLowerLevelDataChanged) {
                 this.scope.$broadcast('GET_TC_LOWER_LEVEL_LIST');
             }
+            this.tcLowerLevelList = [];
+            this.tcOldLowerLevelList = [];
+            this.tcModifiedLowerLevelList = [];
+            this.tiOnly = false;
+            this.traceableItemSelected = null;
+            this.showTcmItemsOnly = false;
+            this.showOpenQuantityOnly = false;
+            this.showCurrentOperationSelected = false;
+            this.lowerLevelComments = '';
+            this.lowerLevelAttachSettings.attachmentGrp = 0;
             this.domain.tcLowerLevelDataChanged = false;
         }
     }
