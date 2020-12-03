@@ -1,4 +1,4 @@
-// LINT_TAG C48258FE9A9708CC16E66EE0118593CF4E2AE0DF7C7049A49BCE9348008696BC
+// LINT_TAG BBD535980895AFBFF95DF8941330BE26119CDC1CC9B66989F45298F03B96F0EC
 'use strict';
 
 class caIdentificationService {
@@ -165,6 +165,10 @@ class caIdentificationService {
 
     deleteCaAssociatedPartNumber(params) {
         return this.dataService.deleteCaAssociatedPartNumber(params).then(result => result.data);
+    }
+
+    getPartNumberList(params) {
+        return this.dataService.getPartNumberList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {
