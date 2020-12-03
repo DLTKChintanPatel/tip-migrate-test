@@ -30,19 +30,21 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         //this.critRecord.preloadQtyType=true;
         var self = this;
         this.getValue = function() {
-            if (this.critRecord.preloadQtyType == "S")
+            if (this.critRecord && this.critRecord.preloadQtyType == "S") {
                 this.numberRowsPerPiece = false;
-            else
+        } else {
                 this.numberRowsPerPiece = true;
         };
         this.EnableDataCapture = function() {
-            alert(this.critRecord.measurementType);
+            if (this.critRecord) {
+                alert(this.critRecord.measurementType);
+            }
         };
         // this.critRecord.critCode="DFLT";
         // if(this.critRecord.critRev!=undefined)
         //     this.critRecord.critRev=this.critRecord.critRev+1;
         let ls = {
-            "cricDate": new Date()
+            "cricDate": new Date();
         };
         this.critRecord = ls.cricDate;
         // this.critRecord.whoModified="mjk";

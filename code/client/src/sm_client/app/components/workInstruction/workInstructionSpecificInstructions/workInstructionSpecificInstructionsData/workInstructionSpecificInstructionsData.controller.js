@@ -1,4 +1,4 @@
-// LINT_TAG FC00F298BB7AD1891E9EC4803A54703E49A65A6011B6B63DB23E2AE98E89D363
+// LINT_TAG E26CD749C8FA2C506EA68E12A1D5B46CD038C4608EEAC3BD0A9C972303348DA1
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -154,7 +154,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 //     console.log('Key is released:', e.keyCode);
                 // },
                 "onChange": function(contents, $editable) {
-                    if (self.canEditOrDeleteSpecificInstruction() && self.domain.workInstructions.recordEdited == false) {
+                    if (self.domain.workInstructions.recordEdited == false && self.canEditOrDeleteSpecificInstruction()) {
                         self.updateSpecificInstructionText();
                         $('#summernote').summernote('insertText', '');
                     }
@@ -207,7 +207,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 this.loadElements();
                 let self = this;
                 setTimeout(() => {
-                    if (!this.checkEditOrDeleteSpecificInstruction(self) || this.domain.workInstructions.header.approvalStatus === 'NEW') {
+                    if (!this.checkEditOrDeleteSpecificInstruction(self)) {
                         $('.note-editable').attr('contenteditable', false);
                         $('#summernote').summernote('disable');
                     } else {
@@ -217,14 +217,12 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     this.domain.workInstructions.recordEdited = false;
                 }, 500);
             } else {
-                this.customDataCaptureView = this.domain.customDataCaptureView ? angular.copy(this.domain.customDataCaptureView) : [];
+                this.setCustomDataCaptureView();
                 setTimeout(() => {
-                    this.assignUILayoutDataSources(this.customDataCaptureView);
-                    this.buildCustomDataElements();
                     $('.note-editable').attr('contenteditable', true);
                     $('#summernote').summernote('enable');
-                    this.updateSpecificInstructionText();
-                }, 50);
+                    $('#summernote').summernote('insertText', '');
+                }, 500);
             }
         } else {
             setTimeout(() => {
@@ -395,6 +393,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 }
                 let element = document.getElementById(fillElements[n].id);
+                element.innerHTML = "";
                 element = angular.element(element);
                 element.append(html);
                 html = self.$compile(html)(self.$scope);
@@ -1599,6 +1598,54 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             this.domain.recordAssetGroupsGridData[actualIndex].assetValue = value;
             datagrid.selectRowsByIndexes(this.selectedRecordAssetRowIndex);
         }
+    }
+
+    setCustomDataCaptureView() {
+        if (this.domain.customDataCaptureView) {
+            let tempData = angular.copy(this.domain.customDataCaptureView);
+            tempData.forEach(element => {
+                element.embeddedHtml = true;
+                element.isVisible = true;
+                element.isReadOnly = true;
+                element.updateElement = true;
+                element.isRequired = element.isRequired == 'T' ? true : false;
+                element.id = element.elementId;
+                //Convert String to JSON object
+                if (element.attributes && element.elementType != 'timeLapseEvent') {
+                    let lData = JSON.parse(element.attributes);
+                    lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+                    lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                    lData.numMaxValue = null;
+                    lData.numMinValue = null;
+                    for (let key in lData) {
+                        element[key] = lData[key];
+                    }
+                }
+            });
+            for (var i = 0; i < tempData.length; i++) {
+                if (tempData[i].elementType === 'timeLapseEvent') {
+                    this.prepareTimeLapseEvent(tempData[i], false, i);
+                }
+                if (tempData[i].elementType == "recordAsset") {
+                    this.processRecordAssetGroupInfo(tempData[i]);
+                    this.prepareSubElementsForRecordAsset(tempData[i]);
+                }
+                if (tempData[i].elementType === 'customDataCalculation') {
+                    if (tempData[i].customGrid) {
+                        this.customDataCalcGridData[tempData[i].elementId] = tempData[i].customGrid;
+                    } else {
+                        this.customDataCalcGridData[tempData[i].elementId] = [];
+                    }
+                }
+            }
+            tempData.forEach(item => this.setAssetRecordTypeElementLabel(item));
+            this.customDataCaptureView = tempData;
+        } else {
+            this.customDataCaptureView = [];
+        }
+        this.assignUILayoutDataSources(this.customDataCaptureView);
+        this.buildCustomDataElements();
+        //this.customDataCaptureView = this.domain.customDataCaptureView ? angular.copy(this.domain.customDataCaptureView) : [];
     }
 }
 

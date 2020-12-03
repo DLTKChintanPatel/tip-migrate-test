@@ -1,4 +1,4 @@
-// LINT_TAG 50E9EEDCF641473EF74B3D1266897D5411CD8EA3C38DEE4E9993EB3F259F82E3
+// LINT_TAG BFF8B2BC3998746FACC7C7A6DECB3C276AA350DE43AAE6F8BF384F7925125DEF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4372,7 +4372,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     cancelAssociatedPN() {
         this.addingAssociatedPN = false;
-        this.associatedPartNumbersList = this.associatedPartNumbersListBeforeInsert;
+        this.associatedPartNumbersList = angular.copy(this.associatedPartNumbersListBeforeInsert);
         this.associatedPNRowIndex = 0;
         if (this.associatedPartNumbersListResult.length > 0) {
             this.changeSelectedRow(this.associatedPartNumbersListContainer, this.associatedPNRowIndex);
@@ -4396,24 +4396,30 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     saveAssociatedPN() {
-        if (this.isNullOrEmpty(this.selectedAssociatedPN.caAssociatedParts.partNumber)) {
-            return;
-        }
-        let params = {
-            "caAssociatedPartsDTO": this.selectedAssociatedPN,
-            "businessUnit":         this.userData.businessUnit
-        };
-        this.caIdentificationService.saveCaAssociatedPartNumber(params).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.addingAssociatedPN = false;
-                this.selectedAssociatedPN = data.caAssociatedPartsDTO;
-                this.associatedPartNumbersListResult[this.associatedPNRowIndex] = data.caAssociatedPartsDTO;
-                this.changeSelectedRow(this.associatedPartNumbersListContainer, this.associatedPNRowIndex);
-                this.associatedPartNumbersListBeforeInsert = angular.copy(this.associatedPartNumbersList);
+        setTimeout(() => {
+            if (this.isNullOrEmpty(this.selectedAssociatedPN.caAssociatedParts.partNumber)) {
+                return;
             }
-        });
+            let params = {
+                "caAssociatedPartsDTO": this.selectedAssociatedPN,
+                "businessUnit":         this.userData.businessUnit
+            };
+            this.caIdentificationService.saveCaAssociatedPartNumber(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.addingAssociatedPN = false;
+                    this.selectedAssociatedPN = data.caAssociatedPartsDTO;
+                    this.associatedPartNumbersListResult[this.associatedPNRowIndex] = data.caAssociatedPartsDTO;
+                    this.changeSelectedRow(this.associatedPartNumbersListContainer, this.associatedPNRowIndex);
+                    let idx = this.associatedPartNumbersList.findIndex(item => item.caAssociatedParts.partNumber == this.selectedAssociatedPN.caAssociatedParts.partNumber);
+                    if (idx != -1) {
+                        this.associatedPartNumbersList[idx] = data.caAssociatedPartsDTO;
+                    }
+                    this.associatedPartNumbersListBeforeInsert = angular.copy(this.associatedPartNumbersList);
+                }
+            });
+        }, 0);
     }
 
     deleteAssociatedPN() {
@@ -4425,17 +4431,18 @@ class CaIdentificationController extends CorrectiveActionController {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let idx = this.associatedPartNumbersList.find(item => item.caAssociatedParts.caAssociatedPartsPk == this.selectedAssociatedPN.caAssociatedParts.caAssociatedPartsPk);
+                let idx = this.associatedPartNumbersList.findIndex(item => item.caAssociatedParts.partNumber == this.selectedAssociatedPN.caAssociatedParts.partNumber);
                 if (idx != -1) {
                     this.associatedPartNumbersList.splice(idx, 1);
                 }
-                idx = this.associatedPartNumbersListResult.find(item => item.caAssociatedParts.caAssociatedPartsPk == this.selectedAssociatedPN.caAssociatedParts.caAssociatedPartsPk);
+                idx = this.associatedPartNumbersListResult.findIndex(item => item.caAssociatedParts.partNumber == this.selectedAssociatedPN.caAssociatedParts.partNumber);
                 if (idx != -1) {
                     this.associatedPartNumbersListResult.splice(idx, 1);
                 }
 
                 this.associatedPNRowIndex = 0;
                 if (this.associatedPartNumbersListResult.length > 0) {
+                    this.selectedAssociatedPN = this.associatedPartNumbersListResult[0];
                     this.changeSelectedRow(this.associatedPartNumbersListContainer, this.associatedPNRowIndex);
                 }
                 this.associatedPartNumbersListBeforeInsert = angular.copy(this.associatedPartNumbersList);
@@ -4518,44 +4525,14 @@ class CaIdentificationController extends CorrectiveActionController {
                                 'style': "text-transform: uppercase"
                             },
                             "onValueChanged": (e) => {
-                                self.addingAssociatedPN = true;
-                                options.setValue(e.value ? e.value.toUpperCase() : '');
-
-                                let flag = false;
-                                let dataGrid = getGridInstance(self.associatedPartNumbersListContainer);
-                                let idx = dataGrid.getRowIndexByKey(options.key);
-
-                                self.associatedPartNumbersList.forEach(item => {
-                                    if (self.selectedAssociatedPN.caAssociatedParts.caAssociatedPartsPk != item.caAssociatedParts.caAssociatedPartsPk
-                                        && item.caAssociatedParts.partNumber == e.value) {
-                                        flag = true;
-                                    }
-                                });
-
-                                if (flag || self.caRecord.caPn == e.value) {
-                                    dataGrid.cellValue(idx, "caAssociatedParts.partNumber", "");
-                                    dataGrid.cellValue(idx, "partDescription", "");
-                                    self.messageDialogBoxService.show(self.getVariMessage("PART_NUMBER_ALREADY_ASSOCIATED_WITH_CA"), self.enums.MESSAGE_DIALOG_BOX.OK);
-                                    return;
+                                let partNumber = e.value ? e.value : "";
+                                self.validatePartNumber(partNumber, options);
+                            },
+                            "onKeyDown": (e) => {
+                                if (e.event.keyCode == 9 || e.event.keyCode == 13) {
+                                    let partNumber = e.event.target.value ? e.event.target.value : "";
+                                    self.validatePartNumber(partNumber, options);
                                 }
-
-                                let params = {
-                                    "partNumber":   e.value,
-                                    "businessUnit": self.userData.businessUnit
-                                };
-                                self.caIdentificationService.getItemMaster(params).then(data => {
-                                    if (data.message) {
-                                        self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
-                                    } else {
-                                        if (data.itemMaster) {
-                                            dataGrid.cellValue(idx, "partDescription", data.itemMaster.partDesc);
-                                        } else if (self.caType.pnValidate == 'V') {
-                                            self.messageDialogBoxService.show(self.getVariMessage("INVALID_PART_NUM"), self.enums.MESSAGE_DIALOG_BOX.OK);
-                                            dataGrid.cellValue(idx, "caAssociatedParts.partNumber", "");
-                                            dataGrid.cellValue(idx, "partDescription", "");
-                                        }
-                                    }
-                                });
                             }
                         });
                         if (self.caRecord.caStatus == 'NEW' && self.domain.userHasEditAccess) {
@@ -4597,6 +4574,62 @@ class CaIdentificationController extends CorrectiveActionController {
     changeSelectedRow(gridContainer, index) {
         let dataGrid = getGridInstance(gridContainer);
         dataGrid.selectRowsByIndexes(index);
+    }
+
+    validatePartNumber(partNumber, options) {
+        this.addingAssociatedPN = true;
+        partNumber = partNumber.toUpperCase();
+        options.setValue(partNumber);
+
+        let dataGrid = getGridInstance(this.associatedPartNumbersListContainer);
+        let idx = dataGrid.getRowIndexByKey(options.key);
+
+        let itemMaster = this.associatedPartNumbersList.find(item => {
+            if (this.selectedAssociatedPN.caAssociatedParts.caAssociatedPartsPk != item.caAssociatedParts.caAssociatedPartsPk && item.caAssociatedParts.partNumber == partNumber) {
+                return item;
+            }
+        });
+
+        if (itemMaster || this.caRecord.caPn == partNumber) {
+            dataGrid.cellValue(idx, "caAssociatedParts.partNumber", "");
+            dataGrid.cellValue(idx, "partDescription", "");
+            dataGrid.cellValue(idx, "partRevision", "");
+            this.messageDialogBoxService.show(this.getVariMessage("PART_NUMBER_ALREADY_ASSOCIATED_WITH_CA"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
+        this.getPartNumberList().then(() => {
+            itemMaster = this.partNumberList.find(item => {
+                if (item.partNumber === partNumber) {
+                    return item;
+                }
+            });
+            if (itemMaster) {
+                dataGrid.cellValue(idx, "partDescription", itemMaster.partDesc);
+                dataGrid.cellValue(idx, "partRevision", itemMaster.partRevision);
+            } else if (this.caType.pnValidate == 'V') {
+                this.messageDialogBoxService.show(this.getVariMessage("INVALID_PART_NUM"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                dataGrid.cellValue(idx, "caAssociatedParts.partNumber", "");
+                dataGrid.cellValue(idx, "partDescription", "");
+                dataGrid.cellValue(idx, "partRevision", "");
+            }
+        });
+    }
+
+    getPartNumberList() {
+        if (this.partNumberList && this.partNumberList.length > 0) {
+            return Promise.resolve();
+        }
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.caIdentificationService.getPartNumberList(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.partNumberList = angular.copy(data.gItemMasterList);
+            }
+        });
     }
 }
 

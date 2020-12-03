@@ -1,4 +1,4 @@
-// LINT_TAG 1F7348A0CB4C050B1EB94422D97FD80FCFCA79DB4B9C66A2B1886E40F3020DD5
+// LINT_TAG 50F903D171227EFA6CE7D6E2EDFB67A5158E81E86AC786673A609DF983E7D172
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8041,23 +8041,15 @@ class ShopFloorExecutionController extends ComponentController {
         let operationStatus = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.operationStatus : groupManagementInfo.operationStatus;
         if (operationStatus === 'W' || operationStatus === 'A') {
             if (typeof this.shopFloorExecutionService.startWorkOrderOperation == "function") {
-                if (!this.domain.startedWorkOrderOperation) {
-                    this.domain.startedWorkOrderOperation = true;
-                    this.shopFloorExecutionService.startWorkOrderOperation(this.getWorkOrderStep(groupManagementInfo)).then(data => {
-                        this.domain.startedWorkOrderOperation = false;
-                        if (this.objectIsEmpty(groupManagementInfo)) {
-                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
-                            deferred.resolve();
-                        } else {
-                            groupManagementInfo.operationStatus = "S";
-                            deferred.resolve();
-                        }
-                    });
-                } else {
-                    deferred.resolve();
-                }
-            } else {
-                deferred.resolve();
+                this.shopFloorExecutionService.startWorkOrderOperation(this.getWorkOrderStep(groupManagementInfo)).then(data => {
+                    if (this.objectIsEmpty(groupManagementInfo)) {
+                        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
+                        deferred.resolve();
+                    } else {
+                        groupManagementInfo.operationStatus = "S";
+                        deferred.resolve();
+                    }
+                });
             }
         } else {
             deferred.resolve();
@@ -10911,7 +10903,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     let itemMaster = result.itemMaster;
                                     if (itemMaster.shelfLifeDaysWip && itemMaster.shelfLifeDaysWip > 0) {
                                         this.tempshelfLifeDaysWip = itemMaster.shelfLifeDaysWip;
-                                        this.tempInventoryItemData.dateContainerOpened = new Date();
+                                        this.tempInventoryItemData.dateContainerOpened = new Date().toLocaleString();
                                         this.tempInventoryItemData.shelfLifeWipExpirationDate = new Date();
                                         this.tempInventoryItemData.shelfLifeWipExpirationDate.setDate(this.tempInventoryItemData.shelfLifeWipExpirationDate.getDate() + this.tempshelfLifeDaysWip);
                                         this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);

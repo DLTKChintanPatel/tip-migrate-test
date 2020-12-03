@@ -1,4 +1,4 @@
-// LINT_TAG B60A06F7456BFC47FB56E393480C8D454862A8619653C78298BA833C5F434115
+// LINT_TAG 87A66441872D2F5D6FB07AA661932609A3B4CCEF37DBBECA24D976549990207C
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -29,7 +29,6 @@ class NonconformanceController extends ComponentController {
         this.$compile = $compile;
         this.Scope = $scope.vm;
         this.timeout = $timeout;
-        this.findFormLoaded = {};
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();

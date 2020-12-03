@@ -1,4 +1,4 @@
-// LINT_TAG 5FF16E948C57C534435461C2C7B171A6DB48982F75BEB991399B2C4C142921A2
+// LINT_TAG F24BE1367AEBBADE64FE9E9B637C1BAF9CD0C121FA77BDE93DE08FAFDB41C816
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2649,7 +2649,7 @@ class ncDispositionController extends NonconformanceController {
                         angular.element('#warningMess').modal('show');
                     }
                     if ( data.isCreateApprovalGroup ) {
-                        self.findFormLoaded.reassign = true;
+                        self.domain.findFormLoaded.reassign = true;
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             self.isCreateApprovalGroup = data.isCreateApprovalGroup;
                             openPersonApprovalGroupModal( self, "NC_APPROVALS" );

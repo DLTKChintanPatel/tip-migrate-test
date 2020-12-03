@@ -1,4 +1,4 @@
-// LINT_TAG 4A2D57AEFDCB43C65A868F5BBD79ABDF85271DD4F470D3FCB83C14E0315CC82F
+// LINT_TAG 50F6BED6E367287D90CD7B86ACE00D8CBE41F3A48A58FF6E4B539C47C85B4FEF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -276,6 +276,25 @@ class LoginIdController extends ComponentController {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_VALID_SECURITY_GROUP_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
+        if (this.userData.businessUnitObj.activateTmPm == "T" && this.isNullOrEmpty(this.domain.currentSelectedLoginIdDetail.personnelId)) {
+            this.promptCreatingPersonnelIdBasedOnLoginIdInfo();
+        } else {
+            this.proceedSavingData();
+        }
+    }
+
+    promptCreatingPersonnelIdBasedOnLoginIdInfo() {
+        this.messageDialogBoxService.show(this.vari[0].CREATE_PERSONNEL_MASTER_BASED_ON_LOGIN_ID_INFORMATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.createPersonnelRecord = true;
+                this.proceedSavingData();
+            } else {
+                this.$state.go("app.accesscontrol.loginid.loginiddetails");
+            }
+        });
+    }
+
+    proceedSavingData() {
         if ((this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified || this.domain.countryCodeDataModified || this.domain.associationDataModified)) {
             this.validateAssociationData().done(() => {
                 this.saveLoginIdData();
@@ -360,7 +379,8 @@ class LoginIdController extends ComponentController {
             "addedAssociationList":        associationToAdd,
             "deletedAssociationList":      associationToDelete,
             "currentBusinessUnit":         currentBusinessUnitToSave,
-            "isPersonnelIdRecordModified": this.isPersonnelIdRecordModified
+            "isPersonnelIdRecordModified": this.isPersonnelIdRecordModified,
+            "createPersonnelRecord":       this.createPersonnelRecord
         };
 
         if (this.domain.isCreatingNew) {
@@ -453,6 +473,7 @@ class LoginIdController extends ComponentController {
                     self.domain.deletedAssociationList = [];
                     self.resetEditStatus.call(self);
                     self.isPersonnelIdRecordModified = null;
+                    self.createPersonnelRecord = false;
                     self.domain.preserveLoginIdAssociationGridData = angular.copy(self.domain.loginIdAssociationGridData);
                 }
             });
@@ -586,6 +607,7 @@ class LoginIdController extends ComponentController {
         this.domain.countryCodeDataModified = false;
         this.domain.associationDataModified = false;
         this.isPersonnelIdRecordModified = null;
+        this.createPersonnelRecord = false;
     }
 
     updateloginIdGridData () {
@@ -671,6 +693,7 @@ class LoginIdController extends ComponentController {
     setRecord(record) {
         this.domain.currentSelectedLoginIdRecord = record;
         this.isPersonnelIdRecordModified = null;
+        this.createPersonnelRecord = false;
         this.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
     }
 
@@ -868,6 +891,7 @@ class LoginIdController extends ComponentController {
         this.domain.currentBusinessUnitDetail.deptNum = this.personnelIdRecord.deptNum ? this.personnelIdRecord.deptNum : this.domain.currentBusinessUnitDetail.deptNum;
         this.domain.currentBusinessUnitDataModified = this.personnelIdRecord.deptNum ? true : false;
         this.isPersonnelIdRecordModified = true;
+        this.createPersonnelRecord = false;
         this.triggerDisablePersonnelId();
     }
 

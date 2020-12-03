@@ -1,4 +1,4 @@
-// LINT_TAG B11753665D09E6B2A825DC7E41FAE655D2B07EA7736F5BC483F8FBBE27383DB2
+// LINT_TAG A9BEF0AF877A71E321C232B914DB66D303B5918CF926B71DC83C86D5BE1A7F8C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2460,28 +2460,36 @@ class IpInspectResultController extends IpInspectController {
             return;
         }
 
-        let serials = [];
-
-        mrbSerials.forEach(row => {
-            serials.push(row.serialNum);
-        });
-
         //Make a list of unique serial numbers for the TraceableElements.
-        var traceableElements = [];
-        serials.forEach( sn => {
-            const transactSN = lodash.find( this.serialList, { 'serialNum': sn } );
-            traceableElements.push( {
-                "businessUnit":      this.inspectionData.ipRec.businessUnit,
-                "transactSn":        0,
-                "serialNumber":      sn,
-                "dateCode":          null,
-                "heatCode":          null,
-                "lotCode":           null,
-                "traceCode":         null,
-                "quantity":          1,
-                "modLinkTransactSn": transactSN.ipTransactSn,
-                "modLinkFrom":       "IP"
-            } );
+        let traceableElements = [];
+        mrbSerials.forEach( row => {
+            let transactSN;
+
+            if (row.serialNum) {
+                transactSN = lodash.find( this.serialList, { 'serialNum': row.serialNum } );
+            } else if (row.lotCode) {
+                transactSN = lodash.find( this.serialList, { 'lotCode': row.lotCode } );
+            } else if (row.dateCode) {
+                transactSN = lodash.find( this.serialList, { 'dateCode': row.dateCode } );
+            } else if (row.heatCode) {
+                transactSN = lodash.find( this.serialList, { 'heatCode': row.heatCode } );
+            } else if (row.traceCode) {
+                transactSN = lodash.find( this.serialList, { 'traceCode': row.traceCode } );
+            }
+            if (transactSN) {
+                traceableElements.push( {
+                    "businessUnit":      this.inspectionData.ipRec.businessUnit,
+                    "transactSn":        0,
+                    "serialNumber":      row.serialNum,
+                    "dateCode":          row.dateCode,
+                    "heatCode":          row.heatCode,
+                    "lotCode":           row.lotCode,
+                    "traceCode":         row.traceCode,
+                    "quantity":          row.quantity ? row.quantity : 1,
+                    "modLinkTransactSn": transactSN.ipTransactSn,
+                    "modLinkFrom":       "IP"
+                } );
+            }
         } );
 
         var defects = [];
@@ -2569,7 +2577,7 @@ class IpInspectResultController extends IpInspectController {
             "partCriticalityCode": this.inspectionData.ipRec.partCriticalityCode,
             "drawingRev":          this.inspectionData.ipRec.drawingRev
         };
-        if ( this.traceableRecord ) {
+        if ( traceableElements.length > 0 ) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
             if ( this.processMode == "update" ) {
                 this.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
