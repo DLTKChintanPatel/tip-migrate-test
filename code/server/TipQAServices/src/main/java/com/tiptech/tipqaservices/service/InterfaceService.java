@@ -1,4 +1,4 @@
-// LINT_TAG 6D339C1108E37864588AAF08186420C45B74D9CF9BF41A98123B59A3F12BE4DC
+// LINT_TAG 212EA1C706380D75467C8D53B94F68180451F1C9774B296064106648B146FDFE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -130,7 +130,7 @@ import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
-import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
+import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 
 import java.io.IOException;
 import java.sql.Connection;
@@ -2877,8 +2877,8 @@ public class InterfaceService {
         return false;
     }
 
-    public TipcpintfxsServiceClientBaseResponseDTO testSoapMethod(SoapConnectionRequestDTO request) throws Exception {
-        TipcpintfxsServiceClientBaseResponseDTO soapResponse = null;
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO testSoapMethod(SoapConnectionRequestDTO request) throws Exception {
+        CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = null;
         try {
 
             List<AgentInfoDTO> angentInfoList = interfaceDAO.getAgentsInfo(request.getBusinessUnit(), request.getMrpType());

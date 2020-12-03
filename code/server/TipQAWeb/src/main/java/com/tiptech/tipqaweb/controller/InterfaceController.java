@@ -1,4 +1,4 @@
-// LINT_TAG B125A5F069AAC341D2892B675ECCD8F44F114ED0D59B660CA26E658107B4146B
+// LINT_TAG A428FA747EF17CA1ED8E935244C8F3FEFDA9C8A5E48B2942555DC6C07410C514
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,7 +46,7 @@ import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
-import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
+import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 import com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceDeltekToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceSAPToTipQaService;
@@ -638,15 +638,15 @@ public class InterfaceController {
 
     @RequestMapping(value = "/interface/testSoapMethod", method = RequestMethod.PUT)
     public @ResponseBody
-    TipcpintfxsServiceClientBaseResponseDTO testSoapMethod(@RequestBody SoapConnectionRequestDTO request) {
-        TipcpintfxsServiceClientBaseResponseDTO response = null;
+    CpwwsgenericmoduleServiceClientBaseResponseDTO testSoapMethod(@RequestBody SoapConnectionRequestDTO request) {
+        CpwwsgenericmoduleServiceClientBaseResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
                 response = interfaceService.testSoapMethod(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new TipcpintfxsServiceClientBaseResponseDTO();
+            response = new CpwwsgenericmoduleServiceClientBaseResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
