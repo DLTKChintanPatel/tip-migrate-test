@@ -1,4 +1,4 @@
-// LINT_TAG 931144AAFDE0D20232785C51FE320A1449F84F89CC51A9C5BDD9E58A8B738463
+// LINT_TAG E9C459A975AD0483637224D8BCBA6C4025945A0AB8C3FD37A397E39068267DC0
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -154,7 +154,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         if (this.domain.workInstructions.queryType == 'routing' || !this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk) {
             this.createSpecInstruction();
         } else {
-            this.loadElements();
+            this.loadElement();
         }
     }
 
@@ -193,7 +193,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         this.navToSpecificInstructions();
     }
 
-    loadElements () {
+    loadElement () {
         let params = {
             "moduleFk":   this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
             "moduleRev":  this.domain.workInstructions.specificInstructionsHeader.specInstRev,

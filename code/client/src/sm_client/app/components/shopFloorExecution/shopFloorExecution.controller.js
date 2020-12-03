@@ -1,4 +1,4 @@
-// LINT_TAG E63A21C8CA80245D22260A6C0677C798B3853F9CC395354634C1BBDCE0FE2711
+// LINT_TAG 50F903D171227EFA6CE7D6E2EDFB67A5158E81E86AC786673A609DF983E7D172
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8041,23 +8041,15 @@ class ShopFloorExecutionController extends ComponentController {
         let operationStatus = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.operationStatus : groupManagementInfo.operationStatus;
         if (operationStatus === 'W' || operationStatus === 'A') {
             if (typeof this.shopFloorExecutionService.startWorkOrderOperation == "function") {
-                if (!this.domain.startedWorkOrderOperation) {
-                    this.domain.startedWorkOrderOperation = true;
-                    this.shopFloorExecutionService.startWorkOrderOperation(this.getWorkOrderStep(groupManagementInfo)).then(data => {
-                        this.domain.startedWorkOrderOperation = false;
-                        if (this.objectIsEmpty(groupManagementInfo)) {
-                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
-                            deferred.resolve();
-                        } else {
-                            groupManagementInfo.operationStatus = "S";
-                            deferred.resolve();
-                        }
-                    });
-                } else {
-                    deferred.resolve();
-                }
-            } else {
-                deferred.resolve();
+                this.shopFloorExecutionService.startWorkOrderOperation(this.getWorkOrderStep(groupManagementInfo)).then(data => {
+                    if (this.objectIsEmpty(groupManagementInfo)) {
+                        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
+                        deferred.resolve();
+                    } else {
+                        groupManagementInfo.operationStatus = "S";
+                        deferred.resolve();
+                    }
+                });
             }
         } else {
             deferred.resolve();
