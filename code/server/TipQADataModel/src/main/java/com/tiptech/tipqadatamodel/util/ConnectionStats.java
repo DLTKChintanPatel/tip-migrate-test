@@ -7,6 +7,8 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
+import org.apache.commons.lang3.StringUtils;
 import org.apache.tomcat.dbcp.dbcp2.BasicDataSource;
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
@@ -37,18 +39,17 @@ public class ConnectionStats {
             DataSource dataSourceObj = (DataSource) dsObj;
 
             conn = dataSourceObj.getConnection();
-            Driver drv = DriverManager.getDriver(conn.getMetaData().getURL());
-            String driverClass = drv.getClass().getName();
-            Logger.getLogger(ConnectionStats.class.getName()).log(Level.INFO, "Database Driver: " + driverClass);
-            System.out.println("Database Driver: " + driverClass);
+            String driverClassUrl = conn.getMetaData().getURL();
+            Logger.getLogger(ConnectionStats.class.getName()).log(Level.INFO, "Database Driver: " + driverClassUrl);
+            System.out.println("Database Driver URL: " + driverClassUrl);
 
-            if (driverClass.contains("microsoft")) {
+            if (StringUtils.containsIgnoreCase(driverClassUrl, "microsoft") || StringUtils.containsIgnoreCase(driverClassUrl, "sqlserver")) {
                 USED_DATABASE = SUPPORTED_DATABASES.MSSQL;
-            } else if (driverClass.contains("oracle")) {
+            } else if (driverClassUrl.contains("oracle")) {
                 USED_DATABASE = SUPPORTED_DATABASES.ORACLE;
             } else {
-                Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, "Unsupported database : Database Driver: " + driverClass);
-                throw new IllegalStateException("UNKNOWN DATABASE" + driverClass);
+                Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, "Unsupported database : Database Driver: " + driverClassUrl);
+                throw new IllegalStateException("UNKNOWN DATABASE" + driverClassUrl);
             }
         } catch (NamingException nex) {
             Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, "Naming exception while defining initial contect", nex);

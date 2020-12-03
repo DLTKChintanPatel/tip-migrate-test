@@ -1,4 +1,4 @@
-// LINT_TAG 19B69B894D294D9DF77F7342C73A9826BC7092960B5FC2E7AA1371A7D2513057
+// LINT_TAG 3EF56DCA6105B8797CF248E0C73FFB16A4D3148B077F7E452274EA3614C13A37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1090,6 +1090,19 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
         List<NcSerialMaster> record = cr.list();
         return record.size();
+    }
+
+    public BigDecimal getNcSerialMasterQty(long ncsn, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        List<NcSerialMaster> records = cr.list();
+        BigDecimal qty = BigDecimal.ZERO;
+        for(NcSerialMaster record : records) {
+            qty = qty.add(!isNull(record.getQuantity()) ? record.getQuantity() : BigDecimal.ONE);
+        }
+        return qty;
     }
 
     public NcSerialMaster getNcSerialMaster(long ncTransactSn, String busUnit) {
@@ -5925,7 +5938,7 @@ public class NonconformanceDAO extends BaseDAO {
             sql.append("	AND non.STEP_ORDER_SUB = :stepOrderSub \n");
         }
         if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
-            sql.append("	AND non.NC_STATUS IN :ncStatusList \n");
+            sql.append("	AND non.NC_STATUS NOT IN :ncStatusList \n");
         } else {
             sql.append("    AND 1 = 0 \n");
         }

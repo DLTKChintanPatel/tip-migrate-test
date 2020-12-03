@@ -1,4 +1,4 @@
-// LINT_TAG 45AEF071F9A666C0320EDF72736AEA3EFD834F401B612DFC14F057C87118237C
+// LINT_TAG F5434757F6E35583F3112CC95C71FDD7026FA3FFCFC393C45E66E40D64B8F8B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1503,12 +1503,13 @@ public class TrainingManagementService {
         }
         
         if(!isNull(tmPersonnelDTO)){
-
-            TmValidateDTO tmVal = new TmValidateDTO(tmPersonnelDTO.getBusinessUnit(), tmPersonnelDTO.getDeptNum(), tmPersonnelDTO.getWorkCenter(), tmPersonnelDTO.getLocationCode(), tmPersonnelDTO.getSupervisor(), tmPersonnelDTO.getPersonnelType(), tmPersonnelDTO.getPersonnelClass(), tmPersonnelDTO.getWorkShift());
-            String saveValidation = getValidationMsgPersonnelMaster(tmVal, request.isUserAcceptedWarnings());
-            if(!isNullorEmpty(saveValidation)){
-                request.setMessage(saveValidation);
-                return request;
+            if(!request.isBypassValidation()) {
+                TmValidateDTO tmVal = new TmValidateDTO(tmPersonnelDTO.getBusinessUnit(), tmPersonnelDTO.getDeptNum(), tmPersonnelDTO.getWorkCenter(), tmPersonnelDTO.getLocationCode(), tmPersonnelDTO.getSupervisor(), tmPersonnelDTO.getPersonnelType(), tmPersonnelDTO.getPersonnelClass(), tmPersonnelDTO.getWorkShift());
+                String saveValidation = getValidationMsgPersonnelMaster(tmVal, request.isUserAcceptedWarnings());
+                if(!isNullorEmpty(saveValidation)){
+                    request.setMessage(saveValidation);
+                    return request;
+                }
             }
 
             TmPersonnel tmPersonnel = null;

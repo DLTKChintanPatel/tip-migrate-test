@@ -1,4 +1,4 @@
-// LINT_TAG 24C4021C5560CDDD79438EF7273B973C85A7D71FA56AB16AC6F210B39C0EE070
+// LINT_TAG B4C3CACDAFEEE01AC1505FA46E274FB76AC94F8E13FBD403EC3325C1B13B9ED1
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
@@ -19,6 +19,7 @@ public class SaveLoginIdRequestDTO {
     private CurrentBusinessUnitDTO currentBusinessUnit;
     private List<AcIdSecgrpRel> securityGroups;
     private Boolean isPersonnelIdRecordModified;
+    private Boolean createPersonnelRecord;
 
     public void setLoginid(String loginid) {
         this.loginid = loginid;
@@ -90,5 +91,13 @@ public class SaveLoginIdRequestDTO {
 
     public void setDeletedAssociationList(List<AcIdAssociation> deletedAssociationList) {
         this.deletedAssociationList = deletedAssociationList;
+    }
+
+    public Boolean getCreatePersonnelRecord() {
+        return createPersonnelRecord;
+    }
+
+    public void setCreatePersonnelRecord(Boolean createPersonnelRecord) {
+        this.createPersonnelRecord = createPersonnelRecord;
     }
 }
