@@ -292,14 +292,14 @@
                 <version>0.14.0</version>
                 <executions>
                     <execution>
-                        <id>deltektipcpintfxsservice</id>
+                        <id>deltekcpwwsgenericmoduleservice</id>
                         <phase>generate-sources</phase>
                         <goals>
                             <goal>generate</goal>
                         </goals>
                         <configuration>
                             <schemaLanguage>WSDL</schemaLanguage>
-                            <generatePackage>com.tiptech.tipqaservices.deltek.tipcpintfxsservice</generatePackage>
+                            <generatePackage>com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice</generatePackage>
                             <schemaDirectory>${project.basedir}/src/main/resources/deltek-wsdl</schemaDirectory>
                             <schemaIncludes>
                                 <include>CpwwsgenericmoduleService.wsdl</include>

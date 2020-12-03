@@ -5,10 +5,10 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Cpwwsgenericimport;
-import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.CpwwsgenericimportResponse;
+import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.Cpwwsgenericimport;
+import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.CpwwsgenericimportResponse;
 import com.tiptech.tipqaservices.dto.RcminspInsphdrQcinspections;
-import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
+import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,11 +23,11 @@ import java.util.Date;
 import java.util.List;
 
 @SuppressWarnings("DuplicatedCode")
-@Service(value = "TipcpintfxsServiceClient")
+@Service(value = "CpwwsgenericmoduleServiceClient")
 @Scope("singleton")
-public class TipcpintfxsServiceClient extends BaseSOAPClient {
+public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
 
-    private static final Logger log = LoggerFactory.getLogger(TipcpintfxsServiceClient.class);
+    private static final Logger log = LoggerFactory.getLogger(CpwwsgenericmoduleServiceClient.class);
 
     private static final String suffixWebserviceUrl = "/webservices/cpwwsgenericmodulews";
     
@@ -37,8 +37,8 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
     @Autowired
     private DateUtils dateUtils;
 
-    public TipcpintfxsServiceClientBaseResponseDTO updateVendorApproval(String vendorId, String status, String companyId, AgentInfoDTO agentInfo) {
-        TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO updateVendorApproval(String vendorId, String status, String companyId, AgentInfoDTO agentInfo) {
+        CpwwsgenericmoduleServiceClientBaseResponseDTO response =  new CpwwsgenericmoduleServiceClientBaseResponseDTO();
         Cpwwsgenericimport request = new Cpwwsgenericimport();
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
         status = formatTipVendStatusForDeltek(status);
@@ -47,20 +47,20 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
 
         request.setDocument(processXMLStringForDocumentOfVendorApprovalUpdate(vendorId, status));
         log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
-        CpwwsgenericimportResponse vendaResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+        CpwwsgenericimportResponse soapResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
                 marshaller,
                 deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
-        if(vendaResponse != null) {
-            response = new TipcpintfxsServiceClientBaseResponseDTO(vendaResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        if(soapResponse != null) {
+            response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
         response.setSoapMethodRequest(request.getDocument());
         return response;
     }
 
-    public TipcpintfxsServiceClientBaseResponseDTO updateTipQaAsl(String itemId, String itemRvsnId, String prefVendCdValue, String vendorId, String transType, String companyId, AgentInfoDTO agentInfo) {
-        TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO updateTipQaAsl(String itemId, String itemRvsnId, String prefVendCdValue, String vendorId, String transType, String companyId, AgentInfoDTO agentInfo) {
+        CpwwsgenericmoduleServiceClientBaseResponseDTO response =  new CpwwsgenericmoduleServiceClientBaseResponseDTO();
         Cpwwsgenericimport request = new Cpwwsgenericimport();
 
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
@@ -70,21 +70,21 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
 
         request.setDocument(processXMLStringForDocumentOfTipQaAslUpdate(itemId, itemRvsnId, prefVendCdValue, vendorId, transType));
         log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
-        CpwwsgenericimportResponse tipqaaslResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+        CpwwsgenericimportResponse soapResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
                 marshaller,
                 deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
-        if(tipqaaslResponse != null) {
-            response = new TipcpintfxsServiceClientBaseResponseDTO(tipqaaslResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        if(soapResponse != null) {
+            response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
         response.setSoapMethodRequest(request.getDocument());
         return response;
     }
 
-    public TipcpintfxsServiceClientBaseResponseDTO testSoapMethod(String companyId, String systemName, String wsTokenUserName,
-                                                                  String wsTokenPassword, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) {
-        TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO testSoapMethod(String companyId, String systemName, String wsTokenUserName,
+                                                                         String wsTokenPassword, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) {
+        CpwwsgenericmoduleServiceClientBaseResponseDTO response =  new CpwwsgenericmoduleServiceClientBaseResponseDTO();
         Cpwwsgenericimport request = new Cpwwsgenericimport();
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
         request.setCompanyId(companyId);
@@ -92,20 +92,20 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
 
         //request.setDocument(processXMLStringForDocumentOfTestSoapConnection(vendorId));
         request.setDocument(soapMethodXml);
-        CpwwsgenericimportResponse vendaResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+        CpwwsgenericimportResponse soapResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
                 marshaller,
                 wsTokenUserName,
                 wsTokenPassword);
-        if(vendaResponse != null) {
-            response = new TipcpintfxsServiceClientBaseResponseDTO(vendaResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        if(soapResponse != null) {
+            response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
         response.setSoapMethodRequest(request.getDocument());
         return response;
     }
 
-    public TipcpintfxsServiceClientBaseResponseDTO updateReceiverOut(RcminspInsphdrQcinspections inspections, String companyId, AgentInfoDTO agentInfo) {
-        TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO updateReceiverOut(RcminspInsphdrQcinspections inspections, String companyId, AgentInfoDTO agentInfo) {
+        CpwwsgenericmoduleServiceClientBaseResponseDTO response =  new CpwwsgenericmoduleServiceClientBaseResponseDTO();
         Cpwwsgenericimport request = new Cpwwsgenericimport();
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
         request.setCompanyId(companyId);
@@ -119,7 +119,7 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
                 deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
         if(soapResponse != null) {
-            response = new TipcpintfxsServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+            response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
         response.setSoapMethodRequest(request.getDocument());
         return response;
@@ -192,9 +192,9 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         return xml;
     }
 
-    public TipcpintfxsServiceClientBaseResponseDTO updateManufacturing(GHostTrans manufacturingRecord, AgentInfoDTO agentInfo) throws SQLException {
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO updateManufacturing(GHostTrans manufacturingRecord, AgentInfoDTO agentInfo) throws SQLException {
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
-        TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
+        CpwwsgenericmoduleServiceClientBaseResponseDTO response =  new CpwwsgenericmoduleServiceClientBaseResponseDTO();
 
         Cpwwsgenericimport request = new Cpwwsgenericimport();
         request.setSystemName(deltekOptions.deltekSystem);
@@ -202,13 +202,13 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         request.setDocument(processXMLStringForDocumentOfManufacturingInsert(manufacturingRecord));
 
         log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
-        CpwwsgenericimportResponse ManufacResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+        CpwwsgenericimportResponse soapResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
                 marshaller,
                 deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
-        if(ManufacResponse != null) {
-            response = new TipcpintfxsServiceClientBaseResponseDTO(ManufacResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        if(soapResponse != null) {
+            response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
         response.setSoapMethodRequest(request.getDocument());
         return response;
@@ -267,21 +267,21 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         return xml;
     }
     
-    public TipcpintfxsServiceClientBaseResponseDTO insertOperationInspection(GHostTrans operationInsp, AgentInfoDTO agentInfo) throws SQLException {
-        TipcpintfxsServiceClientBaseResponseDTO response =  new TipcpintfxsServiceClientBaseResponseDTO();
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO insertOperationInspection(GHostTrans operationInsp, AgentInfoDTO agentInfo) throws SQLException {
+        CpwwsgenericmoduleServiceClientBaseResponseDTO response =  new CpwwsgenericmoduleServiceClientBaseResponseDTO();
         Cpwwsgenericimport request = new Cpwwsgenericimport();
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
         request.setCompanyId(operationInsp.getHostOrganization());
         request.setSystemName(deltekOptions.deltekSystem);
         request.setDocument(processXMLStringForDocumentOfOperationInspectionInsert(operationInsp));
         log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
-        CpwwsgenericimportResponse tipqapcminspResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+        CpwwsgenericimportResponse soapResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
                 marshaller,
                 deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
-        if (tipqapcminspResponse != null) {
-            response = new TipcpintfxsServiceClientBaseResponseDTO(tipqapcminspResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        if (soapResponse != null) {
+            response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
         response.setSoapMethodRequest(request.getDocument());
         return response;
@@ -341,8 +341,8 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         return xml;
     }
 
-    public TipcpintfxsServiceClientBaseResponseDTO insertSnAssignOut(List<String> serialIds, String workOrder, String companyId, AgentInfoDTO agentInfo) {
-        TipcpintfxsServiceClientBaseResponseDTO response = new TipcpintfxsServiceClientBaseResponseDTO();
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO insertSnAssignOut(List<String> serialIds, String workOrder, String companyId, AgentInfoDTO agentInfo) {
+        CpwwsgenericmoduleServiceClientBaseResponseDTO response = new CpwwsgenericmoduleServiceClientBaseResponseDTO();
         Cpwwsgenericimport request = new Cpwwsgenericimport();
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
         request.setCompanyId(companyId);
@@ -350,13 +350,13 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
 
         request.setDocument(processXMLStringForDocumentOfSnAssignOutInsert(serialIds, workOrder, "UPDATE", "INSERT"));
         log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
-        CpwwsgenericimportResponse snAssignOutResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+        CpwwsgenericimportResponse soapResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
                 marshaller,
                 deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
-        if(snAssignOutResponse != null) {
-            response = new TipcpintfxsServiceClientBaseResponseDTO(snAssignOutResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        if(soapResponse != null) {
+            response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
         response.setSoapMethodRequest(request.getDocument());
         return response;

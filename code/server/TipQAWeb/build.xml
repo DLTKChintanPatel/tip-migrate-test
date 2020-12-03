@@ -76,7 +76,7 @@
             <class name="com.tiptech.tipqadatamodel.util.TipSqlServerDialect"/>
             <class name="com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory"/>-->                
             <class name="com.tiptech.tipqadatamodel.dto.BaseDTO"/>
-            <class name="com.tiptech.tipqaservices.service.utils.TipcpintfxsServiceConfiguration"/>
+            <class name="com.tiptech.tipqaservices.service.utils.WebServiceConfiguration"/>
             <class name="com.tiptech.tipqaservices.service.utils.Ns1UserTokenWebServiceCallback"/>
             <class classes="private"
                    methods="private"
@@ -89,7 +89,7 @@
                   <include name="com.tiptech.tipqadatamodel.domain."/>
                   <include name="com.tiptech.tipqadatamodel.aspect."/>
                   <include name="com.tiptech.tipqaservices.service.tipcpintfxsservice."/>
-                  <include name="com.tiptech.tipqaservices.deltek.tipcpintfxsservice."/>
+                  <include name="com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice."/>
                   <include name="com.tiptech.tipqaweb.security."/>
                   <include name="com.tiptech.tipqaweb.config."/>
                   <include name="com.tiptech.tipqaweb.controller."/>
