@@ -1,4 +1,4 @@
-// LINT_TAG 553F357A47D69E8C229AEAB8C887F0EC1DC09F77AE36163F2C75F84D794D7B0C
+// LINT_TAG 411F6F5E284953FCA3DE9208E3B5D2AC873372F8E5D50D64C599D24AAC0CDA58
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -10,6 +10,7 @@ public class TmPersonnelMasterSaveUpdateDTO extends BaseRequestDTO{
     private TmPersonnelDTO tmPersonnelDTO;
     private boolean isNew;
     private boolean userAcceptedWarnings;
+    private boolean bypassValidation;
 
     public boolean isUserAcceptedWarnings() {
         return userAcceptedWarnings;
@@ -34,6 +35,12 @@ public class TmPersonnelMasterSaveUpdateDTO extends BaseRequestDTO{
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
-    
-    
+
+    public boolean isBypassValidation() {
+        return bypassValidation;
+    }
+
+    public void setBypassValidation(boolean bypassValidation) {
+        this.bypassValidation = bypassValidation;
+    }
 }

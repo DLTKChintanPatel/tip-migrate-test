@@ -1,4 +1,4 @@
-// LINT_TAG B1D7FE148978D054A9243EC443128147229D7F6638981BA7FC4F677AAE5EB55E
+// LINT_TAG A8685F6F8EC2DC39B60EE6578EC2AAB722182BD6DAF04CA29E45946876C2A582
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -25,7 +25,6 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceLineDao;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
-import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
@@ -58,7 +57,6 @@ import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
@@ -473,9 +471,6 @@ public class NonconformanceService {
 
     @Autowired
     private WoCloseUtilService woCloseUtilService;
-
-    @Autowired
-    private OperationDAO operationDAO;
 
     @Autowired
     private ShopFloorDAO shopFloorDAO;
@@ -3034,12 +3029,6 @@ public class NonconformanceService {
         }
         fetched.setNcWhoResp(whoResp);
         fetched.setNcDeptResp(userDAO.getDeptForUser(businessUnit, whoResp));
-        fetched.setReworkOperationCode(null);
-        fetched.setReworkStepOrder(null);
-        fetched.setReworkStepOrderSub(null);
-        fetched.setHoldOperationCode(fetched.getOperationCode());
-        fetched.setHoldStepOrder(fetched.getStepOrder());
-        fetched.setHoldStepOrderSub(fetched.getStepOrderSub());
         if("WCL".equals(newNcStatus) || "WA".equals(newNcStatus) || "WD".equals(newNcStatus) || "WCA".equals(newNcStatus) || "NEW".equals(newNcStatus)) {
             fetched.setNcDateCls(null);
         }
@@ -7809,15 +7798,8 @@ public class NonconformanceService {
                     request.getStepOrder(), request.getStepOrderSub(), request.getBusinessUnit());
 
             GWorkOrderOperationSteps workOrderOpStep = shopFloorDAO.getOperationSteps(stepSn, request.getBusinessUnit());
-            GOperation operationCode = null;
-            if(request.getSerialList() == null || request.getSerialList().isEmpty() || isNull(workOrderOpStep)) {
-                return response;
-            } else {
-                operationCode = operationDAO.getOperation(request.getOperationCode(),
-                        workOrderOpStep.getPlanNumber(), workOrderOpStep.getPlanRevision(), businessUnitList);
-            }
-
-            if(isNull(operationCode) || "T".equals(operationCode.getAllowProWOpennc()) || "C".equals(workOrderOpStep.getOperationStatus())) {
+            if(request.getSerialList() == null || request.getSerialList().isEmpty()
+                    || isNull(workOrderOpStep) || "C".equals(workOrderOpStep.getOperationStatus())) {
                 return response;
             }
         }

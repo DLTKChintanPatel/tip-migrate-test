@@ -1,4 +1,4 @@
-// LINT_TAG 2B9846289DDBD69799C0195148B27046A0F5AB8643E1F05F6AED6493492EC3E5
+// LINT_TAG 176320E24ED8E5EC68D255E3CE8FF5DA9871AEEEC23F130195D3013F524EA23F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5509,7 +5509,7 @@ public class InterfaceToTipQaDataService {
                                 ROUTE_DESC, MRP_ROUTE_REV, ALTERNATE
                             are changed
                         */
-                        if (newRecord || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) ||
+                        if (newRecord || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && "D".equals(stgRouting.getTransType()))||
                                 checkIfRoutingInfoChanged(stgRouting, gRouting)) {
                             propertiesToSkip = getNullPropertyNames(stgRouting);
                             if (newRecord) {
@@ -5524,7 +5524,7 @@ public class InterfaceToTipQaDataService {
                                 isRouteRevisionChanged = true;
 
                             }
-                            String[] defaultProperties = {"routeRev", "workOrder"};
+                            String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
                             propertiesToSkip = Stream.concat(Arrays.stream(propertiesToSkip),
                                     Arrays.stream(defaultProperties)).toArray(String[]::new);
                             applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord, new HashMap<>(),

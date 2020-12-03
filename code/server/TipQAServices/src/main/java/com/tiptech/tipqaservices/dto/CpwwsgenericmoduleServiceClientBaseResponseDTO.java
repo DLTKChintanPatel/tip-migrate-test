@@ -3,21 +3,21 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.DELTEK_SOAP_RESPONSE_MSG_SEVERITY;
-import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.Message;
-import com.tiptech.tipqaservices.deltek.tipcpintfxsservice.MethodResponse;
+import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.Message;
+import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.MethodResponse;
 import java.util.List;
 
-public class TipcpintfxsServiceClientBaseResponseDTO extends BaseDTO {
+public class CpwwsgenericmoduleServiceClientBaseResponseDTO extends BaseDTO {
     private DELTEK_SOAP_RESPONSE_MSG_SEVERITY severity;
     private Boolean success;
     private String soapMethodRequest;
     private String soapMethodResponse;
 
-    public TipcpintfxsServiceClientBaseResponseDTO() {
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO() {
         setDefaultStatus();
     }
     
-    public TipcpintfxsServiceClientBaseResponseDTO(MethodResponse methodResponse) {
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO(MethodResponse methodResponse) {
         if(methodResponse != null) {
             setSeverityByInt(methodResponse.getSeverity());
             setMessageFromList(methodResponse.getMessage());
