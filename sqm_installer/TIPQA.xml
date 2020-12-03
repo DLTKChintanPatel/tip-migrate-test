@@ -197,11 +197,25 @@
                 </linkShortcut>
                 <shortcut>
                     <comment></comment>
+                    <exec>${installdir}/DB-Updater.bat</exec>
+                    <icon></icon>
+                    <name>DBUpdater</name>
+                    <path>${installdir}</path>
+                    <platforms>windows-x64</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <windowsExec>${installdir}/DB-Updater.bat</windowsExec>
+                    <windowsExecArgs></windowsExecArgs>
+					<windowsIcon>${installdir}/TIPQA.ico</windowsIcon>
+                    <windowsPath>${installdir}</windowsPath>
+                </shortcut>
+                <shortcut>
+                    <comment></comment>
                     <exec>${installdir}/DB-Updater.jar</exec>
                     <icon></icon>
                     <name>DBUpdater</name>
                     <path>${installdir}</path>
-                    <platforms>all</platforms>
+                    <platforms>linux osx</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
                     <windowsExec>${installdir}/DB-Updater.jar</windowsExec>
@@ -299,6 +313,12 @@
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/DB-Updater.jar</origin>
+                        </distributionFile>
+                        <distributionFile>
+                            <origin>sm_installation_root/DB-Updater.bat</origin>
+                        </distributionFile>
+						<distributionFile>
+                            <origin>sm_installation_root/icon/TIPQA.ico</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/SQLViewUtility.jar</origin>
