@@ -86,6 +86,7 @@ class ShopFloorExecutionDomain {
         this.revisionChangeWarningData = {};
         this.revisionChangeWarningInitializationInProgress = false;
         this.tcLowerLevelDataChanged = true;
+        this.woNotificationSet = {};
     }
 
     clear () {
@@ -97,6 +98,7 @@ class ShopFloorExecutionDomain {
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
         this.highestLetter = '';
+        this.woNotificationSet = {};
     }
 
     clearData () {
