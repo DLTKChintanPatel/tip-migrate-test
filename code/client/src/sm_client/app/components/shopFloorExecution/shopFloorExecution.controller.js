@@ -361,35 +361,28 @@ class ShopFloorExecutionController extends ComponentController {
                 && this.$state.current.name.includes("app.shopfloorexecution")) {
                 let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
 
-                // if (data.forWOInst) {
-                //     if (data.forApprStatus) {
-                //         message = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
-                //     } else {
-                //         message = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE;
-                //     }
-                //     message = message.replace('%step%', data.operationStep);
-                // } else if (data.forApprStatus) {
-                //     message = this.vari[0].WO_CHANGED_NOTIFICATION_MESSAGE;
-                // }
-                message = message.replace('%wo%', data.workOrder);
-                message = message.replace('%loginid%', data.loginId);
-                message = message.replace('%fname%', data.firstName);
-                message = message.replace('%lname%', data.lastName);
-                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.setCurrentWorkOrderReadOnly(data);
-                    if (data.forApprStatus) {
-                        this.domain.selectedWorkOrderData.routeRev = data.routingRev;
-                        this.domain.selectedWorkOrderData.planApprovalStatus = 'APPROVED';
-                    } else {
-                        this.domain.selectedWorkOrderData.planApprovalStatus = 'NEW';
-                    }
+                if (!this.domain.woNotificationSet[data.workOrder+data.businessUnit]) {
 
-                    this.refreshCurrentData(true);
-                    // if (!data.forApprStatus) {
-                    //     var steps = data.operationStep && data.operationStep.split(", ");
-                    //     this.stepsToColor = this.stepsToColor.concat(steps);
-                    // }
-                });
+                    this.domain.woNotificationSet[data.workOrder+data.businessUnit] = true;
+                    
+                    message = message.replace('%wo%', data.workOrder);
+                    message = message.replace('%loginid%', data.loginId);
+                    message = message.replace('%fname%', data.firstName);
+                    message = message.replace('%lname%', data.lastName);
+                    this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.setCurrentWorkOrderReadOnly(data);
+                        if (data.forApprStatus) {
+                            this.domain.selectedWorkOrderData.routeRev = data.routingRev;
+                            this.domain.selectedWorkOrderData.planApprovalStatus = 'APPROVED';
+                        } else {
+                            this.domain.selectedWorkOrderData.planApprovalStatus = 'NEW';
+                        }
+
+                        this.refreshCurrentData(true);
+
+                    });
+
+                }
             }
         }
     }
@@ -1343,9 +1336,13 @@ class ShopFloorExecutionController extends ComponentController {
                             }
                             if (fromNotification) {
                                 let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
-                                dataGrid.refresh();
+                                if(dataGrid) {
+                                    dataGrid.refresh();
+                                }
                                 dataGrid = getGridInstance(this.domain.opGridController);
-                                dataGrid.refresh();
+                                if(dataGrid) {
+                                    dataGrid.refresh();
+                                }
                             } else {
                                 if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
                                     let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
@@ -9212,6 +9209,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     checkForTimeLapseWarning(isCompletion, fromClockOn, completeAll, groupManagementInfo) {
         var deferred = this.$q.defer();
+        let self = this;
         var params = {
             "businessUnit": this.userData.businessUnit,
             "workOrder":    this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
@@ -9220,10 +9218,11 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         let currentStepPk = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord ? this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk : 0 : groupManagementInfo.gworkOrderOperStepsPk;
-
-        this.shopFloorExecutionService.checkForTimeLapseWarning(params).then(data => {
+        
+        self.dataService.getTimeLapseWarningData(params).then(data => { //is not a function - Badri
+            data = data.data;
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                 angular.element('#sfeWarningMess').modal('show');
                 deferred.reject();
             } else if (isCompletion && data.nonCompletableTimeLapseOpStepKeys) {
@@ -9233,16 +9232,16 @@ class ShopFloorExecutionController extends ComponentController {
                 } else {
                     if (completeAll) {
                         index = data.nonCompletableTimeLapseOpStepKeys.findIndex(x =>
-                            this.domain.batchList.findIndex(batch => batch.batchNumber === x.batchNumber) > -1 && x.gworkOrderOperStepsPk === currentStepPk);
+                            self.domain.batchList.findIndex(batch => batch.batchNumber === x.batchNumber) > -1 && x.gworkOrderOperStepsPk === currentStepPk);
                     } else {
                         index = data.nonCompletableTimeLapseOpStepKeys.findIndex(x =>
-                            x.batchNumber === this.domain.currentSelectedBatch.batchNumber && x.gworkOrderOperStepsPk === currentStepPk);
+                            x.batchNumber === self.domain.currentSelectedBatch.batchNumber && x.gworkOrderOperStepsPk === currentStepPk);
                     }
                 }
                 if (index > -1) {
-                    this.warningMessage = this.vari[0].NO_TIME_LAPSE_END_TIME;
-                    if (!this.objectIsEmpty(groupManagementInfo)) {
-                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
+                    self.warningMessage = self.vari[0].NO_TIME_LAPSE_END_TIME;
+                    if (!self.objectIsEmpty(groupManagementInfo)) {
+                        self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMessage, true);
                     } else {
                         angular.element('#sfeWarningMess').modal('show');
                     }
@@ -9251,16 +9250,16 @@ class ShopFloorExecutionController extends ComponentController {
                     deferred.resolve();
                 }
             } else if (!isCompletion && data.showTimeLapseWarning) {
-                this.timeLapseWarningResponseData = data;
-                this.currentTimeLapseWarneBatchIndex = 0;
-                this.isSerialized = this.domain.workOrderSerializable;
+                self.timeLapseWarningResponseData = data;
+                self.currentTimeLapseWarneBatchIndex = 0;
+                self.isSerialized = self.domain.workOrderSerializable;
                 // this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
-                if (this.isSerialized) {
-                    this.timeLapseSerializedBatchSelectGridConfig = this.getTimeLapseSerializedBatchSelectGridConfig();
+                if (self.isSerialized) {
+                    self.timeLapseSerializedBatchSelectGridConfig = self.getTimeLapseSerializedBatchSelectGridConfig();
                 } else {
-                    this.timeLapseNonSerializedBatchSelectGridConfig = this.getTimeLapseNonSerializedBatchSelectGridConfig();
+                    self.timeLapseNonSerializedBatchSelectGridConfig = self.getTimeLapseNonSerializedBatchSelectGridConfig();
                 }
-                this.initiateTimeLapseWarning().then(() => {
+                self.initiateTimeLapseWarning().then(() => {
                     deferred.resolve();
                 });
             } else {
