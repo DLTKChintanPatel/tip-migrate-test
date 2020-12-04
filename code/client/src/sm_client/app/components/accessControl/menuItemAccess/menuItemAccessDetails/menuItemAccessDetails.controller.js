@@ -122,13 +122,17 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     }
 
     setDefaultAccessType() {
-        // TODO: change all access type setup
+        let self = this;
         this.menuItemAccessGridData = this.menuItemAccessGridData.map(menuItem => {
-            if (menuItem.menuType == 'S' || menuItem.menuType == 'M') return menuItem;
-            if (self.domain.currentSelectedSecurityGroupRecord.viewOnlySecurityGroup == "T") {
+            if (menuItem.menuType == 'S' || menuItem.menuType == 'M') {
+                return menuItem;
+            }
+            if (self.domain && 
+                self.domain.currentSelectedSecurityGroupRecord && 
+                self.domain.currentSelectedSecurityGroupRecord.viewOnlySecurityGroup == "T") {
                 menuItem.accessType = this.viewonlyAccessType;
             } else {
-                menuItem.accessType = this.viewonlyAccessType;
+                menuItem.accessType = this.defaultAccessType;
             }
             return menuItem;
         });
