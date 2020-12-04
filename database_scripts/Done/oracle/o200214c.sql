@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o200214c';
   res := update_begin_step(filename, '10.0.0.10');
@@ -29,12 +31,26 @@ BEGIN
 		execute immediate 
 		'ALTER TABLE STG_OPERATION RENAME COLUMN ORGANIZATION_ID TO HOST_ORGANIZATION';
 
-		execute immediate 
-		'ALTER TABLE STG_OPERATION DROP COLUMN DATE_MODIFIED';
-		execute immediate 
-		'ALTER TABLE STG_OPERATION DROP COLUMN WHO_MODIFIED';
-		execute immediate 
-		'ALTER TABLE STG_OPERATION DROP COLUMN LAST_UPDATE_DATE';
+		BEGIN
+		  Execute Immediate 'ALTER TABLE STG_OPERATION DROP COLUMN DATE_MODIFIED';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
+		
+		BEGIN
+		  Execute Immediate 'ALTER TABLE STG_OPERATION DROP COLUMN WHO_MODIFIED';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
+		
+		BEGIN
+		  Execute Immediate 'ALTER TABLE STG_OPERATION DROP COLUMN LAST_UPDATE_DATE';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 
 		execute immediate 
 		'ALTER TABLE STG_OPERATION ADD HOST_LAST_MODIFIED_DATE DATE';

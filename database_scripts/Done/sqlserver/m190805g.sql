@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190805g'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -33,7 +34,11 @@ Begin
 							AND object_id = OBJECT_ID(N'G_LOGGED_IN_USERS'));
 	IF @ConstraintName IS NOT NULL EXEC('ALTER TABLE G_LOGGED_IN_USERS DROP CONSTRAINT ' + @ConstraintName);
 	
-	ALTER TABLE G_LOGGED_IN_USERS DROP COLUMN R_STATUS;
+	set @ex = dbo.columnExists('G_LOGGED_IN_USERS', 'R_STATUS');
+	if @ex > 0
+	begin
+		ALTER TABLE G_LOGGED_IN_USERS DROP COLUMN R_STATUS;
+	end;
 	
 	ALTER TABLE G_LOGGED_IN_USERS ADD SESSION_ID nvarchar(100) NOT NULL;
 	

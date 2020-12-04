@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o191117a';
   res := update_begin_step(filename, '10.0.0.07');
@@ -45,14 +47,34 @@ BEGIN
 		'UPDATE SFE_PWADMIN SET ALW_ASSOC_MFG_PLAN = ''F'' WHERE ALW_ASSOC_MFG_PLAN IS NULL';
 		Execute Immediate
 		'UPDATE SFE_PWADMIN SET ALW_ADD_REQUIREMENT = ''F'' WHERE ALW_ADD_REQUIREMENT IS NULL';
-		Execute Immediate
-		'ALTER TABLE MD_PWADMIN DROP COLUMN ALW_EDIT_MFG_PLAN';
-		Execute Immediate
-		'ALTER TABLE MD_PWADMIN DROP COLUMN ALW_PRIOR_RLS_PLAN';
-		Execute Immediate
-		'ALTER TABLE MD_PWADMIN DROP COLUMN ALW_RMV_HOLD';
-		Execute Immediate
-		'ALTER TABLE MD_PWADMIN DROP COLUMN ALW_ASSOC_MFG_PLAN'; 
+		
+		BEGIN
+		  Execute Immediate 'ALTER TABLE MD_PWADMIN DROP COLUMN ALW_EDIT_MFG_PLAN';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
+		
+		BEGIN
+		  Execute Immediate 'ALTER TABLE MD_PWADMIN DROP COLUMN ALW_PRIOR_RLS_PLAN';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
+		
+		BEGIN
+		  Execute Immediate 'ALTER TABLE MD_PWADMIN DROP COLUMN ALW_RMV_HOLD';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
+
+		BEGIN
+		  Execute Immediate 'ALTER TABLE MD_PWADMIN DROP COLUMN ALW_ASSOC_MFG_PLAN';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 		Execute Immediate
 		'UPDATE AC_MENU_WEB SET MODULE_TYPE = ''SFE'' WHERE MENU_ITEM = ''frmManufacturingPlan''';
 		Execute Immediate

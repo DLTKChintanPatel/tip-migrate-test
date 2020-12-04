@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190905b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.11';
@@ -25,7 +26,12 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_PROJECT DROP COLUMN CONTRACT_TYPE;
+	
+	set @ex = dbo.columnExists('STG_PROJECT', 'CONTRACT_TYPE');
+	if @ex > 0
+	begin
+		ALTER TABLE STG_PROJECT DROP COLUMN CONTRACT_TYPE;
+	end;
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

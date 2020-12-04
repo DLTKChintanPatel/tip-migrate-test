@@ -12,6 +12,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190730d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -34,7 +35,11 @@ Begin
 							AND object_id = OBJECT_ID(N'NC_TYPE_EXT'));
 	IF @ConstraintName IS NOT NULL EXEC('ALTER TABLE NC_TYPE_EXT DROP CONSTRAINT ' + @ConstraintName);
 	
-	ALTER TABLE NC_TYPE_EXT DROP COLUMN NOTI_TEMPLT_WARN_USER;
+	set @ex = dbo.columnExists('NC_TYPE_EXT', 'NOTI_TEMPLT_WARN_USER');
+	if @ex > 0
+	begin
+		ALTER TABLE NC_TYPE_EXT DROP COLUMN NOTI_TEMPLT_WARN_USER;
+	end;
 	
 	ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_WARN_USER NVARCHAR(100) DEFAULT('Default NC Escalation Template');
 	

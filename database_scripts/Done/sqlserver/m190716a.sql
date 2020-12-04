@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190716a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_PROJECT DROP COLUMN APPLIES_TO_FRACAS;
+	set @ex = dbo.columnExists('STG_PROJECT', 'APPLIES_TO_FRACAS');
+	if @ex > 0
+	begin
+		ALTER TABLE STG_PROJECT DROP COLUMN APPLIES_TO_FRACAS;
+	end;
 	
 	ALTER TABLE G_AGENT_LOG_DETAIL ADD AGENT_LOG_DETAIL_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL;
 	
