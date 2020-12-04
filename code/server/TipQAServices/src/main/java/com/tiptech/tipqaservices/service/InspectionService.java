@@ -1923,7 +1923,7 @@ public class InspectionService {
         gHostTrans.setQaOrderNumber( inspectionResponseDTO.getOrderNum() );
         gHostTrans.setOperationCode( inspectionResponseDTO.getOperation() );
         gHostTrans.setStepOrderSub( inspectionResponseDTO.getSubStepOrder() );
-        gHostTrans.setOpControlInspection( "F" );
+        gHostTrans.setOpControlInspection( "T" );
         gHostTrans.setOpControlManufacturing( "F" );
         gHostTrans.setOpControlOsp( "F" );
 //        gHostTrans.setQtyAccepted(new BigDecimal(0L)); Set by copyProperties above.
