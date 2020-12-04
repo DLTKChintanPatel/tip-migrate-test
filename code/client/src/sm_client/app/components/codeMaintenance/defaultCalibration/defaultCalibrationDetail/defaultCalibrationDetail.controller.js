@@ -1,4 +1,4 @@
-// LINT_TAG FC17FB28F7582C9E1D940F9C8322F6BEECB26015DB62982B68C9961685F79BF4
+// LINT_TAG 8F6FAF14E2245F4BC4D1C491F9524D24FEE6D01C7EAFD41E24C7B106784E52CD
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -32,8 +32,9 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.getValue = function() {
             if (this.critRecord && this.critRecord.preloadQtyType == "S") {
                 this.numberRowsPerPiece = false;
-        } else {
+            } else {
                 this.numberRowsPerPiece = true;
+            }
         };
         this.EnableDataCapture = function() {
             if (this.critRecord) {
@@ -44,7 +45,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         // if(this.critRecord.critRev!=undefined)
         //     this.critRecord.critRev=this.critRecord.critRev+1;
         let ls = {
-            "cricDate": new Date();
+            "cricDate": new Date()
         };
         this.critRecord = ls.cricDate;
         // this.critRecord.whoModified="mjk";

@@ -1267,6 +1267,10 @@ class AppController extends ComponentController {
         } else {
             this.dataService.getVersionInfo().then(data => {
                 this.tipQaVersion = data.data.buildNumber;
+                let li = this.userData.licenseInfo;
+                if ( !li.licenseType || li.licenseType.toUpperCase() != "PRODUCTION") {
+                    this.tipQaVersion = ''.concat(this.tipQaVersion, '[', data.data.ciBuildNumber, ']');
+                }
                 this.tipQaBuildDate = data.data.buildDate;
                 angular.element("#aboutTipQA").modal("show");
             });

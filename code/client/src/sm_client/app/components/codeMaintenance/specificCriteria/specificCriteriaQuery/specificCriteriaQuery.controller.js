@@ -1,4 +1,4 @@
-// LINT_TAG A3CD5C44FCEBE94D9DC42B259DE9B3E83198B7E275C7887C4EEDAB6F7765C9C0
+// LINT_TAG CF314295A29F60AA04C33D4E40A9CC70E66EE27C48AFB286B4BDC0454629D54D
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -55,6 +55,8 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         if (!this.$state.previousState.name.includes('specificcriteria')) {
             this.initializeVariables();
         }
+
+        this.setReadOnlyFlags();
 
         this.specificcriteriadomain.setCurrentGridResults(this.specificcriteriadomain.criteriaGridData);
     }

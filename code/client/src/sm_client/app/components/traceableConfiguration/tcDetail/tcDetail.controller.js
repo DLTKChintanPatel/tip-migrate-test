@@ -1,4 +1,4 @@
-// LINT_TAG 4A8DA338E13A2A04B8E1E70D2F6374B025E1BBDD40412A76CD9281D827F27E31
+// LINT_TAG D6EE89E5A329C441BB6330C619FA2FB12161E1F3B7F2E8859F9887BD4F0535B9
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -949,27 +949,27 @@ class TcDetailController extends TraceableConfigurationController {
 
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if (this.hasEditData()) {
-                event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
-                angular.element('#warningMess').modal('show');
-            } else {
-                if (e.selectedRowsData.length > 0) {
-                    let row = this.getSelectedRow();
-                    if (row) {
-                        this.loadLowerLevelCommentAttachments(row);
-                        this.enableConfirmRow = this.savedEnableConfirmRow;
-                        this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
-                        this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
-                        this.uidLowerEnabled = row.llSerialNumber ? true : false;
-                    } else {
-                        this.uidLowerEnabled = false;
-                    }
-                    this.currentLowerRecord = row;
+            // if (this.hasEditData()) {
+            //     event.preventDefault();
+            //     self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
+            //     angular.element('#warningMess').modal('show');
+            // } else {
+            if (e.selectedRowsData.length > 0) {
+                let row = this.getSelectedRow();
+                if (row) {
+                    this.loadLowerLevelCommentAttachments(row);
+                    this.enableConfirmRow = this.savedEnableConfirmRow;
+                    this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
+                    this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
+                    this.uidLowerEnabled = row.llSerialNumber ? true : false;
                 } else {
-                    this.loadLowerLevelCommentAttachments(null);
+                    this.uidLowerEnabled = false;
                 }
+                this.currentLowerRecord = row;
+            } else {
+                this.loadLowerLevelCommentAttachments(null);
             }
+            // }
         };
         gridConfig.onEditorPreparing = ( e ) => {
             this.tcDetailService.onEditorPreparing( e );

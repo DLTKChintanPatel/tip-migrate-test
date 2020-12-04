@@ -1,4 +1,4 @@
-// LINT_TAG 67C8EADF130C67CEAC2284BFF8DB5F21C79D202A44E19A0F259136DB53612C57
+// LINT_TAG 7ECED7D4F17B25A6B97DB018CC1F3D5ECA9B62962E644E8E87608FB387DB7E04
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -86,6 +86,9 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (self.recordEdited != true && self.specificListGridData.length > 0) {
+                if (!self.domain.workInstructions.specificInstructionList || self.domain.workInstructions.specificInstructionList.length == 0) {
+                    self.domain.workInstructions.specificInstructionList = self.specificListGridData;
+                }
                 self.domain.workInstructions.specificInstructionsIndex = self.domain.workInstructions.specificInstructionList.indexOf(e.selectedRowsData[0]);
                 self.domain.workInstructions.specificInstructions = self.domain.workInstructions.specificInstructionList[self.domain.workInstructions.specificInstructionsIndex];
                 self.domain.workInstructions.specificInstructionsHeader = angular.copy(self.domain.workInstructions.specificInstructions);
