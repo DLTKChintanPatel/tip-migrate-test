@@ -790,6 +790,11 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('userChanged', true);
                                 window.localStorage.setItem('moduleName', 'NC');
                                 window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
+                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
+                                window.localStorage.setItem('siteCode', this.ncRecord.siteCode);
+                                window.localStorage.setItem('supplierNumber', this.ncRecord.ncSupplier);        
+                                window.localStorage.setItem('securityGroups', this.ncRecord.securityGroups);  
+                                
 
                                 window.open("../saml/login", '_blank');
                                 $('#newuserDetectMessage').modal('show');
@@ -1000,7 +1005,10 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('userChanged', true);
                                 window.localStorage.setItem('moduleName', 'NC');
                                 window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
-
+                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
+                                window.localStorage.setItem('siteCode', this.ncRecord.siteCode);
+                                window.localStorage.setItem('supplierNumber', this.ncRecord.ncSupplier);        
+                                window.localStorage.setItem('securityGroups', this.ncRecord.securityGroups);                          
                                 window.open("../saml/login", '_blank');
                                 $('#newuserDetectMessage').modal('show');
                             } else {

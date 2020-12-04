@@ -631,6 +631,11 @@ class AppController extends ComponentController {
                             window.localStorage.removeItem('chgPwNextLogin');
                             window.localStorage.removeItem('loginIdToChangePassword');
                             window.localStorage.removeItem('loginIdModify');
+                            window.localStorage.removeItem('ncNumber');
+                            window.localStorage.removeItem('siteCode');
+                            window.localStorage.removeItem('supplierNumber');        
+                            window.localStorage.removeItem('securityGroups');  
+
                         }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
@@ -1364,6 +1369,10 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('chgPwNextLogin');
                     window.localStorage.removeItem('loginIdToChangePassword');
                     window.localStorage.removeItem('loginIdModify');
+                    window.localStorage.removeItem('ncNumber');
+                    window.localStorage.removeItem('siteCode');
+                    window.localStorage.removeItem('supplierNumber');        
+                    window.localStorage.removeItem('securityGroups');  
                 }
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;

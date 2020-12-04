@@ -9,12 +9,15 @@ import { getSFEMenuList } from '../../app.controller';
 const REST = new WeakMap();
 
 class TransferController extends ComponentController {
-    constructor (dataService, TransferService, $state, $stateParams, $q, $scope, $localStorage, domain, $sessionStorage, $timeout, $element) {
+    constructor (dataService, TransferService, ncApprovalsService, $state, $stateParams, $q, $scope, $localStorage, domain, $sessionStorage, $timeout, $element) {
         super('transfer', dataService, $state, $q, $scope);
         this.dataService = dataService;
         this.transferService = TransferService;
+        this.ncApprovalsService = ncApprovalsService;
         this.domain = domain;
         this.$timeout = $timeout;
+        this.ncApprovalsDataCount = [];
+        this.curruntRevision = "";
         REST.set(this, dataService);
         this.vari = this.dataService.returnLanguage();
         if ( !this.vari ) {
@@ -462,8 +465,14 @@ class TransferController extends ComponentController {
                     angular.element( '#warningMessAppr' ).modal( 'show' );
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;                    
+                        //Process to Next state of NC Approval                          
+                        let self = this;                      
+                        $scope.$on( 'NC_RECORD_PROCESS', function () {
+                            self.process(true);
+                        } );                
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
+                      
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
@@ -478,10 +487,171 @@ class TransferController extends ComponentController {
                     window.localStorage.removeItem('revision');
                     window.localStorage.removeItem('markNoNaAppr');
                     window.localStorage.removeItem('apprGroup');
+                    window.localStorage.removeItem('ncNumber');
+                    window.localStorage.removeItem('siteCode');
+                    window.localStorage.removeItem('supplierNumber');        
+                    window.localStorage.removeItem('securityGroups');  
                 }
             });
     }
 
+    process (canAutoProcess) {
+        if (canAutoProcess) {
+           let approvedList = [];
+           let param = {
+            "ncsn":         localStorage.getItem('moduleSn'),
+            "businessUnit": localStorage.getItem('businessUnit')
+            };
+        this.dataService.getNCApprovals( param )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.ncApprovalsDataCount = data.approvalsResponseDTO;
+                     this.getCurruntRevision( this.ncApprovalsDataCount );
+                    //  this.changeSelection(this.ncApprovalsDataCount);
+                }
+            } );
+            for ( let i = 0; i < this.ncApprovalsDataCount.length; i++ ) {
+                if (this.ncApprovalsDataCount[i].revision == localStorage.getItem('revision')) {
+                    approvedList.push( this.ncApprovalsDataCount[i].datetimeAppr );
+                }
+            }
+            let count = 0;
+            for ( let j = 0; j < approvedList.length; j++ ) {
+                if ( approvedList[j] == null ) {
+                    count = count + 1;
+                }
+            }
+            if ( count == 0 ) {
+                this.processToNextNcStatus();
+            }
+        }
+    }
+
+    getCurruntRevision ( data ) {
+        let revisions = [];
+        for ( let i = 0; i < data.length; i++ ) {
+            revisions.push( data[i].revision );
+        }
+        revisions.sort();
+        let result = revisions[revisions.length - 1];
+        this.curruntRevision = result;
+    }
+
+    processToNextNcStatus () {
+        let params = {
+            "ncsn":         localStorage.getItem('moduleSn'),
+            "businessUnit": localStorage.getItem('businessUnit'),
+            "loginId":      localStorage.getItem('loginId')
+        };
+        this.dataService.getNextStatusAssignTo( params ).then( data => {
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                angular.element( '#warningMessNcAppr' ).modal( 'show' );
+            } else {
+                if ( data.approvalGroup && data.approvalGroup.length > 0 ) {
+                    this.nextStatusAssignee = data.approvalGroup;
+                    if ( this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase() ) {
+                        this.ncRecord.ncWhoResp = this.nextStatusAssignee;
+                        this.processToNextStatus();
+                    } else {
+                        params = {
+                            "businessUnit":  this.userData.businessUnit,
+                            "approvalGroup": this.nextStatusAssignee
+                        };
+                        this.dataService.getApprovalData( params )
+                            .then( result => {
+                                if ( result.message ) {
+                                    this.warningMessage = this.vari[0][result.message];
+                                    angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                                } else {
+                                    this.loginIdData = result.loginIdList;
+                                    if ( this.loginIdData && this.loginIdData.length > 0 ) {
+                                        // this.loginIdGridConfig = this.getLoginIdGridConfig();
+                                        this.doProcessToNextStatus = true;
+                                        angular.element( '#loginIdModal' ).modal( 'show' );
+                                    } else {
+                                        this.ncRecord.ncWhoResp = result.approvalGroup;
+                                        this.processToNextStatus();
+                                    }
+                                }
+                            } );
+                    }
+                } else {
+                    this.processToNextStatus();
+                }
+            }
+        } );
+    }
+
+
+    processToNextStatus () {
+        let params = {
+            "ncsn":         localStorage.getItem('moduleSn'),
+            "businessUnit": localStorage.getItem('businessUnit'),
+            "loginId":      localStorage.getItem('loginId'),
+            "ncWhoResp":    localStorage.getItem('responsibleForAppr')
+        };
+        this.ncApprovalsService.processToNextNcStatus( params )
+            .then( data =>{
+                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                    if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
+                        this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
+                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                    } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                    } else {
+                        this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                    }
+                } else {
+                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                        this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
+                        angular.element('#warningMessNcAppr').modal('show');
+                    }
+                    let reqParams = {
+                        "ncnumber":       localStorage.getItem('ncNumber'),
+                        "loginId":        localStorage.getItem('loginId'),
+                        "businessUnit":   localStorage.getItem('businessUnit'),
+                        "ncsn":           localStorage.getItem('moduleSn'),
+                        "siteCode":       localStorage.getItem('siteCode'),
+                        "supplierNumber": localStorage.getItem('supplierNumber'),
+                        "securityGroups": localStorage.getItem('securityGroups')
+                    };
+                    this.ncApprovalsService.getNcRecord( reqParams )
+                        .then( ncData => {
+                            if ( ncData.message ) {
+                                this.warningMessage = ncData.message;
+                                angular.element('#warningMessNcAppr').modal('show');
+                            } else {
+                                this.domain.setNcData( ncData );
+                                this.ncRecord = ncData.ncRecord;
+                                this.updateWithNcRecord(this.ncRecord);
+                                // this.eraseRedBorders();
+                                // Based on NC status change the state
+                                this.changeState();
+                            }
+                        } );
+                }
+            } );
+    }
+
+    changeState () {
+        // this.clearSelectedLetterAndLine();
+        if ( this.ncRecord.ncStatus == 'WA' ) {
+            //super.navigateToPage( 'ncapprovals' );
+             this.$state.go('app.nonconformance.ncapprovals');
+        } else if ( this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS') {
+            //super.navigateToPage( 'ncclosure' );
+             this.$state.go('app.nonconformance.ncclosure');
+        } else if ( this.ncRecord.ncStatus == 'WCA' ) {
+            //super.navigateToPage( 'nccausecorrectiveaction' );
+            this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        }
+    }
     dmUpdateAppr() {
         let params = {
             "dmApprPk":       localStorage.getItem('dmApprPk'),
