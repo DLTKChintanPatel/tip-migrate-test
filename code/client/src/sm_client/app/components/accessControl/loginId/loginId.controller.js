@@ -1,4 +1,4 @@
-// LINT_TAG 50F6BED6E367287D90CD7B86ACE00D8CBE41F3A48A58FF6E4B539C47C85B4FEF
+// LINT_TAG A4A3C557864147AE2634D026734113FA15CE0854950362CD55953ED55BAF44F2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -112,6 +112,7 @@ class LoginIdController extends ComponentController {
                     self.loadCurrentBusinessUnitCommentText(self);
                     self.getDigitalSignatureImage(self);
                     self.loadSecurityGroupList();
+                    self.domain.personnelIdLocked = true;
                 }
             });
         }
@@ -239,6 +240,7 @@ class LoginIdController extends ComponentController {
         this.$state.go("app.accesscontrol.loginid.loginiddetails");
         this.domain.isCreatingNew = true;
         this.domain.isEditMode = true;
+        this.domain.personnelIdLocked = false;
     }
 
     createNewBusinessUnit() {
@@ -474,6 +476,7 @@ class LoginIdController extends ComponentController {
                     self.resetEditStatus.call(self);
                     self.isPersonnelIdRecordModified = null;
                     self.createPersonnelRecord = false;
+                    self.domain.personnelIdLocked = true;
                     self.domain.preserveLoginIdAssociationGridData = angular.copy(self.domain.loginIdAssociationGridData);
                 }
             });
@@ -705,8 +708,10 @@ class LoginIdController extends ComponentController {
     }
 
     triggerDisablePersonnelId() {
-        if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.loginid) {
-            this.domain.disablePersonnelId = this.isNullOrEmpty(this.domain.currentSelectedLoginIdDetail.personnelId) ? false : true;
+        if (this.domain.isCreatingNew) {
+            this.domain.disablePersonnelId = this.domain.personnelIdLocked || this.userData.businessUnitObj.activateTmPm != 'T';
+        } else if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.loginid) {
+            this.domain.disablePersonnelId = this.isNullOrEmpty(this.domain.currentSelectedLoginIdDetail.personnelId) ? this.userData.businessUnitObj.activateTmPm != 'T' : true;
         } else {
             this.domain.disablePersonnelId = true;
         }
@@ -889,9 +894,11 @@ class LoginIdController extends ComponentController {
         this.domain.currentSelectedLoginIdDetail.email = this.personnelIdRecord.email ? this.personnelIdRecord.email : this.domain.currentSelectedLoginIdDetail.email;
         this.domain.currentSelectedLoginIdDetail.inspStampId = this.personnelIdRecord.inspStampId ? this.personnelIdRecord.inspStampId : this.domain.currentSelectedLoginIdDetail.inspStampId;
         this.domain.currentBusinessUnitDetail.deptNum = this.personnelIdRecord.deptNum ? this.personnelIdRecord.deptNum : this.domain.currentBusinessUnitDetail.deptNum;
-        this.domain.currentBusinessUnitDataModified = this.personnelIdRecord.deptNum ? true : false;
+        this.domain.currentBusinessUnitDetail.workShift = this.personnelIdRecord.workShift ? this.personnelIdRecord.workShift : this.domain.currentBusinessUnitDetail.workShift;
+        this.domain.currentBusinessUnitDataModified = this.personnelIdRecord.deptNum || this.personnelIdRecord.workShift ? true : false;
         this.isPersonnelIdRecordModified = true;
         this.createPersonnelRecord = false;
+        this.domain.personnelIdLocked = true;
         this.triggerDisablePersonnelId();
     }
 
