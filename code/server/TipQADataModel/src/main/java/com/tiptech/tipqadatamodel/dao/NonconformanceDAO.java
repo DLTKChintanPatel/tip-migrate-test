@@ -1,4 +1,4 @@
-// LINT_TAG 3EF56DCA6105B8797CF248E0C73FFB16A4D3148B077F7E452274EA3614C13A37
+// LINT_TAG 6DEF8FE6409BB267D26264BCA74E5B6CA288320793195C2854A70420DB2487D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5933,9 +5933,15 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("	AND (nct.ACTIVATE_NCA = 'F' OR non.NC_STATUS <> 'WCA') \n");
 
         if ("SFE".equals(moduleType)) {
-            sql.append("	AND non.OPERATION_CODE = :operationCode \n");
-            sql.append("	AND non.STEP_ORDER = :stepOrder \n");
-            sql.append("	AND non.STEP_ORDER_SUB = :stepOrderSub \n");
+            sql.append("    AND ( \n");
+            sql.append("	      (non.OPERATION_CODE = :operationCode \n");
+            sql.append("	      AND non.STEP_ORDER = :stepOrder \n");
+            sql.append("	      AND non.STEP_ORDER_SUB = :stepOrderSub) \n");
+            sql.append("         OR \n");
+            sql.append("	      (non.HOLD_OPERATION_CODE = :operationCode \n");
+            sql.append("	      AND non.HOLD_STEP_ORDER <= :stepOrder \n");
+            sql.append("	      AND non.HOLD_STEP_ORDER_SUB <= :stepOrderSub) \n");
+            sql.append("        ) \n");
         }
         if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
             sql.append("	AND non.NC_STATUS NOT IN :ncStatusList \n");
