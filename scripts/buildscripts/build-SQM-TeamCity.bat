@@ -8,13 +8,14 @@ call mvn install:install-file -Dfile=.\TipQAServices\lib\com\habarisoft\ScroogeX
 del .\TipQAWeb\src\main\webapp\WEB-INF\web.xml
 copy /B .\TipQAWeb\src\main\webapp\WEB-INF\web.xml.prod .\TipQAWeb\src\main\webapp\WEB-INF\web.xml
 
-IF "%~1" == ""  (call :Hashes %date%%time% %date%%time%) else (call :Hashes %~1 %~2)
+IF "%~1" == ""  (call :Hashes %date%%time% %date%%time% "Custom") else (call :Hashes %~1 %~2 %~3)
 goto :EOF
 
 :Hashes
 set serverHash=%~1
 set clientHash=%~2
-call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DexcludedFolders="asset/**, handheldasset/**"
+set teamcityBuildNum=%~3
+call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DteamcityBuildNum=%teamcityBuildNum% -DexcludedFolders="asset/**, handheldasset/**"
 
 cd TipQAWeb
 

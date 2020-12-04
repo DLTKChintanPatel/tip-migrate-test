@@ -28,6 +28,7 @@ public class VersionInfoService {
         response.setCreatedBy(info.get("Created-By"));
         response.setBuildJDK(info.get("Build-Jdk"));
         response.setClientGitHash(info.get("ClientGitHash"));
+        response.setCiBuildNumber(info.get("CIBuildNumber"));
         return response;
     }
 }

@@ -179,6 +179,7 @@
                             <TipQA-DB-Compatible-Version>${TipqaDBCompatibleVersion}</TipQA-DB-Compatible-Version>
                             <ServerGitHash>${serverHash}</ServerGitHash>
                             <ClientGitHash>${clientHash}</ClientGitHash>
+                            <CIBuildNumber>${teamcityBuildNum}</CIBuildNumber>
                         </manifestEntries>
                     </archive>
                     <warSourceExcludes>

@@ -13,6 +13,7 @@ public class VersionInfoResponse extends BaseDTO{
     private String createdBy;
     private String buildJDK;
     private String clientGitHash;
+    private String ciBuildNumber;
 
     public String getManifestVersion() {
         return manifestVersion;
@@ -84,5 +85,13 @@ public class VersionInfoResponse extends BaseDTO{
 
     public void setClientGitHash(String clientGitHash) {
         this.clientGitHash = clientGitHash;
+    }
+
+    public String getCiBuildNumber() {
+        return ciBuildNumber;
+    }
+
+    public void setCiBuildNumber(String ciBuildNumber) {
+        this.ciBuildNumber = ciBuildNumber;
     }
 }
