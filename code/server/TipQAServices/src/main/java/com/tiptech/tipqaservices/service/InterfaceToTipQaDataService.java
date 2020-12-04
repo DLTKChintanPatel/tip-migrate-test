@@ -1,4 +1,4 @@
-// LINT_TAG 620C11826B68952F6648784E14DE94935DB0083FAC165D636AF0E6A803EDAB1A
+// LINT_TAG 176320E24ED8E5EC68D255E3CE8FF5DA9871AEEEC23F130195D3013F524EA23F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5524,6 +5524,7 @@ public class InterfaceToTipQaDataService {
                                 isRouteRevisionChanged = true;
 
                             }
+                            String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
                             propertiesToSkip = Stream.concat(Arrays.stream(propertiesToSkip),
                                     Arrays.stream(defaultProperties)).toArray(String[]::new);
                             applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord, new HashMap<>(),
