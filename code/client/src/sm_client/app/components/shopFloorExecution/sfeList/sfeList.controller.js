@@ -1162,10 +1162,10 @@ class SfeListController extends ShopFloorExecutionController {
     }
 
     changeSelectedRow() {
-        let dataGrid;
-
-        dataGrid = getGridInstance(this.domain.current.gridController);
-        dataGrid.selectRows(this.domain.selectedWorkOrderData, false);
+        let dataGrid = getGridInstance(this.domain.current.gridController);
+        if (dataGrid) {
+            dataGrid.selectRows(this.domain.selectedWorkOrderData, false);
+        }
 
         if (this.getQuickQueryEntry() && this.domain.current.gridData.length == 1) {
             this.setQuickQueryEntry(false);
