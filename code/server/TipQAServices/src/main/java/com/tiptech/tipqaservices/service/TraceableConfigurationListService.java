@@ -1,4 +1,4 @@
-// LINT_TAG 4544109CAF3AB757B139F6E678016EE15A056B2786D097A7EBA7DC913797CB0E
+// LINT_TAG F818F8F613D178F8188C5A1BE9B09EAF3176CD546EE449DD1F2DBB0075F5F50C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -168,6 +168,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
@@ -1435,7 +1436,11 @@ public class TraceableConfigurationListService {
                             ncTreeListItem.setNcStatus(nc.getNcStatus());
                             ncTreeListItem.setResp(nc.getNcWhoResp());
                             ncTreeListItem.setParentId(lowerList1.getLlsn() * -1);
-                            ncTreeListItem.setKeyId(Long.valueOf(req.getUlsn()+""+nc.getNcsn()));
+                            //Issue was occurring when tc had same part number with different serial numbers in tree view. Both part/sn combos were in
+                            //same nonconformance so using ULSN/NCSN combo for key id was causing dev extreme to only display it once
+                            //using random number should work unless nc's can have child items in grid. if they can then new logic will be needed.
+                            Random rand = new Random();
+                            ncTreeListItem.setKeyId(rand.nextLong());
                             responseTree.add(ncTreeListItem);
                             TraceableIndenturedChartView ncChildChart = new TraceableIndenturedChartView();
                             ncChildChart.setNcCount(ncList.size());

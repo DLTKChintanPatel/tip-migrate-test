@@ -1,4 +1,4 @@
-// LINT_TAG 2DB628C01AD43AE9E9F34FECB0C9CE660E4BD70D702D2C5BA8B0033AE895AF6D
+// LINT_TAG 550BCA7E0F1442044BE73C196F948A793CFC13FA0B950946FA23800889468A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -303,6 +303,7 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
 
@@ -758,7 +759,7 @@ public class ShopFloorService {
         CustomElementDTO currentElement = customElementsMap.get(elementId);
         //Get duration from JSON object
         long duration = 0;
-        if(!StringHelper.isNullorEmpty(currentElement.getAttributes())){
+        if(!isNullorEmpty(currentElement.getAttributes())){
             String jsonString = currentElement.getAttributes();
             ObjectMapper mapper = new ObjectMapper();
             JsonNode actualObj = mapper.readTree(jsonString);
@@ -863,7 +864,7 @@ public class ShopFloorService {
             List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(specificInstructionToSave.getBusinessUnit());
             
             ManufacturingPlanDTO existingManufacturingPlanDto = null;
-            if (!StringHelper.isNullorEmpty(request.getSnSpecificInstruction().getOperationCode()) && !"N/A".equals(request.getSnSpecificInstruction().getOperationCode())
+            if (!isNullorEmpty(request.getSnSpecificInstruction().getOperationCode()) && !"N/A".equals(request.getSnSpecificInstruction().getOperationCode())
                     && validationService.validateOperation(specificInstructionToSave.getOperationCode(),
                         userInfo.getBusinessUnit(),
                         ValidationType.Validation,
@@ -873,17 +874,17 @@ public class ShopFloorService {
                     response.setMessage("WARNING_ENTER_VALID_OPERATION_CODE");
                     return response;
             }
-            if(StringHelper.isNullorEmpty(request.getSnSpecificInstruction().getOperationCode())) {
+            if(isNullorEmpty(request.getSnSpecificInstruction().getOperationCode())) {
                 response.setMessage("PLEASE_ENTER_AN_OPERATION_CODE_BEFORE_CONTINUING");
                 return response;
             }
-            if (!StringHelper.isNullorEmpty(request.getSnSpecificInstruction().getPartNumber())&& !"N/A".equals(request.getSnSpecificInstruction().getPartNumber())
+            if (!isNullorEmpty(request.getSnSpecificInstruction().getPartNumber())&& !"N/A".equals(request.getSnSpecificInstruction().getPartNumber())
                     && validationService.validatePartNumber(specificInstructionToSave.getPartNumber(),
                         userInfo.getBusinessUnit()).isIsValid() != true) {
                     response.setMessage("INVALID_PART_NUMBER");
                     return response;
             }
-            if (!StringHelper.isNullorEmpty(request.getSnSpecificInstruction().getWorkOrder()) && !"N/A".equals(request.getSnSpecificInstruction().getWorkOrder())
+            if (!isNullorEmpty(request.getSnSpecificInstruction().getWorkOrder()) && !"N/A".equals(request.getSnSpecificInstruction().getWorkOrder())
                     && validationService.validateWorkOrder(specificInstructionToSave.getWorkOrder(),
                         userInfo.getBusinessUnit(), ValidationType.Validation).isIsSuccessful() != true) {
                     response.setMessage("ENTER_VALID_WORK_ORDER");
@@ -930,7 +931,7 @@ public class ShopFloorService {
             } else {
                 SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
                 boolean invlaidRouteCombination = false;
-                if(StringHelper.isNullorEmpty(specificInstructionToSave.getRouteCode())
+                if(isNullorEmpty(specificInstructionToSave.getRouteCode())
                         || specificInstructionToSave.getRouteNumber() == null) {
                     invlaidRouteCombination = true;
                 } else {
@@ -941,7 +942,7 @@ public class ShopFloorService {
                         invlaidRouteCombination = true;
                     }
                 }
-                if(StringHelper.isNullorEmpty(specificInstructionToSave.getRouteCode())
+                if(isNullorEmpty(specificInstructionToSave.getRouteCode())
                         && specificInstructionToSave.getRouteNumber() == null) {
                     if(!isNull(specificInstructionToSave.getPlanNumber()) && !isNull(specificInstructionToSave.getPlanRevision())){
                         GRouteCode routeCode = routeCodeDAO.getRouteCodeByManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getPlanRevision(), businessUnits);
@@ -959,15 +960,15 @@ public class ShopFloorService {
                     response.setMessage("PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING");
                     return response;
                 }
-                if(StringHelper.isNullorEmpty(specificInstructionToSave.getPartRevision())) {
+                if(isNullorEmpty(specificInstructionToSave.getPartRevision())) {
                     specificInstructionToSave.setPartRevision(snSetup.getSubstPartRev());
                 }
 
-                if(StringHelper.isNullorEmpty(specificInstructionToSave.getPartNumber())) {
+                if(isNullorEmpty(specificInstructionToSave.getPartNumber())) {
                     specificInstructionToSave.setPartNumber(snSetup.getSubstPartNumber());
                 }
 
-                if(StringHelper.isNullorEmpty(specificInstructionToSave.getWorkOrder())) {
+                if(isNullorEmpty(specificInstructionToSave.getWorkOrder())) {
                     specificInstructionToSave.setWorkOrder(snSetup.getSubstWorkOrder());
                 }
                 
@@ -1126,7 +1127,7 @@ public class ShopFloorService {
             req.setPartRevision(null);
         }
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(req.getWorkOrder(), buList);
-        if ((!isNull(req.isIsFromSFEInstruction()) && req.isIsFromSFEInstruction()) && (!isNull(gWorkOrders) && !StringHelper.isNullorEmpty(gWorkOrders.getPlanApprovalStatus()) && !"APPROVED".equals(gWorkOrders.getPlanApprovalStatus()))) {
+        if ((!isNull(req.isIsFromSFEInstruction()) && req.isIsFromSFEInstruction()) && (!isNull(gWorkOrders) && !isNullorEmpty(gWorkOrders.getPlanApprovalStatus()) && !"APPROVED".equals(gWorkOrders.getPlanApprovalStatus()))) {
             response.setMessage("WORK_ORDER_NOT_APPROVED");
             return response;
         }
@@ -1174,13 +1175,13 @@ public class ShopFloorService {
         List<SnSpecInstructions> filteredInstructions = new ArrayList<>();
         
         for (SnSpecInstructions temp : instructions) {
-            if (!StringHelper.isNullorEmpty(req.getWorkOrder())
-                    && (!StringHelper.isNullorEmpty(temp.getWorkOrder()))
+            if (!isNullorEmpty(req.getWorkOrder())
+                    && (!isNullorEmpty(temp.getWorkOrder()))
                     && (!req.getWorkOrder().equals(temp.getWorkOrder()))
                     && (!"N/A".equals(temp.getWorkOrder()))) {
                 continue;
-            } else if (!StringHelper.isNullorEmpty(req.getRouteCode())
-                    && (!StringHelper.isNullorEmpty(temp.getRouteCode()))
+            } else if (!isNullorEmpty(req.getRouteCode())
+                    && (!isNullorEmpty(temp.getRouteCode()))
                     && !"N/A".equals(temp.getRouteCode())
                     && (!req.getRouteCode().equals(temp.getRouteCode()))
                     && !temp.getRouteCode().isEmpty()) {
@@ -1246,8 +1247,8 @@ public class ShopFloorService {
                 if(data.getAttatchment() != null){
                     concat.setVisableAttatchment(data.getAttatchment());
                 }
-                if ( !StringHelper.isNullorEmpty(data.getMemoText()) ) {
-                    if(!StringHelper.isNullorEmpty(concat.getMemoText())){
+                if ( !isNullorEmpty(data.getMemoText()) ) {
+                    if(!isNullorEmpty(concat.getMemoText())){
                         String memo = concat.getMemoText();
                         memo = memo + "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>" + data.getMemoText();
                         concat.setMemoText(memo);
@@ -1406,9 +1407,9 @@ public class ShopFloorService {
 
     public SFEClockAPIResponseDTO getViewTimeForAPI (SFEClockAPIRequestDTO req ) throws Exception {
         SFEClockAPIResponseDTO response = new SFEClockAPIResponseDTO();
-        if(StringHelper.isNullorEmpty(req.getWorkOrder()) ) {
+        if(isNullorEmpty(req.getWorkOrder()) ) {
             response.setMessage( "Work Order is Required" );
-        } else if(StringHelper.isNullorEmpty(req.getBusinessUnit()) ) {
+        } else if(isNullorEmpty(req.getBusinessUnit()) ) {
             response.setMessage( "Business Unit is Required" );
         }
         List<SfeClockApiDTO> sfeClockList = sfeClockDAO.getSfeClockApiData(req);
@@ -1690,7 +1691,7 @@ public class ShopFloorService {
             opRev = assignStep.getOpcodeRevision();
             stepOrder = assignStep.getStepOrder();
             stepOrderSub = assignStep.getStepOrderSub();
-        } else if (!StringHelper.isNullorEmpty(assignName)){
+        } else if (!isNullorEmpty(assignName)){
             GOperation operation = operationDAO.getOperation(assignName, buList);
             if (!isNull(operation)) {
                 op = operation.getOperationCode();
@@ -1813,7 +1814,7 @@ public class ShopFloorService {
             if (serialList.size() > 0) {
                 lastDto = serialList.get(serialList.size() - 1);
                 // 41243 - No need to update last Serial Number used of child record
-                if (StringHelper.isNullorEmpty(gItemMaster.getPartFamily()) || gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())){
+                if (isNullorEmpty(gItemMaster.getPartFamily()) || gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())){
                     gItemMaster.setLastSerialNumberUsed(lastDto.getSerialNum());
                     itemDAO.updateItemMaster(gItemMaster);
                 }
@@ -2138,13 +2139,13 @@ public class ShopFloorService {
 
         if (!isNull(gItemMaster)) {
             serialPattern = gItemMaster.getPatternNumber();
-            if (!StringHelper.isNullorEmpty(gItemMaster.getLastSerialNumberUsed())) {
+            if (!isNullorEmpty(gItemMaster.getLastSerialNumberUsed())) {
                 startingSerial = gItemMaster.getLastSerialNumberUsed();
                 removeStarting = true;
-            } else if (!StringHelper.isNullorEmpty(gItemMaster.getStartingSerialNumber())) {
+            } else if (!isNullorEmpty(gItemMaster.getStartingSerialNumber())) {
                 startingSerial = gItemMaster.getStartingSerialNumber();
             }
-            if (StringHelper.isNullorEmpty(serialPattern) || StringHelper.isNullorEmpty(startingSerial)) {
+            if (isNullorEmpty(serialPattern) || isNullorEmpty(startingSerial)) {
                 result.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }
         }
@@ -2602,7 +2603,7 @@ public class ShopFloorService {
             criteria.add( str );
         }
 
-        if(!StringHelper.isNullorEmpty(req.getLotCode())) {
+        if(!isNullorEmpty(req.getLotCode())) {
             str = likeOrEqual("G_WORK_ORDERS.LOT_CODE" , req.getLotCode()) ;
             criteria.add( str );
         }
@@ -3132,7 +3133,7 @@ public class ShopFloorService {
             return;
         }
         String masterBusinessUnit = gBusinessUnit.getParentBu();
-        boolean outboundActivated = (gBusinessUnit.getActivateOutboundMfg().equals("T") && !StringHelper.isNullorEmpty(request.getWorkOrder()));
+        boolean outboundActivated = (gBusinessUnit.getActivateOutboundMfg().equals("T") && !isNullorEmpty(request.getWorkOrder()));
         if (outboundActivated) {
             shopFloorDAO.mrbUpload(request, masterBusinessUnit, serialNums, userInfo.getLoginId(), userDAO.getPersonnelId(userInfo.getLoginId()));
         }
@@ -3197,10 +3198,10 @@ public class ShopFloorService {
         if(!isNull(request.getWorkOrderOperationStep().getOverrideAttachmentGrp())){
             snTransHistRecord.setOverrideAttachmentGrp(request.getWorkOrderOperationStep().getOverrideAttachmentGrp());
         }
-        if(!StringHelper.isNullorEmpty(request.getWorkOrderOperationStep().getOverrideBy())){
+        if(!isNullorEmpty(request.getWorkOrderOperationStep().getOverrideBy())){
             snTransHistRecord.setOverrideBy(request.getWorkOrderOperationStep().getOverrideBy());
         }
-        if(!StringHelper.isNullorEmpty(request.getWorkOrderOperationStep().getOverrideComment())){
+        if(!isNullorEmpty(request.getWorkOrderOperationStep().getOverrideComment())){
             snTransHistRecord.setOverrideMtsn(memoService.saveMemo("G", request.getWorkOrderOperationStep().getBusinessUnit(), request.getWorkOrderOperationStep().getOverrideComment(), 0L));
         }
         snTransHistRecord.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
@@ -4027,7 +4028,7 @@ public class ShopFloorService {
                 } else if ("W".equals(woStep.getOperationStatus())) {
                     GWorkOrderOperationSteps operationStepDb = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(woStep.getGWorkOrderOperStepsPk());
                     BeanUtils.copyProperties(routeStep, operationStepDb, "businessUnit", "skillLevel", "toolNum", "routeRev");
-                    if(StringHelper.isNullorEmpty(operationStepDb.getOperationStatus())){
+                    if(isNullorEmpty(operationStepDb.getOperationStatus())){
                         operationStepDb.setOperationStatus("W"); // Not nullable field
                     }
                     operationStepDb.setWhoModifiedStep(userInfo.getLoginId());
@@ -4093,21 +4094,37 @@ public class ShopFloorService {
                         missingItem.setUlSerialNumber(snUpperLevel.getUlSerialNumber());
                         List<LowerLevelResponseDTO> lowerLevelList = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(), snUpperLevel.getUlsn(), snUpperLevel.getUlRev(), businessUnits, null);
                         for (LowerLevelResponseDTO item : lowerLevelList) {
-                            if (Objects.equals(item.getStepOrder(), request.getOperationStepOrder())) {
+                            if (!Objects.equals("Bulk", item.getLlSupplyType()) &&
+                                    Objects.equals(item.getStepOrder(), request.getOperationStepOrder()) &&
+                                    (isNull(item.getStepOrderSub()) || Objects.equals(item.getStepOrderSub(), request.getOperationStepOrderSub()))) {
                                 missingItem.setLlComponentPartNumber(item.getLlPartNumber());
 
-                                missingItem.setMissingSerialNumber(StringHelper.isNullorEmpty(item.getLlSerialNumber()) && Objects.equals(item.getTraceBySerialNumber(), "T"));
-                                missingItem.setMissingLotCode(StringHelper.isNullorEmpty(item.getLotCode()) && Objects.equals(item.getTraceByLotCode(), "T"));
-                                missingItem.setMissingDateCode(StringHelper.isNullorEmpty(item.getDateCode()) && Objects.equals(item.getTraceByDateCode(), "T"));
-                                missingItem.setMissingHeatCode(StringHelper.isNullorEmpty(item.getHeatCode()) && Objects.equals(item.getTraceByHeatCode(), "T"));
-                                missingItem.setMissingInventoryNumber(StringHelper.isNullorEmpty(item.getInventoryItemNumber()) && Objects.equals(item.getTraceByInventoryItemNumber(), "T"));
+                                missingItem.setMissingSerialNumber(isNullorEmpty(item.getLlSerialNumber()) && Objects.equals(item.getTraceBySerialNumber(), "T"));
+                                missingItem.setMissingLotCode(isNullorEmpty(item.getLotCode()) && Objects.equals(item.getTraceByLotCode(), "T"));
+                                missingItem.setMissingDateCode(isNullorEmpty(item.getDateCode()) && Objects.equals(item.getTraceByDateCode(), "T"));
+                                missingItem.setMissingHeatCode(isNullorEmpty(item.getHeatCode()) && Objects.equals(item.getTraceByHeatCode(), "T"));
+                                missingItem.setMissingInventoryNumber(isNullorEmpty(item.getInventoryItemNumber()) && Objects.equals(item.getTraceByInventoryItemNumber(), "T"));
 
                                 if (missingItem.hasMissingComponent()) {
-                                    missingItemList.add(new SFETraceabilityMissingDTO(missingItem.getUlSerialNumber(),
-                                            missingItem.getLlComponentPartNumber(), missingItem.isMissingSerialNumber(),
-                                            missingItem.isMissingLotCode(), missingItem.isMissingDateCode(),
-                                            missingItem.isMissingHeatCode(), missingItem.isMissingInventoryNumber()
-                                    ));
+                                    boolean found = false;
+                                    for(SFETraceabilityMissingDTO current : missingItemList) {
+                                        if(Objects.equals(missingItem.getUlSerialNumber(), current.getUlSerialNumber()) &&
+                                                Objects.equals(missingItem.getLlComponentPartNumber(), current.getLlComponentPartNumber())) {
+                                            found = true;
+                                            current.setMissingSerialNumber(current.isMissingSerialNumber() || missingItem.isMissingSerialNumber());
+                                            current.setMissingLotCode(current.isMissingLotCode() || missingItem.isMissingLotCode());
+                                            current.setMissingDateCode(current.isMissingDateCode() || missingItem.isMissingDateCode());
+                                            current.setMissingHeatCode(current.isMissingHeatCode() || missingItem.isMissingHeatCode());
+                                            current.setMissingInventoryNumber(current.isMissingInventoryNumber() || missingItem.isMissingInventoryNumber());
+                                        }
+                                    }
+                                    if(!found) {
+                                        missingItemList.add(new SFETraceabilityMissingDTO(missingItem.getUlSerialNumber(),
+                                                missingItem.getLlComponentPartNumber(), missingItem.isMissingSerialNumber(),
+                                                missingItem.isMissingLotCode(), missingItem.isMissingDateCode(),
+                                                missingItem.isMissingHeatCode(), missingItem.isMissingInventoryNumber()
+                                        ));
+                                    }
                                 }
                             }
                         }
@@ -4248,7 +4265,7 @@ public class ShopFloorService {
         
         // get warn minutes from element attributes
         Long warnMinutes = null;
-        if (!StringHelper.isNullorEmpty(currentElement.getAttributes())){
+        if (!isNullorEmpty(currentElement.getAttributes())){
             ObjectMapper mapper = new ObjectMapper();
             List<TimeLapseEventAttributesDTO> rows = mapper.readValue(currentElement.getAttributes(), mapper.getTypeFactory().constructCollectionType(List.class, TimeLapseEventAttributesDTO.class));
             rows.sort((x1, x2) -> {
@@ -4286,7 +4303,7 @@ public class ShopFloorService {
         
         Long maxDuration = null;
         for (TimeLapseOperationDataRowDTO durationRow : timeLapseEventData.getGridRows()) {
-            if (!StringHelper.isNullorEmpty(durationRow.getAttributes())) {
+            if (!isNullorEmpty(durationRow.getAttributes())) {
                 String jsonString = durationRow.getAttributes();
                 ObjectMapper mapper = new ObjectMapper();
                 JsonNode actualObj = mapper.readTree(jsonString);
@@ -4749,7 +4766,7 @@ public class ShopFloorService {
                             request.getBusinessUnit(), operation.getOperationCode(),
                             row.getStepOrder(), row.getSubStepOrder(), isFromWarning);
                     }
-                    if (!StringHelper.isNullorEmpty(row.getOpCollectionBatchNumber())) {
+                    if (!isNullorEmpty(row.getOpCollectionBatchNumber())) {
                         timeLapseOperationData.setCompletionDate(getElementDateValue(request.getWorkOrder(),
                                 request.getBusinessUnit(), operation.getOperationCode(),
                                 row.getStepOrder(), row.getSubStepOrder(), element.getElementId(), row.getOpCollectionBatchNumber()));
@@ -5163,7 +5180,7 @@ public class ShopFloorService {
     public SfeSetWorkingQuantityResponseDTO createSfeBatchWithRemainingQuanitites(SfeSetWorkingQuantityRequestDTO request) throws Exception {
         SfeSetWorkingQuantityResponseDTO response = new SfeSetWorkingQuantityResponseDTO();
         List<SfeWorkOrderGroups> workOrderGroupList = new ArrayList<>();
-        if (!StringHelper.isNullorEmpty(request.getGroupNumber()) && !isNull(request.getBatchCreateInfoList())
+        if (!isNullorEmpty(request.getGroupNumber()) && !isNull(request.getBatchCreateInfoList())
                 && !request.getBatchCreateInfoList().isEmpty()) {
             workOrderGroupList = shopFloorDAO.getGroupListByGroupNumberAndBu(request.getGroupNumber(), request.getBusinessUnit());
             List<SfeWorkOrderGroups> groupsToUpdate = new ArrayList<>();
@@ -5196,7 +5213,7 @@ public class ShopFloorService {
                 SfeBatchRecordsDTO sfeBatchRecordsDTO = new SfeBatchRecordsDTO();
                 sfeBatchRecordsDTO.setBatchReocord(sfeBatchRecord);
 
-                if (!StringHelper.isNullorEmpty(batchCreateInfo.getOpCollectionBatchNumber())) {
+                if (!isNullorEmpty(batchCreateInfo.getOpCollectionBatchNumber())) {
                     OpTimeLapseBatchRel newTimeLapseBatchRel = new OpTimeLapseBatchRel();
                     newTimeLapseBatchRel.setOperationTimeLapseDataPk(batchCreateInfo.getOperationTimeLapseDataPk());
                     newTimeLapseBatchRel.setBatchNumber(batchCreateInfo.getNewBatchNumber());
@@ -5312,7 +5329,7 @@ public class ShopFloorService {
         if (!isNull(request.getGroupList()) && !request.getGroupList().isEmpty()) {
 
             long groupNoteMtsn = request.getGroupList().get(0).getGroupNoteMtsn();
-            if (!StringHelper.isNullorEmpty(request.getGroupNoteText())) {
+            if (!isNullorEmpty(request.getGroupNoteText())) {
                 groupNoteMtsn = memoService.saveMemoHtml("SN", request.getGroupList().get(0).getBusinessUnit(),
                         request.getGroupNoteText(), request.getGroupList().get(0).getGroupNoteMtsn());
             }
