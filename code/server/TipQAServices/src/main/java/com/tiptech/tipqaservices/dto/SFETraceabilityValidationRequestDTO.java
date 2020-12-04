@@ -1,3 +1,4 @@
+// LINT_TAG 962D268332C2BB2739BA1AC44A726EDBD710E970DEE37DE064274EE240024290
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +17,7 @@ import java.util.List;
 public class SFETraceabilityValidationRequestDTO extends BaseRequestDTO {
     private String workOrder;
     private long operationStepOrder;
+    private long operationStepOrderSub;
     private List<String> serialNumbers;
 
     public List<String> getSerialNumbers() {
@@ -40,5 +42,13 @@ public class SFETraceabilityValidationRequestDTO extends BaseRequestDTO {
 
     public void setOperationStepOrder(long operationStepOrder) {
         this.operationStepOrder = operationStepOrder;
+    }
+
+    public long getOperationStepOrderSub() {
+        return operationStepOrderSub;
+    }
+
+    public void setOperationStepOrderSub(long operationStepOrderSub) {
+        this.operationStepOrderSub = operationStepOrderSub;
     }
 }
