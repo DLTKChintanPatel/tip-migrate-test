@@ -1,4 +1,4 @@
-// LINT_TAG 8AFDFE6CF9D94461FB4AB7F77D2323F4E534643AC63E74F944B5862A9DF83D8C
+// LINT_TAG 5E43007FDE53DD60D0973BBC5342F21DD39A3E739B0DB21403CF781AC33FA5D4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3556,10 +3556,11 @@ class ShopFloorExecutionController extends ComponentController {
         var deferred = $.Deferred();
 
         let params = {
-            "workOrder":          this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
-            "businessUnit":       this.userData.businessUnit,
-            "operationStepOrder": this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : groupManagementInfo.stepOrder,
-            "serialNumbers":      serialNumbers
+            "workOrder":             this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
+            "businessUnit":          this.userData.businessUnit,
+            "operationStepOrder":    this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : groupManagementInfo.stepOrder,
+            "operationStepOrderSub": this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : groupManagementInfo.stepOrderSub,
+            "serialNumbers":         serialNumbers
         };
 
         this.dataService.getTraceabilityValidationResult( params ).then( data => {
