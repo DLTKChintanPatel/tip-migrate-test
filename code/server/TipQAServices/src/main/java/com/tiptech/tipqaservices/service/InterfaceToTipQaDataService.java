@@ -1,4 +1,4 @@
-// LINT_TAG 87310438B9400EBF2D32769139BAB3C87D43724EEC0396C253FFBED2E0D91B11
+// LINT_TAG 20AFB791CEE178D403F48CA6E93003AFE687B970726701DE8D46CEAB0284076F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4686,8 +4686,8 @@ public class InterfaceToTipQaDataService {
                             }
 
                             ///if vendor type is not in SR_VENDOR_TYPE table then insert into SR_VENDOR_TYPE
-                            String vType = gVendor.getVType().trim();
-                            if (!isNull(vType) && !vendorTypeList.contains(vType)) {
+                            String vType = gVendor.getVType();
+                            if (!isNull(vType) && (!vendorTypeList.contains(vType) && !vendorTypeList.contains(vType.trim()))) {
                                 insetSrVendorType(vType, businessUnit);
                                 vendorTypeList.add(vType);
                             }
