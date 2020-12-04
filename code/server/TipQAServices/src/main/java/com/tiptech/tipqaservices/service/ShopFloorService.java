@@ -1,4 +1,4 @@
-// LINT_TAG F55E71B69ADA6747B38F12EAA3E409BF3C861518CCBFEEE94F19728E75571E3B
+// LINT_TAG 2DB628C01AD43AE9E9F34FECB0C9CE660E4BD70D702D2C5BA8B0033AE895AF6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4103,7 +4103,11 @@ public class ShopFloorService {
                                 missingItem.setMissingInventoryNumber(StringHelper.isNullorEmpty(item.getInventoryItemNumber()) && Objects.equals(item.getTraceByInventoryItemNumber(), "T"));
 
                                 if (missingItem.hasMissingComponent()) {
-                                    missingItemList.add(missingItem);
+                                    missingItemList.add(new SFETraceabilityMissingDTO(missingItem.getUlSerialNumber(),
+                                            missingItem.getLlComponentPartNumber(), missingItem.isMissingSerialNumber(),
+                                            missingItem.isMissingLotCode(), missingItem.isMissingDateCode(),
+                                            missingItem.isMissingHeatCode(), missingItem.isMissingInventoryNumber()
+                                    ));
                                 }
                             }
                         }
