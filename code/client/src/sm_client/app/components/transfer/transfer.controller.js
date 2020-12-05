@@ -467,10 +467,7 @@ class TransferController extends ComponentController {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;                    
                         //Process to Next state of NC Approval                          
-                        let self = this;                      
-                        $scope.$on( 'NC_RECORD_PROCESS', function () {
-                            self.process(true);
-                        } );                
+                        this.process(true);
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                       
                     } else {
@@ -497,6 +494,7 @@ class TransferController extends ComponentController {
 
     process (canAutoProcess) {
         if (canAutoProcess) {
+           alert('Changing the status from WA to WCL');
            let approvedList = [];
            let param = {
             "ncsn":         localStorage.getItem('moduleSn'),
