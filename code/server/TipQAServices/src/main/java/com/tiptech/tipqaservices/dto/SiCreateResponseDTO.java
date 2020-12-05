@@ -1,3 +1,4 @@
+// LINT_TAG EBBCF2BEF67E7D3A8BFD00A633D684AE3BFDDC19B86A1830C93767A8BFC513CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -156,6 +157,7 @@ public class SiCreateResponseDTO extends BaseDTO {
     private String mfgCageCode;
     private String usedIn1916Samp;
     private String traceFromHost;
+    private String supplierStatus;
 
     public boolean isIsSuccess() {
         return isSuccess;
@@ -1108,7 +1110,12 @@ public class SiCreateResponseDTO extends BaseDTO {
     public void setTraceFromHost(String traceFromHost) {
         this.traceFromHost = traceFromHost;
     }
-    
-    
-    
+
+    public String getSupplierStatus() {
+        return supplierStatus;
+    }
+
+    public void setSupplierStatus(String supplierStatus) {
+        this.supplierStatus = supplierStatus;
+    }
 }
