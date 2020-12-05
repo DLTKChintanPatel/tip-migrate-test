@@ -1,4 +1,4 @@
-// LINT_TAG D09CAF0CD3B2B933A2712349669C66241B7556EC7A524D13D5FB91678F04D34B
+// LINT_TAG 4AC11BD666A6F86FF4ECEA67544E480AD6AD2E3B3CE5FA3F2C3ECCD20CF47709
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -25,7 +25,8 @@ class SourceInspectionService {
             "manufacturer": params.manufacturer,
             "isSerialized": params.isSerialized,
             "whoResp":      params.whoResp,
-            "releaseNum":   params.releaseNum
+            "releaseNum":   params.releaseNum,
+            "overrideWarn": params.overrideWarn
         };
 
         return this.dataService.setSICreate(request).then(result => result.data);
