@@ -466,8 +466,10 @@ class TransferController extends ComponentController {
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;                    
-                        //Process to Next state of NC Approval                          
-                        this.process(true);
+                        //Process to Next state of NC Approval      
+                        this.$timeout(() => {                    
+                            this.process(true);
+                        }, 600);
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                       
                     } else {
