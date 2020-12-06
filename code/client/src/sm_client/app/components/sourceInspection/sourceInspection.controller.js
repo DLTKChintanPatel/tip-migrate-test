@@ -1,4 +1,4 @@
-// LINT_TAG 4F867DEE1AB42DBF254DEBADBBC968F12060F46AB202F0688B3814D9A0892ED2
+// LINT_TAG 2826F6ED60117FEBA06F09961D26CA4141F463628E7E15B8385C2519F2104A9F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -448,22 +448,46 @@ class SourceInspectionController extends ComponentController {
             "manufacturer": this.siPomfgPartNumber,
             "isSerialized": this.siPartTraceBySerialNumber,
             "whoResp":      this.internalContact,
-            "releaseNum":   this.releaseNum
+            "releaseNum":   this.releaseNum,
+            "overrideWarn": false
         };
         this.siCreated = this.sourceInspectionService.setSICreateData(params)
             .then(data => {
                 $log.info('Received: ', data);
+                let promise;
                 if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element("#warnMess").modal('show');
+                    if (data.message != 'SUPPLIER_STATUS_WARN') {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        promise = this.$q.resolve(data);
+                    } else {
+                        let supplierStatus = data.supplierStatus;
+                        if (supplierStatus == 'A') {
+                            supplierStatus = this.getVariMessage('AUD_APPROVED');
+                        } else if (supplierStatus == 'D') {
+                            supplierStatus = this.getVariMessage('AUD_DISAPPROVED');
+                        } else if (supplierStatus == 'U') {
+                            supplierStatus = this.getVariMessage('AUD_UNAPPROVED');
+                        }
+                        promise = this.messageDialogBoxService.show(this.getVariMessage(data.message).replace('%1%', supplierStatus), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                params.overrideWarn = true;
+                                return this.setSICreateData(params);
+                            } else {
+                                return data;
+                            }
+                        });
+                    }
                 } else {
-                    if (data.isSuccess) {
+                    promise = this.$q.resolve(data);
+                }
+                promise.then(data1 => {
+                    if (data1.isSuccess) {
                         angular.element("#siCreate").modal('hide');
-                        this.domain.setSIRecord(data);
+                        this.domain.setSIRecord(data1);
                         this.clearModelFields();
                         this.identificationOnCreate();
                     }
-                }
+                });
                 $log.info('SI CREATE RESULTS: ', this.successCreate);
             });
     }

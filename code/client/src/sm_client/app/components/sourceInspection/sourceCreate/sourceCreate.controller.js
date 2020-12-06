@@ -1,4 +1,4 @@
-// LINT_TAG 191181FC0B6735A99929A2AAC2097D7746BCE6A0B755B725E5B72D473C16F044
+// LINT_TAG 88D07E83DFD23DFCAC48CA1A46D60317600B13B668E746451BCD05C5B0E2BFE7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -373,21 +373,46 @@ class SourceCreateController extends ComponentController {
             "manufacturer": this.siPomfgPartNumber,
             "isSerialized": this.siPartTraceBySerialNumber,
             "whoResp":      this.internalContact,
-            "releaseNum":   this.releaseNum
+            "releaseNum":   this.releaseNum,
+            "overrideWarn": false
         };
         this.siCreated = this.setSICreateData(params).then(data => {
             $log.info('Received: ', data);
+            let promise;
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.message != 'SUPPLIER_STATUS_WARN') {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    promise = this.$q.resolve(data);
+                } else {
+                    let supplierStatus = data.supplierStatus;
+                    if (supplierStatus == 'A') {
+                        supplierStatus = this.getVariMessage('AUD_APPROVED');
+                    } else if (supplierStatus == 'D') {
+                        supplierStatus = this.getVariMessage('AUD_DISAPPROVED');
+                    } else if (supplierStatus == 'U') {
+                        supplierStatus = this.getVariMessage('AUD_UNAPPROVED');
+                    }
+                    promise = this.messageDialogBoxService.show(this.getVariMessage(data.message).replace('%1%', supplierStatus), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                        if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            params.overrideWarn = true;
+                            return this.setSICreateData(params);
+                        } else {
+                            return data;
+                        }
+                    });
+                }
             } else {
-                if (data.isSuccess) {
+                promise = this.$q.resolve(data);
+            }
+            promise.then(data1 => {
+                if (data1.isSuccess) {
                     angular.element("#siCreate").modal('hide');
                     this.clearModelFields();
                     // this.siRecord = data;
-                    parentScope.siCreateCallback(data);
+                    parentScope.siCreateCallback(data1);
                     // this.identificationOnCreate();
                 }
-            }
+            });
             $log.info('SI CREATE RESULTS: ', this.successCreate);
         });
     }
@@ -409,7 +434,8 @@ class SourceCreateController extends ComponentController {
             "manufacturer": params.manufacturer,
             "isSerialized": params.isSerialized,
             "whoResp":      params.whoResp,
-            "releaseNum":   params.releaseNum
+            "releaseNum":   params.releaseNum,
+            "overrideWarn": params.overrideWarn
         };
 
         return this.dataService.setSICreate(request).then(result => result.data);
