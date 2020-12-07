@@ -1,4 +1,4 @@
-// LINT_TAG E19EDD89A4D3500F4DA088E8BF95D30A714B83FDED198E23C3A0BFF9A497C9CC
+// LINT_TAG 4DADFA2FD0A87AEFB7ACD2B7707167F7750DA2DF0878D087D2E16B7F13BA2A46
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -88,6 +88,7 @@ import com.tiptech.tipqaservices.dto.TcFilterItemResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
 import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TcInventoryUpdateRequestDTO;
@@ -3895,6 +3896,40 @@ public class TraceableConfigurationListService {
         inventory.setRevisedBy(userInfo.getLoginId());
         inventory.setRevision(inventory.getRevision() + 1);
         tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
+        return response;
+    }
+
+    public TcGetResponseDTO getTraceableConfiguration(TcGetLowerRequestDTO requestDTO) throws Exception {
+
+        TcGetResponseDTO response = new TcGetResponseDTO();
+        String busUnit = requestDTO.getBusinessUnit();
+        if(StringUtils.isEmpty(busUnit)) {
+            busUnit = userInfo.getBusinessUnit();
+        }
+        List<String> businessUnits = null;
+        businessUnits = businessUnitService.getBusinessUnitList(busUnit);
+        GBusinessUnit gbu = businessUnitDAO.getGBusinessUnit(busUnit);
+        SnUpperLevelDTO snUpperLevelDto = null;
+
+        if(requestDTO.getPartNumber() != null && requestDTO.getSerialNumber() != null) {
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationBySerialNumberAndPartNumber(requestDTO.getSerialNumber(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), businessUnits);
+        }else if(requestDTO.getInventoryItemNumber() != null && requestDTO.getWorkOrder() != null && requestDTO.getLotCode() != null){
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByInventoryItemNumberWorkOrderANDLotCode(requestDTO.getWorkOrder(), requestDTO.getInventoryItemNumber(),requestDTO.getLotCode(), requestDTO.getBusinessUnit(), businessUnits);
+        }else if(requestDTO.getUlsn() != 0) {
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), requestDTO.getBusinessUnit(), businessUnits);
+        }
+
+        if(snUpperLevelDto == null) {
+            response.setMessage("INVALID_UPPER_LEVEL_CONFIG");
+        } else {
+            if(snUpperLevelDto.getUlConfigMtsn() == null) {
+                snUpperLevelDto.setUlConfigMtsn(0L);
+            }
+            List<LowerLevelResponseDTO> lowerLevelConfiguration = getLowerLevelConfiguration(snUpperLevelDto, businessUnits, gbu);
+            response.setSnUpperLevel(snUpperLevelDto);
+            response.setLowerConfigurationList(lowerLevelConfiguration);
+        }
+
         return response;
     }
 }
