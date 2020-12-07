@@ -1,4 +1,4 @@
-// LINT_TAG 6DEF8FE6409BB267D26264BCA74E5B6CA288320793195C2854A70420DB2487D0
+// LINT_TAG 72D7CC7D95E1F23F6818B4A74E04198BE129EB5CEDCF7459F37C4BAFA313ABF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -734,6 +734,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" AND nnd.ncsn = :NCSN  \n");
         sql.append(" AND nsm.NC_TRANSACT_SN = nsd.NC_TRANSACT_SN  \n");
         sql.append(" AND nsd.NC_LETTER = nnd.NC_LETTER   \n");
+        sql.append(" AND nnd.CUSTOMER_REPORTABLE = 'T' \n");
 
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("NCSN", ncsn);

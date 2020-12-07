@@ -1,4 +1,4 @@
-// LINT_TAG C29FEBE048C35C574863BD205EF4A71FE7E3DCB4EB2D67B68BFCD223C727524E
+// LINT_TAG 9C7902A21C6F8704E18E0BF746F5B55AAD11BBEA102E43DD44AC20B5B1071B92
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -63,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -475,6 +477,8 @@ public class NonconformanceService {
     @Autowired
     private ShopFloorDAO shopFloorDAO;
 
+    @Autowired
+    private GSerialAssignDAO gSerialAssignDAO;
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -7845,11 +7849,19 @@ public class NonconformanceService {
                 return response;
             }
         }
-        // TODO: Do we need to break serial list and query like TWJ-1739
+
+        List<GSerialAssign> allSerials = gSerialAssignDAO.getGSerialAssignRecords(request.getWorkOrder(), request.getBusinessUnit());
+        List<String> allSerialsStrings = allSerials.stream().map(x -> x.getSerialnum()).collect(Collectors.toList());
+
         List<NcWorkflowHoldSerialsDTO> serialList = nonconformanceDAO.getNcWorkFlowHoldSerials(request.getOperationCode(), request.getStepOrder(),
-                request.getStepOrderSub(), request.getSerialList(), Arrays.asList("VD", "CLS"), businessUnitList, request.getModuleType());
+                request.getStepOrderSub(), allSerialsStrings, Arrays.asList("VD", "CLS"), businessUnitList, request.getModuleType());
 
         if (serialList.isEmpty()) {
+            return response;
+        }
+
+        boolean showWarning = serialList.stream().map(x -> x.getSerialNumber()).anyMatch(x -> request.getSerialList().contains(x));
+        if (showWarning == false) {
             return response;
         }
 
@@ -7879,6 +7891,16 @@ public class NonconformanceService {
             }
             filteredSerialList.add(serial);
         }
+
+        for (String serial : allSerialsStrings) {
+            NcWorkflowHoldSerialsDTO dto = filteredSerialList.stream().filter(x -> x.getSerialNumber().equals(serial)).findFirst().orElse(null);
+            if (isNull(dto)) {
+                dto = new NcWorkflowHoldSerialsDTO();
+                dto.setSerialNumber(serial);
+                filteredSerialList.add(dto);
+            }
+        }
+
         response.setSerialList(filteredSerialList);
         return response;
     }

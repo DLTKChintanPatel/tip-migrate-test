@@ -1,10 +1,11 @@
-// LINT_TAG BDFA50F2DBF8AB091EE2CF3666415BE00705A9CA864E46C35B16633CA1B623A6
+// LINT_TAG F6209C8EC71103849FA0E26977732254FF7F63557300ED6919E35FD6C6D521FD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
+import com.tiptech.tipqaservices.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcInventoryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataResponseDTO;
@@ -644,7 +645,7 @@ public class TraceableConfigurationController {
     }
 
     @RequestMapping(value = "/tc/get", method = RequestMethod.PUT)
-    public TcGetResponseDTO traceableConfigurationGet(@RequestBody TcGetRequestDTO request) throws Exception {
+    public TcGetResponseDTO traceableConfigurationGet(@RequestBody TcGetLowerRequestDTO request) throws Exception {
         TcGetResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
