@@ -467,29 +467,27 @@ class TransferController extends ComponentController {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;                    
                         //Process to Next state of NC Approval      
-                        this.$timeout(() => {                    
-                            this.process(true);
-                        }, 600);
+                        this.process(true);                        
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                       
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     }
-                    // window.localStorage.removeItem('moduleSn');
-                    // window.localStorage.removeItem('ncType');
-                    // window.localStorage.removeItem('businessUnit');
-                    // window.localStorage.removeItem('groupId');
-                    // window.localStorage.removeItem('responsibleForAppr');
-                    // window.localStorage.removeItem('ncApprPk');
-                    // window.localStorage.removeItem('asmntOrder');
-                    // window.localStorage.removeItem('revision');
-                    // window.localStorage.removeItem('markNoNaAppr');
-                    // window.localStorage.removeItem('apprGroup');
-                    // window.localStorage.removeItem('ncNumber');
-                    // window.localStorage.removeItem('siteCode');
-                    // window.localStorage.removeItem('supplierNumber');        
-                    // window.localStorage.removeItem('securityGroups');  
+                    window.localStorage.removeItem('moduleSn');
+                    window.localStorage.removeItem('ncType');
+                    window.localStorage.removeItem('businessUnit');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('responsibleForAppr');
+                    window.localStorage.removeItem('ncApprPk');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('revision');
+                    window.localStorage.removeItem('markNoNaAppr');
+                    window.localStorage.removeItem('apprGroup');
+                    window.localStorage.removeItem('ncNumber');
+                    window.localStorage.removeItem('siteCode');
+                    window.localStorage.removeItem('supplierNumber');        
+                    window.localStorage.removeItem('securityGroups');  
                 }
             });
     }
