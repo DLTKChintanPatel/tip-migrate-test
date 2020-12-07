@@ -1,4 +1,4 @@
-// LINT_TAG D6D92F6D834176DA38112920FB6882EADEF7B481EDA36654154A09BF566C379D
+// LINT_TAG A068DEAD90485C74AA31BAF0A1F4958B138D35387B9F444E83C2000A814FFD4F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5144,7 +5144,7 @@ class IpInspectController extends ComponentController {
     checkSerialsForNcHoldStatusWorkflow(ipRec, serialList) {
         let deferred = this.$q.defer();
         if (!serialList || serialList.length == 0) {
-            return deferred.resolve();
+            return this.$q.resolve([]);
         }
         let params = {
             "workOrder":     ipRec.workOrder,

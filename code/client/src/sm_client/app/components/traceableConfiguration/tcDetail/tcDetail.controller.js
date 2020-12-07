@@ -1,4 +1,4 @@
-// LINT_TAG D6EE89E5A329C441BB6330C619FA2FB12161E1F3B7F2E8859F9887BD4F0535B9
+// LINT_TAG D7E22F12A3B97F80ABA9205040B0217C12093CF6D83592F0F88C26561FB6BB2D
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1466,9 +1466,13 @@ class TcDetailController extends TraceableConfigurationController {
             let row = rows[0];
 
             let params = {
-                "serialNumber": row.llSerialNumber,
-                "partNumber":   row.llPartNumber,
-                "businessUnit": this.userData.businessUnit
+                "serialNumber":        row.llSerialNumber,
+                "partNumber":          row.llPartNumber,
+                "traceBySerialNumber": row.traceBySerialNumber,
+                "inventoryItemNumber": row.inventoryItemNumber,
+                "workOrder":           row.workOrder,
+                "lotCode":             row.lotCode,
+                "businessUnit":        this.userData.businessUnit
             };
             let self = this;
             this.getTcDetailData( params ).then( message => {
