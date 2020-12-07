@@ -1,4 +1,4 @@
-// LINT_TAG EAD140D9AEEC9F657B3C51DE619D788594DC7EDD36BDEFC52241C073451DEC1A
+// LINT_TAG 68AD7BA184322A3793810FEDF420A1BF62E322A412716F771456835E56A85102
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -171,16 +171,16 @@ class IpInspectIdentController extends IpInspectController {
     getData () {
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
             var self = this;
-            if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk) {
-                self.loadUILayout(self);
-            } else {
-                this.getInspectionData().then(data => {
-                    $log.info("getData: ", data);
-                    this.checkNcWorkFlowValidation().then(() => {
-                        self.loadUILayout(self);
-                    });
+            // if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk) {
+            //     self.loadUILayout(self);
+            // } else {
+            this.getInspectionData().then(data => {
+                $log.info("getData: ", data);
+                this.checkNcWorkFlowValidation().then(() => {
+                    self.loadUILayout(self);
                 });
-            }
+            });
+            // }
         } else {
             this.domain.inspectDetails = {};
             this.domain.inspectDetails.ipRec = {};
