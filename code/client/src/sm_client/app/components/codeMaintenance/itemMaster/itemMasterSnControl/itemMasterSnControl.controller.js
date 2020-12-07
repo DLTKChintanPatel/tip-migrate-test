@@ -186,7 +186,7 @@ class ItemMasterSnControl extends ItemMasterController {
                 setTimeout( function () {
                     $("#snPattern").focus();
                 }, 300 );
-            } else if (arg.includes("PATTERN_FIRST_SN") || arg.includes("START_SN") || arg == "ENTER_VALID_SERIAL_NUMBER") {
+            } else if (arg.includes("PATTERN_FIRST_SN") || arg.includes("START_SN") || arg == "ENTER_VALID_SERIAL_NUMBER" || arg == "ENTER_VALID_STARTING_SERIAL_NUMBER") {
                 setTimeout( function () {
                     $("#startSn").focus();
                 }, 300 );
