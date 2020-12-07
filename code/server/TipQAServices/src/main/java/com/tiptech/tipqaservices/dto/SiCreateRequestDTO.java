@@ -1,4 +1,4 @@
-// LINT_TAG 30394522EB2A931262A92EC972712B86C44D2DF01115BA53B4CF54F30D974C33
+// LINT_TAG 16CB2F0B7E11F552A717D8C08E331AA5391B5176B390C78F777359BA4CCE71E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ public class SiCreateRequestDTO {
     private String whoResp;
     private String manufacturer;
     private Long releaseNum;
+    private boolean overrideWarn;
 
     public String getManufacturer() {
         return manufacturer;
@@ -151,7 +152,15 @@ public class SiCreateRequestDTO {
     public void setReleaseNum(Long releaseNum) {
         this.releaseNum = releaseNum;
     }
-    
+
+    public boolean isOverrideWarn() {
+        return overrideWarn;
+    }
+
+    public void setOverrideWarn(boolean overrideWarn) {
+        this.overrideWarn = overrideWarn;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {
