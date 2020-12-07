@@ -1,4 +1,4 @@
-// LINT_TAG 23E44F2B9A94C165FE5FF767F259B65ACC56CA7171E1A31063CF243F14C63F0C
+// LINT_TAG 4D006887EE383CBF966819FE68DA96202A6F1E004AE0EE12347448E09CE82305
 'use strict';
 
 class DataSegmentService {
@@ -38,8 +38,10 @@ class DataSegmentService {
             { "id": 'timeLapseEvent', "name": lang.TIME_LAPSE_EVENT },
             { "id": 'spcDataEntry', "name": lang.SPC_DATA_ENTRY },
             { "id": 'customDataCalculation', "name": lang.CUSTOM_DATA_CALCULATION },
-            { "id": 'recordAsset', "name": lang.RECORD_ASSET_NUMBER_FAMILY }
+            { "id": 'recordAsset', "name": lang.RECORD_ASSET_NUMBER_FAMILY },
+            { "id": 'receiverInterface', "name": lang.RECEIVER_INTERFACE }
         ];
+        elementTypes.sort((a, b) => a.name.localeCompare(b.name));
         return elementTypes;
     }
 
