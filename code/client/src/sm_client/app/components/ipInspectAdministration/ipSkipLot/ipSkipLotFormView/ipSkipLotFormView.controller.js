@@ -1,4 +1,4 @@
-// LINT_TAG C3AC436A253F5B3591EE3BD32E58C5337D152F37554341D3DE130B93FBBEF173
+// LINT_TAG 8E8781AF6EDA97720776EA4D8548007149021E330C8CC9AE56F8D5AFA4A094ED
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -156,6 +156,9 @@ class IpSkipLotFormViewController extends IpSkipLotController {
         if (rowData && rowData[0].partNumber) {
             this.clearPartGroup();
             this.record.partNumber = rowData[0].partNumber;
+            if (this.domain.ipGlobalSetup.ignorePartRev !== "T") {
+                this.record.partRevision = rowData[0].partRevision;
+            }
         }
     }
 
@@ -270,6 +273,23 @@ class IpSkipLotFormViewController extends IpSkipLotController {
 
     disableAuditTrail() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord) || !this.domain.currentSelectedRecord.ipSkipLotPk;
+    }
+
+    populatePartRevision() {
+        if (this.domain.ipGlobalSetup.ignorePartRev !== "T" && !this.isNullOrEmpty(this.record.partNumber)) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "partNumber":   this.record.partNumber.toUpperCase()
+            };
+            this.dataService.getItemMaster(params).then(data => {
+                $log.info('partValidateAndData: ', data);
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.record.partRevision = data.data.itemMaster.partRevision;
+                }
+            });
+        }
     }
 }
 

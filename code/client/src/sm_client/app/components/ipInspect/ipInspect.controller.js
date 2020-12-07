@@ -1,4 +1,4 @@
-// LINT_TAG 46A226678F9E8B551DD0527579A7F0D57DFC48274E715A22D91877953C80C753
+// LINT_TAG D6D92F6D834176DA38112920FB6882EADEF7B481EDA36654154A09BF566C379D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1645,7 +1645,7 @@ class IpInspectController extends ComponentController {
     }
 
     // Actually create a new IP record
-    continueSaveNewIpRecord (isSkipDone) {
+    continueSaveNewIpRecord () {
         var self = this;
         let processCodeList = [];
         for ( let i = 0;i < this.inspectionProcessCodeGridData.length; i++ ) {
@@ -1658,7 +1658,7 @@ class IpInspectController extends ComponentController {
         this.domain.ipDto.isInitiating = this.isInitiating;
         this.saveFunc = this.saveNewIpRecord;
         if ( this.localCreateValidate() ) {
-            if (isSkipDone) {
+            if (this.domain.isSkipDone) {
                 this.createIpRecord( this.domain.ipDto ).then( data =>{
                     $log.info( "saveNewIpRecord: ", data );
                     if ( data.message ) {
@@ -1698,6 +1698,7 @@ class IpInspectController extends ComponentController {
                         this.domain.ipDto.userAcceptedWarnings = [];
                         angular.element( "#ipCreateModal" ).modal( "hide" );
                         if (data.ipRec) {
+                            this.domain.isSkipDone = false;
                             this.saveCustomElementsData(data.ipRec.ipsn).then(() => {
                                 let idx = -1;
                                 if (this.domain.ipDto.isInitiating) {
@@ -5123,7 +5124,8 @@ class IpInspectController extends ComponentController {
                     this.ipSkipLotRecord = data.ipSkipLotRecord;
                     angular.element('#ipSkipLotModal').modal('show');
                 } else {
-                    this.continueSaveNewIpRecord(true);
+                    this.domain.isSkipDone = true;
+                    this.continueSaveNewIpRecord();
                 }
             }
         });
@@ -5131,11 +5133,19 @@ class IpInspectController extends ComponentController {
 
     skipLotModalSkipClicked() {
         this.domain.ipDto.ipSkipLotRecord = this.ipSkipLotRecord;
-        this.continueSaveNewIpRecord(true);
+        this.skipLotModalContinueClicked();
+    }
+
+    skipLotModalContinueClicked() {
+        this.domain.isSkipDone = true;
+        this.continueSaveNewIpRecord();
     }
 
     checkSerialsForNcHoldStatusWorkflow(ipRec, serialList) {
         let deferred = this.$q.defer();
+        if (!serialList || serialList.length == 0) {
+            return deferred.resolve();
+        }
         let params = {
             "workOrder":     ipRec.workOrder,
             "operationCode": ipRec.operationCode,

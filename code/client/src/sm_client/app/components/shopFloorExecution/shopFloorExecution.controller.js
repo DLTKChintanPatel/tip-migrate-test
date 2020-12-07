@@ -1,4 +1,4 @@
-// LINT_TAG 5E43007FDE53DD60D0973BBC5342F21DD39A3E739B0DB21403CF781AC33FA5D4
+// LINT_TAG F443DDBBC06695FE364B512E856DDE7FA3DD55EFFB48C58E168FCCF77C053D1C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -379,9 +379,7 @@ class ShopFloorExecutionController extends ComponentController {
                         }
 
                         this.refreshCurrentData(true);
-
                     });
-
                 }
             }
         }
@@ -1336,11 +1334,11 @@ class ShopFloorExecutionController extends ComponentController {
                             }
                             if (fromNotification) {
                                 let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
-                                if(dataGrid) {
+                                if (dataGrid) {
                                     dataGrid.refresh();
                                 }
                                 dataGrid = getGridInstance(this.domain.opGridController);
-                                if(dataGrid) {
+                                if (dataGrid) {
                                     dataGrid.refresh();
                                 }
                             } else {
@@ -8037,7 +8035,8 @@ class ShopFloorExecutionController extends ComponentController {
     startOperationIfNotStarted(groupManagementInfo) {
         let deferred = this.$q.defer();
         let operationStatus = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.operationStatus : groupManagementInfo.operationStatus;
-        if (operationStatus === 'W' || operationStatus === 'A') {
+        let launchExternalType = this.objectIsEmpty(groupManagementInfo) ? lodash.get(this.domain, 'currentOperationInfo.woOperationStepRecord.launchExternalType') : groupManagementInfo.launchExternalType;
+        if ((operationStatus === 'W' || operationStatus === 'A') && launchExternalType !== 'P') {
             if (typeof this.shopFloorExecutionService.startWorkOrderOperation == "function") {
                 this.shopFloorExecutionService.startWorkOrderOperation(this.getWorkOrderStep(groupManagementInfo)).then(data => {
                     if (this.objectIsEmpty(groupManagementInfo)) {
@@ -9219,7 +9218,7 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         let currentStepPk = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord ? this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk : 0 : groupManagementInfo.gworkOrderOperStepsPk;
-        
+
         self.dataService.getTimeLapseWarningData(params).then(data => { //is not a function - Badri
             data = data.data;
             if (data.message) {
