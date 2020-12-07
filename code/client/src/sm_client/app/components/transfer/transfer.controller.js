@@ -73,12 +73,16 @@ class TransferController extends ComponentController {
 
         $scope.$on('tip:logout', (event) => {
             $log.info("transfer tip:logout");
-            this.removeOrAddListeners(false);
+            this.removeOrAddListeners(false);            
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
                 doLogout = true;
             }
-            if (doLogout) {
+            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
+            {
+                this.samlUserLogout();
+            }
+            else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -442,7 +446,7 @@ class TransferController extends ComponentController {
             "ncType":         localStorage.getItem('ncType'),
             "businessUnit":   localStorage.getItem('businessUnit'),
             "groupId":        localStorage.getItem('groupId'),
-            "ncWhoResp":      localStorage.getItem('responsibleForAppr'),
+            "ncWhoResp":      localStorage.getItem('loginId'),
             "approvalStatus": localStorage.getItem("approvalStatus"),
             "ncApprPk":       localStorage.getItem("ncApprPk"),
             "revision":       localStorage.getItem('revision'),
@@ -474,20 +478,10 @@ class TransferController extends ComponentController {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     }
-                    window.localStorage.removeItem('moduleSn');
-                    window.localStorage.removeItem('ncType');
-                    window.localStorage.removeItem('businessUnit');
-                    window.localStorage.removeItem('groupId');
-                    window.localStorage.removeItem('responsibleForAppr');
-                    window.localStorage.removeItem('ncApprPk');
-                    window.localStorage.removeItem('asmntOrder');
-                    window.localStorage.removeItem('revision');
-                    window.localStorage.removeItem('markNoNaAppr');
-                    window.localStorage.removeItem('apprGroup');
-                    window.localStorage.removeItem('ncNumber');
-                    window.localStorage.removeItem('siteCode');
-                    window.localStorage.removeItem('supplierNumber');        
-                    window.localStorage.removeItem('securityGroups');  
+                    this.$timeout(() => {
+                        this.clearLocalStorage();
+                    }, 400);                   
+                    
                 }
             });
     }
@@ -589,7 +583,7 @@ class TransferController extends ComponentController {
             "ncsn":         localStorage.getItem('moduleSn'),
             "businessUnit": localStorage.getItem('businessUnit'),
             "loginId":      localStorage.getItem('loginId'),
-            "ncWhoResp":    localStorage.getItem('responsibleForAppr')
+            "ncWhoResp":    localStorage.getItem('loginId')
         };
         this.ncApprovalsService.processToNextNcStatus( params )
             .then( data =>{
@@ -648,6 +642,23 @@ class TransferController extends ComponentController {
             //super.navigateToPage( 'nccausecorrectiveaction' );
             this.$state.go('app.nonconformance.nccausecorrectiveaction');
         }
+    }
+
+    clearLocalStorage() {
+                    window.localStorage.removeItem('moduleSn');
+                    window.localStorage.removeItem('ncType');
+                    window.localStorage.removeItem('businessUnit');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('responsibleForAppr');
+                    window.localStorage.removeItem('ncApprPk');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('revision');
+                    window.localStorage.removeItem('markNoNaAppr');
+                    window.localStorage.removeItem('apprGroup');
+                    window.localStorage.removeItem('ncNumber');
+                    window.localStorage.removeItem('siteCode');
+                    window.localStorage.removeItem('supplierNumber');        
+                    window.localStorage.removeItem('securityGroups');  
     }
     dmUpdateAppr() {
         let params = {
