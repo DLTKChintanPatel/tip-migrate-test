@@ -73,12 +73,16 @@ class TransferController extends ComponentController {
 
         $scope.$on('tip:logout', (event) => {
             $log.info("transfer tip:logout");
-            this.removeOrAddListeners(false);
+            this.removeOrAddListeners(false);            
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
                 doLogout = true;
             }
-            if (doLogout) {
+            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
+            {
+                this.samlUserLogout();
+            }
+            else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -442,7 +446,7 @@ class TransferController extends ComponentController {
             "ncType":         localStorage.getItem('ncType'),
             "businessUnit":   localStorage.getItem('businessUnit'),
             "groupId":        localStorage.getItem('groupId'),
-            "ncWhoResp":      localStorage.getItem('responsibleForAppr'),
+            "ncWhoResp":      localStorage.getItem('loginId'),
             "approvalStatus": localStorage.getItem("approvalStatus"),
             "ncApprPk":       localStorage.getItem("ncApprPk"),
             "revision":       localStorage.getItem('revision'),
@@ -579,7 +583,7 @@ class TransferController extends ComponentController {
             "ncsn":         localStorage.getItem('moduleSn'),
             "businessUnit": localStorage.getItem('businessUnit'),
             "loginId":      localStorage.getItem('loginId'),
-            "ncWhoResp":    localStorage.getItem('responsibleForAppr')
+            "ncWhoResp":    localStorage.getItem('loginId')
         };
         this.ncApprovalsService.processToNextNcStatus( params )
             .then( data =>{

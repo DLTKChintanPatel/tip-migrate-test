@@ -451,6 +451,12 @@ class ComponentController {
         this.springlogout();
     }
 
+    samlUserLogout() {
+        $log.info("Saml Logout");              
+        window.localStorage.clear();
+        window.location.replace("../saml/login");      
+    }
+
     cleanup(eventType) {
         $log.info("Component CleanUp");
         switch (eventType) {
