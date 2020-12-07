@@ -1,4 +1,4 @@
-// LINT_TAG 253810071CEE983A1434F9D1EE642BAA59FEA85E92104E408E2F413394CC4EDA
+// LINT_TAG CC7D8A6F2784BD548724F5D400F5B63FF77CDAE1B0E30A878E46D3F78AC3A581
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2295,49 +2295,24 @@ public class CustomDataCaptureService {
         return null;
     }
     
-    public CustomElementDeleteReactivateResponseDTO deleteCustomElement(CustomElementDeleteReactivateRequestDTO request) throws Exception{
+    public CustomElementDeleteReactivateResponseDTO deleteCustomElement(CustomElementDeleteReactivateRequestDTO request) throws SQLException{
         CustomElementDeleteReactivateResponseDTO response = new CustomElementDeleteReactivateResponseDTO();
         GUiElements uiElement = customElementDao.getUiElementByPk(request.getGUiElementsPk());
         if(uiElement == null){
             response.setMessage("ELEMENT_NOT_FOUND");
-        } else{
+        }else{
             boolean success = deleteOrReactivateCustomElement(uiElement, "I", request.getLoginId());
             response.setSuccess(success);
         }
         return response;
     }
 
-
-    public boolean isReceiverDataSegmentEligibleForReactivation(GUiElements uiElement) throws Exception {
-        FindCustomElementsRequestDTO requestDTO = new FindCustomElementsRequestDTO();
-        requestDTO.setRStatus("A");
-        requestDTO.setBusinessUnit(uiElement.getBusinessUnit());
-        requestDTO.setElementType(uiElement.getElementType());
-        requestDTO.setAppliesToRI("T");
-        FindCustomElementsResponseDTO customDataResponse = findCutomElements(requestDTO);
-        ObjectMapper objectMapper = new ObjectMapper();
-        Clob clob = uiElement.getAttributes();
-        String uiElementAttributesString = clob.getSubString(1, (int) clob.length());
-        JsonNode uiElementAttributes = objectMapper.readTree(uiElementAttributesString);
-        String uiElementReceiverField = uiElementAttributes.get("receiverInterfaceField").asText();
-        for( CustomElementDTO customElement : customDataResponse.getCustomElements()) {
-            JsonNode attributes = objectMapper.readTree(customElement.getAttributes());
-            if(uiElementReceiverField.equals(attributes.get("receiverInterfaceField").asText())) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Transactional
     public CustomElementDeleteReactivateResponseDTO reactivateCustomElement(CustomElementDeleteReactivateRequestDTO request) throws Exception{
         CustomElementDeleteReactivateResponseDTO response = new CustomElementDeleteReactivateResponseDTO();
         GUiElements uiElement = customElementDao.getUiElementByPk(request.getGUiElementsPk());
         if(uiElement == null){
             response.setMessage("ELEMENT_NOT_FOUND");
-        }  else if("receiverInterface".equals(uiElement.getElementType()) && !isReceiverDataSegmentEligibleForReactivation(uiElement)) {
-            response.setMessage("DATA_SEGMENT_REACTIVATION_NOT_ALLOWED");
-        } else{
+        }else{
             boolean success = deleteOrReactivateCustomElement(uiElement, "A", request.getLoginId());
             response.setSuccess(success);
         }

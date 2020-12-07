@@ -163,21 +163,6 @@
         <property name="taskId" type="java.lang.Long">
             <column name="TASK_ID" precision="10" scale="0"/>
         </property>
-        <property name="custom1" type="string">
-            <column name="CUSTOM1" length="50">
-                <comment> Custom data segment field</comment>
-            </column>
-        </property>
-        <property name="custom2" type="string">
-            <column name="CUSTOM2" length="50">
-                <comment> Custom data segment field</comment>
-            </column>
-        </property>
-        <property name="custom3" type="string">
-            <column name="CUSTOM3" length="50">
-                <comment> Custom data segment field</comment>
-            </column>
-        </property>
     </class>
 
   <database-object>

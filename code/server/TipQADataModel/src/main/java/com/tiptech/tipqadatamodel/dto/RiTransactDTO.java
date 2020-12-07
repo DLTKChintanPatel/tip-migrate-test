@@ -1,4 +1,4 @@
-// LINT_TAG 32E2D6BA47D60AB7B1635E13614B29E6F2B6459D260BB178B7E8073A5D5FA3D1
+// LINT_TAG BE3FDBF5832E992237E2F80B01AB6161AB6D003C5DF8869A4790C2F5AFC1E430
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -61,11 +61,6 @@ public class RiTransactDTO {
     private String configCreated;
     private String ncnumber;
     private String ncStatus;
-
-    //custom data segment fields
-    private String custom1;
-    private String custom2;
-    private String custom3;
 
     public RiTransactDTO() {
     }
@@ -388,30 +383,6 @@ public class RiTransactDTO {
 
     public void setNcStatus(String ncStatus) {
         this.ncStatus = ncStatus;
-    }
-
-    public String getCustom1() {
-        return custom1;
-    }
-
-    public void setCustom1(String custom1) {
-        this.custom1 = custom1;
-    }
-
-    public String getCustom2() {
-        return custom2;
-    }
-
-    public void setCustom2(String custom2) {
-        this.custom2 = custom2;
-    }
-
-    public String getCustom3() {
-        return custom3;
-    }
-
-    public void setCustom3(String custom3) {
-        this.custom3 = custom3;
     }
 
     @Override

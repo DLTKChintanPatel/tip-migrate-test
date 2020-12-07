@@ -1116,36 +1116,6 @@
       <property name="reqApprPriorComplete" type="string">
           <column length="1" name="REQ_APPR_PRIOR_COMPLETE"/>
       </property>
-      <property name="custom1Label" type="string">
-          <column name="CUSTOM1_LABEL" length="50" default="'CUSTOM 1'">
-              <comment>Receiver interface data segment custom 1 field label</comment>
-          </column>
-      </property>
-      <property name="custom2Label" type="string">
-          <column name="CUSTOM2_LABEL" length="50" default="'CUSTOM 2'">
-              <comment>Receiver interface data segment custom 2 field label</comment>
-          </column>
-      </property>
-      <property name="custom3Label" type="string">
-          <column name="CUSTOM3_LABEL" length="50" default="'CUSTOM 3'">
-              <comment>Receiver interface data segment custom 3 field label</comment>
-          </column>
-      </property>
-      <property name="custom1Lock" type="string">
-          <column name="CUSTOM1_LOCK" length="1">
-              <comment>Receiver interface data segment custom 1 field's lock variable. If true Custom 1 field will be readonly in traceable grid</comment>
-          </column>
-      </property>
-      <property name="custom2Lock" type="string">
-          <column name="CUSTOM2_LOCK" length="1" >
-              <comment>Receiver interface data segment custom 2 field's lock variable. If true Custom 2 field will be readonly in traceable grid</comment>
-          </column>
-      </property>
-      <property name="custom3Lock" type="string">
-          <column name="CUSTOM3_LOCK" length="1">
-              <comment>Receiver interface data segment custom 3 field's lock variable. If true Custom 3 field will be readonly in traceable grid</comment>
-          </column>
-      </property>
   </class>
 
   <database-object>

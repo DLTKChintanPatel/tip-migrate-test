@@ -163,21 +163,6 @@
     <property name="inventoryItemNumber" type="string">
       <column name="INVENTORY_ITEM_NUMBER" length="60"/>
     </property>
-    <property name="custom1" type="string">
-      <column name="CUSTOM1" length="50">
-        <comment> Custom data segment field</comment>
-      </column>
-    </property>
-    <property name="custom2" type="string">
-      <column name="CUSTOM2" length="50">
-        <comment> Custom data segment field</comment>
-      </column>
-    </property>
-    <property name="custom3" type="string">
-      <column name="CUSTOM3" length="50">
-        <comment> Custom data segment field</comment>
-      </column>
-    </property>
   </class>
 
   <database-object>
