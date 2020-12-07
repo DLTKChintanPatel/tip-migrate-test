@@ -98,6 +98,7 @@
 
     <!-- Handler for successful logout -->
     <bean id="successLogoutHandler" class="com.tiptech.tipqaweb.security.RestLogoutHandler">
+        <property name="defaultTargetUrl" value="/saml/login"/>
     </bean>
 
     <!-- Logger for SAML messages and events -->
