@@ -4669,33 +4669,37 @@ public class InterfaceToTipQaDataService {
                                 logger.error(ex);
                             }
 
-                            if (saveResult && newRecord && "F".equals(ASBSC)) {
+                            try {
+                                if (saveResult && newRecord && "F".equals(ASBSC)) {
 
-                                GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit,
-                                        stgVendor.getVNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(),
-                                        false);
-                                if (gVendorSites.getGVendorSitesPk() == 0) {
-                                    gVendorSites = getDefaultVendorSite(
-                                            EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
-                                    gVendorSites.setBusinessUnit(businessUnit);
-                                    gVendorSites.setVNumber(stgVendor.getVNumber());
-                                    gVendorSitesDAO.saveOrUpdateGVendorSites(gVendorSites);
+                                    GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit,
+                                            stgVendor.getVNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(),
+                                            false);
+                                    if (gVendorSites.getGVendorSitesPk() == 0) {
+                                        gVendorSites = getDefaultVendorSite(
+                                                EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
+                                        gVendorSites.setBusinessUnit(businessUnit);
+                                        gVendorSites.setVNumber(stgVendor.getVNumber());
+                                        gVendorSitesDAO.saveOrUpdateGVendorSites(gVendorSites);
+                                    }
+                                    updateChildVendorsSites(businessUnit, gVendor.getVNumber(),
+                                            EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), gVendor.getSrCategory());
                                 }
-                                updateChildVendorsSites(businessUnit, gVendor.getVNumber(),
-                                        EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), gVendor.getSrCategory());
+
+                                ///if vendor type is not in SR_VENDOR_TYPE table then insert into SR_VENDOR_TYPE
+                                String vType = gVendor.getVType();
+                            	if (!isNull(vType) && (!vendorTypeList.contains(vType) && !vendorTypeList.contains(vType.trim()))) {
+                                    insetSrVendorType(vType, businessUnit);
+                                    vendorTypeList.add(vType);
+                                }
+
+                                stgVendor.setrStatus(saveResult ? "C" : "E");
+                                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgVendor);
+                                stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
+                            } catch (Exception ex) {
+                                errorMessage = ex.getMessage();
+                                logger.error(ex);
                             }
-
-                            ///if vendor type is not in SR_VENDOR_TYPE table then insert into SR_VENDOR_TYPE
-                            String vType = gVendor.getVType();
-                            if (!isNull(vType) && (!vendorTypeList.contains(vType) && !vendorTypeList.contains(vType.trim()))) {
-                                insetSrVendorType(vType, businessUnit);
-                                vendorTypeList.add(vType);
-                            }
-
-                            stgVendor.setrStatus(saveResult ? "C" : "E");
-                            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgVendor);
-                            stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
-
                     }
                 } catch (Exception e) {
                     String stackTrace = AgentUtil.getStackTraceMessage(e);
@@ -4795,23 +4799,27 @@ public class InterfaceToTipQaDataService {
                                 logger.error(ex);
                             }
 
-                            stgSites.setrStatus(saveResult ? "C" : "E");
-                            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSites);
-                            stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
+                            try {
+                                stgSites.setrStatus(saveResult ? "C" : "E");
+                                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSites);
+                                stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
 
-                            List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(
-                                    stgSites.getvNumber(), stgSites.getBusinessUnit());
-                            for (GVendor gVendorByParentNumber : gVendorsByParentNumbers) {
-                                if (!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
-                                    String siteCode = "T".equals(
-                                            ASBSC) ? stgSites.getSiteCode() :
-                                             EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
-                                    updateSrStateChange(stgSites, newRecord, siteCode);
-                                    updateHostVendorStatus(gVendorByParentNumber, siteCode,
-                                            gBusinessUnit.getParentBu());
+                                List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(
+                                        stgSites.getvNumber(), stgSites.getBusinessUnit());
+                                for (GVendor gVendorByParentNumber : gVendorsByParentNumbers) {
+                                    if (!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
+                                        String siteCode = "T".equals(
+                                                ASBSC) ? stgSites.getSiteCode() :
+                                                EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
+                                        updateSrStateChange(stgSites, newRecord, siteCode);
+                                        updateHostVendorStatus(gVendorByParentNumber, siteCode,
+                                                gBusinessUnit.getParentBu());
+                                    }
                                 }
+                            } catch (Exception ex) {
+                                errorMessage = ex.getMessage();
+                                logger.error(ex);
                             }
-
                     }
                 } catch (Exception ex) {
                     logger.error("InterfaceToTipQaDAO.processAgentVendor Exception: [3348]", ex);

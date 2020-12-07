@@ -1,4 +1,4 @@
-// LINT_TAG 3E396B621E712D1E88E392171DD7C4F6952A0A9C543FB5BB3A3ECEE24E6A8ECC
+// LINT_TAG A41266D23F7DA56927393D8B621453699B059DC414687A54CB7A8EFA04344953
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +7,12 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineItemClauseDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
@@ -57,6 +57,9 @@ import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordListDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SourceInspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
@@ -64,19 +67,47 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
+import com.tiptech.tipqaservices.dto.DefectCodeDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignSiRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignSiResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowResponseDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginResponseDTO;
 import com.tiptech.tipqaservices.dto.SiCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.SiIdentificationRequestDTO;
+import com.tiptech.tipqaservices.dto.SiIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.SiInitiateRequestDTO;
 import com.tiptech.tipqaservices.dto.SiInitiateResponseDTO;
+import com.tiptech.tipqaservices.dto.SiInspectionSaveCritDTO;
 import com.tiptech.tipqaservices.dto.SiListResponseDTO;
+import com.tiptech.tipqaservices.dto.SiPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsResponseDTO;
+import com.tiptech.tipqaservices.dto.SiSerialDTO;
+import com.tiptech.tipqaservices.dto.SiSerialNumberSaveDTO;
+import com.tiptech.tipqaservices.dto.SiStdLinesRequestDTO;
+import com.tiptech.tipqaservices.dto.SiStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.DTOHelper;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CalculationHelper;
+import com.tiptech.tipqaservices.util.DebugUtility;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+
+import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -86,44 +117,14 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-
-import com.tiptech.tipqaservices.util.ResultAndMessage;
-import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
-import com.tiptech.tipqaservices.util.DebugUtility;
-import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
-import com.tiptech.tipqaservices.dto.DefectCodeDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
-import com.tiptech.tipqadatamodel.dto.RiRecordListDTO;
-import com.tiptech.tipqaservices.dto.ReassignSiRequestDTO;
-import com.tiptech.tipqaservices.dto.ReassignSiResponseDTO;
-import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowResponseDTO;
-import com.tiptech.tipqaservices.dto.SiIdentificationRequestDTO;
-import com.tiptech.tipqaservices.dto.SiIdentificationResponseDTO;
-import com.tiptech.tipqaservices.dto.SiInspectionSaveCritDTO;
-import com.tiptech.tipqaservices.dto.SiPwAdminResponseDTO;
-import com.tiptech.tipqaservices.dto.SiSerialDTO;
-import com.tiptech.tipqaservices.dto.SiSerialNumberSaveDTO;
-import com.tiptech.tipqaservices.dto.SiStdLinesRequestDTO;
-import com.tiptech.tipqaservices.dto.SiStdLinesResponseDTO;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Iterator;
 import java.util.Objects;
+import java.util.Set;
 
 import static java.util.Objects.isNull;
-import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.util.StringUtils;
 
 /**
  *
@@ -334,12 +335,13 @@ public class SourceInspectionService {
         //get RI Setup
         RiSetup siConfig = riSetupDAO.getSiConfig(request.getBusinessUnit());
         //get supplier status
-        boolean notNotify = false;
         String supplierStatus = null;
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        if(!"T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
+            request.setSiteCode("N/A");
+        }
         List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
-        if(status == null || status.isEmpty()){
-            notNotify = false;
-        }else{
+        if(!isNull(status) && !status.isEmpty()){
             SupplierStatusDTO supplierDetail = status.get(0);
             supplierStatus = supplierDetail.getNewStatus();
         }
@@ -347,20 +349,56 @@ public class SourceInspectionService {
         ResultAndMessage resultPair = validationService.validatePart(request.getPartNumber(), request.getBusinessUnit(), ValidationType.Lookup);
         if(resultPair != null && !resultPair.isSuccessful) {
             response.setMessage("ENTER_VALID_PART_NUMBER");
+            response.setIsSuccess(false);
             return response;
         }
 
-        if(StringHelper.isNullorEmpty(siConfig.getSrStatusNotify()) &&
-                StringHelper.isNullorEmpty(siConfig.getSrStatusNotify2()) &&
-                StringHelper.isNullorEmpty(siConfig.getSrStatusNotify3())) {
-           notNotify = true;
+        Set<String> warnSet = new HashSet<>();
+        if(org.apache.maven.shared.utils.StringUtils.isNotEmpty(siConfig.getSrStatusNotify())) {
+            warnSet.add(siConfig.getSrStatusNotify());
         }
-        if(
-                (
-                (siConfig.getSrStatusNotify() == null ? supplierStatus != null : !siConfig.getSrStatusNotify().equals(supplierStatus)) &&
-                        (siConfig.getSrStatusNotify2() == null ? supplierStatus != null : !siConfig.getSrStatusNotify2().equals(supplierStatus)) &&
-                        (siConfig.getSrStatusNotify3() == null ? supplierStatus != null : !siConfig.getSrStatusNotify3().equals(supplierStatus))) ||
-                        notNotify) {
+        if(org.apache.maven.shared.utils.StringUtils.isNotEmpty(siConfig.getSrStatusNotify2())) {
+            warnSet.add(siConfig.getSrStatusNotify2());
+        }
+        if(org.apache.maven.shared.utils.StringUtils.isNotEmpty(siConfig.getSrStatusNotify3())) {
+            warnSet.add(siConfig.getSrStatusNotify3());
+        }
+
+        Set<String> errSet = new HashSet<>();
+        if(org.apache.maven.shared.utils.StringUtils.isNotEmpty(siConfig.getSrStatusPrevent())) {
+            errSet.add(siConfig.getSrStatusPrevent());
+        }
+        if(org.apache.maven.shared.utils.StringUtils.isNotEmpty(siConfig.getSrStatusPrevent2())) {
+            errSet.add(siConfig.getSrStatusPrevent2());
+        }
+        if(org.apache.maven.shared.utils.StringUtils.isNotEmpty(siConfig.getSrStatusPrevent3())) {
+            errSet.add(siConfig.getSrStatusPrevent3());
+        }
+
+        if(warnSet.size() > 0 || errSet.size() > 0) {
+            if (errSet.contains(supplierStatus)) {
+                StringBuilder sb = new StringBuilder(121);
+                if (siConfig.getDfltContact1() != null && siConfig.getDfltContact1().length() > 0) {
+                    sb.append(siConfig.getDfltContact1());
+                }
+                if (siConfig.getDfltContact2() != null && siConfig.getDfltContact2().length() > 0) {
+                    sb.append((sb.length() > 0 ? " " : ""));
+                    sb.append(siConfig.getDfltContact2());
+                }
+                response.setMessage(sb.toString());
+                response.setIsSuccess(false);
+            } else if (warnSet.contains(supplierStatus) && !request.isOverrideWarn()) {
+                response.setMessage("SUPPLIER_STATUS_WARN");
+                response.setSupplierStatus(supplierStatus);
+                response.setIsSuccess(false);
+            } else {
+                response.setIsSuccess(true);
+            }
+        } else {
+            response.setIsSuccess(true);
+        }
+
+        if(response.isIsSuccess()) {
             RiRecord siRecord = new RiRecord();
             BeanUtils.copyProperties(request, siRecord);
             Date now = dateUtils.getCurrentDBDate();
@@ -411,19 +449,6 @@ public class SourceInspectionService {
                     siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
                     null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
                     null, null, false, false, "", "", "", null, null, null);
-        }else{
-            String errorMessage = "";
-            if(siConfig.getDfltContact1() != null && siConfig.getDfltContact1().length() > 0){
-                errorMessage = siConfig.getDfltContact1();
-            }
-            if(siConfig.getDfltContact2() != null && siConfig.getDfltContact2().length() > 0){
-                if(errorMessage.length() > 0) {
-                    errorMessage = errorMessage.concat(" ");
-                }
-                errorMessage = errorMessage.concat( siConfig.getDfltContact2());
-                        
-            }
-            response.setMessage(errorMessage);
         }
         
         return response;

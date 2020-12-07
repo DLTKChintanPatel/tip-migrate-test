@@ -896,6 +896,14 @@ public class ReceivingInspectionCodeMaintenanceService {
         //save old record as inactive
         RiCriteria oldCriteria = riCriteriaDAO.getRiCriteria(riCriteria.getCritSn(), req.getParentBu());
         oldCriteria.setRStatus("I");
+        if(oldCriteria != null) {
+            if(oldCriteria.getInstMtsn() == null){
+                oldCriteria.setInstMtsn(0L);
+            } else {
+                Long instMtsnHist = memoService.copyMemoForHistRecord("RI", riCriteria.getBusinessUnit(), oldCriteria.getInstMtsn());
+                oldCriteria.setInstMtsn(instMtsnHist);
+            }
+        }
         riCriteriaDAO.saveOrUpdate(oldCriteria);
         
         if(!isNull(riCriteria.getIsInstTextRevised()) && riCriteria.getIsInstTextRevised().equals("T")){

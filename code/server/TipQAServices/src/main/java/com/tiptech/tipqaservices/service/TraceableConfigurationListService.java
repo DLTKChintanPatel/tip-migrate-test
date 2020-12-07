@@ -1,4 +1,4 @@
-// LINT_TAG F818F8F613D178F8188C5A1BE9B09EAF3176CD546EE449DD1F2DBB0075F5F50C
+// LINT_TAG 4DADFA2FD0A87AEFB7ACD2B7707167F7750DA2DF0878D087D2E16B7F13BA2A46
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -88,6 +88,7 @@ import com.tiptech.tipqaservices.dto.TcFilterItemResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
 import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TcInventoryUpdateRequestDTO;
@@ -3538,6 +3539,17 @@ public class TraceableConfigurationListService {
                         List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                         for (Nonconform nc : ncList) {
                             String filePath = printableItem.getRight() + File.separator + nc.getNcPn() + "_" + "NC" + "_" + nc.getNcnumber();
+                            NcKeyDataDTO ncReq = new NcKeyDataDTO();
+                            ncReq.setNcsn(nc.getNcsn());
+                            ncReq.setNcType(nc.getNcType());
+                            ncReq.setBusinessUnit(request.getBusinessUnit());
+                            ncReq.setSerialNum(serialNumber);
+                            ncReq.setDateCode(dateCode);
+                            ncReq.setHeatCode(heatCode);
+                            ncReq.setLotCode(lotCode);
+                            if(nonconformanceReportService.skipNcReport(ncReq)){
+                                continue;
+                            }
                             if(ncReportMap.containsKey(nc.getNcsn())) {
                                 ReportResponseDTO reportResponse = ncReportMap.get(nc.getNcsn());
                                 List<AttachmentRequestDTO> attachmentRequestList = ncAttachmentMap.get(nc.getNcsn());
@@ -3545,18 +3557,7 @@ public class TraceableConfigurationListService {
                                 downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
                             } else {
                                 List<Long> attachmentList = new ArrayList<>();
-                                NcKeyDataDTO ncReq = new NcKeyDataDTO();
-                                ncReq.setNcsn(nc.getNcsn());
-                                ncReq.setNcType(nc.getNcType());
-                                ncReq.setBusinessUnit(request.getBusinessUnit());
-                                ncReq.setSerialNum(serialNumber);
-                                ncReq.setDateCode(dateCode);
-                                ncReq.setHeatCode(heatCode);
-                                ncReq.setLotCode(lotCode);
                                 ReportResponseDTO response = nonconformanceReportService.generateNcReport(ncReq, attachmentList);
-                                if("SKIP".equals(response.getMessage())){
-                                    continue;
-                                }
                                 writePdf(filePath + ".pdf", response.getAttachment());
                                 List<AttachmentRequestDTO> attachmentRequestList = prepareAttachmentRequestDTO(attachmentList, request.getBusinessUnit(), "NC");
                                 downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
@@ -3895,6 +3896,40 @@ public class TraceableConfigurationListService {
         inventory.setRevisedBy(userInfo.getLoginId());
         inventory.setRevision(inventory.getRevision() + 1);
         tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
+        return response;
+    }
+
+    public TcGetResponseDTO getTraceableConfiguration(TcGetLowerRequestDTO requestDTO) throws Exception {
+
+        TcGetResponseDTO response = new TcGetResponseDTO();
+        String busUnit = requestDTO.getBusinessUnit();
+        if(StringUtils.isEmpty(busUnit)) {
+            busUnit = userInfo.getBusinessUnit();
+        }
+        List<String> businessUnits = null;
+        businessUnits = businessUnitService.getBusinessUnitList(busUnit);
+        GBusinessUnit gbu = businessUnitDAO.getGBusinessUnit(busUnit);
+        SnUpperLevelDTO snUpperLevelDto = null;
+
+        if(requestDTO.getPartNumber() != null && requestDTO.getSerialNumber() != null) {
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationBySerialNumberAndPartNumber(requestDTO.getSerialNumber(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), businessUnits);
+        }else if(requestDTO.getInventoryItemNumber() != null && requestDTO.getWorkOrder() != null && requestDTO.getLotCode() != null){
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByInventoryItemNumberWorkOrderANDLotCode(requestDTO.getWorkOrder(), requestDTO.getInventoryItemNumber(),requestDTO.getLotCode(), requestDTO.getBusinessUnit(), businessUnits);
+        }else if(requestDTO.getUlsn() != 0) {
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), requestDTO.getBusinessUnit(), businessUnits);
+        }
+
+        if(snUpperLevelDto == null) {
+            response.setMessage("INVALID_UPPER_LEVEL_CONFIG");
+        } else {
+            if(snUpperLevelDto.getUlConfigMtsn() == null) {
+                snUpperLevelDto.setUlConfigMtsn(0L);
+            }
+            List<LowerLevelResponseDTO> lowerLevelConfiguration = getLowerLevelConfiguration(snUpperLevelDto, businessUnits, gbu);
+            response.setSnUpperLevel(snUpperLevelDto);
+            response.setLowerConfigurationList(lowerLevelConfiguration);
+        }
+
         return response;
     }
 }
