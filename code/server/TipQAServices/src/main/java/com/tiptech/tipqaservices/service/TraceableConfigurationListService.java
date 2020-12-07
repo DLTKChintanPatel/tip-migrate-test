@@ -1,4 +1,4 @@
-// LINT_TAG F818F8F613D178F8188C5A1BE9B09EAF3176CD546EE449DD1F2DBB0075F5F50C
+// LINT_TAG E19EDD89A4D3500F4DA088E8BF95D30A714B83FDED198E23C3A0BFF9A497C9CC
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -3538,6 +3538,17 @@ public class TraceableConfigurationListService {
                         List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                         for (Nonconform nc : ncList) {
                             String filePath = printableItem.getRight() + File.separator + nc.getNcPn() + "_" + "NC" + "_" + nc.getNcnumber();
+                            NcKeyDataDTO ncReq = new NcKeyDataDTO();
+                            ncReq.setNcsn(nc.getNcsn());
+                            ncReq.setNcType(nc.getNcType());
+                            ncReq.setBusinessUnit(request.getBusinessUnit());
+                            ncReq.setSerialNum(serialNumber);
+                            ncReq.setDateCode(dateCode);
+                            ncReq.setHeatCode(heatCode);
+                            ncReq.setLotCode(lotCode);
+                            if(nonconformanceReportService.skipNcReport(ncReq)){
+                                continue;
+                            }
                             if(ncReportMap.containsKey(nc.getNcsn())) {
                                 ReportResponseDTO reportResponse = ncReportMap.get(nc.getNcsn());
                                 List<AttachmentRequestDTO> attachmentRequestList = ncAttachmentMap.get(nc.getNcsn());
@@ -3545,18 +3556,7 @@ public class TraceableConfigurationListService {
                                 downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
                             } else {
                                 List<Long> attachmentList = new ArrayList<>();
-                                NcKeyDataDTO ncReq = new NcKeyDataDTO();
-                                ncReq.setNcsn(nc.getNcsn());
-                                ncReq.setNcType(nc.getNcType());
-                                ncReq.setBusinessUnit(request.getBusinessUnit());
-                                ncReq.setSerialNum(serialNumber);
-                                ncReq.setDateCode(dateCode);
-                                ncReq.setHeatCode(heatCode);
-                                ncReq.setLotCode(lotCode);
                                 ReportResponseDTO response = nonconformanceReportService.generateNcReport(ncReq, attachmentList);
-                                if("SKIP".equals(response.getMessage())){
-                                    continue;
-                                }
                                 writePdf(filePath + ".pdf", response.getAttachment());
                                 List<AttachmentRequestDTO> attachmentRequestList = prepareAttachmentRequestDTO(attachmentList, request.getBusinessUnit(), "NC");
                                 downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
