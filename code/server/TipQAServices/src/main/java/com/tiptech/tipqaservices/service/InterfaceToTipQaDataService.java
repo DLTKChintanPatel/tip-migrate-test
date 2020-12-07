@@ -1,4 +1,4 @@
-// LINT_TAG 20AFB791CEE178D403F48CA6E93003AFE687B970726701DE8D46CEAB0284076F
+// LINT_TAG 7167F866D4F9D14BD0E441704D536163B823018DA6AD76D45E67E9CF3516B39E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AcIdsAuditDAO;
 import com.tiptech.tipqadatamodel.dao.AcIdsBumAuditDAO;
@@ -259,6 +260,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
@@ -279,15 +281,19 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.RiCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
@@ -707,6 +713,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private TCMInventoryMasterService tcmInventoryMasterService;
+
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (isNull(stgOp.getStepOrderDesc()) || isNull(stgOp.getOperationCode()) || isNull(stgOp.getDeptCode())) {
@@ -6583,21 +6592,16 @@ public class InterfaceToTipQaDataService {
                 srReceiver.setCombined(isCombined ? "T" : "F");
                 srReceiver.setReceiverNum(stgReceiver.getReceiverNum());
 
-                Session session = sessionFactory.openSession();
-                Transaction tx = session.beginTransaction();
                 try {
-                    receivingDAO.saveRiRecord(session, riRecord);
-                    tx.commit();
+                    receivingDAO.saveRiRecord(riRecord);
+                    populateReceiverCustomData(stgReceiver, riRecord, newRecord, agentInfo);
                 } catch (Exception e) {
                     logger.error(e);
-                    tx.rollback();
                     String stackTrace = AgentUtil.getStackTraceMessage(e);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage(), logs,
                             stackTrace);
                     throw e;
-                } finally {
-                    session.close();
                 }
 
                 String receiptNumParam = stgReceiver.getReceiptNum();
@@ -6775,6 +6779,9 @@ public class InterfaceToTipQaDataService {
                 riTransact.setUidConfirmed("F");
                 riTransact.setTraceCode(stgSerialNum.getTraceCode());
                 riTransact.setHostSerialLotSubKey(stgSerialNum.getHostSerialLotSubKey());
+                riTransact.setCustom1(stgSerialNum.getCustom1());
+                riTransact.setCustom2(stgSerialNum.getCustom2());
+                riTransact.setCustom3(stgSerialNum.getCustom3());
 
                 if("T".equals(riSetup.getAllowAutoGenTraceCode())) {
                     if ("L".equals(riSetup.getTraceCodeMethod())) {
@@ -9530,6 +9537,85 @@ stgSpecificCriteria.getSiteCode() : null,
             logger.error(ex);
         }
         return errorMessage;
+    }
+
+    private void populateReceiverCustomData(StgReceiver stgReceiver, RiRecord riRecord, boolean isNewRecord, AgentInfoDTO agentInfo) throws Exception{
+        List<NcCustomElementDataDTO> customElementsDataToSave = new ArrayList<>();
+        List<CustomElementDTO> customElements = getReceiverCustomElements(stgReceiver.getBusinessUnit());
+        Map<String, Long> customFieldsOverWriteSettings = getOverWriteSettingsForReceiverCustomFields(agentInfo);
+        for(CustomElementDTO element : customElements) {
+            if(!"receiverInterface".equals(element.getElementType())) {
+                continue;
+            }
+            ObjectMapper objectMapper = new ObjectMapper();
+            JsonNode response = objectMapper.readTree(element.getAttributes());
+            String fieldName = response.get("receiverInterfaceField").asText();
+            String fieldValue = null;
+            switch (fieldName) {
+                case "CUSTOM1":
+                    fieldValue = stgReceiver.getCustom1();
+                    break;
+                case "CUSTOM2":
+                    fieldValue = stgReceiver.getCustom2();
+                    break;
+                case "CUSTOM3":
+                    fieldValue = stgReceiver.getCustom3();
+                    break;
+                default:
+                    break;
+            }
+            Long OVERWRITE_SETTINGS_DO_NOT_ALLOW_VALUE = 2L;
+            if((isNewRecord || customFieldsOverWriteSettings.get(fieldName) < OVERWRITE_SETTINGS_DO_NOT_ALLOW_VALUE) && !isNullorEmpty(fieldValue)) {
+                NcCustomElementDataDTO elementData = new NcCustomElementDataDTO();
+                elementData.setElementId(element.getElementId());
+                elementData.setGUiElementsFk(element.getGUiElementsPk());
+                elementData.setTextValue(fieldValue);
+                customElementsDataToSave.add(elementData);
+            }
+
+        }
+
+        if(!customElementsDataToSave.isEmpty()) {
+            saveOrUpdateRiCustomData(customElementsDataToSave, riRecord);
+        }
+
+    }
+
+    private List<CustomElementDTO> getReceiverCustomElements(String businessUnit) throws Exception {
+        RiSetup riSetup = riSetupDAO.getSiConfig(businessUnit);
+        CustomElementGetRequestDTO request = new CustomElementGetRequestDTO();
+        request.setModuleFk(1);
+        request.setModuleRev(riSetup.getRisetupSn());
+        request.setModuleSn(riSetup.getRisetupSn());
+        request.setBusinessUnit(riSetup.getBusinessUnit());
+        request.setModuleName("RI");
+        request.setScreenName("receivingInspectionIdentification");
+        CustomElementGetResponseDTO response = customDataCaptureService.getElementsByCustomRecord(request);
+        return response.getElements();
+    }
+
+    private void saveOrUpdateRiCustomData(List<NcCustomElementDataDTO> customElementsDataToSave, RiRecord riRecord) throws Exception{
+        RiCustomDataSaveRequestDTO riCustomDataSaveRequest = new RiCustomDataSaveRequestDTO();
+        riCustomDataSaveRequest.setBusinessUnit(riRecord.getBusinessUnit());
+        riCustomDataSaveRequest.setRisn(riRecord.getRisn());
+        riCustomDataSaveRequest.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        riCustomDataSaveRequest.setScreenName("receivingInspection");
+        riCustomDataSaveRequest.setCustomElementsData(customElementsDataToSave);
+        customDataCaptureService.saveRiCustomData(riCustomDataSaveRequest);
+    }
+
+    public Map<String, Long> getOverWriteSettingsForReceiverCustomFields(AgentInfoDTO agentInfo) {
+        List<GAgentOverwriteSettings> overwriteSettingsList = interfaceService.getAgentOverwriteSettings(agentInfo.getInterfaceType(),
+                agentInfo.getAgentType(), agentInfo.getBusinessUnit(), agentInfo.getMrpType());
+        Map<String, Long> customFieldsMap = new HashMap<>();
+        for(GAgentOverwriteSettings overwriteSettings : overwriteSettingsList) {
+            if( overwriteSettings.getOverwriteField().equals("CUSTOM1")
+                || overwriteSettings.getOverwriteField().equals("CUSTOM2")
+                || overwriteSettings.getOverwriteField().equals("CUSTOM3")) {
+                customFieldsMap.put(overwriteSettings.getOverwriteField(), overwriteSettings.getOverwriteSetting());
+            }
+        }
+        return customFieldsMap;
     }
 
 }
