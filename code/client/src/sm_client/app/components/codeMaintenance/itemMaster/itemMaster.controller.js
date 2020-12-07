@@ -553,6 +553,11 @@ class ItemMasterController extends ComponentController {
                 this.messageDialogBoxService.show(this.getVariMessage("ENTER_SERIAL_NUMBER_PATTERN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.itemMasterScope.$broadcast('ERROR_ON_SAVE', "ENTER_SERIAL_NUMBER_PATTERN");
                 });
+            } else if (!error && record.autoGenSerialNumber && record.autoGenSerialNumber == "S" && !record.startingSerialNumber) {
+                error = true;
+                this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_STARTING_SERIAL_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.itemMasterScope.$broadcast('ERROR_ON_SAVE', "ENTER_VALID_STARTING_SERIAL_NUMBER");
+                });
             }
         } else if (record.autoGenSerialNumber && record.autoGenSerialNumber != "O" && !record.patternNumber) {
             error = true;
