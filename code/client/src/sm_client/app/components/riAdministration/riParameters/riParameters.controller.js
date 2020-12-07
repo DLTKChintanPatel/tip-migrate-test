@@ -1,4 +1,4 @@
-// LINT_TAG 6311A82F0D74675490B3EA897385C18AE85611DE7D81CCFAB23B8096F1D42454
+// LINT_TAG DD93C683451E51AC5F8C41E975BDD91FE80426422469A850E0BAEDEFC483965F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -67,7 +67,6 @@ class RiParametersController extends ComponentController {
 
         if (this.domain.loadRevisions) {
             this.getRiSetup().then(() => {
-                this.initializeCustomDataFields();
                 this.domain.loadRevisionHistoryGrid();
                 this.domain.loadRevisions = false;
                 this.segmentScope.$broadcast('RI_SETUP_LOADED');
@@ -111,15 +110,6 @@ class RiParametersController extends ComponentController {
             });
     }
 
-    initializeCustomDataFields() {
-        this.domain.currentSelectedRevision.custom1Label = this.domain.currentSelectedRevision.custom1Label || 'Custom 1';
-        this.domain.currentSelectedRevision.custom2Label = this.domain.currentSelectedRevision.custom2Label || 'Custom 2';
-        this.domain.currentSelectedRevision.custom3Label = this.domain.currentSelectedRevision.custom3Label || 'Custom 3';
-        this.domain.currentSelectedRevision.custom1Lock = this.domain.currentSelectedRevision.custom1Lock || 'T';
-        this.domain.currentSelectedRevision.custom2Lock = this.domain.currentSelectedRevision.custom2Lock || 'T';
-        this.domain.currentSelectedRevision.custom3Lock = this.domain.currentSelectedRevision.custom3Lock || 'T';
-    }
-
     getRiSetupVersion(revisionData) {
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -136,7 +126,6 @@ class RiParametersController extends ComponentController {
                         ...revisionData,
                         ...data.riSetup,
                     };
-                    this.initializeCustomDataFields();
                     this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
                     resolve();
                 }

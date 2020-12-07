@@ -1,4 +1,4 @@
-// LINT_TAG C8ED9695C265E7BA4232AC12222114FBBE63993EBF86F324C8AFF94A74C6750B
+// LINT_TAG C408C8AE1AAFE65689CA44981AD5DC6B9C8A0D8D51974169434388BEACF80265
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -173,7 +173,7 @@ class TraceableResultController extends RIResultController {
             'mode':          'cell',
             'allowUpdating': true
         };
-        gridConfig.columns = self.traceableResultService.getListGridColumns(this.vari[0], this.enableTraceFieldsToEdit(), this.domain.riSetup);
+        gridConfig.columns = self.traceableResultService.getListGridColumns(this.vari[0], this.enableTraceFieldsToEdit());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.repaintChangesOnly = true;

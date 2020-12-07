@@ -1,4 +1,4 @@
-// LINT_TAG 23FE70AD6050C5A1E08BD5D258D0F1B9309C3DC12DE2000FC9329101BD81F7B9
+// LINT_TAG 3B3E48E1F51B49100027DBD4F053F97910ED47B28B60234E7EFF10FD9468B807
 'use strict';
 
 class TraceableResultService {
@@ -10,7 +10,7 @@ class TraceableResultService {
         return this.dataService.splitRiTransact(params).then(result => result.data);
     }
 
-    getListGridColumns(lang, flag, riSetup) {
+    getListGridColumns(lang, flag) {
         // TODO: update unknown fields with correct data fields
         let columns = [ {
             "alignment":          'center',
@@ -151,24 +151,6 @@ class TraceableResultService {
             "allowEditing": false,
             "caption":      lang.INVENTORY_ITEM_NUMBER
         },
-        {
-            "alignment":    "center",
-            "dataField":    "custom1",
-            "allowEditing": !(riSetup.custom1Lock === null || riSetup.custom1Lock === 'T'),
-            "caption":      riSetup.custom1Label || 'Custom 1'
-        },
-        {
-            "alignment":    "center",
-            "dataField":    "custom2",
-            "allowEditing": !(riSetup.custom2Lock === null || riSetup.custom2Lock === 'T'),
-            "caption":      riSetup.custom2Label || 'Custom 2'
-        },
-        {
-            "alignment":    "center",
-            "dataField":    "custom3",
-            "allowEditing": !(riSetup.custom3Lock === null || riSetup.custom3Lock === 'T'),
-            "caption":      riSetup.custom3Label || 'Custom 3'
-        }
         ];
         return columns;
     }

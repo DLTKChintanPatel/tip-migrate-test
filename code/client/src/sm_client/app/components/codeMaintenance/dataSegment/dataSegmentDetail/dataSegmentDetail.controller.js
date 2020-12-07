@@ -1,4 +1,4 @@
-// LINT_TAG 794CB8D8BE0CD7A4A2F765BADF100AC84012C3F8FFB99D3D69B92D425ED74120
+// LINT_TAG C0E600CA46A16EC34A6D3F650E11F8D804E333F7427D867A70BE069C753CA852
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -33,8 +33,6 @@ class DataSegmentDetailController extends DataSegmentController {
         this.submitData = {};
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.methods = [ '%', 'F' ];
-        this.receiverIntefaceFieldList = [ 'CUSTOM1', 'CUSTOM2', 'CUSTOM3' ];
-        this.filteredReceiverIntefaceFieldList = angular.copy(this.receiverIntefaceFieldList);
         this.methodDescs = { '%': this.vari[0].PERCENTAGE, 'F': this.vari[0].FIXED_SIZE };
         this.methodDesc = '';
         this.initializedAppliesTo = false;
@@ -173,13 +171,9 @@ class DataSegmentDetailController extends DataSegmentController {
                 (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false) &&
                 (this.segmentRecord.appliesToSR != 'T' || this.segmentRecord.appliesToSR == false) &&
                 (this.segmentRecord.appliesToAPQ != 'T' || this.segmentRecord.appliesToAPQ == false)) {
-                sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id !== 'receiverInterface');
+                sortedSegmentTypeList = angular.copy(this.segmentTypeList);
             } else {
-                sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation'
-                    && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled' && segmentType.id != "recordAsset");
-            }
-            if (!this.segmentRecord.appliesToNC && !this.segmentRecord.appliesToRI) {
-                sortedSegmentTypeList = sortedSegmentTypeList.filter(segmentType => segmentType.id !== 'receiverInterface');
+                sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation' && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled' && segmentType.id != "recordAsset");
             }
             return sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         }
@@ -845,10 +839,6 @@ class DataSegmentDetailController extends DataSegmentController {
             customAttributes.assetInputType = this.segmentRecord.assetInputType;
             customAttributes.required = this.segmentRecord.required;
             customAttributes.recordAssetGroupsGrid = this.domain.recordAssetGroupsGridData;
-        }
-
-        if (this.segmentRecord.receiverInterfaceField) {
-            customAttributes.receiverInterfaceField = this.segmentRecord.receiverInterfaceField;
         }
 
         params.attributes = JSON.stringify(customAttributes);
@@ -1776,47 +1766,8 @@ class DataSegmentDetailController extends DataSegmentController {
         if (this.newRecord && this.selectedElementType.id == 'recordAsset') {
             this.setDefaultForRecordAsset();
         }
-        if (this.newRecord && this.segmentRecord.appliesToRI && this.selectedElementType.id == 'receiverInterface') {
-            this.filterReceiverInterfaceSegmentOptions();
-            return;
-        }
         this.dataModified();
         this.updatePreviewElement();
-    }
-
-    onRICheckBoxSelect() {
-        if (this.newRecord && this.segmentRecord.appliesToRI && this.selectedElementType.id == 'receiverInterface') {
-            this.filterReceiverInterfaceSegmentOptions();
-        }
-    }
-
-    filterReceiverInterfaceSegmentOptions() {
-        let alreadyUsedReceiverFields = [];
-        this.filteredReceiverIntefaceFieldList = angular.copy(this.receiverIntefaceFieldList);
-        let params = {
-            "elementType":            "receiverInterface",
-            "businessUnit":           this.userData.businessUnit,
-            "isFromDataSegmentQuery": true,
-            "RStatus":                "A"
-        };
-        this.dataService.findCustomElement(params).then(data => {
-            let customElements = data.data.customElements;
-            if (customElements) {
-                customElements.forEach(element => {
-                    let attributes = JSON.parse(element.attributes);
-                    alreadyUsedReceiverFields.push(attributes.receiverInterfaceField);
-                });
-                this.filteredReceiverIntefaceFieldList = this.filteredReceiverIntefaceFieldList.filter(item => !alreadyUsedReceiverFields.includes(item));
-                if (this.filteredReceiverIntefaceFieldList.length === 0) {
-                    this.warningMessage = this.vari[0].ALL_CUSTOM_FIELD_LINKED;
-                    angular.element('#warningModal').modal('show');
-                    this.cancelChanges();
-                } else {
-                    this.dataModified();
-                    this.updatePreviewElement();
-                }
-            }
-        });
     }
 
     setDefaultForRecordAsset() {

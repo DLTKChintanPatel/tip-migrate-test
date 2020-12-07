@@ -174,46 +174,4 @@
             </div>
         </div>
     </fieldset>
-    <fieldset class="scheduler-border">
-        <legend class="scheduler-border">{{vm.vari[0].CUSTOM_FIELD_LABELING}}</legend>
-        <div class="row equal-margin">
-            <div class="col-sm-4">
-                <label>{{vm.vari[0].TRANSACT_GRID_CUSTOM1_LABEL}}</label>
-                <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                       maxlength="50" ng-model="vm.domain.currentSelectedRevision.custom1Label" ng-change="vm.valueChanged()"/>
-            </div>
-            <div class="col-sm-4">
-                <label>
-                    <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                           ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.custom1Lock"/>
-                    {{vm.vari[0].LOCK}}</label>
-            </div>
-        </div>
-        <div class="row equal-margin">
-            <div class="col-sm-4">
-                <label>{{vm.vari[0].TRANSACT_GRID_CUSTOM2_LABEL}}</label>
-                <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                       maxlength="50" ng-model="vm.domain.currentSelectedRevision.custom2Label" ng-change="vm.valueChanged()"/>
-            </div>
-            <div class="col-sm-4">
-                <label>
-                    <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                           ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.custom2Lock"/>
-                    {{vm.vari[0].LOCK}}</label>
-            </div>
-        </div>
-        <div class="row equal-margin">
-            <div class="col-sm-4">
-                <label>{{vm.vari[0].TRANSACT_GRID_CUSTOM3_LABEL}}</label>
-                <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                       maxlength="50" ng-model="vm.domain.currentSelectedRevision.custom3Label" ng-change="vm.valueChanged()"/>
-            </div>
-            <div class="col-sm-4">
-                <label>
-                    <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                           ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.custom3Lock"/>
-                    {{vm.vari[0].LOCK}}</label>
-            </div>
-        </div>
-    </fieldset>
 </div>

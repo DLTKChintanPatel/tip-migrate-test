@@ -125,7 +125,7 @@
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToRI"
                             dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
-                            ng-change="vm.dataModified(); vm.updatePreviewEvent; vm.onRICheckBoxSelect()" ng-model="vm.segmentRecord.appliesToRI"
+                            ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToRI"
                             ng-focus="vm.helpModalListener('RI', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:9')" ></div>
                             <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}" >RI</label>
                         </div>
@@ -274,12 +274,6 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4 col-sm-4" ng-hide="vm.selectedElementType.id != 'receiverInterface'">
-            <label class="wrap-lablel">{{ vm.vari[0].RECEIVER_STAGING_TABLE_FIELD_LINK }}</label>
-            <select ng-model="vm.segmentRecord.receiverInterfaceField" ng-disabled="vm.isScreenReadOnly || vm.domain.viewOnly || !vm.newRecord || !vm.segmentRecord.appliesToRI"
-                    ng-change="vm.dataModified(); vm.methodChanged();"
-                    class="form-control" ng-options="interfaceNumber for interfaceNumber in vm.filteredReceiverIntefaceFieldList" ></select>
-        </div>
         <div class="col-md-10 col-sm-10">
             <div class="equal-margin">
                 <div class="row equal-margin">
@@ -317,7 +311,7 @@
                     </fieldset>
                 </div>
                 <div class="row equal-margin" ng-show="vm.selectedElementType.id != 'spcDataEntry' &&
-                    vm.selectedElementType.id != 'customDataCalculation' && vm.segmentRecord.dataCaptureLevel == 'O'">
+                vm.selectedElementType.id != 'customDataCalculation' && vm.segmentRecord.dataCaptureLevel == 'O'">
                     <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-6': element.width == null}" ng-repeat="element in vm.customDataCaptureView" ng-if="vm.customDataCaptureView.length > 0">
                         <div>
                             <div class="col-sm-12 tipqaui-dotted-border">
@@ -428,7 +422,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+            </div>
                 <div class="row equal-margin" ng-show="vm.selectedElementType.id != 'spcDataEntry' && vm.segmentRecord.dataCaptureLevel == 'P'">
                     <tipgrid 
                         gridcontainer= "vm.pieceLevelDataCaptureGridContainer"

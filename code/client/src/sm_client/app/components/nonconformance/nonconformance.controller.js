@@ -1,4 +1,4 @@
-// LINT_TAG 2A1A25B826FA8C5D2192A1AD915C7CF04EE9E84DCE06E6679E956A6808AAAC21
+// LINT_TAG 87A66441872D2F5D6FB07AA661932609A3B4CCEF37DBBECA24D976549990207C
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2742,12 +2742,6 @@ class NonconformanceController extends ComponentController {
         if (this.name == "ncIdentification") {
             elementToView.isFlowOverIconVisible = true;
             elementToView.isLockIconVisible = true;
-            if (elementToView.elementType === 'receiverInterface') {
-                elementToView.isFlowOverIconVisible = false;
-                elementToView.isRequiredIconVisible = false;
-                elementToView.canFlowOver = false;
-                elementToView.isRequired = false;
-            }
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = false;
@@ -2889,7 +2883,6 @@ class NonconformanceController extends ComponentController {
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
-                        case 'receiverInterface':
                             this.customElementData[elementIdList[i]] = '';
                             break;
                         case 'textarea':
@@ -2932,7 +2925,6 @@ class NonconformanceController extends ComponentController {
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
-                            case 'receiverInterface':
                                 customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
                             case 'textarea':
@@ -3172,7 +3164,6 @@ class NonconformanceController extends ComponentController {
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
-                        case 'receiverInterface':
                             data.textValue = this.customElementData[key];
                             break;
                         case 'textarea':
