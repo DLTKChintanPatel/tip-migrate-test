@@ -454,7 +454,7 @@ class ComponentController {
     samlUserLogout() {
         $log.info("Saml Logout");              
         window.localStorage.clear();
-        window.location.replace("../saml/login");      
+        window.location.replace("../saml/logout");    
     }
 
     cleanup(eventType) {

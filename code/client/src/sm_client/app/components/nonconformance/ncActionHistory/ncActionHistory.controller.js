@@ -68,10 +68,14 @@ class NcActionHistoryController extends NonconformanceController {
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
-            if (doLogout) {
-                self.logout(true);
+            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
+            {
+                this.samlUserLogout();
+            }
+            else if (doLogout) {
+                this.logout(true);
             } else {
-                self.springlogout();
+                this.springlogout();
             }
         });
     }

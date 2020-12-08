@@ -52,8 +52,12 @@ class NcApprovalsController extends NonconformanceController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if ( doLogout ) {
-                this.logout( true );
+            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") 
+            {
+                this.samlUserLogout();
+            }
+            else if (doLogout) {
+                this.logout(true);
             } else {
                 this.springlogout();
             }
@@ -791,11 +795,10 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('moduleName', 'NC');
                                 window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
                                 window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
-                                window.localStorage.setItem('siteCode', this.ncRecord.siteCode);
-                                window.localStorage.setItem('supplierNumber', this.ncRecord.ncSupplier);        
-                                window.localStorage.setItem('securityGroups', this.ncRecord.securityGroups);  
+                                window.localStorage.setItem('siteCode', this.userData.restrictSupplierSite);
+                                window.localStorage.setItem('supplierNumber', this.userData.restrictSupplier);        
+                                window.localStorage.setItem('securityGroups', this.userData.securityGroups); 
                                 
-
                                 window.open("../saml/login", '_blank');
                                 $('#newuserDetectMessage').modal('show');
                             } else {
@@ -1006,9 +1009,9 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('moduleName', 'NC');
                                 window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
                                 window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
-                                window.localStorage.setItem('siteCode', this.ncRecord.siteCode);
-                                window.localStorage.setItem('supplierNumber', this.ncRecord.ncSupplier);        
-                                window.localStorage.setItem('securityGroups', this.ncRecord.securityGroups);                          
+                                window.localStorage.setItem('siteCode', this.userData.restrictSupplierSite);
+                                window.localStorage.setItem('supplierNumber', this.userData.restrictSupplier);        
+                                window.localStorage.setItem('securityGroups', this.userData.securityGroups);
                                 window.open("../saml/login", '_blank');
                                 $('#newuserDetectMessage').modal('show');
                             } else {
