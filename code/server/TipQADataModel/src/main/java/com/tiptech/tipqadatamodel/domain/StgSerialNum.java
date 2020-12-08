@@ -1,4 +1,4 @@
-// LINT_TAG B77EC8A65705DCA74A4D5FA7C8296270BAF6B5AC87DA8A661BC558DD523F1192
+// LINT_TAG 570AEFFE4A417A5803865CBC7EA570CA6BEBE2808CFA9072CC3A2B205D880BED
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -20,6 +20,9 @@ public class StgSerialNum extends StgMasterBase {
     private String hostOrderNumber;
     private String traceCode;
     private Long hostSerialLotSubKey;
+    private String custom1;
+    private String custom2;
+    private String custom3;
 
     public String getAction() {
         return action;
@@ -131,5 +134,29 @@ public class StgSerialNum extends StgMasterBase {
 
     public void setHostSerialLotSubKey(Long hostSerialLotSubKey) {
         this.hostSerialLotSubKey = hostSerialLotSubKey;
+    }
+
+    public String getCustom1() {
+        return custom1;
+    }
+
+    public void setCustom1(String custom1) {
+        this.custom1 = custom1;
+    }
+
+    public String getCustom2() {
+        return custom2;
+    }
+
+    public void setCustom2(String custom2) {
+        this.custom2 = custom2;
+    }
+
+    public String getCustom3() {
+        return custom3;
+    }
+
+    public void setCustom3(String custom3) {
+        this.custom3 = custom3;
     }
 }
