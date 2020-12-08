@@ -1,4 +1,4 @@
-// LINT_TAG C661AA77EBBA8A74B22FBAF9B5988387A651811755197968EBF32E48074CF753
+// LINT_TAG 120AEDD33A1A7A00DD4EC330EC52988C9BE29054217A3A2A0673582E55719F67
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -30,9 +30,9 @@ let suppliercategoryuiconfig = angular.module( 'suppliercategoryuiconfig', [
     'ui.bootstrap',
     supplierCategoryUiConfigGeneral.name,
     supplierCategoryUiConfigAddress.name,
-    // supplierCategoryUiConfigReportSetup.name,
+    supplierCategoryUiConfigReportSetup.name,
     supplierCategoryUiConfigSurveyResults.name,
-    // supplierCategoryUiConfigCurrentRating.name
+    supplierCategoryUiConfigCurrentRating.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
