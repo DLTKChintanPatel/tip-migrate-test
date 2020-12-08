@@ -1,4 +1,4 @@
-// LINT_TAG 5639847386AC89AE59D3F0DBDA9486E3ABAE4E1D0F8F0B7B9FE58729C393EA57
+// LINT_TAG D81C7BB9DCE4C4A7FA97108A9321743C508E4AC169199AE46B844D9531F13272
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -4089,5 +4090,17 @@ public class ItemDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "partNumber", partNumberList));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(GItemMaster.class, conditions);
+    }
+
+    @Transactional
+    public SnLowerLevelExt getSnLowerLevelExt(long lowerLevelPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snLowerLevelPk", lowerLevelPk));
+        SnLowerLevelExt snLowerLevelExt = querySingle(SnLowerLevelExt.class, conditions);
+        if(snLowerLevelExt == null){
+            snLowerLevelExt = new SnLowerLevelExt();
+            snLowerLevelExt.setTraceByInventoryItemNumber("F");
+        }
+        return snLowerLevelExt;
     }
 }

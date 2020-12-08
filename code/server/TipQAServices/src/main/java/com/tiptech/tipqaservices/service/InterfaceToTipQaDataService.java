@@ -1,4 +1,4 @@
-// LINT_TAG 7167F866D4F9D14BD0E441704D536163B823018DA6AD76D45E67E9CF3516B39E
+// LINT_TAG F4458B9F1B8F0AE5812753BE50D23D3C122CB439C220CA1A9621C56E7617498B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -189,6 +189,7 @@ import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
@@ -3159,6 +3160,7 @@ public class InterfaceToTipQaDataService {
             if(stgWoPickLists != null){
                 agentRecordProcessCount = stgWoPickLists.size();
             }
+            List<String> processedPickListWorkOrderList = new ArrayList<>();
             for (StgWoPickList stgWoPickList : stgWoPickLists) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Work Order Picklist record: " + stgWoPickList.getWoPickListId(), logs);
@@ -3236,9 +3238,6 @@ public class InterfaceToTipQaDataService {
                         }
                     }
                 }
-                if (createConfig) {
-                    updateTraceableConfiguration(agentInfo, gWoPickList, businessUnit, logId, logs);
-                }
                 try {
                     if (countReceiverRecord == 1 && !heatCodes.isEmpty()) {
                         gWoPickList.setHeatCode(heatCodes.get(0));
@@ -3264,6 +3263,9 @@ public class InterfaceToTipQaDataService {
                 }
 
                 stgWoPickList.setrStatus(saveResult ? "C" : "E");
+                if(saveResult && !processedPickListWorkOrderList.contains(stgWoPickList.getWorkOrder())){
+                    processedPickListWorkOrderList.add(stgWoPickList.getWorkOrder());
+                }
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgWoPickList);
                 stgWoPickListDAO.saveWoPickList(stgWoPickList, false, logId, agentInfo, logs);
 
@@ -3274,6 +3276,12 @@ public class InterfaceToTipQaDataService {
                     setErrorStatusInParentStgTable(logId, logs, stgWorkOrderWithError, stgWorkOrderDAO, agentInfo, "InterfaceToTipQaDataService.processAgentPickList Exception: ");
                 }
                 response = true;
+            }
+
+            if (createConfig) {
+                for(String workOrder: processedPickListWorkOrderList){
+                    updateTraceableConfiguration(agentInfo, workOrder, businessUnit, logId, logs);
+                }
             }
         } catch (Exception e) {
             String stackTrace = AgentUtil.getStackTraceMessage(e);
@@ -3513,7 +3521,7 @@ public class InterfaceToTipQaDataService {
     }
 
     private void updateLowerRevisions(AgentInfoDTO agentInfo, List<Object[]> upperConfigs, List<Object[]> lowerConfigs,
-                                      String workOrder, String busninessUnit, Long logId,
+                                      String workOrder, String businessUnit, Long logId,
                                       List<AgentLogDTO> logs) throws Exception {
 
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -3534,31 +3542,32 @@ public class InterfaceToTipQaDataService {
 
             for (Object[] lower : filteredDataset) {
                 lower[12] = upper[3];
-                updateOrSaveLoweTracebility(lower, busninessUnit, true);
+                updateOrSaveLoweTracebility(lower, businessUnit, true);
             }
+            updateUpperTraceability(((BigDecimal) upper[0]).longValue(), oldUlRev, newUlRev, businessUnit);
         }
 
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "After applying PickList records to configurations for Work Order, " + workOrder, logs);
     }
 
-    private void updateTraceableConfiguration(AgentInfoDTO agentInfo, GWorkOrdersPickList gWorkOrdersPickList,
+    private void updateTraceableConfiguration(AgentInfoDTO agentInfo, String workOrder,
                                               String businessUnit, Long logId,
                                               List<AgentLogDTO> logs) throws Exception {
         List<GWorkOrdersPickList> gWoPickListsResult = stgWoPickListDAO.getGWoPickLists(
-                gWorkOrdersPickList.getWorkOrder(), businessUnit);
+                workOrder, businessUnit);
         if (gWoPickListsResult.isEmpty()) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "G Work Orders Picklist Is Empty", logs);
             return;
         }
 
-        BigDecimal orderQty = stgWorkOrderDAO.getWorkOrder(gWorkOrdersPickList.getWorkOrder(),
+        BigDecimal orderQty = stgWorkOrderDAO.getWorkOrder(workOrder,
                 businessUnit).getOrderQty();
         BigDecimal qtyConfigurations = stgWoPickListDAO.getRowCount("SN_UPPER_LEVEL",
-                gWorkOrdersPickList.getWorkOrder(), businessUnit);
+                workOrder, businessUnit);
         BigDecimal qtyAllocatedSerial = stgWoPickListDAO.getRowCount("G_SERIAL_ASSIGN",
-                gWorkOrdersPickList.getWorkOrder(), businessUnit);
+                workOrder, businessUnit);
 
         if (Objects.equals(orderQty, qtyConfigurations)) {
 
@@ -3566,7 +3575,7 @@ public class InterfaceToTipQaDataService {
                     "%s: Cannot automatically apply pick list data to Work Order configurations. Work Order quantity " +
                      "is %s.\n" + " Number of serial numbers allocated for work order is %s\n" + " Number of " +
                       "configurations created is %s",
-                    gWorkOrdersPickList.getWorkOrder(), String.valueOf(orderQty), String.valueOf(qtyAllocatedSerial),
+                    workOrder, String.valueOf(orderQty), String.valueOf(qtyAllocatedSerial),
                     String.valueOf(qtyConfigurations));
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage,
                     logs);
@@ -3574,10 +3583,11 @@ public class InterfaceToTipQaDataService {
         }
 
 
-        List<Object[]> upperConfigurations = stgWoPickListDAO.getConfigurations(gWorkOrdersPickList.getWorkOrder(),
+        List<Object[]> upperConfigurations = stgWoPickListDAO.getConfigurations(workOrder,
                 businessUnit, false);
-        List<Object[]> lowerConfigurations = stgWoPickListDAO.getConfigurations(gWorkOrdersPickList.getWorkOrder(),
+        List<Object[]> lowerConfigurations = stgWoPickListDAO.getConfigurations(workOrder,
                 businessUnit, true);
+        Map<BigDecimal, Integer> lowerConfigProcessedCnt = new HashMap<>();
 
 
         for (GWorkOrdersPickList pickList : gWoPickListsResult) {
@@ -3602,8 +3612,12 @@ public class InterfaceToTipQaDataService {
             }
             BigDecimal qtyAllocated = BigDecimal.ZERO;
             for (int i = 0; i < filteredList.size(); i++) {
-                if (qtyAllocated.compareTo(BigDecimal.ZERO) != 0 && !Objects.equals(totalQtyIssued, qtyPerLine)) {
+                if (qtyAllocated.compareTo(BigDecimal.ZERO) != 0 && !equalBigDecimal(totalQtyIssued, qtyPerLine)) {
                     break;
+                }
+                if(!processLowerConfigForBomExplosion(lowerConfigProcessedCnt, (BigDecimal) filteredList.get(i)[11],
+                        filteredList.size())){
+                    continue;
                 }
                 BigDecimal llQuantity = filteredList.get(i)[1] == null ? null : BigDecimal.valueOf(
                         (Double) filteredList.get(i)[1]);
@@ -3612,11 +3626,11 @@ public class InterfaceToTipQaDataService {
                 } else {
                     qtyAllocated = qtyAllocated.add(qtyPerLine);
                 }
-                boolean canUpdateTrace = canUpdateTraceability(agentInfo, gWorkOrdersPickList, totalQtyIssued,
+                boolean canUpdateTrace = canUpdateTraceability(agentInfo, pickList, totalQtyIssued,
                         filteredList.get(i), upperConfigurations, qtyConfigurations, qtyPerLine, logId, logs);
 
-                boolean fullyPicked = Objects.equals(totalQtyIssued, gWorkOrdersPickList.getQtyRequired());
-                boolean canAdd = fullyPicked && gWorkOrdersPickList.getRStatus().equals("A");
+                boolean fullyPicked = Objects.equals(totalQtyIssued, pickList.getQtyRequired());
+                boolean canAdd = fullyPicked && pickList.getRStatus().equals("A");
                 if (canUpdateTrace) {
                     BigDecimal llUlsn = (BigDecimal) filteredList.get(i)[3];
                     for (Object[] upperConfig : upperConfigurations) {
@@ -3633,13 +3647,13 @@ public class InterfaceToTipQaDataService {
                     if (canAdd) {
                         if (llQuantity != null && llQuantity.compareTo(totalQtyIssued) < 0) {
                             explodePicklist(agentInfo, filteredList.get(i), upperConfigurations, qtyPerLine,
-                                    businessUnit, gWorkOrdersPickList, logId, logs);
+                                    businessUnit, pickList, logId, logs);
                         } else {
-                            addTracebility(agentInfo, filteredList.get(i), gWorkOrdersPickList, businessUnit, logId,
+                            addTracebility(agentInfo, filteredList.get(i), pickList, businessUnit, logId,
                                     logs);
                         }
                     } else {
-                        clearTracebility(agentInfo, filteredList.get(i), gWorkOrdersPickList, businessUnit, logId,
+                        clearTracebility(agentInfo, filteredList.get(i), pickList, businessUnit, logId,
                                 logs);
                     }
                 } else {
@@ -3647,7 +3661,7 @@ public class InterfaceToTipQaDataService {
                 }
             }
         }
-        updateLowerRevisions(agentInfo, upperConfigurations, lowerConfigurations, gWorkOrdersPickList.getWorkOrder(),
+        updateLowerRevisions(agentInfo, upperConfigurations, lowerConfigurations, workOrder,
                 businessUnit, logId, logs);
     }
 
@@ -3735,6 +3749,12 @@ public class InterfaceToTipQaDataService {
             snLowerLevel.setSnLowerLevelPk(0);
             snLowerLevel.setLlsn(0);
         }
+        SnLowerLevelExt snLowerLevelExt = snLowerLevel.getSnLowerLevelExt();
+        if(isNull(snLowerLevelExt)){
+            snLowerLevelExt = itemDAO.getSnLowerLevelExt(snLowerLevel.getSnLowerLevelPk());
+        }
+        snLowerLevel.setSnLowerLevelExt(snLowerLevelExt);
+        snLowerLevelExt.setSnLowerLevel(snLowerLevel);
         itemDAO.saveSnLowerLevel(snLowerLevel);
     }
 
@@ -3763,7 +3783,7 @@ public class InterfaceToTipQaDataService {
          gWorkOrdersPickList.getSerialNumber() != null && !gWorkOrdersPickList.getSerialNumber().isEmpty();
         boolean isSingleLot = Objects.equals(totalQtyIssued, gWorkOrdersPickList.getQtyIssued());
         String llRegDesignator = (String) lowerConfigObject[2];
-        boolean hasReferenceDesignator = llRegDesignator != null && !llRegDesignator.isEmpty();
+        boolean hasReferenceDesignator = llRegDesignator != null && !llRegDesignator.isEmpty() && !"N/A".equals(llRegDesignator);
         boolean fullyPicked = Objects.equals(totalQtyIssued, gWorkOrdersPickList.getQtyRequired());
         boolean canAdd = fullyPicked && gWorkOrdersPickList.getRStatus().equals("A");
         boolean isPickListAlreadyApplier = checkAlreadyPickListApplied(agentInfo, gWorkOrdersPickList,
@@ -3772,10 +3792,10 @@ public class InterfaceToTipQaDataService {
             return true;
         }
         if (isSerialized) {
-            BigDecimal llQuantity = (BigDecimal) lowerConfigObject[1];
-            result = (qtyConfigurations.compareTo(BigDecimal.ONE) == 0) && Objects.equals(llQuantity,
-                    qtyPerLine) && (!hasReferenceDesignator || (BigDecimal.ONE.compareTo(
-                    gWorkOrdersPickList.getQtyRequired()) == 0));
+            BigDecimal llQuantity = BigDecimal.valueOf((Double)lowerConfigObject[1]);
+            result = (qtyConfigurations.compareTo(BigDecimal.ONE) == 0)
+                    && equalBigDecimal(llQuantity, qtyPerLine)
+                    && (!hasReferenceDesignator || (BigDecimal.ONE.compareTo(gWorkOrdersPickList.getQtyRequired()) == 0));
         } else {
             result = ((qtyConfigurations.compareTo(BigDecimal.ONE) == 0) || isSingleLot) && !hasReferenceDesignator;
         }
@@ -3786,30 +3806,33 @@ public class InterfaceToTipQaDataService {
                                                 Object[] lowerConfigObject, List<Object[]> upperConfig,
                                                 BigDecimal totalQtyIssued, Long logId, List<AgentLogDTO> logs) {
         boolean result = false;
-        List<String> locateValues = new ArrayList<>();
+        List<Pair<Integer, String>> locateValues = new ArrayList<>();
         Object[] copyOfFlc = (Object[]) SerializationUtils.clone(lowerConfigObject);
         String semiColon = "";
         String sLocateFields = "";
         if (gWorkOrdersPickList.getHeatCode() != null && !gWorkOrdersPickList.getHeatCode().isEmpty()) {
             sLocateFields = "HEAT_CODE";
             semiColon = ";";
-            locateValues.add(gWorkOrdersPickList.getHeatCode());
+            locateValues.add(new Pair(8, gWorkOrdersPickList.getHeatCode()));
         }
 
         if (gWorkOrdersPickList.getSerialNumber() != null && !gWorkOrdersPickList.getSerialNumber().isEmpty()) {
             sLocateFields += semiColon + "LL_SERIAL_NUMBER";
             semiColon = ";";
-            locateValues.add(gWorkOrdersPickList.getSerialNumber());
+            locateValues.add(new Pair(6, gWorkOrdersPickList.getSerialNumber()));
 
         }
 
         if (gWorkOrdersPickList.getBatchLotCode() != null && !gWorkOrdersPickList.getBatchLotCode().isEmpty() && upperConfig.size() == 1) {
             sLocateFields += semiColon + "LOT_CODE";
-            locateValues.add(gWorkOrdersPickList.getBatchLotCode());
+            locateValues.add(new Pair(7, gWorkOrdersPickList.getBatchLotCode()));
         }
 
         if (!sLocateFields.isEmpty()) {
             result = true;
+            for( Pair<Integer, String> traceability: locateValues){
+                result &= traceability.getRight().equals(copyOfFlc[traceability.getLeft()]);
+            }
         }
 
         if (result && (Objects.equals(gWorkOrdersPickList.getQtyIssued(), totalQtyIssued) || "A".equals(
@@ -9616,6 +9639,27 @@ stgSpecificCriteria.getSiteCode() : null,
             }
         }
         return customFieldsMap;
+    }
+
+    private boolean processLowerConfigForBomExplosion(Map<BigDecimal, Integer> lowerConfigProcessedCnt, BigDecimal llsn,
+                                                      int filteredListSize){
+        if(lowerConfigProcessedCnt.get(llsn) == null){
+            lowerConfigProcessedCnt.put(llsn, 1);
+        }else if(lowerConfigProcessedCnt.values().stream().collect(Collectors.toList()).size() != filteredListSize){
+            return false;
+        }
+        return true;
+    }
+
+    private void updateUpperTraceability(long ulsn, BigDecimal oldUlRev,
+                                         BigDecimal newUlRev, String businessUnit) throws Exception {
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(businessUnit, ulsn, oldUlRev);
+        snUpperLevel.setUlRev(newUlRev);
+        itemDAO.saveSnUpperLevel(snUpperLevel);
+    }
+
+    private boolean equalBigDecimal(BigDecimal value1, BigDecimal value2){
+        return !isNull(value1) && !isNull(value2) && value1.longValue() == value2.longValue();
     }
 
 }

@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200115a';
   res := update_begin_step(filename, '10.0.0.09');
@@ -26,19 +28,39 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+BEGIN
+  Execute Immediate
+  'alter table G_MANUFACTURING_PLAN add MRP_ROUTE_REV varchar2(6 char)';
+EXCEPTION
+WHEN column_exists THEN
+  NULL;
+END;
 
-Execute Immediate
-'alter table G_MANUFACTURING_PLAN add MRP_ROUTE_REV varchar2(6 char)';
+BEGIN
+  Execute Immediate
+  'alter table G_MANUFACTURING_PLAN_AUDIT add MRP_ROUTE_REV varchar2(6 char)';
+EXCEPTION
+WHEN column_exists THEN
+   NULL;
+END;
 
-Execute Immediate
-'
-alter table G_MANUFACTURING_PLAN_AUDIT add MRP_ROUTE_REV varchar2(6 char)';
+BEGIN
+  Execute Immediate
+  'alter table STG_WORK_ORDER add MRP_ROUTE_REV varchar2(6 char)';
+EXCEPTION
+WHEN column_exists THEN
+   NULL;
+END;
 
-Execute Immediate
-'alter table STG_WORK_ORDER add MRP_ROUTE_REV varchar2(6 char)';
 
-Execute Immediate
-'alter table STG_WORK_ORDER add ALTERNATE varchar2(10 char)';
+BEGIN
+  Execute Immediate
+  'alter table STG_WORK_ORDER add ALTERNATE varchar2(10 char)';
+EXCEPTION
+WHEN column_exists THEN
+   NULL;
+END;
+
 
 Execute Immediate
 'insert into Q_FIELD values(885, ''MRP_REVISION'', ''MANUFACTURING_PLAN_INFO_FIELDS'', ''text'', ''G_MANUFACTURING_PLAN.MRP_ROUTE_REV'', ''T'')';

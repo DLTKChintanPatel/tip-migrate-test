@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm200113b'
 DECLARE @v_completed DATETIME
 
@@ -25,7 +26,12 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table TCM_SETUP Add AUTO_GEN_LABEL nvarchar(1) NOT NULL DEFAULT 'F';
+	set @ex = dbo.columnExists('TCM_SETUP', 'AUTO_GEN_LABEL');
+	if @ex < 1
+	begin
+		Alter Table TCM_SETUP Add AUTO_GEN_LABEL nvarchar(1) NOT NULL DEFAULT 'F';	
+	end;
+	
 		
 	execute update_end_step @p_update_filename = @filename;
 	

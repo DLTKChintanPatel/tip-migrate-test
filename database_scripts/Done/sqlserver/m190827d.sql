@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190827d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.11';
@@ -24,11 +25,24 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_HOST_VENDOR_COMMODITY_STATUS ADD ERROR_CODE NUMERIC(1,0);
+	set @ex = dbo.columnExists('G_HOST_VENDOR_COMMODITY_STATUS', 'ERROR_CODE');
+	if @ex < 1
+	begin
+		ALTER TABLE G_HOST_VENDOR_COMMODITY_STATUS ADD ERROR_CODE NUMERIC(1,0);	
+	end;
 	
-	ALTER TABLE G_HOST_VENDOR_COMMODITY_STATUS ADD ERROR_MSG NVARCHAR(MAX);
+	set @ex = dbo.columnExists('G_HOST_VENDOR_COMMODITY_STATUS', 'ERROR_MSG');
+	if @ex < 1
+	begin
+		ALTER TABLE G_HOST_VENDOR_COMMODITY_STATUS ADD ERROR_MSG NVARCHAR(MAX);	
+	end;
 	
-	ALTER TABLE G_HOST_VENDOR_PART_STATUS ADD ERROR_CODE NUMERIC(1,0);
+	set @ex = dbo.columnExists('G_HOST_VENDOR_PART_STATUS', 'ERROR_CODE');
+	if @ex < 1
+	begin
+		ALTER TABLE G_HOST_VENDOR_PART_STATUS ADD ERROR_CODE NUMERIC(1,0);	
+	end;
+	
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

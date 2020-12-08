@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190625g'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SN_SETUP_EXT ADD ENABLE_LOWER_TRACE_CONF_EMAIL nvarchar(1) DEFAULT('F') NOT NULL;
+	set @ex = dbo.columnExists('SN_SETUP_EXT', 'ENABLE_LOWER_TRACE_CONF_EMAIL');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_SETUP_EXT ADD ENABLE_LOWER_TRACE_CONF_EMAIL nvarchar(1) DEFAULT('F') NOT NULL;	
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

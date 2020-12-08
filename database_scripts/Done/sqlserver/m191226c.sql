@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm191226c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.09';
@@ -24,7 +25,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_ITEM_MASTER_EXT ADD SUPPRESS_MAT_ALLOC_TO_HOST NVARCHAR(1) DEFAULT 'F';
+	set @ex = dbo.columnExists('G_ITEM_MASTER_EXT', 'SUPPRESS_MAT_ALLOC_TO_HOST');
+	if @ex < 1
+	begin
+		ALTER TABLE G_ITEM_MASTER_EXT ADD SUPPRESS_MAT_ALLOC_TO_HOST NVARCHAR(1) DEFAULT 'F';	
+	end;
 	
 end
 go

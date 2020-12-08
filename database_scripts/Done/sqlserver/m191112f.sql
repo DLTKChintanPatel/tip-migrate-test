@@ -12,6 +12,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 select @filename = 'm191112f'
+DECLARE @ex int
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.07';
 if @res = 1
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SN_CUSTOM_DATA ADD SCREEN_NAME nvarchar(80) NOT NULL DEFAULT 'shopData';
+	set @ex = dbo.columnExists('SN_CUSTOM_DATA', 'SCREEN_NAME');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_CUSTOM_DATA ADD SCREEN_NAME nvarchar(80) NOT NULL DEFAULT 'shopData';	
+	end;
 	
 	execute update_end_step @p_update_filename = @filename;
 end

@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190627g'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
@@ -25,9 +26,18 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE RI_SETUP ADD ACTIVATE_SUB_TIER_SUPPLIER nvarchar(1);
+	set @ex = dbo.columnExists('RI_SETUP', 'ACTIVATE_SUB_TIER_SUPPLIER');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_SETUP ADD ACTIVATE_SUB_TIER_SUPPLIER nvarchar(1);	
+	end;
 	
-	ALTER TABLE SR_PART_NUMBER_STATUS ADD USES_SUB_TIER_SUPPLIERS nvarchar(1);
+	set @ex = dbo.columnExists('SR_PART_NUMBER_STATUS', 'USES_SUB_TIER_SUPPLIERS');
+	if @ex < 1
+	begin
+		ALTER TABLE SR_PART_NUMBER_STATUS ADD USES_SUB_TIER_SUPPLIERS nvarchar(1);	
+	end;
+	
 end
 go
 

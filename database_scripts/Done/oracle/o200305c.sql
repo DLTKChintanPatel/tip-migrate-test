@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200305c';
   res := update_begin_step(filename, '10.0.0.11');
@@ -71,15 +73,31 @@ BEGIN
 		
 		execute immediate
 		'CREATE OR REPLACE TRIGGER STG_GT_CAL_RECORD_TRG BEFORE INSERT ON STG_GT_CAL_RECORD FOR EACH ROW WHEN ((NEW.STG_GT_CAL_RECORD_PK IS NULL) OR (NEW.STG_GT_CAL_RECORD_PK < 1)) BEGIN :NEW.STG_GT_CAL_RECORD_PK := STG_GT_CAL_RECORD_SEQ.NEXTVAL; END;';
-
-		execute immediate
-		'ALTER TABLE GT_CAL_RECORD ADD HOST_ORGANIZATION VARCHAR2(10 char) NULL';
 		
-		execute immediate
-		'ALTER TABLE GT_CAL_RECORD ADD HOST_LAST_IMPORT_DATE DATE NULL';
+		BEGIN
+		  execute immediate
+		  'ALTER TABLE GT_CAL_RECORD ADD HOST_ORGANIZATION VARCHAR2(10 char) NULL';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
 		
-		execute immediate
-		'ALTER TABLE GT_CAL_RECORD ADD HOST_MRP_TYPE VARCHAR2(20 char) NULL';
+		BEGIN
+		  execute immediate
+		  'ALTER TABLE GT_CAL_RECORD ADD HOST_LAST_IMPORT_DATE DATE NULL';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
+		
+		BEGIN
+		  execute immediate
+		  'ALTER TABLE GT_CAL_RECORD ADD HOST_MRP_TYPE VARCHAR2(20 char) NULL';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
+		
 
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

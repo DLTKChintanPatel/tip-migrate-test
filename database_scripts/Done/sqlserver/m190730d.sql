@@ -41,11 +41,24 @@ Begin
 		ALTER TABLE NC_TYPE_EXT DROP COLUMN NOTI_TEMPLT_WARN_USER;
 	end;
 	
-	ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_WARN_USER NVARCHAR(100) DEFAULT('Default NC Escalation Template');
+	set @ex = dbo.columnExists('NC_TYPE_EXT', 'NOTI_TEMPLT_WARN_USER');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_WARN_USER NVARCHAR(100) DEFAULT('Default NC Escalation Template');
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_REASSIGNED NVARCHAR(100) DEFAULT('Default NC Notification Template');
+	set @ex = dbo.columnExists('NC_TYPE_EXT', 'NOTI_TEMPLT_REASSIGNED');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_REASSIGNED NVARCHAR(100) DEFAULT('Default NC Notification Template');	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_REASSIGNED NVARCHAR(100);
+	set @ex = dbo.columnExists('NC_TYPE_EXT_HIST', 'NOTI_TEMPLT_REASSIGNED');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_REASSIGNED NVARCHAR(100);	
+	end;
+	
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

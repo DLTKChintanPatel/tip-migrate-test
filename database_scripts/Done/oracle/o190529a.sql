@@ -13,6 +13,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190529a';
   res := update_begin_step(filename, '7.10.9');
@@ -27,14 +29,29 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table G_COMM_CODE add HOST_LAST_IMPORT_DATE date';
+	  BEGIN
+		Execute Immediate
+		'alter table G_COMM_CODE add HOST_LAST_IMPORT_DATE date';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'alter table G_COMM_CODE add HOST_MRP_TYPE varchar2(20 char)';
+	  BEGIN
+		Execute Immediate
+		'alter table G_COMM_CODE add HOST_MRP_TYPE varchar2(20 char)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'alter table G_COMM_CODE add HOST_ORGANIZATION varchar2(10 char)';
+	  BEGIN
+		Execute Immediate
+		'alter table G_COMM_CODE add HOST_ORGANIZATION varchar2(10 char)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
 	  Execute Immediate 
 	  'create table G_AGENT_LOG_HEADER (

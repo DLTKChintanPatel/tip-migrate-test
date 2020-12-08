@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200116a';
   res := update_begin_step(filename, '10.0.0.09');
@@ -25,12 +27,21 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-		Execute Immediate
-		'ALTER TABLE GT_PWADMIN ADD ALW_RVRS_RVS_CAL VARCHAR2(1 char)';
-
-		Execute Immediate
-		'ALTER TABLE GT_PWADMIN ADD ALW_RVRS_RVS_PM VARCHAR2(1 char)';
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE GT_PWADMIN ADD ALW_RVRS_RVS_CAL VARCHAR2(1 char)';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
+		
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE GT_PWADMIN ADD ALW_RVRS_RVS_PM VARCHAR2(1 char)';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
 
 		Execute Immediate
 		'UPDATE GT_PWADMIN SET ALW_RVRS_RVS_CAL = ''F'' WHERE ALW_RVRS_RVS_CAL IS NULL';

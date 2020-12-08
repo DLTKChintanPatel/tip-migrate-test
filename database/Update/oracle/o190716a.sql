@@ -14,6 +14,8 @@ DECLARE
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190716a';
   res := update_begin_step(filename, '7.10.10');
@@ -36,8 +38,13 @@ BEGIN
 			NULL;
 		END;
 	  
-	  Execute Immediate
-	  'alter table G_AGENT_LOG_DETAIL add AGENT_LOG_DETAIL_ID number(10,0)';
+	  BEGIN
+		Execute Immediate
+		'alter table G_AGENT_LOG_DETAIL add AGENT_LOG_DETAIL_ID number(10,0)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
 	  Execute Immediate
 	  'update G_AGENT_LOG_DETAIL set AGENT_LOG_DETAIL_ID = rownum';

@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm191111a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.07';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE RI_TRANSACT ADD INVENTORY_ITEM_NUMBER nvarchar(60);
+	set @ex = dbo.columnExists('RI_TRANSACT', 'INVENTORY_ITEM_NUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_TRANSACT ADD INVENTORY_ITEM_NUMBER nvarchar(60);	
+	end;
 	
 end
 go

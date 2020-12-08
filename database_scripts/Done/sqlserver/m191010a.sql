@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm191010a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.06';
@@ -24,7 +25,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_BOM_LOWER ADD STEP_ORDER NUMERIC(10, 0);
+	set @ex = dbo.columnExists('STG_BOM_LOWER', 'STEP_ORDER');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_BOM_LOWER ADD STEP_ORDER NUMERIC(10, 0);	
+	end;
 	
 	execute update_end_step @p_update_filename = @filename;
 end
