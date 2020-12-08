@@ -1,4 +1,4 @@
-// LINT_TAG 359C6C15BE7820DB1A742684C63601148D488BC46AD9AEC69C471C550EFF5EE1
+// LINT_TAG F9B9C86378754D3DB9911FB210A06EA6B9BC374C64124F20CA1456EA8A793716
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -14,7 +14,7 @@ import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import loginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 
-let smReportSetup = angular.module('smReportSetup', [
+let smReportSetup = angular.module('smreportsetup', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', loginIdFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
