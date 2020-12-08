@@ -1,4 +1,4 @@
-// LINT_TAG F4458B9F1B8F0AE5812753BE50D23D3C122CB439C220CA1A9621C56E7617498B
+// LINT_TAG 75C075351599308A75DA458C964A98D8E3C749E443E3EDC0FDBE4D41A1CF3BFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3587,7 +3587,7 @@ public class InterfaceToTipQaDataService {
                 businessUnit, false);
         List<Object[]> lowerConfigurations = stgWoPickListDAO.getConfigurations(workOrder,
                 businessUnit, true);
-        Map<BigDecimal, Integer> lowerConfigProcessedCnt = new HashMap<>();
+        Map<BigDecimal, Boolean> lowerConfigProcessedCnt = new HashMap<>();
 
 
         for (GWorkOrdersPickList pickList : gWoPickListsResult) {
@@ -3615,8 +3615,8 @@ public class InterfaceToTipQaDataService {
                 if (qtyAllocated.compareTo(BigDecimal.ZERO) != 0 && !equalBigDecimal(totalQtyIssued, qtyPerLine)) {
                     break;
                 }
-                if(!processLowerConfigForBomExplosion(lowerConfigProcessedCnt, (BigDecimal) filteredList.get(i)[11],
-                        filteredList.size())){
+                BigDecimal llsn = (BigDecimal) filteredList.get(i)[11];
+                if(!processLowerConfigForBomExplosion(lowerConfigProcessedCnt,llsn , filteredList.size())){
                     continue;
                 }
                 BigDecimal llQuantity = filteredList.get(i)[1] == null ? null : BigDecimal.valueOf(
@@ -9641,10 +9641,10 @@ stgSpecificCriteria.getSiteCode() : null,
         return customFieldsMap;
     }
 
-    private boolean processLowerConfigForBomExplosion(Map<BigDecimal, Integer> lowerConfigProcessedCnt, BigDecimal llsn,
+    private boolean processLowerConfigForBomExplosion(Map<BigDecimal, Boolean> lowerConfigProcessedCnt, BigDecimal llsn,
                                                       int filteredListSize){
         if(lowerConfigProcessedCnt.get(llsn) == null){
-            lowerConfigProcessedCnt.put(llsn, 1);
+            lowerConfigProcessedCnt.put(llsn, true);
         }else if(lowerConfigProcessedCnt.values().stream().collect(Collectors.toList()).size() != filteredListSize){
             return false;
         }
