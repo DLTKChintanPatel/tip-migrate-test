@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm200115a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.09';
@@ -25,13 +26,30 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
+	set @ex = dbo.columnExists('G_MANUFACTURING_PLAN', 'MRP_ROUTE_REV');
+	if @ex < 1
+	begin
+		alter table G_MANUFACTURING_PLAN add MRP_ROUTE_REV nvarchar(6);	
+	end;
 
-alter table G_MANUFACTURING_PLAN add MRP_ROUTE_REV nvarchar(6);
+	set @ex = dbo.columnExists('G_MANUFACTURING_PLAN_AUDIT', 'MRP_ROUTE_REV');
+	if @ex < 1
+	begin
+		alter table G_MANUFACTURING_PLAN_AUDIT add MRP_ROUTE_REV nvarchar(6);	
+	end;
 
-alter table G_MANUFACTURING_PLAN_AUDIT add MRP_ROUTE_REV nvarchar(6);
+	set @ex = dbo.columnExists('STG_WORK_ORDER', 'MRP_ROUTE_REV');
+	if @ex < 1
+	begin
+		alter table STG_WORK_ORDER add MRP_ROUTE_REV nvarchar(6);	
+	end;
 
-alter table STG_WORK_ORDER add MRP_ROUTE_REV nvarchar(6);
-alter table STG_WORK_ORDER add ALTERNATE nvarchar(10);
+	set @ex = dbo.columnExists('STG_WORK_ORDER', 'ALTERNATE');
+	if @ex < 1
+	begin
+		alter table STG_WORK_ORDER add ALTERNATE nvarchar(10);	
+	end;
+
 
 insert into Q_FIELD values(885, 'MRP_REVISION', 'MANUFACTURING_PLAN_INFO_FIELDS', 'text', 'G_MANUFACTURING_PLAN.MRP_ROUTE_REV', 'T');
 

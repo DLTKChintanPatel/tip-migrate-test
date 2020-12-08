@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190923d';
   res := update_begin_step(filename, '10.0.0.06');
@@ -26,8 +28,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE G_OPERATION_EXT ADD OPERATION_EXT_ID number(10,0)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_OPERATION_EXT ADD OPERATION_EXT_ID number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
 	  Execute Immediate
 	  'UPDATE G_OPERATION_EXT SET OPERATION_EXT_ID = rownum';

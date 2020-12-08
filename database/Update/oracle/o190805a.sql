@@ -14,6 +14,8 @@ DECLARE
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190805a';
   res := update_begin_step(filename, '7.10.10');
@@ -43,11 +45,21 @@ BEGIN
 			NULL;
 		END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE DM_TYPE_EXT ADD DM_TYPE_CODE VARCHAR2(30 char) NOT NULL';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE DM_TYPE_EXT ADD DM_TYPE_CODE VARCHAR2(30 char) NOT NULL';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE DM_TYPE_EXT_HIST ADD DM_TYPE_CODE VARCHAR2(30 char) NOT NULL';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE DM_TYPE_EXT_HIST ADD DM_TYPE_CODE VARCHAR2(30 char) NOT NULL';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
       -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

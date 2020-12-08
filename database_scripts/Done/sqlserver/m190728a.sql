@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190728a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -25,37 +26,102 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_WARN_USER NVARCHAR(100) DEFAULT('Default NC Notification Template');
+	set @ex = dbo.columnExists('NC_TYPE_EXT', 'NOTI_TEMPLT_WARN_USER');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_WARN_USER NVARCHAR(100) DEFAULT('Default NC Notification Template');	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_ESCALATION NVARCHAR(100) DEFAULT('Default NC Escalation Template');
+	set @ex = dbo.columnExists('NC_TYPE_EXT', 'NOTI_TEMPLT_ESCALATION');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_ESCALATION NVARCHAR(100) DEFAULT('Default NC Escalation Template');	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_ASSIGNED NVARCHAR(100) DEFAULT('Default NC Escalation Template');
+	set @ex = dbo.columnExists('NC_TYPE_EXT', 'NOTI_TEMPLT_ASSIGNED');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_ASSIGNED NVARCHAR(100) DEFAULT('Default NC Escalation Template');	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_APPROVED NVARCHAR(100) DEFAULT('Default NC Escalation Template');
+	set @ex = dbo.columnExists('NC_TYPE_EXT', 'NOTI_TEMPLT_APPROVED');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_APPROVED NVARCHAR(100) DEFAULT('Default NC Escalation Template');	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_TASK_COMPLETED NVARCHAR(100) DEFAULT('Default NC Escalation Template');
+	set @ex = dbo.columnExists('NC_TYPE_EXT', 'NOTI_TEMPLT_TASK_COMPLETED');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_TASK_COMPLETED NVARCHAR(100) DEFAULT('Default NC Escalation Template');	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT ADD USE_EMAIL_FOR_NC NVARCHAR(1) DEFAULT('T');
+	set @ex = dbo.columnExists('NC_TYPE_EXT', 'USE_EMAIL_FOR_NC');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT ADD USE_EMAIL_FOR_NC NVARCHAR(1) DEFAULT('T');	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT ADD USE_EMAIL_FOR_APPROVED NVARCHAR(1) DEFAULT('T');
+	set @ex = dbo.columnExists('NC_TYPE_EXT', 'USE_EMAIL_FOR_APPROVED');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT ADD USE_EMAIL_FOR_APPROVED NVARCHAR(1) DEFAULT('T');	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT ADD USE_EMAIL_FOR_TASK_COMPLETED NVARCHAR(1) DEFAULT('T');
+	set @ex = dbo.columnExists('NC_TYPE_EXT', 'USE_EMAIL_FOR_TASK_COMPLETED');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT ADD USE_EMAIL_FOR_TASK_COMPLETED NVARCHAR(1) DEFAULT('T');	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_WARN_USER NVARCHAR(100);
+	set @ex = dbo.columnExists('NC_TYPE_EXT_HIST', 'NOTI_TEMPLT_WARN_USER');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_WARN_USER NVARCHAR(100);	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_ESCALATION NVARCHAR(100);
+	set @ex = dbo.columnExists('NC_TYPE_EXT_HIST', 'NOTI_TEMPLT_ESCALATION');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_ESCALATION NVARCHAR(100);	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_ASSIGNED NVARCHAR(100);
+	set @ex = dbo.columnExists('NC_TYPE_EXT_HIST', 'NOTI_TEMPLT_ASSIGNED');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_ASSIGNED NVARCHAR(100);	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_APPROVED NVARCHAR(100);
+	set @ex = dbo.columnExists('NC_TYPE_EXT_HIST', 'NOTI_TEMPLT_APPROVED');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_APPROVED NVARCHAR(100);	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_TASK_COMPLETED NVARCHAR(100);
+	set @ex = dbo.columnExists('NC_TYPE_EXT_HIST', 'NOTI_TEMPLT_TASK_COMPLETED');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_TASK_COMPLETED NVARCHAR(100);	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT_HIST ADD USE_EMAIL_FOR_NC NVARCHAR(1);
+	set @ex = dbo.columnExists('NC_TYPE_EXT_HIST', 'USE_EMAIL_FOR_NC');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT_HIST ADD USE_EMAIL_FOR_NC NVARCHAR(1);	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT_HIST ADD USE_EMAIL_FOR_APPROVED NVARCHAR(1);
+	set @ex = dbo.columnExists('NC_TYPE_EXT_HIST', 'USE_EMAIL_FOR_APPROVED');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT_HIST ADD USE_EMAIL_FOR_APPROVED NVARCHAR(1);	
+	end;
 	
-	ALTER TABLE NC_TYPE_EXT_HIST ADD USE_EMAIL_FOR_TASK_COMPLETED NVARCHAR(1);
+	set @ex = dbo.columnExists('NC_TYPE_EXT_HIST', 'USE_EMAIL_FOR_TASK_COMPLETED');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT_HIST ADD USE_EMAIL_FOR_TASK_COMPLETED NVARCHAR(1);	
+	end;
+	
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

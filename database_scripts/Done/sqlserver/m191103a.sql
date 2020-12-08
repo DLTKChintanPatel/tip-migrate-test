@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm191103a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.07';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_PO_LINE_ITEM ADD PROCESS_DATE datetime;
+	set @ex = dbo.columnExists('STG_PO_LINE_ITEM', 'PROCESS_DATE');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_PO_LINE_ITEM ADD PROCESS_DATE datetime;	
+	end;
 	execute update_end_step @p_update_filename = @filename;
 end
 go

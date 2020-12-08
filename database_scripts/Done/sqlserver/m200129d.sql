@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm200129d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.10';
@@ -24,9 +25,22 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SR_QIC_RANKS ADD REVISED_BY NVARCHAR(20); 
-	ALTER TABLE SR_QIC_RANKS ADD DATE_REVISED DATETIME; 
-	ALTER TABLE SR_QIC_RANKS ADD REVISION NUMERIC(10,0);
+	set @ex = dbo.columnExists('SR_QIC_RANKS', 'REVISED_BY');
+	if @ex < 1
+	begin
+		ALTER TABLE SR_QIC_RANKS ADD REVISED_BY NVARCHAR(20);	
+	end;
+	set @ex = dbo.columnExists('SR_QIC_RANKS', 'DATE_REVISED');
+	if @ex < 1
+	begin
+		ALTER TABLE SR_QIC_RANKS ADD DATE_REVISED DATETIME; 	
+	end;
+	set @ex = dbo.columnExists('SR_QIC_RANKS', 'REVISION');
+	if @ex < 1
+	begin
+		ALTER TABLE SR_QIC_RANKS ADD REVISION NUMERIC(10,0);	
+	end;
+	
 	
 	CREATE TABLE SR_QIC_RANKS_AUDIT (
 		SUPPLIER_NUMBER NVARCHAR(30) NOT NULL,

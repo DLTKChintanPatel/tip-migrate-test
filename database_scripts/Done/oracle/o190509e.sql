@@ -13,6 +13,8 @@ DECLARE
   filename varchar(10);
   res NUMBER;
   v_column_exists number := 0;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190509e';
   res := update_begin_step(filename, '7.10.9');
@@ -45,78 +47,198 @@ BEGIN
 		  execute immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD MANUFACTURING_PLAN_REQUIRED VARCHAR2(1 CHAR)';
 	  end if;
 	  
-	  execute immediate
-	  'alter table G_WORK_ORDERS add PLAN_NUMBER number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_WORK_ORDERS add PLAN_NUMBER number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_WORK_ORDERS add PLAN_REVISION number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_WORK_ORDERS add PLAN_REVISION number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_WORK_ORDERS add ALTERNATE varchar2(10 char)';
+	  BEGIN
+		execute immediate
+		'alter table G_WORK_ORDERS add ALTERNATE varchar2(10 char)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_WORK_ORDERS add PLAN_APPROVAL_STATUS varchar2(8 char) default ''APPROVED''';
+	  BEGIN
+		execute immediate
+		'alter table G_WORK_ORDERS add PLAN_APPROVAL_STATUS varchar2(8 char) default ''APPROVED''';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_ROUTE_CODE add PLAN_NUMBER number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_ROUTE_CODE add PLAN_NUMBER number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_ROUTE_CODE add PLAN_REVISION number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_ROUTE_CODE add PLAN_REVISION number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_ROUTE_CODE add PLAN_APPROVAL_STATUS varchar2(8 char)';
+	  BEGIN
+		execute immediate
+		'alter table G_ROUTE_CODE add PLAN_APPROVAL_STATUS varchar2(8 char)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_ROUTE_CODE add APPROVAL_MTSN number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_ROUTE_CODE add APPROVAL_MTSN number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_ROUTE_CODE add ATTACH_GRP_APPR number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_ROUTE_CODE add ATTACH_GRP_APPR number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_OPERATION_EXT add PLAN_NUMBER number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_OPERATION_EXT add PLAN_NUMBER number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_OPERATION_EXT add PLAN_REVISION number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_OPERATION_EXT add PLAN_REVISION number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_OPERATION_EXT add COMMON_OPERATION varchar2(1 char)';
+	  BEGIN
+		execute immediate
+		'alter table G_OPERATION_EXT add COMMON_OPERATION varchar2(1 char)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_OPERATION_EXT add PLAN_APPROVAL_STATUS varchar2(8 char)';
+	  BEGIN
+		execute immediate
+		'alter table G_OPERATION_EXT add PLAN_APPROVAL_STATUS varchar2(8 char)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_OPERATION_EXT add G_OPERATION_PK number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_OPERATION_EXT add G_OPERATION_PK number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_OPERATION_EXT add APPROVAL_MTSN number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_OPERATION_EXT add APPROVAL_MTSN number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_OPERATION_EXT add ATTACH_GRP_APPR number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_OPERATION_EXT add ATTACH_GRP_APPR number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_OPERATION_TO_SN_DEFECT add PLAN_NUMBER number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_OPERATION_TO_SN_DEFECT add PLAN_NUMBER number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_OPERATION_TO_SN_DEFECT add PLAN_REVISION number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_OPERATION_TO_SN_DEFECT add PLAN_REVISION number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_OPERATION_TO_SKILL add PLAN_NUMBER number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_OPERATION_TO_SKILL add PLAN_NUMBER number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_OPERATION_TO_SKILL add PLAN_REVISION number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_OPERATION_TO_SKILL add PLAN_REVISION number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_OPERATION add PLAN_NUMBER number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_OPERATION add PLAN_NUMBER number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_OPERATION add PLAN_REVISION number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_OPERATION add PLAN_REVISION number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_ROUTE_OPERATION_STEPS add PLAN_NUMBER number(10,0)';
+	  BEGIN
+		execute immediate
+		'alter table G_ROUTE_OPERATION_STEPS add PLAN_NUMBER number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  execute immediate
-	  'alter table G_ROUTE_OPERATION_STEPS add PLAN_REVISION number(10,0)';
-	  
+	  BEGIN
+		execute immediate
+		'alter table G_ROUTE_OPERATION_STEPS add PLAN_REVISION number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
+
 	  execute immediate
 	  'ALTER TABLE G_OPERATION_EXT DROP CONSTRAINT G_OPERATION_EXT_PK';
 	  

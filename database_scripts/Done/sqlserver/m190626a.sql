@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190626a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
@@ -25,10 +26,18 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	Alter table INT_ROUTE_CODE alter column OPERATION_REMARKS nvarchar(MAX);
-	Alter table INT_ROUTE_CODE ADD STEP_ORDER_SUB numeric(10,0);
+	set @ex = dbo.columnExists('INT_ROUTE_CODE', 'STEP_ORDER_SUB');
+	if @ex < 1
+	begin
+		Alter table INT_ROUTE_CODE ADD STEP_ORDER_SUB numeric(10,0);	
+	end;
 
 	Alter table INT_WORK_ORDER_OPERATION_STEPS alter column OPERATION_REMARKS nvarchar(MAX);
-	Alter table INT_WORK_ORDER_OPERATION_STEPS ADD STEP_ORDER_SUB numeric(10,0);
+	set @ex = dbo.columnExists('INT_WORK_ORDER_OPERATION_STEPS', 'STEP_ORDER_SUB');
+	if @ex < 1
+	begin
+		Alter table INT_WORK_ORDER_OPERATION_STEPS ADD STEP_ORDER_SUB numeric(10,0);	
+	end;
 
 	Alter table INT_SN_BOM_LOWER alter column LL_PART_REV nvarchar(10);
 	Alter table INT_SN_BOM_UPPER alter column UL_PART_REV nvarchar(10);

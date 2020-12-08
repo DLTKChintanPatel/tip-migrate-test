@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190925a';
   res := update_begin_step(filename, '10.0.0.06');
@@ -25,11 +27,22 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE G_BUSINESS_UNIT ADD (ALLOW_MULTI_TIME VARCHAR2(1 CHAR) DEFAULT ''F'')';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_BUSINESS_UNIT ADD (ALLOW_MULTI_TIME VARCHAR2(1 CHAR) DEFAULT ''F'')';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE SFE_CLOCK ADD (CLOCK_FROM_MACHINE VARCHAR2(100 CHAR) )';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SFE_CLOCK ADD (CLOCK_FROM_MACHINE VARCHAR2(100 CHAR) )';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
+	  
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm200123a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.10';
@@ -24,9 +25,22 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE GT_TYPE ADD MANAGE_CALIB_BY_STATUS NVARCHAR(1) DEFAULT 'N';
-	ALTER TABLE GT_TYPE_HIST ADD MANAGE_CALIB_BY_STATUS NVARCHAR(1) DEFAULT 'N';
-	ALTER TABLE GT_STATUS Add PREVENT_CALIB NVARCHAR(1) DEFAULT 'F';
+	set @ex = dbo.columnExists('GT_TYPE', 'MANAGE_CALIB_BY_STATUS');
+	if @ex < 1
+	begin
+		ALTER TABLE GT_TYPE ADD MANAGE_CALIB_BY_STATUS NVARCHAR(1) DEFAULT 'N';	
+	end;
+	set @ex = dbo.columnExists('GT_TYPE_HIST', 'MANAGE_CALIB_BY_STATUS');
+	if @ex < 1
+	begin
+		ALTER TABLE GT_TYPE_HIST ADD MANAGE_CALIB_BY_STATUS NVARCHAR(1) DEFAULT 'N';	
+	end;
+	set @ex = dbo.columnExists('GT_STATUS', 'PREVENT_CALIB');
+	if @ex < 1
+	begin
+		ALTER TABLE GT_STATUS Add PREVENT_CALIB NVARCHAR(1) DEFAULT 'F';	
+	end;
+	
 end
 go
 

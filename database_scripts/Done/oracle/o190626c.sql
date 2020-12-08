@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190626c';
   res := update_begin_step(filename, '7.10.9');
@@ -25,9 +27,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE STG_VENDOR_SITES ADD HOST_SITE_ID varchar2(40 char)';
-	
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE STG_VENDOR_SITES ADD HOST_SITE_ID varchar2(40 char)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
+	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

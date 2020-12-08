@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190716b';
   res := update_begin_step(filename, '7.10.10');
@@ -25,17 +27,38 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table G_TRANSACT_LOG add ATTACHMENT_GRP number(10,0)';
+	  BEGIN
+		Execute Immediate
+		'alter table G_TRANSACT_LOG add ATTACHMENT_GRP number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'alter table G_TRANSACT_LOG add PROPRIETARY varchar2(1 char)';
+	  BEGIN
+		Execute Immediate
+		'alter table G_TRANSACT_LOG add PROPRIETARY varchar2(1 char)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-      Execute Immediate
-	  'alter table G_TRANSACT_LOG add PO_NUMBER varchar2(20 char)';
+	  BEGIN
+		Execute Immediate
+		'alter table G_TRANSACT_LOG add PO_NUMBER varchar2(20 char)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
+      
+	  BEGIN
+		Execute Immediate
+		'alter table G_TRANSACT_LOG add PO_LINE number(10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'alter table G_TRANSACT_LOG add PO_LINE number(10,0)';
 	  
       -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

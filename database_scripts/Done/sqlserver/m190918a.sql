@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190918a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.06';
@@ -25,9 +26,22 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_HOST_TRANS ADD TASK_ID NUMERIC(10,0);
-    ALTER TABLE G_HOST_TRANS ADD PROJECT_ID NUMERIC(10,0);
-    ALTER TABLE G_HOST_TRANS ADD LOCATOR_ID NUMERIC(10,0);
+	set @ex = dbo.columnExists('G_HOST_TRANS', 'TASK_ID');
+	if @ex < 1
+	begin
+		ALTER TABLE G_HOST_TRANS ADD TASK_ID NUMERIC(10,0);	
+	end;
+    set @ex = dbo.columnExists('G_HOST_TRANS', 'PROJECT_ID');
+	if @ex < 1
+	begin
+		ALTER TABLE G_HOST_TRANS ADD PROJECT_ID NUMERIC(10,0);	
+	end;
+    set @ex = dbo.columnExists('G_HOST_TRANS', 'LOCATOR_ID');
+	if @ex < 1
+	begin
+		ALTER TABLE G_HOST_TRANS ADD LOCATOR_ID NUMERIC(10,0);	
+	end;
+	
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

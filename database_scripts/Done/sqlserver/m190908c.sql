@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190908c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.11';
@@ -27,7 +28,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	IF COL_LENGTH('G_ITEM_MASTER_EXT','SEND_BUYER_MAT_OVER_CONS_NOTIF') IS NULL ALTER TABLE G_ITEM_MASTER_EXT ADD SEND_BUYER_MAT_OVER_CONS_NOTIF NVARCHAR(1);
     
-    ALTER TABLE TCM_SETUP ADD MATL_OVER_CONS_NOTIF_TEMPLATE NVARCHAR(100);
+	set @ex = dbo.columnExists('TCM_SETUP', 'MATL_OVER_CONS_NOTIF_TEMPLATE');
+	if @ex < 1
+	begin
+		ALTER TABLE TCM_SETUP ADD MATL_OVER_CONS_NOTIF_TEMPLATE NVARCHAR(100);	
+	end;
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

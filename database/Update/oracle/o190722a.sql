@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190722a';
   res := update_begin_step(filename, '7.10.10');
@@ -25,17 +27,37 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_US varchar2(50 char)';
+	  BEGIN
+		Execute Immediate
+		'alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_US varchar2(50 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_UK varchar2(50 char)';
+	  BEGIN
+		Execute Immediate
+		'alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_UK varchar2(50 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-      Execute Immediate
-	  'alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_US varchar2(50 char)';
-	  
-	  Execute Immediate
-	  'alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_UK varchar2(50 char)';
+	  BEGIN
+		Execute Immediate
+		'alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_US varchar2(50 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
+      
+	  BEGIN
+		Execute Immediate
+		'alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_UK varchar2(50 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

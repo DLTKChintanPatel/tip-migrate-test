@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190625d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table TCM_INV_STAT Add DFLT_OPN_CNTNR_TRNCTN nvarchar(1);
+	set @ex = dbo.columnExists('TCM_INV_STAT', 'DFLT_OPN_CNTNR_TRNCTN');
+	if @ex < 1
+	begin
+		Alter Table TCM_INV_STAT Add DFLT_OPN_CNTNR_TRNCTN nvarchar(1);	
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

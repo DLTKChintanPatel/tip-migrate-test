@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190715b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table STG_WORK_ORDER add CONTRACT nvarchar(130);
+	set @ex = dbo.columnExists('STG_WORK_ORDER', 'CONTRACT');
+	if @ex < 1
+	begin
+		alter table STG_WORK_ORDER add CONTRACT nvarchar(130);	
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

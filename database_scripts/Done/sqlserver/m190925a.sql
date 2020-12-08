@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190925a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.06';
@@ -24,9 +25,17 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_BUSINESS_UNIT ADD ALLOW_MULTI_TIME NVARCHAR(1) DEFAULT 'F' WITH VALUES;
-
-	ALTER TABLE SFE_CLOCK ADD CLOCK_FROM_MACHINE NVARCHAR(100);
+	set @ex = dbo.columnExists('G_BUSINESS_UNIT', 'ALLOW_MULTI_TIME');
+	if @ex < 1
+	begin
+		ALTER TABLE G_BUSINESS_UNIT ADD ALLOW_MULTI_TIME NVARCHAR(1) DEFAULT 'F' WITH VALUES;	
+	end;
+	
+	set @ex = dbo.columnExists('SFE_CLOCK', 'CLOCK_FROM_MACHINE');
+	if @ex < 1
+	begin
+		ALTER TABLE SFE_CLOCK ADD CLOCK_FROM_MACHINE NVARCHAR(100);	
+	end;
 	
 	execute update_end_step @p_update_filename = @filename;
 end

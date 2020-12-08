@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190627e'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
@@ -28,16 +29,45 @@ Begin
 	IF COL_LENGTH('G_ITEM_MASTER_EXT','COOLER_LIFE_MINUTES') IS NULL ALTER TABLE G_ITEM_MASTER_EXT ADD COOLER_LIFE_MINUTES numeric(10,0);
 
 	IF COL_LENGTH('G_ITEM_MASTER_EXT','COOLER_LIFE_WARNING_MINUTES') IS NULL ALTER TABLE G_ITEM_MASTER_EXT ADD COOLER_LIFE_WARNING_MINUTES numeric(10,0);
-
-	ALTER TABLE IM_MATERIAL_ALLOCATION ADD COOLER_EXPIRATION_DATE datetime;
-
-	ALTER TABLE IM_MATERIAL_ALLOCATION ADD REMAINING_COOLER_MINUTES numeric(10,0);
-
-	ALTER TABLE GT_MASTER ADD STORAGE_TYPE nvarchar(7);
 	
-	ALTER TABLE GT_MASTER_HIST ADD STORAGE_TYPE nvarchar(7);
+	set @ex = dbo.columnExists('IM_MATERIAL_ALLOCATION', 'COOLER_EXPIRATION_DATE');
+	if @ex < 1
+	begin
+		ALTER TABLE IM_MATERIAL_ALLOCATION ADD COOLER_EXPIRATION_DATE datetime;	
+	end;
 	
-	ALTER TABLE TCM_TRANSACTION ADD STORAGE_TYPE nvarchar(7);
+	set @ex = dbo.columnExists('IM_MATERIAL_ALLOCATION', 'REMAINING_COOLER_MINUTES');
+	if @ex < 1
+	begin
+		ALTER TABLE IM_MATERIAL_ALLOCATION ADD REMAINING_COOLER_MINUTES numeric(10,0);	
+	end;
+	
+	set @ex = dbo.columnExists('GT_MASTER', 'STORAGE_TYPE');
+	if @ex < 1
+	begin
+		ALTER TABLE GT_MASTER ADD STORAGE_TYPE nvarchar(7);	
+	end;
+	
+	set @ex = dbo.columnExists('GT_MASTER_HIST', 'STORAGE_TYPE');
+	if @ex < 1
+	begin
+		ALTER TABLE GT_MASTER_HIST ADD STORAGE_TYPE nvarchar(7);	
+	end;
+	
+	set @ex = dbo.columnExists('TCM_TRANSACTION', 'STORAGE_TYPE');
+	if @ex < 1
+	begin
+		ALTER TABLE TCM_TRANSACTION ADD STORAGE_TYPE nvarchar(7);	
+	end;
+	
+
+	
+
+	
+	
+	
+	
+	
 	
 end
 go

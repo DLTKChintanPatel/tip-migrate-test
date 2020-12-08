@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o191204b';
   res := update_begin_step(filename, '10.0.0.08');
@@ -26,15 +28,38 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------		
-		Execute Immediate
-		'ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD REVISED_BY varchar2(8 char)'; 
-		Execute Immediate
-		'ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD DATE_REVISED DATE';
-		Execute Immediate
-		'ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD RI_RECORD_REVISION number(10, 0)';
-		Execute Immediate
-		'ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD R_STATUS varchar2(1 char)';
-
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD REVISED_BY varchar2(8 char)'; 
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD DATE_REVISED DATE';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD RI_RECORD_REVISION number(10, 0)';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD R_STATUS varchar2(1 char)';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		
 		Execute Immediate
 		'CREATE TABLE RI_SUB_TIER_ASSO_AUDIT (
 			RI_SUB_TIER_ASSO_AUDIT_PK number(10,0) NOT NULL,

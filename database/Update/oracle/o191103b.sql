@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o191103b';
   res := update_begin_step(filename, '10.0.0.07');
@@ -26,11 +28,21 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE STG_OPERATION ADD WHO_MODIFIED VARCHAR2(8 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE STG_OPERATION ADD WHO_MODIFIED VARCHAR2(8 CHAR)';
+	  EXCEPTION
+	  WHEN column_exists THEN
+	    NULL;
+	  END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE STG_OPERATION ADD DATE_MODIFIED DATE';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE STG_OPERATION ADD DATE_MODIFIED DATE';
+	  EXCEPTION
+	  WHEN column_exists THEN
+	    NULL;
+	  END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

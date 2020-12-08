@@ -14,6 +14,8 @@ DECLARE
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200214c';
   res := update_begin_step(filename, '10.0.0.10');
@@ -51,11 +53,22 @@ BEGIN
 		  WHEN column_not_exists THEN
 			NULL;
 		END;
-
-		execute immediate 
-		'ALTER TABLE STG_OPERATION ADD HOST_LAST_MODIFIED_DATE DATE';
-		execute immediate 
-		'ALTER TABLE STG_OPERATION ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+		
+		BEGIN
+		  execute immediate 
+		  'ALTER TABLE STG_OPERATION ADD HOST_LAST_MODIFIED_DATE DATE';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		
+		BEGIN
+		  execute immediate 
+		  'ALTER TABLE STG_OPERATION ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190730b';
   res := update_begin_step(filename, '7.10.10');
@@ -26,8 +28,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table G_UI_RECORDS_TO_ELEMENTS add G_UI_ELEMENTS_REVISION NUMBER (10,0)';
+	  BEGIN
+		Execute Immediate
+		'alter table G_UI_RECORDS_TO_ELEMENTS add G_UI_ELEMENTS_REVISION NUMBER (10,0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

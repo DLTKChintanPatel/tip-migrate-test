@@ -13,6 +13,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm200131c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.10';
@@ -27,8 +28,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-
-	ALTER TABLE G_STANDARD_TEXT ADD APPLIES_TO_CA_FOLLOWUP NVARCHAR(1) DEFAULT 'F';
+	set @ex = dbo.columnExists('G_STANDARD_TEXT', 'APPLIES_TO_CA_FOLLOWUP');
+	if @ex < 1
+	begin
+		ALTER TABLE G_STANDARD_TEXT ADD APPLIES_TO_CA_FOLLOWUP NVARCHAR(1) DEFAULT 'F';	
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

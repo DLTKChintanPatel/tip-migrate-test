@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190904a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.11';
@@ -25,9 +26,21 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_UI_ELEMENTS ADD MACHINE_CAPABLE nvarchar(1);
-    ALTER TABLE G_UI_ELEMENTS ADD MACHINE_DATA_RETRIEVAL_METHOD nvarchar(1);
-    ALTER TABLE G_UI_ELEMENTS ADD MACHINE_DATA_DEVICE_ID nvarchar(40);
+	set @ex = dbo.columnExists('G_UI_ELEMENTS', 'MACHINE_CAPABLE');
+	if @ex < 1
+	begin
+		ALTER TABLE G_UI_ELEMENTS ADD MACHINE_CAPABLE nvarchar(1);	
+	end;
+    set @ex = dbo.columnExists('G_UI_ELEMENTS', 'MACHINE_DATA_RETRIEVAL_METHOD');
+	if @ex < 1
+	begin
+		ALTER TABLE G_UI_ELEMENTS ADD MACHINE_DATA_RETRIEVAL_METHOD nvarchar(1);	
+	end;
+    set @ex = dbo.columnExists('G_UI_ELEMENTS', 'MACHINE_DATA_DEVICE_ID');
+	if @ex < 1
+	begin
+		ALTER TABLE G_UI_ELEMENTS ADD MACHINE_DATA_DEVICE_ID nvarchar(40);	
+	end;
 	
 end
 go

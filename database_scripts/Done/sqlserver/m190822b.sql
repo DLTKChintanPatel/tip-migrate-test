@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190822b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.11';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE Q_FIELD ADD FORCE_UPPER NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	set @ex = dbo.columnExists('Q_FIELD', 'FORCE_UPPER');
+	if @ex < 1
+	begin
+		ALTER TABLE Q_FIELD ADD FORCE_UPPER NVARCHAR(1) DEFAULT 'F' WITH VALUES;	
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

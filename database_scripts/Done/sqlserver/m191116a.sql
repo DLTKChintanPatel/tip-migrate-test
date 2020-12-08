@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm191116a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.07';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SN_SETUP_EXT ADD NOTIFY_TEMPLATE NVARCHAR(100);
+	set @ex = dbo.columnExists('SN_SETUP_EXT', 'NOTIFY_TEMPLATE');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_SETUP_EXT ADD NOTIFY_TEMPLATE NVARCHAR(100);	
+	end;
 	
 	execute update_end_step @p_update_filename = @filename;
 end

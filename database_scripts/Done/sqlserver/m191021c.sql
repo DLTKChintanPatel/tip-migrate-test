@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm191021c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.06';
@@ -24,8 +25,18 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE NC_TYPE_EXT ADD LOCK_PN_REV_FLD_GEN NVARCHAR(1);
-	ALTER TABLE NC_TYPE_EXT_HIST ADD LOCK_PN_REV_FLD_GEN NVARCHAR(1);
+	set @ex = dbo.columnExists('NC_TYPE_EXT', 'LOCK_PN_REV_FLD_GEN');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT ADD LOCK_PN_REV_FLD_GEN NVARCHAR(1);	
+	end;
+	
+	set @ex = dbo.columnExists('NC_TYPE_EXT_HIST', 'LOCK_PN_REV_FLD_GEN');
+	if @ex < 1
+	begin
+		ALTER TABLE NC_TYPE_EXT_HIST ADD LOCK_PN_REV_FLD_GEN NVARCHAR(1);	
+	end;
+	
 	
 end
 go

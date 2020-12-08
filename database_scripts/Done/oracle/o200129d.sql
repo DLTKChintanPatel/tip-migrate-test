@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200129d';
   res := update_begin_step(filename, '10.0.0.10');
@@ -25,13 +27,30 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-		Execute Immediate
-		'ALTER TABLE SR_QIC_RANKS ADD REVISED_BY VARCHAR2(20 char)'; 
-		Execute Immediate
-		'ALTER TABLE SR_QIC_RANKS ADD DATE_REVISED DATE'; 
-		Execute Immediate
-		'ALTER TABLE SR_QIC_RANKS ADD REVISION NUMBER(10,0)';
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE SR_QIC_RANKS ADD REVISED_BY VARCHAR2(20 char)'; 
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
+		
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE SR_QIC_RANKS ADD DATE_REVISED DATE'; 
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
+		
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE SR_QIC_RANKS ADD REVISION NUMBER(10,0)';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
+		
 		Execute Immediate
 		'UPDATE SR_QIC_RANKS SET REVISION = 1 WHERE REVISION IS NULL';
 		Execute Immediate

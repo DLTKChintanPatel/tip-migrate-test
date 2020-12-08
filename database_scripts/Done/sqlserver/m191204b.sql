@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm191204b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.08';
@@ -25,10 +26,27 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD REVISED_BY nvarchar(8); 
-	ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD DATE_REVISED datetime;
-	ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD RI_RECORD_REVISION numeric(10, 0);
-	ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD R_STATUS nvarchar(1);
+	set @ex = dbo.columnExists('RI_SUB_TIER_ASSOCIATION', 'REVISED_BY');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD REVISED_BY nvarchar(8); 	
+	end;
+	set @ex = dbo.columnExists('RI_SUB_TIER_ASSOCIATION', 'DATE_REVISED');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD DATE_REVISED datetime;	
+	end;
+	set @ex = dbo.columnExists('RI_SUB_TIER_ASSOCIATION', 'RI_RECORD_REVISION');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD RI_RECORD_REVISION numeric(10, 0);	
+	end;
+	set @ex = dbo.columnExists('RI_SUB_TIER_ASSOCIATION', 'R_STATUS');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD R_STATUS nvarchar(1);	
+	end;
+	
 
 	CREATE TABLE RI_SUB_TIER_ASSO_AUDIT (
 		RI_SUB_TIER_ASSO_AUDIT_PK numeric(10,0) NOT NULL IDENTITY(1,1),

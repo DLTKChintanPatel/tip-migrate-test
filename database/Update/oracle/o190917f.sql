@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190917f';
   res := update_begin_step(filename, '10.0.0.06');
@@ -26,23 +28,54 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE STG_WORK_ORDER ADD PROJECT_ID NUMBER(10,0)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE STG_WORK_ORDER ADD PROJECT_ID NUMBER(10,0)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE STG_WORK_ORDER ADD TASK_ID NUMBER(10,0)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE STG_WORK_ORDER ADD TASK_ID NUMBER(10,0)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE STG_WORK_ORDER ADD PLANNING_GROUP VARCHAR2(30 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE STG_WORK_ORDER ADD PLANNING_GROUP VARCHAR2(30 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_WORK_ORDERS ADD PROJECT_ID NUMBER(10,0)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_WORK_ORDERS ADD PROJECT_ID NUMBER(10,0)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_WORK_ORDERS ADD TASK_ID NUMBER(10,0)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_WORK_ORDERS ADD TASK_ID NUMBER(10,0)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_WORK_ORDERS ADD PLANNING_GROUP VARCHAR2(30 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_WORK_ORDERS ADD PLANNING_GROUP VARCHAR2(30 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
+	  
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

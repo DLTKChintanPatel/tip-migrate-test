@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190521b';
   res := update_begin_step(filename, '7.10.9');
@@ -25,71 +27,182 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE GT_FED_SUPPLY_CLASS ADD REVISED_BY varchar2(8 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_FED_SUPPLY_CLASS ADD REVISED_BY varchar2(8 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_FED_SUPPLY_CLASS ADD DATE_REVISED date';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_FED_SUPPLY_CLASS ADD DATE_REVISED date';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_INDUSTRIAL_SEC_CLASS ADD REVISED_BY varchar2(8 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_INDUSTRIAL_SEC_CLASS ADD REVISED_BY varchar2(8 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_INDUSTRIAL_SEC_CLASS ADD DATE_REVISED date';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_INDUSTRIAL_SEC_CLASS ADD DATE_REVISED date';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_INTERVAL ADD REVISED_BY varchar2(8 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_INTERVAL ADD REVISED_BY varchar2(8 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_INTERVAL ADD DATE_REVISED date';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_INTERVAL ADD DATE_REVISED date';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_COMM_CODE ADD REVISED_BY varchar2(8 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_COMM_CODE ADD REVISED_BY varchar2(8 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_COMM_CODE ADD DATE_REVISED date';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_COMM_CODE ADD DATE_REVISED date';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_REPAIR_CD ADD REVISED_BY varchar2(8 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_REPAIR_CD ADD REVISED_BY varchar2(8 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_REPAIR_CD ADD DATE_REVISED date';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_REPAIR_CD ADD DATE_REVISED date';	  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_LOCATION ADD REVISED_BY varchar2(8 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_LOCATION ADD REVISED_BY varchar2(8 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_LOCATION ADD DATE_REVISED date';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_LOCATION ADD DATE_REVISED date';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_TOOL_CLASS ADD REVISED_BY varchar2(8 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_TOOL_CLASS ADD REVISED_BY varchar2(8 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_TOOL_CLASS ADD DATE_REVISED date';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_TOOL_CLASS ADD DATE_REVISED date';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_CATEGORY ADD REVISED_BY varchar2(8 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_CATEGORY ADD REVISED_BY varchar2(8 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_CATEGORY ADD DATE_REVISED date';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_CATEGORY ADD DATE_REVISED date';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_TOOL_LIMITATIONS ADD REVISED_BY varchar2(8 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_TOOL_LIMITATIONS ADD REVISED_BY varchar2(8 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_TOOL_LIMITATIONS ADD DATE_REVISED date';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_TOOL_LIMITATIONS ADD DATE_REVISED date';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_TOOL_CRITICALITY ADD REVISED_BY varchar2(8 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_TOOL_CRITICALITY ADD REVISED_BY varchar2(8 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_TOOL_CRITICALITY ADD DATE_REVISED date';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_TOOL_CRITICALITY ADD DATE_REVISED date';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_STATUS ADD REVISED_BY varchar2(8 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_STATUS ADD REVISED_BY varchar2(8 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE GT_STATUS ADD DATE_REVISED date';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE GT_STATUS ADD DATE_REVISED date';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
+	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

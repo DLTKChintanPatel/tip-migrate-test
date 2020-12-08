@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190708d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SN_BOM_LOWER ADD STEP_ORDER_SUB numeric(10, 0);
+	set @ex = dbo.columnExists('SN_BOM_LOWER', 'STEP_ORDER_SUB');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_BOM_LOWER ADD STEP_ORDER_SUB numeric(10, 0);	
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
