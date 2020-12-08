@@ -5,13 +5,13 @@
        date: 12/07/2020
    versions: 10.0.0.15
       issue: TWJ-1712
-       desc: Add columns in RI staging and base tables to support receiver data segement functionality
+       desc: Add columns in RI staging and base tables to support receiver data segment functionality
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm201207a'
+select @filename = 'm201208a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
 if @res = 1

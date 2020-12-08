@@ -5,7 +5,7 @@
        date: 12/07/2020
    versions: 10.0.0.15
       issue: TWJ-1712
-       desc: Add columns in RI staging and base tables to support receiver data segement functionality
+       desc: Add columns in RI staging and base tables to support receiver data segment functionality
 */
 
 
@@ -15,7 +15,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o201207a';
+  filename := 'o201208a';
   res := update_begin_step(filename, '10.0.0.15');
   if res = 1 then
     Begin
