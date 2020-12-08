@@ -1,4 +1,4 @@
-// LINT_TAG E0043F75B64A94A1EBCE44A9B74DF3D7BEE33D086A7A0FB31FE4886182F4DA30
+// LINT_TAG 2CF866BB3AAF38614B7A182E191ACF5F3E559808E3BCB9797B435E9E8E0A4B33
 'use strict';
 import $log from 'hlog';
 
@@ -308,7 +308,7 @@ class ipInspectIdentService {
                 "displayLabelID": "INSPECTION_SEQUENCE_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "isRequired":     true,
+                "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.inspectDetails.ipRec",
                 "bindValue":      "ipsn",
