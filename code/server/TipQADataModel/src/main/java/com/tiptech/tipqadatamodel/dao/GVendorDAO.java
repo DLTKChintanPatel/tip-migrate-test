@@ -1,4 +1,4 @@
-// LINT_TAG 34ADFEA442082944B634EF04999DA192128E03D4A390A8E93DE14423004B70B
+// LINT_TAG C5C057246CE9297B2F6269C2186259E8827C49DF65F959AA4062DF187D210A80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -790,5 +790,16 @@ public class GVendorDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         List<GVendor> response = queryList(GVendor.class, conditions);
         return response;
+    }
+
+    @Transactional
+    public List<GVendor> getGVendorListPerParent(String parentVNumber, List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendor.class);
+        cr.add(Restrictions.eq("parentVNumber", parentVNumber));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GVendor> vendorList = (List<GVendor>) cr.list();
+        return vendorList;
     }
 }
