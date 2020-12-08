@@ -1,4 +1,4 @@
-// LINT_TAG 5DCF784E25BA0E66E29B049B19215318757EB387CCE57ACC63260C6600DAEE7A
+// LINT_TAG C545B4B6209F6BCD796AA9BB1D1071D0114CF5FD0F3A86026F2226FD9E9C5ED0
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2527,6 +2527,7 @@ class tcDetailService {
                             row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
                             row.dateConfirmed = typeof row.dateConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
                             row.dateModified = typeof row.dateModified != 'string' ? thisScope.dateToFrmtDate(row.dateModified) : row.dateModified;
+                            row.shelfLifeExpiration = typeof row.shelfLifeExpiration != 'string' ? thisScope.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
                             row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
                             rows.push(row);
                         }
