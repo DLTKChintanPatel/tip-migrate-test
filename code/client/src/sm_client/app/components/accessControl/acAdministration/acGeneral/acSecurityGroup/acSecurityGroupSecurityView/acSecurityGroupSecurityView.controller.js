@@ -1,4 +1,4 @@
-// LINT_TAG C6AA1CE7380CE3CD648D261936FB42103261666710FBDEF21762AA8F09AC8B8A
+// LINT_TAG A1E831BA4CFCE7425AEA4CA4246E6E71B2D0BBE27BD731442CC5391FE42A9A4B
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -86,7 +86,8 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             "businessUnit":                this.userData.businessUnit,
             "allowFreeformToUser":         "F",
             "allowDenyApqType":            "D",
-            "denyAppAccess":               "F"
+            "denyAppAccess":               "F",
+            "allowShowSqlForReport":       "F",
         };
     }
 }

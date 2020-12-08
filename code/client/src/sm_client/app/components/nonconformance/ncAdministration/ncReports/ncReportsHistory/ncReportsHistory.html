@@ -153,8 +153,9 @@
                                 <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
                             </div>
                             <div class="col-md-6">
-                                <input ng-disabled="false" type="checkbox" ng-model="vm.record.showSqlQuery"
-                                ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'bc078cef6c2a921fae92a58cae27b35b33cbf3422ab06adcbb3e73bb7211731b:16')" />
+                                <input type="checkbox" ng-model="vm.record.showSqlQuery"
+                                ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'bc078cef6c2a921fae92a58cae27b35b33cbf3422ab06adcbb3e73bb7211731b:16')" 
+                                ng-disabled="vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                                 <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                             </div>
                         </div>
