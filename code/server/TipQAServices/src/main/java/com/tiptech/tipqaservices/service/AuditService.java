@@ -1,4 +1,4 @@
-// LINT_TAG D590F6624D5F1A0262AF510D021FABC5B6843109D4DC226A0CB3A87C71E226DA
+// LINT_TAG 21EDFC6DDBD0B5BEB64612B157B6E4160AE3C4EE8217BD46D7BAE5419133C0EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,12 +21,15 @@ import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
@@ -63,7 +66,11 @@ import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
+import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.domain.SrStatChange;
+import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmEscalationDTO;
@@ -355,6 +362,15 @@ public class AuditService {
     @Autowired
     private ZGlobalIdDAO zGlobalIdDAO;
 
+    @Autowired
+    private GVendorSitesDAO gVendorSitesDAO;
+
+    @Autowired
+    private GVendorSurveyDAO gVendorSurveyDAO;
+
+    @Autowired
+    private SupplierStatusCodesDAO supplierStatusCodesDao;
+
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         return getAuditIdentification(req, false);
     }
@@ -497,6 +513,7 @@ public class AuditService {
     
     public CreateOrUpdateAuditRequestDTO createOrUpdateAudit(CreateOrUpdateAuditRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         CreateOrUpdateAuditRequestDTO request = req;
+        boolean isCompleting = false;
         if(!isNullorEmpty(request.getAmRecord().getAuditType())){
             AmRecord amRecord = null;
             AmRecord oldAmRecord = null;
@@ -513,6 +530,9 @@ public class AuditService {
 //                    if(!canSave){
 //                        return req;
 //                    }
+                    if("C".equals(request.getAmRecord().getAuditStatus()) && !"C".equals(amRecord.getAuditStatus())){
+                        isCompleting = true;
+                    }
                     oldAmRecord = new AmRecord();
                     BeanUtils.copyProperties(amRecord, oldAmRecord);
                     amRecordPk = amRecord.getAmRecordPk();
@@ -562,6 +582,11 @@ public class AuditService {
                         }
                         auditDAO.updateAmRecord(amRecord, false);
                     }
+
+                    if(isCompleting){
+                        updateSmPerAudit(amRecord, amType, amRecord.getSupplier(), amRecord.getSiteCode(), businessUnits);
+                    }
+
                     req.setAmRecord(amRecord);
                     AuditIdentificationRequestDTO identificationRequestDTO = new AuditIdentificationRequestDTO();
                     identificationRequestDTO.setAmSn(amRecord.getAmsn());
@@ -616,6 +641,60 @@ public class AuditService {
         }
 
         return tempMessage.trim();
+    }
+
+    private void updateSmPerAudit(AmRecord amRecord, AmType amType, String supplier, String siteCode, List<String> buList) {
+        //check for supplier
+        GVendorSites smRecord = gVendorSitesDAO.getVendorDetails( amRecord.getBusinessUnit(), siteCode, supplier );
+        if(isNull(smRecord)){
+            return;
+        }
+
+        //update survey result tab
+        if("A".equals(amType.getVUpdateResults())){
+            GVendorSurvey smSurvey = gVendorSurveyDAO.getSurveyRecord( amRecord.getBusinessUnit(), smRecord.getVNumber(), smRecord.getSiteCode() );
+            if(isNull(smSurvey)){
+                smSurvey = new GVendorSurvey(smRecord.getVNumber(), smRecord.getSiteCode(), amRecord.getBusinessUnit(), "F", 0, "F");
+            }
+            smSurvey.setAmsn(amRecord.getAmsn());
+            smSurvey.setPcntMaxWeighted(amRecord.getPcntMaxWeighted());
+            smSurvey.setPcntPassed(amRecord.getPcntPassed());
+            smSurvey.setSurveyLast(amRecord.getDateCompleted());
+            smSurvey.setSurveyNext(amRecord.getScheduledDate());
+            smSurvey.setSurveyType(amRecord.getAuditType());
+            smSurvey.setSurveyReq("F");
+            smSurvey.setSurveyBy(amRecord.getAuditPerformedBy());
+            gVendorSurveyDAO.createOrUpdateVendorSurvey(smSurvey);
+        }
+
+        //insert status update
+        if(amType.getVPercentage() != null && !isNullorEmpty(amType.getVHiRating()) && !isNullorEmpty(amType.getVLowRating()) && amType.getVPercentage() != null) {
+            SrStatChange srStat = new SrStatChange(smRecord.getVNumber(), amRecord.getDateCompleted(), amRecord.getAuditPerformedBy(), amRecord.getBusinessUnit(), smRecord.getSiteCode());
+            if(amRecord.getPcntPassed().compareTo(amType.getVPercentage()) == 0 || amRecord.getPcntPassed().compareTo(amType.getVPercentage()) == 1){
+                srStat.setNewStatus(amType.getVHiRating());
+                srStat.setCReason("Successful Audit Completion Audit #" + amRecord.getAmsn());
+            } else {
+                srStat.setNewStatus(amType.getVLowRating());
+                srStat.setCReason("Unsuccessful Audit Completion Audit #" + amRecord.getAmsn());
+            }
+            SrValidStatus validStatus = supplierStatusCodesDao.getSupplierStatusCode(srStat.getNewStatus(), srStat.getBusinessUnit());
+            if(isNull(validStatus)){
+                return;
+            }
+            srStat.setSupplierStatus(validStatus.getSupplierStatus());
+            supplierStatusCodesDao.createOrUpdateSupplierStatus(srStat);
+
+            //child records
+            GBusinessUnit bu = businessUnitDAO.getGBusinessUnit(smRecord.getBusinessUnit());
+            if("T".equals(bu.getIncludeChildSuppliers())){
+                List<GVendor> childList = gVendorDAO.getGVendorListPerParent(supplier, buList);
+                for(GVendor ven : childList) {
+                    updateSmPerAudit(amRecord, amType, ven.getVNumber(), siteCode, buList);
+                }
+            }
+
+        }
+
     }
 
     private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {

@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190808a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_WORK_CENTER ADD TRANS_TYPE nvarchar(1) NOT NULL;
+	set @ex = dbo.columnExists('STG_WORK_CENTER', 'TRANS_TYPE');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_WORK_CENTER ADD TRANS_TYPE nvarchar(1) NOT NULL;			
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

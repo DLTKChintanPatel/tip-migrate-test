@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190812a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -24,7 +25,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE TCM_PWADMIN ADD ALLOW_TRANS_ALLOC_LAB_WORK nvarchar(1) NOT NULL DEFAULT 'F';
+	set @ex = dbo.columnExists('TCM_PWADMIN', 'ALLOW_TRANS_ALLOC_LAB_WORK');
+	if @ex < 1
+	begin
+		ALTER TABLE TCM_PWADMIN ADD ALLOW_TRANS_ALLOC_LAB_WORK nvarchar(1) NOT NULL DEFAULT 'F';	
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

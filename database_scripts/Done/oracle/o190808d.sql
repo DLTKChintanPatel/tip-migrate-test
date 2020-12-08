@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190808d';
   res := update_begin_step(filename, '7.10.10');
@@ -26,8 +28,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table G_UI_ELEMENTS add CARRY_FORWARD_DATA varchar2(1 char)';
+	  BEGIN
+		Execute Immediate
+		'alter table G_UI_ELEMENTS add CARRY_FORWARD_DATA varchar2(1 char)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
 	  Execute Immediate
 	  'update G_UI_ELEMENTS set CARRY_FORWARD_DATA = ''F''';

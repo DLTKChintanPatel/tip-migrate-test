@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o191021b';
   res := update_begin_step(filename, '10.0.0.06');
@@ -26,11 +28,21 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table G_WORK_ORDER_OPERATION_STEPS add PLAN_NUMBER number(10,0) default ''0'' not null';
+	  BEGIN
+		Execute Immediate
+		'alter table G_WORK_ORDER_OPERATION_STEPS add PLAN_NUMBER number(10,0) default ''0'' not null';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'alter table G_WORK_ORDER_OPERATION_STEPS add PLAN_REVISION number(10,0) default ''0'' not null';
+	  BEGIN
+		Execute Immediate
+		'alter table G_WORK_ORDER_OPERATION_STEPS add PLAN_REVISION number(10,0) default ''0'' not null';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

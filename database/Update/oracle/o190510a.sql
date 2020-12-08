@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190510a';
   res := update_begin_step(filename, '7.10.9');
@@ -26,11 +28,21 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table SN_CUSTOM_DATA add SERIAL_NUM varchar2(40 char)';
+	  BEGIN
+		Execute Immediate
+		'alter table SN_CUSTOM_DATA add SERIAL_NUM varchar2(40 char)';
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'alter table SN_CUSTOM_DATA add SN_TRANS_HIST_SNSN number(10, 0)';
+	  BEGIN
+		Execute Immediate
+		'alter table SN_CUSTOM_DATA add SN_TRANS_HIST_SNSN number(10, 0)'; 
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;  
 	  
 	  Execute Immediate
 	  'UPDATE SN_CUSTOM_DATA SET SN_TRANS_HIST_SNSN = 0';

@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190714a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -24,7 +25,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_SERIAL_NUM ADD TRACE_CODE NVARCHAR(60);
+	set @ex = dbo.columnExists('STG_SERIAL_NUM', 'TRACE_CODE');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_SERIAL_NUM ADD TRACE_CODE NVARCHAR(60);	
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

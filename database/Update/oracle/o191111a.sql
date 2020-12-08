@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o191111a';
   res := update_begin_step(filename, '10.0.0.07');
@@ -26,8 +28,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE RI_TRANSACT ADD INVENTORY_ITEM_NUMBER VARCHAR2(60 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE RI_TRANSACT ADD INVENTORY_ITEM_NUMBER VARCHAR2(60 CHAR)';
+	  EXCEPTION
+	  WHEN column_exists THEN
+	    NULL;
+	  END;
 	  
 	  Execute Immediate
 	  'UPDATE RI_TRANSACT SET INVENTORY_ITEM_NUMBER = (SELECT INVENTORY_ITEM_NUMBER FROM RI_TRANSACT_EXT WHERE RI_TRANSACT.RI_TRANSACT_PK = RI_TRANSACT_EXT.RI_TRANSACT_PK)';

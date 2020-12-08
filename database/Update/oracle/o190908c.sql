@@ -13,6 +13,8 @@ DECLARE
   filename varchar(10);
   res NUMBER;
   v_column_exists number := 0;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190908c';
   res := update_begin_step(filename, '7.10.11');
@@ -39,8 +41,13 @@ BEGIN
 	  execute immediate
 	  'update G_ITEM_MASTER_EXT set SEND_BUYER_MAT_OVER_CONS_NOTIF = ''F'' where SEND_BUYER_MAT_OVER_CONS_NOTIF is null';
 	  
-	  execute immediate
-	  'alter table TCM_SETUP add MATL_OVER_CONS_NOTIF_TEMPLATE varchar2(100 char)';
+	  BEGIN
+		execute immediate
+		'alter table TCM_SETUP add MATL_OVER_CONS_NOTIF_TEMPLATE varchar2(100 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

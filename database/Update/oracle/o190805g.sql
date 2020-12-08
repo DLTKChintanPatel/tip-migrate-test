@@ -14,6 +14,8 @@ DECLARE
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190805g';
   res := update_begin_step(filename, '7.10.10');
@@ -36,9 +38,14 @@ BEGIN
 			NULL;
 		END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_LOGGED_IN_USERS ADD SESSION_ID varchar2(100 char) NOT NULL';
-	  
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_LOGGED_IN_USERS ADD SESSION_ID varchar2(100 char) NOT NULL';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
+	 
 	  Execute Immediate
 	  'CREATE UNIQUE INDEX G_LOGGED_IN_USERS_001 ON G_LOGGED_IN_USERS (BUSINESS_UNIT,LOGINID,SESSION_ID)';
 	  

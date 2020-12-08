@@ -12,6 +12,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 select @filename = 'm190508d'
+DECLARE @ex int
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
 if @res = 1
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE RI_SETUP ADD PROMPT_TO_ASSOCIATE_INVENTORY nvarchar(2) DEFAULT 'F';
+	set @ex = dbo.columnExists('RI_SETUP', 'PROMPT_TO_ASSOCIATE_INVENTORY');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_SETUP ADD PROMPT_TO_ASSOCIATE_INVENTORY nvarchar(2) DEFAULT 'F';	
+	end
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

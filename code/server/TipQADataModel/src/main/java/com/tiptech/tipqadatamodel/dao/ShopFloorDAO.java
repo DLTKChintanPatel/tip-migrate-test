@@ -730,6 +730,7 @@ public class ShopFloorDAO extends BaseDAO {
             cr.add(Restrictions.disjunction()
                     .add(Restrictions.eq("routeCode", req.getRouteCode()))
                     .add(Restrictions.isNull("routeCode"))
+                    .add(Restrictions.eq("routeCode", "N/A"))
             );
         }
     }

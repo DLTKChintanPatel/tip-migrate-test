@@ -10107,4 +10107,14 @@ SUB_DIVIDED = Sub Divided
 CONTRACT_AUTHORIZING_DOCUMENT_NUMBER = Contract Authorizing Document Number
 CONTRACT_DATE_OF_AUTHORIZING_DOCUMENT = Contract Date of Authorizing Document
 ENTER_VALID_STARTING_SERIAL_NUMBER=Please enter a valid Starting Serial Number before continuing
+RECEIVER_INTERFACE = Receiver Interface
+RECEIVER_STAGING_TABLE_FIELD_LINK = Receiver Staging Table Field to link
+CUSTOM_FIELD_LABELING = Custom Field Labeling
+TRANSACT_GRID_CUSTOM1_LABEL = Transact Result Grid CUSTOM 1 Label
+TRANSACT_GRID_CUSTOM2_LABEL = Transact Result Grid CUSTOM 2 Label
+TRANSACT_GRID_CUSTOM3_LABEL = Transact Result Grid CUSTOM 3 Label
+ALL_CUSTOM_FIELD_LINKED = All Custom fields are linked to active Data Segments
+DATA_SEGMENT_REACTIVATION_NOT_ALLOWED = An active data segment is linked to the associated custom field. Reactivation is not allowed for this Data Segment
+ALLOW_USERS_TO_ENABLE_THE_SHOW_SQL_FOR_REPORTS = Allow users to Enable the 'Show SQL' for reports
+CAUTION_ENABLING_SHOW_SQL_CAN_EXPOSE_THE_BACKGROUND_TABLES_TO_USERS = Caution: Enabling 'Show SQL' can expose the background tables to users.
 

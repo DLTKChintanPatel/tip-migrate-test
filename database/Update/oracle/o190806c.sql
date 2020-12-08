@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190806c';
   res := update_begin_step(filename, '7.10.10');
@@ -26,14 +28,29 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE G_DEPARTMENTS ADD HOST_LAST_IMPORT_DATE date DEFAULT sysdate';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_DEPARTMENTS ADD HOST_LAST_IMPORT_DATE date DEFAULT sysdate';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_DEPARTMENTS ADD HOST_MRP_TYPE varchar2(20 char) DEFAULT ''TIPQA'' NOT NULL';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_DEPARTMENTS ADD HOST_MRP_TYPE varchar2(20 char) DEFAULT ''TIPQA'' NOT NULL';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_DEPARTMENTS ADD HOST_ORGANIZATION varchar2(10 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_DEPARTMENTS ADD HOST_ORGANIZATION varchar2(10 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

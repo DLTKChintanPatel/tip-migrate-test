@@ -18,6 +18,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o191127a';
   res := update_begin_step(filename, '10.0.0.08');
@@ -33,176 +35,516 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_COST_WORK_TYPE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_COST_WORK_TYPE ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
 		
-		Execute Immediate
-        'ALTER TABLE CH_COST_WORK_TYPE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-        'ALTER TABLE CH_COST_WORK_TYPE ADD DATE_REVISED DATE NULL';
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE NC_TASK_CODE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+         'ALTER TABLE NC_TASK_CODE ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;	
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_CLAUSE_CODE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_CLAUSE_CODE ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_DEPARTMENTS ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_DEPARTMENTS ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+			
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE TM_JOB_CODE ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE TM_JOB_CODE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+				
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE AC_EXPORT_CLASSIFICATION ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE AC_EXPORT_CLASSIFICATION ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+			
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_BIN_LOCATION_CODES ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_BIN_LOCATION_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;	
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_DEFECT_CODES ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;	
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_DEFECT_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+			
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_PART_GROUP ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_PART_GROUP ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_ACTION_CODES ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_ACTION_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_CAUSE_CODES ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_CAUSE_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_COMPLAINT_CODE ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_COMPLAINT_CODE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
 
-		Execute Immediate
-        'ALTER TABLE NC_TASK_CODE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-        'ALTER TABLE NC_TASK_CODE ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_CLAUSE_CODE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-        'ALTER TABLE G_CLAUSE_CODE ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_DEPARTMENTS ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE G_DEPARTMENTS ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE TM_JOB_CODE ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE TM_JOB_CODE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE AC_EXPORT_CLASSIFICATION ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE AC_EXPORT_CLASSIFICATION ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_BIN_LOCATION_CODES ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE G_BIN_LOCATION_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_DEFECT_CODES ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE G_DEFECT_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_PART_GROUP ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE G_PART_GROUP ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_ACTION_CODES ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE G_ACTION_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_CAUSE_CODES ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE G_CAUSE_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_COMPLAINT_CODE ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE G_COMPLAINT_CODE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_CA_CODE ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE G_CA_CODE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE TM_WORK_SHIFT ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-        'ALTER TABLE TM_WORK_SHIFT ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-        'ALTER TABLE AM_PF_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-        'ALTER TABLE AM_PF_CODES ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-        'ALTER TABLE CA_CATEGORY ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-        'ALTER TABLE CA_CATEGORY ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-        'ALTER TABLE CA_HUMAN_FACTOR_CATEGORY ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-        'ALTER TABLE CA_HUMAN_FACTOR_CATEGORY ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_RISK_ASSESSMENT_LEVEL ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-        'ALTER TABLE G_RISK_ASSESSMENT_LEVEL ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_DISP_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-        'ALTER TABLE G_DISP_CODES ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_COMM_CODE ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE G_COMM_CODE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_LOCATION_CODES ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE G_LOCATION_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE CH_CUSTOMER_TYPE ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE CH_CUSTOMER_TYPE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE CH_ENVIRONMENT ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE CH_ENVIRONMENT ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE CH_EVENT_LOCATION ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE CH_EVENT_LOCATION ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE CH_MANUFACTURER_SITE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-        'ALTER TABLE CH_MANUFACTURER_SITE ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-        'ALTER TABLE CH_PRODUCT_SUBGROUP ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-        'ALTER TABLE CH_PRODUCT_SUBGROUP ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-        'ALTER TABLE CH_PRODUCT_GROUP ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-        'ALTER TABLE CH_PRODUCT_GROUP ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_PROGRAM_CODE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-        'ALTER TABLE G_PROGRAM_CODE ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_PROCESS_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-        'ALTER TABLE G_PROCESS_CODES ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-        'ALTER TABLE TM_PERSONNEL_CLASS ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE TM_PERSONNEL_CLASS ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE TM_PERSONNEL_TYPE ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE TM_PERSONNEL_TYPE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE G_SUBSCRIPTION_IDENT ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE G_SUBSCRIPTION_IDENT ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE AC_PERSONNEL_TITLE ADD DATE_REVISED DATE NULL';
-		Execute Immediate
-        'ALTER TABLE AC_PERSONNEL_TITLE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-
-		Execute Immediate
-        'ALTER TABLE CH_SOURCE ADD REVISED_BY VARCHAR2(8 char) NULL';
-		Execute Immediate
-        'ALTER TABLE CH_SOURCE ADD DATE_REVISED DATE NULL';
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_CA_CODE ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_CA_CODE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+				
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE TM_WORK_SHIFT ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE TM_WORK_SHIFT ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE AM_PF_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE AM_PF_CODES ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+				
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CA_CATEGORY ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CA_CATEGORY ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+				
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CA_HUMAN_FACTOR_CATEGORY ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CA_HUMAN_FACTOR_CATEGORY ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_RISK_ASSESSMENT_LEVEL ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_RISK_ASSESSMENT_LEVEL ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_DISP_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_DISP_CODES ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+				
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_COMM_CODE ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_COMM_CODE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_LOCATION_CODES ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_LOCATION_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+			
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_CUSTOMER_TYPE ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_CUSTOMER_TYPE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;	
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_ENVIRONMENT ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_ENVIRONMENT ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_EVENT_LOCATION ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_EVENT_LOCATION ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_MANUFACTURER_SITE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;	
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_MANUFACTURER_SITE ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;	
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_PRODUCT_SUBGROUP ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_PRODUCT_SUBGROUP ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_PRODUCT_GROUP ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_PRODUCT_GROUP ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_PROGRAM_CODE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_PROGRAM_CODE ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_PROCESS_CODES ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_PROCESS_CODES ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;		
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE TM_PERSONNEL_CLASS ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;	
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE TM_PERSONNEL_CLASS ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;	
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE TM_PERSONNEL_TYPE ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;	
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE TM_PERSONNEL_TYPE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;	
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_SUBSCRIPTION_IDENT ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;	
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_SUBSCRIPTION_IDENT ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;	
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE AC_PERSONNEL_TITLE ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE AC_PERSONNEL_TITLE ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_SOURCE ADD REVISED_BY VARCHAR2(8 char) NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE CH_SOURCE ADD DATE_REVISED DATE NULL';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

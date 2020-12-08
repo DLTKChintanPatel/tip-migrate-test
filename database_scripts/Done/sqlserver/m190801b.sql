@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190801b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_LOGGED_IN_USERS ADD R_STATUS nvarchar(1) DEFAULT 'A' NOT NULL;
+	set @ex = dbo.columnExists('G_LOGGED_IN_USERS', 'R_STATUS');
+	if @ex < 1
+	begin
+		ALTER TABLE G_LOGGED_IN_USERS ADD R_STATUS nvarchar(1) DEFAULT 'A' NOT NULL;	
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

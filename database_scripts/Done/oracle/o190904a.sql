@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190904a';
   res := update_begin_step(filename, '7.10.11');
@@ -26,14 +28,29 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE G_UI_ELEMENTS ADD MACHINE_CAPABLE varchar2(1 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_UI_ELEMENTS ADD MACHINE_CAPABLE varchar2(1 char)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_UI_ELEMENTS ADD MACHINE_DATA_RETRIEVAL_METHOD varchar2(1 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_UI_ELEMENTS ADD MACHINE_DATA_RETRIEVAL_METHOD varchar2(1 char)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_UI_ELEMENTS ADD MACHINE_DATA_DEVICE_ID varchar2(40 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_UI_ELEMENTS ADD MACHINE_DATA_DEVICE_ID varchar2(40 char)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
 	  Execute Immediate
 	  'UPDATE G_UI_ELEMENTS SET MACHINE_CAPABLE = ''F'' WHERE MACHINE_CAPABLE IS NULL AND (ELEMENT_TYPE = ''spcDataEntry'' OR ELEMENT_TYPE = ''input'' OR ELEMENT_TYPE = ''number'')';
