@@ -1,10 +1,13 @@
-// LINT_TAG 5E836E2CF7A1B8C56546E9102B601E34734C6766B028852DA11533770A764723
+// LINT_TAG D60225F6EF859CCB2F95C960CC78CBEABABAB672E1E9BA039C924D815BA1F626
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
+import java.math.BigDecimal;
+
 public class TcGetLowerRequestDTO {
     private long ulsn;
+    private BigDecimal ulRev;
     private String serialNumber;
     private String partNumber;
     private String traceBySerialNumber;
@@ -75,6 +78,14 @@ public class TcGetLowerRequestDTO {
 
     public void setInventoryItemNumber(String inventoryItemNumber) {
         this.inventoryItemNumber = inventoryItemNumber;
+    }
+
+    public BigDecimal getUlRev() {
+        return ulRev;
+    }
+
+    public void setUlRev(BigDecimal ulRev) {
+        this.ulRev = ulRev;
     }
 
     public boolean validate() throws Exception {
