@@ -14,6 +14,8 @@ DECLARE
   filename varchar(10);
   res NUMBER;
   v_column_exists number := 0;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190902a';
   res := update_begin_step(filename, '7.10.11');
@@ -37,11 +39,21 @@ BEGIN
 		  execute immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD TCM_OVER_CONSUMPTION_VLD VARCHAR2(1 CHAR)';
 	  end if;
 	  
-	  Execute Immediate
-	  'ALTER TABLE TCM_ALLOC_STAT ADD HOST_TRANSACTION_TYPE_ID varchar2(40 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE TCM_ALLOC_STAT ADD HOST_TRANSACTION_TYPE_ID varchar2(40 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE TCM_ALLOC_STAT ADD TRANSACTION_TYPE varchar2(1 char)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE TCM_ALLOC_STAT ADD TRANSACTION_TYPE varchar2(1 char)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
 	  Execute Immediate
 	  'UPDATE TCM_ALLOC_STAT SET TRANSACTION_TYPE = ''P'' WHERE TRANSACTION_TYPE IS NULL';

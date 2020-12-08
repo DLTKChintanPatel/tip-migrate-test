@@ -3,6 +3,8 @@ DECLARE
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o191018a';
   res := update_begin_step(filename, '10.0.0.06');
@@ -27,8 +29,13 @@ BEGIN
 			NULL;
 		END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD TCM_INVENTORY_PK NUMBER(10,0) NOT NULL';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD TCM_INVENTORY_PK NUMBER(10,0) NOT NULL';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

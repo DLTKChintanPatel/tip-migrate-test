@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190709a';
   res := update_begin_step(filename, '7.10.10');
@@ -26,9 +28,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE SN_LOWER_LEVEL ADD STEP_ORDER_SUB NUMBER(10, 0)';
-	
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_LOWER_LEVEL ADD STEP_ORDER_SUB NUMBER(10, 0)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
+	 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

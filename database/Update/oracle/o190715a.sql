@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190715a';
   res := update_begin_step(filename, '7.10.10');
@@ -26,20 +28,46 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE AC_PWADMIN ADD ALW_APPLY_VIEW VARCHAR2(1 CHAR) DEFAULT (''F'') NOT NULL';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE AC_PWADMIN ADD ALW_APPLY_VIEW VARCHAR2(1 CHAR) DEFAULT (''F'') NOT NULL';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE AC_PWADMIN ADD ALW_PREVIEW_VIEW_RESULTS VARCHAR2(1 CHAR) DEFAULT (''F'') NOT NULL';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE AC_PWADMIN ADD ALW_PREVIEW_VIEW_RESULTS VARCHAR2(1 CHAR) DEFAULT (''F'') NOT NULL';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-      Execute Immediate
-	  'ALTER TABLE AC_PWADMIN ADD ALW_ACCESS_CONFIGURE_SCHEMA VARCHAR2(1 CHAR) DEFAULT (''F'') NOT NULL';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE AC_PWADMIN ADD ALW_ACCESS_CONFIGURE_SCHEMA VARCHAR2(1 CHAR) DEFAULT (''F'') NOT NULL';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
+      
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE AC_PWADMIN ADD ALW_DELETE_INTERFACE_PROFILE VARCHAR2(1 CHAR) DEFAULT (''F'') NOT NULL';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE AC_PWADMIN ADD ALW_DELETE_INTERFACE_PROFILE VARCHAR2(1 CHAR) DEFAULT (''F'') NOT NULL';
-	  
-      Execute Immediate
-	  'ALTER TABLE AC_PWADMIN ADD ALW_ADD_EDIT_INTERFACE_PROFILE VARCHAR2(1 CHAR) DEFAULT (''F'') NOT NULL';
+	  BEGIN
+		Execute Immediate
+	  'ALTER TABLE AC_PWADMIN ADD ALW_ADD_EDIT_INTERFACE_PROFILE VARCHAR2(1 CHAR) DEFAULT (''F'') NOT NULL';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
+  
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

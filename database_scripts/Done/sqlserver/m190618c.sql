@@ -12,6 +12,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190618c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
@@ -26,7 +27,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE AM_PWADMIN ADD ALW_CREATE_SCHED_AUDIT NVARCHAR(1) DEFAULT 'F' NOT NULL;
+	set @ex = dbo.columnExists('AM_PWADMIN', 'ALW_CREATE_SCHED_AUDIT');
+	if @ex < 1
+	begin
+		ALTER TABLE AM_PWADMIN ADD ALW_CREATE_SCHED_AUDIT NVARCHAR(1) DEFAULT 'F' NOT NULL;	
+	end;
 	
 end
 go

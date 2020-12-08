@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int 
 select @filename = 'm190731c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_CLAUSE_CODE ADD CLAUSE_TEXT NVARCHAR(MAX);
+	set @ex = dbo.columnExists('STG_CLAUSE_CODE', 'CLAUSE_TEXT');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_CLAUSE_CODE ADD CLAUSE_TEXT NVARCHAR(MAX);	
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

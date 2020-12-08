@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o191126c';
   res := update_begin_step(filename, '10.0.0.08');
@@ -26,26 +28,66 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE G_DESIGN_AUTHORITY ADD REVISED_BY VARCHAR2(8 char) NULL';
+        EXCEPTION
+          WHEN column_exists THEN
+            NULL;
+        END;
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE G_DESIGN_AUTHORITY ADD DATE_REVISED DATE NULL';
+        EXCEPTION
+          WHEN column_exists THEN
+            NULL;
+        END;
+		
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE G_FACTORY_CODE ADD REVISED_BY VARCHAR2(8 char) NULL';
+        EXCEPTION
+          WHEN column_exists THEN
+            NULL;
+        END;
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE G_FACTORY_CODE ADD DATE_REVISED DATE NULL';
+        EXCEPTION
+          WHEN column_exists THEN
+            NULL;
+        END;
 
-		Execute Immediate
-		'ALTER TABLE G_DESIGN_AUTHORITY ADD REVISED_BY VARCHAR2(8 char) NULL';
-		Execute Immediate
-		'ALTER TABLE G_DESIGN_AUTHORITY ADD DATE_REVISED DATE NULL';
-	
-		Execute Immediate
-		'ALTER TABLE G_FACTORY_CODE ADD REVISED_BY VARCHAR2(8 char) NULL';
-		Execute Immediate
-		'ALTER TABLE G_FACTORY_CODE ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-		'ALTER TABLE G_FRACAS_IDENTIFIER ADD REVISED_BY VARCHAR2(8 char) NULL';
-		Execute Immediate
-		'ALTER TABLE G_FRACAS_IDENTIFIER ADD DATE_REVISED DATE NULL';
-
-		Execute Immediate
-		'ALTER TABLE G_DEFECT_LOCATION ADD REVISED_BY VARCHAR2(8 char) NULL';
-		Execute Immediate
-		'ALTER TABLE G_DEFECT_LOCATION ADD DATE_REVISED DATE NULL';
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE G_FRACAS_IDENTIFIER ADD REVISED_BY VARCHAR2(8 char) NULL';
+        EXCEPTION
+          WHEN column_exists THEN
+            NULL;
+        END;
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE G_FRACAS_IDENTIFIER ADD DATE_REVISED DATE NULL';
+        EXCEPTION
+          WHEN column_exists THEN
+            NULL;
+        END;
+		
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE G_DEFECT_LOCATION ADD REVISED_BY VARCHAR2(8 char) NULL';
+        EXCEPTION
+          WHEN column_exists THEN
+            NULL;
+        END;
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE G_DEFECT_LOCATION ADD DATE_REVISED DATE NULL';
+        EXCEPTION
+          WHEN column_exists THEN
+            NULL;
+        END;
+		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190815b';
   res := update_begin_step(filename, '7.10.11');
@@ -25,35 +27,85 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE SN_TRANS_CURR ADD SUPERVISOR VARCHAR2(8 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_TRANS_CURR ADD SUPERVISOR VARCHAR2(8 CHAR)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE SN_TRANS_CURR ADD COMMENTS_MTSN NUMBER(10, 0)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_TRANS_CURR ADD COMMENTS_MTSN NUMBER(10, 0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_TRANS_CURR ADD ATTACHMENT_GRP NUMBER(10, 0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE SN_TRANS_CURR ADD ATTACHMENT_GRP NUMBER(10, 0)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_TRANS_CURR_AUDIT ADD SUPERVISOR VARCHAR2(8 CHAR)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE SN_TRANS_CURR_AUDIT ADD SUPERVISOR VARCHAR2(8 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_TRANS_CURR_AUDIT ADD COMMENTS_MTSN NUMBER(10, 0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE SN_TRANS_CURR_AUDIT ADD COMMENTS_MTSN NUMBER(10, 0)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_TRANS_CURR_AUDIT ADD ATTACHMENT_GRP NUMBER(10, 0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE SN_TRANS_CURR_AUDIT ADD ATTACHMENT_GRP NUMBER(10, 0)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_TRANS_HIST ADD SUPERVISOR VARCHAR2(8 CHAR)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE SN_TRANS_HIST ADD SUPERVISOR VARCHAR2(8 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_TRANS_HIST ADD COMMENTS_MTSN NUMBER(10, 0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE SN_TRANS_HIST ADD COMMENTS_MTSN NUMBER(10, 0)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_TRANS_HIST_AUDIT ADD SUPERVISOR VARCHAR2(8 CHAR)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE SN_TRANS_HIST_AUDIT ADD SUPERVISOR VARCHAR2(8 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_TRANS_HIST_AUDIT ADD COMMENTS_MTSN NUMBER(10, 0)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE SN_TRANS_HIST_AUDIT ADD COMMENTS_MTSN NUMBER(10, 0)';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

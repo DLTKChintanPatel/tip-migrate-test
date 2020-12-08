@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm200116a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.09';
@@ -24,8 +25,17 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE GT_PWADMIN ADD ALW_RVRS_RVS_CAL NVARCHAR(1); 
-	ALTER TABLE GT_PWADMIN ADD ALW_RVRS_RVS_PM NVARCHAR(1); 
+	set @ex = dbo.columnExists('GT_PWADMIN', 'ALW_RVRS_RVS_CAL');
+	if @ex < 1
+	begin
+		ALTER TABLE GT_PWADMIN ADD ALW_RVRS_RVS_CAL NVARCHAR(1); 	
+	end;
+	set @ex = dbo.columnExists('GT_PWADMIN', 'ALW_RVRS_RVS_PM');
+	if @ex < 1
+	begin
+		ALTER TABLE GT_PWADMIN ADD ALW_RVRS_RVS_PM NVARCHAR(1);	
+	end;
+	 
 end
 go
 

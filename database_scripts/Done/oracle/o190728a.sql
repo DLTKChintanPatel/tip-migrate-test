@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190728a';
   res := update_begin_step(filename, '7.10.10');
@@ -26,53 +28,134 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_WARN_USER VARCHAR2(100 CHAR) DEFAULT(''Default NC Notification Template'')';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_WARN_USER VARCHAR2(100 CHAR) DEFAULT(''Default NC Notification Template'')';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_ESCALATION VARCHAR2(100 CHAR) DEFAULT(''Default NC Escalation Template'')';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_ESCALATION VARCHAR2(100 CHAR) DEFAULT(''Default NC Escalation Template'')';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_ASSIGNED VARCHAR2(100 CHAR) DEFAULT(''Default NC Escalation Template'')';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_ASSIGNED VARCHAR2(100 CHAR) DEFAULT(''Default NC Escalation Template'')';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_APPROVED VARCHAR2(100 CHAR) DEFAULT(''Default NC Escalation Template'')';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_APPROVED VARCHAR2(100 CHAR) DEFAULT(''Default NC Escalation Template'')';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_TASK_COMPLETED VARCHAR2(100 CHAR) DEFAULT(''Default NC Escalation Template'')';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_TASK_COMPLETED VARCHAR2(100 CHAR) DEFAULT(''Default NC Escalation Template'')';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT ADD USE_EMAIL_FOR_NC VARCHAR2(1 CHAR) DEFAULT(''T'')';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT ADD USE_EMAIL_FOR_NC VARCHAR2(1 CHAR) DEFAULT(''T'')';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT ADD USE_EMAIL_FOR_APPROVED VARCHAR2(1 CHAR) DEFAULT(''T'')';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT ADD USE_EMAIL_FOR_APPROVED VARCHAR2(1 CHAR) DEFAULT(''T'')';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT ADD USE_EMAIL_FOR_TASK_COMPLETED VARCHAR2(1 CHAR) DEFAULT(''T'')';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT ADD USE_EMAIL_FOR_TASK_COMPLETED VARCHAR2(1 CHAR) DEFAULT(''T'')';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_WARN_USER VARCHAR2(100 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_WARN_USER VARCHAR2(100 CHAR)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_ESCALATION VARCHAR2(100 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_ESCALATION VARCHAR2(100 CHAR)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_ASSIGNED VARCHAR2(100 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_ASSIGNED VARCHAR2(100 CHAR)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_APPROVED VARCHAR2(100 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_APPROVED VARCHAR2(100 CHAR)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_TASK_COMPLETED VARCHAR2(100 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_TASK_COMPLETED VARCHAR2(100 CHAR)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT_HIST ADD USE_EMAIL_FOR_NC VARCHAR2(1 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT_HIST ADD USE_EMAIL_FOR_NC VARCHAR2(1 CHAR)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT_HIST ADD USE_EMAIL_FOR_APPROVED VARCHAR2(1 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT_HIST ADD USE_EMAIL_FOR_APPROVED VARCHAR2(1 CHAR)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NC_TYPE_EXT_HIST ADD USE_EMAIL_FOR_TASK_COMPLETED VARCHAR2(1 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT_HIST ADD USE_EMAIL_FOR_TASK_COMPLETED VARCHAR2(1 CHAR)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
+	  
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

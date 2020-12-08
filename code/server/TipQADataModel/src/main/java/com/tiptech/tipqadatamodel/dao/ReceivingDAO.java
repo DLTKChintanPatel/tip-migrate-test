@@ -1,4 +1,4 @@
-// LINT_TAG 136A77401AB542EFFE61A22ED78002DD94E5E5A280B256DB877CA7E025FC1A28
+// LINT_TAG C6DB625B998E5031B993A32220355FA587218402A91A10DA7364DEDC59FC9B04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3385,7 +3385,10 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  AND (R_STATUS         = 'A')\n");
         sql.append(") AS CONFIG_CREATED,\n");
         sql.append("RI_TRANSACT.INVENTORY_ITEM_NUMBER,\n");
-        sql.append((" NONCONFORM.NC_STATUS \n"));
+        sql.append((" NONCONFORM.NC_STATUS, \n"));
+        sql.append(" RI_TRANSACT.CUSTOM1, \n");
+        sql.append(" RI_TRANSACT.CUSTOM2, \n");
+        sql.append(" RI_TRANSACT.CUSTOM3 \n");
         sql.append("FROM RI_TRANSACT \n");
         sql.append("LEFT JOIN G_MANUFACTURER ON G_MANUFACTURER.MANUFACTURER = RI_TRANSACT.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN NONCONFORM ON NONCONFORM.NCSN = RI_TRANSACT.RI_NCSN AND NONCONFORM.BUSINESS_UNIT = RI_TRANSACT.BUSINESS_UNIT \n");
@@ -3476,6 +3479,9 @@ public class ReceivingDAO extends BaseDAO {
             dto.setConfigCreated(!isNull(item[37]) ? item[37].toString() : null);
             dto.setInventoryItemNumber((String)item[38]);
             dto.setNcStatus((String)item[39]);
+            dto.setCustom1((String) item[40]);
+            dto.setCustom2((String) item[41]);
+            dto.setCustom3((String) item[42]);
             result.add(dto);
         }
 

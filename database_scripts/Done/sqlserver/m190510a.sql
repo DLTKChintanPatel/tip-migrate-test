@@ -12,6 +12,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190510a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
@@ -26,8 +27,16 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table SN_CUSTOM_DATA add SERIAL_NUM nvarchar(40);
-    alter table SN_CUSTOM_DATA add SN_TRANS_HIST_SNSN numeric(10, 0);
+	set @ex = dbo.columnExists('SN_CUSTOM_DATA', 'SERIAL_NUM');
+	if @ex < 1
+	begin
+		alter table SN_CUSTOM_DATA add SERIAL_NUM nvarchar(40);	
+	end;
+	set @ex = dbo.columnExists('SN_CUSTOM_DATA', 'SN_TRANS_HIST_SNSN');
+	if @ex < 1
+	begin
+		alter table SN_CUSTOM_DATA add SN_TRANS_HIST_SNSN numeric(10, 0);	
+	end;
 	
 end
 go

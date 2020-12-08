@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190731c';
   res := update_begin_step(filename, '7.10.10');
@@ -26,9 +28,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE STG_CLAUSE_CODE ADD CLAUSE_TEXT CLOB';
-	
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE STG_CLAUSE_CODE ADD CLAUSE_TEXT CLOB';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
+	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

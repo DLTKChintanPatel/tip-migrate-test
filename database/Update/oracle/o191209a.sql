@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o191209a';
   res := update_begin_step(filename, '10.0.0.08');
@@ -27,11 +29,20 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-		Execute Immediate
-		'ALTER TABLE SFE_PWADMIN ADD ALLOW_APPROVAL_OVERRIDE VARCHAR2(1 char)';
-		Execute Immediate
-		'ALTER TABLE SFE_PWADMIN ADD ALW_EDIT_WORK_ORDER VARCHAR2(1 char)';
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE SFE_PWADMIN ADD ALLOW_APPROVAL_OVERRIDE VARCHAR2(1 char)';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE SFE_PWADMIN ADD ALW_EDIT_WORK_ORDER VARCHAR2(1 char)';
+	    EXCEPTION
+	    WHEN column_exists THEN
+	      NULL;
+	    END;
 		
 		Execute Immediate
 		'UPDATE SFE_PWADMIN SET ALLOW_APPROVAL_OVERRIDE = ''F'' WHERE ALLOW_APPROVAL_OVERRIDE IS NULL';

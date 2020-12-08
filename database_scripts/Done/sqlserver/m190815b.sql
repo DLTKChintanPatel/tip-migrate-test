@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190815b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -24,25 +25,65 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SN_TRANS_CURR ADD SUPERVISOR NVARCHAR(8);
+	set @ex = dbo.columnExists('SN_TRANS_CURR', 'SUPERVISOR');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_TRANS_CURR ADD SUPERVISOR NVARCHAR(8);	
+	end;
 	
-	ALTER TABLE SN_TRANS_CURR ADD COMMENTS_MTSN NUMERIC(10, 0);
+	set @ex = dbo.columnExists('SN_TRANS_CURR', 'COMMENTS_MTSN');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_TRANS_CURR ADD COMMENTS_MTSN NUMERIC(10, 0);	
+	end;
 	
-	ALTER TABLE SN_TRANS_CURR ADD ATTACHMENT_GRP NUMERIC(10, 0);
+	set @ex = dbo.columnExists('SN_TRANS_CURR', 'ATTACHMENT_GRP');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_TRANS_CURR ADD ATTACHMENT_GRP NUMERIC(10, 0);	
+	end;
 	
-	ALTER TABLE SN_TRANS_CURR_AUDIT ADD SUPERVISOR NVARCHAR(8);
+	set @ex = dbo.columnExists('SN_TRANS_CURR_AUDIT', 'SUPERVISOR');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_TRANS_CURR_AUDIT ADD SUPERVISOR NVARCHAR(8);	
+	end;
 	
-	ALTER TABLE SN_TRANS_CURR_AUDIT ADD COMMENTS_MTSN NUMERIC(10, 0);
+	set @ex = dbo.columnExists('SN_TRANS_CURR_AUDIT', 'COMMENTS_MTSN');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_TRANS_CURR_AUDIT ADD COMMENTS_MTSN NUMERIC(10, 0);	
+	end;
 	
-	ALTER TABLE SN_TRANS_CURR_AUDIT ADD ATTACHMENT_GRP NUMERIC(10, 0);
+	set @ex = dbo.columnExists('SN_TRANS_CURR_AUDIT', 'ATTACHMENT_GRP');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_TRANS_CURR_AUDIT ADD ATTACHMENT_GRP NUMERIC(10, 0);	
+	end;
 	
-	ALTER TABLE SN_TRANS_HIST ADD SUPERVISOR NVARCHAR(8);
+	set @ex = dbo.columnExists('SN_TRANS_HIST', 'SUPERVISOR');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_TRANS_HIST ADD SUPERVISOR NVARCHAR(8);	
+	end;
 	
-	ALTER TABLE SN_TRANS_HIST ADD COMMENTS_MTSN NUMERIC(10, 0);
+	set @ex = dbo.columnExists('SN_TRANS_HIST', 'COMMENTS_MTSN');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_TRANS_HIST ADD COMMENTS_MTSN NUMERIC(10, 0);	
+	end;
 	
-	ALTER TABLE SN_TRANS_HIST_AUDIT ADD SUPERVISOR NVARCHAR(8);
+	set @ex = dbo.columnExists('SN_TRANS_HIST_AUDIT', 'SUPERVISOR');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_TRANS_HIST_AUDIT ADD SUPERVISOR NVARCHAR(8);	
+	end;
 	
-	ALTER TABLE SN_TRANS_HIST_AUDIT ADD COMMENTS_MTSN NUMERIC(10, 0);
+	set @ex = dbo.columnExists('SN_TRANS_HIST_AUDIT', 'COMMENTS_MTSN');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_TRANS_HIST_AUDIT ADD COMMENTS_MTSN NUMERIC(10, 0);	
+	end;
 	
 
 	-- ----------------------------------------------------------------------

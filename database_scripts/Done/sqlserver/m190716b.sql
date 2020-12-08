@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190716b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -24,13 +25,30 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table G_TRANSACT_LOG add ATTACHMENT_GRP numeric(10,0);
+	set @ex = dbo.columnExists('G_TRANSACT_LOG', 'ATTACHMENT_GRP');
+	if @ex < 1
+	begin
+		alter table G_TRANSACT_LOG add ATTACHMENT_GRP numeric(10,0);	
+	end;
 	
-	alter table G_TRANSACT_LOG add PROPRIETARY nvarchar(1); 
+	set @ex = dbo.columnExists('G_TRANSACT_LOG', 'PROPRIETARY');
+	if @ex < 1
+	begin
+		alter table G_TRANSACT_LOG add PROPRIETARY nvarchar(1); 	
+	end;
 	
-	alter table G_TRANSACT_LOG add PO_NUMBER nvarchar(20);
+	set @ex = dbo.columnExists('G_TRANSACT_LOG', 'PO_NUMBER');
+	if @ex < 1
+	begin
+		alter table G_TRANSACT_LOG add PO_NUMBER nvarchar(20);	
+	end;
 	
-	alter table G_TRANSACT_LOG add PO_LINE numeric(10,0);
+	set @ex = dbo.columnExists('G_TRANSACT_LOG', 'PO_LINE');
+	if @ex < 1
+	begin
+		alter table G_TRANSACT_LOG add PO_LINE numeric(10,0);	
+	end;
+	
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

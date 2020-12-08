@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190715b';
   res := update_begin_step(filename, '7.10.10');
@@ -26,8 +28,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table STG_WORK_ORDER add CONTRACT varchar2(130 char)';
+	  BEGIN
+		Execute Immediate
+		'alter table STG_WORK_ORDER add CONTRACT varchar2(130 char)';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
+	  
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

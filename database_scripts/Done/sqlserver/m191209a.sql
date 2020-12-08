@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm191209a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.08';
@@ -24,8 +25,17 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SFE_PWADMIN ADD ALLOW_APPROVAL_OVERRIDE NVARCHAR(1);
-	ALTER TABLE SFE_PWADMIN ADD ALW_EDIT_WORK_ORDER NVARCHAR(1);
+	set @ex = dbo.columnExists('SFE_PWADMIN', 'ALLOW_APPROVAL_OVERRIDE');
+	if @ex < 1
+	begin
+		ALTER TABLE SFE_PWADMIN ADD ALLOW_APPROVAL_OVERRIDE NVARCHAR(1);	
+	end;
+	set @ex = dbo.columnExists('SFE_PWADMIN', 'ALW_EDIT_WORK_ORDER');
+	if @ex < 1
+	begin
+		ALTER TABLE SFE_PWADMIN ADD ALW_EDIT_WORK_ORDER NVARCHAR(1);	
+	end;
+	
 	
 end
 go

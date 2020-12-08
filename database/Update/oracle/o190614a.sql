@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190614a';
   res := update_begin_step(filename, '7.10.9');
@@ -26,11 +28,21 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE NONCONFORM ADD SPLIT_FROM_NC VARCHAR2(10 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NONCONFORM ADD SPLIT_FROM_NC VARCHAR2(10 CHAR)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE NONCONFORM_HIST ADD SPLIT_FROM_NC VARCHAR2(10 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NONCONFORM_HIST ADD SPLIT_FROM_NC VARCHAR2(10 CHAR)'; 
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

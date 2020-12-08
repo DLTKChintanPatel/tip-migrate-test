@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190625f'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SPC_WECO_SETUP ADD WECO_9_SUCC_IN_ZONE_C nvarchar(1) NOT NULL DEFAULT 'F';
+	set @ex = dbo.columnExists('SPC_WECO_SETUP', 'WECO_9_SUCC_IN_ZONE_C');
+	if @ex < 1
+	begin
+		ALTER TABLE SPC_WECO_SETUP ADD WECO_9_SUCC_IN_ZONE_C nvarchar(1) NOT NULL DEFAULT 'F';	
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

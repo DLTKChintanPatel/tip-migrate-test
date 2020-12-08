@@ -1,4 +1,4 @@
-// LINT_TAG 4DADFA2FD0A87AEFB7ACD2B7707167F7750DA2DF0878D087D2E16B7F13BA2A46
+// LINT_TAG 1DE8B784ABAEE2C6B50CD80EE73B829FE2605F505C5CDC726C0AF076D098EEA1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -778,7 +778,7 @@ public class TraceableConfigurationListService {
         return traceableConfigurationGetResponseDTO;
     }
 
-    public TcGetResponseDTO drillUp(TcGetRequestDTO requestDTO) throws Exception {
+    public TcGetResponseDTO drillUp(TcGetLowerRequestDTO requestDTO) throws Exception {
         TcGetResponseDTO response = new TcGetResponseDTO();
         String busUnit = requestDTO.getBusinessUnit();
         if(StringUtils.isEmpty(busUnit)) {
@@ -789,7 +789,8 @@ public class TraceableConfigurationListService {
         GBusinessUnit gbu = businessUnitDAO.getGBusinessUnit(busUnit);
         SnUpperLevelDTO snUpperLevelDto = null;
 
-        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevelDrillUp(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), null, null, null, null);
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getUlsn(), requestDTO.getUlRev());
+
         if(snUpperLevel != null) {
             if(snUpperLevel.getUlConfigMtsn() == null) {
                 snUpperLevel.setUlConfigMtsn(0L);

@@ -271,6 +271,7 @@ public class LicenseDAO extends BaseDAO {
     public boolean syncAudit(String client, String moduleId, String moduleFrom,  String loginId, String businessUnit, boolean isLogout) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
+        logger.info("Syncing audit for "+ loginId);
         try {
             String serverName = InetAddress.getLocalHost().getHostName();
             tx = session.beginTransaction();
@@ -307,6 +308,7 @@ public class LicenseDAO extends BaseDAO {
                     gNewAudit.setModulefrom(moduleFrom);
                     gNewAudit.setServerName(serverName);
                     session.save(gNewAudit);
+                    logger.info("Syncing audit: login id "+ loginId + " added");
                 }
             } 
             else {
@@ -314,6 +316,8 @@ public class LicenseDAO extends BaseDAO {
                     //Delete all rows for this user/bu/machine/server.  Do not prevent logout if this has an error.
                     gAuditList.stream().forEach((ga) -> {
                         session.delete(ga);
+                        logger.info("Syncing audit: login id "+ loginId + " deleted");
+                        logger.info("Syncing audit: Deleted G_AUDIT_PK "+ ga.getGAuditPk());
                     });
                 }
                 else {  //updateRelation
@@ -323,16 +327,20 @@ public class LicenseDAO extends BaseDAO {
                     gAudit.setLastPingTime(dateUtils.getCurrentDBDate());
                     gAudit.setComments(dateUtils.getCurrentDBDate().toString());
                     session.update(gAudit);
+                    logger.info("Syncing audit: login id "+ loginId + " updated");
+                    logger.info("Syncing audit: Updated G_AUDIT_PK "+ gAudit.getGAuditPk());
                     //Delete any duplicate rows in G_AUDIT.  Do not prevent login if this has an error.
                     if (gAuditList.size() > 1) {
                         for(int i=1; i<gAuditList.size(); i++) {
                             session.delete(gAuditList.get(i));
+                            logger.info("Syncing audit: Deleted duplicate G_AUDIT_PK "+ gAuditList.get(i).getGAuditPk());
                         }
                     }
                 }
             }
             tx.commit();
             session.close();
+            logger.info("Syncing audit completed without any error");
             return true;
         } 
         catch (Exception e) {

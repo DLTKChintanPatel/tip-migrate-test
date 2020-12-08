@@ -1,4 +1,4 @@
-// LINT_TAG 56E7E36DAD7C419CF10878D91C29667D1E45106A29D9C6A0928DE053EA8D971F
+// LINT_TAG FA38F99F9864DA3C2F288A3D8BB5FE9C22304ACE68834BFCBFB475D00B53502D
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -49,6 +49,9 @@ public class StgReceiver extends StgMasterBase {
     private String stepOrderDesc;
     private Long projectId;
     private Long taskId;
+    private String custom1;
+    private String custom2;
+    private String custom3;
 
     public String getWorkOrder() {
         return workOrder;
@@ -392,6 +395,30 @@ public class StgReceiver extends StgMasterBase {
 
     public void setTaskId(Long taskId) {
         this.taskId = taskId;
+    }
+
+    public String getCustom1() {
+        return custom1;
+    }
+
+    public void setCustom1(String custom1) {
+        this.custom1 = custom1;
+    }
+
+    public String getCustom2() {
+        return custom2;
+    }
+
+    public void setCustom2(String custom2) {
+        this.custom2 = custom2;
+    }
+
+    public String getCustom3() {
+        return custom3;
+    }
+
+    public void setCustom3(String custom3) {
+        this.custom3 = custom3;
     }
 
     @Override

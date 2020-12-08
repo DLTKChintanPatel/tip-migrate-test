@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190723a';
   res := update_begin_step(filename, '7.10.10');
@@ -25,23 +27,54 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table IP_SETUP add ENABLE_IP_CRITERIA_IMPORT varchar2(1 char) default ''F''';
+	  BEGIN
+		Execute Immediate
+		'alter table IP_SETUP add ENABLE_IP_CRITERIA_IMPORT varchar2(1 char) default ''F''';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'alter table RI_SETUP add ENABLE_RI_CRITERIA_IMPORT varchar2(1 char) default ''F''';
+	  BEGIN
+		Execute Immediate
+		'alter table RI_SETUP add ENABLE_RI_CRITERIA_IMPORT varchar2(1 char) default ''F''';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-      Execute Immediate
-	  'alter table IP_PWADMIN add ALLOW_IP_CRITERIA_IMPORT varchar2(1 char) default ''F''';
+	  BEGIN
+		Execute Immediate
+		'alter table IP_PWADMIN add ALLOW_IP_CRITERIA_IMPORT varchar2(1 char) default ''F''';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
+      
+	  BEGIN
+		Execute Immediate
+		'alter table IP_PWADMIN add ALLOW_IP_RESULTS_IMPORT varchar2(1 char) default ''F''';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'alter table IP_PWADMIN add ALLOW_IP_RESULTS_IMPORT varchar2(1 char) default ''F''';
+	  BEGIN
+		Execute Immediate
+		'alter table RI_PWADMIN add ALLOW_RI_CRITERIA_IMPORT varchar2(1 char) default ''F''';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'alter table RI_PWADMIN add ALLOW_RI_CRITERIA_IMPORT varchar2(1 char) default ''F''';
+	  BEGIN
+		Execute Immediate
+		'alter table RI_PWADMIN add ALLOW_RI_RESULTS_IMPORT varchar2(1 char) default ''F''';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
-	  Execute Immediate
-	  'alter table RI_PWADMIN add ALLOW_RI_RESULTS_IMPORT varchar2(1 char) default ''F''';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
