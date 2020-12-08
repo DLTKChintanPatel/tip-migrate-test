@@ -471,7 +471,7 @@ class TransferController extends ComponentController {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;                    
                         //Process to Next state of NC Approval      
-                        this.process(true);                        
+                        this.ncProcess(true);                        
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                       
                     } else {
@@ -486,7 +486,7 @@ class TransferController extends ComponentController {
             });
     }
 
-    process (canAutoProcess) {
+    ncProcess(canAutoProcess) {
         if (canAutoProcess) {
            let approvedList = [];
            let param = {
@@ -546,7 +546,7 @@ class TransferController extends ComponentController {
                     this.nextStatusAssignee = data.approvalGroup;
                     if ( this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase() ) {
                         this.ncRecord.ncWhoResp = this.nextStatusAssignee;
-                        this.processToNextStatus();
+                        this.ncProcessToNextStatus();
                     } else {
                         params = {
                             "businessUnit":  this.userData.businessUnit,
@@ -565,20 +565,19 @@ class TransferController extends ComponentController {
                                         angular.element( '#loginIdModal' ).modal( 'show' );
                                     } else {
                                         this.ncRecord.ncWhoResp = result.approvalGroup;
-                                        this.processToNextStatus();
+                                        this.ncProcessToNextStatus();
                                     }
                                 }
                             } );
                     }
                 } else {
-                    this.processToNextStatus();
+                    this.ncProcessToNextStatus();
                 }
             }
         } );
     }
 
-
-    processToNextStatus () {
+    ncProcessToNextStatus () {
         let params = {
             "ncsn":         localStorage.getItem('moduleSn'),
             "businessUnit": localStorage.getItem('businessUnit'),
@@ -602,64 +601,13 @@ class TransferController extends ComponentController {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
                         angular.element('#warningMessNcAppr').modal('show');
-                    }
-                    let reqParams = {
-                        "ncnumber":       localStorage.getItem('ncNumber'),
-                        "loginId":        localStorage.getItem('loginId'),
-                        "businessUnit":   localStorage.getItem('businessUnit'),
-                        "ncsn":           localStorage.getItem('moduleSn'),
-                        "siteCode":       localStorage.getItem('siteCode'),
-                        "supplierNumber": localStorage.getItem('supplierNumber'),
-                        "securityGroups": localStorage.getItem('securityGroups')
-                    };
-                    this.ncApprovalsService.getNcRecord( reqParams )
-                        .then( ncData => {
-                            if ( ncData.message ) {
-                                this.warningMessage = ncData.message;
-                                angular.element('#warningMessNcAppr').modal('show');
-                            } else {
-                                this.domain.setNcData( ncData );
-                                this.ncRecord = ncData.ncRecord;
-                                this.updateWithNcRecord(this.ncRecord);
-                                // this.eraseRedBorders();
-                                // Based on NC status change the state
-                                this.changeState();
-                            }
-                        } );
-                }
+                    }               
+                   }
             } );
-    }
-
-    changeState () {
-        // this.clearSelectedLetterAndLine();
-        if ( this.ncRecord.ncStatus == 'WA' ) {
-            //super.navigateToPage( 'ncapprovals' );
-             this.$state.go('app.nonconformance.ncapprovals');
-        } else if ( this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS') {
-            //super.navigateToPage( 'ncclosure' );
-             this.$state.go('app.nonconformance.ncclosure');
-        } else if ( this.ncRecord.ncStatus == 'WCA' ) {
-            //super.navigateToPage( 'nccausecorrectiveaction' );
-            this.$state.go('app.nonconformance.nccausecorrectiveaction');
         }
-    }
-
-    clearLocalStorage() {
-                    window.localStorage.removeItem('moduleSn');
-                    window.localStorage.removeItem('ncType');
-                    window.localStorage.removeItem('businessUnit');
-                    window.localStorage.removeItem('groupId');
-                    window.localStorage.removeItem('responsibleForAppr');
-                    window.localStorage.removeItem('ncApprPk');
-                    window.localStorage.removeItem('asmntOrder');
-                    window.localStorage.removeItem('revision');
-                    window.localStorage.removeItem('markNoNaAppr');
-                    window.localStorage.removeItem('apprGroup');
-                    window.localStorage.removeItem('ncNumber');
-                    window.localStorage.removeItem('siteCode');
-                    window.localStorage.removeItem('supplierNumber');        
-                    window.localStorage.removeItem('securityGroups');  
-    }
+   
+    
+ 
     dmUpdateAppr() {
         let params = {
             "dmApprPk":       localStorage.getItem('dmApprPk'),
@@ -686,7 +634,7 @@ class TransferController extends ComponentController {
                 }
             } else {
                 if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                    this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                    this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;                 
                     angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                 } else {
                     this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
@@ -705,7 +653,8 @@ class TransferController extends ComponentController {
                 window.localStorage.removeItem('groupId');
             }
         });
-    }
+    } 
+
 
     caUpdateAppr() {
         let params = {
@@ -713,7 +662,7 @@ class TransferController extends ComponentController {
             "caType":         localStorage.getItem('caType'),
             "businessUnit":   localStorage.getItem('businessUnit'),
             "groupId":        localStorage.getItem('groupId'),
-            "caWhoResp":      localStorage.getItem('caWhoResp'),
+            "caWhoResp":      localStorage.getItem('loginId'),
             "approvalStatus": localStorage.getItem('approvalStatus'),
             "caApprPk":       localStorage.getItem('caApprPk'),
             "revision":       localStorage.getItem('revision'),
@@ -737,6 +686,8 @@ class TransferController extends ComponentController {
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                         //Process to Next state of CA Approval      
+                         this.processToWFL();  
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
@@ -757,6 +708,72 @@ class TransferController extends ComponentController {
                 }
             } );
     }
+
+    processToWFL () {
+        let params = {
+            "nextState":                  'WFL',
+            "currentState":               'WA',
+            "casn":                       localStorage.removeItem('moduleSn'),
+            "caType":                     localStorage.getItem('caType'),
+            "enableApprovalByLocateCode": false,
+            "locateCode":                 "",
+            "businessUnit":               localStorage.getItem('businessUnit'),
+            "loginId":                    localStorage.getItem('loginId'),
+            "isCreateApprovalGroup":      false,
+            "isInternalUser":             true,
+            "reassignTo":                 null,
+        };
+        this.processCa( params ).then( data => {
+            data = data.data;
+            $log.info( 'Received: ', data );
+            if ( data.message ) {
+                if (this.vari[0][data.message]) {
+                    this.warningMessage = this.vari[0][data.message];
+                    angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                } else {
+                    this.warningMessage = data.message;
+                    angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                }
+            }
+            else {
+                    this.warningMessage = this.vari[0].WFL_MULTI_SELECT;
+                     //Process to Next state of CA Approval      
+                     this.processToWCL();  
+                     angular.element( '#approvalSuccessfulModal' ).modal( 'show' );                   
+            }            
+           
+        } );
+    }
+
+    processToWCL () {
+        let params = {
+            "businessUnit":               localStorage.getItem('businessUnit'),
+            "casn":                       localStorage.removeItem('moduleSn'),
+            "currentState":               'WFL',
+            "nextState":                  'WCL',       
+            "loginId":                    localStorage.getItem('loginId'),            
+        };
+        this.processCa( params ).then( data => {
+            data = data.data;
+            $log.info( 'Received: ', data );
+            if ( data.message ) {
+                if (this.vari[0][data.message]) {
+                    this.warningMessage = this.vari[0][data.message];
+                    angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                } else {
+                    this.warningMessage = data.message;
+                    angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                }
+            }
+            else {
+                    this.warningMessage = this.vari[0].CA_STATUS_WCL;
+                     //Process to Next state of CA Approval      
+                     angular.element( '#approvalSuccessfulModal' ).modal( 'show' );                   
+            }            
+           
+        } );
+    }
+
 
     chUpdateAppr() {
         let params = {
@@ -782,7 +799,7 @@ class TransferController extends ComponentController {
                     angular.element( '#warningMessAppr' ).modal( 'show' );
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;                        
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
@@ -865,6 +882,25 @@ class TransferController extends ComponentController {
                 }
             });
         }
+    }
+
+  
+
+    clearLocalStorage() {
+                    window.localStorage.removeItem('moduleSn');
+                    window.localStorage.removeItem('ncType');
+                    window.localStorage.removeItem('businessUnit');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('responsibleForAppr');
+                    window.localStorage.removeItem('ncApprPk');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('revision');
+                    window.localStorage.removeItem('markNoNaAppr');
+                    window.localStorage.removeItem('apprGroup');
+                    window.localStorage.removeItem('ncNumber');
+                    window.localStorage.removeItem('siteCode');
+                    window.localStorage.removeItem('supplierNumber');        
+                    window.localStorage.removeItem('securityGroups');  
     }
 
     getSFELoadURL() {
