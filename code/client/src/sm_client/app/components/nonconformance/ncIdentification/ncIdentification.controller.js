@@ -152,7 +152,11 @@ class NcIdentificationController extends NonconformanceController {
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
-            if (doLogout) {
+            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
+            {
+                this.samlUserLogout();
+            }
+            else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
