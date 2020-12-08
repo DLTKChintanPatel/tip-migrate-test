@@ -59,6 +59,7 @@ class PartGroupToCommonCriteriaService {
             {
                 "alignment": 'center',
                 "dataField": 'warehouse',
+                "allowEditing": true,
                 "caption":   lang.WAREHOUSE
             },
             {

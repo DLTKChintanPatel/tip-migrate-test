@@ -219,7 +219,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 } else if (col.dataField === 'warehouse') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.warehouse) {
-                            container.append(`${options.data.warehouse} `);
+                            container.append(`${options.data.warehouse}`);
                         } else {
                             container.append(`${""} `);
                         }
@@ -228,6 +228,19 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
+                        ('<div>')
+                        .appendTo(cellElement)
+                        .dxTextBox({
+                            "value":     options.data.warehouse,
+                            "inputAttr": {
+                                'style': "text-transform: uppercase"
+                            },
+                            "onValueChanged": (e) => {
+                                options.setValue(e.value ? e.value.toUpperCase() : '');
+                                self.domain.relationDataEdited = true;
+                            }
+                        });
+                        
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 

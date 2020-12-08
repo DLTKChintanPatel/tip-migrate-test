@@ -160,7 +160,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         };
         gridConfig.onInitNewRow = ( e ) =>{
             $log.info( 'onInitNewRow', e );
-            e.component.columnOption( "criteriaCode", "allowEditing", true );
+            e.component.columnOption( "criteriaCode", "allowEditing", true );                
         };
         gridConfig.onCellPrepared = ( e ) =>{
             if ( e.rowType == "data" && e.column.command == "edit" ) {
@@ -185,7 +185,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 let template = "";
                 self.warehouseSelectedRowIndex = e.rowIndex;
                 template += `<i style="margin-top: -18px; position: relative; padding-top: 0px; right:6px" class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${e.rowIndex})"></i>`;
-                e.cellElement.append(self.$compile(template)(self.$scope));
+                e.cellElement.append(self.$compile(template)(self.$scope));                
             }
             if ($links) {
                 $links.filter(".dx-link-cancel").on("click", function(args) {
