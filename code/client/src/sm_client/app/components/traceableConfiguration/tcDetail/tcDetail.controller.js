@@ -1,4 +1,4 @@
-// LINT_TAG 4B34C04013176DEBB63E5A815CDED45383DB81FC595050A9074CB3CA1B53809D
+// LINT_TAG B281D82C3366E154CFAE299D6DFED062FC5FA3D478D387DD87E7C7266877C4B5
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1489,8 +1489,8 @@ class TcDetailController extends TraceableConfigurationController {
     getDrillUpData () {
         if ( this.snUpperLevel ) {
             let params = {
-                "serialNumber": this.snUpperLevel.ulSerialNumber,
-                "partNumber":   this.snUpperLevel.ulPartNumber,
+                "ulsn":         this.snUpperLevel.ulsn,
+                "ulRev":        this.snUpperLevel.ulRev,
                 "businessUnit": this.userData.businessUnit
             };
             let self = this;
