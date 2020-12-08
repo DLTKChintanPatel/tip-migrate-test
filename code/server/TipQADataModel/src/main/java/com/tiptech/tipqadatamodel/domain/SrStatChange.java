@@ -1,4 +1,4 @@
-// LINT_TAG 2021F68EE935C26CD6675019E11E8670EC15AF5CEF15D1FF527048B309B3F631
+// LINT_TAG DACA0CB40F7D523E35D50437E49855658A75237D3D4F44E4277359ECBAFBE4A1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -22,6 +22,14 @@ public class SrStatChange  extends DomainBase {
      private String siteCode;
 
     public SrStatChange() {
+    }
+
+    public SrStatChange( String VNumber, Date CDatetime, String loginid, String businessUnit, String siteCode) {
+        this.VNumber = VNumber;
+        this.CDatetime = CDatetime;
+        this.loginid = loginid;
+        this.businessUnit = businessUnit;
+        this.siteCode = siteCode;
     }
 
 	
