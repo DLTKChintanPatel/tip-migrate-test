@@ -6,9 +6,9 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import supplierCategoryUiConfigGeneral from './supplierCategoryUiConfigGeneral/supplierCategoryUiConfigGeneral';
 import supplierCategoryUiConfigAddress from './supplierCategoryUiConfigAddress/supplierCategoryUiConfigAddress';
-import supplierCategoryUiConfigReportSetup from './supplierCategoryUiConfigReportSetup/supplierCategoryUiConfigReportSetup';
+// import supplierCategoryUiConfigReportSetup from './supplierCategoryUiConfigReportSetup/supplierCategoryUiConfigReportSetup';
 import supplierCategoryUiConfigSurveyResults from './supplierCategoryUiCongifSurveyResults/supplierCategoryUiCongifSurveyResults';
-import supplierCategoryUiConfigCurrentRating from './supplierCategoryUiConfigCurrentRating/supplierCategoryUiConfigCurrentRating';
+// import supplierCategoryUiConfigCurrentRating from './supplierCategoryUiConfigCurrentRating/supplierCategoryUiConfigCurrentRating';
 
 import template from './supplierCategoryUiConfig.html!text';
 import controller from './supplierCategoryUiConfig.controller';
@@ -30,9 +30,9 @@ let suppliercategoryuiconfig = angular.module( 'suppliercategoryuiconfig', [
     'ui.bootstrap',
     supplierCategoryUiConfigGeneral.name,
     supplierCategoryUiConfigAddress.name,
-    supplierCategoryUiConfigReportSetup.name,
+    // supplierCategoryUiConfigReportSetup.name,
     supplierCategoryUiConfigSurveyResults.name,
-    supplierCategoryUiConfigCurrentRating.name
+    // supplierCategoryUiConfigCurrentRating.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
