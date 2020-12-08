@@ -1,4 +1,4 @@
-// LINT_TAG 875FB2E1C8065854EC46506E1653B83EB5A49AA330949DD10D5FF3671B5D3F40
+// LINT_TAG DB1D2BA4B2A28D305C6DA8E16D17B5D3DF0B50115C844F8C94F49EDA5FCBA362
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -82,8 +82,8 @@ class DataSegmentController extends ComponentController {
                     this.dataSegmentService.reactivateCustomElement(params).then(data => {
                         let message = data.message;
                         if (message) {
-                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                            angular.element('#warningModal').modal('show');
+                            warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             if (data.success) {
                                 this.removeFromGrid();
