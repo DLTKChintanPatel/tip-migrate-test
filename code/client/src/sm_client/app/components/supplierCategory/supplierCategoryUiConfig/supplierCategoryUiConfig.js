@@ -1,4 +1,4 @@
-// LINT_TAG A3164993E2D46336E0A7121D180C73ACBA6BD0C512915F9E260C9C41812241D7
+// LINT_TAG C661AA77EBBA8A74B22FBAF9B5988387A651811755197968EBF32E48074CF753
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,9 +6,9 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import supplierCategoryUiConfigGeneral from './supplierCategoryUiConfigGeneral/supplierCategoryUiConfigGeneral';
 import supplierCategoryUiConfigAddress from './supplierCategoryUiConfigAddress/supplierCategoryUiConfigAddress';
-// import supplierCategoryUiConfigReportSetup from './supplierCategoryUiConfigReportSetup/supplierCategoryUiConfigReportSetup';
+import supplierCategoryUiConfigReportSetup from './supplierCategoryUiConfigReportSetup/supplierCategoryUiConfigReportSetup';
 import supplierCategoryUiConfigSurveyResults from './supplierCategoryUiCongifSurveyResults/supplierCategoryUiCongifSurveyResults';
-// import supplierCategoryUiConfigCurrentRating from './supplierCategoryUiConfigCurrentRating/supplierCategoryUiConfigCurrentRating';
+import supplierCategoryUiConfigCurrentRating from './supplierCategoryUiConfigCurrentRating/supplierCategoryUiConfigCurrentRating';
 
 import template from './supplierCategoryUiConfig.html!text';
 import controller from './supplierCategoryUiConfig.controller';
