@@ -1,4 +1,4 @@
-// LINT_TAG 212EA1C706380D75467C8D53B94F68180451F1C9774B296064106648B146FDFE
+// LINT_TAG ACD16AF31ACD7277A99AE2A5FCA80055D14FFB3F12B030B21202BA32129E232F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1044,6 +1044,9 @@ public class InterfaceService {
                         add("hostMrpType");
                         add("hostLastModifiedDate");
                         add("hostLastImportDate");
+                        add("custom1");
+                        add("custom2");
+                        add("custom3");
                     }
                 };
                 break;
@@ -3201,6 +3204,11 @@ public class InterfaceService {
             } else {
                 overWriteSettingsForColumn.put(column, 0L); // 0 = Allow
             }
+        }
+        if(className == RiRecord.class) {
+            overWriteSettingsForColumn.put("CUSTOM1", 0L);
+            overWriteSettingsForColumn.put("CUSTOM2", 0L);
+            overWriteSettingsForColumn.put("CUSTOM3", 0L);
         }
         return overWriteSettingsForColumn;
     }
