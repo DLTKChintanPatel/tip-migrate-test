@@ -1,4 +1,4 @@
-// LINT_TAG 3FE45604C2715665EF724BAC6F7EEE00D26DA0CA3455F84BE2F279C344F09405
+// LINT_TAG EFB3F0C7AE6B9948EC492EFC3905F928DDB0176D2DC808468AD183B92E408B2E
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -209,7 +209,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                 "displayLabelID": "INSPECTION_SEQUENCE_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "isRequired":     true,
+                "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.inspectDetails.ipRec",
                 "bindValue":      "ipsn",

@@ -1,4 +1,4 @@
-// LINT_TAG 8E01B3607EF688E3D641DFEFD53A016C9C10B477A7394103DD0FDBDD8D9756A2
+// LINT_TAG B3998BC5D2657655C8F1EBC6224AC7D42E165ED3D7914EBC6B1F63BFBB923903
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -425,7 +425,7 @@ class IpInspectController extends ComponentController {
                             let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView ]);
                             let allDefaultElements = super.createAndLoadLookUpMap([ self.createView, self.adminDrawerView ]);
                             if (uiLayoutObj.criticalView) {
-                                self.createView = self.mergeUiLayout(uiLayoutObj.criticalView, self.createView, allDefaultElements, allDefaultElements);
+                                self.createView = self.mergeUiLayout(uiLayoutObj.criticalView, self.createView, allSavedElements, allDefaultElements);
                             }
                         }
                     } else {
@@ -436,7 +436,7 @@ class IpInspectController extends ComponentController {
                         }
                     }
 
-                    let combinedArrayOfAllSection = [ self.createView, ];
+                    let combinedArrayOfAllSection = [ self.createView ];
                     self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                     self.lookUpCreateElementById = self.lookUpUIElementById;
                     self.assignCreateDataSources( self.createView );
@@ -1155,7 +1155,7 @@ class IpInspectController extends ComponentController {
                 "displayLabelID": "INSPECTION_SEQUENCE_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "isRequired":     true,
+                "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "newRec",
                 "bindValue":      "ipsn",
