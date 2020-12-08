@@ -10107,4 +10107,4 @@ SUB_DIVIDED = Sub Divided
 CONTRACT_AUTHORIZING_DOCUMENT_NUMBER = Contract Authorizing Document Number
 CONTRACT_DATE_OF_AUTHORIZING_DOCUMENT = Contract Date of Authorizing Document
 ENTER_VALID_STARTING_SERIAL_NUMBER=Please enter a valid Starting Serial Number before continuing
-
+CA_STATUS_WCL = Status Changed to WCL
