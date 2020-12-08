@@ -161,6 +161,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         gridConfig.onInitNewRow = ( e ) =>{
             $log.info( 'onInitNewRow', e );
             e.component.columnOption( "criteriaCode", "allowEditing", true );
+                        e.component.columnOption( "criteriaCode", "allowEditing", true );
         };
         gridConfig.onCellPrepared = ( e ) =>{
             if ( e.rowType == "data" && e.column.command == "edit" ) {
@@ -182,10 +183,15 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 }
             }
             if ( e.column.dataField === 'warehouse') {
-                let template = "";
-                self.warehouseSelectedRowIndex = e.rowIndex;
-                template += `<i style="margin-top: -18px; position: relative; padding-top: 0px; right:6px" class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${e.rowIndex})"></i>`;
-                e.cellElement.append(self.$compile(template)(self.$scope));
+                // let template = "";
+                // self.warehouseSelectedRowIndex = e.rowIndex;
+                // template += `<i style="margin-top: -18px; position: relative; padding-top: 0px; right:6px" class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${e.rowIndex})"></i>`;
+                // e.cellElement.append(self.$compile(template)(self.$scope));
+                if (!e.row.isNewRow ) {
+                    e.component.columnOption("warehouse", "allowEditing", false);
+                } else {
+                    e.cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openWarehouseFindFormModal()"></i>`)(self.$scope));
+                }
             }
             if ($links) {
                 $links.filter(".dx-link-cancel").on("click", function(args) {

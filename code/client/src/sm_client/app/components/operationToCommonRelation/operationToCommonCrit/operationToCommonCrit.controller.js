@@ -153,13 +153,13 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
-                            .appendTo(cellElement)
-                            .dxTextBox({
-                                "value":     options.data.criteriaCode,
-                                "inputAttr": {
-                                    'style': "text-transform: uppercase"
-                                },
-                            });
+                        .appendTo(cellElement)
+                        .dxTextBox({
+                            "value":     options.data.criteriaCode,
+                            "inputAttr": {
+                                'style': "text-transform: uppercase"
+                            },                           
+                        });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
@@ -180,6 +180,18 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                        .appendTo(cellElement)
+                        .dxTextBox({
+                            "value":     options.data.warehouse,
+                            "inputAttr": {
+                                'style': "text-transform: uppercase"
+                            },
+                            "onValueChanged": (e) => {
+                                options.setValue(e.value ? e.value.toUpperCase() : '');
+                                self.domain.relationDataEdited = true;
+                            }
+                        });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 

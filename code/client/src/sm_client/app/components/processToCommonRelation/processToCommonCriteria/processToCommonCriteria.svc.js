@@ -58,7 +58,7 @@ class ProcessToCommonCriteriaService {
                 "alignment":    'center',
                 "dataField":    'warehouse',
                 "caption":      lang.WAREHOUSE,
-                "allowEditing": isReadOnly ? false : true
+                "allowEditing": true
             },
             {
                 "alignment":    'center',
