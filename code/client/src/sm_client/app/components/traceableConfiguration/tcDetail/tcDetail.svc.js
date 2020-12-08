@@ -1,4 +1,4 @@
-// LINT_TAG E3B49773AF5EF14FD75A6B141685CCA946B1A3FF3ED946BE3198FD6DA272D97F
+// LINT_TAG 5DCF784E25BA0E66E29B049B19215318757EB387CCE57ACC63260C6600DAEE7A
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1807,6 +1807,7 @@ class tcDetailService {
                     e.editorOptions.fieldEditEnabled = true;
                     e.editorName = "dxTextBox"; // from "dxSelectBox"
                 } else {
+                    e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
             }
@@ -1816,6 +1817,7 @@ class tcDetailService {
                     e.editorOptions.fieldEditEnabled = true;
                     e.editorName = "dxTextBox";
                 } else {
+                    e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
             }
@@ -1825,6 +1827,7 @@ class tcDetailService {
                     e.editorOptions.fieldEditEnabled = true;
                     e.editorName = "dxTextBox";
                 } else {
+                    e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
             }
@@ -1834,6 +1837,7 @@ class tcDetailService {
                     e.editorOptions.fieldEditEnabled = true;
                     e.editorName = "dxTextBox";
                 } else {
+                    e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
             }
