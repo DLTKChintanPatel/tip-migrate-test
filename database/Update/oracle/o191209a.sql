@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o191209a';
   res := update_begin_step(filename, '10.0.0.08');
@@ -36,14 +38,26 @@ BEGIN
 		Execute Immediate
 		'UPDATE SFE_PWADMIN SET ALW_EDIT_WORK_ORDER = ''F'' WHERE ALW_EDIT_WORK_ORDER IS NULL';
 		
-		Execute Immediate
-		'ALTER TABLE MD_PWADMIN DROP COLUMN ALLOW_APPROVAL_OVERRIDE';
+		BEGIN
+		  Execute Immediate 'ALTER TABLE MD_PWADMIN DROP COLUMN ALLOW_APPROVAL_OVERRIDE';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 		
-		Execute Immediate
-		'ALTER TABLE MD_PWADMIN DROP COLUMN ALW_EDIT_WORK_ORDER';
+		BEGIN
+		  Execute Immediate 'ALTER TABLE MD_PWADMIN DROP COLUMN ALW_EDIT_WORK_ORDER';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 		
-		Execute Immediate
-		'ALTER TABLE MD_PWADMIN DROP COLUMN ALW_ADD_REQUIREMENT';
+		BEGIN
+		  Execute Immediate 'ALTER TABLE MD_PWADMIN DROP COLUMN ALW_ADD_REQUIREMENT';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190805a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -26,9 +27,17 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 		
-	ALTER TABLE DM_TYPE_EXT DROP COLUMN TYPE_CODE;
+	set @ex = dbo.columnExists('DM_TYPE_EXT', 'TYPE_CODE');
+	if @ex > 0
+	begin
+		ALTER TABLE DM_TYPE_EXT DROP COLUMN TYPE_CODE;
+	end;
 	
-	ALTER TABLE DM_TYPE_EXT_HIST DROP COLUMN TYPE_CODE;
+	set @ex = dbo.columnExists('DM_TYPE_EXT_HIST', 'TYPE_CODE');
+	if @ex > 0
+	begin
+		ALTER TABLE DM_TYPE_EXT_HIST DROP COLUMN TYPE_CODE;
+	end;
 	
 	ALTER TABLE DM_TYPE_EXT ADD DM_TYPE_CODE NVARCHAR(30) NOT NULL;
 	

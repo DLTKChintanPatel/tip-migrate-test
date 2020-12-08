@@ -5,6 +5,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GLockFile;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -25,6 +27,8 @@ import java.util.List;
 @Repository(value = "RecordLockingDAO")
 @Transactional
 public class RecordLockingDAO extends BaseDAO{
+
+    final static Logger logger = LogManager.getLogger(RecordLockingDAO.class);
 
     public Object[] determineRecordLock(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
@@ -91,17 +95,20 @@ public class RecordLockingDAO extends BaseDAO{
 
     public int lockRecord(long lockSN, String moduleCode, String loginId, String businessUnit, String sessionID) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
+        logger.info("Record locking start for login "+ loginId + " and lock sn "+ lockSN + " and module "+ moduleCode);
         sql.append("INSERT INTO G_LOCK_FILE (LOCK_SN, LOCK_BY, LOCK_DATE, MODULE_CODE, BUSINESS_UNIT, RECORD_LOCKED, LOCKED_FOR_OFFLINE, SESSION_ID) \n");
         sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', CURRENT_TIMESTAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'T', '").append(sessionID).append("')");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         int updated = query.executeUpdate();
+        logger.info("Record locking completed for login "+ loginId + " and lock sn "+ lockSN + " and module "+ moduleCode);
         return updated;
     }
 
     public int lockRecordWithValue(long lockSN, String moduleCode, String loginId, String lockValue, String businessUnit, String currentSessionID) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
+        logger.info("Record locking with value start for login "+ loginId + " and lock sn "+ lockSN + " and module "+ moduleCode);
         sql.append("INSERT INTO G_LOCK_FILE (LOCK_SN, LOCK_BY, LOCK_DATE, MODULE_CODE, BUSINESS_UNIT, RECORD_LOCKED, LOCKED_FOR_OFFLINE, LOCK_VALUE, SESSION_ID) \n");
         sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', CURRENT_TIMESTAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'T', :LOCK_VALUE, :SESSIONID)");
         //Get current session and create query:
@@ -110,11 +117,12 @@ public class RecordLockingDAO extends BaseDAO{
         query.setParameter("LOCK_VALUE", lockValue);
         query.setParameter("SESSIONID", currentSessionID);
         int updated = query.executeUpdate();
+        logger.info("Record locking with value completed for login "+ loginId + " and lock sn "+ lockSN + " and module "+ moduleCode);
         return updated;
     }
 
      public boolean deleteLockRecord(long lockSN, String moduleCode, String loginId, String businessUnit, String currentSessionID) throws Exception{
-
+        logger.info("Record locking deletion start for login "+ loginId + " and lock sn "+ lockSN + " and module "+ moduleCode);
         Session session = sessionFactory.getCurrentSession();
 //        CriteriaBuilder cb = session.getCriteriaBuilder();
 //        CriteriaDelete<GLockFile> cd = cb.createCriteriaDelete(GLockFile.class);
@@ -166,12 +174,14 @@ public class RecordLockingDAO extends BaseDAO{
              query.setParameter("SESSIONID", currentSessionID);
          }
         //int updated =
-        query.executeUpdate();
+        int count = query.executeUpdate();
+        logger.info("Record locking deletion completed for login "+ loginId + " and lock sn "+ lockSN + " and module "+ moduleCode);
+        logger.info("Number of deleted locks "+ count);
         return true;
     }
 
     public boolean deleteLockRecordWithValue(long lockSN, String moduleCode, String loginId, String lockValue, String businessUnit, String currentSessionID) throws Exception{
-
+        logger.info("Record locking deletion with value start for login "+ loginId + " and lock sn "+ lockSN + " and module "+ moduleCode);
         Session session = sessionFactory.getCurrentSession();
 //        CriteriaBuilder cb = session.getCriteriaBuilder();
 //        CriteriaDelete<GLockFile> cd = cb.createCriteriaDelete(GLockFile.class);
@@ -230,7 +240,9 @@ public class RecordLockingDAO extends BaseDAO{
             query.setParameter("SESSIONID", currentSessionID);
         }
         //int updated =
-        query.executeUpdate();
+        int count = query.executeUpdate();
+        logger.info("Record locking deletion with value completed for login "+ loginId + " and lock sn "+ lockSN + " and module "+ moduleCode);
+        logger.info("Number of deleted locks "+ count);
         return true;
     }
 
@@ -353,6 +365,7 @@ public class RecordLockingDAO extends BaseDAO{
             transaction.commit();
             session.close();
             isSuccess = true;
+            logger.info("GLockFile update completed for login "+ gLockFile.getLockBy() + " and lock sn "+ gLockFile.getLockSn() + " and module "+ gLockFile.getModuleCode());
         } catch(Exception e) {
             if(transaction != null) {
                 transaction.rollback();
@@ -376,6 +389,7 @@ public class RecordLockingDAO extends BaseDAO{
             transaction.commit();
             session.close();
             isSuccess = true;
+            logger.info("GLockFile deletion completed for login "+ gLockFile.getLockBy() + " and lock sn "+ gLockFile.getLockSn() + " and module "+ gLockFile.getModuleCode());
         } catch(Exception e) {
             if(transaction != null) {
                 transaction.rollback();
@@ -402,6 +416,7 @@ public class RecordLockingDAO extends BaseDAO{
             criteria.where(predicates.toArray(new Predicate[]{}));
             session.createQuery(criteria).executeUpdate();
             isSuccess = true;
+            logger.info("unlockRecordLocks completed");
         } catch(Exception e) {
             isSuccess = false;
             throw e;

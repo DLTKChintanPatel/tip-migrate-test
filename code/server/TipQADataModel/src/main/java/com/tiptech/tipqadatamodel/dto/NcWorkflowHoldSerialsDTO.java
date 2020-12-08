@@ -1,4 +1,4 @@
-// LINT_TAG CDBAE0CC196CA29B5FF20001EC4E96154E45D7D9313C210170015BB30A7AF6CA
+// LINT_TAG A7E44ACA304DC8F4EFF74CD04D9ACE85443B20570118CA213281A72CB15CC98C
 package com.tiptech.tipqadatamodel.dto;
 
 public class NcWorkflowHoldSerialsDTO {
@@ -17,6 +17,8 @@ public class NcWorkflowHoldSerialsDTO {
     private boolean hold;
     private boolean holdFailed;
     private boolean reworkFailed;
+
+    public NcWorkflowHoldSerialsDTO() {}
 
     public NcWorkflowHoldSerialsDTO(Object[] item) {
         int id = 0;

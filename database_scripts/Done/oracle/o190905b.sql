@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o190905b';
   res := update_begin_step(filename, '7.10.11');
@@ -26,8 +28,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE STG_PROJECT DROP COLUMN CONTRACT_TYPE';
+
+	  BEGIN
+		  Execute Immediate 'ALTER TABLE STG_PROJECT DROP COLUMN CONTRACT_TYPE';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

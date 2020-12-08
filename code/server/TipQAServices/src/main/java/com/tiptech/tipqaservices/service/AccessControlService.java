@@ -1,4 +1,4 @@
-// LINT_TAG 71155988F706D041BFAE63ECF588461B1329A8A07D79F61C453F99905C5C5288
+// LINT_TAG 66D3158D6C7C4DFCB2F3332AC96DE46BF1C9AB533AA039C1E3694E57ECFA24B1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -77,6 +77,8 @@ import com.tiptech.tipqadatamodel.dto.ProjectAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterSaveUpdateDTO;
 import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
 import com.tiptech.tipqadatamodel.util.AcGtAccessCompare;
 import com.tiptech.tipqadatamodel.util.AcModuleSortModuleMenuGt;
@@ -215,6 +217,9 @@ public class AccessControlService {
     
     @Autowired
     private NotificationTemplateService notificationTemplateService;
+
+    @Autowired
+    private TrainingManagementService trainingManagementService;
     
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = new LoginIdQueryResponseDTO();
@@ -558,6 +563,17 @@ public class AccessControlService {
                 }
             }
 
+            if(isValid && request.getCreatePersonnelRecord()) {
+                TmPersonnelMasterSaveUpdateDTO tmPersonnelMasterSaveRequestDTO = preparePersonnelMasterDTOFromLoginIdInfo(request);
+                TmPersonnelMasterSaveUpdateDTO tmPersonnelMasterSaveResponseDTO = trainingManagementService.saveOrUpdatePersonnelMaster(tmPersonnelMasterSaveRequestDTO);
+                if(!isNullorEmpty(tmPersonnelMasterSaveResponseDTO.getMessage())) {
+                    isValid = false;
+                    errorMessage = tmPersonnelMasterSaveResponseDTO.getMessage();
+                } else {
+                    acIdsDTO.setPersonnelId(tmPersonnelMasterSaveResponseDTO.getTmPersonnelDTO().getPersonnelId());
+                }
+            }
+
             if(isValid) {
                 if(!isNull(acIdsDTO)) {
                     PropertyHelper.copyProperties(request.getAcIds(), acIdsToSave, PropertyHelper.getNullPropertyNames(acIdsDTO));
@@ -679,6 +695,32 @@ public class AccessControlService {
         }
 
         return response;
+    }
+
+    private TmPersonnelMasterSaveUpdateDTO preparePersonnelMasterDTOFromLoginIdInfo (SaveLoginIdRequestDTO request) {
+        TmPersonnelMasterSaveUpdateDTO tmPersonnelMasterSaveUpdateDTO = new TmPersonnelMasterSaveUpdateDTO();
+        TmPersonnelDTO tmPersonnelDTO = new TmPersonnelDTO();
+        AcIdsDTO acIdsDTO = request.getAcIds();
+        CurrentBusinessUnitDTO currentBusinessUnitDTO = request.getCurrentBusinessUnit();
+
+        tmPersonnelDTO.setPersonnelId(request.getLoginid());
+        tmPersonnelDTO.setLoginid(request.getLoginid());
+        tmPersonnelDTO.setFirstname(acIdsDTO.getFirstname());
+        tmPersonnelDTO.setLastname(acIdsDTO.getLastname());
+        tmPersonnelDTO.setBusinessUnit(acIdsDTO.getDfltBusinessUnit());
+        tmPersonnelDTO.setDeptNum(currentBusinessUnitDTO.getDeptNum());
+        tmPersonnelDTO.setWorkShift(currentBusinessUnitDTO.getWorkShift());
+
+        tmPersonnelDTO.setValidDl("F");
+        tmPersonnelDTO.setDevPlanCreated("F");
+
+        tmPersonnelMasterSaveUpdateDTO.setTmPersonnelDTO(tmPersonnelDTO);
+        tmPersonnelMasterSaveUpdateDTO.setBusinessUnit(acIdsDTO.getDfltBusinessUnit());
+        tmPersonnelMasterSaveUpdateDTO.setIsNew(true);
+        tmPersonnelMasterSaveUpdateDTO.setBypassValidation(true);
+        tmPersonnelMasterSaveUpdateDTO.setUserAcceptedWarnings(false);
+
+        return tmPersonnelMasterSaveUpdateDTO;
     }
 
     public LoginIdResponseDTO activateOrDeleteLoginId(DeleteLoginIdRequestDTO request) throws SQLException {

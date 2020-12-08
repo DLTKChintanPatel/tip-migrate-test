@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o190805g';
   res := update_begin_step(filename, '7.10.10');
@@ -26,8 +28,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE G_LOGGED_IN_USERS DROP COLUMN R_STATUS';
+	  
+	  BEGIN
+		  Execute Immediate 'ALTER TABLE G_LOGGED_IN_USERS DROP COLUMN R_STATUS';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 	  
 	  Execute Immediate
 	  'ALTER TABLE G_LOGGED_IN_USERS ADD SESSION_ID varchar2(100 char) NOT NULL';

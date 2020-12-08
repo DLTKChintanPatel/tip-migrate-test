@@ -1,4 +1,4 @@
-// LINT_TAG 4CBD11506BD2F1D4F250F2028222A60A260B22EE4EACD39AEBECEB502946C265
+// LINT_TAG AAAFCB5901F73E5C64149ADBEE5F36FB615A795808301B424ACC7BC80B4A60A9
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -468,6 +468,13 @@ public class OperationCodeService {
         GOperation existingOpCodeRecord = operationDAO.getOperation(req.getOldOperationCode(), req.getNewPlanNumber(), req.getNewPlanRevision(), businessUnitList);
         if(!isNull(existingOpCodeRecord)){
             // it's already been built
+            if ("I".equals(existingOpCodeRecord.getRStatus())) {
+                existingOpCodeRecord.setRStatus("A");
+                existingOpCodeRecord.setDateModified(dateUtils.getCurrentDBDate());
+                existingOpCodeRecord.setWhoModified(userInfo.getLoginId());
+                existingOpCodeRecord.setRevision(existingOpCodeRecord.getRevision() + 1);
+                operationDAO.saveOrUpdateOperationCode(existingOpCodeRecord, false, null, null);
+            }
             newOperationRecord = existingOpCodeRecord;
         } else {
             GOperation oldOperationRecord = operationDAO.getOperation(req.getOldOperationCode(), req.getOldPlanNumber(), req.getOldPlanRevision(), businessUnitList);

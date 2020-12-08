@@ -1,3 +1,4 @@
+// LINT_TAG D38A1FCDF930D6920FA759DA7EB8E16AFFFEEE477F9D0D1E42BCF97508F84B7A
 package com.tiptech.tipqaservices.dto;
 
 
@@ -9,6 +10,20 @@ public class SFETraceabilityMissingDTO {
     private boolean missingDateCode;
     private boolean missingHeatCode;
     private boolean missingInventoryNumber;
+
+    public SFETraceabilityMissingDTO(){
+
+    }
+
+    public SFETraceabilityMissingDTO(String ulSerialNumber, String llComponentPartNumber, boolean missingSerialNumber, boolean missingLotCode, boolean missingDateCode, boolean missingHeatCode, boolean missingInventoryNumber) {
+        this.ulSerialNumber = ulSerialNumber;
+        this.llComponentPartNumber = llComponentPartNumber;
+        this.missingSerialNumber = missingSerialNumber;
+        this.missingLotCode = missingLotCode;
+        this.missingDateCode = missingDateCode;
+        this.missingHeatCode = missingHeatCode;
+        this.missingInventoryNumber = missingInventoryNumber;
+    }
 
     public String getUlSerialNumber() {
         return ulSerialNumber;

@@ -10099,3 +10099,12 @@ REWORK_REPAIR_BEFORE_SUB_STEP_ORDER = Rework/Repair Before Sub-Step Order
 ONE_OR_MORE_SERIAL_UNDER_NC_WORKFLOW_AND_CANT_BE_ADDED_TO_SECOND_NC = One or more serial Numbers are under NC Workflow Control and cannot be added to a second NC Workflow Controlled NC
 ONE_OR_MORE_SERIAL_UNDER_NC_WORKFLOW_AND_CANT_BE_TRANSACTED = One or more serial Numbers are under NC Workflow Control and cannot be transacted
 INVALID_SN_PIECE_COMBO=Invalid Serial Number/Piece Combo
+CREATE_PERSONNEL_MASTER_BASED_ON_LOGIN_ID_INFORMATION = You have not entered a Personnel ID.\nSelecting "Yes" will create a new Personnel Master record based off of the login ID Information.\nSelecting "No" will cancel the save and return you to the Login ID to enter a Personnel ID.
+TOTAL_USES_TO_DATE = Total Uses To Date
+ENVIRONMENT_NO = Environment Number
+LAST_CALIBRATED_BY = Last Calibrated By
+SUB_DIVIDED = Sub Divided
+CONTRACT_AUTHORIZING_DOCUMENT_NUMBER = Contract Authorizing Document Number
+CONTRACT_DATE_OF_AUTHORIZING_DOCUMENT = Contract Date of Authorizing Document
+ENTER_VALID_STARTING_SERIAL_NUMBER=Please enter a valid Starting Serial Number before continuing
+

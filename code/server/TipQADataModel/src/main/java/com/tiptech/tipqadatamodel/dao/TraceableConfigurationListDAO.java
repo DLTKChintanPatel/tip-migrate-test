@@ -1,4 +1,4 @@
-// LINT_TAG 1A8376D9670670CC86E1967ED87AD23B025F33900886FA30069D48D5CA0BAB30
+// LINT_TAG 6325A83733BA231EB627241733BB10453110EE18FF21163B8A0A1E66F5FD5C4B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -823,5 +823,29 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnitList", businessUnitList);
         return query.list();
+    }
+
+    public SnUpperLevelDTO getTraceableConfigurationByInventoryItemNumberWorkOrderANDLotCode(String workOrder, String inventoryItemNumber, String lotCode, String businessUnit, List<String> businessUnitList) throws Exception{
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(this.getSnUpperLevelQuery());
+        sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
+        sql.append(" AND SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+        sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :lotCode ");
+        sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        query.setParameter("lotCode", lotCode);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        List<Object[]> queryResponse = query.list();
+        SnUpperLevelDTO response = null;
+        if(queryResponse != null && !queryResponse.isEmpty()){
+            response = new SnUpperLevelDTO(queryResponse.get(0));
+        }
+
+        return response;
     }
 }

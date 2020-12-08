@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o190805a';
   res := update_begin_step(filename, '7.10.10');
@@ -26,11 +28,20 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE DM_TYPE_EXT DROP COLUMN TYPE_CODE';
+
+	  BEGIN
+		  Execute Immediate 'ALTER TABLE DM_TYPE_EXT DROP COLUMN TYPE_CODE';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE DM_TYPE_EXT_HIST DROP COLUMN TYPE_CODE';
+	  BEGIN
+		  Execute Immediate 'ALTER TABLE DM_TYPE_EXT_HIST DROP COLUMN TYPE_CODE';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 	  
 	  Execute Immediate
 	  'ALTER TABLE DM_TYPE_EXT ADD DM_TYPE_CODE VARCHAR2(30 char) NOT NULL';

@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o190716a';
   res := update_begin_step(filename, '7.10.10');
@@ -26,8 +28,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE STG_PROJECT DROP COLUMN APPLIES_TO_FRACAS';
+	  
+	  BEGIN
+		  Execute Immediate 'ALTER TABLE STG_PROJECT DROP COLUMN APPLIES_TO_FRACAS';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 	  
 	  Execute Immediate
 	  'alter table G_AGENT_LOG_DETAIL add AGENT_LOG_DETAIL_ID number(10,0)';

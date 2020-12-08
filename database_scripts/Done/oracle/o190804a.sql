@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o190804a';
   res := update_begin_step(filename, '7.10.10');
@@ -29,8 +31,12 @@ BEGIN
 	  Execute Immediate
 	  'ALTER TABLE G_NOTIFICATION_TEMPLATE ADD CONTENT clob';
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_NOTIFICATION_TEMPLATE DROP COLUMN CONTENT_MTSN';
+	  BEGIN
+		  Execute Immediate 'ALTER TABLE G_NOTIFICATION_TEMPLATE DROP COLUMN CONTENT_MTSN';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 	  
       -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

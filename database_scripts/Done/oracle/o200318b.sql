@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o200318b';
   res := update_begin_step(filename, '10.0.0.11');
@@ -26,17 +28,34 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-		'ALTER TABLE NC_TYPE_EXT DROP COLUMN PO_VALIDATE';
+
+		BEGIN
+		  Execute Immediate 'ALTER TABLE NC_TYPE_EXT DROP COLUMN PO_VALIDATE';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 	
-      Execute Immediate
-	  	'ALTER TABLE NC_TYPE_EXT DROP COLUMN NC_RELEASE_VALIDATE';
+		BEGIN
+		  Execute Immediate 'ALTER TABLE NC_TYPE_EXT DROP COLUMN NC_RELEASE_VALIDATE';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
+
+		BEGIN
+		  Execute Immediate 'ALTER TABLE NC_TYPE_EXT_HIST DROP COLUMN PO_VALIDATE';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 	  
-      Execute Immediate
-	  	'ALTER TABLE NC_TYPE_EXT_HIST DROP COLUMN PO_VALIDATE';
-	  
-      Execute Immediate
-		'ALTER TABLE NC_TYPE_EXT_HIST DROP COLUMN NC_RELEASE_VALIDATE';
+		BEGIN
+		  Execute Immediate 'ALTER TABLE NC_TYPE_EXT_HIST DROP COLUMN NC_RELEASE_VALIDATE';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

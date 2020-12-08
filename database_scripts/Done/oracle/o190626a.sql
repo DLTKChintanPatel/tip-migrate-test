@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o190626a';
   res := update_begin_step(filename, '7.10.9');
@@ -34,8 +36,12 @@ BEGIN
 	  Execute Immediate
 	  'update INT_ROUTE_CODE set OPERATION_REMARKS = oldOPERATION_REMARKS';
 	  
-	  Execute Immediate
-	  'alter table INT_ROUTE_CODE drop column oldOPERATION_REMARKS';
+	  BEGIN
+		  Execute Immediate 'alter table INT_ROUTE_CODE drop column oldOPERATION_REMARKS';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 	  
 	  Execute Immediate
 	  'alter table INT_ROUTE_CODE add STEP_ORDER_SUB number(10,0)';
@@ -49,8 +55,12 @@ BEGIN
 	  Execute Immediate
 	  'update INT_WORK_ORDER_OPERATION_STEPS set OPERATION_REMARKS = oldOPERATION_REMARKS';
 	  
-	  Execute Immediate
-	  'alter table INT_WORK_ORDER_OPERATION_STEPS drop column oldOPERATION_REMARKS';
+	  BEGIN
+		  Execute Immediate 'alter table INT_WORK_ORDER_OPERATION_STEPS drop column oldOPERATION_REMARKS';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 	  
 	  Execute Immediate
 	  'alter table INT_WORK_ORDER_OPERATION_STEPS add STEP_ORDER_SUB number(10,0)';

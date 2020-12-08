@@ -36,6 +36,7 @@ go
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm191117a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.07';
@@ -50,10 +51,31 @@ Begin
 	UPDATE SFE_PWADMIN SET ALW_RMV_HOLD = 'F' WHERE ALW_RMV_HOLD IS NULL;
 	UPDATE SFE_PWADMIN SET ALW_ASSOC_MFG_PLAN = 'F' WHERE ALW_ASSOC_MFG_PLAN IS NULL;
 	UPDATE SFE_PWADMIN SET ALW_ADD_REQUIREMENT = 'F' WHERE ALW_ADD_REQUIREMENT IS NULL;
-	ALTER TABLE MD_PWADMIN DROP COLUMN ALW_EDIT_MFG_PLAN;
-	ALTER TABLE MD_PWADMIN DROP COLUMN ALW_PRIOR_RLS_PLAN;
-	ALTER TABLE MD_PWADMIN DROP COLUMN ALW_RMV_HOLD;
-	ALTER TABLE MD_PWADMIN DROP COLUMN ALW_ASSOC_MFG_PLAN; /* Note that we are keeping ALW_ADD_REQUIREMENT because something else uses it. */
+	
+	set @ex = dbo.columnExists('MD_PWADMIN', 'ALW_EDIT_MFG_PLAN');
+	if @ex > 0
+	begin
+		ALTER TABLE MD_PWADMIN DROP COLUMN ALW_EDIT_MFG_PLAN;
+	end;
+	
+	set @ex = dbo.columnExists('MD_PWADMIN', 'ALW_PRIOR_RLS_PLAN');
+	if @ex > 0
+	begin
+		ALTER TABLE MD_PWADMIN DROP COLUMN ALW_PRIOR_RLS_PLAN;
+	end;
+	
+	set @ex = dbo.columnExists('MD_PWADMIN', 'ALW_RMV_HOLD');
+	if @ex > 0
+	begin
+		ALTER TABLE MD_PWADMIN DROP COLUMN ALW_RMV_HOLD;
+	end;
+	
+	set @ex = dbo.columnExists('MD_PWADMIN', 'ALW_ASSOC_MFG_PLAN');
+	if @ex > 0
+	begin
+		ALTER TABLE MD_PWADMIN DROP COLUMN ALW_ASSOC_MFG_PLAN; /* Note that we are keeping ALW_ADD_REQUIREMENT because something else uses it. */
+	end;
+	
 	UPDATE AC_MENU_WEB SET MODULE_TYPE = 'SFE' WHERE MENU_ITEM = 'frmManufacturingPlan';
 	UPDATE AC_MENU_WEB SET PARENT_MENU_ID = 822 WHERE MENU_ITEM = 'frmManufacturingPlan';
 	-- ----------------------------------------------------------------------

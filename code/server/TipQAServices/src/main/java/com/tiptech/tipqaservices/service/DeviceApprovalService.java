@@ -1,4 +1,4 @@
-// LINT_TAG 495417E2805427BBAAB39BA422E7F08D88FEEA7ACE023E81C9131C9C2CD638EE
+// LINT_TAG 6DAE012C34BD3BF375164C6175FC04FC411AC441FA493667C21EE4021EA6F91E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
@@ -577,7 +577,11 @@ public class DeviceApprovalService {
                 serialAllocAtWcl = deviceApprovalDAO.getNcClsAllocated(
                         nonconform.getNcsn(),
                         nonconform.getBusinessUnit(),
-                        snUpperLevel.getUlSerialNumber());
+                        snUpperLevel.getUlSerialNumber(),
+                        snUpperLevel.getUlLotCode(),
+                        snUpperLevel.getUlDateCode(),
+                        snUpperLevel.getUlHeatCode(),
+                        snUpperLevel.getUlTraceCode());
             }
             checkOpenNc = (autoAllocateSnAtWcl || (doNotAutoAllocateSnAtWcl && !serialAllocAtWcl));
 
@@ -599,6 +603,11 @@ public class DeviceApprovalService {
                         nonconform.getBusinessUnit(),
                         snUpperLevel.getUlSerialNumber(),
                         snUpperLevel.getUlPartNumber(),
+                        snUpperLevel.getUlLotCode(),
+                        snUpperLevel.getUlDateCode(),
+                        snUpperLevel.getUlHeatCode(),
+                        snUpperLevel.getUlTraceCode(),
+                        snUpperLevel.getInventoryItemNumber(),
                         nonconform.getNcDateCls());
                 logger.debug("Result after checking for NC disposition information is :" + result);
                 if(result.length() > 0) {

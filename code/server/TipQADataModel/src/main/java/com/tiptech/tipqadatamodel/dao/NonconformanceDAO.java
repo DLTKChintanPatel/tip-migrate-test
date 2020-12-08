@@ -1,4 +1,4 @@
-// LINT_TAG B61FED9AD742E0C0C7F4CEB138C31C2F0A5B86F66945238CDFFA2F7D5C28FCDD
+// LINT_TAG 72D7CC7D95E1F23F6818B4A74E04198BE129EB5CEDCF7459F37C4BAFA313ABF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -734,6 +734,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" AND nnd.ncsn = :NCSN  \n");
         sql.append(" AND nsm.NC_TRANSACT_SN = nsd.NC_TRANSACT_SN  \n");
         sql.append(" AND nsd.NC_LETTER = nnd.NC_LETTER   \n");
+        sql.append(" AND nnd.CUSTOMER_REPORTABLE = 'T' \n");
 
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
@@ -1090,6 +1091,19 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
         List<NcSerialMaster> record = cr.list();
         return record.size();
+    }
+
+    public BigDecimal getNcSerialMasterQty(long ncsn, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        List<NcSerialMaster> records = cr.list();
+        BigDecimal qty = BigDecimal.ZERO;
+        for(NcSerialMaster record : records) {
+            qty = qty.add(!isNull(record.getQuantity()) ? record.getQuantity() : BigDecimal.ONE);
+        }
+        return qty;
     }
 
     public NcSerialMaster getNcSerialMaster(long ncTransactSn, String busUnit) {
@@ -5920,9 +5934,15 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("	AND (nct.ACTIVATE_NCA = 'F' OR non.NC_STATUS <> 'WCA') \n");
 
         if ("SFE".equals(moduleType)) {
-            sql.append("	AND non.OPERATION_CODE = :operationCode \n");
-            sql.append("	AND non.STEP_ORDER = :stepOrder \n");
-            sql.append("	AND non.STEP_ORDER_SUB = :stepOrderSub \n");
+            sql.append("    AND ( \n");
+            sql.append("	      (non.OPERATION_CODE = :operationCode \n");
+            sql.append("	      AND non.STEP_ORDER = :stepOrder \n");
+            sql.append("	      AND non.STEP_ORDER_SUB = :stepOrderSub) \n");
+            sql.append("         OR \n");
+            sql.append("	      (non.HOLD_OPERATION_CODE = :operationCode \n");
+            sql.append("	      AND non.HOLD_STEP_ORDER <= :stepOrder \n");
+            sql.append("	      AND non.HOLD_STEP_ORDER_SUB <= :stepOrderSub) \n");
+            sql.append("        ) \n");
         }
         if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
             sql.append("	AND non.NC_STATUS NOT IN :ncStatusList \n");

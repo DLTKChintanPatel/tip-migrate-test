@@ -1,4 +1,4 @@
-// LINT_TAG 1687A67F400EC198A6211018B7B65CF6E1C785226CEA5B842614C8A46711608D
+// LINT_TAG 64A9CFC7C27B30645CF3BFE86AC909840871FD4367E6A8042A501440A1984E9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -743,6 +743,16 @@ public class NonconformanceReportService {
         
         return response;
     }
+
+    public boolean skipNcReport(NcKeyDataDTO request){
+        Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
+        List<String> reportableStatusList = Arrays.asList( "CLS", "WCL", "WA", "WD");
+        if(reportableStatusList.contains(ncRecord.getNcStatus()) && !nonconformanceDAO.getNcLineCountForTcReport(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), request.getSerialNum(), request.getLotCode(), request.getDateCode(), request.getHeatCode())) {
+            return true;
+        } else {
+            return false;
+        }
+    }
     
     public ReportResponseDTO generateNcReport(NcKeyDataDTO request, List<Long> attachmentList) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -756,10 +766,6 @@ public class NonconformanceReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
         List<String> reportableStatusList = Arrays.asList( "CLS", "WCL", "WA", "WD");
-        if(reportableStatusList.contains(ncRecord.getNcStatus()) && nonconformanceDAO.getNcLineCountForTcReport(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), request.getSerialNum(), request.getLotCode(), request.getDateCode(), request.getHeatCode())) {
-            response.setMessage("SKIP");
-            return response;
-        }
         if(ncRecord.getAttachGrpAppr() > 0) {
             attachmentList.add(ncRecord.getAttachGrpAppr());
         }

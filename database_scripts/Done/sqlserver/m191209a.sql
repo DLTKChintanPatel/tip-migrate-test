@@ -32,6 +32,7 @@ go
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm191209a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.08';
@@ -44,9 +45,24 @@ Begin
 	UPDATE SFE_PWADMIN SET ALLOW_APPROVAL_OVERRIDE = 'F' WHERE ALLOW_APPROVAL_OVERRIDE IS NULL;
 	UPDATE SFE_PWADMIN SET ALW_EDIT_WORK_ORDER = 'F' WHERE ALW_EDIT_WORK_ORDER IS NULL;
 	
-	ALTER TABLE MD_PWADMIN DROP COLUMN ALLOW_APPROVAL_OVERRIDE;
-	ALTER TABLE MD_PWADMIN DROP COLUMN ALW_EDIT_WORK_ORDER;
-	ALTER TABLE MD_PWADMIN DROP COLUMN ALW_ADD_REQUIREMENT;
+	set @ex = dbo.columnExists('MD_PWADMIN', 'ALLOW_APPROVAL_OVERRIDE');
+	if @ex > 0
+	begin
+		ALTER TABLE MD_PWADMIN DROP COLUMN ALLOW_APPROVAL_OVERRIDE;
+	end;
+	
+	set @ex = dbo.columnExists('MD_PWADMIN', 'ALW_EDIT_WORK_ORDER');
+	if @ex > 0
+	begin
+		ALTER TABLE MD_PWADMIN DROP COLUMN ALW_EDIT_WORK_ORDER;
+	end;
+	
+	set @ex = dbo.columnExists('MD_PWADMIN', 'ALW_ADD_REQUIREMENT');
+	if @ex > 0
+	begin
+		ALTER TABLE MD_PWADMIN DROP COLUMN ALW_ADD_REQUIREMENT;
+	end;
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

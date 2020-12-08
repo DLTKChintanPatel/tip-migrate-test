@@ -1,5 +1,6 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm191018a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.06';
@@ -16,7 +17,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	DELETE FROM TCM_INVENTORY_REQUALIFICATION;
 	
-	ALTER TABLE TCM_INVENTORY_REQUALIFICATION DROP COLUMN INVENTORY_ITEM_NUMBER;
+	set @ex = dbo.columnExists('TCM_INVENTORY_REQUALIFICATION', 'INVENTORY_ITEM_NUMBER');
+	if @ex > 0
+	begin
+		ALTER TABLE TCM_INVENTORY_REQUALIFICATION DROP COLUMN INVENTORY_ITEM_NUMBER;
+	end;
 	
 	ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD TCM_INVENTORY_PK numeric(10, 0) NOT NULL;
 	
