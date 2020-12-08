@@ -1,4 +1,4 @@
-// LINT_TAG 2AAF5AC3CB82FDE0D4AE17ED724FCB7573171400352727CA03F67EB8E7A0394B
+// LINT_TAG 785153F5440253D58E39DEF253522687B27616A0AA2F41D77DB1D281205A1627
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,13 +15,6 @@ class SmReportSetupController extends SupplierMasterController {
         this.stateName = $state.current.name;
         this.location = $location;
         this.smReportSetupService = smReportSetupService;
-        this.activate();
-        this.initUISortingOptions();
-        this.loadSMReportSetupData();
-        this.userData = this.dataService.getUser().getUserData();
-        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
-        this.internalUser = (this.userData.restrictSupplier == null ? true : false);
-        let self = this;
         this.isFromSupplierCategoryUIConfig = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
@@ -32,6 +25,11 @@ class SmReportSetupController extends SupplierMasterController {
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
         }
+        this.userData = this.dataService.getUser().getUserData();
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
+        this.internalUser = (this.userData.restrictSupplier == null ? true : false);
+        let self = this;
+
         if (!this.domain.accessMap.tsReportSetup7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
@@ -44,6 +42,10 @@ class SmReportSetupController extends SupplierMasterController {
         }
         this.setReportViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.domain.getSupplierBusinessUnit() != this.userData.businessUnit);
         this.lookupCodes = {};
+
+        this.activate();
+        this.initUISortingOptions();
+        this.loadSMReportSetupData();
 
         if (this.vari) {
             this.populateCodes();
@@ -694,10 +696,10 @@ class SmReportSetupController extends SupplierMasterController {
                             self.eraseRedBorders();
                             this.domain.dataEdited = false;
                             self.assignViewDataSources(this.criticalView, this.adminDrawerView, this.targetView, this.printView, this.destinationView, this.ratingAlertView);
-                            this.getSrSetupRecord(this.smRecord).then(data => {
-                                this.domain.setSrSetup(data);
-                                this.loadUILayout();
-                            });
+                            // this.getSrSetupRecord(this.smRecord).then(data => {
+                            //     this.domain.setSrSetup(data);
+                            this.loadUILayout();
+                            // });
                         });
                     }
                 });
@@ -882,8 +884,9 @@ class SmReportSetupController extends SupplierMasterController {
                 if (this.isFromSupplierCategoryUIConfig) {
                     this.setScreenViewOnly();
                     this.uiConfigSetup();
+                } else {
+                    this.loadCustomElementsData(this.smRecord);
                 }
-                this.loadCustomElementsData(this.smRecord);
                 this.updateViews();
             });
         });
