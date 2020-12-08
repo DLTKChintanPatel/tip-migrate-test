@@ -1,4 +1,4 @@
-// LINT_TAG 68AD7BA184322A3793810FEDF420A1BF62E322A412716F771456835E56A85102
+// LINT_TAG FEB5D62B443D2606BAF808F55F17E88FDCFC603D8A16C28722DD4B0B55D53E7F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -371,7 +371,7 @@ class IpInspectIdentController extends IpInspectController {
                 "displayLabelID": "INSPECTION_SEQUENCE_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "isRequired":     true,
+                "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.inspectDetails.ipRec",
                 "bindValue":      "ipsn",

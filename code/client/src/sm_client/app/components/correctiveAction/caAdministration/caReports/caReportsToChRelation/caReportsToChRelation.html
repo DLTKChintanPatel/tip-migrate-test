@@ -26,7 +26,8 @@
                         <br>
                         <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                         <input type="checkbox" ng-model="vm.record.showSqlQuery"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '9d6d1a29595aefe72c6f9fc99dc9a09ea58fa2fb8e6957395dd090d85d29cf3a:1')" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '9d6d1a29595aefe72c6f9fc99dc9a09ea58fa2fb8e6957395dd090d85d29cf3a:1')" 
+                        ng-disabled="vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                     </div>
                 </div>
                 <div class="row">

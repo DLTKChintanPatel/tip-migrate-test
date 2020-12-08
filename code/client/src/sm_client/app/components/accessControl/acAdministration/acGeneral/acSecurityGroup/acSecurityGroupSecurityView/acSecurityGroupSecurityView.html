@@ -132,6 +132,15 @@
                             <label>{{vm.vari[0].DO_NOT_ALLOW_APP_ACCESS}}</label>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowShowSqlForReport"/>
+                            <label ng-attr-title="{{vm.vari[0].ALLOW_USERS_TO_ENABLE_THE_SHOW_SQL_FOR_REPORTS}}">{{vm.vari[0].ALLOW_USERS_TO_ENABLE_THE_SHOW_SQL_FOR_REPORTS}}</label>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="bold-red" ng-attr-title="{{vm.vari[0].CAUTION_ENABLING_SHOW_SQL_CAN_EXPOSE_THE_BACKGROUND_TABLES_TO_USERS}}">{{vm.vari[0].CAUTION_ENABLING_SHOW_SQL_CAN_EXPOSE_THE_BACKGROUND_TABLES_TO_USERS}}</label>
+                        </div>
+                    </div>
                 </fieldset>
             </div>
         </div>

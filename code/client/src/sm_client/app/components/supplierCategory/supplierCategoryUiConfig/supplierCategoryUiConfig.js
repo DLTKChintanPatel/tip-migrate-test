@@ -1,4 +1,4 @@
-// LINT_TAG F1AF41324D3C4C1FB4B594F441050A472507960DAB3B736EFFA3706B2A7009F7
+// LINT_TAG C661AA77EBBA8A74B22FBAF9B5988387A651811755197968EBF32E48074CF753
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,7 +6,9 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import supplierCategoryUiConfigGeneral from './supplierCategoryUiConfigGeneral/supplierCategoryUiConfigGeneral';
 import supplierCategoryUiConfigAddress from './supplierCategoryUiConfigAddress/supplierCategoryUiConfigAddress';
+import supplierCategoryUiConfigReportSetup from './supplierCategoryUiConfigReportSetup/supplierCategoryUiConfigReportSetup';
 import supplierCategoryUiConfigSurveyResults from './supplierCategoryUiCongifSurveyResults/supplierCategoryUiCongifSurveyResults';
+import supplierCategoryUiConfigCurrentRating from './supplierCategoryUiConfigCurrentRating/supplierCategoryUiConfigCurrentRating';
 
 import template from './supplierCategoryUiConfig.html!text';
 import controller from './supplierCategoryUiConfig.controller';
@@ -28,7 +30,9 @@ let suppliercategoryuiconfig = angular.module( 'suppliercategoryuiconfig', [
     'ui.bootstrap',
     supplierCategoryUiConfigGeneral.name,
     supplierCategoryUiConfigAddress.name,
-    supplierCategoryUiConfigSurveyResults.name
+    // supplierCategoryUiConfigReportSetup.name,
+    supplierCategoryUiConfigSurveyResults.name,
+    // supplierCategoryUiConfigCurrentRating.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

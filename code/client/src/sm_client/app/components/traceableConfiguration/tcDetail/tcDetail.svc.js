@@ -1,4 +1,4 @@
-// LINT_TAG E3B49773AF5EF14FD75A6B141685CCA946B1A3FF3ED946BE3198FD6DA272D97F
+// LINT_TAG C545B4B6209F6BCD796AA9BB1D1071D0114CF5FD0F3A86026F2226FD9E9C5ED0
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1807,6 +1807,7 @@ class tcDetailService {
                     e.editorOptions.fieldEditEnabled = true;
                     e.editorName = "dxTextBox"; // from "dxSelectBox"
                 } else {
+                    e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
             }
@@ -1816,6 +1817,7 @@ class tcDetailService {
                     e.editorOptions.fieldEditEnabled = true;
                     e.editorName = "dxTextBox";
                 } else {
+                    e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
             }
@@ -1825,6 +1827,7 @@ class tcDetailService {
                     e.editorOptions.fieldEditEnabled = true;
                     e.editorName = "dxTextBox";
                 } else {
+                    e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
             }
@@ -1834,6 +1837,7 @@ class tcDetailService {
                     e.editorOptions.fieldEditEnabled = true;
                     e.editorName = "dxTextBox";
                 } else {
+                    e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
             }
@@ -2523,6 +2527,7 @@ class tcDetailService {
                             row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
                             row.dateConfirmed = typeof row.dateConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
                             row.dateModified = typeof row.dateModified != 'string' ? thisScope.dateToFrmtDate(row.dateModified) : row.dateModified;
+                            row.shelfLifeExpiration = typeof row.shelfLifeExpiration != 'string' ? thisScope.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
                             row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
                             rows.push(row);
                         }

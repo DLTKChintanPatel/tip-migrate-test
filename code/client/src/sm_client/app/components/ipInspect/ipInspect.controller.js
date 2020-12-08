@@ -1,4 +1,4 @@
-// LINT_TAG A068DEAD90485C74AA31BAF0A1F4958B138D35387B9F444E83C2000A814FFD4F
+// LINT_TAG B3998BC5D2657655C8F1EBC6224AC7D42E165ED3D7914EBC6B1F63BFBB923903
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -425,7 +425,7 @@ class IpInspectController extends ComponentController {
                             let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView ]);
                             let allDefaultElements = super.createAndLoadLookUpMap([ self.createView, self.adminDrawerView ]);
                             if (uiLayoutObj.criticalView) {
-                                self.createView = self.mergeUiLayout(uiLayoutObj.criticalView, self.createView, allDefaultElements, allDefaultElements);
+                                self.createView = self.mergeUiLayout(uiLayoutObj.criticalView, self.createView, allSavedElements, allDefaultElements);
                             }
                         }
                     } else {
@@ -436,7 +436,7 @@ class IpInspectController extends ComponentController {
                         }
                     }
 
-                    let combinedArrayOfAllSection = [ self.createView, ];
+                    let combinedArrayOfAllSection = [ self.createView ];
                     self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                     self.lookUpCreateElementById = self.lookUpUIElementById;
                     self.assignCreateDataSources( self.createView );
@@ -1155,9 +1155,9 @@ class IpInspectController extends ComponentController {
                 "displayLabelID": "INSPECTION_SEQUENCE_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "isRequired":     true,
+                "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.inspectDetails.ipRec",
+                "dataSourceName": "newRec",
                 "bindValue":      "ipsn",
             },
             {
@@ -1168,7 +1168,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "inspStatus",
                 "ngChangeEventName": "valChanged"
             },
@@ -1181,7 +1181,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "partCriticalityCode",
                 "ngChangeEventName": "valChanged",
                 "ngClickEventName":  "openPartCriticalityFindForm"
@@ -1195,7 +1195,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "commRefNum",
                 "ngClickEventName":  "openCommodityFind",
                 "ngChangeEventName": "valChanged",
@@ -1208,7 +1208,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "partGroup",
                 "ngClickEventName":  "openPartGroupFind",
                 "ngChangeEventName": "valChanged",
@@ -1221,7 +1221,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "productGroup",
                 "ngClickEventName":  "openProdGroupFind",
                 "ngChangeEventName": "valChanged",
@@ -1236,7 +1236,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "productSubgroup",
                 "ngClickEventName":  "openProdSubGroupFind",
                 "ngChangeEventName": "valChanged",
@@ -1249,7 +1249,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "currentOperation",
                 "ngChangeEventName": "valChanged"
             },
@@ -1261,7 +1261,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "currentOperDesc",
                 "ngChangeEventName": "valChanged"
             },
@@ -1273,7 +1273,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "drawingNumber",
                 "ngChangeEventName": "valChanged"
             },
@@ -1286,7 +1286,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "customerNumber",
                 "ngClickEventName":  "openCustomerFind",
                 "ngChangeEventName": "valChanged"
@@ -1300,7 +1300,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "fracasIdentifier",
                 "ngChangeEventName": "valChanged",
                 "ngClickEventName":  "openFracasIdentifierFindForm"
@@ -1314,7 +1314,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "partPlanner",
                 "ngClickEventName":  "findPlanner",
                 "ngChangeEventName": "valChanged"
@@ -1328,7 +1328,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "orderDate",
                 "ngChangeEventName": "valChanged"
             },
@@ -1340,7 +1340,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "dueDate",
                 "ngChangeEventName": "valChanged"
             },
@@ -1352,7 +1352,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+                "dataSourceName":          "newRec",
                 "bindValue":               "dateInsp",
                 "ngChangeEventName":       "valChanged",
                 "isLockIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
@@ -1369,7 +1369,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+                "dataSourceName":          "newRec",
                 "bindValue":               "startedBy",
                 "ngChangeEventName":       "valChanged",
                 "isDrilldown":             true,
@@ -1384,7 +1384,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.inspectDetails.ipRec",
+                "dataSourceName":          "newRec",
                 "bindValue":               "workSupervisor",
                 "ngClickEventName":        "findSuper",
                 "ngChangeEventName":       "valChanged",
@@ -1399,7 +1399,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "mfgProcessRef",
                 "ngChangeEventName": "valChanged"
             },
@@ -1412,7 +1412,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "mfgPartNumber",
                 "ngChangeEventName": "valChanged",
                 "ngClickEventName":  "openMfgPartFindForm"
@@ -1426,7 +1426,7 @@ class IpInspectController extends ComponentController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "dataSourceName":    "newRec",
                 "bindValue":         "supplierPartNumber",
                 "ngChangeEventName": "valChanged",
                 "ngClickEventName":  "openSupPartFindForm"

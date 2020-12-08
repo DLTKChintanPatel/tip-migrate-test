@@ -1,4 +1,4 @@
-// LINT_TAG D7E22F12A3B97F80ABA9205040B0217C12093CF6D83592F0F88C26561FB6BB2D
+// LINT_TAG B281D82C3366E154CFAE299D6DFED062FC5FA3D478D387DD87E7C7266877C4B5
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -971,9 +971,6 @@ class TcDetailController extends TraceableConfigurationController {
             }
             // }
         };
-        gridConfig.onEditorPreparing = ( e ) => {
-            this.tcDetailService.onEditorPreparing( e );
-        };
 
         gridConfig.onEditorPreparing = (e) => {
             //$log.info('onEditorPreparing', e);
@@ -1006,7 +1003,17 @@ class TcDetailController extends TraceableConfigurationController {
                 }
                 superOnValueChanged(args);
             };
+            this.tcDetailService.onEditorPreparing( e );
+            if ( e.parentType == 'dataRow' ) {
+                if ( e.dataField == 'llSerialNumber' ) {
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.row.data.llSerialNumber = args.value ? args.value.toUpperCase() : '';
+                        self.getWorkOrderForPNSN(e.row.data.llPartNumber, args.value, e.row.rowIndex);
+                    };
+                }
+            }
         };
+
         gridConfig.onCellClick = (e) => {
             if (self.haveChangesBeenMade == false && !e.component.hasEditData()) {
                 self.newRec = self.tcLowerLevelList.indexOf(e.data);
@@ -1098,18 +1105,6 @@ class TcDetailController extends TraceableConfigurationController {
                         if (options.data.traceBySerialNumber != 'F') {
                             container.addClass('tip-required-traceability-blue-background');
                         }
-                    };
-                    col.editCellTemplate = (container, options) => {
-                        container.empty();
-                        $('<div style="z-index: 1000;"/>').dxTextBox({
-                            "inputAttr":      { 'style': 'text-transform: uppercase' },
-                            "value":          options.value,
-                            "onValueChanged": (e) => {
-                                options.setValue(e.value ? e.value.toUpperCase() : '');
-                                self.currentLowerRecord.llSerialNumber = (e.value ? e.value.toUpperCase() : '');
-                                self.getWorkOrderForPNSN(options.row.data.llPartNumber, e.value, options.rowIndex);
-                            }
-                        }).appendTo(container);
                     };
                 } else if (col.dataField == 'lotCode') {
                     col.cellTemplate = (container, options) => {
@@ -1494,8 +1489,8 @@ class TcDetailController extends TraceableConfigurationController {
     getDrillUpData () {
         if ( this.snUpperLevel ) {
             let params = {
-                "serialNumber": this.snUpperLevel.ulSerialNumber,
-                "partNumber":   this.snUpperLevel.ulPartNumber,
+                "ulsn":         this.snUpperLevel.ulsn,
+                "ulRev":        this.snUpperLevel.ulRev,
                 "businessUnit": this.userData.businessUnit
             };
             let self = this;
@@ -2420,6 +2415,7 @@ class TcDetailController extends TraceableConfigurationController {
                     row.dateConfirmed = typeof row.dateConfirmed != 'string' ? this.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
                     row.dateModified = typeof row.dateModified != 'string' ? this.dateToFrmtDate(row.dateModified) : row.dateModified;
                     row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? this.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
+                    row.shelfLifeExpiration = typeof row.shelfLifeExpiration != 'string' ? this.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
                 }
                 let params = {
                     "loginId":                this.userData.loginId,
