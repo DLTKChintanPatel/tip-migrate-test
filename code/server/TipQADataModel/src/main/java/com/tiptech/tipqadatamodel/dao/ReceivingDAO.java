@@ -3888,8 +3888,6 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
                 dto.setWorkOrder((String) item[26]);
                 dto.setBusinessUnit((String) item[23]);
-                dto.setReceiverNum((String) item[27]);
-
                 resultList.add(dto);
             }
         }
