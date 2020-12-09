@@ -1,4 +1,4 @@
-// LINT_TAG F443DDBBC06695FE364B512E856DDE7FA3DD55EFFB48C58E168FCCF77C053D1C
+// LINT_TAG 9F96449ED84A600351CAAC7BBA6C4318756FA2AAFE960370AEEBA37B8CF45683
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6861,6 +6861,14 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         }
+        materialAllocationList.forEach(item => {
+            item.shelfLifeExpirationDate = item.shelfLifeExpirationDate ? this.dateToFrmtDateDetailedWithoutAmPm(item.shelfLifeExpirationDate) : item.shelfLifeExpirationDate;
+            item.shelfLifeWipExpirationDate = item.shelfLifeWipExpirationDate ? this.dateToFrmtDateDetailedWithoutAmPm(item.shelfLifeWipExpirationDate) : item.shelfLifeWipExpirationDate;
+        });
+        uniquePk.forEach(item => {
+            item.shelfLifeExpirationDate = item.shelfLifeExpirationDate ? this.dateToFrmtDateDetailedWithoutAmPm(item.shelfLifeExpirationDate) : item.shelfLifeExpirationDate;
+            item.shelfLifeWipExpirationDate = item.shelfLifeWipExpirationDate ? this.dateToFrmtDateDetailedWithoutAmPm(item.shelfLifeWipExpirationDate) : item.shelfLifeWipExpirationDate;
+        });
         return {
             materialAllocationList,
             "deletedList": uniquePk
