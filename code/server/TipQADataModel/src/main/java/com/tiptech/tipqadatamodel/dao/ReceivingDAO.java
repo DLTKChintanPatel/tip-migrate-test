@@ -3779,6 +3779,9 @@ public class ReceivingDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter( "busUnit", req.getBusinessUnit() );
+
+        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
+
         query.setParameterList( "buList", buList );
         if (req.getRisn() != null && req.getRisn() > 0) {
             query.setParameter( "risn", req.getRisn() );
@@ -3786,11 +3789,19 @@ public class ReceivingDAO extends BaseDAO {
         if (StringUtils.isNotBlank(req.getPartNumber())) {
             query.setParameter( "partNumber", req.getPartNumber());
         }
+
+        if (StringUtils.isNotBlank((req.getReceiverNum()))) {
+            query.setParameter("receiverNum", req.getReceiverNum());
+        }
         if (StringUtils.isNotBlank((req.getPartRevision()))) {
             query.setParameter("partRev", req.getPartRevision());
         }
         if (req.getFirstDateFrom() != null) {
-            query.setParameter("from", req.getFirstDateFrom());
+            Calendar cal = Calendar.getInstance();
+            cal.setTime(req.getFirstDateFrom());
+            cal.add(Calendar.DATE, 1); //minus number would decrement the days
+            Date fromDate = cal.getTime();
+            query.setParameter("from", fromDate);
         }
         if (req.getFirstDateTo() != null) {
             Calendar cal = Calendar.getInstance();
@@ -3816,7 +3827,6 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         List<as9102DTO> resultList = new ArrayList<>();
-        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
 
         List<Object[]> queryResult = query.list();
         if (queryResult != null && !queryResult.isEmpty()) {
@@ -3878,6 +3888,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
                 dto.setWorkOrder((String) item[26]);
                 dto.setBusinessUnit((String) item[23]);
+                dto.setReceiverNum((String) item[27]);
 
                 resultList.add(dto);
             }
