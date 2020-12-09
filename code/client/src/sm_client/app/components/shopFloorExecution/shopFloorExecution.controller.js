@@ -1,4 +1,4 @@
-// LINT_TAG 243D605F5620CADC8485796153D098A1AD89DAA00C86DF1C484263571C957984
+// LINT_TAG 1EEC9FA7A3F169C25FE498FDADEFDF3F9C6C84B912EA7C3E65F63251CDBD6605
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1672,7 +1672,9 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.expirationWarningFromMaterialAllocationLoad) {
             this.okShopDataCollection();
         }
-        this.currentElement.disableStartTime = true;
+        if (this.currentElement) {
+            this.currentElement.disableStartTime = true;
+        }
     }
 
     openMaterialExpirSupervisorOverrideModal() {
@@ -10923,7 +10925,14 @@ class ShopFloorExecutionController extends ComponentController {
                                         this.tempInventoryItemData.containerOpened = 'T';
                                     }
                                 }
+                                this.timeout(() => {
+                                    $('#inventoryItemNumberOk').focus();
+                                }, 100);
                             });
+                        } else {
+                            this.timeout(() => {
+                                $('#inventoryItemNumberOk').focus();
+                            }, 100);
                         }
                     });
                 }
@@ -14784,7 +14793,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.selectedInventoryItemNumber = keyValuePair['INV'];
                 }
             }
-
+            keyEvent.preventDefault();
             this.prepareTempInventoryItemDataOnBlur();
         }
     }
