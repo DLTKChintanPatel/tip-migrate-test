@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200214a';
   res := update_begin_step(filename, '10.0.0.10');
@@ -146,8 +148,14 @@ BEGIN
 		'UPDATE STG_PO_DISTRIBUTIONS SET HOST_LAST_IMPORT_DATE = SYSDATE';
 		execute immediate
 		'ALTER TABLE STG_PO_DISTRIBUTIONS MODIFY HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
-		execute immediate
-		'ALTER TABLE STG_PO_DISTRIBUTIONS ADD HOST_LAST_MODIFIED_DATE DATE';
+		
+		BEGIN
+		  execute immediate
+		  'ALTER TABLE STG_PO_DISTRIBUTIONS ADD HOST_LAST_MODIFIED_DATE DATE';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
 
 		execute immediate
 		'ALTER TABLE STG_LOCATION_CODES MODIFY TRANS_TYPE DEFAULT ''A''';

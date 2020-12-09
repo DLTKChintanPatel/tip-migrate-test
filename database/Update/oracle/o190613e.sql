@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190613e';
   res := update_begin_step(filename, '7.10.9');
@@ -26,17 +28,38 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE SN_SETUP_EXT ADD SHELF_LIFE_EXPIRE_VALIDATE VARCHAR2(1 char) DEFAULT (''O'') NOT NULL';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_SETUP_EXT ADD SHELF_LIFE_EXPIRE_VALIDATE VARCHAR2(1 char) DEFAULT (''O'') NOT NULL';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE SN_SETUP_EXT ADD SHELF_LIFE_WIP_EXPIRE_VALIDATE VARCHAR2(1 char) DEFAULT (''O'') NOT NULL';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_SETUP_EXT ADD SHELF_LIFE_WIP_EXPIRE_VALIDATE VARCHAR2(1 char) DEFAULT (''O'') NOT NULL';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE SN_LOWER_LEVEL_EXT ADD SHELF_LIFE_EXPIRATION DATE';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_LOWER_LEVEL_EXT ADD SHELF_LIFE_EXPIRATION DATE';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE SN_LOWER_LEVEL_EXT ADD SHELF_LIFE_WIP_EXPIRATION DATE';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_LOWER_LEVEL_EXT ADD SHELF_LIFE_WIP_EXPIRATION DATE';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
+	  
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

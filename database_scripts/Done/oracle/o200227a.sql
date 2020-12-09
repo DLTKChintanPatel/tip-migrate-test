@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200227a';
   res := update_begin_step(filename, '10.0.0.11');
@@ -25,16 +27,37 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-		execute immediate
-		'ALTER TABLE SPC_MACHINES ADD DATE_REVISED DATE';
-		execute immediate
-		'ALTER TABLE SPC_MACHINES ADD REVISED_BY VARCHAR2(8 CHAR)';
-
-		execute immediate
-		'ALTER TABLE G_FINDING_CODES ADD DATE_REVISED DATE';
-		execute immediate
-		'ALTER TABLE G_FINDING_CODES ADD REVISED_BY VARCHAR2(8 CHAR)';
+		BEGIN
+		  execute immediate
+		  'ALTER TABLE SPC_MACHINES ADD DATE_REVISED DATE';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
+		
+		BEGIN
+		  execute immediate
+		  'ALTER TABLE SPC_MACHINES ADD REVISED_BY VARCHAR2(8 CHAR)';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
+		
+		BEGIN
+		  execute immediate
+		  'ALTER TABLE G_FINDING_CODES ADD DATE_REVISED DATE';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
+		
+		BEGIN
+		  execute immediate
+		  'ALTER TABLE G_FINDING_CODES ADD REVISED_BY VARCHAR2(8 CHAR)';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
 
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

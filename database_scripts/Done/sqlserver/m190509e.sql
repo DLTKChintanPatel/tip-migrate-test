@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190509e'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
@@ -25,40 +26,144 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_WORK_ORDERS ADD PLAN_NUMBER NUMERIC(10,0);
-	ALTER TABLE G_WORK_ORDERS ADD PLAN_REVISION NUMERIC(10,0);
-	ALTER TABLE G_WORK_ORDERS ADD ALTERNATE NVARCHAR(10);
-	ALTER TABLE G_WORK_ORDERS ADD PLAN_APPROVAL_STATUS nvarchar(8) DEFAULT 'APPROVED';
+	set @ex = dbo.columnExists('G_WORK_ORDERS', 'PLAN_NUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE G_WORK_ORDERS ADD PLAN_NUMBER NUMERIC(10,0);
+	end;
+	set @ex = dbo.columnExists('G_WORK_ORDERS', 'PLAN_REVISION');
+	if @ex < 1
+	begin
+		ALTER TABLE G_WORK_ORDERS ADD PLAN_REVISION NUMERIC(10,0);
+	end;
+	set @ex = dbo.columnExists('G_WORK_ORDERS', 'ALTERNATE');
+	if @ex < 1
+	begin
+		ALTER TABLE G_WORK_ORDERS ADD ALTERNATE NVARCHAR(10);
+	end;
+	set @ex = dbo.columnExists('G_WORK_ORDERS', 'PLAN_APPROVAL_STATUS');
+	if @ex < 1
+	begin
+		ALTER TABLE G_WORK_ORDERS ADD PLAN_APPROVAL_STATUS nvarchar(8) DEFAULT 'APPROVED';
+	end;
+	
+	set @ex = dbo.columnExists('G_ROUTE_CODE', 'PLAN_NUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE G_ROUTE_CODE ADD PLAN_NUMBER numeric(10,0);	
+	end;
+	set @ex = dbo.columnExists('G_ROUTE_CODE', 'PLAN_REVISION');
+	if @ex < 1
+	begin
+		ALTER TABLE G_ROUTE_CODE ADD PLAN_REVISION numeric(10,0);	
+	end;
+	set @ex = dbo.columnExists('G_ROUTE_CODE', 'PLAN_APPROVAL_STATUS');
+	if @ex < 1
+	begin
+		ALTER TABLE G_ROUTE_CODE ADD PLAN_APPROVAL_STATUS nvarchar(8);	
+	end;
+	set @ex = dbo.columnExists('G_ROUTE_CODE', 'APPROVAL_MTSN');
+	if @ex < 1
+	begin
+		ALTER TABLE G_ROUTE_CODE ADD APPROVAL_MTSN numeric(10,0);	
+	end;
+	set @ex = dbo.columnExists('G_ROUTE_CODE', 'ATTACH_GRP_APPR');
+	if @ex < 1
+	begin
+		ALTER TABLE G_ROUTE_CODE ADD ATTACH_GRP_APPR numeric(10,0);	
+	end;
+	
+	set @ex = dbo.columnExists('G_OPERATION_EXT', 'PLAN_NUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION_EXT ADD PLAN_NUMBER numeric(10,0);	
+	end;
+	set @ex = dbo.columnExists('G_OPERATION_EXT', 'PLAN_REVISION');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION_EXT ADD PLAN_REVISION numeric(10,0);	
+	end;
+	set @ex = dbo.columnExists('G_OPERATION_EXT', 'COMMON_OPERATION');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION_EXT ADD COMMON_OPERATION nvarchar(1);	
+	end;
+	set @ex = dbo.columnExists('G_OPERATION_EXT', 'PLAN_APPROVAL_STATUS');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION_EXT ADD PLAN_APPROVAL_STATUS nvarchar(8);
+	end;
+	set @ex = dbo.columnExists('G_OPERATION_EXT', 'G_OPERATION_PK');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION_EXT ADD G_OPERATION_PK numeric(10,0);	
+	end;
+	set @ex = dbo.columnExists('G_OPERATION_EXT', 'APPROVAL_MTSN');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION_EXT ADD APPROVAL_MTSN numeric(10,0);	
+	end;
+	set @ex = dbo.columnExists('G_OPERATION_EXT', 'ATTACH_GRP_APPR');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION_EXT ADD ATTACH_GRP_APPR numeric(10,0);	
+	end;
 
-	ALTER TABLE G_ROUTE_CODE ADD PLAN_NUMBER numeric(10,0);
-	ALTER TABLE G_ROUTE_CODE ADD PLAN_REVISION numeric(10,0);
-	ALTER TABLE G_ROUTE_CODE ADD PLAN_APPROVAL_STATUS nvarchar(8);
-	ALTER TABLE G_ROUTE_CODE ADD APPROVAL_MTSN numeric(10,0);
-	ALTER TABLE G_ROUTE_CODE ADD ATTACH_GRP_APPR numeric(10,0);
+	set @ex = dbo.columnExists('G_OPERATION_TO_SN_DEFECT', 'PLAN_NUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION_TO_SN_DEFECT ADD PLAN_NUMBER numeric(10,0);	
+	end;
+	set @ex = dbo.columnExists('G_OPERATION_TO_SN_DEFECT', 'PLAN_REVISION');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION_TO_SN_DEFECT ADD PLAN_REVISION numeric(10,0);	
+	end;
 
-	ALTER TABLE G_OPERATION_EXT ADD PLAN_NUMBER numeric(10,0);
-	ALTER TABLE G_OPERATION_EXT ADD PLAN_REVISION numeric(10,0);
-	ALTER TABLE G_OPERATION_EXT ADD COMMON_OPERATION nvarchar(1);
-	ALTER TABLE G_OPERATION_EXT ADD PLAN_APPROVAL_STATUS nvarchar(8);
-	ALTER TABLE G_OPERATION_EXT ADD G_OPERATION_PK numeric(10,0);
-	ALTER TABLE G_OPERATION_EXT ADD APPROVAL_MTSN numeric(10,0);
-	ALTER TABLE G_OPERATION_EXT ADD ATTACH_GRP_APPR numeric(10,0);
-
-	ALTER TABLE G_OPERATION_TO_SN_DEFECT ADD PLAN_NUMBER numeric(10,0);
-	ALTER TABLE G_OPERATION_TO_SN_DEFECT ADD PLAN_REVISION numeric(10,0);
-
-	ALTER TABLE G_OPERATION_TO_SKILL ADD PLAN_NUMBER numeric(10,0);
-	ALTER TABLE G_OPERATION_TO_SKILL ADD PLAN_REVISION numeric(10,0);
-
-	ALTER TABLE G_OPERATION ADD PLAN_NUMBER numeric(10,0);
-	ALTER TABLE G_OPERATION ADD PLAN_REVISION numeric(10,0);
-
-	ALTER TABLE G_ROUTE_OPERATION_STEPS ADD PLAN_NUMBER numeric(10,0);
-	ALTER TABLE G_ROUTE_OPERATION_STEPS ADD PLAN_REVISION numeric(10,0);
-
-	IF COL_LENGTH('G_ITEM_MASTER_EXT','PLANNING_APPROVAL_TYPE') IS NULL ALTER TABLE G_ITEM_MASTER_EXT ADD PLANNING_APPROVAL_TYPE nvarchar(50);
-	IF COL_LENGTH('G_ITEM_MASTER_EXT','MANUFACTURING_PLAN_REQUIRED') IS NULL ALTER TABLE G_ITEM_MASTER_EXT ADD MANUFACTURING_PLAN_REQUIRED nvarchar(1);
-
+	set @ex = dbo.columnExists('G_OPERATION_TO_SKILL', 'PLAN_NUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION_TO_SKILL ADD PLAN_NUMBER numeric(10,0);	
+	end;
+	set @ex = dbo.columnExists('G_OPERATION_TO_SKILL', 'PLAN_REVISION');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION_TO_SKILL ADD PLAN_REVISION numeric(10,0);	
+	end;
+	
+	set @ex = dbo.columnExists('G_OPERATION', 'PLAN_NUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION ADD PLAN_NUMBER numeric(10,0);	
+	end;
+	set @ex = dbo.columnExists('G_OPERATION', 'PLAN_REVISION');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION ADD PLAN_REVISION numeric(10,0);	
+	end;
+	
+	set @ex = dbo.columnExists('G_ROUTE_OPERATION_STEPS', 'PLAN_NUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE G_ROUTE_OPERATION_STEPS ADD PLAN_NUMBER numeric(10,0);	
+	end;
+	set @ex = dbo.columnExists('G_ROUTE_OPERATION_STEPS', 'PLAN_REVISION');
+	if @ex < 1
+	begin
+		ALTER TABLE G_ROUTE_OPERATION_STEPS ADD PLAN_REVISION numeric(10,0);	
+	end;
+	
+	set @ex = dbo.columnExists('G_ITEM_MASTER_EXT', 'PLANNING_APPROVAL_TYPE');
+	if @ex < 1
+	begin
+		IF COL_LENGTH('G_ITEM_MASTER_EXT','PLANNING_APPROVAL_TYPE') IS NULL ALTER TABLE G_ITEM_MASTER_EXT ADD PLANNING_APPROVAL_TYPE nvarchar(50);
+	end;
+	set @ex = dbo.columnExists('G_ITEM_MASTER_EXT', 'MANUFACTURING_PLAN_REQUIRED');
+	if @ex < 1
+	begin
+		IF COL_LENGTH('G_ITEM_MASTER_EXT','MANUFACTURING_PLAN_REQUIRED') IS NULL ALTER TABLE G_ITEM_MASTER_EXT ADD MANUFACTURING_PLAN_REQUIRED nvarchar(1);	
+	end;
+	
 	ALTER TABLE G_OPERATION_EXT DROP CONSTRAINT G_OPERATION_EXT_PK;
 	DROP INDEX G_OPERATION_TO_SN_DEFECT.G_OPERATION_TO_SN_DEFECT001;
 	DROP INDEX G_OPERATION_TO_SKILL.G_OPERATION_TO_SKILL001;

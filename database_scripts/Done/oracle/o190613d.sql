@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190613d';
   res := update_begin_step(filename, '7.10.9');
@@ -26,8 +28,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table SN_SETUP_EXT add INVENTORY_ITEM_NUMBER_VALIDATE varchar2(1 char) DEFAULT(''O'') not null';
+	  BEGIN
+		Execute Immediate
+		'alter table SN_SETUP_EXT add INVENTORY_ITEM_NUMBER_VALIDATE varchar2(1 char) DEFAULT(''O'') not null';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

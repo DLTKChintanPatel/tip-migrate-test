@@ -13,6 +13,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190618c';
   res := update_begin_step(filename, '7.10.9');
@@ -27,8 +29,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE AM_PWADMIN ADD ALW_CREATE_SCHED_AUDIT VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE AM_PWADMIN ADD ALW_CREATE_SCHED_AUDIT VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
 	  Execute Immediate
 	  'UPDATE

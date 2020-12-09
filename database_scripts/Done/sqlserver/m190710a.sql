@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190710a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -24,11 +25,23 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------	
-	ALTER TABLE SR_VALID_STATUS ADD HOST_MRP_TYPE NVARCHAR(20);
+	set @ex = dbo.columnExists('SR_VALID_STATUS', 'HOST_MRP_TYPE');
+	if @ex < 1
+	begin
+		ALTER TABLE SR_VALID_STATUS ADD HOST_MRP_TYPE NVARCHAR(20);	
+	end;
 	
-	ALTER TABLE SR_VALID_STATUS ADD HOST_ORGANIZATION NVARCHAR(10);
+	set @ex = dbo.columnExists('SR_VALID_STATUS', 'HOST_ORGANIZATION');
+	if @ex < 1
+	begin
+		ALTER TABLE SR_VALID_STATUS ADD HOST_ORGANIZATION NVARCHAR(10);	
+	end;
 	
-	ALTER TABLE SR_VALID_STATUS ADD HOST_LAST_IMPORT_DATE DATETIME;
+	set @ex = dbo.columnExists('SR_VALID_STATUS', 'HOST_LAST_IMPORT_DATE');
+	if @ex < 1
+	begin
+		ALTER TABLE SR_VALID_STATUS ADD HOST_LAST_IMPORT_DATE DATETIME;	
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

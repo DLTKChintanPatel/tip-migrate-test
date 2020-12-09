@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190626a';
   res := update_begin_step(filename, '7.10.9');
@@ -29,9 +31,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
 	  'alter table INT_ROUTE_CODE rename column OPERATION_REMARKS to oldOperation_REMARKS';
-	  
-	  Execute Immediate
-	  'alter table INT_ROUTE_CODE add OPERATION_REMARKS clob';
+	
+	  BEGIN
+		Execute Immediate
+		'alter table INT_ROUTE_CODE add OPERATION_REMARKS clob';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
 	  Execute Immediate
 	  'update INT_ROUTE_CODE set OPERATION_REMARKS = oldOPERATION_REMARKS';
@@ -48,9 +55,14 @@ BEGIN
 	  
 	  Execute Immediate
 	  'alter table INT_WORK_ORDER_OPERATION_STEPS rename column OPERATION_REMARKS to oldOperation_REMARKS';
-	  
-	  Execute Immediate
-	  'alter table INT_WORK_ORDER_OPERATION_STEPS add OPERATION_REMARKS clob';
+     
+	  BEGIN
+		Execute Immediate
+		'alter table INT_WORK_ORDER_OPERATION_STEPS add OPERATION_REMARKS clob';
+      EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+      END;
 	  
 	  Execute Immediate
 	  'update INT_WORK_ORDER_OPERATION_STEPS set OPERATION_REMARKS = oldOPERATION_REMARKS';

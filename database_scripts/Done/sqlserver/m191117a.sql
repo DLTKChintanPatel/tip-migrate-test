@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm191117a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.07';
@@ -25,11 +26,31 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SFE_PWADMIN ADD ALW_EDIT_MFG_PLAN NVARCHAR(1);
-	ALTER TABLE SFE_PWADMIN ADD ALW_PRIOR_RLS_PLAN NVARCHAR(1);
-	ALTER TABLE SFE_PWADMIN ADD ALW_RMV_HOLD NVARCHAR(1);
-	ALTER TABLE SFE_PWADMIN ADD ALW_ASSOC_MFG_PLAN NVARCHAR(1);
-	ALTER TABLE SFE_PWADMIN ADD ALW_ADD_REQUIREMENT NVARCHAR(1);
+	set @ex = dbo.columnExists('SFE_PWADMIN', 'ALW_EDIT_MFG_PLAN');
+	if @ex < 1
+	begin
+		ALTER TABLE SFE_PWADMIN ADD ALW_EDIT_MFG_PLAN NVARCHAR(1);	
+	end;
+	set @ex = dbo.columnExists('SFE_PWADMIN', 'ALW_PRIOR_RLS_PLAN');
+	if @ex < 1
+	begin
+		ALTER TABLE SFE_PWADMIN ADD ALW_PRIOR_RLS_PLAN NVARCHAR(1);	
+	end;
+	set @ex = dbo.columnExists('SFE_PWADMIN', 'ALW_RMV_HOLD');
+	if @ex < 1
+	begin
+		ALTER TABLE SFE_PWADMIN ADD ALW_RMV_HOLD NVARCHAR(1);	
+	end;
+	set @ex = dbo.columnExists('SFE_PWADMIN', 'ALW_ASSOC_MFG_PLAN');
+	if @ex < 1
+	begin
+		ALTER TABLE SFE_PWADMIN ADD ALW_ASSOC_MFG_PLAN NVARCHAR(1);	
+	end;
+	set @ex = dbo.columnExists('SFE_PWADMIN', 'ALW_ADD_REQUIREMENT');
+	if @ex < 1
+	begin
+		ALTER TABLE SFE_PWADMIN ADD ALW_ADD_REQUIREMENT NVARCHAR(1);	
+	end;
 	
 end
 go

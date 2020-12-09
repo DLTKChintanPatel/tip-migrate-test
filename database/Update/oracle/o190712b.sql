@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190712b';
   res := update_begin_step(filename, '7.10.10');
@@ -26,32 +28,77 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE G_CUSTOMER_PARTS ADD AUTO_GEN_SERIAL_NUMBER VARCHAR2(1 CHAR) DEFAULT ''O''';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_CUSTOMER_PARTS ADD AUTO_GEN_SERIAL_NUMBER VARCHAR2(1 CHAR) DEFAULT ''O''';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_CUSTOMER_PARTS ADD SERIAL_NUMBER_UNIQUENESS VARCHAR2(1 CHAR) DEFAULT ''P''';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_CUSTOMER_PARTS ADD SERIAL_NUMBER_UNIQUENESS VARCHAR2(1 CHAR) DEFAULT ''P''';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_CUSTOMER_PARTS ADD AUTO_ASSIGN_SERIAL VARCHAR2(1 CHAR) DEFAULT ''F''';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_CUSTOMER_PARTS ADD AUTO_ASSIGN_SERIAL VARCHAR2(1 CHAR) DEFAULT ''F''';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_CUSTOMER_PARTS ADD STARTING_SERIAL_NUMBER VARCHAR2(40 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_CUSTOMER_PARTS ADD STARTING_SERIAL_NUMBER VARCHAR2(40 CHAR)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_CUSTOMER_PARTS ADD ENDING_SERIAL_NUMBER VARCHAR2(40 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_CUSTOMER_PARTS ADD ENDING_SERIAL_NUMBER VARCHAR2(40 CHAR)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_CUSTOMER_PARTS ADD LAST_SERIAL_NUMBER_USED VARCHAR2(40 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_CUSTOMER_PARTS ADD LAST_SERIAL_NUMBER_USED VARCHAR2(40 CHAR)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_CUSTOMER_PARTS ADD PATTERN_NUMBER VARCHAR2(40 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_CUSTOMER_PARTS ADD PATTERN_NUMBER VARCHAR2(40 CHAR)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_CUSTOMER_PARTS ADD PART_FAMILY VARCHAR2(50 CHAR)';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_CUSTOMER_PARTS ADD PART_FAMILY VARCHAR2(50 CHAR)';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
-	  Execute Immediate
-	  'ALTER TABLE SN_PWADMIN ADD ALLOW_AUTO_CUST_SN_ASSIGN VARCHAR2(1 CHAR) DEFAULT ''F''';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE SN_PWADMIN ADD ALLOW_AUTO_CUST_SN_ASSIGN VARCHAR2(1 CHAR) DEFAULT ''F''';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
 	  Execute Immediate
 	  'INSERT INTO AC_MENU ( MENU_ID, MODULE_TYPE, MODULE_SEQ, MENU_COLUMN, MENU_ROW, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC, MENU_SUB_LVL, SHOW_MODAL, SUBTYPE, MASTER_BU, PORTAL_SYSTEM) SELECT 1019, ''MD'', 1, 0, 0, 964, ''T'', ''tsGCustGeneral'', ''General Tab'', 0, ''F'', ''ALL'', ''T'', ''F'' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM AC_MENU WHERE MENU_ID = 1019)';

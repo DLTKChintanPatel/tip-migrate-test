@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190807b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -25,11 +26,24 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SFE_CLOCK ADD WORK_SHIFT nvarchar(20);
-
-    ALTER TABLE SN_TRANS_HIST ADD WORK_SHIFT nvarchar(20);
-    ALTER TABLE SN_TRANS_HIST_AUDIT ADD WORK_SHIFT nvarchar(20);
-
+	set @ex = dbo.columnExists('SFE_CLOCK', 'WORK_SHIFT');
+	if @ex < 1
+	begin
+		ALTER TABLE SFE_CLOCK ADD WORK_SHIFT nvarchar(20);	
+	end;
+	
+	set @ex = dbo.columnExists('SN_TRANS_HIST', 'WORK_SHIFT');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_TRANS_HIST ADD WORK_SHIFT nvarchar(20);	
+	end;
+    
+    set @ex = dbo.columnExists('SN_TRANS_HIST_AUDIT', 'WORK_SHIFT');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_TRANS_HIST_AUDIT ADD WORK_SHIFT nvarchar(20);	
+	end;
+	
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------	

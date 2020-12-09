@@ -19,6 +19,7 @@ public class AcSecurityGroupExt {
     private String denyAppAccess;
     private String viewOnlySecurityGroup;
 
+    private String allowShowSqlForReport;
     // one-to-one
     @JsonIgnore
     private AcSecurityGroup acSecurityGroup;
@@ -32,6 +33,7 @@ public class AcSecurityGroupExt {
         this.allowDenyApqType = "D";
         this.denyAppAccess = "F";
         this.viewOnlySecurityGroup="F";
+        this.allowShowSqlForReport = "F";
     }
 
     public long getAcSecurityGroupPk() {
@@ -80,6 +82,14 @@ public class AcSecurityGroupExt {
 
     public void setAllowFreeformToUser(String allowFreeformToUser) {
         this.allowFreeformToUser = allowFreeformToUser;
+    }
+
+    public String getAllowShowSqlForReport() {
+        return allowShowSqlForReport;
+    }
+
+    public void setAllowShowSqlForReport(String allowShowSqlForReport) {
+        this.allowShowSqlForReport = allowShowSqlForReport;
     }
 
     // one-to-one

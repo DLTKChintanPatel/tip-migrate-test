@@ -1,4 +1,4 @@
-// LINT_TAG DA31EC1B890B623C89D26E565E48BA1FD966A26143AA2F6FEFC7B68ADAC169DC
+// LINT_TAG 3871DDE476AD1FF4B971617512CEA41FDBC3C729261FC7161C9720B0756CCD10
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -558,6 +558,15 @@ public class DeviceApprovalDAO {
     }
 
     public List<DeviceApprovalRiRecordDTO> getReceiverInfo(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, SnSetupDTO snSetup) {
+        if (isNullorEmpty(snUpperLevel.getUlSerialNumber()) &&
+                isNullorEmpty(snUpperLevel.getUlLotCode()) &&
+                isNullorEmpty(snUpperLevel.getUlHeatCode()) &&
+                isNullorEmpty(snUpperLevel.getUlDateCode()) &&
+                isNullorEmpty(snUpperLevel.getUlTraceCode()) &&
+                isNullorEmpty(snUpperLevel.getInventoryItemNumber())) {
+            return new ArrayList<>();
+        }
+
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
         sb.append("select ri.RISN, ri.RECEIVER_NUM, ");

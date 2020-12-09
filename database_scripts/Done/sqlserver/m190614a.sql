@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190614a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
@@ -25,10 +26,18 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE NONCONFORM ADD SPLIT_FROM_NC NVARCHAR(10);
-
-    ALTER TABLE NONCONFORM_HIST ADD SPLIT_FROM_NC NVARCHAR(10);
+	set @ex = dbo.columnExists('NONCONFORM', 'SPLIT_FROM_NC');
+	if @ex < 1
+	begin
+		ALTER TABLE NONCONFORM ADD SPLIT_FROM_NC NVARCHAR(10);	
+	end;
 	
+	set @ex = dbo.columnExists('NONCONFORM_HIST', 'SPLIT_FROM_NC');
+	if @ex < 1
+	begin
+		ALTER TABLE NONCONFORM_HIST ADD SPLIT_FROM_NC NVARCHAR(10);	
+	end;
+    	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

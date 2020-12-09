@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm191126b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.08';
@@ -25,8 +26,16 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_PART_CRITICALITY ADD REVISED_BY nvarchar(8) null;
-	ALTER TABLE G_PART_CRITICALITY ADD DATE_REVISED datetime null;
+	set @ex = dbo.columnExists('G_PART_CRITICALITY', 'REVISED_BY');
+	if @ex < 1
+	begin
+		ALTER TABLE G_PART_CRITICALITY ADD REVISED_BY nvarchar(8) null;	
+	end;
+	set @ex = dbo.columnExists('G_PART_CRITICALITY', 'DATE_REVISED');
+	if @ex < 1
+	begin
+		ALTER TABLE G_PART_CRITICALITY ADD DATE_REVISED datetime null;	
+	end;
 	
 	execute update_end_step @p_update_filename = @filename;
 end

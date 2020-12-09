@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190918c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_PROJECT_TASK ADD PROJECT_ID NUMERIC(10,0);
+	set @ex = dbo.columnExists('G_PROJECT_TASK', 'PROJECT_ID');
+	if @ex < 1
+	begin
+		ALTER TABLE G_PROJECT_TASK ADD PROJECT_ID NUMERIC(10,0);	
+	end;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

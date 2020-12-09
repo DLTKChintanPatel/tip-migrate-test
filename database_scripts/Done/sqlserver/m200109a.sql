@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm200109a'
 DECLARE @v_completed DATETIME
 
@@ -26,15 +27,47 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE IP_COMM_CRIT ADD MACHINE_DATA_TEST_NAME nvarchar(40);
-	ALTER TABLE IP_COMM_CRIT_HIST ADD MACHINE_DATA_TEST_NAME nvarchar(40);
-	ALTER TABLE IP_CRITERIA ADD MACHINE_DATA_TEST_NAME nvarchar(40);
-	ALTER TABLE IP_CRITERIA_HIST ADD MACHINE_DATA_TEST_NAME nvarchar(40);
-	ALTER TABLE RI_COMM_CRIT ADD MACHINE_DATA_TEST_NAME nvarchar(40);
-	ALTER TABLE RI_COMM_CRIT_HIST ADD MACHINE_DATA_TEST_NAME nvarchar(40);
-	ALTER TABLE RI_CRITERIA ADD MACHINE_DATA_TEST_NAME nvarchar(40);
-	ALTER TABLE G_UI_ELEMENTS ADD MACHINE_DATA_TEST_NAME nvarchar(40);
-		
+	set @ex = dbo.columnExists('IP_COMM_CRIT', 'MACHINE_DATA_TEST_NAME');
+	if @ex < 1
+	begin
+		ALTER TABLE IP_COMM_CRIT ADD MACHINE_DATA_TEST_NAME nvarchar(40);	
+	end;
+	set @ex = dbo.columnExists('IP_COMM_CRIT_HIST', 'MACHINE_DATA_TEST_NAME');
+	if @ex < 1
+	begin
+		ALTER TABLE IP_COMM_CRIT_HIST ADD MACHINE_DATA_TEST_NAME nvarchar(40);	
+	end;
+	set @ex = dbo.columnExists('IP_CRITERIA', 'MACHINE_DATA_TEST_NAME');
+	if @ex < 1
+	begin
+		ALTER TABLE IP_CRITERIA ADD MACHINE_DATA_TEST_NAME nvarchar(40);	
+	end;
+	set @ex = dbo.columnExists('IP_CRITERIA_HIST', 'MACHINE_DATA_TEST_NAME');
+	if @ex < 1
+	begin
+		ALTER TABLE IP_CRITERIA_HIST ADD MACHINE_DATA_TEST_NAME nvarchar(40);	
+	end;
+	set @ex = dbo.columnExists('RI_COMM_CRIT', 'MACHINE_DATA_TEST_NAME');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_COMM_CRIT ADD MACHINE_DATA_TEST_NAME nvarchar(40);	
+	end;
+	set @ex = dbo.columnExists('RI_COMM_CRIT_HIST', 'MACHINE_DATA_TEST_NAME');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_COMM_CRIT_HIST ADD MACHINE_DATA_TEST_NAME nvarchar(40);	
+	end;
+	set @ex = dbo.columnExists('RI_CRITERIA', 'MACHINE_DATA_TEST_NAME');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_CRITERIA ADD MACHINE_DATA_TEST_NAME nvarchar(40);	
+	end;
+	set @ex = dbo.columnExists('G_UI_ELEMENTS', 'MACHINE_DATA_TEST_NAME');
+	if @ex < 1
+	begin
+		ALTER TABLE G_UI_ELEMENTS ADD MACHINE_DATA_TEST_NAME nvarchar(40);	
+	end;
+	
 	execute update_end_step @p_update_filename = @filename;
 	
 end

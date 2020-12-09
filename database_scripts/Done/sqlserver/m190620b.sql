@@ -47,6 +47,7 @@ go
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190620b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
@@ -58,9 +59,21 @@ Begin
 	-- ----------------------------------------------------------------------
 	ALTER TABLE STG_CLAUSE_CODE ADD CONSTRAINT STG_CLAUSE_CODE_PK PRIMARY KEY(CLAUSE_CODE_ID);
 
-	ALTER TABLE G_CLAUSE_CODE ADD HOST_MRP_TYPE NVARCHAR(20);
-	ALTER TABLE G_CLAUSE_CODE ADD HOST_ORGANIZATION NVARCHAR(10);
-	ALTER TABLE G_CLAUSE_CODE ADD HOST_LAST_IMPORT_DATE DATETIME;
+	set @ex = dbo.columnExists('G_CLAUSE_CODE', 'HOST_MRP_TYPE');
+	if @ex < 1
+	begin
+		ALTER TABLE G_CLAUSE_CODE ADD HOST_MRP_TYPE NVARCHAR(20);	
+	end;
+	set @ex = dbo.columnExists('G_CLAUSE_CODE', 'HOST_ORGANIZATION');
+	if @ex < 1
+	begin
+		ALTER TABLE G_CLAUSE_CODE ADD HOST_ORGANIZATION NVARCHAR(10);	
+	end;
+	set @ex = dbo.columnExists('G_CLAUSE_CODE', 'HOST_LAST_IMPORT_DATE');
+	if @ex < 1
+	begin
+		ALTER TABLE G_CLAUSE_CODE ADD HOST_LAST_IMPORT_DATE DATETIME;	
+	end;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

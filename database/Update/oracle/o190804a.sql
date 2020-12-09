@@ -14,6 +14,8 @@ DECLARE
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190804a';
   res := update_begin_step(filename, '7.10.10');
@@ -28,8 +30,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE G_NOTIFICATION_TEMPLATE ADD CONTENT clob';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_NOTIFICATION_TEMPLATE ADD CONTENT clob';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
 	  BEGIN
 		  Execute Immediate 'ALTER TABLE G_NOTIFICATION_TEMPLATE DROP COLUMN CONTENT_MTSN';

@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190820b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.11';
@@ -24,9 +25,18 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SR_QIC_RANKS ADD COMMENTS_MTSN NUMERIC(10, 0);
+	set @ex = dbo.columnExists('SR_QIC_RANKS', 'COMMENTS_MTSN');
+	if @ex < 1
+	begin
+		ALTER TABLE SR_QIC_RANKS ADD COMMENTS_MTSN NUMERIC(10, 0);	
+	end;
 	
-	ALTER TABLE SR_QIC_RANKS ADD ATTACHMENT_GRP NUMERIC(10, 0);
+	set @ex = dbo.columnExists('SR_QIC_RANKS', 'ATTACHMENT_GRP');
+	if @ex < 1
+	begin
+		ALTER TABLE SR_QIC_RANKS ADD ATTACHMENT_GRP NUMERIC(10, 0);	
+	end;
+	
 	
 
 end

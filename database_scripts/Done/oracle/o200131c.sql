@@ -14,6 +14,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200131c';
   res := update_begin_step(filename, '10.0.0.10');
@@ -28,9 +30,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-		Execute Immediate		
-		'ALTER TABLE G_STANDARD_TEXT ADD APPLIES_TO_CA_FOLLOWUP VARCHAR2(1 CHAR) DEFAULT ''F'''; 
+		BEGIN
+		  Execute Immediate		
+		  'ALTER TABLE G_STANDARD_TEXT ADD APPLIES_TO_CA_FOLLOWUP VARCHAR2(1 CHAR) DEFAULT ''F'''; 
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

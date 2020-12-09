@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200109a';
   
@@ -27,29 +29,69 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		Execute Immediate
-        'ALTER TABLE IP_COMM_CRIT ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE IP_COMM_CRIT ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
 		
-		Execute Immediate
-        'ALTER TABLE IP_COMM_CRIT_HIST ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE IP_COMM_CRIT_HIST ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
 		
-		Execute Immediate
-        'ALTER TABLE IP_CRITERIA ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE IP_CRITERIA ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
 		
-		Execute Immediate
-        'ALTER TABLE IP_CRITERIA_HIST ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE IP_CRITERIA_HIST ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
 		
-		Execute Immediate
-        'ALTER TABLE RI_COMM_CRIT ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE RI_COMM_CRIT ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
 		
-		Execute Immediate
-        'ALTER TABLE RI_COMM_CRIT_HIST ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE RI_COMM_CRIT_HIST ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
 		
-		Execute Immediate
-        'ALTER TABLE RI_CRITERIA ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE RI_CRITERIA ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
 		
-		Execute Immediate
-        'ALTER TABLE G_UI_ELEMENTS ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+		BEGIN
+		  Execute Immediate
+          'ALTER TABLE G_UI_ELEMENTS ADD MACHINE_DATA_TEST_NAME VARCHAR2(40 char)';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
 		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

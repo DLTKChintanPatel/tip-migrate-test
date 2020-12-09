@@ -1,4 +1,4 @@
-// LINT_TAG 7AB10083FB50C0C1DB5C41434060B1053A4C82A09330A9C26C7C4B70A3AA225A
+// LINT_TAG 657725F9821EBD8A3BE1E1E5497DE2B6976D7D152B3EF5BBF73E86E4FC64F04A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -211,6 +211,12 @@ public class RiSetup  extends DomainBase {
      private String activateSubTierSupplier;
      private String autoExpCritInstr;
      private String reqApprPriorComplete;
+     private String custom1Label;
+     private String custom2Label;
+     private String custom3Label;
+     private String custom1Lock;
+     private String custom2Lock;
+     private String custom3Lock;
 
     public String getReqApprPriorComplete() {
         return reqApprPriorComplete;
@@ -1553,7 +1559,53 @@ public class RiSetup  extends DomainBase {
         this.activateSubTierSupplier = activateSubTierSupplier;
     }
 
+    public String getCustom1Label() {
+        return custom1Label;
+    }
 
+    public void setCustom1Label(String custom1Label) {
+        this.custom1Label = custom1Label;
+    }
+
+    public String getCustom2Label() {
+        return custom2Label;
+    }
+
+    public void setCustom2Label(String custom2Label) {
+        this.custom2Label = custom2Label;
+    }
+
+    public String getCustom3Label() {
+        return custom3Label;
+    }
+
+    public void setCustom3Label(String custom3Label) {
+        this.custom3Label = custom3Label;
+    }
+
+    public String getCustom1Lock() {
+        return custom1Lock;
+    }
+
+    public void setCustom1Lock(String custom1Lock) {
+        this.custom1Lock = custom1Lock;
+    }
+
+    public String getCustom2Lock() {
+        return custom2Lock;
+    }
+
+    public void setCustom2Lock(String custom2Lock) {
+        this.custom2Lock = custom2Lock;
+    }
+
+    public String getCustom3Lock() {
+        return custom3Lock;
+    }
+
+    public void setCustom3Lock(String custom3Lock) {
+        this.custom3Lock = custom3Lock;
+    }
 
     @Override
     public String toString() {

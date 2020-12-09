@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int 
 select @filename = 'm190715e'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -24,7 +25,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table AC_SECURITY_GROUP_EXT add ALLOW_ACCESS_SUPPLIER_AUDIT nvarchar(1) NOT NULL DEFAULT 'F';
+	set @ex = dbo.columnExists('AC_SECURITY_GROUP_EXT', 'ALLOW_ACCESS_SUPPLIER_AUDIT');
+	if @ex < 1
+	begin
+		alter table AC_SECURITY_GROUP_EXT add ALLOW_ACCESS_SUPPLIER_AUDIT nvarchar(1) NOT NULL DEFAULT 'F';	
+	end;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

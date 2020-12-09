@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190801b';
   res := update_begin_step(filename, '7.10.10');
@@ -26,8 +28,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE G_LOGGED_IN_USERS ADD R_STATUS varchar2(1 char) DEFAULT ''A'' NOT NULL';
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_LOGGED_IN_USERS ADD R_STATUS varchar2(1 char) DEFAULT ''A'' NOT NULL';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

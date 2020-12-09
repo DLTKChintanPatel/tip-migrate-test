@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190917f'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.06';
@@ -25,13 +26,37 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_WORK_ORDER ADD PROJECT_ID NUMERIC(10,0);
-    ALTER TABLE STG_WORK_ORDER ADD TASK_ID NUMERIC(10,0);
-    ALTER TABLE STG_WORK_ORDER ADD PLANNING_GROUP NVARCHAR(30);
-
-    ALTER TABLE G_WORK_ORDERS ADD PROJECT_ID NUMERIC(10,0);
-    ALTER TABLE G_WORK_ORDERS ADD TASK_ID NUMERIC(10,0);
-    ALTER TABLE G_WORK_ORDERS ADD PLANNING_GROUP NVARCHAR(30);
+	set @ex = dbo.columnExists('STG_WORK_ORDER', 'PROJECT_ID');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_WORK_ORDER ADD PROJECT_ID NUMERIC(10,0);	
+	end;
+    set @ex = dbo.columnExists('STG_WORK_ORDER', 'TASK_ID');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_WORK_ORDER ADD TASK_ID NUMERIC(10,0);	
+	end;
+    set @ex = dbo.columnExists('STG_WORK_ORDER', 'PLANNING_GROUP');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_WORK_ORDER ADD PLANNING_GROUP NVARCHAR(30);	
+	end;
+	
+	set @ex = dbo.columnExists('G_WORK_ORDERS', 'PROJECT_ID');
+	if @ex < 1
+	begin
+		ALTER TABLE G_WORK_ORDERS ADD PROJECT_ID NUMERIC(10,0);	
+	end;
+    set @ex = dbo.columnExists('G_WORK_ORDERS', 'TASK_ID');
+	if @ex < 1
+	begin
+		ALTER TABLE G_WORK_ORDERS ADD TASK_ID NUMERIC(10,0);	
+	end;
+    set @ex = dbo.columnExists('G_WORK_ORDERS', 'PLANNING_GROUP');
+	if @ex < 1
+	begin
+		ALTER TABLE G_WORK_ORDERS ADD PLANNING_GROUP NVARCHAR(30);	
+	end;
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

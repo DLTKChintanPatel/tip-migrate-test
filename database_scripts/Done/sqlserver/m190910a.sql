@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190910a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.11';
@@ -25,8 +26,17 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_OPERATION_HIST ADD PLAN_NUMBER numeric(10,0);
-    ALTER TABLE G_OPERATION_HIST ADD PLAN_REVISION numeric(10,0);
+	set @ex = dbo.columnExists('G_OPERATION_HIST', 'PLAN_NUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION_HIST ADD PLAN_NUMBER numeric(10,0);	
+	end;
+	
+    set @ex = dbo.columnExists('G_OPERATION_HIST', 'PLAN_REVISION');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION_HIST ADD PLAN_REVISION numeric(10,0);	
+	end;
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
