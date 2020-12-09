@@ -2014,9 +2014,6 @@ class IpInspectIdentController extends IpInspectController {
         }
 
         if (this.isFromAmUIConfig) {
-            if (this.name == "ipInspectIdent") {
-                elementToView.canFlowOver = elementToView.canFlowOver;
-            }
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateAmType(this);

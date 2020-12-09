@@ -41,7 +41,7 @@
             <button class="btn" title="End"  ng-click="vm.lastRecord()" ng-disabled="!vm.nextEnabled()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             <button class="btn" title="New" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E' || vm.domain.createNewDisable || (vm.isFromMfgPlan && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
             || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E' || vm.domain.deleteDisable || (vm.isFromMfgPlan && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
+            <button class="btn" title="Delete" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E' || !vm.canCurrentSelectedRecordBeDeleted() || vm.domain.deleteDisable || (vm.isFromMfgPlan && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
             || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <!-- <button class="btn" title="Reactivate" ng-hide="vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E'|| vm.domain.deleteDisable  || (vm.isFromMfgPlan && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
             || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button> -->
