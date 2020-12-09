@@ -2729,10 +2729,6 @@ class NonconformanceController extends ComponentController {
 
         if (this.isFromNcUIConfig) {
             elementToView.forceRequired = elementToView.isRequired;
-            if (this.name == "ncIdentification") {
-                elementToView.isLocked = elementToView.isLocked;
-                elementToView.canFlowOver = elementToView.canFlowOver;
-            }
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateNcType(this);

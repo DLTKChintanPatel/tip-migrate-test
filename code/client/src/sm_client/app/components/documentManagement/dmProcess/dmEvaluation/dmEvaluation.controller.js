@@ -158,9 +158,6 @@ class DmEvaluationController extends dmProcessController {
         }
 
         if (this.isFromUIConfiguration) {
-            if (this.name == "dmParentDocument") {
-                elementToView.canFlowOver = elementToView.canFlowOver;
-            }
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateDMType(this);

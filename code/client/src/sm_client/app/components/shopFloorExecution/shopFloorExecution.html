@@ -1850,7 +1850,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].TRANSACT_MATERIAL}}</h5>    
                 <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.transactMaterialModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.transactMaterialModalClickTransact()">{{vm.vari[0].TRANSACT}}</button>
+                <button type="button" class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.lowerLevelTransactMaterialRowsSelected && vm.suppressingMatAllocForInventory != true" ng-click="vm.transactMaterialModalClickTransact()">{{vm.vari[0].TRANSACT}}</button>
             </div>
             <div class="modal-body">
                 <div class="margin-btn-rows">
@@ -2410,7 +2410,7 @@
                                 ng-click="vm.applyValue()">{{vm.vari[0].APPLY_VALUE}}
                             </button>
                             <button type="button" class="btn btn-sm btn-primary btn-inline"
-                                ng-disabled="vm.showTcmItemsOnly" ng-click="vm.openTransactMaterialModal()" ng-if="vm.userData.businessUnitObj.materialTransaction == 'T'">{{vm.vari[0].TRANSACT_MATERIAL}}
+                                ng-disabled="vm.showTcmItemsOnly || !vm.lowerLevelRowsSelected" ng-click="vm.openTransactMaterialModal()" ng-if="vm.userData.businessUnitObj.materialTransaction == 'T'">{{vm.vari[0].TRANSACT_MATERIAL}}
                             </button>
                             <button class="btn btn-primary btn-sm btn-inline" type="button" 
                                 ng-mousedown="vm.cancelRecordTraceability()" 
