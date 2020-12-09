@@ -15,7 +15,7 @@
                 <select ng-model="vm.chType" multiple size="8" class="form-control" ng-options="temp.chType as temp.chType for temp in vm.chTypes"></select>
             </div>
             <div class="col-md-12">
-                <input ng-model="vm.includeInactive" type="checkbox" name="group-type" ng-change="vm.inactiveChange()">
+                <input ng-model="vm.includeInactive" ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types')" type="checkbox" name="group-type" ng-change="vm.inactiveChange()">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}">{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
             </div>
         </div>
@@ -25,22 +25,22 @@
             </div>
             <div class="col-md-6">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_FROM}}">{{vm.vari[0].DATE_FROM}}</label>
-                <input id="from" type="date" class="form-control" ng-model="vm.fromDate" name="none" autocomplete="off">
+                <input id="from" type="date" class="form-control" ng-model="vm.fromDate" ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'Date_From')" name="none" autocomplete="off">
             </div>
             <div class="col-md-6">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_TO}}">{{vm.vari[0].DATE_TO}}</label>
-                <input id="to" type="date" class="form-control" ng-model="vm.toDate" name="none" autocomplete="off">
+                <input id="to" type="date" class="form-control" ng-model="vm.toDate" ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'Date_To')" name="none" autocomplete="off">
             </div>
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_OPTION}}">{{vm.vari[0].REPORT_OPTION}}</legend>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.reportOption" value="report" type="radio" name="report-type">
+                    <input ng-model="vm.reportOption" value="report" type="radio" name="report-type"  ng-focus="vm.helpModalListener(vm.vari[0].VIEW_REPORT, 'View_Report')">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].VIEW_REPORT}}">{{vm.vari[0].VIEW_REPORT}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.reportOption" value="chart" type="radio" name="report-type">
+                    <input ng-model="vm.reportOption" value="chart" type="radio" name="report-type"  ng-focus="vm.helpModalListener(vm.vari[0].VIEW_CHART, 'View_Chart')">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].VIEW_CHART}}">{{vm.vari[0].VIEW_CHART}}</label>
                 </div>
                 
@@ -48,43 +48,43 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GROUP_BY}}">{{vm.vari[0].GROUP_BY}}</legend>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.groupBy" value="partNumber" type="radio" name="group-type">
+                    <input ng-model="vm.groupBy" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER 'Part_Number')" value="partNumber" type="radio" name="group-type">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.groupBy" value="causeCode" type="radio" name="group-type">
+                    <input ng-model="vm.groupBy" ng-focus="vm.helpModalListener(vm.vari[0].CAUSE_CODE, 'Cause_Code')" value="causeCode" type="radio" name="group-type">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CAUSE_CODE}}">{{vm.vari[0].CAUSE_CODE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.groupBy" value="project" type="radio" name="group-type">
+                    <input ng-model="vm.groupBy" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project')" value="project" type="radio" name="group-type">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.groupBy" value="contract" type="radio" name="group-type">
+                    <input ng-model="vm.groupBy" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract')" value="contract" type="radio" name="group-type">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.groupBy" value="productGroup" type="radio" name="group-type">
+                    <input ng-model="vm.groupBy" ng-focus="vm.helpModalListener(vm.vari[0].PRODUCT_GROUP, 'Product_Group')" value="productGroup" type="radio" name="group-type">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRODUCT_GROUP}}">{{vm.vari[0].PRODUCT_GROUP}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.groupBy" value="productSubgroup" type="radio" name="group-type">
+                    <input ng-model="vm.groupBy" ng-focus="vm.helpModalListener(vm.vari[0].PRODUCT_SUB_GROUP, 'Product_Sub_Group')" value="productSubgroup" type="radio" name="group-type">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRODUCT_SUB_GROUP}}">{{vm.vari[0].PRODUCT_SUB_GROUP}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.groupBy" value="complaintCode" type="radio" name="group-type">
+                    <input ng-model="vm.groupBy" ng-focus="vm.helpModalListener(vm.vari[0].COMPLAINT_CODE, 'Complaint_Code')" value="complaintCode" type="radio" name="group-type">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPLAINT_CODE}}">{{vm.vari[0].COMPLAINT_CODE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.groupBy" value="conclusionCode" type="radio" name="group-type">
+                    <input ng-model="vm.groupBy" value="conclusionCode" type="radio" name="group-type"  ng-focus="vm.helpModalListener(vm.vari[0].CONCLUSION_CODE, 'Conclusion_Code')"> 
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONCLUSION_CODE}}">{{vm.vari[0].CONCLUSION_CODE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.groupBy" value="resultCode" type="radio" name="group-type">
+                    <input ng-model="vm.groupBy" value="resultCode" type="radio" name="group-type"  ng-focus="vm.helpModalListener(vm.vari[0].RESULT_CODE, 'Result_Code')">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RESULT_CODE}}">{{vm.vari[0].RESULT_CODE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.groupBy" value="customer" type="radio" name="group-type">
+                    <input ng-model="vm.groupBy" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer')" value="customer" type="radio" name="group-type">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
                 </div>
             </fieldset>
@@ -97,7 +97,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CH_NUMBER}}">{{vm.vari[0].CH_NUMBER}}</label>
                 </div>
                 <div class="col-md-12">
-                    <input id="chNumber" type="text" class="form-control" capitalize="true" list="chNumberMRUValues" ng-model="vm.chNumber" ng-blur="vm.validateChNumber()" capitalize="true" name="none" autocomplete="off">
+                    <input id="chNumber" type="text" class="form-control" capitalize="true" list="chNumberMRUValues" ng-model="vm.chNumber" ng-focus="vm.helpModalListener(vm.vari[0].CH_NUMBER, 'CH_Number')" ng-blur="vm.validateChNumber()" capitalize="true" name="none" autocomplete="off">
                     <datalist id="chNumberMRUValues">
                         <option ng-repeat="mruData in vm.chNumberMRUValues" value="{{mruData}}"></option>
                     </datalist>
@@ -110,7 +110,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-12">
-                    <input id="partNumber" type="text" class="form-control" capitalize="true" list="partNumberMRUValues" ng-model="vm.partNumber" ng-blur="vm.validatePartNumber()" capitalize="true" name="none" autocomplete="off">
+                    <input id="partNumber" type="text" class="form-control" capitalize="true" list="partNumberMRUValues" ng-model="vm.partNumber" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number')" ng-blur="vm.validatePartNumber()" capitalize="true" name="none" autocomplete="off">
                     <span ng-click="vm.findPart()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     <datalist id="partNumberMRUValues">
                         <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
@@ -124,7 +124,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
                 </div>
                 <div class="col-md-12">
-                    <input id="customer" type="text" class="form-control" list="customerMRUValues" ng-model="vm.customer" ng-blur="vm.validateCustomer()" capitalize="true" name="none" autocomplete="off">
+                    <input id="customer" type="text" class="form-control" list="customerMRUValues" ng-model="vm.customer" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer')" ng-blur="vm.validateCustomer()" capitalize="true" name="none" autocomplete="off">
                     <span ng-click="vm.findCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     <datalist id="customerMRUValues">
                         <option ng-repeat="mruData in vm.customerMRUValues" value="{{mruData}}"></option>
@@ -138,7 +138,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}}</label>
                 </div>
                 <div class="col-md-12">
-                    <input type="text" class="form-control" ng-model="vm.assignedTo" autocomplete="off" name="none" maxlength="8">
+                    <input type="text" class="form-control" ng-model="vm.assignedTo" ng-focus="vm.helpModalListener(vm.vari[0].ASSIGNED_TO, 'Assigned_To')" autocomplete="off" name="none" maxlength="8">
                     <span ng-click="vm.findLogin()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             
@@ -149,7 +149,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNEE_DEPARTMENT}}">{{vm.vari[0].ASSIGNEE_DEPARTMENT}}</label>
                 </div>
                 <div class="col-md-12">
-                    <input type="text" class="form-control" ng-model="vm.department" autocomplete="off" name="none" maxlength="20">
+                    <input type="text" class="form-control" ng-model="vm.department" ng-focus="vm.helpModalListener(vm.vari[0].ASSIGNEE_DEPARTMENT, 'Assignee_Department')" autocomplete="off" name="none" maxlength="20">
                     <span ng-click="vm.findDept()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             
@@ -168,7 +168,7 @@
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12 pull-right">
-                <input ng-model="vm.showSql" type="checkbox" name="group-type">
+                <input ng-model="vm.showSql" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY, 'Show_SQL_Query')" type="checkbox" name="group-type">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}">{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
             </div>
         </div>

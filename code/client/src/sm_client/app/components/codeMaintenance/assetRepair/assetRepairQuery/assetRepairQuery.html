@@ -150,7 +150,7 @@
             <fieldset class="scheduler-border">
             <div class="row equal-margin form-group-checkbox">
                 <div id="ncRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                    ng-model="vm.record.ncRequired"></div>&nbsp;
+                    ng-model="vm.record.ncRequired" ng-focus="vm.helpModalListener(vm.vari[0].NONCONFORMANCE_REQUIRED, 'Nonconformance_Required')" ></div>&nbsp;
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NONCONFORMANCE_REQ}}">{{vm.vari[0].NONCONFORMANCE_REQ}}</label>
             </div>
             <div class="row equal-margin form-group-checkbox">

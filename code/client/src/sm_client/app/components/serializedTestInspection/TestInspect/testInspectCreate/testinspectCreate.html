@@ -10,26 +10,26 @@
                 <div id="resultFilter">
                     <label class="radio-inline">
                         <input type="radio" name="inlineRadioOptions" id="pass" ng-model="vm.dataObject.isPass" ng-disabled="vm.inspectionViewOnly"
-                               ng-value="true" ng-click="vm.resultToggle('Pass')"> {{vm.vari[0].PASS}}
+                               ng-value="true" ng-click="vm.resultToggle('Pass')" ng-focus="vm.helpModalListener(vm.vari[0].PASS_FAIL_CB, 'Pass_Fail_CB')"> {{vm.vari[0].PASS}}
                     </label>
                     <label class="radio-inline">
                         <input type="radio" name="inlineRadioOptions" id="fail" ng-model="vm.dataObject.isPass" ng-disabled="vm.inspectionViewOnly"
-                               ng-value="false" ng-click="vm.resultToggle('Fail')"> {{vm.vari[0].FAIL}}
+                               ng-value="false" ng-click="vm.resultToggle('Fail')" ng-focus="vm.helpModalListener(vm.vari[0].PASS_FAIL_CB, 'Pass_Fail_CB')"> {{vm.vari[0].FAIL}}
                     </label>
                 </div>
             </div>
             <div class="col-sm-4">
                 <label class="radio-inline">
                     <input type="radio" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass || vm.inspectionViewOnly" id="single" ng-value="false" ng-model="vm.isMultiple"
-                           ng-click="vm.defectToggle('single')"> {{vm.vari[0].SINGLE_DEFECT}}
+                           ng-click="vm.defectToggle('single')" ng-focus="vm.helpModalListener(vm.vari[0].SINGLE_OR_MULTIPLE_DEFECT, 'Single_Defect')"> {{vm.vari[0].SINGLE_DEFECT}}
                 </label>
                 <label class="radio-inline">
                     <input type="radio" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass || vm.inspectionViewOnly" id="multiple" ng-value="true" ng-model="vm.isMultiple"
-                           ng-click="vm.defectToggle('multiple')"> {{vm.vari[0].MULTIPLE_DEFECTS}}
+                           ng-click="vm.defectToggle('multiple')" ng-focus="vm.helpModalListener(vm.vari[0].SINGLE_OR_MULTIPLE_DEFECT, 'Multiple_Defects')"> {{vm.vari[0].MULTIPLE_DEFECTS}}
                 </label>
                 <label>&nbsp;</label>
                 <label class="checkbox-inline">
-                    <input type="checkbox" ng-model="vm.isRetest" ng-disabled="vm.disableRetestCheckbox || vm.inspectionViewOnly"> {{vm.vari[0].RETEST_REINSPECTION}}
+                    <input type="checkbox" ng-model="vm.isRetest" ng-disabled="vm.disableRetestCheckbox || vm.inspectionViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].REINSPECTION_CB, 'Reinspection')"> {{vm.vari[0].RETEST_REINSPECTION}}
                 </label>
             </div>
             <div class="col-sm-2">

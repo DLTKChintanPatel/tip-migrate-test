@@ -7,7 +7,7 @@
                             <label class="ng-binding">{{ vm.vari[0].INVENTORY_STATUS }}</label>
                             <input type="text"
                                 maxlength="20" class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
-                                ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatus" ng-model="vm.record.title" capitalize="true" name="none" autocomplete="off">
+                                ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatus" ng-model="vm.record.title" ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_STATUS, 'Inventory_Status')" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
@@ -16,19 +16,19 @@
                     <div class="col-md-12" style="border:1px solid #dddddd;">
                         <div class="col-md-3">
                             <label class="radio-inline">
-                                <input type="radio" ng-model="vm.record.status" value="IN"  ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc"/>
+                                <input type="radio" ng-model="vm.record.status" value="IN"  ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].STATUS_TYPE, 'Status_Type')"/>
                                 {{ vm.vari[0].IN }}
                             </label>
                         </div>
                         <div class="col-md-3">
                             <label class="radio-inline">
-                                <input type="radio" ng-model="vm.record.status" value="OUT" ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc"/>
+                                <input type="radio" ng-model="vm.record.status" value="OUT" ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].STATUS_TYPE, 'Status_Type')"/>
                                 {{ vm.vari[0].OUT }}
                             </label>
                         </div>
                         <div class="col-md-3">
                             <label class="radio-inline">
-                                <input type="radio" ng-model="vm.record.status" value="INV" ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc"/>
+                                <input type="radio" ng-model="vm.record.status" value="INV" ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].STATUS_TYPE, 'Status_Type')"/>
                                 {{ vm.vari[0].INVENTORY }}
                             </label>
                         </div>
@@ -38,7 +38,8 @@
                 <div class="row">
                     <div class="col-md-10">
                         <label class="checkbox-inline">
-                            <input type="checkbox"  ng-change="vm.valueChanged()"  ng-model="vm.defaultForNew" ng-disabled="vm.disabledState.inventoryStatusDesc"/>{{ vm.vari[0].DEFAULT_FOR_NEW_ITEM }}
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.defaultForNew" ng-disabled="vm.disabledState.inventoryStatusDesc"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_FOR_A_NEW_ITEM, 'Default_For_A_New_Item')" />{{ vm.vari[0].DEFAULT_FOR_NEW_ITEM }}
                         </label>
                     </div>
                     <div class="col-md-10">
@@ -50,27 +51,32 @@
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
-                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventCheckIn" ng-disabled="vm.disabledState.inventoryStatusDesc"/>{{ vm.vari[0].PREVENT_TRANSACTION_CHECKIN }}
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventCheckIn" ng-disabled="vm.disabledState.inventoryStatusDesc"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_TRANSACTION_CHECK_IN, 'Prevent_Transaction_Check_In')" />{{ vm.vari[0].PREVENT_TRANSACTION_CHECKIN }}
                         </label>
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
-                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preReleaseState" ng-disabled="vm.disabledState.inventoryStatusDesc"/> {{ vm.vari[0].PRE_RELEASE_STATE }}
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preReleaseState" ng-disabled="vm.disabledState.inventoryStatusDesc"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PRE_RELEASE_STATE, 'Pre_Release_State')" />{{ vm.vari[0].PRE_RELEASE_STATE }}
                         </label>
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
-                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.inActive" ng-disabled="vm.disabledState.inventoryStatusDesc"/>{{ vm.vari[0].IN_ACTIVE }}
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.inActive" ng-disabled="vm.disabledState.inventoryStatusDesc"
+                            ng-focus="vm.helpModalListener(vm.vari[0].IN_ACTIVE, 'In_Active')" />{{ vm.vari[0].IN_ACTIVE }}
                         </label>
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
-                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.alwTransAllocLabWorkOnly" ng-disabled="vm.disabledState.inventoryStatusDesc"/> {{ vm.vari[0].ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK_ONLY }}
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.alwTransAllocLabWorkOnly" ng-disabled="vm.disabledState.inventoryStatusDesc"
+                            ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK_ONLY, 'Allow_Transaction_Allocation_For_Work_Only')" /> {{ vm.vari[0].ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK_ONLY }}
                         </label>
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
-                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.dfltOpnCntnrTransVal" ng-disabled="vm.disabledState.inventoryStatusDesc"/>{{ vm.vari[0].DEFAULT_OPEN_CONTAINER_TRANSACTION_VALUE}}
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.dfltOpnCntnrTransVal" ng-disabled="vm.disabledState.inventoryStatusDesc"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_OPEN_CONTAINER_TRANSACTION_VALUE, 'Default_Open_Container_Transaction_Value')" />{{ vm.vari[0].DEFAULT_OPEN_CONTAINER_TRANSACTION_VALUE}}
                         </label>
                 </div>
                 </div>

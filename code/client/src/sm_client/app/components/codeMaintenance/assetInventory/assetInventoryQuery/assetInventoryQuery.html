@@ -13,7 +13,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
-                        <input ng-disabled="vm.domain.queryData.toolOptions != 'E'" type="text" class="form-control" ng-model="vm.domain.queryData.outEmployee" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input ng-disabled="vm.domain.queryData.toolOptions != 'E'" type="text" class="form-control" ng-model="vm.domain.queryData.outEmployee" ng-focus="vm.helpModalListener(vm.vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee')" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>

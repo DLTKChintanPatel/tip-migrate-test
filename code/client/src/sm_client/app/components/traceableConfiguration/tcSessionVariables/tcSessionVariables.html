@@ -8,7 +8,7 @@
                             <input type="checkbox" ng-model="vm.sessionVarObj.tcEnableSessionVar" ng-change="vm.sessionVarObj.tcEnableSessionVar == 'F' ? vm.sessionVarObj.tcConfirmSessionVarUse = 'F' : null" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_SESSION_VARIABLES, 'Enable_Session_Variables', '9a1e1a67e98f63a92e599851f02c0ad84861d472baa077a571e238beea00688a:0')"> <label >{{ vm.vari[0].ENABLE_SESSION_VARIABLES }}</label>
                         </div>
                         <div class="col-md-3 col-sm-6" ng-if="vm.sessionVarObj.tcEnableSessionVar == 'T'">
-                            <input type="checkbox" ng-model="vm.sessionVarObj.tcConfirmSessionVarUse" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly()" > <label>{{ vm.vari[0].CONFIRM_SESSION_VARIABLES_USE }}</label>
+                            <input type="checkbox" ng-model="vm.sessionVarObj.tcConfirmSessionVarUse" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].CONFIRM_SESSION_VARIABLES_USE, 'Confirm_Session_Variables_Use')"> <label>{{ vm.vari[0].CONFIRM_SESSION_VARIABLES_USE }}</label>
                         </div>
                     </div>
             </fieldset>

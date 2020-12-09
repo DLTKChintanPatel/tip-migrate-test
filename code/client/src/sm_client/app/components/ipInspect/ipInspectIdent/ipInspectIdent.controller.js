@@ -369,6 +369,7 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.inspectDetails.ipRec",
                 "bindValue":      "ipsn",
+                "helpdoc_key": "INSPECTION_SEQUENCE_NUMBER"
             },
             {
                 "id":                "inspStatus",
@@ -380,7 +381,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "inspStatus",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "INSPECTION_STATUS"
             },
             {
                 "id":                "iptype",
@@ -392,7 +394,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "iptype",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "INSPECTION_TYPE"
             },
             {
                 "id":                      "partNumber",
@@ -410,7 +413,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory)
+                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "helpdoc_key": "PART_NUMBER"
             },
             {
                 "id":                "partDesc",
@@ -422,7 +426,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "partDesc",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "PART_DESCRIPTION"
             },
             {
                 "id":                "partRevision",
@@ -435,7 +440,8 @@ class IpInspectIdentController extends IpInspectController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "partRevision",
                 "maxlength":         20,
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "PART_REVISION"
             },
             {
                 "id":                "partCriticalityCode",
@@ -449,7 +455,8 @@ class IpInspectIdentController extends IpInspectController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "partCriticalityCode",
                 "ngChangeEventName": "valChanged",
-                "ngClickEventName":  "openPartCriticalityFindForm"
+                "ngClickEventName":  "openPartCriticalityFindForm",
+                "helpdoc_key": "PART_CRITICALITY"
             },
             {
                 "id":                      "commRefNum",
@@ -468,7 +475,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory)
+                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "helpdoc_key": "COMMODITY_CODE"
             },
             {
                 "id":                      "partGroup",
@@ -486,7 +494,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory)
+                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "helpdoc_key": "PART_GROUP"
             },
             {
                 "id":                "productGroup",
@@ -500,7 +509,8 @@ class IpInspectIdentController extends IpInspectController {
                 "bindValue":         "productGroup",
                 "ngClickEventName":  "openProdGroupFind",
                 "ngChangeEventName": "valChanged",
-                "maxlength":         16
+                "maxlength":         16,
+                "helpdoc_key": "PRODUCT_GROUP"
             },
             {
                 "id":                "productSubgroup",
@@ -515,6 +525,7 @@ class IpInspectIdentController extends IpInspectController {
                 "bindValue":         "productSubgroup",
                 "ngClickEventName":  "openProdSubGroupFind",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "PRODUCT_SUB_GROUP"
             },
             {
                 "id":                      "location",
@@ -532,7 +543,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory)
+                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "helpdoc_key": "LOCATION_CODE"
             },
             {
                 "id":                      "factoryCode",
@@ -550,7 +562,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory)
+                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "helpdoc_key": "FACTORY_CODE"
             },
             {
                 "id":                      "warehouse",
@@ -568,7 +581,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory)
+                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "helpdoc_key": "WAREHOUSE"
             },
             {
                 "id":                      "workOrder",
@@ -587,7 +601,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory)
+                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "helpdoc_key": "WORK_ORDER"
             },
             {
                 "id":                      "operationCode",
@@ -604,7 +619,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory)
+                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "helpdoc_key": "OPERATION_CODE"
             },
             {
                 "id":                "currentOperation",
@@ -616,7 +632,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "currentOperation",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "CURRENT_OPERATION"
             },
             {
                 "id":                "currentOperDesc",
@@ -628,7 +645,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "currentOperDesc",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "CURRENT_OPERATION_DESCRIPTION"
             },
             {
                 "id":                      "stepOrder",
@@ -645,7 +663,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "STEP_ORDER_SUB_STEP_ORDER"
             },
             {
                 "id":                      "stepOrderSub",
@@ -662,7 +681,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "STEP_ORDER_SUB_STEP_ORDER"
             },
             {
                 "id":                      "workCenter",
@@ -681,7 +701,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory)
+                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "helpdoc_key": "WORK_CENTER"
             },
             {
                 "id":                "drawingNumber",
@@ -693,7 +714,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "drawingNumber",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "DRAWING_NUMBER"
             },
             {
                 "id":                "drawingRev",
@@ -705,7 +727,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "drawingRev",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "DRAWING_REVISION"
             },
             {
                 "id":                      "programCode",
@@ -724,7 +747,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory)
+                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "helpdoc_key": "PROGRAM_CODE"
             },
             {
                 "id":                "salesOrderNumber",
@@ -736,7 +760,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "salesOrderNumber",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "SALES_ORDER_NUMBER"
             },
             {
                 "id":                "salesOrderLineNumber",
@@ -748,7 +773,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "salesOrderLineNumber",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "SALES_ORDER_LINE_ITEM"
             },
             {
                 "id":                "customerNumber",
@@ -762,7 +788,8 @@ class IpInspectIdentController extends IpInspectController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "customerNumber",
                 "ngClickEventName":  "openCustomerFind",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "CUSTOMER_NUM"
             },
             {
                 "id":                "contract",
@@ -776,7 +803,8 @@ class IpInspectIdentController extends IpInspectController {
                 "bindValue":         "contract",
                 "ngClickEventName":  "openContractFind",
                 "ngChangeEventName": "valChanged",
-                "isLockIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory)
+                "isLockIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "helpdoc_key": "CONTRACT"
             },
             {
                 "id":                      "project",
@@ -794,7 +822,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory)
+                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "helpdoc_key": "PROJECT"
             },
             {
                 "id":                "fracasIdentifier",
@@ -808,7 +837,8 @@ class IpInspectIdentController extends IpInspectController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "fracasIdentifier",
                 "ngChangeEventName": "valChanged",
-                "ngClickEventName":  "openFracasIdentifierFindForm"
+                "ngClickEventName":  "openFracasIdentifierFindForm",
+                "helpdoc_key": "FRACAS_IDENTIFIER"
             },
             {
                 "id":                "lotQty",
@@ -820,7 +850,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "lotQty",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "INSPECTION_QUANTITY"
             },
             {
                 "id":                "typeCode",
@@ -832,7 +863,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "typeCode",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "IP_TYPE_USED_FOR_IP_INSP"
             },
             {
                 "id":                "hostOrderNumber",
@@ -844,7 +876,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "hostOrderNumber",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "HOST_ORDER_NUMBER"
             },
             {
                 "id":                "partPlanner",
@@ -858,7 +891,8 @@ class IpInspectIdentController extends IpInspectController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "partPlanner",
                 "ngClickEventName":  "findPlanner",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "PLANNER"
 
             },
             {
@@ -871,7 +905,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "orderDate",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "DATE_RELEASED"
             },
             {
                 "id":                "dueDate",
@@ -883,7 +918,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "dueDate",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "DATE_COMPLETION_SCHEDULED"
             },
             {
                 "id":                      "dateInsp",
@@ -900,7 +936,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_INSPECTION_STARTED"
             },
             {
                 "id":                      "startedBy",
@@ -914,7 +951,8 @@ class IpInspectIdentController extends IpInspectController {
                 "bindValue":               "startedBy",
                 "ngChangeEventName":       "valChanged",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownStartedBy"
+                "drilldownClickEventName": "drilldownStartedBy",
+                "helpdoc_key": "STARTED_BY"
             },
             {
                 "id":                      "workSupervisor",
@@ -935,7 +973,8 @@ class IpInspectIdentController extends IpInspectController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory)
+                "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "helpdoc_key": "WORK_SUPERVISOR"
             },
             {
                 "id":                "mfgProcessRef",
@@ -947,7 +986,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "mfgProcessRef",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "MANUFACTURING_PROCESS_REF"
             },
             {
                 "id":                "mfgPartNumber",
@@ -961,7 +1001,8 @@ class IpInspectIdentController extends IpInspectController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "mfgPartNumber",
                 "ngChangeEventName": "valChanged",
-                "ngClickEventName":  "openMfgPartFindForm"
+                "ngClickEventName":  "openMfgPartFindForm",
+                "helpdoc_key": "MANUFACTURING_PART_NUMBER"
             },
             {
                 "id":                "supplierPartNumber",
@@ -975,7 +1016,8 @@ class IpInspectIdentController extends IpInspectController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "supplierPartNumber",
                 "ngChangeEventName": "valChanged",
-                "ngClickEventName":  "openSupPartFindForm"
+                "ngClickEventName":  "openSupPartFindForm",
+                "helpdoc_key": "SUPPLIER_PART_NUMBER"
             },
             {
                 "id":                "reinspect",
@@ -987,7 +1029,8 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "reinspect",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "REINSPECTION_CB"
             },
         ];
 

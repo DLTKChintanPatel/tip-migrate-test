@@ -256,7 +256,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "cntLine"           
+                "bindValue":      "cntLine" ,
+                "helpdoc_key": "NUMBER_OF_LINE_ITEMS"          
             },
             {
                 "id":             "cntCause",
@@ -268,7 +269,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "cntCause"
+                "bindValue":      "cntCause",
+                "helpdoc_key": "NUMBER_OF_CAUSE"
             },
             {
                 "id":             "cntDisp",
@@ -280,7 +282,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "cntDisp"
+                "bindValue":      "cntDisp",
+                "helpdoc_key": "NUMBER_OF_DISPOSITION"
             },
             {
                 "id":             "cntAppr",
@@ -292,7 +295,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "cntAppr"
+                "bindValue":      "cntAppr",
+                "helpdoc_key": "NUMBER_OF_APPROVALS"
             },
             {
                 "id":             "cntClose",
@@ -304,7 +308,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "cntClose"
+                "bindValue":      "cntClose",
+                "helpdoc_key": "NUMBER_OF_CLOSURES"
             }
         ];
     }

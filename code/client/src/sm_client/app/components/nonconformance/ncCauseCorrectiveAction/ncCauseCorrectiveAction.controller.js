@@ -351,7 +351,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "attachmentSettingsName":  "causeAttachSettings",
                 "attachmentSaveEventName": "saveCauseAttachments",
                 "ngChangeEventName":       "updateCauseDescription",
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "helpdoc_key": "CAUSE_DESCRIPTION"
             },
             {
                 "id":                      "correctiveActionDescription",
@@ -365,7 +366,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "attachmentSettingsName":  "correctiveActionAttachSettings",
                 "attachmentSaveEventName": "saveCorrectiveActionAttachments",
                 "ngChangeEventName":       "updateCorrectiveActionDescription",
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "helpdoc_key": "CORRECTIVE_ACTION_DESCRIPTION"
             },
 
         ];

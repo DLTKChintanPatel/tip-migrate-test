@@ -47,7 +47,8 @@
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].NCTYPE_ALLOW_CA_ASSOCIATION}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}"
-                             ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.chTypeExt.allowAssociationExistingCa"></div>
+                             ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.chTypeExt.allowAssociationExistingCa"
+                             ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_ASSOCIATION_OF_AN_EXISTING_CA, 'ALLOW_ASSOCIATION_OF_AN_EXISTING_CA')" ></div>
                     </div>
                 </div>
             </fieldset>

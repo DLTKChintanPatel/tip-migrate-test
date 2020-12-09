@@ -1019,6 +1019,7 @@ class ncDispositionController extends NonconformanceController {
                 "isRequired":     false,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "splitToNcnumber",
+                "helpdoc_key": "SPLIT_FROM_NC_NUMBER"
                
             },
         ];

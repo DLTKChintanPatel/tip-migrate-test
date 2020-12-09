@@ -560,7 +560,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":    "currentCalibRec",
             "bindValue":         "nextCalDate",
             "ngChangeEventName": "screenDataModified",
-
+            "helpdoc_key": "NEXT_CALIBRATION_DUE_DATE"
         },
         {
             "id":                "passOrFail",
@@ -610,7 +610,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":    "currentCalibRec",
             "bindValue":         "calibWithAdj",
             "ngChangeEventName": "screenDataModified",
-            "helpdoc_key": "ALIBRATED_WITH_ADJUSTMENTS"
+            "helpdoc_key": "CALIBRATED_WITH_ADJUSTMENTS"
 
         },
         {

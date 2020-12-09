@@ -141,6 +141,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "businessUnit",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "BUSINESS_UNIT"
             },
             {
                 "id":                "ratingMonth",
@@ -153,6 +154,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "ratingMonth",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "MONTH"
             },
             {
                 "id":                "ratingYear",
@@ -165,6 +167,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "ratingYear",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "YEAR"
             },
             {
                 "id":                "riActivity",
@@ -177,6 +180,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "riActivity",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "RI_ACTIVITY"
             },
             {
                 "id":                "poActivity",
@@ -189,6 +193,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "poActivity",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "PO_ACTIVITY"
             },
             {
                 "id":                "ncActivity",
@@ -201,6 +206,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "ncActivity",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "NC_ACTIVITY"
             }
         ];
 
@@ -217,6 +223,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "overall1Month",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "OVERALL_MONTH_AVERAGE"
             },
             {
                 "id":                "delivery1Month",
@@ -229,6 +236,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "delivery1Month",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "DELIVERY_1_MONTH"
             },
             {
                 "id":                "quality1Month",
@@ -241,6 +249,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "quality1Month",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "QUALITY_MONTH_AVERGAE"
             },
             {
                 "id":                "overall3Month",
@@ -253,6 +262,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "overall3Month",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "OVERALL_MONTH_AVERAGE"
             },
             {
                 "id":                "delivery3Month",
@@ -265,6 +275,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "delivery3Month",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "DELIVERY_3_MONTH"
             },
             {
                 "id":                "quality3Month",
@@ -277,6 +288,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "quality3Month",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "QUALITY_MONTH_AVERAGE"
             },
             {
                 "id":                "overall6Month",
@@ -289,6 +301,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "overall6Month",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "OVERALL_MONTH_AVERAGE"
             },
             {
                 "id":                "delivery6Month",
@@ -301,6 +314,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "delivery6Month",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "DELIVERY_6_MONTH"
             },
             {
                 "id":                "quality6Month",
@@ -313,6 +327,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "quality6Month",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "QUALITY_MONTH_AVERAGE"
             },
             {
                 "id":                "overall12Month",
@@ -325,6 +340,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "overall12Month",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "OVERALL_MONTH_AVERAGE"
             },
             {
                 "id":                "delivery12Month",
@@ -337,6 +353,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "delivery12Month",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "DELIVERY_12_MONTH"
             },
             {
                 "id":                "quality12Month",
@@ -349,6 +366,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "currentRating",
                 "bindValue":         "quality12Month",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "QUALITY_MONTH_AVERAGE"
             }
         ];
         this.ratingGoals = [
@@ -363,6 +381,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "orignalSmRecord",
                 "bindValue":         "vnumberGoal",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "NUMERIC"
             },
             {
                 "id":                "VPercentGoal",
@@ -375,6 +394,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "dataSourceName":    "orignalSmRecord",
                 "bindValue":         "vpercentGoal",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "PERCENT_IMPROVEMENT"
             },
         ];
     }

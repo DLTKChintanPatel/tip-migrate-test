@@ -155,7 +155,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6">
                             <input type="text" class="form-control" ng-model="vm.domain.dmType.dmTypeExt.notiTempltWarnUser"
-                                   ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.validateNotificationTemplate('notiTempltWarnUser')"/>
+                                   ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.validateNotificationTemplate('notiTempltWarnUser')" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
                             <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
                                   ng-hide="vm.screenIsViewOnly"
                                   style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -196,7 +196,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <input type="text" class="form-control" ng-model="vm.domain.dmType.dmTypeExt.notiTempltEscalation"
-                               ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.validateNotificationTemplate('notiTempltEscalation')"/>
+                               ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.validateNotificationTemplate('notiTempltEscalation')" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
                         <span ng-click="vm.openNotificationTemplateFindForm('notiTempltEscalation')"
                               ng-hide="vm.screenIsViewOnly"
                               style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"

@@ -52,6 +52,7 @@ class APQVoidQueryController extends APQVoidController {
                 "dataSourceName": "query",
                 "bindValue":      "apqNumber",
                 "maxlength":      10,
+                "helpdoc_key": "APQ_Number"
             },
             {
                 "id":                "apqStatus",
@@ -80,7 +81,8 @@ class APQVoidQueryController extends APQVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      20,
-                "bindValue":      "apqPo"
+                "bindValue":      "apqPo",
+                "helpdoc_key": "PO_NUMBER"
             },
             {
                 "id":             "apqLn",
@@ -93,7 +95,8 @@ class APQVoidQueryController extends APQVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      10,
-                "bindValue":      "apqLn"
+                "bindValue":      "apqLn",
+                "helpdoc_key": "PO_LINE_NUMBER"
             }
         ];
     }

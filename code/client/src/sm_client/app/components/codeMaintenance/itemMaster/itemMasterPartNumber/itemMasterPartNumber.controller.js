@@ -1129,7 +1129,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "PART_NUMBER"
         },
         {
             "id":                      "partRevision",
@@ -1147,7 +1148,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "PART_REVISION"
         },
         {
             "id":                      "partIsOnHold",
@@ -1164,7 +1166,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "ON_HOLD_CHKBX"
         },
         {
             "id":                      "partBuyer",
@@ -1184,7 +1187,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "BUYER"
         },
         {
             "id":                      "partPlanner",
@@ -1204,7 +1208,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "PLANNER"
         },
         {
             "id":                      "partDesc",
@@ -1222,7 +1227,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "DESCIPTION"
         },
         {
             "id":                      "prodGroup",
@@ -1241,7 +1247,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "PRODUCT_GROUP"
         },
         {
             "id":                      "productSubgroup",
@@ -1260,7 +1267,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "PRODUCT_SUB_GROUP"
         },
         {
             "id":                      "drawingNumber",
@@ -1278,7 +1286,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "DRAWING_NUMBER"
         },
         {
             "id":                      "mslLevel",
@@ -1296,7 +1305,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "MOISTURE_SENSITIVITY_LVL"
         },
         {
             "id":                      "partCriticalityCode",
@@ -1315,7 +1325,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "PART_CRITICALITY"
         },
         {
             "id":                      "unitOfMeasure",
@@ -1333,7 +1344,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "UNIT_OF_MEASURE"
         },
         {
             "id":                      "commRefNum",
@@ -1352,7 +1364,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "COMMODITY_CODE"
         },
         {
             "id":                      "receivingOpportunityCount",
@@ -1371,7 +1384,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "RECEIVING_OPPORTUNITY_COUNT"
         },
         {
             "id":                      "partStdCost",
@@ -1390,7 +1404,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "PART_STANDARD_COST"
         },
         {
             "id":                      "modelNumber",
@@ -1408,7 +1423,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "END_USE_PART_MODEL_NUMBER"
         },
         {
             "id":                      "classCode",
@@ -1426,7 +1442,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "ITEM_CLASS_CODE"
         },
         {
             "id":                      "invCode",
@@ -1444,7 +1461,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "INVENTORY_CODE"
         },
         {
             "id":                      "partGroup",
@@ -1463,7 +1481,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "PART_GROUP"
         },
         {
             "id":                      "factoryCode",
@@ -1482,7 +1501,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "FACTORY_CODE"
         },
         {
             "id":                      "routeCodeSn",
@@ -1501,7 +1521,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "ROUTE_CODE"
         },
         {
             "id":                      "routeNumber",
@@ -1520,7 +1541,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "ROUTING_NUMBER"
         },
         {
             "id":                      "nationalStockNumber",
@@ -1538,7 +1560,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "N_STOCK_NUMBER"
         },
         {
             "id":                      "manufacturingPlanRequired",
@@ -1554,7 +1577,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "MANUFACTURING_PLAN_REQUIRED_FIELD"
         },
         {
             "id":                      "planningApprovalType",
@@ -1571,7 +1595,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "PLANNING_APPROVAL_TYPE"
         },
         {
             "id":                      "suppressMatAllocToHost",
@@ -1587,7 +1612,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST"
         },
         ];
         this.durationView = [ {
@@ -1617,7 +1643,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY"
         },
         {
             "id":                      "timeControlledItem",
@@ -1633,7 +1660,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "TIME_CONTROLLED_ITEM"
         },
         {
             "id":                      "lifeCycleDuration",
@@ -1652,7 +1680,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "LIFE_CYCLE_DURATION"
         },
         {
             "id":                      "shelfLife",
@@ -1671,7 +1700,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "SHELF_LIFE_DAYS"
         },
         {
             "id":                      "shelfLifeWarningDays",
@@ -1690,7 +1720,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "SHELF_LIFE_WARNING_DAYS"
         },
         {
             "id":                      "shelfLifeDaysWip",
@@ -1709,7 +1740,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "SHELF_LIFE_DAYS_WIP"
         },
         {
             "id":                      "lifeLimitDays",
@@ -1727,7 +1759,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "LIFE_LIMIT_DAYS"
         },
 
         ];
@@ -1759,7 +1792,8 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "REQUIRE_MANUFACTURE_DATE"
             },
             {
                 "id":                      "warnDaysPastManufacture",
@@ -1777,7 +1811,8 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DAYS_PAST_MANUFACTURE_TO_WARN"
             },
             {
                 "id":                      "temperatureControlledItem",
@@ -1793,7 +1828,8 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "TEMPERATURE_CONTROLLED_ITEM"
             },
             {
                 "id":                      "roomLifeMinutes",
@@ -1811,7 +1847,8 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "ROOM_LIFE_MINUTES"
             },
             {
                 "id":                      "roomLifeWarningMinutes",
@@ -1829,7 +1866,8 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "ROOM_LIFE_WARNING_MINUTES"
             },
             {
                 "id":                      "coolerLifeMinutes",
@@ -1847,7 +1885,8 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "COOLER_LIFE_MINUTES"
             },
             {
                 "id":                      "coolerLifeWarningMinutes",
@@ -1865,7 +1904,8 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "COOLER_LIFE_WARNING_MINUTES"
             },
             {
                 "id":                      "minimumWarmupMinutes",
@@ -1883,7 +1923,8 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "MINIMUM_WARMUP_MINUTES"
             },
             {
                 "id":                      "requalificationLimit",
@@ -1901,7 +1942,8 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "REQUALIFICATION_LIMIT"
             },
             {
                 "id":                      "cureType",
@@ -1918,7 +1960,8 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CURE_TYPE"
             },
         ];
         this.revisionView = [ {
@@ -1932,7 +1975,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "REVISION"
         },
         {
             "id":                      "whoModified",
@@ -1949,7 +1993,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
         },
         {
             "id":                      "dateModified",
@@ -1965,7 +2010,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
         },
         {
             "id":                      "businessUnit",
@@ -1982,7 +2028,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "BUSINESS_UNIT"
         },
         ];
         this.traceView = [ {
@@ -2013,7 +2060,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "TRACE_BY_GROUP"
         },
         {
             "id":                      "traceByHeatCode",
@@ -2030,7 +2078,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "TRACE_BY_GROUP"
         },
         {
             "id":                      "traceByLotCode",
@@ -2047,7 +2096,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "TRACE_BY_GROUP"
         },
         {
             "id":                      "traceByTraceCode",
@@ -2064,7 +2114,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "TRACE_BY_GROUP"
         },
         {
             "id":                      "traceByDateCode",
@@ -2081,7 +2132,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "TRACE_BY_GROUP"
         },
         {
             "id":                      "traceByWorkOrder",
@@ -2098,7 +2150,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "TRACE_BY_GROUP"
         },
         {
             "id":                      "traceByReceiverNumber",
@@ -2115,7 +2168,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "TRACE_BY_GROUP"
         },
         {
             "id":                      "traceByUid",
@@ -2132,7 +2186,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "TRACE_BY_GROUP"
         },
         {
             "id":                      "traceByShelfLife",
@@ -2165,7 +2220,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "INVENTORY_ITEM_NUMBER"
         },
         ];
         this.extraView = [ {
@@ -2201,7 +2257,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "APPLIES_TO_FRACAS"
         },
         {
             "id":                      "configurationRequired",
@@ -2218,7 +2275,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "CONFIGURATION_RECORD"
         },
         {
             "id":                      "lineReplaceableUnit",
@@ -2235,7 +2293,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "LINE_REPLACEABLE_UNIT"
         },
         {
             "id":                      "hazmatControlled",
@@ -2252,7 +2311,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "HAZMAT_CONTROLLED"
         },
         {
             "id":                      "msdsNumber",
@@ -2270,7 +2330,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "MSDS_NUMBER"
         },
         {
             "id":                      "cotsItem",
@@ -2287,7 +2348,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "COTS_ITEM"
         },
         {
             "id":                      "customerReportable",
@@ -2304,7 +2366,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": 'CUSTOMER_REPORTABLE'
         },
         {
             "id":                      "softwareRequired",
@@ -2321,7 +2384,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "SOFTWARE_REQUIRED"
         },
         {
             "id":                      "softwareType",
@@ -2339,7 +2403,8 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "SOFTWARE_TYPE"
         },
         ];
         // this.setDefaultWidths();

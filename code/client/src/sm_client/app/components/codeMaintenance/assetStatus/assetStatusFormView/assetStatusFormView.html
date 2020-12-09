@@ -4,7 +4,8 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_STATUS}}">{{vm.vari[0].ASSET_STATUS}}</label>
                 <span class="required" ng-show="vm.domain.newRecord">*</span>
-                <input type="text" maxlength="4" id="gtStatusCode" ng-disabled="vm.domain.viewOnly || vm.record.status == 'I' || vm.record.businessUnit != vm.userData.businessUnit || vm.domain.newRecord != true" class="form-control" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.record.gtStatusCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="gtStatusCode" autocomplete="off">
+                <input type="text" maxlength="4" id="gtStatusCode" ng-disabled="vm.domain.viewOnly || vm.record.status == 'I' || vm.record.businessUnit != vm.userData.businessUnit || vm.domain.newRecord != true" class="form-control" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.record.gtStatusCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="gtStatusCode" autocomplete="off" 
+                ng-focus="vm.helpModalListener(vm.vari[0].ASSET_STATUS, 'Asset_Status')" />
             </div>
         </div>
     </div>
@@ -32,7 +33,11 @@
                 <div class="equal-margin has-feedback form-group">
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="row equal-margin form-group-checkbox">
-                                <label><input type="checkbox" ng-model="vm.record.preventModUsage" id="preventModUsage" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}</label>
+                                <label>
+                                    <input type="checkbox" ng-model="vm.record.preventModUsage" id="preventModUsage" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION, 'Prevent_Record_Use_Standard_Tool_On_Inspection')" > 
+                                    {{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}
+                                </label> 
 
                             <!-- <div id="preventModUsage" ng-change="vm.domain.recordIsEdited()" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.preventModUsage"></div>&nbsp;
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}">{{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}</label> -->
@@ -48,7 +53,11 @@
                                 </label>
                         </div>
                         <div class="row equal-margin form-group-checkbox">
-                            <label><input type="checkbox" ng-model="vm.record.preventCalib" id="preventCalib" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].PREVENT_CALIBRATION}}</label>
+                                <label>
+                                    <input type="checkbox" ng-model="vm.record.preventCalib" id="preventCalib" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
+                                     ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_CALIBRATION, 'Prevent_Calibration')" > 
+                                    {{vm.vari[0].PREVENT_CALIBRATION}}
+                                </label>
                         </div>
                     </div>
                 </div>

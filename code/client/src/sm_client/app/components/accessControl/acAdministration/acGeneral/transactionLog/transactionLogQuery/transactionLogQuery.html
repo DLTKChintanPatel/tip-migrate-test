@@ -16,11 +16,11 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
                             {{vm.vari[0].FROM}}
-                            <input type="date" class="form-control" ng-model="vm.queryData.fromDate">
+                            <input type="date" class="form-control" ng-model="vm.queryData.fromDate" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'From')">
                         </div>
                         <div class="col-md-6 col-sm-6">
                                 {{vm.vari[0].TO}}
-                    <input type="date" class="form-control" ng-model="vm.queryData.toDate">
+                    <input type="date" class="form-control" ng-model="vm.queryData.toDate" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'To')">
                             </div>
                         </div>
                 
@@ -35,7 +35,7 @@
                 <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.loginId"
                                    name="none" autocomplete="off"><span ng-click="vm.lookupAssignedTo()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
-                                    class="form-control-feedback" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:0')">
+                                    class="form-control-feedback" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID')">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
             </div>

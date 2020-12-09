@@ -595,7 +595,8 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_DUE"
             },
             {
                 "id":                      "apqExtension",
@@ -612,7 +613,8 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_EXTENDED"
             },
             {
                 "id":                      "scheduleStatus",
@@ -630,7 +632,8 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "SCHEDULE_STATUS"
             },
             {
                 "id":                      "category",
@@ -647,7 +650,8 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CATEGORY_CODE"
             },
             {
                 "id":                      "whoModified",
@@ -665,7 +669,8 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "dateModified",
@@ -681,7 +686,8 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "owner",
@@ -700,7 +706,8 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key": "OWNER"
             },
             {
                 "id":                      "processingComment",
@@ -720,7 +727,8 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "COMMENTS_GLOBAL"
             }
         ];
         this.riskAssessmentView = [
@@ -742,7 +750,8 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "RISK_ASSESSMENT_COMMENTS"
             },
             {
                 "id":                      "riskCompletedBy",
@@ -759,7 +768,8 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "RISK_ASSESSMENT_COMPLETED_BY"
             },
             {
                 "id":                      "riskAssessmentLevel",
@@ -776,12 +786,13 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "RISK_ASSESSMENT_LEVEL"
             },
             {
                 "id":                      "dateRiskCompleted",
                 "elementType":             "date",
-                "displayLabelID":          "DATA_RISK_ASSESSMENT_COMPLETED",
+                "displayLabelID":          "DATE_RISK_ASSESSMENT_COMPLETED",
                 "isVisible":               true,
                 "isReadOnly":              true, //WR-TWJ-783JMW0009.30
                 "isRequired":              false,
@@ -793,7 +804,8 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_RISK_ASSESSMENT_COMPLETED"
             },
             {
                 "id":                      "riskCompleted",
@@ -809,7 +821,8 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "RISK_ASSESSMENT_COMPLETED"
             },
 
         ];

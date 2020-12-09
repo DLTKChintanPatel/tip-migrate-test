@@ -98,7 +98,8 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="allowViewArchiveChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowViewArchive"></div>
+                            <div id="allowViewArchiveChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowViewArchive"
+                            ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_VIEWING_OF_ARCHIVE_DATA, 'Allow_Viewing_Of_Archive_Data')"></div>
                             <label>{{vm.vari[0].ALLOW_VIEWING_OF_ARCHIVE_DATA}}</label>
                         </div>
                     </div>

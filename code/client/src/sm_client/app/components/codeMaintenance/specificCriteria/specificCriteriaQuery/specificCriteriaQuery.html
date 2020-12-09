@@ -55,7 +55,7 @@
                 <div class="input-group" style="width: 100%;">
                     <input type="text" ng-model="vm.specificcriteriadomain.queryObject.revisedBy" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}" name="none"
                     autocomplete="off"/><span ng-click="vm.openLoginIdFindForm('revisedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:6')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY_OR_REVIEWD_BY, 'Revised_By_or_Reviewed_By')" >
                         <i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -182,7 +182,7 @@
                     <div id="completed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.specificcriteriadomain.queryObject.completed" ></div><label> {{vm.vari[0].COMPLETED}}</label>
                 </div>
                 <!-- <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
-                    <div id="completed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.completed" ></div><label> {{vm.vari[0].COMPLETED}}</label>
+                    <div id="completed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.completed" ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED, 'Completed')" ></div><label> {{vm.vari[0].COMPLETED}}</label>
                 </div> -->
             </div>
         </div>

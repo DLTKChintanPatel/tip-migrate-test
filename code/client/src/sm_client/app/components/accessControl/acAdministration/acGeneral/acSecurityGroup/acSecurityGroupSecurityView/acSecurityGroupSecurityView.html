@@ -244,7 +244,8 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SUPERVISOR_OVERRIDE}}">{{vm.vari[0].SUPERVISOR_OVERRIDE}}</legend>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.performSkillOverride"/>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.performSkillOverride" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_SECURITY_GROUP_USER_TO_PERFORM_SUPERVISOR_OVERRIDE,'Allow_Security_Group_User_To_Perform_Supervisor_Override')"/>
+                            <label>{{vm.vari[0].ALLOW_SECURITY_GROUP_USER_TO_PERFORM_SUPERVISOR_OVERRIDE }}</label> 'd7d445ee48e5ba22dfd61263ec3d9a717eac2508797f00279d6393124a019c84:19')"/>
                             <label>{{vm.vari[0].ALLOW_SECURITY_GROUP_USER_TO_PERFORM_SUPERVISOR_OVERRIDE }}</label>
                         </div>
                     </div>
