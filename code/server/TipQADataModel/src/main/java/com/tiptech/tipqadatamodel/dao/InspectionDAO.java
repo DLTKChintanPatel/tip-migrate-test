@@ -3538,7 +3538,7 @@ public class InspectionDAO extends BaseDAO {
             sql.append("and fr.reviewed_by like :reviewby \n");
         }
         if (StringUtils.isNotBlank(req.getMfgProcessRef())) {
-            sql.append("and fr.mfg_process_ref like :mfgprocref \n");
+            sql.append("and rec.mfg_process_ref like :mfgprocref \n");
         }
         if (StringUtils.isNotBlank(req.getWorkOrder())) {
             sql.append("and rec.work_order like :workorder \n");
