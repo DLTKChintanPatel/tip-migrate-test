@@ -1,4 +1,4 @@
-// LINT_TAG AE207929300E75BEA1F60D1649D52628AC85399E76C1751D4572DD1860F6386B
+// LINT_TAG 6B77F983EA2891396F8B5A5FA1F71FD618B47B23ADFF293F314E93353A8B0D7C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -1704,7 +1704,7 @@ public class InspectionDAO extends BaseDAO {
             String criteriaType,
             String commRefNum,
             String partGroup,
-            String inspectionType ) {
+            String inspectionType, String warehouse ) {
 
         return getCommonCriteria(
                 processCodes,
@@ -1715,7 +1715,7 @@ public class InspectionDAO extends BaseDAO {
                 commRefNum,
                 partGroup,
                 false,
-                inspectionType );
+                inspectionType, warehouse );
 
     }
 
@@ -1728,7 +1728,7 @@ public class InspectionDAO extends BaseDAO {
             String commRefNum,
             String partGroup,
             boolean processUsesOperationCode,
-            String inspectionType ) {
+            String inspectionType, String warehouse ) {
 
         List<IpCommCritIntfc> commonCriteriaList = new ArrayList();
         String tableName = new String();
@@ -1744,7 +1744,8 @@ public class InspectionDAO extends BaseDAO {
                 criteriaType,
                 processUsesOperationCode,
                 reqCritApproval,
-                inspectionType );
+                inspectionType,
+                warehouse);
 
         NativeQuery query = session.createNativeQuery( sql );
 
@@ -1762,7 +1763,8 @@ public class InspectionDAO extends BaseDAO {
                 criteriaType,
                 commRefNum,
                 partGroup,
-                processUsesOperationCode );
+                processUsesOperationCode,
+                warehouse);
 
         commonCriteriaList = query.list();
         return commonCriteriaList;
@@ -1773,7 +1775,8 @@ public class InspectionDAO extends BaseDAO {
             String criteriaType,
             boolean processUsesOperationCode,
             String reqCritApproval,
-            String inspectionType ) {
+            String inspectionType,
+            String warehouse) {
 
         StringBuilder sb = new StringBuilder( 1024 );
 
@@ -1815,6 +1818,11 @@ public class InspectionDAO extends BaseDAO {
                     sb.append( " AND (x.operation_code = :OPERATION_CODE) " );
                 } else {
                     sb.append( " AND (x.operation_code IS NULL or x.operation_code = '' ) " );
+                }
+                if(!isNullorEmpty(warehouse)) {
+                    sb.append( " AND (x.WAREHOUSE = :WAREHOUSE) " );
+                } else {
+                    sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
                 }
                 sb.append(" AND (x.IP_PGRP_TO_CRIT_PK = x1.IP_PGRP_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
                 break;
@@ -1870,7 +1878,8 @@ public class InspectionDAO extends BaseDAO {
             String criteriaType,
             String commRefNum,
             String partGroup,
-            boolean processUsesOperationCode ) {
+            boolean processUsesOperationCode,
+            String warehouse) {
 
         switch ( criteriaType ) {
             case "C":
@@ -1883,6 +1892,9 @@ public class InspectionDAO extends BaseDAO {
                 query.setParameter( "PART_GROUP", partGroup );
                 if ( processUsesOperationCode ) {
                     query.setParameter( "OPERATION_CODE", operation );
+                }
+                if(!isNullorEmpty(warehouse)) {
+                    query.setParameter("WAREHOUSE", warehouse);
                 }
                 break;
             case "R":

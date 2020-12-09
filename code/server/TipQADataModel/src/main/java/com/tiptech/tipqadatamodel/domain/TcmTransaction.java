@@ -1,7 +1,12 @@
-// LINT_TAG 77AE153B9B82823242567E73EC855418390EB3E5418B642EE4BFB7FE4BEC3230
+// LINT_TAG 6C817E17AC382F783E358389B4E00B2BC7F4498877D793346918C333E8E85045
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
 import java.util.Date;
 
 public class TcmTransaction extends DomainBase {
@@ -15,6 +20,8 @@ public class TcmTransaction extends DomainBase {
     private Long poLine;
     private Date dateOfInventory;
     private String receivedBy;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date shelfLifeExpirationDate;
     private Long requalificationPerformed;
     private Long remainingRoomMinutes;

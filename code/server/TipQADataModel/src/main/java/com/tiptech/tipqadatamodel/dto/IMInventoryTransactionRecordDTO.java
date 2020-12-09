@@ -1,10 +1,12 @@
-// LINT_TAG 5569BD8AE16951451D9E7BEA998402EAEBAE79DFEB43666102BDFA00ECA54180
+// LINT_TAG 24B307136F9A7FEFBD773A721A266733018156D54162FDD6AA80D9775FBA0B25
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
@@ -22,11 +24,15 @@ public class IMInventoryTransactionRecordDTO {
     private String partDesc;
     private String lotCode;
     private String container;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date shelfLifeExpirationDate;
     private Long remainingRoomMinutes;
     private String preReleaseNumber;
     private String businessUnit;
     private Long shelfLifeWarningDays;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private Long coolerLifeWarningMinutes;
     private Date lifeLimitExpDate;

@@ -1,4 +1,4 @@
-// LINT_TAG F5434757F6E35583F3112CC95C71FDD7026FA3FFCFC393C45E66E40D64B8F8B5
+// LINT_TAG C09076B317B9093884C837E079BEFDA9D06D99A85073D037AE8AC8DCF6CB5797
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1497,7 +1497,7 @@ public class TrainingManagementService {
         }
         
         List<TmPersonnel> personnelList = tmPersonnelDAO.checkIfRecordsWithLoginidExist(tmPersonnelDTO.getLoginid());
-        if(personnelList != null && personnelList.size() > 0 && (request.isIsNew() || personnel.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk())) {
+        if(personnelList != null && personnelList.size() > 0 && (request.isIsNew() || isNull(personnel) || personnel.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk())) {
             response.setMessage("DUPLICATE_LOGIN_ID_EXIST");
             return response;
         }

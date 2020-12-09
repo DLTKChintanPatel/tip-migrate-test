@@ -10119,3 +10119,4 @@ ALLOW_USERS_TO_ENABLE_THE_SHOW_SQL_FOR_REPORTS = Allow users to Enable the 'Show
 CAUTION_ENABLING_SHOW_SQL_CAN_EXPOSE_THE_BACKGROUND_TABLES_TO_USERS = Caution: Enabling 'Show SQL' can expose the background tables to users.
 DATE_PURCHASED = Date Purchased
 CA_STATUS_WCL = Status Changed to WCL
+MANUFACTURING_PLAN_REQUIRED_DO_YOU_WISH_TO_CONTINUE = The Part Number entered will be marked as "Manufacturing Plan Required". Do you wish to continue?
