@@ -1,4 +1,4 @@
-// LINT_TAG 83032D0BDB415AC2BC51720D4169ADCE409E83299D119E70DBF601A948E88D72
+// LINT_TAG 3932072DC01BC7AAF0D4D91FFA5CF9E97BDD31B6683D060F7984936D7011048C
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -329,12 +329,21 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                     $("#mrpRouteRev").focus();
                     this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (message == 'MANUFACTURING_PLAN_REQUIRED') {
-                    this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.selectedPlanningApprovalType = "";
-                            angular.element("#planningApprovalTypeModal").modal("show");
-                        }
-                    });
+                    if (!this.domain.currentSelectedRecord.planningApprovalType) {
+                        this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.selectedPlanningApprovalType = "";
+                                angular.element("#planningApprovalTypeModal").modal("show");
+                            }
+                        });
+                    } else {
+                        this.showWarningMessage('MANUFACTURING_PLAN_REQUIRED_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.selectedPlanningApprovalType = this.domain.currentSelectedRecord.planningApprovalType;
+                                this.saveData(true);
+                            }
+                        });
+                    }
                 } else if (message == "DUPLICATE_MANUFACTURING_PLAN") {
                     this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         $("#partRevisionMfg").focus();
