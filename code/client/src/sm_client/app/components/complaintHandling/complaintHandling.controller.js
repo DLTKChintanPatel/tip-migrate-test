@@ -2338,9 +2338,6 @@ class ComplaintHandlingController extends ComponentController {
         }
 
         if (this.isFromChUIConfig) {
-            if (this.name == "chIdentification") {
-                elementToView.canFlowOver = elementToView.canFlowOver;
-            }
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateChType(this);

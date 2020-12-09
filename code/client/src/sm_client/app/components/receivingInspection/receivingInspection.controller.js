@@ -224,9 +224,6 @@ class ReceivingInspectionController extends ComponentController {
         }
 
         if (this.isFromRiUIConfig) {
-            if (this.name == "receivingInspectionIdentification") {
-                elementToView.canFlowOver = elementToView.canFlowOver;
-            }
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateRiSetup(this);

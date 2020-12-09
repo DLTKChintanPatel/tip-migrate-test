@@ -1308,10 +1308,6 @@ class CorrectiveActionController extends ComponentController {
         }
         if (this.isFromCaUIConfig) {
             elementToView.isRequiredIconVisible = true;
-            if (this.name == "caIdentification") {
-                elementToView.isLocked = elementToView.isLocked;
-                elementToView.canFlowOver = elementToView.canFlowOver;
-            }
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {

@@ -986,9 +986,6 @@ class AuditProcessController extends ComponentController {
         }
 
         if (this.isFromAmUIConfig) {
-            if (this.name == "auditIdentification") {
-                elementToView.canFlowOver = elementToView.canFlowOver;
-            }
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateAmType(this);
