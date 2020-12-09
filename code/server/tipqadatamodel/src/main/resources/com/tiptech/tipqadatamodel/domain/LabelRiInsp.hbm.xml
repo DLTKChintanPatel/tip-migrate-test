@@ -78,7 +78,7 @@
                 <comment>The Login ID of the person who inspected the record.</comment>
             </column>
         </property>
-        <property name="remarks" type="string">
+        <property name="remarks" type="clob">
             <column name="REMARKS">
                 <comment>Inspector remarks of the inspection.</comment>
             </column>

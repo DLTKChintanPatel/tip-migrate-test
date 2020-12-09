@@ -79,7 +79,7 @@
                 <comment>Error Code: System generated code for denoting the error after running the agent. 0 - success, 1 - warning, 2 - failure.</comment>
             </column>
         </property>
-        <property name="errorMsg" type="string">
+        <property name="errorMsgClob" type="clob">
             <column name="ERROR_MSG">
                 <comment>Error Message: Indicates the reason of failure.</comment>
             </column>
