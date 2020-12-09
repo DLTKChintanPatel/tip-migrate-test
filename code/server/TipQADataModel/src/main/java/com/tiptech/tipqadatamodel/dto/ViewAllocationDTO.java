@@ -1,8 +1,13 @@
-// LINT_TAG DA86855DF578DB4308FADF947848F6C6C61602918693DF7C23BF2A3FAC9FC8AE
+// LINT_TAG A8A971656F7A38BF64328916FFB08625B3324CC05977A145C7D71A178C34E8EB
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.util.Date;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -27,6 +32,8 @@ public class ViewAllocationDTO {
     private long poLine;
     private Date dateOfInventory;
     private String receivedBy;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date shelfLifeExpirationDate;
     private long requalificationPerformed;
     private Long remainingRoomMinutes;
@@ -36,6 +43,8 @@ public class ViewAllocationDTO {
     private String receiverDisposition;
     private String certificateNumber;
     private String preReleaseNumber;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     
     //RI_PO_LINE_ITEM
