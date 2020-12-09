@@ -78,9 +78,9 @@
                 <label class="pull-right">{{vm.vari[0].DATE_FAI}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input class="form-control"  type="date" ng-attr-title="{{vm.vari[0].DATE_FAI}}" ng-model="vm.firstDateFrom">
+                <input class="form-control"  type="date" max="9999-12-31" ng-attr-title="{{vm.vari[0].DATE_FAI}}" ng-model="vm.firstDateFrom">
                 <label>{{vm.vari[0].TO}}</label>
-                <input class="form-control"  type="date" ng-attr-title="{{vm.vari[0].DATE_FAI}}" ng-model="vm.firstDateTo">
+                <input class="form-control"  type="date" max="9999-12-31" ng-attr-title="{{vm.vari[0].DATE_FAI}}" ng-model="vm.firstDateTo">
             </div>
         </div>
         <div class="row">
