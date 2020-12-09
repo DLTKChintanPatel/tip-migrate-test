@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o190917g';
   res := update_begin_step(filename, '10.0.0.06');
@@ -26,8 +28,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table G_BUSINESS_UNIT add MATERIAL_TRANSACTION varchar2(1 char) default ''F''';
+	  BEGIN
+		Execute Immediate
+		'alter table G_BUSINESS_UNIT add MATERIAL_TRANSACTION varchar2(1 char) default ''F''';  
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+      END;
 	  
 	  Execute Immediate
 	  'update G_BUSINESS_UNIT set MATERIAL_TRANSACTION = ''F'' where MATERIAL_TRANSACTION is null';

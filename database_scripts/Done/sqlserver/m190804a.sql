@@ -26,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_NOTIFICATION_TEMPLATE ADD CONTENT NVARCHAR(MAX);
+	set @ex = dbo.columnExists('G_NOTIFICATION_TEMPLATE', 'CONTENT');
+	if @ex < 1
+	begin
+		ALTER TABLE G_NOTIFICATION_TEMPLATE ADD CONTENT NVARCHAR(MAX);	
+	end;
 	
 	set @ex = dbo.columnExists('G_NOTIFICATION_TEMPLATE', 'CONTENT_MTSN');
 	if @ex > 0

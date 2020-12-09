@@ -46,9 +46,18 @@ Begin
 	begin
 		ALTER TABLE STG_OPERATION DROP COLUMN LAST_UPDATE_DATE;
 	end;
-
-	ALTER TABLE STG_OPERATION ADD HOST_LAST_MODIFIED_DATE DATETIME;
-	ALTER TABLE STG_OPERATION ADD HOST_LAST_IMPORT_DATE DATETIME DEFAULT GETDATE() NOT NULL;
+	
+	set @ex = dbo.columnExists('STG_OPERATION', 'HOST_LAST_MODIFIED_DATE');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_OPERATION ADD HOST_LAST_MODIFIED_DATE DATETIME;	
+	end;
+	set @ex = dbo.columnExists('STG_OPERATION', 'HOST_LAST_IMPORT_DATE');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_OPERATION ADD HOST_LAST_IMPORT_DATE DATETIME DEFAULT GETDATE() NOT NULL;	
+	end;
+	
   
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

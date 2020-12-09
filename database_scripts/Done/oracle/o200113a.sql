@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200113a';
   res := update_begin_step(filename, '10.0.0.09');
@@ -25,9 +27,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+	  BEGIN
 	  Execute Immediate
-	  'ALTER TABLE Q_SAVED_QUERY ADD SAVE_PUBLIC VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';	  
-	  
+		'ALTER TABLE Q_SAVED_QUERY ADD SAVE_PUBLIC VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';	
+		EXCEPTION
+		WHEN column_exists THEN
+		  NULL;
+	  END;
+	     
 	  Execute Immediate
 	  'CREATE TABLE Q_SAVED_QUERY_SEC_GRP_REL (
 		Q_SAVED_QUERY_SEC_GRP_REL_PK NUMBER(10, 0) NOT NULL,

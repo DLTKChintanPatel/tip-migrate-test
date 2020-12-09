@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190923d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.06';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_OPERATION_EXT ADD OPERATION_EXT_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL;
+	set @ex = dbo.columnExists('G_OPERATION_EXT', 'OPERATION_EXT_ID');
+	if @ex < 1
+	begin
+		ALTER TABLE G_OPERATION_EXT ADD OPERATION_EXT_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL;	
+	end;
 
 	ALTER TABLE G_OPERATION_EXT ADD constraint G_OPERATION_EXT_PK Primary Key(OPERATION_EXT_ID);
 

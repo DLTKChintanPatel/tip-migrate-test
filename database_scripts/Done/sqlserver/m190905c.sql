@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190905c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.11';
@@ -69,11 +70,23 @@ Begin
     );
 
     ALTER TABLE STG_PERSONNEL ADD CONSTRAINT STG_PERSONNEL_PK PRIMARY KEY (STG_PERSONNEL_ID);
-
-    ALTER TABLE TM_PERSONNEL ADD HOST_MRP_TYPE NVARCHAR(12);
-    ALTER TABLE TM_PERSONNEL ADD HOST_ORGANIZATION NVARCHAR(10);
-    ALTER TABLE TM_PERSONNEL ADD HOST_LAST_IMPORT_DATE DATETIME DEFAULT GETDATE();
-
+	
+	set @ex = dbo.columnExists('TM_PERSONNEL', 'HOST_MRP_TYPE');
+	if @ex < 1
+	begin
+		ALTER TABLE TM_PERSONNEL ADD HOST_MRP_TYPE NVARCHAR(12);	
+	end;
+    set @ex = dbo.columnExists('TM_PERSONNEL', 'HOST_ORGANIZATION');
+	if @ex < 1
+	begin
+		ALTER TABLE TM_PERSONNEL ADD HOST_ORGANIZATION NVARCHAR(10);	
+	end;
+    set @ex = dbo.columnExists('TM_PERSONNEL', 'HOST_LAST_IMPORT_DATE');
+	if @ex < 1
+	begin
+		ALTER TABLE TM_PERSONNEL ADD HOST_LAST_IMPORT_DATE DATETIME DEFAULT GETDATE();	
+	end;
+	
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------	

@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190919b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.06';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SN_LOWER_LEVEL ADD ISSUED_QUANTITY NUMERIC(10,0);
+	set @ex = dbo.columnExists('SN_LOWER_LEVEL', 'ISSUED_QUANTITY');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_LOWER_LEVEL ADD ISSUED_QUANTITY NUMERIC(10,0);	
+	end;
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

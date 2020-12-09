@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190908g'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.06';
@@ -25,7 +26,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_BUSINESS_UNIT ADD MATERIAL_TRANSACTION nvarchar(1) DEFAULT 'F';
+	set @ex = dbo.columnExists('G_BUSINESS_UNIT', 'MATERIAL_TRANSACTION');
+	if @ex < 1
+	begin
+		ALTER TABLE G_BUSINESS_UNIT ADD MATERIAL_TRANSACTION nvarchar(1) DEFAULT 'F';	
+	end;
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

@@ -9,6 +9,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm200129b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.10';
@@ -23,10 +24,19 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-
-	ALTER TABLE SN_SPEC_INSTRUCTIONS ADD MRP_ROUTE_REV varchar(6) NULL;
-	ALTER TABLE SN_SPEC_INSTRUCTIONS ADD ALTERNATE varchar(10) NULL;
-
+	
+	set @ex = dbo.columnExists('SN_SPEC_INSTRUCTIONS', 'MRP_ROUTE_REV');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_SPEC_INSTRUCTIONS ADD MRP_ROUTE_REV varchar(6) NULL;	
+	end;
+	
+	set @ex = dbo.columnExists('SN_SPEC_INSTRUCTIONS', 'ALTERNATE');
+	if @ex < 1
+	begin
+		ALTER TABLE SN_SPEC_INSTRUCTIONS ADD ALTERNATE varchar(10) NULL;	
+	end;
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

@@ -12,6 +12,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm191029a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.07';
@@ -26,7 +27,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_WORK_ORDER_OPERATION_STEPS ADD PLAN_APPROVAL_STATUS NVARCHAR(8);
+	set @ex = dbo.columnExists('G_WORK_ORDER_OPERATION_STEPS', 'PLAN_APPROVAL_STATUS');
+	if @ex < 1
+	begin
+		ALTER TABLE G_WORK_ORDER_OPERATION_STEPS ADD PLAN_APPROVAL_STATUS NVARCHAR(8);	
+	end;
 	execute update_end_step @p_update_filename = @filename;
 end
 go

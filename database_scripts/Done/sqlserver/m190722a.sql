@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190722a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -24,17 +25,30 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-		
-	alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_US nvarchar(50);
+	set @ex = dbo.columnExists('AC_EXPORT_LICENSE', 'EXPORT_CLASSIFICATION_US');
+	if @ex < 1
+	begin
+		alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_US nvarchar(50);	
+	end;
 	
-	alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_UK nvarchar(50); 
+	set @ex = dbo.columnExists('AC_EXPORT_LICENSE', 'EXPORT_CLASSIFICATION_UK');
+	if @ex < 1
+	begin
+		alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_UK nvarchar(50);	
+	end;
+	 
+	set @ex = dbo.columnExists('AC_EXPORT_LICENSE_AUDIT', 'EXPORT_CLASSIFICATION_US');
+	if @ex < 1
+	begin
+		alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_US nvarchar(50);	
+	end;
 	
-
-	alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_US nvarchar(50);
+	set @ex = dbo.columnExists('AC_EXPORT_LICENSE_AUDIT', 'EXPORT_CLASSIFICATION_UK');
+	if @ex < 1
+	begin
+		alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_UK nvarchar(50); 	
+	end;
 	
-	alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_UK nvarchar(50); 
-	
-
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

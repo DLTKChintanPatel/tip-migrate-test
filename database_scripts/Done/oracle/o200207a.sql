@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200207a';
   res := update_begin_step(filename, '10.0.0.10');
@@ -25,10 +27,22 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		Execute Immediate
-		'ALTER TABLE G_CONTRACT ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
-		Execute Immediate
-		'ALTER TABLE G_CONTRACT ADD DATE_REVISED DATE NULL';
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE G_CONTRACT ADD REVISED_BY VARCHAR2(8 CHAR) NULL';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
+		
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE G_CONTRACT ADD DATE_REVISED DATE NULL';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
+		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

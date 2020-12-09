@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190902c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.11';
@@ -25,13 +26,39 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE RI_COMM_CRIT ADD MACHINE_CAPABLE nvarchar(1);
-    ALTER TABLE RI_COMM_CRIT ADD MACHINE_DATA_RETRIEVAL_METHOD nvarchar(1);
-    ALTER TABLE RI_COMM_CRIT ADD MACHINE_DATA_DEVICE_ID nvarchar(40);
+	set @ex = dbo.columnExists('RI_COMM_CRIT', 'MACHINE_CAPABLE');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_COMM_CRIT ADD MACHINE_CAPABLE nvarchar(1);	
+	end;
+	set @ex = dbo.columnExists('RI_COMM_CRIT', 'MACHINE_DATA_RETRIEVAL_METHOD');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_COMM_CRIT ADD MACHINE_DATA_RETRIEVAL_METHOD nvarchar(1);	
+	end;
+    set @ex = dbo.columnExists('RI_COMM_CRIT', 'MACHINE_DATA_DEVICE_ID');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_COMM_CRIT ADD MACHINE_DATA_DEVICE_ID nvarchar(40);	
+	end;
 	
-	ALTER TABLE RI_COMM_CRIT_HIST ADD MACHINE_CAPABLE nvarchar(1);
-    ALTER TABLE RI_COMM_CRIT_HIST ADD MACHINE_DATA_RETRIEVAL_METHOD nvarchar(1);
-    ALTER TABLE RI_COMM_CRIT_HIST ADD MACHINE_DATA_DEVICE_ID nvarchar(40);
+	
+	set @ex = dbo.columnExists('RI_COMM_CRIT_HIST', 'MACHINE_CAPABLE');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_COMM_CRIT_HIST ADD MACHINE_CAPABLE nvarchar(1);	
+	end;
+    set @ex = dbo.columnExists('RI_COMM_CRIT_HIST', 'MACHINE_DATA_RETRIEVAL_METHOD');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_COMM_CRIT_HIST ADD MACHINE_DATA_RETRIEVAL_METHOD nvarchar(1);	
+	end;
+    set @ex = dbo.columnExists('RI_COMM_CRIT_HIST', 'MACHINE_DATA_DEVICE_ID');
+	if @ex < 1
+	begin
+		ALTER TABLE RI_COMM_CRIT_HIST ADD MACHINE_DATA_DEVICE_ID nvarchar(40);	
+	end;
+	
 	
 end
 go

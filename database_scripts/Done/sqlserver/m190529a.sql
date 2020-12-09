@@ -61,6 +61,7 @@ go
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190529a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
@@ -75,10 +76,22 @@ Begin
 	create index G_AGENT_LOG_DETAIL001 on G_AGENT_LOG_DETAIL (LOG_ID, LOG_DATE);
 
 	alter table STG_COMM_CODE add constraint STG_COMM_CODE_PK primary key (COMM_CODE_ID);
-
-	alter table G_COMM_CODE add HOST_LAST_IMPORT_DATE datetime;
-	alter table G_COMM_CODE add HOST_MRP_TYPE nvarchar(20);
-	alter table G_COMM_CODE add HOST_ORGANIZATION nvarchar(10);
+	
+	set @ex = dbo.columnExists('G_COMM_CODE', 'HOST_LAST_IMPORT_DATE');
+	if @ex < 1
+	begin
+		alter table G_COMM_CODE add HOST_LAST_IMPORT_DATE datetime;	
+	end;
+	set @ex = dbo.columnExists('G_COMM_CODE', 'HOST_MRP_TYPE');
+	if @ex < 1
+	begin
+		alter table G_COMM_CODE add HOST_MRP_TYPE nvarchar(20);	
+	end;
+	set @ex = dbo.columnExists('G_COMM_CODE', 'HOST_ORGANIZATION');
+	if @ex < 1
+	begin
+		alter table G_COMM_CODE add HOST_ORGANIZATION nvarchar(10);	
+	end;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

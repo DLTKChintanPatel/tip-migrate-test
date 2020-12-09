@@ -1,4 +1,4 @@
-// LINT_TAG 396D372ED8DA8AE61DF7701E249B0BD9BE0302B71773079DAE25F404CDE4827D
+// LINT_TAG B25FA9DF7E745B67D4BAFE7773DF1DE1309A2E142668D57234D66E76B9F30D8E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -77,6 +77,15 @@ public class GVendorSurvey  extends DomainBase {
        this.surveyMtsn = surveyMtsn;
        this.attachmentGrp = attachmentGrp;
        this.skipLotUseSupplier = skipLotUseSupplier;
+    }
+
+    public GVendorSurvey(String supplier, String siteCode, String businessUnit, String certificationFlag, long attachmentGrp, String skipLotUseSupplier) {
+        this.supplier = supplier;
+        this.siteCode = siteCode;
+        this.businessUnit = businessUnit;
+        this.certificationFlag = certificationFlag;
+        this.attachmentGrp = attachmentGrp;
+        this.skipLotUseSupplier = skipLotUseSupplier;
     }
    
     public long getGVendorSurveyPk() {

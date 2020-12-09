@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm200214a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.10';
@@ -133,7 +134,12 @@ Begin
 	ALTER TABLE STG_PO_DISTRIBUTIONS ADD DEFAULT GETDATE() FOR HOST_LAST_IMPORT_DATE;
 	UPDATE STG_PO_DISTRIBUTIONS SET HOST_LAST_IMPORT_DATE = GETDATE();
 	ALTER TABLE STG_PO_DISTRIBUTIONS ALTER COLUMN HOST_LAST_IMPORT_DATE DATETIME  NOT NULL; 
-	ALTER TABLE STG_PO_DISTRIBUTIONS ADD HOST_LAST_MODIFIED_DATE DATETIME;
+	set @ex = dbo.columnExists('STG_PO_DISTRIBUTIONS', 'HOST_LAST_MODIFIED_DATE');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_PO_DISTRIBUTIONS ADD HOST_LAST_MODIFIED_DATE DATETIME;	
+	end;
+	
   
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

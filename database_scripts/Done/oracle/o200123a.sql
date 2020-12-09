@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200123a';
   res := update_begin_step(filename, '10.0.0.10');
@@ -25,13 +27,30 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-		Execute Immediate
-		'ALTER TABLE GT_TYPE ADD MANAGE_CALIB_BY_STATUS VARCHAR2(1 CHAR) DEFAULT ''N''';
-		Execute Immediate
-		'ALTER TABLE GT_TYPE_HIST ADD MANAGE_CALIB_BY_STATUS VARCHAR2(1 CHAR) DEFAULT ''N''';
-		Execute Immediate
-		'ALTER TABLE GT_STATUS ADD PREVENT_CALIB VARCHAR2(1 CHAR) DEFAULT ''F''';
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE GT_TYPE ADD MANAGE_CALIB_BY_STATUS VARCHAR2(1 CHAR) DEFAULT ''N''';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
+		
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE GT_TYPE_HIST ADD MANAGE_CALIB_BY_STATUS VARCHAR2(1 CHAR) DEFAULT ''N''';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
+		
+		BEGIN
+		  Execute Immediate
+		  'ALTER TABLE GT_STATUS ADD PREVENT_CALIB VARCHAR2(1 CHAR) DEFAULT ''F''';
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
+        END;
+		
 		Execute Immediate
 		'UPDATE GT_TYPE SET MANAGE_CALIB_BY_STATUS = ''N'' WHERE MANAGE_CALIB_BY_STATUS IS NULL';
 		Execute Immediate

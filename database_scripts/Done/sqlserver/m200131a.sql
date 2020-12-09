@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm200131a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.10';
@@ -25,8 +26,12 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-
-	ALTER TABLE STG_OPERATION ADD HOST_MRP_TYPE NVARCHAR(20) NOT NULL DEFAULT 'TIPQA';
+	
+	set @ex = dbo.columnExists('STG_OPERATION', 'HOST_MRP_TYPE');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_OPERATION ADD HOST_MRP_TYPE NVARCHAR(20) NOT NULL DEFAULT 'TIPQA';	
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
