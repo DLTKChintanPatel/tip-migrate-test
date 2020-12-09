@@ -1,4 +1,4 @@
-// LINT_TAG F855B32D3D47C015104686D9673479BA5C2649AE7D6C2594E37498F762237BD1
+// LINT_TAG 5E9D3315E9F5A385632D6548D0305233BF4EE4C7C3A18F08EF39D9B589D3F036
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -41,6 +41,10 @@ class TcDetailController extends TraceableConfigurationController {
         this.domain.isRowUpdated = false;
         this.originalCurrentLowerRecord = {};
         this.findFormLoaded = {};
+
+        if (this.domain.fullView == null || this.domain.fullView == undefined) {
+            this.domain.fullView = true;
+        }
 
         this.tcLowerAuditGridContainer = this.enums.TC_LOWER_AUDIT_GRID_CONTAINER;
         this.tcLowerAuditGridGenericName = this.enums.TC_LOWER_AUDIT_GRID_GENERIC_NAME;
