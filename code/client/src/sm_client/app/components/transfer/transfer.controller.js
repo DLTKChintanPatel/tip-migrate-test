@@ -687,29 +687,35 @@ class TransferController extends ComponentController {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
                          //Process to Next state of CA Approval      
-                         this.processToWFL();  
+                         this.processToWFL(true);  
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     }
-                    window.localStorage.removeItem('moduleSn');
-                    window.localStorage.removeItem('caType');
-                    window.localStorage.removeItem('businessUnit');
-                    window.localStorage.removeItem('groupId');
-                    window.localStorage.removeItem('caWhoResp');
-                    window.localStorage.removeItem('approvalStatus');
-                    window.localStorage.removeItem('caApprPk');
-                    window.localStorage.removeItem('asmntOrder');
-                    window.localStorage.removeItem('revision');
-                    window.localStorage.removeItem('isInsert');
-                    window.localStorage.removeItem('groupId');
-                    window.localStorage.removeItem('moduleName');
+
+                    this.$timeout(() => {
+                        this.clearLocalStorage();
+                    }, 400);    
+
+                    // window.localStorage.removeItem('moduleSn');
+                    // window.localStorage.removeItem('caType');
+                    // window.localStorage.removeItem('businessUnit');
+                    // window.localStorage.removeItem('groupId');
+                    // window.localStorage.removeItem('caWhoResp');
+                    // window.localStorage.removeItem('approvalStatus');
+                    // window.localStorage.removeItem('caApprPk');
+                    // window.localStorage.removeItem('asmntOrder');
+                    // window.localStorage.removeItem('revision');
+                    // window.localStorage.removeItem('isInsert');
+                    // window.localStorage.removeItem('groupId');
+                    // window.localStorage.removeItem('moduleName');
                 }
             } );
     }
 
-    processToWFL () {
+    processToWFL (canAutoProcess) {
+        if(canAutoProcess) {
         let params = {
             "nextState":                  'WFL',
             "currentState":               'WA',
@@ -743,6 +749,7 @@ class TransferController extends ComponentController {
             }            
            
         } );
+      }
     }
 
     processToWCL () {
