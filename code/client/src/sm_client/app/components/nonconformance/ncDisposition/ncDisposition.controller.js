@@ -1,4 +1,4 @@
-// LINT_TAG F24BE1367AEBBADE64FE9E9B637C1BAF9CD0C121FA77BDE93DE08FAFDB41C816
+// LINT_TAG D078FB099BBC2BBF1A75EE886E2373090BF88AF3D372B385E3BD1855F46591B6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -110,11 +110,9 @@ class ncDispositionController extends NonconformanceController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -219,6 +217,7 @@ class ncDispositionController extends NonconformanceController {
             }
             this.ncLineItem = this.getNCLine( currentNumber );
         }
+        this.populateCodes();
     }
 
     loadData ( self ) {
@@ -1073,6 +1072,7 @@ class ncDispositionController extends NonconformanceController {
                 this.scope.highestLine = '';
                 this.scope.lineNumber = 0;
             }
+            this.populateCodes();
         }
         // this.formatDate();
         this.loadUILayout();
@@ -1419,6 +1419,7 @@ class ncDispositionController extends NonconformanceController {
         if (index < this.ncData.nclinesD.length) {
             this.scope.currentNumber = index;
             this.ncLineItem = this.getNCLine(index);
+            this.populateCodes();
 
             if (this.isRequired("causeCode", this.ncLineItem.causeCode, this.vari[0].CAUSE_CODE_REQUIRED)) {
                 this.checkModifyNclineD();
@@ -1517,6 +1518,7 @@ class ncDispositionController extends NonconformanceController {
         } else {
             this.scope.currentNumber = this.origIdx;
             this.ncLineItem = this.getNCLine(this.scope.currentNumber);
+            this.populateCodes();
             this.checkModifyNclineD();
             this.updateViews();
             this.getChildNc();
@@ -1705,6 +1707,7 @@ class ncDispositionController extends NonconformanceController {
                         if ((this.scope.currentNumber && this.scope.currentNumber != -1) || this.scope.currentNumber == 0) {
                             this.ncLineItem = this.getNCLine(this.scope.currentNumber);
                         }
+                        this.populateCodes();
                         this.domain.setNcData(this.ncData);
                         this.updateWithNcRecord(this.ncData.ncRecord);
                         if (!this.processClick) {
@@ -2863,6 +2866,7 @@ class ncDispositionController extends NonconformanceController {
             // No need to hit the server if we can't edit the data
             if ( this.isStatusViewOnly ) {
                 this.ncLineItem = this.getNCLine( index );
+                this.populateCodes();
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.checkModifyNclineD();
                 this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
@@ -2873,6 +2877,7 @@ class ncDispositionController extends NonconformanceController {
             } else {
                 this.saveData().then( () => {
                     this.ncLineItem = this.getNCLine( index );
+                    this.populateCodes();
                     this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                     this.checkModifyNclineD();
                     this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
@@ -3039,6 +3044,7 @@ class ncDispositionController extends NonconformanceController {
             };
 
         this.getAllocatedBasedOnLetter().then(() => {
+            this.populateCodes();
             this.setNcLineItemFieldsIncaseLost(causeCodeToFill, disposition, dispPn, dispPnSn, referenceDesignator, subtierSupplier);
             if (this.shouldLoadDefaultDispositionText()) {
                 this.handleDefaultDispositionDesc(this.ncType.dispositionDesc);
@@ -3134,6 +3140,7 @@ class ncDispositionController extends NonconformanceController {
             this.updateViews();
             this.saveData(false, false);
             this.enableDisableFields();
+            this.populateCodes();
             if (this.ncLineItem.lineNumber > 0) {
                 this.isPrefillComment = true;
             } else {
@@ -3149,6 +3156,7 @@ class ncDispositionController extends NonconformanceController {
         this.checkModifyNclineD();
         this.getChildNc();
         this.updateViews();
+        this.populateCodes();
     }
 
     checkModifyNclineD() {
@@ -4206,6 +4214,8 @@ class ncDispositionController extends NonconformanceController {
             "serialNumber": this.serialNumber
         });
 
+        this.populateCodes();
+
         this.ncData.ncline.push(jQuery.extend(true, {}, this.ncLineItem));
         this.letterHighest = this.ncLineItem.ncLetter;
         this.saveExistingNCData(this.ncData, false);
@@ -4921,6 +4931,7 @@ class ncDispositionController extends NonconformanceController {
             this.domain.isNcCreating = false;
             this.domain.isNcCreateInit = false;
             this.ncLineItem = this.ncData.nclinesD[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
+            this.populateCodes();
             if (this.ncRecord.ncsn) {
                 super.unlockNc(this.ncRecord.ncsn, true);
                 if (this.ncRecord) {
