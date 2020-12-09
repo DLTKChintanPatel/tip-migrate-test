@@ -1,4 +1,4 @@
-// LINT_TAG 9F96449ED84A600351CAAC7BBA6C4318756FA2AAFE960370AEEBA37B8CF45683
+// LINT_TAG 243D605F5620CADC8485796153D098A1AD89DAA00C86DF1C484263571C957984
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -105,6 +105,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.witnessAuthenticated = this.domain.witness && this.domain.witness.loginId ? true : false;
         this.canCreateConfig = true;
         this.printOneReportForEachSerial = false;
+        this.lowerLevelRowsSelected = false;
+        this.lowerLevelTransactMaterialRowsSelected = false;
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -361,10 +363,9 @@ class ShopFloorExecutionController extends ComponentController {
                 && this.$state.current.name.includes("app.shopfloorexecution")) {
                 let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
 
-                if (!this.domain.woNotificationSet[data.workOrder+data.businessUnit]) {
+                if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit]) {
+                    this.domain.woNotificationSet[data.workOrder + data.businessUnit] = true;
 
-                    this.domain.woNotificationSet[data.workOrder+data.businessUnit] = true;
-                    
                     message = message.replace('%wo%', data.workOrder);
                     message = message.replace('%loginid%', data.loginId);
                     message = message.replace('%fname%', data.firstName);
@@ -7547,6 +7548,7 @@ class ShopFloorExecutionController extends ComponentController {
             $log.info('onSelectionChanged', e);
             superOnRowScroll(e);
             if (e.selectedRowsData.length > 0) {
+                this.lowerLevelRowsSelected = true;
                 let selectedRows = e.component.getSelectedRowsData();
                 let partNumber = selectedRows[0].llPartNumber;
                 let differentRows = [];
@@ -7562,6 +7564,8 @@ class ShopFloorExecutionController extends ComponentController {
                     this.configurationComplete = row.isConfigComplete === 'T';
                 }
                 this.currentLowerRecord = row;
+            } else {
+                this.lowerLevelRowsSelected = false;
             }
         };
 
@@ -10218,6 +10222,7 @@ class ShopFloorExecutionController extends ComponentController {
             }
         };
         gridConfig.onSelectionChanged = (e) => {
+            self.lowerLevelTransactMaterialRowsSelected = e.selectedRowsData.length > 0;
             self.useLowerLevelTransactionMaterial(e.selectedRowsData[0]);
         };
         return gridConfig;
