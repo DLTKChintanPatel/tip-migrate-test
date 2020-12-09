@@ -794,10 +794,7 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('userChanged', true);
                                 window.localStorage.setItem('moduleName', 'NC');
                                 window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
-                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
-                                window.localStorage.setItem('siteCode', this.userData.restrictSupplierSite);
-                                window.localStorage.setItem('supplierNumber', this.userData.restrictSupplier);        
-                                window.localStorage.setItem('securityGroups', this.userData.securityGroups); 
+                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);                          
                                 
                                 window.open("../saml/login", '_blank');
                                 $('#newuserDetectMessage').modal('show');
@@ -1008,10 +1005,7 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('userChanged', true);
                                 window.localStorage.setItem('moduleName', 'NC');
                                 window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
-                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
-                                window.localStorage.setItem('siteCode', this.userData.restrictSupplierSite);
-                                window.localStorage.setItem('supplierNumber', this.userData.restrictSupplier);        
-                                window.localStorage.setItem('securityGroups', this.userData.securityGroups);
+                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);                         
                                 window.open("../saml/login", '_blank');
                                 $('#newuserDetectMessage').modal('show');
                             } else {
