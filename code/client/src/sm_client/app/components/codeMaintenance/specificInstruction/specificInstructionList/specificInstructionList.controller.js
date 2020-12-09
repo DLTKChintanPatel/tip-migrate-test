@@ -1,4 +1,4 @@
-// LINT_TAG 6DFD5E4FC138B7F9B31E2563B9CA4EE7CEDBAD9766C97F012AA56B6B992AFCBF
+// LINT_TAG 4955F7175D14B7842C16A92EA6FC5295CB670807976CE7F9F09B75D49C1D0AE8
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -351,7 +351,6 @@ class SpecificInstructionListController extends SpecificInstructionController {
     deleteSpecificInstruction () {
         this.specificInstructionRecord = angular.copy( this.domain.currentSelectedSpecificInstructionRecord );
         this.specificInstructionRecord.RStatus = "I";
-        this.domain.isDataModified = true;
         this.processToDeleteSpcificIns();
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CC826E68BB8208085181571263BF59288A437BFCD6670188F7624FA5043A800A
+// LINT_TAG 82635600869E0C2FA057F9619DF1D4D650581EF2C1831806C147E3A6C0135BE6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,6 +16,7 @@ class SmCurrentRatingController extends SupplierMasterController {
         this.smCurrentRatingService = smCurrentRatingService;
         this.domain = suppliermasterdomain;
         this.suppliermasterSelectedRow = this.domain.getSmRecord();
+        this.isFromSupplierCategoryUIConfig = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
             this.domain.clear();
@@ -567,8 +568,14 @@ class SmCurrentRatingController extends SupplierMasterController {
                 if (this.isFromSupplierCategoryUIConfig) {
                     this.setScreenViewOnly();
                     this.uiConfigSetup();
+                } else {
+                    let params1 = {
+                        "supplier":     this.domain.currentSupplierNumber,
+                        "siteCode":     this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
+                        "businessUnit": this.domain.supplierBusinessUnit
+                    };
+                    this.loadCustomElementsData(params1);
                 }
-                this.loadCustomElementsData(this.smRecord);
                 // this.updateViews();
             });
         });
@@ -750,14 +757,18 @@ class SmCurrentRatingController extends SupplierMasterController {
                     }
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.saveCustomElementsData(this.smRecord).then(() => {
+                    let params1 = {
+                        "supplier": this.domain.currentSupplierNumber,
+                        "siteCode": this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
+                    };
+                    this.saveCustomElementsData(params1).then(() => {
                         this.loadCurrentRatings();
                         this.domain.dataEdited = false;
-                        this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
-                        this.getSrSetupRecord(this.smRecord).then(data => {
-                            this.domain.setSrSetup(data);
-                            this.loadUILayout();
-                        });
+                        // this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
+                        // this.getSrSetupRecord(this.smRecord).then(data => {
+                        //     this.domain.setSrSetup(data);
+                        // this.loadUILayout();
+                        // });
                     });
                 }
             });

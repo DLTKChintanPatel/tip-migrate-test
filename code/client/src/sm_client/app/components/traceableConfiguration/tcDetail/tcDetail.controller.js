@@ -1,4 +1,4 @@
-// LINT_TAG B281D82C3366E154CFAE299D6DFED062FC5FA3D478D387DD87E7C7266877C4B5
+// LINT_TAG F855B32D3D47C015104686D9673479BA5C2649AE7D6C2594E37498F762237BD1
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2017,7 +2017,7 @@ class TcDetailController extends TraceableConfigurationController {
                         if (this.isAllowedToExecuteDeviceApproval()) {
                             let selectedUpperLevel;
                             if (!this.domain.upperLevelsToApprove) {
-                                selectedUpperLevel = this.domain.snUpperLevel;
+                                selectedUpperLevel = this.domain.tcSelectedRow;
                             } else {
                                 selectedUpperLevel = this.domain.upperLevelsToApprove[0];
                             }
@@ -2030,6 +2030,7 @@ class TcDetailController extends TraceableConfigurationController {
                                                     selectedUpperLevel.deviceApproved = "T";
                                                     this.domain.tcSelectedRow.deviceApproved = "T";
                                                     this.showWarningMessage("THE_TRACEABLE_CONFIGURATION_IS_APPROVED");
+                                                    // this.clickSave(this.domain.tcSelectedRow);
                                                 }
                                             });
                                     } else {
@@ -2052,17 +2053,18 @@ class TcDetailController extends TraceableConfigurationController {
 
     executeDeviceApprovalForUpperLevel(selectedUpperLevel) {
         let param = {
-            "loginId":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
-            "masterBusinessUnit": this.userData.masterBusinessUnit,
-            "orderNum":           selectedUpperLevel.workOrder,
-            "partNumber":         selectedUpperLevel.ulPartNumber,
-            "serialNumber":       selectedUpperLevel.ulSerialNumber,
-            "dateCode":           selectedUpperLevel.ulDateCode,
-            "heatCode":           selectedUpperLevel.ulHeatCode,
-            "lotCode":            selectedUpperLevel.ulLotCode,
-            "traceCode":          selectedUpperLevel.ulTraceCode,
-            "approved":           selectedUpperLevel.deviceApproved  != "T"
+            "loginId":             this.userData.loginId,
+            "businessUnit":        this.userData.businessUnit,
+            "masterBusinessUnit":  this.userData.masterBusinessUnit,
+            "orderNum":            selectedUpperLevel.workOrder,
+            "partNumber":          selectedUpperLevel.ulPartNumber,
+            "serialNumber":        selectedUpperLevel.ulSerialNumber,
+            "dateCode":            selectedUpperLevel.ulDateCode,
+            "heatCode":            selectedUpperLevel.ulHeatCode,
+            "lotCode":             selectedUpperLevel.ulLotCode,
+            "traceCode":           selectedUpperLevel.ulTraceCode,
+            "inventoryItemNumber": selectedUpperLevel.inventoryItemNumber,
+            "approved":            selectedUpperLevel.deviceApproved  != "T"
         };
         return this.dataService.getapproveDeviceApproval(param)
             .then(result => result.data)
@@ -2557,7 +2559,8 @@ class TcDetailController extends TraceableConfigurationController {
                                 "store":    self.tcLowerLevelList,
                                 "paginate": false
                             } );
-                            self.snUpperLevel = data.snUpperLevel;
+                            self.snUpperLevel = angular.merge(self.snUpperLevel, data.snUpperLevel);
+                            self.domain.tcSelectedRow = angular.merge(self.domain.tcSelectedRow, data.snUpperLevel);
                             if ( self.snUpperLevel.isConfigComplete == 'T' ) {
                                 self.userCanEditLower = false;
                                 self.configurationComplete = true;

@@ -1,4 +1,4 @@
-// LINT_TAG 84DFAB907876F298F4D46877D477A3B0CE66CF35BEACE9C518BF058C39791F40
+// LINT_TAG 1F85179C5DF331EB22A5466983B61C4AB1D2A6EC738F62834AF3D9548F52B16B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -75,6 +75,10 @@ class SpecificInstructionController extends ComponentController {
     isInMfgPlanSpecificInstruction() {
         let currentUrl = this.state.current.name;
         return !(currentUrl.includes('app.codemaintenance.specificinstruction'));
+    }
+
+    canCurrentSelectedRecordBeDeleted() {
+        return lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.specInstSn", null) != null && lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.RStatus", 'A') == 'A';
     }
 
     initStateForManufacturingPlan() {
@@ -281,7 +285,7 @@ class SpecificInstructionController extends ComponentController {
             state = "app.operationcode.operationcodequery";
         }
         this.$state.go( state,
-            { "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null),"accessType": this.domain.accessType });
+            { "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null), "accessType": this.domain.accessType });
     }
 
     showWarningMessage(msg, decision) {

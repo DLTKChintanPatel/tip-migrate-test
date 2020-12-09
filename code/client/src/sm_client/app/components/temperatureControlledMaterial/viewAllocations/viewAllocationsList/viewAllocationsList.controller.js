@@ -1,4 +1,4 @@
-// LINT_TAG B49C768BBC8D593F2F82D49523077119D5FC92900270A75029E35B12211589A8
+// LINT_TAG B210FF230EAE51F2CE2DCEBD56F7D8BFEAC3F62BC3A8843C3B2EF85CA90893E0
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -137,7 +137,8 @@ class ViewAllocationsListController extends ViewAllocationsController {
                         let val = arr[i];
                         if (crit.operationValue == "DAYREMAIN") {
                             let updatedDate = moment(this.currentDate);
-                            if (updatedDate.add(val, 'days').isSame(data.shelfLifeExpirationDate, 'day')) {
+                            let shelfLifeExpirationDate = this.frmtDateToDate(data.shelfLifeExpirationDate);
+                            if (updatedDate.add(val, 'days').isSame(shelfLifeExpirationDate, 'day')) {
                                 return true;
                             }
                         }
