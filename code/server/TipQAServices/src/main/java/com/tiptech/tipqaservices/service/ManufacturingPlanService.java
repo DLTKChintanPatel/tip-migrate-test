@@ -1,4 +1,4 @@
-// LINT_TAG 1CF3B2BE8D5C715D9EB6B944C34EFCB9394C457500FE9F91B0CA6501597DDDAF
+// LINT_TAG CB1FF1C2B64B879C491996A38794AB0C1AA453C7D0A19D8DFAE2DD297E7D3914
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1373,7 +1373,7 @@ public class ManufacturingPlanService {
             
         }
         
-        if(isNullorEmpty(errorMessage) && isNull(request.getPlanningApprovalType())) {
+        if(isNullorEmpty(errorMessage) && (request.getManufacturingPlan().getPlanNumber() == 0) && !request.isSetManufacturingPlanRequired()) {
             GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(manufacturingPlan.getPartNumber(), businessUnitList);
             
             if(itemMasterExt == null || isNullorEmpty(itemMasterExt.getManufacturingPlanRequired()) || itemMasterExt.getManufacturingPlanRequired().equals("F") || isNullorEmpty(itemMasterExt.getPlanningApprovalType())) {
