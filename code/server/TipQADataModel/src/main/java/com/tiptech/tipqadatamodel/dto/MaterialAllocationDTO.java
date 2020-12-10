@@ -1,7 +1,12 @@
-// LINT_TAG 5E7BA84FF5B91DEC2889DDBD98AF13A69A07064A3DA690A0F40F930A4AB8777B
+// LINT_TAG 816FFF31F3CA4D631A1F0DC2175F07E478A08C403396735DBCFC41A4B6E6A86D
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -26,8 +31,12 @@ public class MaterialAllocationDTO {
     private String inventoryStatus;
     private String lotCode;
     private String container;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date shelfLifeExpirationDate;
     private Long remainingRoomMinutes;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private Date lifeLimitExpDate;
     

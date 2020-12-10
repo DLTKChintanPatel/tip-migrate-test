@@ -1,4 +1,4 @@
-// LINT_TAG FDA61A2B3E26149D78832F6BDD618A09B7F91B7B4ABEE722DC15C05B18E6DC5A
+// LINT_TAG 8170D4A22503A524C5A28DE25656271D955C4BE90C54FCC254BAAD01927FCE96
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -69,6 +69,8 @@ public class TcmInventoryHist extends DomainBase {
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date manufactureDate;
     private String supplier;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private Long lifeLimitDays;
     @JsonSerialize(using= JsonDateDetailedSerializer.class)

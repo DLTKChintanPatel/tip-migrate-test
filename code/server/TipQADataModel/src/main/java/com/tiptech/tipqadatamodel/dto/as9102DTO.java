@@ -31,6 +31,7 @@ public class as9102DTO {
     private String name;
     private String workOrder;
     private String businessUnit;
+    private String receiverNum;
 
     public as9102DTO() {
     }
@@ -257,5 +258,12 @@ public class as9102DTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getReceiverNum() {
+        return receiverNum;
+    }
+    public void setReceiverNum(String receiverNum) {
+        this.receiverNum = receiverNum;
     }
 }
