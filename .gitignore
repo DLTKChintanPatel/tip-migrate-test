@@ -32,3 +32,6 @@ SQLViewUtilty/SQLViewUtiltyApplication/sqlviewutilty/
 **/.project
 **/.settings/
 **/.gitignore
+DbUpdater/DBUpdaterApplication/domainXmlFiles/
+DbUpdater/DBUpdaterApplication/dbupdater/
+DbUpdater/DBUpdaterApplication/sqlLog.text

@@ -468,7 +468,7 @@ public class MainMenuActionListeners implements ActionListener {
                                 continue;
                             }
                             
-                            if (properties.getColumnSize() > 0 && properties.getColumnSize() != sourceProperty.getColumnSize() &&
+                            if (properties.getColumnSize() != sourceProperty.getColumnSize() &&
                                     !sourceProperty.getColmunType().toLowerCase().contains("date") && 
                                     !sourceProperty.getColmunType().toLowerCase().contains("blob") &&
                                     !sourceProperty.getColmunType().toLowerCase().contains("clob") &&
