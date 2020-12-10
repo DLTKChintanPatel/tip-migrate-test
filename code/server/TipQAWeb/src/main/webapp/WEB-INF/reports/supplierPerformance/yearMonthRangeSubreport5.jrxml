@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="blendedRatingSubReport1" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="515" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5905061a-3af2-4abb-9a29-5ef4fd44db59">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
@@ -126,17 +126,23 @@
 			</textField>
 			<textField>
 				<reportElement x="199" y="-1" width="41" height="16" uuid="b030b140-b9e9-49d2-9a2e-f791ca65a0f0"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isItalic="true"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{piecesTotal}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="253" y="2" width="49" height="14" uuid="ff9f3ecb-971b-4239-a1b1-b09c858fb492"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isItalic="true"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{piecesEarly}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="309" y="-1" width="49" height="17" uuid="af5569a3-5d9f-4f43-949c-378c61e74b85"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isItalic="true"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{piecesLate}]]></textFieldExpression>
 			</textField>
 			<textField>
