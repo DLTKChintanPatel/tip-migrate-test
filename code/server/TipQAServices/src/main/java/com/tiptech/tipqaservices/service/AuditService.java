@@ -676,17 +676,17 @@ public class AuditService {
         if(amType.getVPercentage() != null && !isNullorEmpty(amType.getVHiRating()) && !isNullorEmpty(amType.getVLowRating()) && amType.getVPercentage() != null) {
             SrStatChange srStat = new SrStatChange(smRecord.getVNumber(), amRecord.getDateCompleted(), amRecord.getAuditPerformedBy(), amRecord.getBusinessUnit(), smRecord.getSiteCode());
             if(amRecord.getPcntPassed().compareTo(amType.getVPercentage()) == 0 || amRecord.getPcntPassed().compareTo(amType.getVPercentage()) == 1){
-                srStat.setNewStatus(amType.getVHiRating());
+                srStat.setSupplierStatus(amType.getVHiRating());
                 srStat.setCReason("Successful Audit Completion Audit #" + amRecord.getAmsn());
             } else {
-                srStat.setNewStatus(amType.getVLowRating());
+                srStat.setSupplierStatus(amType.getVLowRating());
                 srStat.setCReason("Unsuccessful Audit Completion Audit #" + amRecord.getAmsn());
             }
-            SrValidStatus validStatus = supplierStatusCodesDao.getSupplierStatusCode(srStat.getNewStatus(), srStat.getBusinessUnit());
+            SrValidStatus validStatus = supplierStatusCodesDao.getSupplierStatusCode(srStat.getSupplierStatus(), srStat.getBusinessUnit());
             if(isNull(validStatus)){
                 return;
             }
-            srStat.setSupplierStatus(validStatus.getSupplierStatus());
+            srStat.setNewStatus(validStatus.getStatusCode());
             supplierStatusCodesDao.createOrUpdateSupplierStatus(srStat);
 
             //child records
