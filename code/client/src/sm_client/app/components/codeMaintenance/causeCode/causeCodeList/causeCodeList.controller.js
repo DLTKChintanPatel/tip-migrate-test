@@ -1,4 +1,4 @@
-// LINT_TAG E0E779F7B6E606AF1DB91CD9872F08D4CC83DE8AA8F736AF899152D6CBB067C2
+// LINT_TAG D5C2419C23BDF615E7F9775E3165A5ACB906028479FC70F23DA9004C1F2958DA
 'use strict';
 import $log from 'hlog';
 import CauseCodeController from '../causeCode.controller';
@@ -155,15 +155,15 @@ class CauseCodeListController extends CauseCodeController {
                     return cellvalue;
                 },
             },
-            {
-                "alignment":          'center',
-                "dataField":          'appliesToSpr',
-                "caption":            lang.APPLIES_TO_SPR,
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.appliesToSpr == 'T' || data.appliesToSpr == true) ? true : false;
-                    return cellvalue;
-                },
-            },
+            // {
+            //     "alignment":          'center',
+            //     "dataField":          'appliesToSpr',
+            //     "caption":            lang.APPLIES_TO_SPR,
+            //     "calculateCellValue": function (data) {
+            //         let cellvalue = (data.appliesToSpr == 'T' || data.appliesToSpr == true) ? true : false;
+            //         return cellvalue;
+            //     },
+            // },
             {
                 "alignment":          'center',
                 "dataField":          'appliesToFracas',

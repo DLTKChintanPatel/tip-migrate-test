@@ -1,4 +1,4 @@
-// LINT_TAG 790CC4E25880E3ECE529A6EC5C2BFD2EC7965242F6B89382E60D6DFC7DDD51A6
+// LINT_TAG E9C459A975AD0483637224D8BCBA6C4025945A0AB8C3FD37A397E39068267DC0
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -154,7 +154,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         if (this.domain.workInstructions.queryType == 'routing' || !this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk) {
             this.createSpecInstruction();
         } else {
-            this.loadElements();
+            this.loadElement();
         }
     }
 
@@ -193,7 +193,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         this.navToSpecificInstructions();
     }
 
-    loadElements () {
+    loadElement () {
         let params = {
             "moduleFk":   this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
             "moduleRev":  this.domain.workInstructions.specificInstructionsHeader.specInstRev,
@@ -359,6 +359,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     this.domain.workInstructions.recordEdited = false;
                     this.domain.workInstructions.textEdited = false;
                     //this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+                    if (this.domain.workInstructions) {
+                        this.saveOperationStepForChangeEvent();
+                    }
                 }
             });
     }
@@ -478,6 +481,50 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             this.listState = "app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist";
             this.detailsState = "app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionsdata";
         }
+    }
+
+    saveOperationStepForChangeEvent() {
+        this.updatedOpSteps = [];
+        this.domain.workInstructions.selectedOperationStep.changeEventNum = this.domain.workInstructions.selectedWo.changeEventNum;
+        this.updatedOpSteps.push(this.domain.workInstructions.selectedOperationStep);
+        let params = {
+            "businessUnit":         this.userData.businessUnit,
+            "isNew":                false,
+            "workOrderRecord":      this.convertDatesForServer(angular.copy(this.domain.workInstructions.selectedWo)),
+            "woOperationStepsList": this.updatedOpSteps,
+            "skipSpecificRouting":  true,
+        };
+        this.dataService.saveOrUpdateWorkOrderData(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.workInstructions.opListGridData = data.data.woOperationStepsList;
+                }
+            });
+    }
+
+    convertDatesForServer(elem) {
+        let newElem = angular.copy(elem);
+        if (newElem.adddate) {
+            newElem.adddate = this.dateToFrmtDate(newElem.adddate);
+        }
+        if (newElem.jobdate) {
+            newElem.jobdate = this.dateToFrmtDate(newElem.jobdate);
+        }
+        if (newElem.schCompleteDate) {
+            newElem.schCompleteDate = this.dateToFrmtDate(newElem.schCompleteDate);
+        }
+        if (newElem.configEffDate) {
+            newElem.configEffDate = this.dateToFrmtDate(newElem.configEffDate);
+        }
+        if (newElem.dateModifiedRouting) {
+            newElem.dateModifiedRouting = this.dateToFrmtDate(newElem.dateModifiedRouting);
+        }
+        if (newElem.hostLastImportDate) {
+            newElem.hostLastImportDate = this.dateToFrmtDate(newElem.hostLastImportDate);
+        }
+        return newElem;
     }
 }
 

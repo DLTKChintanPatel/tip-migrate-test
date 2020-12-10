@@ -1,4 +1,4 @@
-// LINT_TAG A5FA0677C11CAEDEACF662EAD61EEBF61316308A21FD93E4EF6F7B4CDB5EE08
+// LINT_TAG DD349449A0D42FA9F69B926D74B9C6F51CC7DE77517C0DA67218670E6820162
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -170,11 +170,11 @@ class CAHumanFactoryCategoryController extends ComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.originalGridData && this.domain.originalGridData.length && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.originalGridData && this.domain.originalGridData.length && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 }
 

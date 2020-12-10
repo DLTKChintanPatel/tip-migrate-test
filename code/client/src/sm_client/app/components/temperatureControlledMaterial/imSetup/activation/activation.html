@@ -7,6 +7,34 @@
 			<input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRecord.autoGenLabel" ng-focus="vm.helpModalListener(vm.vari[0].AUTO_GENERATE_LABEL_FILE_WHEN_PERFORMING_A_TRANSACTION, 'Auto_Generate_Label_File_When_Performing_A_Transaction')" ng-disabled="vm.isFieldReadOnly()" >
 		</div>
 	</div>
+	<div class="row">
+        <div class="col-sm-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].DFLT_STOCK_ROOM_ASSET_TYPE_STORAGE_LOC_FILTER}}</legend>
+                <div class="row">
+					<div class="col-md-6 col-sm-12">
+						<div class="equal-margin has-feedback form-group">
+							<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
+							<input id = "stockRoomTcm" ng-disabled="vm.isFieldReadOnly()" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.stockRoom" capitalize="true" maxlength = "2"
+							name="none" autocomplete="off">
+							<span ng-click="vm.openStockRoomFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-6 col-sm-12">
+						<div class="equal-margin has-feedback form-group">
+							<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
+							<input id = "gtypeTcm" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.gtype" capitalize="true" name="none" autocomplete="off" maxlength="4"
+							ng-disabled="vm.isFieldReadOnly()">
+							<span ng-click="vm.openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+						</div>
+					</div>
+				</div>
+            </fieldset>
+        </div>
+    </div>
 </div>
-
+<tiptooltypefindform pagescope="vm" lang="vm.vari[0]"></tiptooltypefindform>
+<tipstockroomfindform lang="vm.vari[0]" pagescope="vm"></tipstockroomfindform>
 <tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>

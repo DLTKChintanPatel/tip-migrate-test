@@ -1,4 +1,4 @@
-// LINT_TAG 43CFD6376AA731445AEBD11B663E120992ABA72DBD77A3B567AAD9E74EF732FE
+// LINT_TAG E26CD749C8FA2C506EA68E12A1D5B46CD038C4608EEAC3BD0A9C972303348DA1
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -154,7 +154,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 //     console.log('Key is released:', e.keyCode);
                 // },
                 "onChange": function(contents, $editable) {
-                    if (self.canEditOrDeleteSpecificInstruction() && self.domain.workInstructions.recordEdited == false) {
+                    if (self.domain.workInstructions.recordEdited == false && self.canEditOrDeleteSpecificInstruction()) {
                         self.updateSpecificInstructionText();
                         $('#summernote').summernote('insertText', '');
                     }
@@ -202,12 +202,12 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
         this.specificAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0;
         //set custom data
-        if (this.domain.workInstructions.specificInstructionsHeaderText && this.domain.workInstructions.specificInstructionsHeaderText != null) {
+        if ((this.domain.workInstructions.specificInstructionsHeaderText && this.domain.workInstructions.specificInstructionsHeaderText != null) || this.domain.workInstructions.recordEdited) {
             if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
                 this.loadElements();
                 let self = this;
                 setTimeout(() => {
-                    if (!this.checkEditOrDeleteSpecificInstruction(self) || this.domain.workInstructions.header.approvalStatus === 'NEW') {
+                    if (!this.checkEditOrDeleteSpecificInstruction(self)) {
                         $('.note-editable').attr('contenteditable', false);
                         $('#summernote').summernote('disable');
                     } else {
@@ -217,15 +217,18 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     this.domain.workInstructions.recordEdited = false;
                 }, 500);
             } else {
-                this.customDataCaptureView = this.domain.customDataCaptureView ? angular.copy(this.domain.customDataCaptureView) : [];
+                this.setCustomDataCaptureView();
                 setTimeout(() => {
-                    this.assignUILayoutDataSources(this.customDataCaptureView);
-                    this.buildCustomDataElements();
                     $('.note-editable').attr('contenteditable', true);
                     $('#summernote').summernote('enable');
-                    this.updateSpecificInstructionText();
-                }, 50);
+                    $('#summernote').summernote('insertText', '');
+                }, 500);
             }
+        } else {
+            setTimeout(() => {
+                $('.note-editable').attr('contenteditable', false);
+                $('#summernote').summernote('disable');
+            }, 500);
         }
     }
 
@@ -337,6 +340,17 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                             element.updateElement = true;
                             element.isRequired = element.isRequired == 'T' ? true : false;
                             element.id = element.elementId;
+                            //Convert String to JSON object
+                            if (element.attributes && element.elementType != 'timeLapseEvent') {
+                                let lData = JSON.parse(element.attributes);
+                                lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+                                lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                                lData.numMaxValue = null;
+                                lData.numMinValue = null;
+                                for (let key in lData) {
+                                    element[key] = lData[key];
+                                }
+                            }
                         });
                         for (var i = 0; i < data.elements.length; i++) {
                             if (data.elements[i].elementType === 'timeLapseEvent') {
@@ -345,6 +359,13 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                             if (data.elements[i].elementType == "recordAsset") {
                                 this.processRecordAssetGroupInfo(data.elements[i]);
                                 this.prepareSubElementsForRecordAsset(data.elements[i]);
+                            }
+                            if (data.elements[i].elementType === 'customDataCalculation') {
+                                if (data.elements[i].customGrid) {
+                                    this.customDataCalcGridData[data.elements[i].elementId] = data.elements[i].customGrid;
+                                } else {
+                                    this.customDataCalcGridData[data.elements[i].elementId] = [];
+                                }
                             }
                         }
                         data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
@@ -372,6 +393,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 }
                 let element = document.getElementById(fillElements[n].id);
+                element.innerHTML = "";
                 element = angular.element(element);
                 element.append(html);
                 html = self.$compile(html)(self.$scope);
@@ -398,12 +420,6 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     <div class = "col-md-3">
                         <input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="element.isRequired" />
 		                <label>{{vm.vari[0].REQUIRED}}</label>
-                    </div>
-                    <div class = "col-mid-3">
-                        <button class="btn" title="New" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                     </div>
                     <div class='col-xs-12' >
                         <tipgrid
@@ -1230,7 +1246,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': 'true'
+            'editing.allowUpdating': 'false'
         };
 
         gridConfig['filterRow'] = {
@@ -1582,6 +1598,54 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             this.domain.recordAssetGroupsGridData[actualIndex].assetValue = value;
             datagrid.selectRowsByIndexes(this.selectedRecordAssetRowIndex);
         }
+    }
+
+    setCustomDataCaptureView() {
+        if (this.domain.customDataCaptureView) {
+            let tempData = angular.copy(this.domain.customDataCaptureView);
+            tempData.forEach(element => {
+                element.embeddedHtml = true;
+                element.isVisible = true;
+                element.isReadOnly = true;
+                element.updateElement = true;
+                element.isRequired = element.isRequired == 'T' ? true : false;
+                element.id = element.elementId;
+                //Convert String to JSON object
+                if (element.attributes && element.elementType != 'timeLapseEvent') {
+                    let lData = JSON.parse(element.attributes);
+                    lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+                    lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                    lData.numMaxValue = null;
+                    lData.numMinValue = null;
+                    for (let key in lData) {
+                        element[key] = lData[key];
+                    }
+                }
+            });
+            for (var i = 0; i < tempData.length; i++) {
+                if (tempData[i].elementType === 'timeLapseEvent') {
+                    this.prepareTimeLapseEvent(tempData[i], false, i);
+                }
+                if (tempData[i].elementType == "recordAsset") {
+                    this.processRecordAssetGroupInfo(tempData[i]);
+                    this.prepareSubElementsForRecordAsset(tempData[i]);
+                }
+                if (tempData[i].elementType === 'customDataCalculation') {
+                    if (tempData[i].customGrid) {
+                        this.customDataCalcGridData[tempData[i].elementId] = tempData[i].customGrid;
+                    } else {
+                        this.customDataCalcGridData[tempData[i].elementId] = [];
+                    }
+                }
+            }
+            tempData.forEach(item => this.setAssetRecordTypeElementLabel(item));
+            this.customDataCaptureView = tempData;
+        } else {
+            this.customDataCaptureView = [];
+        }
+        this.assignUILayoutDataSources(this.customDataCaptureView);
+        this.buildCustomDataElements();
+        //this.customDataCaptureView = this.domain.customDataCaptureView ? angular.copy(this.domain.customDataCaptureView) : [];
     }
 }
 

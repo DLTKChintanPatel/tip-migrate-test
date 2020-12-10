@@ -1,4 +1,4 @@
-// LINT_TAG 445B558BC0A42205529F8CDF5002CC780E2B20097A3A8659609B943AEF4CD64B
+// LINT_TAG A7E0AA9DEB13678D0B6B05163452DE6DF71037D59F4CD7F5E7B3F3F7E9496B7D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2237,10 +2237,13 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     drilldownAssignedTo() {
-        this.domain.findFormLoaded.tipinfodrilldownform = true;
-        this.timeout(() => {
-            this.viewInfoDrilldown(this.chWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-        }, 0);
+        $log.info("drilldownAssignedTo: ", this.chWhoResp);
+        if (this.chWhoResp) {
+            this.domain.findFormLoaded.tipinfodrilldownform = true;
+            this.timeout(() => {
+                this.viewInfoDrilldown(this.chWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            }, 0);
+        }
     }
 
     drilldownRevisedBy() {
@@ -2335,9 +2338,6 @@ class ComplaintHandlingController extends ComponentController {
         }
 
         if (this.isFromChUIConfig) {
-            if (this.name == "chIdentification") {
-                elementToView.canFlowOver = elementToView.canFlowOver;
-            }
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateChType(this);
@@ -2918,21 +2918,21 @@ class ComplaintHandlingController extends ComponentController {
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
         Promise.all(promiseList).then(function () {
             let params = {
-                "parentRecord":      chRecord,     //Object from where you want to copy data to NC identification
-                "parentLines":       chEvaluations,       //Object(s) from where you want to copy data to NC Discrepancy
-                "propertyMap":       propertyMap,      //Map which map properties of two module
-                "currentModule":     'CH',           //Module in which you are currently in
-                "letterFieldName":   'chLetter',    //Filled name of letter eg: ncLetter, chLetter
-                "allowLetterSelect": self.chRecord.chSerials == "T",     //If you want to create CA using multiple letter then true, else false
-                "defaultLine":       currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
-                "serialList":        self.serialToCreateNc,
-                "ncDataField":       'ncsn',       //ncsn or ncnumber in defaultLine/serialList
-                "isSerialized":      self.chRecord.chSerials == "T",
-                "moduleFk":          self.domain.chData.chTypeObject.chTypeKey,
-                "moduleRev":         self.domain.chData.chTypeObject.typeRev,
-                "moduleName":        "CH",
-                "moduleSn":          self.domain.chData.chRecord.chsn,
-                "screenNameforCustomData":        "chIdentification"
+                "parentRecord":            chRecord,     //Object from where you want to copy data to NC identification
+                "parentLines":             chEvaluations,       //Object(s) from where you want to copy data to NC Discrepancy
+                "propertyMap":             propertyMap,      //Map which map properties of two module
+                "currentModule":           'CH',           //Module in which you are currently in
+                "letterFieldName":         'chLetter',    //Filled name of letter eg: ncLetter, chLetter
+                "allowLetterSelect":       self.chRecord.chSerials == "T",     //If you want to create CA using multiple letter then true, else false
+                "defaultLine":             currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
+                "serialList":              self.serialToCreateNc,
+                "ncDataField":             'ncsn',       //ncsn or ncnumber in defaultLine/serialList
+                "isSerialized":            self.chRecord.chSerials == "T",
+                "moduleFk":                self.domain.chData.chTypeObject.chTypeKey,
+                "moduleRev":               self.domain.chData.chTypeObject.typeRev,
+                "moduleName":              "CH",
+                "moduleSn":                self.domain.chData.chRecord.chsn,
+                "screenNameforCustomData": "chIdentification"
             };
             self.domain.findFormLoaded.tiplinkednccreationprompt = true;
 

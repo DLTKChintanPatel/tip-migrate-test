@@ -1,4 +1,4 @@
-// LINT_TAG ED4F43C0EEED49432241030391B2995ACA827DC2E1C81D5C1830A8D503062D9A
+// LINT_TAG C232863011C710942E4B35CD1A8972AEED6E415CE5B3F59E7BF0C9F36548F1CC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -59,8 +59,12 @@ class ncClosureController extends NonconformanceController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if ( doLogout ) {
-                this.logout( true );
+            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
+            {
+                this.samlUserLogout();
+            }
+            else if (doLogout) {
+                this.logout(true);
             } else {
                 this.springlogout();
             }
@@ -293,7 +297,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     drilldownRevisedBy() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);

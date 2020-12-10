@@ -103,6 +103,10 @@ let appModule = angular.module( 'app', [
                                 window.localStorage.removeItem('chgPwNextLogin');
                                 window.localStorage.removeItem('loginIdToChangePassword');
                                 window.localStorage.removeItem('loginIdModify');
+                                window.localStorage.removeItem('ncNumber');
+                                window.localStorage.removeItem('siteCode');
+                                window.localStorage.removeItem('supplierNumber');        
+                                window.localStorage.removeItem('securityGroups');  
                             }
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );

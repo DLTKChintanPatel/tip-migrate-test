@@ -1,4 +1,4 @@
-// LINT_TAG 40C0DAFED310539EA38FB141D521FF8BFF55E48C0CC530E150E0F7A56D8A0801
+// LINT_TAG FEB5D62B443D2606BAF808F55F17E88FDCFC603D8A16C28722DD4B0B55D53E7F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -171,10 +171,16 @@ class IpInspectIdentController extends IpInspectController {
     getData () {
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
             var self = this;
-            this.getInspectionData().then( data => {
-                $log.info( "getData: ", data );
-                self.loadUILayout( self );
-            } );
+            // if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk) {
+            //     self.loadUILayout(self);
+            // } else {
+            this.getInspectionData().then(data => {
+                $log.info("getData: ", data);
+                this.checkNcWorkFlowValidation().then(() => {
+                    self.loadUILayout(self);
+                });
+            });
+            // }
         } else {
             this.domain.inspectDetails = {};
             this.domain.inspectDetails.ipRec = {};
@@ -365,7 +371,7 @@ class IpInspectIdentController extends IpInspectController {
                 "displayLabelID": "INSPECTION_SEQUENCE_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "isRequired":     true,
+                "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.inspectDetails.ipRec",
                 "bindValue":      "ipsn",
@@ -1247,7 +1253,8 @@ class IpInspectIdentController extends IpInspectController {
             }
 
             //
-            if ( self.domain.IPAccess !== 'E' || !self.domain.inspectDetails.ipRec || self.domain.inspectDetails.ipRec.inspStatus === 'W' || (self.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') ) {
+            if ( self.domain.IPAccess !== 'E' || !self.domain.inspectDetails.ipRec || self.domain.inspectDetails.ipRec.inspStatus === 'W' || (self.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T')
+                    || this.domain.ncHoldStatusWorkflow) {
                 self.setScreenViewOnly();
             }
         }
@@ -2050,9 +2057,6 @@ class IpInspectIdentController extends IpInspectController {
         }
 
         if (this.isFromAmUIConfig) {
-            if (this.name == "ipInspectIdent") {
-                elementToView.canFlowOver = elementToView.canFlowOver;
-            }
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateAmType(this);

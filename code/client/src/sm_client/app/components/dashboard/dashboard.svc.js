@@ -1,4 +1,4 @@
-// LINT_TAG EDE7C8670479749560C92A66DD7E53D4EF407732269F1C09898F5F48B0C0AC61
+// LINT_TAG 480EC7F445856576720DFCFAF74A5C6870E96D984CE57970C7B7F1F9D48B326D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -832,7 +832,7 @@ class DashboardService {
                                             "criteriaValue":  [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    425,
+                                            "columnValue":    508,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -1923,10 +1923,10 @@ class DashboardService {
                     container[0].innerText = options.data.value;
                     if ((options.data.alertLow != null && options.data.value < options.data.alertLow)
                         || (options.data.alertHigh != null && options.data.value > options.data.alertHigh)) {
-                        container.css('background-color', 'red');
+                        container.addClass('tip-red-background');
                     } else if ((options.data.alarmLow != null && options.data.value < options.data.alarmLow)
                     || (options.data.alarmHigh != null && options.data.value > options.data.alarmHigh))  {
-                        container.css('background-color', 'yellow');
+                        container.addClass('tip-yellow-background');
                     }
                 }
             },

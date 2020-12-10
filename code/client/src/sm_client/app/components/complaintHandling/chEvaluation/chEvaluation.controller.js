@@ -1,4 +1,4 @@
-// LINT_TAG F58A4F5E6B49A2EB70F4869C552662BEC3EBA04A609E929FE872F62617A28F70
+// LINT_TAG 3B201016646FBE88DD85891AA91B5916A40917F2BF5CB2E8AE9D9D37180ECEED
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1063,7 +1063,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                             let casn = this.chEvaluation.casn;
                             let chProductComplaint = this.getChProductComplaint(this.scope.currentNumber);
                             chProductComplaint.product.casn = casn;
-
+                            self.chData.chEvaluation = data.chEvaluation;
                             self.chEvaluation = self.getChEvaluation( self.scope.currentNumber );
                             self.chEvaluation.casn = casn;
                             self.resetMemoTextFlags();

@@ -1,4 +1,4 @@
-// LINT_TAG 18F7BFC7027132BA7D4E0E85F1ECFC873E6ADAA4081263DB5A6F69D705CF99C1
+// LINT_TAG BF50701791EC461921EFE9C47A1C5FE756D0DBB6B1DC00906EE05E3403538A65
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -925,6 +925,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             // if (element.elementType === 'timeLapseEvent') {
                             //     this.prepareTimeLapseEvent(element, false, index);
                             // }
+                            //Convert String to JSON object
+                            if (element.attributes && element.elementType != 'timeLapseEvent') {
+                                let lData = JSON.parse(element.attributes);
+                                lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+                                lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                                lData.numMaxValue = null;
+                                lData.numMinValue = null;
+                                for (let key in lData) {
+                                    element[key] = lData[key];
+                                }
+                            }
                         });
                         for (var i = 0; i < data.elements.length; i++) {
                             if (data.elements[i].elementType === 'timeLapseEvent') {
@@ -933,6 +944,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             if (data.elements[i].elementType == "recordAsset") {
                                 this.processRecordAssetGroupInfo(data.elements[i]);
                                 this.prepareSubElementsForRecordAsset(data.elements[i]);
+                            }
+                            if (data.elements[i].elementType === 'customDataCalculation') {
+                                if (data.elements[i].customGrid) {
+                                    this.customDataCalcGridData[data.elements[i].elementId] = data.elements[i].customGrid;
+                                } else {
+                                    this.customDataCalcGridData[data.elements[i].elementId] = [];
+                                }
                             }
                         }
                         data.elements.forEach(item => {
@@ -1255,12 +1273,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         <input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="element.isRequired" />
 		                <label>{{vm.vari[0].REQUIRED}}</label>
                     </div>
-                    <div class = "col-mid-3">
-                        <button class="btn" title="New" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                    </div>
                     <div class='col-xs-12' >
                         <tipgrid
                             gridcontainer="vm.customDataCalcGridContainer"
@@ -1326,7 +1338,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': 'true'
+            'editing.allowUpdating': 'false'
         };
 
         gridConfig['filterRow'] = {

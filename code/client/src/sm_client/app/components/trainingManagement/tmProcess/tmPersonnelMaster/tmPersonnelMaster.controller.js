@@ -1,4 +1,4 @@
-// LINT_TAG C2E20D8D5CC3DE97A114ED8469B8FE40BF736F16AE4F165C5C7018C9776E6B4C
+// LINT_TAG F95E7F7813F643787A2D2224836C70341774AF56724B775A411FF803D28F34B
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -433,7 +433,7 @@ class TmPersonnelMasterController extends ComponentController {
             this.domain.accessType == 'E' &&
             ((this.domain.currentSelectedRecord &&
             this.domain.currentSelectedRecord.rstatus == 'A' &&
-            this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) ||
+            (this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit || this.domain.currentSelectedRecord.businessUnit == null)) ||
             (this.domain.newRecord))) {
             isReadOnly = false;
         }

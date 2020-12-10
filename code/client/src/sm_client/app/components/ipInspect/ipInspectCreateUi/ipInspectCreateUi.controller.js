@@ -1,4 +1,4 @@
-// LINT_TAG 159AB72A24DEDDD8C6E09896331BFE48C0C567588C2B9C5ACA9E61DBF4E0C1D8
+// LINT_TAG 5EDB093A9191017FB5E0AC68C00E69FB7A2CFCAE56113285FB472CE75F51B6B3
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -49,8 +49,22 @@ class IpInspectCreateUiController extends IpInspectController {
             "connectWith": '#ipInspectCreateParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "stop":        () => {
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "stop": () => {
                 self.updateIpType(self);
+            },
+            "update": function ( e, ui ) {
+                if ( !ui.item.sortable.received &&
+                    ui.item.sortable.source[0] !== ui.item.sortable.droptarget[0] &&
+                    ui.item.sortable.model.isRequired ) {
+                    ui.item.sortable.cancel();
+                }
+                if (this.receiving) {
+                    self.updateIpType(self);
+                    this.receiving = false;
+                }
             }
         };
         this.sortableOptionsCriticalView = {
@@ -480,7 +494,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "displayLabelID": "INSPECTION_SEQUENCE_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "isRequired":     true,
+                "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.inspectDetails.ipRec",
                 "bindValue":      "ipsn",

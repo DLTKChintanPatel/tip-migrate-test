@@ -1,4 +1,4 @@
-// LINT_TAG 5F659C11C5A15D22244AD48753B21E961D0D38DE3DEB5A068181419B2E92C262
+// LINT_TAG C01E6C950E3C949D00514F5D2C2079AE2CEF9026184695086A4543283AF15ACF
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -69,36 +69,7 @@ class inventoryController extends InventoryMasterController {
         }
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
-            this.setAttachmentConfig();
-            self.poNumChanged = false;
-            self.partNumberOnly = false;
-            if (this.domain.newRecord && !this.domain.copyRecordWIP) {
-                self.record = {};
-                self.record.containerOpened = 'F';
-                self.memoText = '';
-                self.memoEdited = false;
-                self.record.poReleaseNum = "";
-                self.record.receivedBy = this.userData.loginId;
-                self.record.requalificationPerformed = 0;
-                self.record.lifeLimitDays = 0;
-                self.record.revision = 1;
-                self.record.revisedBy = this.userData.loginId;
-                self.record.inventoryStatus = this.domain.defaultForNewStatus;
-                self.inventoryMasterAttachSettings.attachmentGrp = 0;
-                self.record.dateRevised = null;
-                self.record.dateOfInventory = new Date();
-            } else if (self.domain.newRecord && self.domain.copyRecordWIP) {
-                self.generateCopyRecord();
-            } else {
-                self.record = angular.copy(this.domain.currentSelectedIM);
-                self.formatForUi(self.record);
-                self.getMemoText();
-                if (self.inventoryMasterAttachSettings) {
-                    self.inventoryMasterAttachSettings.attachmentGrp = self.record.attachmentGrp;
-                }
-                self.loadSideData();
-                self.updateQRImage(this.domain.currentSelectedIM);
-            }
+            this.handleInventoryRecordChange(event);
         });
 
         $scope.$on('$stateChangeStart', function (event) {
@@ -126,6 +97,45 @@ class inventoryController extends InventoryMasterController {
         this.getPartNumberInfo();
         if (this.record) {
             this.getSupplierName(this.record.supplier);
+        }
+    }
+
+    handleInventoryRecordChange(event) {
+        this.setAttachmentConfig();
+        this.poNumChanged = false;
+        this.partNumberOnly = false;
+        if (this.domain.newRecord && !this.domain.copyRecordWIP) {
+            this.record = {};
+            this.record.containerOpened = 'F';
+            this.memoText = '';
+            this.memoEdited = false;
+            this.record.poReleaseNum = "";
+            this.record.receivedBy = this.userData.loginId;
+            this.record.requalificationPerformed = 0;
+            this.record.lifeLimitDays = 0;
+            this.record.revision = 1;
+            this.record.revisedBy = this.userData.loginId;
+            this.record.inventoryStatus = this.domain.defaultForNewStatus;
+            this.inventoryMasterAttachSettings.attachmentGrp = 0;
+            this.record.dateRevised = null;
+            this.record.dateOfInventory = new Date();
+        } else if (this.domain.newRecord && this.domain.copyRecordWIP) {
+            this.generateCopyRecord().then(()=>{
+                if (this.domain.numberOfCopies > 1) {
+                    this.getNextContainerVal().then(()=>{
+                        this.saveData();
+                    });
+                }
+            });
+        } else {
+            this.record = angular.copy(this.domain.currentSelectedIM);
+            this.formatForUi(this.record);
+            this.getMemoText();
+            if (this.inventoryMasterAttachSettings) {
+                this.inventoryMasterAttachSettings.attachmentGrp = this.record.attachmentGrp;
+            }
+            this.loadSideData();
+            this.updateQRImage(this.domain.currentSelectedIM);
         }
     }
 
@@ -343,7 +353,7 @@ class inventoryController extends InventoryMasterController {
         let params = {
             "lotCode": this.record.lotCode
         };
-        this.dataService.getMaxContainerVal(params)
+        return this.dataService.getMaxContainerVal(params)
             .then(data => {
                 this.record.container = '' + (parseInt(data.data.maxContainerValue) + 1);
             })
@@ -395,8 +405,8 @@ class inventoryController extends InventoryMasterController {
 
         let params = {
             "inventory": {
-                "inventoryItemNumber": this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber,
                 ...this.record,
+                "inventoryItemNumber": this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber,
                 "rStatus":             this.domain.newRecord ? 'A' : this.record.rStatus,
             },
             "businessUnit":       this.userData.businessUnit,
@@ -404,9 +414,9 @@ class inventoryController extends InventoryMasterController {
             "commentText":        this.removeHeadAndBodyTagsFromHTML(this.memoText),
             "isNew":              this.domain.newRecord,
             "validationSuppress": validationSuppress ? true : false,
-            "acceptedWarn":       acceptedWarn ? true : false
+            "acceptedWarn":       acceptedWarn ? true : false,
+            "numberOfCopies":     this.domain.numberOfCopies
         };
-        params.inventory.inventoryItemNumber =  this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber;
 
         self.formateBeforeSaving(params);
 
@@ -416,12 +426,14 @@ class inventoryController extends InventoryMasterController {
                     self.dataService.saveOrUpdateInventory(params).then(data => {
                         if (data.data.message === 'DUPLICATE_INVENTORY') {
                             self.messageDialogBoxService.show("DUPLICATE_INVENTORY_EXISTS", self.enums.MESSAGE_DIALOG_BOX.OK);
+                            self.clearRecordMultipleCopyChanges();
                             angular.element('#containerInput').focus();
                         } else if (data.data.message === "THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED") {
                             let userInfo = data.data.riLockedBy + (data.data.fname ? ", " + data.data.fname + " " + data.data.lname : "");
                             let warningMessage = self.vari[0].THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED.replace("%1%", userInfo);
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                                    self.clearRecordMultipleCopyChanges();
                                     $('#receiverNumberFld').focus();
                                 }, 300);
                             });
@@ -430,44 +442,28 @@ class inventoryController extends InventoryMasterController {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.saveData(true, true);
                                 } else {
+                                    self.clearRecordMultipleCopyChanges();
                                     angular.element('#manufactureDate').focus();
                                 }
                             });
                         } else if (data.data.message === "RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT") {
                             self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                            self.clearRecordMultipleCopyChanges();
                         } else if (data.data.messageType == 'ERROR' && data.data.message !== null) {
                             self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                            self.clearRecordMultipleCopyChanges();
                             angular.element('#containerInput').focus();
                         } else if (data.data.inventory) {
-                            data.data.inventory = Object.assign(self.record, data.data.inventory);
-                            self.domain.currentSelectedIM = data.data.inventory;
-                            let index = self.domain.currentInventoryMasterListGridResults.findIndex(item => item.inventoryItemNumber == self.domain.currentSelectedIM.inventoryItemNumber);
+                            self.handleLastSavedInventory(self, data.data);
+                        } else if (data.data.inventoryList && data.data.inventoryList.length > 1) {
+                            self.inventoryList = angular.copy(data.data.inventoryList);
                             if (self.domain.addCol.showLine.val) {
-                                if (index != -1) {
-                                    self.domain.currentInventoryMasterListGridResults[index] = self.domain.currentSelectedIM;
-                                } else {
-                                    self.domain.currentInventoryMasterListGridResults.push(self.domain.currentSelectedIM);
-                                }
-
-                                index = self.domain.inventoryMasterListGridData.findIndex(item => item.inventoryItemNumber == self.domain.currentSelectedIM.inventoryItemNumber);
-                                if (index != -1) {
-                                    self.domain.inventoryMasterListGridData[index] = self.domain.currentSelectedIM;
-                                } else {
-                                    self.domain.inventoryMasterListGridData.push(self.domain.currentSelectedIM);
-                                }
+                                self.domain.currentInventoryMasterListGridResults.push(...self.inventoryList);
+                                self.domain.inventoryMasterListGridData.push(...self.inventoryList);
                             }
-                            self.clearFlags();
-                            this.domain.allInventoryStatusList.forEach(row => {
-                                if (row.title == self.domain.currentSelectedIM.inventoryStatus) {
-                                    self.domain.currentSelectedIM.statusType = row.status;
-                                }
-                            });
-                            self.record = angular.copy(self.domain.currentSelectedIM);
-                            self.formatForUi(self.record);
-                            self.updateQRImage(self.domain.currentSelectedIM);
-                            if (data.data.message) {
-                                self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
-                            }
+                            data.data.inventory = self.inventoryList.slice(-1)[0];
+                            this.domain.numberOfCopies = 1;
+                            self.handleLastSavedInventory(self, data.data);
                         }
                     });
                 } else {
@@ -478,8 +474,49 @@ class inventoryController extends InventoryMasterController {
                             angular.element(validationData.focusElement).focus();
                         }, 0);
                     }
+                    self.clearRecordMultipleCopyChanges();
                 }
             });
+    }
+
+    clearRecordMultipleCopyChanges() {
+        if (this.domain.numberOfCopies != 1 && this.domain.copyRecordWIP) {
+            this.clearFlags();
+            this.domain.numberOfCopies = 1;
+            this.handleInventoryRecordChange();
+        }
+    }
+
+    handleLastSavedInventory(self, data) {
+        data.inventory = Object.assign(self.record, data.inventory);
+        self.domain.currentSelectedIM = data.inventory;
+        let index = self.domain.currentInventoryMasterListGridResults.findIndex(item => item.inventoryItemNumber == self.domain.currentSelectedIM.inventoryItemNumber);
+        if (self.domain.addCol.showLine.val) {
+            if (index != -1) {
+                self.domain.currentInventoryMasterListGridResults[index] = self.domain.currentSelectedIM;
+            } else {
+                self.domain.currentInventoryMasterListGridResults.push(self.domain.currentSelectedIM);
+            }
+
+            index = self.domain.inventoryMasterListGridData.findIndex(item => item.inventoryItemNumber == self.domain.currentSelectedIM.inventoryItemNumber);
+            if (index != -1) {
+                self.domain.inventoryMasterListGridData[index] = self.domain.currentSelectedIM;
+            } else {
+                self.domain.inventoryMasterListGridData.push(self.domain.currentSelectedIM);
+            }
+        }
+        self.clearFlags();
+        self.domain.allInventoryStatusList.forEach(row => {
+            if (row.title == self.domain.currentSelectedIM.inventoryStatus) {
+                self.domain.currentSelectedIM.statusType = row.status;
+            }
+        });
+        self.record = angular.copy(self.domain.currentSelectedIM);
+        self.formatForUi(self.record);
+        self.updateQRImage(self.domain.currentSelectedIM);
+        if (data.message) {
+            self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     showShelfWarningMessage() {
@@ -677,7 +714,12 @@ class inventoryController extends InventoryMasterController {
     }
 
     openAssetNumberFindForm() {
-        openAssetNumberFindForm(this, false);
+        let gtData = {
+            "gtype":     this.domain.imSetup.gtype,
+            "stockRoom": this.domain.imSetup.stockRoom,
+            "readOnly":  false
+        };
+        openAssetNumberFindForm(this, false, gtData);
         angular.element('#assetNumberQuery').modal('show');
         angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
             angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
@@ -804,10 +846,11 @@ class inventoryController extends InventoryMasterController {
         this.record.containerOpened = this.record.containerOpened ? this.record.containerOpened : "F";
         this.record.dateOfInventory = this.dateToFrmtDate(new Date());
         this.formatForUi(this.record);
-        this.gernateCopyOfAttachments(this.record);
+        return this.gernateCopyOfAttachments(this.record);
     }
 
     gernateCopyOfAttachments(record) {
+        let attachmentPromise = Promise.resolve();
         if (record.attachmentGrp && record.attachmentGrp > 0) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {},
@@ -821,12 +864,13 @@ class inventoryController extends InventoryMasterController {
             copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
-            let promise = this.dataService.copyAttachments( copyAttachmentsDTO )
+            attachmentPromise = this.dataService.copyAttachments( copyAttachmentsDTO )
                 .then( result => {
                     record.attachmentGrp = result.data;
                     this.inventoryMasterAttachSettings.attachmentGrp = record.attachmentGrp;
                 } );
         }
+        return attachmentPromise;
     }
 
     // Copy Code End

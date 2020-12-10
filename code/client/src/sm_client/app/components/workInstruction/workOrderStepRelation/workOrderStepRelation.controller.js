@@ -1,4 +1,4 @@
-// LINT_TAG B32CF9832F4D864CF1CE87F9D30F37145E2F50E361D87A1853329EEC25294E8B
+// LINT_TAG 21355AA28B6F422AA7F11615BEC473D449B55050B6CFC802A03FB3C613AF0BC1
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -54,20 +54,6 @@ class WOOpStepRelController extends WorkInstructionController {
         //         angular.element('#generalRoutingOpWarningModal').modal('show');
         //     }
         //  })
-
-        this.stepOrderAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "G",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-
-        this.setupAttachBars(this.stepOrderAttachSettings);
 
         $scope.$on('tip:logout', () => {
             $log.info("woOpStepRel tip:logout");
@@ -400,6 +386,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.domain.screenIsViewOnly = true;
             }
         }
+        this.initStepOrderAttachSettings();
     }
 
     addStepRelation() {
@@ -713,7 +700,9 @@ class WOOpStepRelController extends WorkInstructionController {
                     } else {
                         self.domain.canEditCurrentOperationStep = true;
                     }
-                    self.stepOrderAttachSettings.isViewOnly = (self.domain.workInstructions.selectedOperationStep && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || !self.domain.canEditCurrentOperationStep));
+                    self.stepOrderAttachSettings.isViewOnly = (self.domain.workInstructions.selectedOperationStep
+                        && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || !self.domain.canEditCurrentOperationStep))
+                        || self.domain.workInstructions.header.approvalStatus !== 'NEW';
 
                     if (!self.objectIsEmpty(self.opStepListGridData)) {
                         self.operationNotes = self.opStepListGridData[self.selectedStepIndex].text;
@@ -995,6 +984,7 @@ class WOOpStepRelController extends WorkInstructionController {
         datagrid.selectRows(this.selectedStep, false);
         let params = {
         };
+        params.appliesTo = [ 'APPLIES_TO_MFG' ];
         if (!this.preventPriorCompleteForOperationSteps(this.selectedStep)) {
             openOperationFindForm(this, params, false);
         }
@@ -1552,6 +1542,21 @@ class WOOpStepRelController extends WorkInstructionController {
         },
         ];
         return columns;
+    }
+
+    initStepOrderAttachSettings() {
+        this.stepOrderAttachSettings = {
+            "isViewOnly":          this.domain.workInstructions.header.approvalStatus !== 'NEW',
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.stepOrderAttachSettings);
     }
 }
 

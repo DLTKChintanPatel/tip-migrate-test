@@ -83,7 +83,7 @@
             </fieldset>
             <div class="row">
                 <div class="col-md-6 col-md-12">
-                    <input ng-disabled = "vm.screenIsViewOnly" type="checkbox" ng-model="vm.record.showSqlQuery"
+                    <input ng-disabled = "vm.screenIsViewOnly || vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" type="checkbox" ng-model="vm.record.showSqlQuery"
                     ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:6')"/>
                     <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG FC17FB28F7582C9E1D940F9C8322F6BEECB26015DB62982B68C9961685F79BF4
+// LINT_TAG 8F6FAF14E2245F4BC4D1C491F9524D24FEE6D01C7EAFD41E24C7B106784E52CD
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -30,13 +30,16 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         //this.critRecord.preloadQtyType=true;
         var self = this;
         this.getValue = function() {
-            if (this.critRecord.preloadQtyType == "S")
+            if (this.critRecord && this.critRecord.preloadQtyType == "S") {
                 this.numberRowsPerPiece = false;
-            else
+            } else {
                 this.numberRowsPerPiece = true;
+            }
         };
         this.EnableDataCapture = function() {
-            alert(this.critRecord.measurementType);
+            if (this.critRecord) {
+                alert(this.critRecord.measurementType);
+            }
         };
         // this.critRecord.critCode="DFLT";
         // if(this.critRecord.critRev!=undefined)

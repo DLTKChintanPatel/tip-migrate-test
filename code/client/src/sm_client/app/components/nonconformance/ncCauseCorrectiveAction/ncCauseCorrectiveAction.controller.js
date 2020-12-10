@@ -1,4 +1,4 @@
-// LINT_TAG 1AD599610228F4C7C9EAD4ACF6F8363CE5434EE4375505FC58E5D52D5B1A9A98
+// LINT_TAG 70CC1F6411927C9625E76648372AD328622BDBA33706A6C72C3BB75F5A2B9391
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -46,8 +46,12 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if ( doLogout ) {
-                this.logout( true );
+            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
+            {
+                this.samlUserLogout();
+            }
+            else if (doLogout) {
+                this.logout(true);
             } else {
                 this.springlogout();
             }
@@ -231,7 +235,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     drilldownRevisedBy() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
@@ -252,7 +256,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ncLetter",
-                "helpdoc_key": "LETTER"
+                "helpdoc_key":    "LETTER"
             },
             {
                 "id":             "letterHighest",
@@ -263,7 +267,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "scope",
                 "bindValue":      "letterHighest",
-                "helpdoc_key": "HIGHEST_LETTER"
+                "helpdoc_key":    "HIGHEST_LETTER"
             },
             {
                 "id":                      "loginId",
@@ -276,7 +280,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "bindValue":               "loginid",
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownRevisedBy",
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":             "ndate",
@@ -287,7 +291,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ndate",
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "caCode",
@@ -303,7 +307,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "descriptionPropertyName": "causeLongDesc",
                 "ngChangeEventName":       "caCodeModified",
                 "drawRedBorder":           false,
-                "helpdoc_key": "CAUSE_CODE"
+                "helpdoc_key":             "CAUSE_CODE"
             },
             {
                 "id":                      "corrCode",
@@ -319,7 +323,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "descriptionPropertyName": "correctLongDesc",
                 "ngChangeEventName":       "corrCodeModified",
                 "drawRedBorder":           false,
-                "helpdoc_key": "CORRECTIVE_ACTION"
+                "helpdoc_key":             "CORRECTIVE_ACTION"
             },
             {
                 "id":                      "subtierSupplier",
@@ -337,7 +341,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SUB_TIER_SUPPLIER"
+                "helpdoc_key":             "SUB_TIER_SUPPLIER"
             },
             {
                 "id":                      "causeDescription",
@@ -997,7 +1001,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     }
                     if ( data.isCreateApprovalGroup ) {
                         self.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                        self.findFormLoaded.reassign = true;
+                        self.domain.findFormLoaded.reassign = true;
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             openPersonApprovalGroupModal( self, "NC_APPROVALS" );
                         }, 0);

@@ -1,4 +1,4 @@
-// LINT_TAG A509680138A0AEC905603D2367DC8BBC64082C3C909022849F10959EF8145565
+// LINT_TAG A11ABC89B6CDF0224988B80D4FAF6482A415476A63C0CDAE4044713E45E82BD8
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -49,6 +49,8 @@ class TmPersonnelClassController extends TrainingManagementController {
     }
 
     saveData(record) {
+        record = angular.copy(record);
+        record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":                this.domain.newRecord,
             "personnelClassRecord": record,
@@ -112,9 +114,11 @@ class TmPersonnelClassController extends TrainingManagementController {
     }
 
     deleteSegment() {
+        let record = angular.copy(this.domain.currentSelectedRecord);
+        record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":                false,
-            "personnelClassRecord": this.domain.currentSelectedRecord,
+            "personnelClassRecord": record,
             "businessUnit":         this.userData.businessUnit
         };
         params.personnelClassRecord.RStatus = "I";
@@ -155,9 +159,11 @@ class TmPersonnelClassController extends TrainingManagementController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let record = angular.copy(this.domain.currentSelectedRecord);
+                    record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
                     let params = {
                         "isNew":                false,
-                        "personnelClassRecord": this.domain.currentSelectedRecord,
+                        "personnelClassRecord": record,
                         "businessUnit":         this.userData.businessUnit
                     };
                     params.personnelClassRecord.RStatus = "A";

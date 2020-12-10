@@ -1,4 +1,4 @@
-// LINT_TAG B95D1EEDC72F392CF09F4CFA9A134AD257F41952E043CAEA6C0D489A0105D65E
+// LINT_TAG 4955F7175D14B7842C16A92EA6FC5295CB670807976CE7F9F09B75D49C1D0AE8
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -16,7 +16,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
         if (!this.isFromMfgPlan) {
             this.domain.createNewDisable = !this.canCreateSpecificInstruction();
         }
-        this.domain.deleteDisable = true;
+        this.domain.deleteDisable = false;
         this.domain.isCopyHeaderDisable = true;
         this.domain.reactivateDisable = true;
         this.domain.auditTrailDisable = true;
@@ -25,6 +25,8 @@ class SpecificInstructionListController extends SpecificInstructionController {
         this.specificInstructionListGenericName = this.enums.SPECIFIC_INSTRUCTION_LIST_GENERIC_NAME;
         this.domain.isCreatingNewSpecificInstruction = false;
         let self1 = this;
+        this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord : {};
+        this.timeout = $timeout;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificInstructionList tip:logout" );
@@ -80,6 +82,10 @@ class SpecificInstructionListController extends SpecificInstructionController {
             self1.domain.goToFormViewWithSingleInst = true;
             self1.filterSpecInstGrid();
         });
+
+        $scope.$on( 'DELETE_SPECIFIC_INSTRUCTION', function ( event, args ) {
+            self1.deleteSpecificInstruction();
+        } );
 
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.specificInstructionGridData.slice(),
@@ -247,7 +253,6 @@ class SpecificInstructionListController extends SpecificInstructionController {
             this.domain.currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0) ? this.domain.currentSpecificInstructionGridResults.findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk)
                 : (this.domain.currentRecordIndex != null ? this.domain.currentRecordIndex : -1);
             this.domain.createNewDisable = !this.canCreateSpecificInstruction();
-            this.domain.deleteDisable = true; // no functionality was implemented in this screen to delete a row
             this.domain.isCopyHeaderDisable = true; // no functionality was implemented in this screen to copy a row
             this.domain.auditTrailDisable = true; // no functionality was implemented in this screen to show audit for a row
             this.specificInstructionListGridCanEdit = !this.canEditSpecificInstruction();
@@ -340,6 +345,51 @@ class SpecificInstructionListController extends SpecificInstructionController {
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.specificInstructionGridData.slice(),
             "paginate": false
+        });
+    }
+
+    deleteSpecificInstruction () {
+        this.specificInstructionRecord = angular.copy( this.domain.currentSelectedSpecificInstructionRecord );
+        this.specificInstructionRecord.RStatus = "I";
+        this.processToDeleteSpcificIns();
+    }
+
+    processToDeleteSpcificIns() {
+        let params = {};
+        params =  {
+            "isSpecificInstructionDetailUpdated":  true,
+            "isSpecificInstructionCommentUpdated": false,
+            "snSpecificInstruction":               this.specificInstructionRecord
+        };
+        this.specificInstructionListService.saveOrUpdateSpecificInstructionData( params ).then( data =>{
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element( "#specificInstructionWarningModal" ).modal( "show" );
+            } else {
+                let rowIndex = this.specificInstructionGridData.findIndex(rec => {
+                    return rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk;
+                });
+                this.specificInstructionGridData.splice( rowIndex, 1);
+                if (rowIndex == this.specificInstructionGridData.length) {
+                    rowIndex--;
+                }
+
+                let dataGrid = getGridInstance(this.specificInstructionListGridContainer);
+                this.domain.specificInstructionGridData = angular.copy(this.specificInstructionGridData);
+                dataGrid.refresh();
+
+                if (rowIndex >= 0) {
+                    this.timeout(() => {
+                        this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionGridData[rowIndex];
+                        this.domain.currentRecordIndex = rowIndex;
+                        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+                        this.domain.isCopyHeaderDisable = true;
+                        this.domain.auditTrailDisable = true;
+                        this.specificInstructionListGridCanEdit = !this.canEditSpecificInstruction();
+                        dataGrid.selectRowsByIndexes(rowIndex);
+                    }, 75);
+                }
+            }
         });
     }
 }

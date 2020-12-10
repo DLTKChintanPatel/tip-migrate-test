@@ -1,4 +1,4 @@
-// LINT_TAG 35CB7D6506CA1FA1B46A18422A2F027A6380585F6A7350F069C6B97C0F51AAC6
+// LINT_TAG 9EE01B914E915B2FF006E7121954FDFC8C422FDFD1F6C9C661E7A3D04CE3FA90
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -68,10 +68,14 @@ class NcActionHistoryController extends NonconformanceController {
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
-            if (doLogout) {
-                self.logout(true);
+            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
+            {
+                this.samlUserLogout();
+            }
+            else if (doLogout) {
+                this.logout(true);
             } else {
-                self.springlogout();
+                this.springlogout();
             }
         });
     }
@@ -219,7 +223,7 @@ class NcActionHistoryController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.findFormLoaded.infoDrillDown = true;
+                this.domain.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);

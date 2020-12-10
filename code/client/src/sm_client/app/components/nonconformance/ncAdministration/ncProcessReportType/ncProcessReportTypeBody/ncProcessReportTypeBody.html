@@ -196,6 +196,15 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="pull-right">
+                                        <label>{{vm.vari[0].DEFAULT_CUSTOMER_REPORTABLE_ONLY}}</label>
+                                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
+                                        ng-model="vm.domain.currentSelectedRecord.dfltCustomerReportable" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="pull-right">
                                         <label>{{vm.vari[0].SUPPRESS_THE_SUBASSY_COMPONENT_PART_INFORMATION_BLOCK_IF_BLANK}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                         ng-model="vm.domain.currentSelectedRecord.suppressSubassy"

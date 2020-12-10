@@ -1,4 +1,4 @@
-// LINT_TAG 56DCBF8F56A997C3CFBFF3D28053283C44D9F3737D0487199D78C2551EBE25A1
+// LINT_TAG 9593401FAA3AC95FC3F875E40C8988EB6238848095AD4B4280259DC7C1718D2B
 'use strict';
 
 import $log from 'hlog';
@@ -65,7 +65,7 @@ class MDCategoryCodeController extends ComponentController {
         record.appliesToApq = record.appliesToApq != null ? (record.appliesToApq ? "T" : "F") : "F";
         record.RStatus = newStatus;
         let params = {
-            "gCategory": angular.copy(record),
+            "gCategory":    angular.copy(record),
             "businessUnit": this.userData.businessUnit
         };
         this.mdCategoryCodeService.saveUpdateGCategory(params).then(data => {
@@ -192,11 +192,11 @@ class MDCategoryCodeController extends ComponentController {
     }
 
     allowPrev() {
-        return this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
+        return this.domain.originalGridData && this.domain.originalGridData.length && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
     }
 
     allowNext() {
-        return this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.originalGridData.length - 1);
+        return this.domain.originalGridData && this.domain.originalGridData.length && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.originalGridData.length - 1);
     }
 }
 

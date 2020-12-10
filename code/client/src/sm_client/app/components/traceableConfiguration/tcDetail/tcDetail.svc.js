@@ -1,4 +1,4 @@
-// LINT_TAG 3787FB09E955AE937B6ECC3D75A4E4892BC754A0AFA65E1CB0B65DE73BD5FB2E
+// LINT_TAG C545B4B6209F6BCD796AA9BB1D1071D0114CF5FD0F3A86026F2226FD9E9C5ED0
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -820,14 +820,24 @@ class tcDetailService {
                 "caption":      lang.INVENTORY_ITEM_NUMBER
             },
             {
-                "alignment": 'center',
-                "dataField": 'cureStepOrder',
-                "caption":   lang.CURE_STEP_ORDER
+                "alignment":    'center',
+                "dataField":    'cureStepOrder',
+                "allowEditing": userCanEdit,
+                "visible":      true,
+                "caption":      lang.CURE_STEP_ORDER
             },
             {
-                "alignment": 'center',
-                "dataField": 'cureSubStepOrder',
-                "caption":   lang.CURE_SUB_STEP_ORDER
+                "alignment":    'center',
+                "dataField":    'cureSubStepOrder',
+                "allowEditing": userCanEdit,
+                "visible":      true,
+                "caption":      lang.CURE_SUB_STEP_ORDER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llSupplyType',
+                "caption":      lang.SUPPLY_TYPE,
+                "allowEditing": false
             },
             {
                 "type":    'buttons',
@@ -1633,12 +1643,13 @@ class tcDetailService {
             }
             for ( let snLowerLevel of item.lowerConfigurationList ) {
                 let entry = {
-                    "ulSerialNumber":   item.snUpperLevel.ulSerialNumber,
-                    "ulLotCode":        item.snUpperLevel.ulLotCode,
-                    "ulPartNumber":     item.snUpperLevel.ulPartNumber,
-                    "partDescription":  item.snUpperLevel.partDescription,
-                    "ulQuantity":       item.snUpperLevel.ulQuantity,
-                    "isConfigComplete": item.snUpperLevel.isConfigComplete
+                    "ulSerialNumber":        item.snUpperLevel.ulSerialNumber,
+                    "ulLotCode":             item.snUpperLevel.ulLotCode,
+                    "ulPartNumber":          item.snUpperLevel.ulPartNumber,
+                    "partDescription":       item.snUpperLevel.partDescription,
+                    "ulQuantity":            item.snUpperLevel.ulQuantity,
+                    "isConfigComplete":      item.snUpperLevel.isConfigComplete,
+                    "ulInventoryItemNumber": item.snUpperLevel.inventoryItemNumber
                 };
                 for ( let key in snLowerLevel ) {
                     entry[key] = snLowerLevel[key];
@@ -1761,7 +1772,8 @@ class tcDetailService {
             'stepOrderSub',
             'issuedQuantity',
             'cureStepOrder',
-            'cureSubStepOrder'
+            'cureSubStepOrder',
+            'llSupplyType'
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;
@@ -1795,6 +1807,7 @@ class tcDetailService {
                     e.editorOptions.fieldEditEnabled = true;
                     e.editorName = "dxTextBox"; // from "dxSelectBox"
                 } else {
+                    e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
             }
@@ -1804,6 +1817,7 @@ class tcDetailService {
                     e.editorOptions.fieldEditEnabled = true;
                     e.editorName = "dxTextBox";
                 } else {
+                    e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
             }
@@ -1813,6 +1827,7 @@ class tcDetailService {
                     e.editorOptions.fieldEditEnabled = true;
                     e.editorName = "dxTextBox";
                 } else {
+                    e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
             }
@@ -1822,6 +1837,7 @@ class tcDetailService {
                     e.editorOptions.fieldEditEnabled = true;
                     e.editorName = "dxTextBox";
                 } else {
+                    e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
             }
@@ -2159,6 +2175,14 @@ class tcDetailService {
                 e.newData.traceByShelfLife = e.oldData.traceByShelfLife;
             }
 
+            if (e.newData.cureStepOrder === undefined) {
+                e.newData.cureStepOrder = e.oldData.cureStepOrder;
+            }
+
+            if (e.newData.cureSubStepOrder === undefined) {
+                e.newData.cureSubStepOrder = e.oldData.cureSubStepOrder;
+            }
+
             if (e.newData.llSerialNumber) {
                 e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
                 thisScope.llSerialNumberChanged = e.newData.llSerialNumber != e.oldData.llSerialNumber;
@@ -2187,6 +2211,18 @@ class tcDetailService {
                 }
             }
 
+            if (e.newData.cureStepOrder || e.newData.cureStepOrder === "" && e.oldData.cureStepOrder !== "") {
+                if (!e.oldData.isInserted) {
+                    e.newData.isModified = true;
+                }
+            }
+
+            if (e.newData.cureSubStepOrder || e.newData.cureSubStepOrder === "" && e.oldData.cureSubStepOrder !== "") {
+                if (!e.oldData.isInserted) {
+                    e.newData.isModified = true;
+                }
+            }
+
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
             }
@@ -2208,6 +2244,7 @@ class tcDetailService {
                             let inValidSnPnCombination = JSON.parse( data.notValidSnPnCombination );
                             if ( errors || inValidSnPnCombination ) {
                                 e.component.cancelEditData();
+                                thisScope.domain.isRowUpdated = false;
                                 d.reject();
                             } else {
                                 d.resolve();
@@ -2490,6 +2527,7 @@ class tcDetailService {
                             row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
                             row.dateConfirmed = typeof row.dateConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
                             row.dateModified = typeof row.dateModified != 'string' ? thisScope.dateToFrmtDate(row.dateModified) : row.dateModified;
+                            row.shelfLifeExpiration = typeof row.shelfLifeExpiration != 'string' ? thisScope.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
                             row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
                             rows.push(row);
                         }
@@ -2738,6 +2776,18 @@ class tcDetailService {
         } else {
             return null;
         }
+    }
+
+    getTcShelfLifeUpdateData(params) {
+        return this.dataService.getTcShelfLifeUpdateData(params).then(result => result.data);
+    }
+
+    updateInventoryFromTC(params) {
+        return this.dataService.updateInventoryFromTC(params).then(result => result.data);
+    }
+
+    getLatestInventoryShelfLifeData(params) {
+        return this.dataService.getLatestInventoryShelfLifeData(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

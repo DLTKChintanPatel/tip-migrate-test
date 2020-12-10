@@ -1,6 +1,8 @@
-// LINT_TAG 9AA425308BDAFFB1EBB79A93F2736AAAE161BBB5B656C77AD1885F4237A7852A
+// LINT_TAG F34F8EE6B710AF42CC4C76EC23E5DFF8B03FD6C9F2F5D56EC6E9A8B06EEFD873
 'use strict';
 import ComponentController from '../../components.controller';
+import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
+import { openToolTypeFindForm } from '../../common/toolTypeFindForm/toolTypeFindForm.controller';
 
 class ImSetupController extends ComponentController {
     constructor(name, imSetupService, dataService, $state, imSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -170,31 +172,95 @@ class ImSetupController extends ComponentController {
         this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
     }
 
-    saveChanges() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "imSetup":      {
-                ...this.domain.currentSelectedRecord,
-                "reqToolNum":                    this.domain.currentSelectedRecord.reqToolNum == true ? 'T' : 'F',
-                "allowShelfLifeExpirationEntry": this.domain.currentSelectedRecord.allowShelfLifeExpirationEntry == true ? 'T' : 'F',
-                "matlAllocProjectValidate":      this.domain.currentSelectedRecord.matlAllocProjectValidate == true ? 'T' : 'F',
-            },
-            "commentText": this.domain.currentSelectedRecord.commentText
-        };
-        this.imSetupService.saveImSetup(params).then(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message);
+    isNullOrEmpty(data) {
+        return data == null || data == '' || data == undefined;
+    }
+
+    setFocusForAssetNumberOrStockRoomComb () {
+        if (this.isNullOrEmpty(this.domain.currentSelectedRecord.gtype)) {
+            $("#gtypeTcm").focus();
+        }
+        if (this.isNullOrEmpty(this.domain.currentSelectedRecord.stockRoom)) {
+            $("#stockRoomTcm").focus();
+        }
+    }
+
+    validateStockRoomTypeCombination() {
+        return !((this.isNullOrEmpty(this.domain.currentSelectedRecord.gtype) &&  !this.isNullOrEmpty(this.domain.currentSelectedRecord.stockRoom)) ||
+        (!this.isNullOrEmpty(this.domain.currentSelectedRecord.gtype) &&  this.isNullOrEmpty(this.domain.currentSelectedRecord.stockRoom)));
+    }
+
+    noNeedStockRoomTypeValidation() {
+        return this.isNullOrEmpty(this.domain.currentSelectedRecord.gtype) &&
+                    this.isNullOrEmpty(this.domain.currentSelectedRecord.stockRoom);
+    }
+
+    validateCombination() {
+        return new Promise( (resolve, reject) => {
+            this.validStockRoomTypeCombination = this.validateStockRoomTypeCombination();
+            if (this.validStockRoomTypeCombination == false || this.noNeedStockRoomTypeValidation()) {
+                resolve();
             } else {
-                data.imSetup = {
-                    ...data.imSetup,
-                    "reqToolNum":                    data.imSetup.reqToolNum == 'T' ? true : false,
-                    "allowShelfLifeExpirationEntry": data.imSetup.allowShelfLifeExpirationEntry == 'T' ? true : false,
-                    "matlAllocProjectValidate":      data.imSetup.matlAllocProjectValidate == 'T' ? true : false,
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "gtype":        this.domain.currentSelectedRecord.gtype,
+                    "stockRoom":    this.domain.currentSelectedRecord.stockRoom
                 };
-                this.domain.revisionHistoryData.unshift(data.imSetup);
-                this.domain.currentSelectedRecord = data.imSetup;
-                this.domain.recordEdited = false;
-                this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
+                this.dataService.getGTTypeList(params)
+                    .then((data) => {
+                        if (!data.data.gtTypeList || !data.data.gtTypeList.length) {
+                            this.validStockRoomTypeCombination = false;
+                            resolve();
+                        } else {
+                            this.dataService.listStockRoom(params)
+                                .then((dataStockRoom) => {
+                                    if (!dataStockRoom.data.gtStockRoomList || !dataStockRoom.data.gtStockRoomList.length) {
+                                        this.validStockRoomTypeCombination = false;
+                                        resolve();
+                                    } else {
+                                        resolve();
+                                    }
+                                });
+                        }
+                    });
+            }
+        });
+    }
+
+    saveChanges() {
+        this.validateCombination().then( () => {
+            if (!this.validStockRoomTypeCombination) {
+                this.messageDialogBoxService.show(this.getVariMessage("PLS_ENTER_A_VALID_ASSET_TYPE_STOCK_ROOM_COMBINATION"),
+                    this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    this.setFocusForAssetNumberOrStockRoomComb();
+                });
+            } else {
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "imSetup":      {
+                        ...this.domain.currentSelectedRecord,
+                        "reqToolNum":                    this.domain.currentSelectedRecord.reqToolNum == true ? 'T' : 'F',
+                        "allowShelfLifeExpirationEntry": this.domain.currentSelectedRecord.allowShelfLifeExpirationEntry == true ? 'T' : 'F',
+                        "matlAllocProjectValidate":      this.domain.currentSelectedRecord.matlAllocProjectValidate == true ? 'T' : 'F',
+                    },
+                    "commentText": this.domain.currentSelectedRecord.commentText
+                };
+                this.imSetupService.saveImSetup(params).then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        data.imSetup = {
+                            ...data.imSetup,
+                            "reqToolNum":                    data.imSetup.reqToolNum == 'T' ? true : false,
+                            "allowShelfLifeExpirationEntry": data.imSetup.allowShelfLifeExpirationEntry == 'T' ? true : false,
+                            "matlAllocProjectValidate":      data.imSetup.matlAllocProjectValidate == 'T' ? true : false,
+                        };
+                        this.domain.revisionHistoryData.unshift(data.imSetup);
+                        this.domain.currentSelectedRecord = data.imSetup;
+                        this.domain.recordEdited = false;
+                        this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
+                    }
+                });
             }
         });
     }
@@ -232,6 +298,32 @@ class ImSetupController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    openStockRoomFind() {
+        angular.element('#stockRoomFindFormQuery').modal('show');
+        openStockRoomFindForm(this);
+    }
+
+    stockRoomFindFormGridClickOK(rows) {
+        angular.element('#stockRoomFindFormQuery').modal('hide');
+        if (rows.length > 0) {
+            this.domain.currentSelectedRecord.stockRoom = rows[0].stockRoom;
+        }
+    }
+
+    openAssetTypeFindForm() {
+        angular.element( '#toolTypeFindFormQuery' ).modal( 'show' );
+        openToolTypeFindForm(this);
+    }
+
+    toolTypeFindFormGridClickOK(row) {
+        angular.element( '#toolTypeFindFormQuery' ).modal( 'hide' );
+        if (row.length > 0) {
+            if (!this.screenIsViewOnly) {
+                this.domain.currentSelectedRecord.gtype = row[0].gtype;
+            }
+        }
     }
 }
 

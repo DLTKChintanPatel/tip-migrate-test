@@ -1,4 +1,4 @@
-// LINT_TAG 83091F8877EB175789B64AE929254CF12FA555C95C05B15C1A21D4C21D462A4E
+// LINT_TAG 86EE87B1B3F7D02EB35AF6B24D8EF3FF014FBBC4C259ECA1FA84BED0C3466EBA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -39,7 +39,7 @@ class NcListController extends NonconformanceController {
         this.$compile = $compile;
         this.win = $window;
         this.formattingConditions = [];
-        this.findFormLoaded = {};
+        this.domain.findFormLoaded = {};
 
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
@@ -95,7 +95,11 @@ class NcListController extends NonconformanceController {
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
-            if (doLogout) {
+            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
+            {
+                this.samlUserLogout();
+            }
+            else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -206,7 +210,7 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.findFormLoaded.infoDrillDown = true;
+                this.domain.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     this.viewInfoDrilldown(data.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
@@ -219,7 +223,7 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.findFormLoaded.infoDrillDown = true;
+                this.domain.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     this.viewInfoDrilldown(data.ncInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
@@ -232,7 +236,7 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.findFormLoaded.infoDrillDown = true;
+                this.domain.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     this.viewInfoDrilldown(data.checkedOutBy, this.vari[0].CHECKED_OUT_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
@@ -245,7 +249,7 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.findFormLoaded.infoDrillDown = true;
+                this.domain.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     this.viewInfoDrilldown(data.checkedInBy, this.vari[0].CHECKED_IN_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
@@ -258,7 +262,7 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.findFormLoaded.infoDrillDown = true;
+                this.domain.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     this.viewInfoDrilldown(data.releasedBy, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
@@ -754,7 +758,7 @@ class NcListController extends NonconformanceController {
     }
 
     createNcRecCopy() {
-        this.findFormLoaded.copyMultiNc = true;
+        this.domain.findFormLoaded.copyMultiNc = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openCopyMultiNcForm(this);
         }, 0);
@@ -999,7 +1003,7 @@ class NcListController extends NonconformanceController {
     }
 
     openMassCommentReass() {
-        this.findFormLoaded.massReassComm = true;
+        this.domain.findFormLoaded.massReassComm = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let selectRows = gridGetSelectedRowsDataAll(this.ncListGridContainer);
             selectRows = this.arrayUnique(selectRows);
@@ -1079,7 +1083,7 @@ class NcListController extends NonconformanceController {
     }
 
     openLocationForm() {
-        this.findFormLoaded.location = true;
+        this.domain.findFormLoaded.location = true;
         angular.element('#physicalAccountablilityConfirmation').modal('hide');
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.locationFormFrom = "iden";
@@ -1102,7 +1106,7 @@ class NcListController extends NonconformanceController {
     }
 
     openLoginIdFindForm() {
-        this.findFormLoaded.loginId = true;
+        this.domain.findFormLoaded.loginId = true;
         angular.element('#physicalAccountablilityConfirmation').modal('hide');
         setTimeout(() => {
             angular.element('#loginIdQuery').modal('show');

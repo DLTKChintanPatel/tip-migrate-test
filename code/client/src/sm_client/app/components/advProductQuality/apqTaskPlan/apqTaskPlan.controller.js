@@ -1,4 +1,4 @@
-// LINT_TAG 994ECEC9E85347C3A66C9CBDA2F6860BD732C60E154AD87F5BF9BFCF94A022E8
+// LINT_TAG C2C23121E05143A23769582F22A5AFE05DD860992BFEDB41A93775C4C9398B36
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -141,7 +141,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
             }
 
             if ( e.data ) {
-                if (e.data.isHeader === "T" || (e.column.dataField == 'daysRequired' && e.data.dateActionDue)
+                if ((e.column.dataField == 'daysRequired' && e.data.dateActionDue)
                     || (e.column.dataField == 'dateActionDue' && e.data.daysRequired && e.data.daysRequired > 0)
                     || (e.column.dataField == 'dateExtended' && !e.data.dateActionDue)) {
                     e.cancel = true;
@@ -181,9 +181,6 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 return;
             }
 
-            if (e.data.isHeader === "T") {
-                e.rowElement.css('background-color', 'lightgray');
-            }
             e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key );
         };
 
@@ -280,7 +277,10 @@ class ApqTaskPlanController extends AdvProductQualityController {
         let errorMsg = "";
         let failedRowData = null;
         this.apqTaskPlanGridData.forEach(row => {
-            if (this.domain.apqData.apqType.reqTaskActionDueDate == 'T' && !this.isNullOrEmpty(row.assignTo) && this.isNullOrEmpty(row.dateActionDue)) {
+            if (this.domain.apqData.apqType.reqTaskActionDueDate == 'T' &&
+                !this.isNullOrEmpty(row.assignTo) &&
+                this.isNullOrEmpty(row.dateActionDue) &&
+                this.isNullOrEmpty(row.daysRequired)) {
                 errorMsg += ", " + row.taskCode;
                 if (!failedRowData) {
                     failedRowData = row;

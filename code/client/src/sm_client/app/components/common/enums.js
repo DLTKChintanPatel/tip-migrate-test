@@ -1,5 +1,5 @@
 
-// LINT_TAG B986A1F964BD1D72D31E2047C5BA8848A085BD10B34A946511338F7ED421C9FD
+// LINT_TAG FB1B26E9E243301CB55E8E2841A3A845D19437B6BF065F06776C1CF1588BBE4E
 'use strict';
 
 class Enums {
@@ -1465,6 +1465,18 @@ class Enums {
         this.TIP_GANTT_THEME = {
             "RED_AND_BLUE": "tip-red-blue"
         };
+
+        //SFE Group Creation For serial number grid
+        this.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_CONTAINER = "sfeSerialListingForGroupCreationGridContainer";
+        this.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_GENERIC_NAME = "sfeSerialListingForGroupCreationGridGenericName";
+
+        // CA Associated Part Numbers
+        this.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER = "associatedPartNumbersListContainer";
+        this.ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME = "associatedPartNumbersListGenericName";
+
+        //NC Workflow Hold Status Prompt Grid
+        this.NC_WORKFLOW_HOLD_STATUS_GRID_CONTAINER = "ncWorkflowHoldStatusGridContainer";
+        this.NC_WORKFLOW_HOLD_STATUS_GRID_GENERIC_NAME = "ncWorkflowHoldStatusGridGenericName";
     }
 }
 

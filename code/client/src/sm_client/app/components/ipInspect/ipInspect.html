@@ -770,7 +770,8 @@
                                             <div class="pull-right">
                                                 <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                                                 <input type="checkbox" ng-model="vm.processReport.showSqlQueryOnReport"
-                                                ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:28')" />
+                                                ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:28')" 
+                                                ng-disabled="vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                                             </div>
                                         </div>
                                     </div>
@@ -897,7 +898,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.continueSaveNewIpRecord(true)" data-dismiss="modal" style="margin-right: 15px;">{{vm.vari[0].CONTINUE}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.skipLotModalContinueClicked()" data-dismiss="modal" style="margin-right: 15px;">{{vm.vari[0].CONTINUE}}</button>
                 <button type="button" class="btn btn-primary" ng-click="vm.skipLotModalSkipClicked()" data-dismiss="modal" style="margin-right: 15px;">{{vm.vari[0].SKIP}}</button>
             </div>
         </div>
@@ -905,3 +906,5 @@
 </div>
 
 <tipemailreport lang='vm.vari[0]' pagescope='vm'></tipemailreport>
+
+<tipncworkflowholdstatusprompt lang="vm.vari[0]" pagescope="vm"></tipncworkflowholdstatusprompt>

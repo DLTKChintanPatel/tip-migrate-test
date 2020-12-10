@@ -1,4 +1,4 @@
-// LINT_TAG 1B19FC7E2F77EEC20548AE0ADD6D8F96DB17F3945B35106172668760819E46DA
+// LINT_TAG FB42EB6EB2CFF3DF684C8633EBA262755B443AF64647723C6BE0E86BAD4267E2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2848,7 +2848,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if ( options.data.retrievalMethod == 'Formula' ) {
                         container.addClass('readonly');
                     } else {
-                        container.css('background-color', '#ffef00');
+                        container.addClass('tip-yellow-background');
                     }
                     if (options.data.toleranceMin && options.data.toleranceMax) {
                         if (options.data.measure) {
@@ -2857,13 +2857,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             let maxVar = Number(options.data.toleranceMax);
                             if (measureVar >= minVar
                                 && measureVar <= maxVar) {
-                                container.css('background-color', 'green');
+                                container.addClass('tip-green-background');
                             } else {
-                                container.css('background-color', 'red');
+                                container.addClass('tip-red-background');
                             }
                         } else  {
                             if (options.data.retrievalMethod != 'Formula') {
-                                container.css('background-color', '#ffef00');
+                                container.addClass('tip-yellow-background');
                             }
                         }
                     }
@@ -3262,6 +3262,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.isInPollingMode = false;
         this.isInAutoAcceptMode = false;
         this.customDataMachineFunctioning = false;
+        this.machineVariableActual = null;
         var inspRows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
         if (whereFrom == 'inspCriteria') {
             this.currentCritCodeMachineDataRetrievalMethod = inspRows ? inspRows[0].machineDataRetrievalMethod : 'S';
@@ -3294,11 +3295,24 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     disableMachineDataPromptOk() {
-        return this.currentCritCodeDeviceId == "" || this.currentCritCodeDeviceId == null;
+        return this.currentCritCodeDeviceId == "" || this.currentCritCodeDeviceId == null
+            || (this.customDataMachineFunctioning && !this.machineVariableActual);
     }
 
     machineDataPromptClickOk() {
         angular.element("#riMachineModal").modal('hide');
+        if (this.customDataMachineFunctioning) {
+            this.customDataCalcGridData[this.customDataCalcIndex].measure = this.machineVariableActual;
+            getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
+                this.evaluateFormula();
+            });
+            this.isInPollingMode = false;
+        } else {
+            this.initiateMachineFunction();
+        }
+    }
+
+    initiateMachineFunction() {
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
             let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
@@ -3309,10 +3323,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     "orderNumber":  this.domain.currentSelectedRI.receiverNum,
                     "serialNumber": rows[0].serialNum
                 };
-                var index;
+                let index;
                 if (this.customDataMachineFunctioning) {
                     let rows = gridGetSelectedRowsDataAll( this.customDataCalcGridContainer );
                     index = this.customDataCalcGridData.findIndex(row => row.identifier == rows[0].identifier);
+                    this.customDataCalcIndex = index;
                 } else {
                     index = this.domain.currentRICriteriaIndex;
                 }
@@ -3359,10 +3374,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if (this.isInPollingMode || this.isInAutoAcceptMode
                         || this.currentCritCodeMachineDataRetrievalMethod == 'S') {
                         if (this.customDataMachineFunctioning) {
-                            this.customDataCalcGridData[index].measure = data.value;
-                            getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
-                                this.evaluateFormula();
-                            });
+                            this.machineVariableActual = data.value;
                         } else {
                             this.domain.RICriteriaListData[index].measure = data.value;
                         }
@@ -3512,6 +3524,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 openSkillLevelOverride(this, 'RI_RESULT', 'RI', this.domain.currentSelectedRICriteria.riResultPk);
             }, 0);
         }
+    }
+
+    machineModalClickCancel() {
+        this.isInPollingMode = false;
     }
 }
 

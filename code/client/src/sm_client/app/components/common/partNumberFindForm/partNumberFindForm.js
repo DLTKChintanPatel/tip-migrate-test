@@ -1,3 +1,4 @@
+// LINT_TAG 6B80B61A0E09472A9F8A8D0235E2A737D7DA9260D99BCED531E95090B23A91BB
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -11,6 +12,6 @@ import partNumberFindFormComponent from './partNumberFindForm.component';
 let partNumberFindFormModule = angular.module('partnumberfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
 ])
-.directive('tippartnumberfindform', partNumberFindFormComponent);
+    .directive('tippartnumberfindform', partNumberFindFormComponent);
 
 export default partNumberFindFormModule;

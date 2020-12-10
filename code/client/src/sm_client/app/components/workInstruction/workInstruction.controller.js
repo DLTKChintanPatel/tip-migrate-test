@@ -1,4 +1,4 @@
-// LINT_TAG AEEC4EE822D34E9CBFC6C72748ADA9C6FFBC9B60BB3B9933FBF5B8C2A6730A47
+// LINT_TAG F84F2B3EC77376A53602ECF3F89EC75FED731C10EF70E9727272EB7C7E34A0C
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -456,9 +456,9 @@ class WorkInstructionController extends ComponentController {
                     flag = true;
                 }
             }
-            if (!this.objectIsEmpty(this.domain.workInstructions.header) 
-                    && this.domain.workInstructions.header.approvalStatus == 'NEW'
-                    && this.domain.workInstructions.header.planNumber != 0) {
+            if (!this.objectIsEmpty(this.domain.workInstructions.header)
+                    && (this.domain.workInstructions.header.approvalStatus == 'NEW'
+                    || this.domain.workInstructions.header.planNumber != 0)) {
                 flag = false;
             }
         }
@@ -534,6 +534,8 @@ class WorkInstructionController extends ComponentController {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params = {
                     "planItem":     "WORK ORDER",
+                    "planNumber":   this.domain.workInstructions.selectedWo.planNumber,
+                    "planRevision": this.domain.workInstructions.selectedWo.planRevision,
                     "itemValue":    this.domain.workInstructions.selectedWo.workOrder,
                     "businessUnit": this.userData.businessUnit
                 };
@@ -582,7 +584,11 @@ class WorkInstructionController extends ComponentController {
                     this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
                     this.setHeader();
                     this.domain.screenIsViewOnly = false;
-                    this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+                    if (this.$state.current.name.includes("workorderstepspecificinstructionsdata")) {
+                        this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+                    } else {
+                        this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+                    }
                 }
             } );
     }

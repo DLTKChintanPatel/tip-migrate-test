@@ -13,7 +13,7 @@ class OperationToCommonCritService {
                 "alignment":     'center',
                 "dataField":     'criteriaCode',
                 "caption":       lang.COMMON_CRITERIA_CODE,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : null
             },
             {
                 "alignment":    'center',
@@ -32,6 +32,7 @@ class OperationToCommonCritService {
             {
                 "alignment": 'center',
                 "dataField": 'warehouse',
+                "allowEditing": true,
                 "caption":   lang.WAREHOUSE
             },
             {

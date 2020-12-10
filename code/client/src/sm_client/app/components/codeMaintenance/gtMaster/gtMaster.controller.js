@@ -1,4 +1,4 @@
-// LINT_TAG F35A48BD965A49CA7C09F78CF60FC5B2CA1DCD144F0EBDC4ED6279B56FD62F73
+// LINT_TAG 7A2D1A55FE1EA7709A629013775BC29BB1DC576EC6474750E7D6DD2058B324A3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -65,6 +65,38 @@ class GTMasterController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
+    }
+
+    sortGtMasterDescription() {
+        this.domain.gtDescriptionList.sort((a, b) => (a.toUpperCase() > b.toUpperCase()) ? 1 : -1);
+        this.assignDescriptionListToGtMaster();
+    }
+
+    assignDescriptionListToGtMaster() {
+        if (!this.domain.gtDescriptionList || this.domain.gtDescriptionList.length == 0) {
+            this.domain.gtMaster.gtDescriptionList = [];
+            this.domain.gtMaster.gtDescriptionList.push(" ");
+        } else {
+            this.domain.gtMaster.gtDescriptionList = angular.copy(this.domain.gtDescriptionList);
+        }
+    }
+
+    addToGtMasterDescription(description) {
+        if (description == null || description == "") {
+            return;
+        }
+        let gtMsterDescriptionExistIntheList = (this.domain.gtDescriptionList && this.domain.gtDescriptionList.indexOf(description) != -1) ? true : false;
+        if (!gtMsterDescriptionExistIntheList) {
+            this.domain.gtDescriptionList.push(description);
+        }
+    }
+
+    populateGtMasterDescList() {
+        this.domain.gtDescriptionList = [];
+        this.domain.originalGridData.map((data) => {
+            this.addToGtMasterDescription(data.toolNumDesc);
+        });
+        this.sortGtMasterDescription();
     }
 
     watchGtData() {
@@ -393,6 +425,11 @@ class GTMasterController extends CodeMaintenanceController {
 
     deleteSegment() {
         let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
+        if (this.$state.current.name == 'app.gtmaster.gtmastergridview' && this.domain.multipleSelectedRecords && this.domain.multipleSelectedRecords.length > 0) {
+            toolNums = this.domain.multipleSelectedRecords.map(gtMasterRecord => {
+                return gtMasterRecord.toolNum;
+            });
+        }
         let params = {
             "businessUnit": this.userData.businessUnit,
             "toolNums":     toolNums,
@@ -402,29 +439,34 @@ class GTMasterController extends CodeMaintenanceController {
         this.deleteReactiveGtMaster(params)
             .then(data => {
                 $log.info('deleteReactiveGtMaster: ', data);
-                if (data.message) {
+                if (data.message == "RECORD_NOT_FOUND") {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage += ' (' + data.toolNums.join(',') + ')';
+                    angular.element('#warningMessGTMasterFormView').modal('show');
+                } else if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessGTMasterFormView').modal('show');
-                } else {
-                    let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-                    if (index != -1) {
-                        this.domain.originalGridData.splice(index, 1);
-                    }
-                    this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.currentGridResults.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
+                    return;
+                }
+                this.domain.multipleSelectedRecords = null;
+                this.domain.originalGridData = this.domain.originalGridData.filter(gtMasterRecord => !toolNums.includes(gtMasterRecord.toolNum));
+                this.domain.currentGridResults = this.domain.currentGridResults.filter(gtMasterRecord => !toolNums.includes(gtMasterRecord.toolNum));
+                if (this.domain.currentGridResults.length > 0) {
+                    if (this.domain.currentRecordIndex == 0) {
+                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                    } else if (this.domain.currentRecordIndex >= this.domain.currentGridResults.length) {
+                        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                     } else {
-                        this.domain.currentSelectedRecord = {};
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
+                        this.domain.currentRecordIndex--;
+                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                     }
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('DELETE_DATA');
+                } else {
+                    this.domain.currentSelectedRecord = {};
+                    this.domain.saveCancel();
+                    this.navToQueryTab();
                 }
             });
     }
@@ -763,6 +805,11 @@ class GTMasterController extends CodeMaintenanceController {
                                 this.domain.gtMaster = data.data;
                                 this.domain.currentSelectedRecord = angular.copy(this.domain.gtMaster);
                                 this.domain.gtMasterOrig = angular.copy(this.domain.gtMaster);
+                                if (!this.domain.gtDescriptionList) {
+                                    this.domain.gtDescriptionList = [];
+                                }
+                                this.addToGtMasterDescription(this.domain.gtMaster.toolNumDesc);
+                                this.sortGtMasterDescription();
                                 if (this.domain.newRecord == true) {
                                     this.domain.originalGridData.push(this.domain.gtMaster);
                                     this.domain.currentGridResults.push(this.domain.gtMaster);

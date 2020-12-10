@@ -518,6 +518,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "bindValue":               "workOrder",
                 "ngBlurEventName":         "workOrderModified",
                 "ngClickEventName":        "openWorkOrderFindForm",
+                "ngChangeEventName":       "dataModified",
                 "isAddButtonEnable":       false,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,

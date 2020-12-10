@@ -1,4 +1,4 @@
-// LINT_TAG B82B5F9D8B3642349BDD1A0692DFDA0AABA40F7DE6688F50B36D7D3276B4B950
+// LINT_TAG 66E4E87C24722252B00CC1D3B2B678EF72E14A6DE287BC37D609E8CDF0604052
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -117,7 +117,7 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
             if (keys.length == 0 && self.domain.selectedTemplateName == null) {
                 e.component.selectRowsByIndexes(0);
                 self.domain.selectedTemplateNameIndex = 0;
-                self.domain.selectedTemplateName = (self.domain.templateNameList && self.domain.templateNameList.length > 0) ? self.domain.templateNameList[0] : {};
+                self.domain.selectedTemplateName = (self.domain.templateNameList && self.domain.templateNameList.length > 0) ? self.domain.templateNameList[0] : null;
                 self.getTemplateNameData(self.domain.selectedTemplateName, false);
             } else {
                 // if (self.domain.templateNameList.length > 0) {
@@ -140,7 +140,7 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
             if (gridDoubleClick(e)) {
                 self.getTemplateNameData(self.domain.selectedTemplateName, true);
             } else {
-                self.getTemplateNameData(self.domain.selectedTemplateName, false);
+                self.getTemplateNameData(self.domain.selectedTemplateName, false, true);
                 self.domain.selectedTemplateNameIndex = self.domain.templateNameList.indexOf(e.data);
                 self.domain.selectedTemplateName = e.data;
             }

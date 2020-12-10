@@ -1,4 +1,4 @@
-// LINT_TAG A90146742425FD0677112A6C3648666B16A10A426DE2715E429E10765DC958EB
+// LINT_TAG D7D55178CCA0C6131002B6276D6E9065D22804EE130FE9D8FCF48D46701C676A
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -30,6 +30,7 @@ class BusinessUnitSetupDomain {
             "STANDALONE",
         ];
         this.navigateList = [];
+        this.isControlInspectionsAtMbuModified = false;
     }
 
     setCurrentRecord(record) {

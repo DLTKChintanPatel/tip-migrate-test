@@ -1,19 +1,31 @@
-// LINT_TAG 8085BF4F1B20FF8A8F638A78D3437B842336BCD5A458766A6F421728E95C8091
+// LINT_TAG 82635600869E0C2FA057F9619DF1D4D650581EF2C1831806C147E3A6C0135BE6
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 
 class SmCurrentRatingController extends SupplierMasterController {
-    constructor(smCurrentRatingService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $element, $timeout, messageDialogBoxService) {
+    constructor(smCurrentRatingService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $element, $timeout, messageDialogBoxService, suppliercategorydomain) {
         super('smCurrentRating', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $element, $timeout, $location);
         this.messageDialogBoxService = messageDialogBoxService;
         this.stateParams = $stateParams;
+        this.stateName = $state.current.name;
         this.location =  $location;
         this.smCurrentRatingService = smCurrentRatingService;
         this.domain = suppliermasterdomain;
         this.suppliermasterSelectedRow = this.domain.getSmRecord();
+        this.isFromSupplierCategoryUIConfig = false;
+        if (this.stateName.includes('suppliercategoryuiconfig')) {
+            this.isFromSupplierCategoryUIConfig = true;
+            this.domain.clear();
+            this.smRecord = null;
+            this.supplierCategoryDomain = suppliercategorydomain;
+            this.domain.setSupplierReadOnly(true);
+            this.setScreenViewOnly();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+        }
 
         if (!this.domain.accessMap.tsCurrentRatings7) {
             // should never get here as this tab should have been hidden
@@ -54,6 +66,21 @@ class SmCurrentRatingController extends SupplierMasterController {
             self.cancelClick();
         });
 
+        $scope.$on('SR_CATEGORY_UI_CONFIG_LOADED', (event, categoryInfo) => {
+            if (categoryInfo) {
+                this.getSrSetupAndSaveConfiguration(categoryInfo);
+            } else {
+                this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+                this.loadUILayout();
+            }
+        });
+
+        $scope.$on('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES', () => {
+            this.domain.clear();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.loadUILayout();
+        });
+
         $scope.$on('tip:logout', () => {
             $log.info("smGeneral tip:logout");
             this.removeOrAddListeners(false);
@@ -67,6 +94,30 @@ class SmCurrentRatingController extends SupplierMasterController {
                 this.springlogout();
             }
         });
+
+        let displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("SMReportSetupParentId", displayAdminPane);
+    }
+
+    updateSMCurrentRating(self) {
+        console.log('updateSMCurrentRating');
+        // this.removeSrCategoryFromAdminDrawerView();
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let ratingSummary = this.getViewWithoutDataSources(this.ratingSummary);
+        let ratingGoals = this.getViewWithoutDataSources(this.ratingGoals);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+
+        let uiLayout = {
+            "criticalView":    criticalView,
+            "ratingSummary":   ratingSummary,
+            "ratingGoals":     ratingGoals,
+            "adminDrawerView": adminDrawerView
+        };
+        let uiLayoutString = angular.toJson(uiLayout);
+        this.supplierCategoryDomain.generalUILayout = uiLayoutString;
+        this.supplierCategoryDomain.generalUILayoutChanged = true;
+        this.supplierCategoryDomain.dataModified();
+        this.supplierCategoryDomain.setOriginalSrCategorySpecificData(this.supplierCategoryDomain.srCategorySpecificData);
     }
 
     activate() {
@@ -80,42 +131,111 @@ class SmCurrentRatingController extends SupplierMasterController {
         this.sortableOptionsSMDrawer = {
             "connectWith": '#SMCurrentRatingParentId .tipitem',
             'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.adminDrawerView.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.adminDrawerView.map(function (i) {
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    this.updateSMCurrentRating(self);
+                }
+                this.updating = false;
             }
         };
         this.sortableOptionsCriticalView = {
             "connectWith": '#SMCurrentRatingParentId .tipitem',
             'ui-floating': true,
-            "disabled":    true,
-            "stop":        (e, ui) => {
-                var logEntry = this.criticalView.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.criticalView.map(function (i) {
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    this.updateSMCurrentRating(self);
+                }
+                this.updating = false;
             }
         };
         this.sortableOptionsRatingSummaryView = {
             "connectWith": '#SMCurrentRatingParentId .tipitem',
             'ui-floating': true,
-            "disabled":    true,
-            "stop":        (e, ui) => {
-                var logEntry = this.ratingSummary.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.ratingSummary.map(function (i) {
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    this.updateSMCurrentRating(self);
+                }
+                this.updating = false;
             }
         };
         this.sortableOptionsRatingGoalsView = {
             "connectWith": '#SMCurrentRatingParentId .tipitem',
             'ui-floating': true,
-            "disabled":    true,
-            "stop":        (e, ui) => {
-                var logEntry = this.ratingGoals.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.ratingGoals.map(function (i) {
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    this.updateSMCurrentRating(self);
+                }
+                this.updating = false;
             }
         };
+        if (this.userData.isWebAdmin == false
+            || this.isFromSupplierCategoryUIConfig == false
+            || (this.supplierCategoryDomain && this.supplierCategoryDomain.isSrSetupReadOnly)) {
+            this.sortableOptionsSMDrawer = {
+                "disabled": true,
+            };
+            this.sortableOptionsCriticalView = {
+                "disabled": true,
+            };
+            this.sortableOptionsRatingSummaryView = {
+                "disabled": true,
+            };
+            this.sortableOptionsRatingGoalsView = {
+                "disabled": true,
+            };
+        }
     }
 
     assignViewDataSources(criticalView, ratingSummary, adminDrawerView, ratingGoals) {
@@ -404,13 +524,128 @@ class SmCurrentRatingController extends SupplierMasterController {
     }
 
     loadUILayout() {
-        this.defaultUiFields();
-        let combinedArrayOfAllSection = [ this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals ];
-        this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        this.applyMenuItemAccess();
-        if ( this.isSmCurrentRatingViewOnly ) {
-            this.setScreenViewOnly();
+        let srCategory = this.isFromSupplierCategoryUIConfig ?
+            lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory') : this.domain.srSetup.srCategory;
+        let typeRev = this.isFromSupplierCategoryUIConfig ?
+            lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev') : this.domain.srSetup.srCategoryRev;
+        if (this.supplierCategoryDomain && this.supplierCategoryDomain.isCategoryCreating) {
+            srCategory = "";
+            typeRev = 0;
         }
+
+        this.defaultUiFields();
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all([ loadCustomElementPromise ]).then(() => {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   'smCurrentRating',
+                "typeCode":     srCategory,
+                "typeRev":      typeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+            super.loadUILayout(params).then(result =>{
+                $log.info("loadUILayout received: ", result);
+                if (result && angular.isString(result.layoutObject)) {
+                    let uiLayoutObj = angular.fromJson(result.layoutObject);
+                    if (uiLayoutObj) {
+                        $log.info("Loading custom layout from server");
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.ratingSummary, uiLayoutObj.ratingGoals, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.ratingSummary, this.ratingGoals, this.adminDrawerView ]);
+                        if (uiLayoutObj.criticalView) {
+                            this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.ratingSummary) {
+                            this.ratingSummary = this.mergeUiLayout(uiLayoutObj.ratingSummary, this.ratingSummary, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.adminDrawerView) {
+                            this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.ratingGoals) {
+                            this.ratingGoals = this.mergeUiLayout(uiLayoutObj.ratingGoals, this.ratingGoals, allSavedElements, allDefaultElements);
+                        }
+                    }
+                } else {
+                    this.defaultUiFields();
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + srCategory);
+                    if (result && result.message) {
+                        $log.warn("Error from server on uiLoad: ", result.message);
+                    }
+                }
+                this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
+                let combinedArrayOfAllSection = [ this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals ];
+                this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.enableDisableField();
+                if (this.smRecord) {
+                    if ((this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW')) {
+                        this.setScreenViewOnly();
+                    }
+                }
+                this.drawAsterisks();
+                this.applyMenuItemAccess();
+                if ( this.isSmCurrentRatingViewOnly ) {
+                    this.setScreenViewOnly();
+                }
+                if (this.isFromSupplierCategoryUIConfig) {
+                    this.setScreenViewOnly();
+                    this.uiConfigSetup();
+                } else {
+                    let params1 = {
+                        "supplier":     this.domain.currentSupplierNumber,
+                        "siteCode":     this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
+                        "businessUnit": this.domain.supplierBusinessUnit
+                    };
+                    this.loadCustomElementsData(params1);
+                }
+                // this.updateViews();
+            });
+        });
+    }
+
+    getSrSetupAndSaveConfiguration(categoryInfo) {
+        this.getSrSetupRecord(categoryInfo).then(data => {
+            this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.saveConfiguration();
+        });
+    }
+
+    /** Save UI layout configuration into the database */
+    saveConfiguration() {
+        this.updateRecordsToElementsRelation();
+        let srCategory = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
+        let typeRev = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
+
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let ratingSummary = this.getViewWithoutDataSources(this.ratingSummary);
+        let ratingGoals = this.getViewWithoutDataSources(this.ratingGoals);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+
+        let uiLayout = { "criticalView": criticalView, "ratingSummary": ratingSummary, "ratingGoals": ratingGoals, "adminDrawerView": adminDrawerView };
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties.
+
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     srCategory,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result =>{
+            if (result.message) {
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                angular.element('#warningMess').modal('show');
+            }
+        });
+    }
+
+    enableDisableField () {
+        // Do nothing for this screen
+    }
+
+    drawAsterisks () {
+        // Do nothing for this screen
     }
 
     loadSMCurrentRatingData() {
@@ -447,7 +682,8 @@ class SmCurrentRatingController extends SupplierMasterController {
                     angular.element("#warningMess").modal("show");
                 } else {
                     this.currentRating = data;
-                    this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
+                    this.loadUILayout();
+                    // this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
                     this.loadGVendor();
                 }
             });
@@ -541,10 +777,50 @@ class SmCurrentRatingController extends SupplierMasterController {
                     }
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.loadCurrentRatings();
-                    this.domain.dataEdited = false;
+                    let params1 = {
+                        "supplier": this.domain.currentSupplierNumber,
+                        "siteCode": this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
+                    };
+                    this.saveCustomElementsData(params1).then(() => {
+                        this.loadCurrentRatings();
+                        this.domain.dataEdited = false;
+                        // this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
+                        // this.getSrSetupRecord(this.smRecord).then(data => {
+                        //     this.domain.setSrSetup(data);
+                        // this.loadUILayout();
+                        // });
+                    });
                 }
             });
+    }
+
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+        this.setTypeCodes();
+    }
+
+    activateTypeCodeSetup() {
+        let combinedArrayOfAllSection = [ this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals ];
+        super.activateTypeCodeSetup(combinedArrayOfAllSection);
+    }
+
+    assignTypeCodeChangeEvent() {
+        let combinedArrayOfAllSection = [ this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals ];
+        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSrCategoryUiConfig);
+    }
+
+    updateSrCategoryUiConfig(scope) {
+        let self = scope;
+        self.supplierCategoryDomain.dataModified();
+        self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
+    }
+
+    setTypeCodes() {
+        // let self = this;
+        // if (self.lookUpUIElementById) {
+        //     self.lookUpUIElementById.supplierType.validationType = self.supplierCategoryDomain.srCategorySpecificData.supplierCategory.vendorTypeValidate;
+        // }
     }
 
     cleanup(eventType, event) {

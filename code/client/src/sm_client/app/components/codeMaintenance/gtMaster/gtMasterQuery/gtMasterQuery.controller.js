@@ -1,4 +1,4 @@
-// LINT_TAG 8A1C5B8CF0A31C281617C1249B67EDB98E35043C55541EAA3DD7E7AD5B249DA5
+// LINT_TAG 20C8E396C7ED7D602597EC9237F998CB513244D723F88DF64031DEAA18A739B8
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -39,6 +39,7 @@ class GTMasterQueryController extends GTMasterController {
                     angular.element('#warningMessGTMasterQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.gtMasterResponseList;
+                    this.populateGtMasterDescList();
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

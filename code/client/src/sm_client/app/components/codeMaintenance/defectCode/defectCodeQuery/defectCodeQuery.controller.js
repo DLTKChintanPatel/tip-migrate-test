@@ -1,4 +1,4 @@
-// LINT_TAG BFC386DAD78A720BD9A8485A35849A2740A6395145CD4763382B13E3FF5207BE
+// LINT_TAG 470959F7993F901EB3DCC570F23EDB3110141080EC3CFF20FB6CF43E2192A2D
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller';
@@ -34,7 +34,7 @@ class DefectCodeQueryController extends DefectCodeController {
             "defectCode":               this.domain.queryData.defectCode,
             "defLongDesc":              this.domain.queryData.defLongDesc,
             "businessUnit":             this.userData.businessUnit,
-            "appliesToSpr":             this.domain.queryData.appliesToSpr ? this.domain.queryData.appliesToSpr == true ? "T" : "F" : null,
+            "appliesToSpr":             null,
             "appliesToIp":              this.domain.queryData.appliesToIp ? this.domain.queryData.appliesToIp == true ? "T" : "F" : null,
             "appliesToCh":              this.domain.queryData.appliesToCh ? this.domain.queryData.appliesToCh == true ? "T" : "F" : null,
             "appliesToNc":              this.domain.queryData.appliesToNc ? this.domain.queryData.appliesToNc == true ? "T" : "F" : null,

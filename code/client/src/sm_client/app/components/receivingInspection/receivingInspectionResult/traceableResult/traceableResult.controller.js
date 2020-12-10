@@ -1,4 +1,4 @@
-// LINT_TAG BB2F8620F0091B43B9A790D1CD48D65D384D9D3902C01A9E20C672E1D7C90F1B
+// LINT_TAG C8ED9695C265E7BA4232AC12222114FBBE63993EBF86F324C8AFF94A74C6750B
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -173,7 +173,7 @@ class TraceableResultController extends RIResultController {
             'mode':          'cell',
             'allowUpdating': true
         };
-        gridConfig.columns = self.traceableResultService.getListGridColumns(this.vari[0], this.enableTraceFieldsToEdit());
+        gridConfig.columns = self.traceableResultService.getListGridColumns(this.vari[0], this.enableTraceFieldsToEdit(), this.domain.riSetup);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.repaintChangesOnly = true;
@@ -776,14 +776,20 @@ class TraceableResultController extends RIResultController {
         }, 0);
     }
 
-    updateTransactList(data) {
+    updateTransactList(data, deleteMissing) {
         this.transactList = angular.copy(data);
-        this.saveRITransactList(false).then(res => {
+        this.transactList.forEach(item => {
+            item.shelfLifeExpire = this.dateToFrmtDate(item.shelfLifeExpire);
+        });
+        this.saveRITransactList(false, deleteMissing).then(res => {
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
             angular.element('#riTraceabilityModal').modal('hide');
             this.valueChanged();
             this.loadGridData();
+            if (this.scope && this.scope.vm && this.scope.vm.parentScope) {
+                this.scope.vm.parentScope.saveChanges();
+            }
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 angular.element('#riTraceabilityModal').modal('hide');

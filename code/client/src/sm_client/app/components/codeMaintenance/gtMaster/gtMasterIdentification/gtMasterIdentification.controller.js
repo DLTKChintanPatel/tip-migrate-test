@@ -1,4 +1,4 @@
-// LINT_TAG 6ACE23E95BCCCE2C9BDA477F682340168494C3A07EF8623C7F91492BAE568AF1
+// LINT_TAG 4F6FE716169C080DD4A58908BBA7B93866A63F4C19088FFCDF622FE353AE8026
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -119,7 +119,7 @@ class GTMasterIdentificationController extends GTMasterController {
         }
 
         this.domain.gtMaster.storageTypeList = this.getStorageTypeList();
-
+        this.assignDescriptionListToGtMaster();
         this.initAttachmentBars();
         let self = this;
         this.getGtType().then(() => {
@@ -886,7 +886,7 @@ class GTMasterIdentificationController extends GTMasterController {
             },
             {
                 "id":                      "toolNumDesc",
-                "elementType":             "mixedcaseinput",
+                "elementType":             "inputWithOption",
                 "displayLabelID":          "DESCRIPTION",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -894,6 +894,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "dataSourceName":          "domain.gtMaster",
                 "bindValue":               "toolNumDesc",
                 "ngChangeEventName":       "dataModified",
+                "optionValues":            "gtDescriptionList",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2125,6 +2126,7 @@ class GTMasterIdentificationController extends GTMasterController {
         this.getFedSupplyCodeList();
         this.getFedSupplyClassificationList();
         this.getAssetStatusList();
+        this.assignDescriptionListToGtMaster();
     }
 
     getCurrentDate() {

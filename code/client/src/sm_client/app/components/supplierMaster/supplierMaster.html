@@ -69,76 +69,6 @@
                     {{vm.vari[0].SM_GENERAL}}
             </a>
         </li>
-        <li id="supplierAddress" role="presentation" ui-sref-active="active" style="max-width:9em" ng-if="vm.domain.accessMap.tsAddress7">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_ADDRESS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smaddress"
-                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_ADDRESS}}
-            </a>
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_ADDRESS}}" class="inner_tab wrap-lablel"
-                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_ADDRESS}}
-            </a>
-        </li>
-        <li id="supplierHistory" role="presentation" ui-sref-active="active" style="max-width:13em" ng-if="vm.domain.accessMap.tsRatingHistory7">
-            <a id="tab_4" ng-attr-title="{{vm.vari[0].SM_RATINGHISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smratinghistory"
-                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_RATINGHISTORY}}
-            </a>
-            <a id="tab_4" ng-attr-title="{{vm.vari[0].SM_RATINGHISTORY}}" class="inner_tab wrap-lablel"
-                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_RATINGHISTORY}}
-            </a>
-       </li>
-        <li id="supplierSurvey" role="presentation" ui-sref-active="active" style="max-width:13em" ng-if="vm.domain.accessMap.tsSurveyResults7">
-            <a id="tab_5" ng-attr-title="{{vm.vari[0].SM_SURVEY_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smsurveyresults"
-                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_SURVEY_RESULTS}}
-            </a>
-            <a id="tab_5" ng-attr-title="{{vm.vari[0].SM_SURVEY_RESULTS}}" class="inner_tab wrap-lablel"
-                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_SURVEY_RESULTS}}
-            </a>
-        </li>
-        <li id="qualitativeAnalysis" role="presentation" ui-sref-active="active" style="max-width:16em" ng-if="vm.domain.accessMap.qic">
-            <a id="tab_6" ng-attr-title="{{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smqualitativeanalysis"
-                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}
-            </a>
-            <a id="tab_6" ng-attr-title="{{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}" class="inner_tab wrap-lablel"
-                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}
-            </a>
-        </li>
-        <li id="supplierRecovery" role="presentation" ui-sref-active="active" style="max-width:16em" ng-if="vm.domain.accessMap.tsSupplierRecovery7">
-            <a id="tab_7" ng-attr-title="{{vm.vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smsupplierrecovery"
-                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_SUPPLIER_RECOVERY}}
-            </a>
-            <a id="tab_7" ng-attr-title="{{vm.vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel"
-                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_SUPPLIER_RECOVERY}}
-            </a>
-        </li>
-        <li id="supplierProcess" role="presentation" ui-sref-active="active" style="max-width:13em" ng-if="vm.domain.accessMap.tsProcessCapability7">
-            <a id="tab_8" ng-attr-title="{{vm.vari[0].PROCESS_CAPABILITY}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smprocesscapability"
-                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].PROCESS_CAPABILITY}}
-            </a>
-            <a id="tab_8" ng-attr-title="{{vm.vari[0].PROCESS_CAPABILITY}}" class="inner_tab wrap-lablel"
-                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].PROCESS_CAPABILITY}}
-            </a>
-        </li>
-        <li id="supplierCurrentRating" role="presentation" ui-sref-active="active" style="max-width:13em" ng-if="vm.domain.accessMap.tsCurrentRatings7">
-            <a id="tab_9" ng-attr-title="{{vm.vari[0].CURRENT_RATING}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smcurrentrating"
-                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].CURRENT_RATING}}
-            </a>
-            <a id="tab_9" ng-attr-title="{{vm.vari[0].CURRENT_RATING}}" class="inner_tab wrap-lablel"
-                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].CURRENT_RATING}}
-            </a>
-        </li>
         <li id="supplierStatusUpdate" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.accessMap.tsStatusUpdates7">
             <a id="tab_10" ng-attr-title="{{vm.vari[0].SM_STATUS_UPDATE}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smstatusupdate"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
@@ -147,6 +77,16 @@
             <a id="tab_10" ng-attr-title="{{vm.vari[0].SM_STATUS_UPDATE}}" class="inner_tab wrap-lablel"
                 ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_STATUS_UPDATE}}
+            </a>
+        </li>
+        <li id="supplierAddress" role="presentation" ui-sref-active="active" style="max-width:9em" ng-if="vm.domain.accessMap.tsAddress7">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_ADDRESS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smaddress"
+                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_ADDRESS}}
+            </a>
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_ADDRESS}}" class="inner_tab wrap-lablel"
+                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_ADDRESS}}
             </a>
         </li>
         <li id="supplierReportSetup" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.accessMap.tsReportSetup7">
@@ -159,7 +99,37 @@
                     {{vm.vari[0].SM_REPORT_SETUP}}
             </a>
         </li>
-        <li id="supplierPartStatus" role="presentation" ui-sref-active="active" style="max-width:11em" ng-if="vm.domain.accessMap.tsPartStatus7">
+        <li id="supplierSurvey" role="presentation" ui-sref-active="active" style="max-width:13em" ng-if="vm.domain.accessMap.tsSurveyResults7">
+            <a id="tab_5" ng-attr-title="{{vm.vari[0].SM_SURVEY_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smsurveyresults"
+                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_SURVEY_RESULTS}}
+            </a>
+            <a id="tab_5" ng-attr-title="{{vm.vari[0].SM_SURVEY_RESULTS}}" class="inner_tab wrap-lablel"
+                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_SURVEY_RESULTS}}
+            </a>
+        </li>
+        <li id="supplierCurrentRating" role="presentation" ui-sref-active="active" style="max-width:13em" ng-if="vm.domain.accessMap.tsCurrentRatings7">
+            <a id="tab_9" ng-attr-title="{{vm.vari[0].CURRENT_RATING}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smcurrentrating"
+                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].CURRENT_RATING}}
+            </a>
+            <a id="tab_9" ng-attr-title="{{vm.vari[0].CURRENT_RATING}}" class="inner_tab wrap-lablel"
+                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].CURRENT_RATING}}
+            </a>
+        </li>
+        <li id="supplierHistory" role="presentation" ui-sref-active="active" style="max-width:13em" ng-if="vm.domain.accessMap.tsRatingHistory7">
+            <a id="tab_4" ng-attr-title="{{vm.vari[0].SM_RATINGHISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smratinghistory"
+                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_RATINGHISTORY}}
+            </a>
+            <a id="tab_4" ng-attr-title="{{vm.vari[0].SM_RATINGHISTORY}}" class="inner_tab wrap-lablel"
+                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_RATINGHISTORY}}
+            </a>
+       </li>
+       <li id="supplierPartStatus" role="presentation" ui-sref-active="active" style="max-width:11em" ng-if="vm.domain.accessMap.tsPartStatus7">
             <a id="tab_12" ng-attr-title="{{vm.vari[0].SM_PART_STATUS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smpartstatus"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_PART_STATUS}}
@@ -167,6 +137,16 @@
             <a id="tab_12" ng-attr-title="{{vm.vari[0].SM_PART_STATUS}}" class="inner_tab wrap-lablel"
                 ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_PART_STATUS}}
+            </a>
+        </li>
+        <li id="supplierPartCertification" role="presentation" ui-sref-active="active" style="max-width:15em" ng-if="vm.domain.accessMap.tsPnCertifications7">
+            <a id="tab_14" ng-attr-title="{{vm.vari[0].PART_CERTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smpartcertification"
+                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].PART_CERTIFICATION}}
+            </a>
+            <a id="tab_14" ng-attr-title="{{vm.vari[0].PART_CERTIFICATION}}" class="inner_tab wrap-lablel"
+                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].PART_CERTIFICATION}}
             </a>
         </li>
         <li id="supplierCommodity" role="presentation" ui-sref-active="active" style="max-width:11em" ng-if="vm.domain.accessMap.tsCommCodeStatus7">
@@ -179,14 +159,34 @@
                     {{vm.vari[0].SM_COMMODITY_STATUS}}
             </a>
         </li>
-        <li id="supplierPartCertification" role="presentation" ui-sref-active="active" style="max-width:15em" ng-if="vm.domain.accessMap.tsPnCertifications7">
-            <a id="tab_14" ng-attr-title="{{vm.vari[0].PART_CERTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smpartcertification"
+        <li id="supplierProcess" role="presentation" ui-sref-active="active" style="max-width:13em" ng-if="vm.domain.accessMap.tsProcessCapability7">
+            <a id="tab_8" ng-attr-title="{{vm.vari[0].PROCESS_CAPABILITY}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smprocesscapability"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].PART_CERTIFICATION}}
+                    {{vm.vari[0].PROCESS_CAPABILITY}}
             </a>
-            <a id="tab_14" ng-attr-title="{{vm.vari[0].PART_CERTIFICATION}}" class="inner_tab wrap-lablel"
+            <a id="tab_8" ng-attr-title="{{vm.vari[0].PROCESS_CAPABILITY}}" class="inner_tab wrap-lablel"
                 ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].PART_CERTIFICATION}}
+                    {{vm.vari[0].PROCESS_CAPABILITY}}
+            </a>
+        </li>
+        <li id="supplierRecovery" role="presentation" ui-sref-active="active" style="max-width:16em" ng-if="vm.domain.accessMap.tsSupplierRecovery7">
+            <a id="tab_7" ng-attr-title="{{vm.vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smsupplierrecovery"
+                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_SUPPLIER_RECOVERY}}
+            </a>
+            <a id="tab_7" ng-attr-title="{{vm.vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel"
+                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_SUPPLIER_RECOVERY}}
+            </a>
+        </li>
+        <li id="qualitativeAnalysis" role="presentation" ui-sref-active="active" style="max-width:16em" ng-if="vm.domain.accessMap.qic">
+            <a id="tab_6" ng-attr-title="{{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smqualitativeanalysis"
+                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}
+            </a>
+            <a id="tab_6" ng-attr-title="{{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}" class="inner_tab wrap-lablel"
+                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}
             </a>
         </li>
         <li id="supplierDocuments" role="presentation" ui-sref-active="active" style="max-width:13em" ng-if="vm.domain.accessMap.tsAssocDox7">

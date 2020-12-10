@@ -500,7 +500,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
-                                        <input type="checkbox" ng-model="vm.processReport.showSqlQueryOnReport" ng-disabled="vm.showSqlDisable"/>
+                                        <input type="checkbox" ng-model="vm.processReport.showSqlQueryOnReport" ng-disabled="vm.showSqlDisable || vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                                     </div>
                                 </div>
                             </div> -->
@@ -549,6 +549,14 @@
                                             </div>
                                         </div>
                                     </fieldset>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].CUSTOMER_REPORTABLE_ONLY}}</label>
+                                        <input type="checkbox" ng-model="vm.processReport.customerReportable"/>
+                                    </div>
                                 </div>
                             </div>
                         </fieldset>
@@ -895,14 +903,16 @@
     </div>
 </div>
 
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.reassign"></tipreassigneefindform>
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.reassign"></tipreassigneefindform>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 
-<tiploginidfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.loginId"></tiploginidfindform>
+<tiploginidfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.loginId"></tiploginidfindform>
 
-<tiplinkedcacreationprompt lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.linkedCaCreation"></tiplinkedcacreationprompt>
+<tiplinkedcacreationprompt lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.linkedCaCreation"></tiplinkedcacreationprompt>
 
-<tipsteporderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.stepOrder"></tipsteporderfindform>
+<tipsteporderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.stepOrder"></tipsteporderfindform>
 
 <tipemailreport lang='vm.vari[0]' pagescope='vm'></tipemailreport>
+
+<tipncworkflowholdstatusprompt lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.ncWorkflow"></tipncworkflowholdstatusprompt>

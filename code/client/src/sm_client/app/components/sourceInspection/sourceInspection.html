@@ -136,7 +136,7 @@
                                         <label>{{vm.vari[0].PO_NUMBER}}</label><span class="required" ng-show="vm.appliesToSiPoNumber && !vm.siPoLock && vm.poValidate == 'V' && ((vm.releaseNum || vm.releaseNum == 0) && !vm.siPoLineLock)">*</span>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" ng-model="vm.poNumber" ng-blur="vm.populateFields()" class="form-control uppercase" name="none" autocomplete="off">
+                                        <input type="text" ng-model="vm.poNumber" ng-blur="vm.poNumberBlur()" class="form-control uppercase" name="none" autocomplete="off">
                                         <span ng-click="vm.insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"/></span>
                                         <div ng-show="vm.invalidPO" class="alert alert-danger">
                                             <strong>{{vm.vari[0].ENTER_VALID_PO}}</strong>
@@ -188,7 +188,7 @@
                                         <label>{{vm.vari[0].INSPQTY}}</label><span class="required">*</span>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" validate-number class="form-control" min="0" ng-model="vm.inspQty" ng-blur="vm.validateInspQty(vm.inspQty)">
+                                        <input type="text" validate-number id="inspQty" class="form-control" min="0" ng-model="vm.inspQty" ng-blur="vm.validateInspQty(vm.inspQty)">
                                         <div ng-show="vm.InspQtyError" class="alert alert-danger">
                                             <strong>{{vm.vari[0].INSPQTY_NOT_GT}} {{vm.availableQty}}.</strong>
                                         </div>
@@ -198,9 +198,9 @@
                                         <div ng-show="vm.zeroQty" class="alert alert-danger">
                                             <strong>{{vm.vari[0].QTY_NOT_AVAILABLE_FOR_INSP}}.</strong>
                                         </div>
-                                        <div ng-show="vm.requiredInspQty" class="alert alert-danger">
+                                        <!-- <div ng-show="vm.requiredInspQty" class="alert alert-danger">
                                             <strong>{{vm.vari[0].INSP_QTY_REQ}}.</strong>
-                                        </div>
+                                        </div> -->
                                         <br/>
                                     </div>
                                 </div>

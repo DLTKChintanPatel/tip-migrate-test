@@ -1,4 +1,4 @@
-// LINT_TAG 63FAE5CC0B44F4456D2452293229F1FE2CD7276A1E4D8FFF2D09CC840505C0D8
+// LINT_TAG 2DC45172B755D6FB997C38D8FC2A959BE71FED872344C17C684ED3183DFF5F81
 'use strict';
 import $log from 'hlog';
 
@@ -15,8 +15,8 @@ class ShopFloorExecutionService {
         return this.dataService.registerSpcNumResults(request).then(result => result.data);
     }
 
-    listSpcSetups(request) {
-        return this.dataService.listSpcSetups(request).then(result => result.data);
+    getSpcSetup(request) {
+        return this.dataService.getSpcSetup(request).then(result => result.data);
     }
 
     listSpcCriteria(request) {
@@ -386,7 +386,7 @@ class ShopFloorExecutionService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.llSerialNumber;
                     if (options.data.traceBySerialNumber === 'T') {
-                        container.css('background-color', '#3693F8');
+                        container.addClass('tip-required-traceability-blue-background');
                     }
                 },
             },
@@ -399,7 +399,7 @@ class ShopFloorExecutionService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.lotCode;
                     if (options.data.traceByLotCode === 'T') {
-                        container.css('background-color', '#3693F8');
+                        container.addClass('tip-required-traceability-blue-background');
                     }
                 },
             },
@@ -432,7 +432,7 @@ class ShopFloorExecutionService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.dateCode;
                     if (options.data.traceByDateCode === 'T') {
-                        container.css('background-color', '#3693F8');
+                        container.addClass('tip-required-traceability-blue-background');
                     }
                 }
             },
@@ -444,7 +444,7 @@ class ShopFloorExecutionService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.heatCode;
                     if (options.data.traceByHeatCode === 'T') {
-                        container.css('background-color', '#3693F8');
+                        container.addClass('tip-required-traceability-blue-background');
                     }
                 }
             },
@@ -456,7 +456,7 @@ class ShopFloorExecutionService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.traceCode;
                     if (options.data.traceByTraceCode === 'T') {
-                        container.css('background-color', '#3693F8');
+                        container.addClass('tip-required-traceability-blue-background');
                     }
                 }
             },
@@ -468,7 +468,7 @@ class ShopFloorExecutionService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.receiverNumber;
                     if (options.data.traceByReceiverNumber === 'T') {
-                        container.css('background-color', '#3693F8');
+                        container.addClass('tip-required-traceability-blue-background');
                     }
                 }
             },
@@ -480,7 +480,7 @@ class ShopFloorExecutionService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.workOrder;
                     if (options.data.traceByWorkOrder === 'T') {
-                        container.css('background-color', '#3693F8');
+                        container.addClass('tip-required-traceability-blue-background');
                     }
                 }
             },
@@ -533,7 +533,7 @@ class ShopFloorExecutionService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.softwareCscName;
                     if (options.data.softwareRequired === 'T') {
-                        container.css('background-color', '#3693F8');
+                        container.addClass('tip-required-traceability-blue-background');
                     }
                 }
             },
@@ -545,7 +545,7 @@ class ShopFloorExecutionService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.softwareVersion;
                     if (options.data.softwareRequired === 'T') {
-                        container.css('background-color', '#3693F8');
+                        container.addClass('tip-required-traceability-blue-background');
                     }
                 }
             },
@@ -558,7 +558,7 @@ class ShopFloorExecutionService {
             },
             {
                 "alignment":    'center',
-                "dataType":     'date',
+                "dataType":     'datetime',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang.SHELF_LIFE_WIP_EXPIRATION
@@ -571,7 +571,7 @@ class ShopFloorExecutionService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.inventoryItemNumber;
                     if (options.data.traceByInventoryItemNumber === 'T') {
-                        container.css('background-color', '#3693F8');
+                        container.addClass('tip-required-traceability-blue-background');
                     }
                 }
             },
@@ -583,7 +583,7 @@ class ShopFloorExecutionService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.container;
                     if (options.data.traceByInventoryItemNumber === 'T') {
-                        container.css('background-color', '#3693F8');
+                        container.addClass('tip-required-traceability-blue-background');
                     }
                 }
             },
@@ -722,6 +722,19 @@ class ShopFloorExecutionService {
                     let cellvalue = ( data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true ) ? true : false;
                     return cellvalue;
                 }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llSupplyType',
+                "caption":      lang.LL_SUPPLY_TYPE,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ulInventoryItemNumber',
+                "caption":      lang.UPPER_LEVEL_INVENTORY_ITEM_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

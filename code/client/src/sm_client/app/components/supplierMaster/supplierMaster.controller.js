@@ -1,4 +1,4 @@
-// LINT_TAG E62A6921969756278294974C2778D2F9D01B5E80085AAB4D5DC7C398326E7D40
+// LINT_TAG FEA43059F4EA103EAB2FC95A02A9B48630DC0CAB9013A613D196CB198245E505
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -540,8 +540,8 @@ class SupplierMasterController extends ComponentController {
         if (!this.isNullOrEmpty(smRecord) && !this.isNullOrEmpty(smRecord.supplier) && elementIdList.length > 0) {
             let params = {
                 "elementIdList": elementIdList,
-                "vnumber":       smRecord.supplier,
-                "siteCode":      smRecord.siteCode,
+                "vnumber":       smRecord.supplier + '|' + smRecord.siteCode,
+                // "siteCode":      smRecord.siteCode,
                 "screenName":    this.name,
                 "businessUnit":  smRecord.businessUnit
             };
@@ -630,8 +630,8 @@ class SupplierMasterController extends ComponentController {
                     "customElementsData": dataToSave,
                     "loginId":            this.userData.loginId,
                     "businessUnit":       this.userData.businessUnit,
-                    "vnumber":            smRecord.supplier,
-                    "siteCode":           smRecord.siteCode,
+                    "vnumber":            smRecord.supplier + '|' + smRecord.siteCode,
+                    //                    "siteCode":           smRecord.siteCode,
                     "screenName":         this.name
                 };
                 this.dataService.saveCustomElementDataForSr(params).then(result => result.data).then(data => {
@@ -746,8 +746,14 @@ class SupplierMasterController extends ComponentController {
             case 'smAddress':
                 accessMap = this.domain.accessMap.tsAddress7;
                 break;
+            case 'smReportSetup':
+                accessMap = this.domain.accessMap.tsReportSetup7;
+                break;
             case 'smSurveyResults':
                 accessMap = this.domain.accessMap.tsSurveyResults7;
+                break;
+            case 'smCurrentRating':
+                accessMap = this.domain.accessMap.tsCurrentRatings7;
                 break;
         }
         return (accessMap != 'E' || isReadOnly);

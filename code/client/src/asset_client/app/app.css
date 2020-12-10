@@ -5714,6 +5714,18 @@ button.close {
   -webkit-overflow-scrolling: touch;
   outline: 0; }
 
+  .modalmachine {
+    display: none;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1250;
+    -webkit-overflow-scrolling: touch;
+    outline: 0; }
+
 .modal.fade .modal-dialog {
   -webkit-transform: translate(0, -25%);
   -ms-transform: translate(0, -25%);

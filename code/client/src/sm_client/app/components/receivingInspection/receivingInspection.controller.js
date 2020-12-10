@@ -1,4 +1,4 @@
-// LINT_TAG 5E7CBBDBBA56ED3C12EC98837E297F86FE02F35F896C7F00C3CA12068BBE951B
+// LINT_TAG 593193D87479A11605BAD406BF59B63ECB69647B3622B071914750CC60B3D47E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -195,6 +195,10 @@ class ReceivingInspectionController extends ComponentController {
                             self.domain.lookUpUIElementById[key].orignalCanFlowOver = self.domain.lookUpUIElementById[key].canFlowOver;
                             self.isCustomElementUpdated = true;
                         }
+                        if (self.domain.lookUpUIElementById[key].originalIsLocked != self.domain.lookUpUIElementById[key].isLocked) {
+                            self.domain.lookUpUIElementById[key].originalIsLocked = self.domain.lookUpUIElementById[key].isLocked;
+                            self.isCustomElementUpdated = true;
+                        }
                     }
                 }
             }
@@ -213,14 +217,13 @@ class ReceivingInspectionController extends ComponentController {
 
         if (this.name == "receivingInspectionIdentification") {
             elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
+            elementToView.isLocked = elementToView.isLocked === "T" ? true : false;
             //copy original value forcanFlowOver
             elementToView.orignalCanFlowOver = angular.copy(elementToView.canFlowOver);
+            elementToView.originalIsLocked = angular.copy(elementToView.isLocked);
         }
 
         if (this.isFromRiUIConfig) {
-            if (this.name == "receivingInspectionIdentification") {
-                elementToView.canFlowOver = elementToView.canFlowOver;
-            }
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateRiSetup(this);
@@ -233,6 +236,9 @@ class ReceivingInspectionController extends ComponentController {
 
         if (this.name == "receivingInspectionIdentification") {
             elementToView.isFlowOverIconVisible = true;
+            if (elementToView.elementType === 'receiverInterface') {
+                elementToView.isLockIconVisible = true;
+            }
         }
 
         //Convert String to JSON object
@@ -367,6 +373,7 @@ class ReceivingInspectionController extends ComponentController {
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
+                            case 'receiverInterface':
                                 this.domain.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
                                 break;
                             case 'textarea':
@@ -470,6 +477,7 @@ class ReceivingInspectionController extends ComponentController {
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
+                        case 'receiverInterface':
                             data.textValue = this.domain.customElementData[key];
                             break;
                         case 'textarea':
@@ -544,6 +552,7 @@ class ReceivingInspectionController extends ComponentController {
                 spec.elementId = this.domain.lookUpUIElementById[element].elementId;
                 spec.isRequired = this.domain.lookUpUIElementById[element].isRequired ? "T" : "F";
                 spec.canFlowOver = this.domain.lookUpUIElementById[element].canFlowOver ? "T" : "F";
+                spec.isLocked = this.domain.lookUpUIElementById[element].isLocked ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -844,7 +853,9 @@ class ReceivingInspectionController extends ComponentController {
 
     updateHostOrderNumber(transactList) {
         let hostNumberByQty = {};
-        if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0) {
+        if (this.domain.modifiedRiIdentRec.deliveryDateDetail &&
+            this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && this.domain.modifiedRiIdentRec.riRecord &&
+            this.domain.modifiedRiIdentRec.riRecord.traceFromHost) {
             for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
                 if (shipment.hostOrderNumber && !hostNumberByQty[shipment.hostOrderNumber]) {
                     hostNumberByQty[shipment.hostOrderNumber] = shipment.lotQty;

@@ -1,4 +1,4 @@
-// LINT_TAG 7BFD561D1FFC16D6DE6F10FA2831ACC2F76A0BE00B7EC9CB64B32C126852C409
+// LINT_TAG 378C6E31C47891BC2CCD622D383A58288578B02B6CB62A4AF1C7356F7ED05195
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,6 +7,7 @@ import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { runClockOff } from '../../../common/sfeClock/sfeClock.controller';
 import SfeTestInspectController from '../sfetestinspect.controller';
+import { openNcWorkflowHoldStatusPrompt } from '../../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -2306,6 +2307,30 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     updateSerialNumber(serialNumber) {
         this.componentDetails.serialNumber = serialNumber;
+    }
+
+    clickSubmitSNBeforeValidation() {
+        this.checkSerialsForNcHoldStatusWorkflow().then(() => {
+            this.clickSubmitSN();
+        });
+    }
+
+    checkSerialsForNcHoldStatusWorkflow() {
+        let deferred = this.$q.defer();
+        if (!this.assignedSerialNumbers || this.assignedSerialNumbers.length == 0) {
+            return deferred.resolve();
+        }
+        let params = {
+            "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+            "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "stepOrderSub":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            "serialList":    this.assignedSerialNumbers,
+            "moduleType":    "TI",
+            "businessUnit":  this.userData.businessUnit
+        };
+        openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        return deferred.promise;
     }
 }
 

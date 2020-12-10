@@ -1,4 +1,4 @@
-// LINT_TAG E3698ECC31C6FB4C8CD1B589D567BEE151BB37CABCC7F446BDDBF7888FFF363
+// LINT_TAG F0B99E62E34FECC2CD94AFC6C677B552F270E0603AAFBDEE4987B97ED85ED228
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -139,9 +139,15 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            let selectedRowKeys = e.component.getSelectedRowKeys();
-            if (!selectedRowKeys || selectedRowKeys.length == 0) {
-                e.component.selectRowsByIndexes( 0 );
+            if (this.partGroupToCommonCriteriaGridData && this.partGroupToCommonCriteriaGridData.length > 0) {
+                let selectedRowKeys = e.component.getSelectedRowKeys();
+                let lastSelectedRow = this.currentCriteriaRecord;
+                if (selectedRowKeys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    this.currentCriteriaRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    e.component.selectRows(this.currentCriteriaRecord, false);
+                }
             }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -219,7 +225,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 } else if (col.dataField === 'warehouse') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.warehouse) {
-                            container.append(`${options.data.warehouse} `);
+                            container.append(`${options.data.warehouse}`);
                         } else {
                             container.append(`${""} `);
                         }
@@ -228,6 +234,19 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.warehouse,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                }
+                            });
+
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 

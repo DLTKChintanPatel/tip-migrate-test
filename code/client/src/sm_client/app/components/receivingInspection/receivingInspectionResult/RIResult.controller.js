@@ -1,4 +1,4 @@
-// LINT_TAG 3371F6D72497B24DF08C318BD956072B0120CB1BAB6801459F09B9F73343C725
+// LINT_TAG 72BD812012C01399063021B9FEA38CB7793C22059AF40B9BB1704C92C69AADE2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -664,12 +664,12 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     getSpcSetup() {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             if (this.spcSetup) {
                 resolve(true);
             } else {
                 let params = { "businessUnit": this.userData.businessUnit };
-                this.receivingInspectionService.listSpcSetups(params).then(data => {
+                this.receivingInspectionService.getSpcSetup(params).then(data => {
                     if (data.message) {
                         reject(data.message);
                     } else if (data.spcSetupList.length > 0) {
@@ -1454,11 +1454,11 @@ class RIResultController extends ReceivingInspectionController {
             "selectLinesNotSerialNumbers": true,
             "selectedFailedCriteria":      this.selectedFailedCriteria,
             "transactionList":             this.getSelectedMrbSerials(),
-            "moduleFk":          this.domain.riSetup.riSetupPk,
-            "moduleRev":         this.domain.riSetup.risetupSn,
-            "moduleName":        "RI",
-            "moduleSn":          this.domain.riSetup.risetupSn,
-            "screenNameforCustomData":        "receivingInspectionIdentification"
+            "moduleFk":                    1,
+            "moduleRev":                   this.domain.riSetup.risetupSn,
+            "moduleName":                  "RI",
+            "moduleSn":                    this.domain.riSetup.risetupSn,
+            "screenNameforCustomData":     "receivingInspectionIdentification"
         };
         this.findFormLoaded.tiplinkednccreationprompt = true;
         this.timeout(() => {

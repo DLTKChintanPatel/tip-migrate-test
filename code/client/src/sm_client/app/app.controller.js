@@ -1,4 +1,4 @@
-// LINT_TAG 102E20B876CB4F0DB39137AEEF7B545E6CCB796A0A1A2E7C880690A81D9736D7
+// LINT_TAG A0C738854B70178986A5801D5B55ADF8030F7381218A1E9D0362162C4909A8BD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -631,6 +631,11 @@ class AppController extends ComponentController {
                             window.localStorage.removeItem('chgPwNextLogin');
                             window.localStorage.removeItem('loginIdToChangePassword');
                             window.localStorage.removeItem('loginIdModify');
+                            window.localStorage.removeItem('ncNumber');
+                            window.localStorage.removeItem('siteCode');
+                            window.localStorage.removeItem('supplierNumber');        
+                            window.localStorage.removeItem('securityGroups');  
+
                         }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
@@ -1262,6 +1267,10 @@ class AppController extends ComponentController {
         } else {
             this.dataService.getVersionInfo().then(data => {
                 this.tipQaVersion = data.data.buildNumber;
+                let li = this.userData.licenseInfo;
+                if ( !li.licenseType || li.licenseType.toUpperCase() != "PRODUCTION") {
+                    this.tipQaVersion = ''.concat(this.tipQaVersion, '[', data.data.ciBuildNumber, ']');
+                }
                 this.tipQaBuildDate = data.data.buildDate;
                 angular.element("#aboutTipQA").modal("show");
             });
@@ -1364,6 +1373,10 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('chgPwNextLogin');
                     window.localStorage.removeItem('loginIdToChangePassword');
                     window.localStorage.removeItem('loginIdModify');
+                    window.localStorage.removeItem('ncNumber');
+                    window.localStorage.removeItem('siteCode');
+                    window.localStorage.removeItem('supplierNumber');        
+                    window.localStorage.removeItem('securityGroups');  
                 }
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
@@ -2558,6 +2571,13 @@ class AppController extends ComponentController {
                         {
                             "li": [
                                 {
+                                    "isVisible":  this.userCanViewPage('RIfrmRiFirstArticleRpt36'),
+                                    "name":       lang.FIRST_ARTICLE_INSPECTION,
+                                    "url":        "app.rifai",
+                                    "parentName": "app.rifai",
+                                    "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiFirstArticleRpt36 ? this.userData.menuAccessMap.RIfrmRiFirstArticleRpt36.accessType : "N"
+                                },
+                                {
                                     "isVisible":  this.userCanViewPage('RIfrmRiWarning36'),
                                     "name":       lang.RI_WARNING,
                                     "url":        "app.riwarning.riwarningschedule",
@@ -2814,7 +2834,18 @@ class AppController extends ComponentController {
 
                     },
                     {
-                        "menuName": lang.REPORTS
+                        "menuName": lang.REPORTS,
+                        "ul":       [ {
+                            "li": [
+                                {
+                                    "isVisible":  this.userCanViewPage("IPfrmIpFirstArticleRpt1092"),
+                                    "name":       lang.FIRST_ARTICLE_INSPECTION,
+                                    "url":        "app.ipfai",
+                                    "parentName": "app.ipfai",
+                                    "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpFirstArticleRpt1092 ? this.userData.menuAccessMap.IPfrmIpFirstArticleRpt1092.accessType : "N"
+                                }
+                            ]
+                        } ]
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -5039,18 +5070,18 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.RIfrmGWarehouse92 ? this.userData.menuAccessMap.RIfrmGWarehouse92.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmGWorkCenter188'),
+                                        "isVisible":  this.userCanViewPage('MDfrmWorkCenter953'),
                                         "name":       lang.WORK_CENTER,
                                         "url":        "app.codemaintenance.workcenter.workcenterquery",
                                         "parentName": "app.codemaintenance.workcenter",
-                                        "accessType": this.userData && this.userData.menuAccessMap.NCfrmGWorkCenter188 ? this.userData.menuAccessMap.NCfrmGWorkCenter188.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmGWorkOrderType188'),
+                                        "isVisible":  this.userCanViewPage('MDfrmWorkOrderType953'),
                                         "name":       lang.WORK_ORDER_TYPE,
                                         "url":        "app.codemaintenance.workordertype.workordertypequery",
                                         "parentName": "app.codemaintenance.workordertype",
-                                        "accessType": this.userData && this.userData.menuAccessMap.NCfrmGWorkOrderType188 ? this.userData.menuAccessMap.NCfrmGWorkOrderType188.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkOrderType953 ? this.userData.menuAccessMap.MDfrmWorkOrderType953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmGTaskCodes953'),

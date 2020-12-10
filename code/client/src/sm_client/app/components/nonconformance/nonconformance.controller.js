@@ -1,7 +1,7 @@
-// LINT_TAG AA8519CF245B530E10240094AB7FB9D2CF72F4E7049CE32111C85F161175CECF
+// LINT_TAG 2A1A25B826FA8C5D2192A1AD915C7CF04EE9E84DCE06E6679E956A6808AAAC21
 'use strict';
 import $log from 'hlog';
-import lodash from 'lodash';
+import lodash, { defer } from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, initGridStateStoring, gridGetSelectedRowsDataAll, getToolBarConfig } from '../grid/grid.controller';
@@ -14,6 +14,7 @@ import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/l
 import { openStepOrderFindForm } from './../common/stepOrderFindForm/stepOrderFindForm.controller';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
 import * as dx from 'DevExpress/dist/js/dx.all';
+import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService) {
@@ -28,7 +29,6 @@ class NonconformanceController extends ComponentController {
         this.$compile = $compile;
         this.Scope = $scope.vm;
         this.timeout = $timeout;
-        this.findFormLoaded = {};
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -495,7 +495,8 @@ class NonconformanceController extends ComponentController {
             'showSubassy':             true,
             'includeSerials':          true,
             'includeNonSerials':       true,
-            'onlySelectedLines':       false
+            'onlySelectedLines':       false,
+            'customerReportable':      false
         };
         this.ncReportOptionChanged();
         this.processReport.letters = [];
@@ -1225,7 +1226,7 @@ class NonconformanceController extends ComponentController {
             } else {
                 this.lockNc(this.domain.ncData.ncsn).then( data => {
                     if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
-                        this.findFormLoaded.reassign = true;
+                        this.domain.findFormLoaded.reassign = true;
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             angular.element('#reassignModel').modal('show');
                             openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T');
@@ -2628,14 +2629,14 @@ class NonconformanceController extends ComponentController {
     }
 
     drilldownAssignedTo() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
     drilldownRevisedBy() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
@@ -2643,7 +2644,7 @@ class NonconformanceController extends ComponentController {
 
     openLoginIdFindForm(rowIndex) {
         if (!this.ncSubscriptionModified || this.getFilteredNcSubscriptionData()[rowIndex].ncSubscriptionRelationPk == this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
-            this.findFormLoaded.loginId = true;
+            this.domain.findFormLoaded.loginId = true;
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 this.loginIdRowIndex = rowIndex;
                 angular.element('#loginIdQuery').modal('show');
@@ -2654,7 +2655,7 @@ class NonconformanceController extends ComponentController {
 
     /**Called when user click on Add Data segment from NC Type setup */
     addDataSegment() {
-        this.findFormLoaded.dataSegment = true;
+        this.domain.findFormLoaded.dataSegment = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let findFormParams = {
                 "appliesTo": "NC"
@@ -2725,13 +2726,9 @@ class NonconformanceController extends ComponentController {
             elementToView.orignalIsLocked = angular.copy(elementToView.isLocked);
             elementToView.orignalCanFlowOver = angular.copy(elementToView.canFlowOver);
         }
-      
+
         if (this.isFromNcUIConfig) {
             elementToView.forceRequired = elementToView.isRequired;
-            if (this.name == "ncIdentification") {
-                elementToView.isLocked = elementToView.isLocked;
-                elementToView.canFlowOver = elementToView.canFlowOver;
-            }
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateNcType(this);
@@ -2741,6 +2738,12 @@ class NonconformanceController extends ComponentController {
         if (this.name == "ncIdentification") {
             elementToView.isFlowOverIconVisible = true;
             elementToView.isLockIconVisible = true;
+            if (elementToView.elementType === 'receiverInterface') {
+                elementToView.isFlowOverIconVisible = false;
+                elementToView.isRequiredIconVisible = false;
+                elementToView.canFlowOver = false;
+                elementToView.isRequired = false;
+            }
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = false;
@@ -2882,6 +2885,7 @@ class NonconformanceController extends ComponentController {
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
+                        case 'receiverInterface':
                             this.customElementData[elementIdList[i]] = '';
                             break;
                         case 'textarea':
@@ -2913,7 +2917,7 @@ class NonconformanceController extends ComponentController {
         }
     }
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement(dataFromDb, validationOnly) {
+    assignCustomDataToElement(dataFromDb, validationOnly, moduleName, isfromOtherModule) {
         let customElementData = validationOnly ? {} : this.customElementData;
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
@@ -2924,6 +2928,7 @@ class NonconformanceController extends ComponentController {
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
+                            case 'receiverInterface':
                                 customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
                             case 'textarea':
@@ -2933,11 +2938,19 @@ class NonconformanceController extends ComponentController {
                                         customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     } else {
                                         this.customElementMemoUpdating = true;
-                                        this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                            customElementData[dataFromDb[i].elementId] = data.text;
-                                            this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
-                                            this.customElementMemoUpdating = false;
-                                        });
+                                        if (isfromOtherModule) {
+                                            this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
+                                                customElementData[dataFromDb[i].elementId] = data.text;
+                                                this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
+                                                this.customElementMemoUpdating = false;
+                                            });
+                                        } else {
+                                            this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                                customElementData[dataFromDb[i].elementId] = data.text;
+                                                this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
+                                                this.customElementMemoUpdating = false;
+                                            });
+                                        }
                                         this.lookUpUIElementById[key].textMtsn = dataFromDb[i].textMtsn;
                                     }
                                 } else {
@@ -3077,6 +3090,21 @@ class NonconformanceController extends ComponentController {
         });
     }
 
+    // Return memotext for mtsn from other modules
+    getMemoTextByMtsnFromOtheModule(mtsn, moduleName) {
+        let ncParams = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   moduleName,
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.dataService.getMemoText(ncParams).then(data => {
+            if (data.data) {
+                return data.data;
+            }
+        });
+    }
+
     /**Save custom element data in DB*/
     saveCustomElementsData(ncLetter, ncLine) {
         let dataToSave = this.createCustomElemenetDataDto();
@@ -3140,12 +3168,13 @@ class NonconformanceController extends ComponentController {
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
+                        case 'receiverInterface':
                             data.textValue = this.customElementData[key];
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal && !this.customElementMemoUpdating && (!this.lookUpUIElementById[key].textMtsn || 'memoTextOriginal' in this.lookUpUIElementById[key])) {
+                            if ((data.memoText != this.lookUpUIElementById[key].memoTextOriginal && !this.customElementMemoUpdating && (!this.lookUpUIElementById[key].textMtsn || 'memoTextOriginal' in this.lookUpUIElementById[key])) || this.saveCustomDataFromOtherModule) {
                                 data.isMemoTextChanged = true;
                             }
                             if (this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp) {
@@ -3320,7 +3349,7 @@ class NonconformanceController extends ComponentController {
         }
         this.lockNc(this.domain.ncData.ncRecord.ncsn).then( data => {
             if (this.domain.lockedNcsn == this.domain.ncData.ncRecord.ncsn && !this.domain.lockedByOther) {
-                this.findFormLoaded.linkedCaCreation = true;
+                this.domain.findFormLoaded.linkedCaCreation = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     openLinkedCaCreationPrompt( this, params);
                 }, 0);
@@ -3632,49 +3661,51 @@ class NonconformanceController extends ComponentController {
     }
 
     saveNcData(rec) {
-        this.ncRecord = rec;
-        if (this.ncRecord.ncPo) {
-            this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
-        }
-        this.ncRecord.businessUnit = this.ncRecord.businessUnit ? this.ncRecord.businessUnit : this.userData.businessUnit;
-        this.ncRecord.ncType = this.ncRecord.ncType ? this.ncRecord.ncType : this.domain.getNcType().typeCode;
-        this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev ? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
+        this.validateNcWorkFlowHoldStatus(rec, this.serialMasterList).then(() => {
+            this.ncRecord = rec;
+            if (this.ncRecord.ncPo) {
+                this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
+            }
+            this.ncRecord.businessUnit = this.ncRecord.businessUnit ? this.ncRecord.businessUnit : this.userData.businessUnit;
+            this.ncRecord.ncType = this.ncRecord.ncType ? this.ncRecord.ncType : this.domain.getNcType().typeCode;
+            this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev ? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
 
-        let ncRecordParams = {};
-        ncRecordParams.nonconformance = angular.copy(this.ncRecord);
-        if (ncRecordParams.nonconformance.ncDateCreat) {
-            ncRecordParams.nonconformance.ncDateCreat = this.dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
-        } else {
-            ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
-        }
-        if (ncRecordParams.nonconformance.dueDate) {
-            ncRecordParams.nonconformance.dueDate = this.dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
-        } else {
-            ncRecordParams.nonconformance.dueDate = $('#dueDate').val() ? $('#dueDate').val() : null;
-        }
+            let ncRecordParams = {};
+            ncRecordParams.nonconformance = angular.copy(this.ncRecord);
+            if (ncRecordParams.nonconformance.ncDateCreat) {
+                ncRecordParams.nonconformance.ncDateCreat = this.dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
+            } else {
+                ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
+            }
+            if (ncRecordParams.nonconformance.dueDate) {
+                ncRecordParams.nonconformance.dueDate = this.dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
+            } else {
+                ncRecordParams.nonconformance.dueDate = $('#dueDate').val() ? $('#dueDate').val() : null;
+            }
 
-        ncRecordParams.loginId = this.userData.loginId;
-        ncRecordParams.businessUnit = this.userData.businessUnit;
-        ncRecordParams.isNcCreating = this.domain.isNcCreating;
-        ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
-        ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating;
-        ncRecordParams.isNcTypeModified = this.domain.ncTypeModified;
-        ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
+            ncRecordParams.loginId = this.userData.loginId;
+            ncRecordParams.businessUnit = this.userData.businessUnit;
+            ncRecordParams.isNcCreating = this.domain.isNcCreating;
+            ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
+            ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating;
+            ncRecordParams.isNcTypeModified = this.domain.ncTypeModified;
+            ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
 
-        //ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
-        ncRecordParams.serialMaster = this.serialMasterList;
+            //ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
+            ncRecordParams.serialMaster = this.serialMasterList;
 
-        this.dataService.saveNcIdentification(ncRecordParams)
-            .then(data => {
-                data = data.data;
-                $log.info('saveNcDataToDb Received: ', data);
-                let message = data.message;
-                if (message) {
-                    this.handleValidationErrors(message);
-                } else {
-                    this.domain.isNcUpdating = false;
-                }
-            });
+            this.dataService.saveNcIdentification(ncRecordParams)
+                .then(data => {
+                    data = data.data;
+                    $log.info('saveNcDataToDb Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        this.handleValidationErrors(message);
+                    } else {
+                        this.domain.isNcUpdating = false;
+                    }
+                });
+        });
     }
 
     workFlowActive() {
@@ -3734,9 +3765,8 @@ class NonconformanceController extends ComponentController {
             if (data.data.message) {
                 this.focusId = data.data.message;
                 let field = (this.focusId == "reworkOperationCode") ? "REWORK" : "HOLD";
-                this.warningMessage = this.vari[0].OP_DOES_NOT_EXIST_ROUTING;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][field]);
-                angular.element('#workflowModal').modal('hide');
+                this.warningMessage = this.getVariMessage("OP_DOES_NOT_EXIST_ROUTING");
+                this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage(field));
                 angular.element('#workflowWarningMess').modal('show');
             } else {
                 angular.element('#workflowModal').modal('hide');
@@ -3763,15 +3793,15 @@ class NonconformanceController extends ComponentController {
 
     stepOrderFindHold() {
         this.workFlowStepFind = "hold";
-        this.findFormLoaded.stepOrder = true;
+        this.domain.findFormLoaded.stepOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+            openStepOrderFindForm(this, this.ncRecord.workOrder);
         }, 0);
     }
 
     stepOrderFindRework() {
         this.workFlowStepFind = "rework";
-        this.findFormLoaded.stepOrder = true;
+        this.domain.findFormLoaded.stepOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
         }, 0);
@@ -4016,6 +4046,8 @@ class NonconformanceController extends ComponentController {
                                 this.domain.ncTypeToNcProcessReportList = data.data.ncTypeToNcProcessReportList;
                                 this.filterReportSetup();
                             }
+                            let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
+                            this.processReport.customerReportable = processReportSetup ? processReportSetup.dfltCustomerReportable == 'T' : false;
                         });
                     }
                 }
@@ -4140,6 +4172,7 @@ class NonconformanceController extends ComponentController {
         let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
         this.ncProcessReport = processReportSetup ? processReportSetup : {};
         this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
+        this.processReport.customerReportable = processReportSetup ? processReportSetup.dfltCustomerReportable == 'T' : false;
     }
 
     clearSelectedLetterAndLine() {
@@ -4409,6 +4442,35 @@ class NonconformanceController extends ComponentController {
                 this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
             }
         }
+    }
+
+    validateNcWorkFlowHoldStatus(ncRecord, serialMasterList) {
+        let deferred = this.$q.defer();
+        if (!serialMasterList || serialMasterList.length == 0
+            || this.domain.ncType.enableNcHold == "F" || !this.domain.isNcCreating) {
+            deferred.resolve();
+        } else {
+            let serialList = [];
+            serialMasterList.forEach(serial => {
+                if (!this.isNullOrEmpty(serial.serialNumber)) {
+                    serialList.push(serial.serialNumber);
+                }
+            });
+            let params = {
+                "workOrder":     ncRecord.workOrder,
+                "operationCode": ncRecord.operationCode,
+                "stepOrder":     ncRecord.stepOrder,
+                "stepOrderSub":  ncRecord.stepOrderSub,
+                "serialList":    serialList,
+                "moduleType":    "NC",
+                "businessUnit":  this.userData.businessUnit
+            };
+            this.domain.findFormLoaded.ncWorkflow = true;
+            setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
+                openNcWorkflowHoldStatusPrompt(this, params, deferred);
+            }, 0);
+        }
+        return deferred.promise;
     }
 }
 

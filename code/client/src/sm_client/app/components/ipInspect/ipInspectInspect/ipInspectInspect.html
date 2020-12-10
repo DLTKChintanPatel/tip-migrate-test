@@ -103,8 +103,9 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="traceabilityContainer">
-                            <input ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"
-                            class="form-control" id="resultTraceability"
+                            <input type="text" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"
+                            ng-change="vm.dataModified()" ng-model="vm.faiResultTrace"
+                            class="form-control" id="resultTraceability" 
                             ng-focus="vm.helpModalListener(vm.vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:4')" ></input>
                         </div>
                     </div>
@@ -160,7 +161,7 @@
                     <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.deleteCriteria()" ng-hide="vm.selectedCriteria.critType != 'X' && vm.selectedCriteria.critType != 'I'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].DELETE_INSERTED }}</div></button>
                     <div style="margin-top: 5px; margin-bottom: 5px">
                         <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(true)" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].EDIT_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].EDIT_INSERTED }}</div></button>
-                        <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(false)" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}</div></button>
+                        <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(false)" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].INSERTED_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vm.vari[0].INSERTED_CRITERIA_INSTRUCTION }}</div></button>
                     </div>
                 </div>
                 <div ng-hide="vm.insertCriteriaObj.insertCommon != true">  
@@ -200,13 +201,13 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea id="instructionsMemo" ng-change="vm.changedMemotext()" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller"
+                            <textarea id="instructionsMemo" ng-change="vm.changedBlankInstText()" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller"
                             rows="5"  ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:8')" ></textarea>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <attachmentbar  settings="vm.instructionEditAttachSettings"
+                            <attachmentbar  settings="vm.instructionEditAttachSettings" save-parent="vm.saveEditInstructionsAttachments(attachmentGrp)"
                             ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:9')" ></attachmentbar>
                         </div>
                     </div>
@@ -214,7 +215,9 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" >{{vm.vari[0].CANCEL }}</div></button>
-                <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaDone()" ng-disabled="!vm.insertCriteriaObj.commonCriteria && !vm.insertCriteriaObj.blankCriteria && !vm.insertCriteriaObj.blankDescription" data-dismiss="modal" ng-attr-title="{{vm.vari[0].DONE }}"><div class="fixed-length" >{{vm.vari[0].DONE }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaDone()" 
+                    ng-disabled="!vm.insertCriteriaObj.commonCriteria && !vm.insertCriteriaObj.blankCriteria 
+                    && !vm.insertCriteriaObj.blankDescription && !vm.updateBlankCriteria" data-dismiss="modal" ng-attr-title="{{vm.vari[0].DONE }}"><div class="fixed-length" >{{vm.vari[0].DONE }}</div></button>
             </div>
         </div>
     </div>
@@ -409,6 +412,20 @@
                     <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
                     <input type="text" ng-model="vm.currentCritCodeDeviceId" ng-change="vm.dataChanged()" class="form-control" capitalize = "true"/>
                 </div>
+                <div ng-if="vm.customDataMachineFunctioning">
+                    <label class="wrap-lablel">{{ vm.vari[0].VARIABLE_ACTUAL }}</label>
+                    <input id ="machineVariableActual" type="number" ng-model="vm.machineVariableActual" class="form-control" readonly/>
+                </div>
+                <div ng-if="vm.customDataMachineFunctioning">
+                    <div class="col-md-4">
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OBTAIN}}" ng-click="vm.initiateMachineFunction()"
+                        ng-disabled="(vm.currentCritCodeDeviceId == null || vm.currentCritCodeDeviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OBTAIN }}</div></button>
+                    </div>
+                    <div class="col-md-4">
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
                 <div class = "row">
@@ -419,7 +436,7 @@
                     </div>
                     <div class="col-md-2"></div>
                     <div class ="col-md-2">
-                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click = "" data-dismiss="modal"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click = "vm.machineModalClickCancel()" data-dismiss="modal"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
                     </div>
                     <div class = "col-md-3">
                     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG F349183E2C541D2E38B039B848EFB0A63E8A0A29DC8DD421089C5DBA9ADABE61
+// LINT_TAG FDC4602C73769F01D6DC9245B535364DE5ED4E08BA402FF42F36767583A33059
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -254,6 +254,13 @@ class BusinessUnitSetupController extends ComponentController {
                             this.domain.navigateList.push( data.data.businessUnitObj);
                             this.domain.currentGridPointer = this.domain.navigateList.length - 1;
                         }
+                    }
+                    if (this.domain.isControlInspectionsAtMbuModified && this.domain.currentBuRecord.buIsMasterBu == "T") {
+                        let childBuList = this.domain.businessUnitList.filter(bu => bu.parentBu == this.domain.currentBuRecord.businessUnit);
+                        childBuList.forEach(bu => {
+                            bu.controlInspectionsAtMbu = this.domain.currentBuRecord.controlInspectionsAtMbu;
+                        });
+                        this.domain.isControlInspectionsAtMbuModified = false;
                     }
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;

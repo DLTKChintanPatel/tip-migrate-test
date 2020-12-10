@@ -1,4 +1,4 @@
-// LINT_TAG 273542BA4B04E5FCB7C794C106B0D7E70C3D2888B5D9589AAEE1EDC3F2927B4E
+// LINT_TAG A9BEF0AF877A71E321C232B914DB66D303B5918CF926B71DC83C86D5BE1A7F8C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -209,6 +209,7 @@ class IpInspectResultController extends IpInspectController {
                 this.inspectorRemarksAttachSettings.attachmentGrp = self.inspectionData.ipRec.attachmentGrp;
                 this.getTotalNcQtyForLinkedNC();
                 this.ipInspectResultgridCanEdit = (this.canEditIP() && this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T');
+                this.checkNcWorkFlowValidation();
             } );
         }
     }
@@ -582,7 +583,7 @@ class IpInspectResultController extends IpInspectController {
                         "displayLabelID":    "COUNTRY_ORIGIN",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
-                        "ngChangeEventName": "setHasChanged",
+                        "ngChangeEventName": "countryOfOriginChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "country"
                     },
@@ -592,7 +593,7 @@ class IpInspectResultController extends IpInspectController {
                         "displayLabelID":    "ADDITIONAL_CHANGES",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
-                        "ngChangeEventName": "setHasChanged",
+                        "ngChangeEventName": "additionalChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "additionalChanges"
                     },
@@ -758,7 +759,7 @@ class IpInspectResultController extends IpInspectController {
                         "displayLabelID":    "COUNTRY_ORIGIN",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther,
-                        "ngChangeEventName": "setHasChanged",
+                        "ngChangeEventName": "countryOfOriginChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "country"
                     },
@@ -768,7 +769,7 @@ class IpInspectResultController extends IpInspectController {
                         "displayLabelID":    "ADDITIONAL_CHANGES",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
-                        "ngChangeEventName": "setHasChanged",
+                        "ngChangeEventName": "additionalChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "additionalChanges"
                     },
@@ -917,6 +918,12 @@ class IpInspectResultController extends IpInspectController {
 
     inspByChanged() {
         this.inspByFlag = true;
+        this.dataModified();
+        this.setHasChanged();
+    }
+
+    countryOfOriginChanged() {
+        this.dataModified();
         this.setHasChanged();
     }
 
@@ -937,6 +944,11 @@ class IpInspectResultController extends IpInspectController {
             this.warningMessage = this.vari[0].INSPECTION_OPEN_QTY_GREATER_THEN_ZERO;
             angular.element( '#ipWarningMessageResult' ).modal( 'show' );
         }
+    }
+
+    additionalChanged() {
+        this.dataModified();
+        this.setHasChanged();
     }
 
     //Validate required tools usage
@@ -1377,12 +1389,12 @@ class IpInspectResultController extends IpInspectController {
     }
 
     getSpcSetup() {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             if (this.spcSetup) {
                 resolve(true);
             } else {
                 let params = { "businessUnit": this.userData.businessUnit };
-                this.ipInspectResultService.listSpcSetups(params).then(data => {
+                this.ipInspectResultService.getSpcSetup(params).then(data => {
                     if (data.message) {
                         reject(data.message);
                     } else if (data.spcSetupList.length > 0) {
@@ -2057,7 +2069,7 @@ class IpInspectResultController extends IpInspectController {
         if ( this.traceableRecord && this.criteriaSelectGridData && this.criteriaSelectGridData.length > 1 ) {
             angular.element( '#ipCriteriaSelectModal' ).modal( 'show' );
             this.selectCriteriaGridConfig = this.getSelectCriteriaGridConfig();
-            setTimeout( () => {
+            this.timeout( () => {
                 getGridInstance( this.selectCriteriaGridContainer ).refresh();
             }
                 , 2000 );
@@ -2448,28 +2460,36 @@ class IpInspectResultController extends IpInspectController {
             return;
         }
 
-        let serials = [];
-
-        mrbSerials.forEach(row => {
-            serials.push(row.serialNum);
-        });
-
         //Make a list of unique serial numbers for the TraceableElements.
-        var traceableElements = [];
-        serials.forEach( sn => {
-            const transactSN = lodash.find( this.serialList, { 'serialNum': sn } );
-            traceableElements.push( {
-                "businessUnit":      this.inspectionData.ipRec.businessUnit,
-                "transactSn":        0,
-                "serialNumber":      sn,
-                "dateCode":          null,
-                "heatCode":          null,
-                "lotCode":           null,
-                "traceCode":         null,
-                "quantity":          1,
-                "modLinkTransactSn": transactSN.ipTransactSn,
-                "modLinkFrom":       "IP"
-            } );
+        let traceableElements = [];
+        mrbSerials.forEach( row => {
+            let transactSN;
+
+            if (row.serialNum) {
+                transactSN = lodash.find( this.serialList, { 'serialNum': row.serialNum } );
+            } else if (row.lotCode) {
+                transactSN = lodash.find( this.serialList, { 'lotCode': row.lotCode } );
+            } else if (row.dateCode) {
+                transactSN = lodash.find( this.serialList, { 'dateCode': row.dateCode } );
+            } else if (row.heatCode) {
+                transactSN = lodash.find( this.serialList, { 'heatCode': row.heatCode } );
+            } else if (row.traceCode) {
+                transactSN = lodash.find( this.serialList, { 'traceCode': row.traceCode } );
+            }
+            if (transactSN) {
+                traceableElements.push( {
+                    "businessUnit":      this.inspectionData.ipRec.businessUnit,
+                    "transactSn":        0,
+                    "serialNumber":      row.serialNum,
+                    "dateCode":          row.dateCode,
+                    "heatCode":          row.heatCode,
+                    "lotCode":           row.lotCode,
+                    "traceCode":         row.traceCode,
+                    "quantity":          row.quantity ? row.quantity : 1,
+                    "modLinkTransactSn": transactSN.ipTransactSn,
+                    "modLinkFrom":       "IP"
+                } );
+            }
         } );
 
         var defects = [];
@@ -2557,7 +2577,7 @@ class IpInspectResultController extends IpInspectController {
             "partCriticalityCode": this.inspectionData.ipRec.partCriticalityCode,
             "drawingRev":          this.inspectionData.ipRec.drawingRev
         };
-        if ( this.traceableRecord ) {
+        if ( traceableElements.length > 0 ) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
             if ( this.processMode == "update" ) {
                 this.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
@@ -3146,7 +3166,9 @@ class IpInspectResultController extends IpInspectController {
         } else if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType != 'E' ) {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
-            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly);
+            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) && !this.domain.ncHoldStatusWorkflow;
+        } else if (this.domain.ncHoldStatusWorkflow) {
+            returnVal = false;
         }
         return returnVal;
     }

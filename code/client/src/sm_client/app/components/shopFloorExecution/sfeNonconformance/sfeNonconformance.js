@@ -1,4 +1,4 @@
-// LINT_TAG 82D10CC7C1661C611B4332959DC9746B3300C72D8CE27AC72CDE043153394998
+// LINT_TAG 9E7BBAA208F79F82DA1A3739AE8D11EC7495AB557439FBA580EDF097C67FD873
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -23,6 +23,7 @@ import nonconformanceService from '../../nonconformance/nonconformance.svc';
 import 'angular-ui-sortable';
 import template from './sfeNonconformance.html!text';
 import controller from '../../nonconformance/nonconformanceState.controller';
+import ncWorkflowHoldStatusPrompt from '../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt';
 
 let sfeNonconformanceComponent = function() {
     return {
@@ -50,7 +51,8 @@ let sfeNonconformance = angular.module('sfeNonconformance', [
     ncActionHistory.name,
     'linkedcacreationprompt',
     'reassigneefindform',
-    'sfeclock'
+    'sfeclock',
+    ncWorkflowHoldStatusPrompt.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

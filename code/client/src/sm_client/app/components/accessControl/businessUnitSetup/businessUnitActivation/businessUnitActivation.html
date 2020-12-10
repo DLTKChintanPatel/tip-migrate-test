@@ -118,13 +118,13 @@
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <div class="row" ng-if="vm.currentBuType == 'CHILD'">
+                    <div class="row">
                         <div class="col-md-11 col-sm-11">
                             <label style="float:right" >{{vm.vari[0].CONTROL_SAMPLING_FIRST_ARTICLE_SKIP_LOT_INSP_MBU_LEVEL}}</label>
                         </div>
                         <div class="col-md-1 col-sm-1">
                             <input type="checkbox" ng-model="vm.domain.currentBuRecord.controlInspectionsAtMbu" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
+                                ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.currentBuType != 'MASTER'" ng-change="vm.controlInspectionsAtMbuModified()"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CONTROL_SAMPLING_FIRST_ARTICLE_SKIP_LOT_INSP_MBU_LEVEL, 'Master_Business_Unit', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:7')">
                         </div>
                     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 6153FD22E01A45C50E61CC029A41A1B81F5AE9A56FC27582FA59CB2F2682712E
+// LINT_TAG 8C2922EFEF4D955F52B0EED2C15D6191586C5336A2400A6DAFE0135B3EDA6C39
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -16,7 +16,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
         this.$scope = $scope;
 
         if (!this.domain.upperLevelsToApprove) {
-            this.selectedUpperLevel = this.traceableconfigurationdomain.snUpperLevel;
+            this.selectedUpperLevel = this.traceableconfigurationdomain.tcSelectedRow;
         } else {
             this.selectedUpperLevel = this.domain.upperLevelsToApprove[0];
         }
@@ -123,6 +123,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
             "lotCode":                     this.selectedUpperLevel.ulLotCode,
             // lotCode: this.tcdata.isSerialized? null : this.tcdata.ulLotCode,
             "traceCode":                   this.selectedUpperLevel.ulTraceCode,
+            "inventoryItemNumber":         this.selectedUpperLevel.inventoryItemNumber,
             "checkException":              true,
             "useDeviceHistoryRecordsOnly": this.useDeviceHistoryRecordsOnly,
             // isSerialised : this.tcdata.isSerialized
@@ -147,18 +148,19 @@ class DeviceApprovalController extends TraceableConfigurationController {
     onclickApproval() {
         $log.info('onclickApproval Onclick');
         let param = {
-            "loginId":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
-            "masterBusinessUnit": this.userData.masterBusinessUnit,
-            "orderNum":           this.selectedUpperLevel.workOrder,
-            "partNumber":         this.selectedUpperLevel.ulPartNumber,
-            "serialNumber":       this.selectedUpperLevel.ulSerialNumber,
-            "dateCode":           this.selectedUpperLevel.ulDateCode,
-            "heatCode":           this.selectedUpperLevel.ulHeatCode,
-            "lotCode":            this.selectedUpperLevel.ullotCode,
+            "loginId":             this.userData.loginId,
+            "businessUnit":        this.userData.businessUnit,
+            "masterBusinessUnit":  this.userData.masterBusinessUnit,
+            "orderNum":            this.selectedUpperLevel.workOrder,
+            "partNumber":          this.selectedUpperLevel.ulPartNumber,
+            "serialNumber":        this.selectedUpperLevel.ulSerialNumber,
+            "dateCode":            this.selectedUpperLevel.ulDateCode,
+            "heatCode":            this.selectedUpperLevel.ulHeatCode,
+            "lotCode":             this.selectedUpperLevel.ulLotCode,
             // lotCode: this.tcdata.isSerialized? null :  this.tcdata.ulLotCode,
-            "traceCode":          this.selectedUpperLevel.ulTraceCode,
-            "approved":           !this.deviceApproved
+            "traceCode":           this.selectedUpperLevel.ulTraceCode,
+            "inventoryItemNumber": this.selectedUpperLevel.inventoryItemNumber,
+            "approved":            !this.deviceApproved
         };
         this.deviceapprovalservice.getapproveDeviceApproval(param).then(response => {
             this.deviceApproved = !this.deviceApproved;

@@ -1,4 +1,4 @@
-// LINT_TAG 14B23F7A2B16DB4F1F07CFF50B8312109D0DF62A066F80DCCC006731AE08E7EE
+// LINT_TAG E78841FE57A61E39CAEE878F476AD13F1C24FF0299211F01E6E3B7765FF3859B
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -13,13 +13,15 @@ import * as dx from 'DevExpress/dist/js/dx.all';
 
 import attachmentBarModule from '../../../attachmentBar/attachmentBar';
 import messageDialogBox from "../../../messageDialogBox/messageDialogBox";
+import ncWorkflowHoldStatusPromptModule from '../../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt';
 
 let sfeTestInspectCreateModule = angular.module('sfetestinspectcreate', [
     'attachmentBar',
     'ui.router',
     'infodrilldownform',
     'sfeclock',
-    messageDialogBox.name
+    messageDialogBox.name,
+    ncWorkflowHoldStatusPromptModule.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

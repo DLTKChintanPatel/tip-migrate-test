@@ -1,4 +1,4 @@
-// LINT_TAG 5211D949CF5D06FFED0F1CD6441A34AC9F1E54B170CAAE327275842ADEDB178
+// LINT_TAG F89940948BC215220C5A4AACD3D956A209A192BFBAD512489F57719CC10E1C95
 'use strict';
 import $log from 'hlog';
 
@@ -392,9 +392,9 @@ class ipInspectInspectService {
                     } else if (options.data.measurementType == 'V') {
                         if (options.data.measure !== null && options.data.measure !== undefined) {
                             if (!options.data.isMeasurementFailed) {
-                                container.css('background-color', '#01FF33');
+                                container.addClass('tip-green-background');
                             } else {
-                                container.css('background-color', 'red');
+                                container.addClass('tip-red-background');
                             }
                         }
                     }
@@ -410,9 +410,9 @@ class ipInspectInspectService {
                         container.addClass('readonly');
                     } else {
                         if (options.data.attribute == 'PASS') {
-                            container.css('background-color', '#01FF33');
+                            container.addClass('tip-green-background');
                         } else if (options.data.attribute == 'FAIL') {
-                            container.css('background-color', 'red');
+                            container.addClass('tip-red-background');
                         }
                     }
                 }
@@ -537,7 +537,7 @@ class ipInspectInspectService {
                             && options.data.dataCollection
                             && options.data.alphaNumericTarget
                             && options.data.dataCollection != options.data.alphaNumericTarget) {
-                        container.css('background-color', 'red');
+                        container.addClass('tip-red-background');
                     }
                 }
             },
@@ -611,6 +611,10 @@ class ipInspectInspectService {
 
     saveIpNumCustomDataCalcHist(params) {
         return this.dataService.saveIpNumCustomDataCalcHist(params).then(result => result.data);
+    }
+
+    modifyBlankIpCriteria(params) {
+        return this.dataService.modifyBlankIpCriteria(params).then(result => result.data);
     }
 
     static factory ( dataService, $q ) {

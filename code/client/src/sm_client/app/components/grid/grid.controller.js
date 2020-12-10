@@ -1,4 +1,4 @@
-// LINT_TAG 2CBD1FD66D8C1589D93AC1AF1CA05D9FBC99848CB0A62E2C98B8D4BFB4C701A7
+// LINT_TAG 23A8AC426AC74BA1BE8C7F9A0F68C9A0ED92A80C34C606B7199767E1BD07FEFA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -467,6 +467,16 @@ class GridController {
                         $(item).closest('td').css('color', '#3178B9');
                     }
                 });
+                gridInstance.beginUpdate();
+                let visibleColumns = gridInstance.getVisibleColumns();
+                if (visibleColumns && visibleColumns.length > 0) {
+                    visibleColumns.forEach(column => {
+                        if (!column.allowEditing) {
+                            gridInstance.columnOption(column.dataField, "cssClass", 'readonly');
+                        }
+                    });
+                }
+                gridInstance.endUpdate();
             },
             "onCellClick": (e) => {
                 console.info( 'onCellClick super' );
@@ -766,6 +776,13 @@ export function getToolBarConfig ( thisGrid, pageScope, gridContainer, genericCo
         for ( var z = 0; z < toolbar.length; z++ ) {
             thisGrid.toolbarOptions.items.unshift( toolbar[z] );
         }
+    }
+}
+
+export function focusGridCell(container, rowIndex, dataField) {
+    let grid = getGridInstance(container);
+    if (grid) {
+        grid.focus(grid.getCellElement(rowIndex, dataField));
     }
 }
 

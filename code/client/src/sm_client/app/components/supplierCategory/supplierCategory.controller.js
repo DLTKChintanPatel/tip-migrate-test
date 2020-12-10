@@ -1,4 +1,4 @@
-// LINT_TAG AA8A808903CB5D04ED8C4989A2585E5650C1E921E4FA2EE69A1A5A01224665A9
+// LINT_TAG D139EB669A693996FB05A023B9DA3BB3521F95A3F50C6F7CF5113F8B26A3C731
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1739,7 +1739,9 @@ class SupplierCategoryController extends ComponentController {
     goingToUiConfigStates() {
         return (this.goingToState.includes('app.suppliercategory.suppliercategoryuiconfig.general')
             || this.goingToState.includes('app.suppliercategory.suppliercategoryuiconfig.address')
-            || this.goingToState.includes('app.suppliercategory.suppliercategoryuiconfig.surveyresult'));
+            || this.goingToState.includes('app.suppliercategory.suppliercategoryuiconfig.reportsetup')
+            || this.goingToState.includes('app.suppliercategory.suppliercategoryuiconfig.surveyresult')
+            || this.goingToState.includes('app.suppliercategory.suppliercategoryuiconfig.currentrating'));
     }
 }
 

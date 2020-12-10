@@ -1,4 +1,4 @@
-// LINT_TAG E556873F96DA844E8D653CFF0A296B33F31AE581D6B1662A27FFB13DCAA77B9F
+// LINT_TAG 4DD3E51DD6358920FC96FAD69097F4EDB700DEB3A6E3E690239F9C75C52525F5
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -10,6 +10,8 @@ import { openPartNumberFindForm } from "../../../common/partNumberFindForm/partN
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 // import { openUidForm } from '../../../common/uidForm/uidForm.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
+import { openNcWorkflowHoldStatusPrompt } from '../../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 
 class TetsInspectionCreateController extends TestInspectController {
     constructor(testInspectCreateService, dataService, $state, testinpectdomain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
@@ -1995,7 +1997,7 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     getWorkOrder() {
-        if (this.dataObject.startingSerial && this.dataObject.partNumber) {
+        if ((this.dataObject.startingSerial && this.dataObject.snSetup.snUniqueOrSnPn == 'S') || (this.dataObject.startingSerial && this.dataObject.partNumber)) {
             let params = {
                 'serialNumber': this.dataObject.startingSerial,
                 'partNumber':   this.dataObject.partNumber,
@@ -2013,6 +2015,7 @@ class TetsInspectionCreateController extends TestInspectController {
                     } else {
                         this.workOrder = data.gWorkOrders;
                         this.dataObject.workOrder = data.gWorkOrders.workOrder;
+                        this.dataObject.partNumber = data.gWorkOrders.partNumber;
                         this.getSelectedSerials();
                         if (!this.dataObject.isSerialOnly) {
                             this.openWorkOrderOperationStepFindForm();
@@ -2213,6 +2216,16 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
+    openWorkCenterFindFormModal() {
+        openWorkCenterFindForm(this);
+    }
+
+    workCenterFindFormGridClickOK(selectedRow) {
+        if (selectedRow && selectedRow.workCenter) {
+            this.dataObject.workCenter = selectedRow.workCenter;
+        }
+    }
+
     // openUidForm () {
     //     let dataGrid = getGridInstance(this.multiDefectGridContainer);
     //     let rows = dataGrid.getSelectedRowsData();
@@ -2261,6 +2274,27 @@ class TetsInspectionCreateController extends TestInspectController {
     //         }
     //     }
     // }
+
+    clickSubmitSNBeforeValidation() {
+        this.checkSerialsForNcHoldStatusWorkflow().then(() => {
+            this.clickSubmitSN();
+        });
+    }
+
+    checkSerialsForNcHoldStatusWorkflow() {
+        let deferred = this.$q.defer();
+        let params = {
+            "workOrder":     this.dataObject.workOrder,
+            "operationCode": this.dataObject.operationCode,
+            "stepOrder":     this.dataObject.stepOrder,
+            "stepOrderSub":  this.dataObject.stepOrderSub,
+            "serialList":    this.assignedSerialNumbers,
+            "moduleType":    "TI",
+            "businessUnit":  this.userData.businessUnit
+        };
+        openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        return deferred.promise;
+    }
 }
 
 export default TetsInspectionCreateController;

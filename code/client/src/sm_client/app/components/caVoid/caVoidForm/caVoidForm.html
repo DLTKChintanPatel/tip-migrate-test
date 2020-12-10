@@ -14,7 +14,7 @@
                     </div>
                     <div style="clear: both;"></div>
                 </div> -->
-                <button class="btn btn-sm btn-primary pull-right" type="button" name="button" ng-disabled="vm.domain.readOnly" ng-click="vm.confirmVoid()">{{vm.vari[0].VOID_CORRECTIVE_ACTION}}</button>
+                <button class="btn btn-sm btn-primary pull-right" type="button" name="button" ng-disabled="vm.domain.readOnly || !vm.query.casn" ng-click="vm.confirmVoid()">{{vm.vari[0].VOID_CORRECTIVE_ACTION}}</button>
             </div>
         </div>
     </div>
