@@ -1,4 +1,4 @@
-// LINT_TAG 8E92E1882AADE094D22490E3A714B7B979676843EBA379465BE84757547AFB6
+// LINT_TAG 13652A8C70D1B2BA0B0332BB9A2AA0607F39526C1D524B5B3BA56549E9C0429F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -63,6 +63,8 @@ class RouteCodeFindFormController {
             "businessUnit":     this.userData.businessUnit,
             "planNumber":       this.findForm.planNumber,
             "planRevision":     this.findForm.planRevision,
+            "partNumber":       this.findForm.partNumber,
+            "partRevision":     this.findForm.partRevision,
             "parentPlanNumber": this.parentPlanNumber
         };
 
@@ -449,7 +451,7 @@ export function openRouteCodeFindForm(pageScope, multipleSelect, currentBusiness
     }
 
     currentScope.parentPlanNumber = parentPlanNumber;
-    
+
     parentScope = pageScope;
 }
 
