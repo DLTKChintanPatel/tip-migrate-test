@@ -1,4 +1,4 @@
-// LINT_TAG 2A2A32503CC9C32EB97203126156C74B9C960E5036A94BD949CD9B9EBD35B2B
+// LINT_TAG 3FBE5CAEB964FB5278B7BA9681B1821B2E3816EC2E6A2861E2AF397FFFEB3CBE
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1436,6 +1436,7 @@ public class CriteriaDAO extends BaseDAO{
         sb.append(",ICC.BUSINESS_UNIT AS ORIGINATED_BUSINESS_UNIT \n");
         sb.append(",IP_PGRP_TO_CRIT.BUSINESS_UNIT \n");
         sb.append(",IP_PGRP_TO_CRIT.WAREHOUSE \n");
+        sb.append(",IP_PGRP_TO_CRIT.IP_PGRP_TO_CRIT_PK \n");
         sb.append("FROM IP_PGRP_TO_CRIT \n");
         sb.append("INNER JOIN IP_COMM_CRIT ICC \n");
         sb.append("ON IP_PGRP_TO_CRIT.CRIT_CODE = ICC.CRIT_CODE \n");
@@ -1466,6 +1467,7 @@ public class CriteriaDAO extends BaseDAO{
             partGrpComCrit.setOriginatingBusinessUnit( (String) item[6] );
             partGrpComCrit.setBusinessUnit( (String) item[7] );
             partGrpComCrit.setWarehouse((String) item[8]);
+            partGrpComCrit.setIpPgrpToCritPk(item[9] != null ? ((BigDecimal) item[9]).longValue() : 0L);
                         
             criteriaList.add(partGrpComCrit);
         }
@@ -1605,9 +1607,7 @@ public class CriteriaDAO extends BaseDAO{
             tx = session.beginTransaction(); 
             tx.setTimeout(10000);
             Criteria cr = session.createCriteria(IpPgrpToCrit.class);
-            cr.add(Restrictions.eq("partGroup", request.getPartGroup()));
-            cr.add(Restrictions.eq("critCode", request.getCriteriaCode()));
-            cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+            cr.add(Restrictions.eq("ipPgrpToCritPk", request.getIpPgrpToCritPk()));
             IpPgrpToCrit newOpCrit = (IpPgrpToCrit) cr.uniqueResult();
             
             Criteria cr2 = session.createCriteria(IpPgrpToCritExt.class);

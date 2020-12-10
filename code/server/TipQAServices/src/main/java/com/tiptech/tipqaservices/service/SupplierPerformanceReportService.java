@@ -1,4 +1,4 @@
-// LINT_TAG FADD501FDE58F977403B041C17C76B84B6822EEB8DD2FF861A42BE60FC5BDF3A
+// LINT_TAG BCB59A4532A9CBD23DFD503C6409C2B05AB7F2CCB0AFBB9ECEC80B663637ADAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -331,6 +331,8 @@ public class SupplierPerformanceReportService {
         parameters.put("showPoDelivery", reportDto.getShowPoDelivery());
         parameters.put("showDelvryChart", reportDto.getShowDelvryChart());
         parameters.put("showQualityChart", reportDto.getShowQualityChart());
+        parameters.put("showSubjectLine", reportSetup.getShowSubjectLine());
+        parameters.put("showSalutation", reportSetup.getShowSalutation());
         SupplierRatingDTO currentMonthRatings = new SupplierRatingDTO();
         if(!subReport1DataMonthlyRating.isEmpty()) {
             currentMonthRatings = subReport1DataMonthlyRating.get(subReport1DataMonthlyRating.size() - 1);
