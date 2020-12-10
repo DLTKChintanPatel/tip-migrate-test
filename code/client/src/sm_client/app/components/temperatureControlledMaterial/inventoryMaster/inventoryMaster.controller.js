@@ -1,4 +1,4 @@
-// LINT_TAG B62B784AF7AA2799B3A0A06DA7BE251BC3AC96D94539B056889614A46E9531F6
+// LINT_TAG 9CC69A2F458D4EB2BF59CABE45392124CBC81A57AEF952581ABD094FDF664607
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -303,8 +303,12 @@ class InventoryMasterController extends ComponentController {
         }
 
         if (self.domain.newRecord) {
-            params.inventory.dateOfInventory = self.dateToFrmtDate(new Date());
-            params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(new Date(moment().add(self.record.shelfLife, 'd')));
+            if (!params.inventory.dateOfInventory) {
+                params.inventory.dateOfInventory = self.dateToFrmtDate(new Date());
+            }
+            if (!params.inventory.shelfLifeExpirationDate) {
+                params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(new Date(moment().add(self.record.shelfLife, 'd')));
+            }
         }
 
         if (typeof params.inventory.dateOfInventory === 'object') {
@@ -531,6 +535,7 @@ class InventoryMasterController extends ComponentController {
                 "currentShelfLifeExpirationDate": self.domain.currentSelectedIM.shelfLifeExpirationDate,
                 "currrentRemainingRoomMinutes":   self.domain.currentSelectedIM.remaininingRoomMinutes,
                 "newShelfLifeExpirationDate":     self.domain.newShelfLifeExpirationDate,
+                "newShelfLifeWipExpirationDate":  self.domain.newShelfLifeWipExpirationDate,
                 "newRemainingRoomMinutes":        self.domain.newRemainingRoomMinutes,
                 "newLifeLimitExpDate":            self.domain.newLifeLimitExpDate,
                 "currentLifeLimitExpDate":        self.domain.currentSelectedIM.lifeLimitExpDate,
@@ -578,9 +583,17 @@ class InventoryMasterController extends ComponentController {
                             }
                         });
                 } else {
-                    let warningMessage = validationData.warningMessage;
-                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                    angular.element(validationData.focusElement).focus();
+                    if (validationData.warningMessage) {
+                        self.messageDialogBoxService.show(validationData.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                angular.element(validationData.focusElement).focus();
+                            }, 100);
+                        });
+                    } else {
+                        this.timeout(() => {
+                            angular.element(validationData.focusElement).focus();
+                        }, 100);
+                    }
                 }
             });
     }
@@ -625,24 +638,91 @@ class InventoryMasterController extends ComponentController {
     validateRequalificationData(record) {
         const self = this;
         const validationPromise = new Promise((resolve, reject) => {
-            if (!record.requalifiedBy) {
-                let warningMessage = self.vari[0].ENTER_VALID_LOGIN_ID;
-                resolve({ "data": false, warningMessage, "focusElement": '#requalifiedByInput' });
-            } else if (!record.newShelfLifeExpirationDate) {
-                let warningMessage = self.vari[0].INVALID_NEW_SHELF_LIFE_EXPIRATION_DATE;
-                resolve({ "data": false, warningMessage, "focusElement": '#newShelfLife' });
-            } else if (!record.newShelfLifeWipExpirationDate && record.currentShelfLifeWipExpirationDate) {
-                let warningMessage = self.vari[0].INVALID_NEW_SHELF_LIFE_WIP_EXPIRATION_DATE;
-                resolve({ "data": false, warningMessage, "focusElement": '#newShelfLifeWip' });
-            } else if (!record.newRemainingRoomMinutes) {
-                let warningMessage = self.vari[0].INVALID_NEW_REMAINING_ROOM_MINUTES;
-                resolve({ "data": false, warningMessage, "focusElement": '#newRoomMinutes' });
-            } else if (!record.dateOfRequalification) {
-                let warningMessage = self.vari[0].PLEASE_ENTER_A_DATE_OF_REQUALIFICATION_VALUE;
-                resolve({ "data": false, warningMessage, "focusElement": '#newDateOfRequalification' });
-            } else {
-                resolve({ "data": true });
-            }
+            this.dataService.getCurrentDBTime().then(result => result.data).then(timeData => {
+                let date = this.frmtDateToDateWithoutTime(timeData.currentDate);
+                if (!record.requalifiedBy) {
+                    let warningMessage = self.vari[0].ENTER_VALID_LOGIN_ID;
+                    resolve({ "data": false, warningMessage, "focusElement": '#requalifiedByInput' });
+                } else if (!record.newShelfLifeExpirationDate) {
+                    let warningMessage = self.vari[0].INVALID_NEW_SHELF_LIFE_EXPIRATION_DATE;
+                    resolve({ "data": false, warningMessage, "focusElement": '#newShelfLife' });
+                } else if (!record.newShelfLifeWipExpirationDate && record.currentShelfLifeWipExpirationDate) {
+                    let warningMessage = self.vari[0].INVALID_NEW_SHELF_LIFE_WIP_EXPIRATION_DATE;
+                    resolve({ "data": false, warningMessage, "focusElement": '#newShelfLifeWip' });
+                } else if (!record.newRemainingRoomMinutes) {
+                    let warningMessage = self.vari[0].INVALID_NEW_REMAINING_ROOM_MINUTES;
+                    resolve({ "data": false, warningMessage, "focusElement": '#newRoomMinutes' });
+                } else if (!record.dateOfRequalification) {
+                    let warningMessage = self.vari[0].PLEASE_ENTER_A_DATE_OF_REQUALIFICATION_VALUE;
+                    resolve({ "data": false, warningMessage, "focusElement": '#newDateOfRequalification' });
+                } else if (record.newShelfLifeExpirationDate && new Date(record.newShelfLifeExpirationDate) < date) {
+                    return this.messageDialogBoxService.show("SHELF_LIFE_EXPIRATION_DATE_IN_PAST", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            if (record.newShelfLifeWipExpirationDate && new Date(record.newShelfLifeWipExpirationDate) < date) {
+                                return this.messageDialogBoxService.show("SHELF_LIFE_WIP_EXPIRATION_DATE_IN_PAST", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        if (record.newLifeLimitExpDate && new Date(record.newLifeLimitExpDate) < date) {
+                                            return this.messageDialogBoxService.show("LIFE_LIMIT_EXPIRATION_DATE_IN_PAST", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                                    resolve({ "data": true });
+                                                } else {
+                                                    resolve({ "data": false, "focusElement": '#newLifeLimitExpDate' });
+                                                }
+                                            });
+                                        } else {
+                                            resolve({ "data": true });
+                                        }
+                                    } else {
+                                        resolve({ "data": false, "focusElement": '#newShelfLifeWip' });
+                                    }
+                                });
+                            } else {
+                                if (record.newLifeLimitExpDate && new Date(record.newLifeLimitExpDate) < date) {
+                                    return this.messageDialogBoxService.show("LIFE_LIMIT_EXPIRATION_DATE_IN_PAST", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                            resolve({ "data": true });
+                                        } else {
+                                            resolve({ "data": false, "focusElement": '#newLifeLimitExpDate' });
+                                        }
+                                    });
+                                } else {
+                                    resolve({ "data": true });
+                                }
+                            }
+                        } else {
+                            resolve({ "data": false, "focusElement": '#newShelfLife' });
+                        }
+                    });
+                } else if (record.newShelfLifeWipExpirationDate && new Date(record.newShelfLifeWipExpirationDate) < date) {
+                    return this.messageDialogBoxService.show("SHELF_LIFE_WIP_EXPIRATION_DATE_IN_PAST", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            if (record.newLifeLimitExpDate && new Date(record.newLifeLimitExpDate) < date) {
+                                return this.messageDialogBoxService.show("LIFE_LIMIT_EXPIRATION_DATE_IN_PAST", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        resolve({ "data": true });
+                                    } else {
+                                        resolve({ "data": false, "focusElement": '#newLifeLimitExpDate' });
+                                    }
+                                });
+                            } else {
+                                resolve({ "data": true });
+                            }
+                        } else {
+                            resolve({ "data": false, "focusElement": '#newShelfLifeWip' });
+                        }
+                    });
+                } else if (record.newLifeLimitExpDate && new Date(record.newLifeLimitExpDate) < date) {
+                    return this.messageDialogBoxService.show("LIFE_LIMIT_EXPIRATION_DATE_IN_PAST", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            resolve({ "data": true });
+                        } else {
+                            resolve({ "data": false, "focusElement": '#newLifeLimitExpDate' });
+                        }
+                    });
+                } else {
+                    resolve({ "data": true });
+                }
+            });
         });
 
         return validationPromise;
