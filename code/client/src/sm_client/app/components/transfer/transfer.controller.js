@@ -18,6 +18,7 @@ class TransferController extends ComponentController {
         this.$timeout = $timeout;
         this.ncApprovalsDataCount = [];
         this.chApprovalsDataCount = [];
+        this.caApprovalsDataCount = [];
         this.curruntRevision = "";
         REST.set(this, dataService);
         this.vari = this.dataService.returnLanguage();
@@ -481,7 +482,7 @@ class TransferController extends ComponentController {
                     }
                     this.$timeout(() => {
                         this.clearLocalStorage();
-                    }, 400);                   
+                    }, 300);                   
                     
                 }
             });
@@ -520,17 +521,7 @@ class TransferController extends ComponentController {
                 this.processToNextNcStatus();
             }
         }
-    }
-
-    getCurruntRevision ( data ) {
-        let revisions = [];
-        for ( let i = 0; i < data.length; i++ ) {
-            revisions.push( data[i].revision );
-        }
-        revisions.sort();
-        let result = revisions[revisions.length - 1];
-        this.curruntRevision = result;
-    }
+    }   
 
     processToNextNcStatus () {
         let params = {
@@ -605,8 +596,7 @@ class TransferController extends ComponentController {
                     }               
                    }
             } );
-        }
-   
+        }   
     
  
     dmUpdateAppr() {
@@ -614,7 +604,7 @@ class TransferController extends ComponentController {
             "dmApprPk":       localStorage.getItem('dmApprPk'),
             "dmsn":           localStorage.getItem('moduleSn'),
             "docRev":         localStorage.getItem('docRev'),
-            "approvedBy":     localStorage.getItem('approvedBy'),
+            "approvedBy":     localStorage.getItem('loginId'),
             "businessUnit":   localStorage.getItem('businessUnit'),
             "presp":          localStorage.getItem('presp'),
             "approvalStatus": localStorage.getItem('approvalStatus'),
@@ -635,27 +625,42 @@ class TransferController extends ComponentController {
                 }
             } else {
                 if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                    this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;                 
+                    this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;      
+                    this.dmProcess(true);           
                     angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                 } else {
                     this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
                     angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                 }
-                window.localStorage.removeItem('dmApprPk');
-                window.localStorage.removeItem('moduleSn');
-                window.localStorage.removeItem('docRev');
-                window.localStorage.removeItem('approvedBy');
-                window.localStorage.removeItem('businessUnit');
-                window.localStorage.removeItem('presp');
-                window.localStorage.removeItem('asmntOrder');
-                window.localStorage.removeItem('approvalStatus');
-                window.localStorage.removeItem('isNew');
-                window.localStorage.removeItem('moduleName');
-                window.localStorage.removeItem('groupId');
+                this.$timeout(() => {
+                    this.clearDmLocalStorage
+                }, 300);    
+           
             }
         });
     } 
 
+    dmProcess(canAutoProcess) {     
+        if (canAutoProcess) {
+            let params = {
+                'dmsn':         localStorage.getItem('moduleSn'),
+                'businessUnit': localStorage.getItem('businessUnit'),
+                'dmStatus':     'WA'
+            };
+            this.dataService.documentProcessToNextStatus(params)
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.$state.go( 'error', { "data": data.message } );
+                    } else {
+                        $log.info('documentprocess return values', data);       
+                        this.$timeout(() => {
+                            window.close();
+                        }, 300);            
+                    }
+                });
+        }
+    }
 
     caUpdateAppr() {
         let params = {
@@ -688,7 +693,7 @@ class TransferController extends ComponentController {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
                          //Process to Next state of CA Approval      
-                         this.processToWFL(true);  
+                         this.caProcess(null,true);  
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
@@ -696,23 +701,44 @@ class TransferController extends ComponentController {
                     }
 
                     this.$timeout(() => {
-                        this.clearLocalStorage();
-                    }, 400);    
-
-                    // window.localStorage.removeItem('moduleSn');
-                    // window.localStorage.removeItem('caType');
-                    // window.localStorage.removeItem('businessUnit');
-                    // window.localStorage.removeItem('groupId');
-                    // window.localStorage.removeItem('caWhoResp');
-                    // window.localStorage.removeItem('approvalStatus');
-                    // window.localStorage.removeItem('caApprPk');
-                    // window.localStorage.removeItem('asmntOrder');
-                    // window.localStorage.removeItem('revision');
-                    // window.localStorage.removeItem('isInsert');
-                    // window.localStorage.removeItem('groupId');
-                    // window.localStorage.removeItem('moduleName');
+                        this.clearCaLocalStorage();
+                    }, 300);
                 }
             } );
+    }
+
+    caProcess (reassignTo, canAutoProcess) {
+        if (canAutoProcess) {
+            let param = {
+                "casn":         localStorage.getItem('moduleSn'),
+                "businessUnit": localStorage.getItem('businessUnit'),
+            };
+            this.caApprovalsDataCount = this.dataService.getCAApprovals( param )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.$state.go( 'error', { "data": data.message } );
+                    } else {
+                        this.caApprovalsDataCount = data.approvalsResponseDTO;
+                        this.getCurruntRevision( this.caApprovalsDataCount );
+                    }
+                } );
+            let approvedList = [];
+            for ( let i = 0; i < this.caApprovalsDataCount.length; i++ ) {
+                if (this.caApprovalsDataCount[i].revision == this.curruntRevision ) {
+                    approvedList.push( this.caApprovalsDataCount[i].datetimeAppr );
+                }
+            }
+            let count = 0;
+            for ( let j = 0; j < approvedList.length; j++ ) {
+                if ( approvedList[j] == null ) {
+                    count = count + 1;
+                }
+            }
+            if ( count == 0 ) {
+                this.processToWFL(reassignTo);
+            }
+        }
     }
 
     processToWFL (canAutoProcess) {
@@ -752,8 +778,6 @@ class TransferController extends ComponentController {
       }
     }
    
-
-
     chUpdateAppr() {
         let params = {
             "chsn":           localStorage.getItem('moduleSn'),
@@ -787,20 +811,8 @@ class TransferController extends ComponentController {
                     }
 
                     this.$timeout(() => {
-                        this.clearLocalStorage();
-                    }, 400);    
-                    // window.localStorage.removeItem('moduleSn');
-                    // window.localStorage.removeItem('chType');
-                    // window.localStorage.removeItem('businessUnit');
-                    // window.localStorage.removeItem('groupId');
-                    // window.localStorage.removeItem('chWhoResp');
-                    // window.localStorage.removeItem('approvalStatus');
-                    // window.localStorage.removeItem('chApprPk');
-                    // window.localStorage.removeItem('asmntOrder');
-                    // window.localStorage.removeItem('revision');
-                    // window.localStorage.removeItem('markNoNaAppr');
-                    // window.localStorage.removeItem('isInsert');
-                    // window.localStorage.removeItem('moduleName');
+                        this.clearChLocalStorage();
+                    }, 300);  
                 }
             } );
     }
@@ -891,6 +903,15 @@ class TransferController extends ComponentController {
             } );
     }
    
+    getCurruntRevision ( data ) {
+        let revisions = [];
+        for ( let i = 0; i < data.length; i++ ) {
+            revisions.push( data[i].revision );
+        }
+        revisions.sort();
+        let result = revisions[revisions.length - 1];
+        this.curruntRevision = result;
+    }
     donePassword() {
         angular.element('#successForce').modal('hide');
         angular.element('#forcePassword').modal('hide');
@@ -953,20 +974,64 @@ class TransferController extends ComponentController {
             });
         }
     } 
-
-    clearLocalStorage() {
-                    window.localStorage.removeItem('moduleSn');
-                    window.localStorage.removeItem('ncType');
-                    window.localStorage.removeItem('businessUnit');
-                    window.localStorage.removeItem('groupId');
-                    window.localStorage.removeItem('responsibleForAppr');
-                    window.localStorage.removeItem('ncApprPk');
-                    window.localStorage.removeItem('asmntOrder');
-                    window.localStorage.removeItem('revision');
-                    window.localStorage.removeItem('markNoNaAppr');
-                    window.localStorage.removeItem('apprGroup');
-                    window.localStorage.removeItem('ncNumber');
+    
+    clearChLocalStorage() {
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('chType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('chWhoResp');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('chApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('isInsert');
+        window.localStorage.removeItem('moduleName');
     }
+    
+    clearNcLocalStorage() {
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('ncNumber');
+    }
+
+    clearCaLocalStorage() {
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('caType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('caWhoResp');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('caApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('isInsert');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('moduleName');
+    }
+
+    clearDmLocalStorage() {
+        window.localStorage.removeItem('dmApprPk');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('docRev');
+        window.localStorage.removeItem('approvedBy'); 
+        window.localStorage.removeItem('businessUnit'); 
+        window.localStorage.removeItem('presp'); 
+        window.localStorage.removeItem('asmntOrder'); 
+        window.localStorage.removeItem('approvalStatus'); 
+        window.localStorage.removeItem('isNew'); 
+        window.localStorage.removeItem('moduleName'); 
+        window.localStorage.removeItem('groupId'); 
+    } 
 
     getSFELoadURL() {
         this.SFELoadURL = "";
