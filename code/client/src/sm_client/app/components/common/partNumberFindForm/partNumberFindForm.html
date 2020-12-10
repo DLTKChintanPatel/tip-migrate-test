@@ -32,7 +32,7 @@
                             <label >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.partNumber"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.partNumber" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number')" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -40,7 +40,7 @@
                             <label >{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partDesc"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partDesc" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description')" name="none" autocomplete="off"/>
                         </div>
                     </div>     
                     <div class="row margin-btn-rows">
@@ -48,7 +48,7 @@
                             <label >{{vm.vari[0].PART_GROUP}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.partGroup"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.partGroup" ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group')" name="none" autocomplete="off"/>
                         </div>
                     </div>  
                     <div class="row margin-btn-rows">
@@ -56,7 +56,7 @@
                             <label >{{vm.vari[0].COMMODITY_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.commodityCode"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.commodityCode" ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code')" name="none" autocomplete="off"/>
                         </div>
                     </div>  
                     <div class="row margin-btn-rows">
@@ -93,13 +93,13 @@
                         <div class="col-sm-9">
                             <div class="row">
                                 <div class="col-sm-4">
-                                    <label><input type="radio"  ng-model="vm.findForm.itemType" value="E"/> {{vm.vari[0].ENGINEERING}}</label>
+                                    <label><input type="radio"  ng-model="vm.findForm.itemType" ng-focus="vm.helpModalListener(vm.vari[0].ITEM_TYPE_GB, 'Engineering')" value="E"/> {{vm.vari[0].ENGINEERING}}</label>
                                 </div>
                                 <div class="col-sm-5">
-                                    <label><input type="radio"  ng-model="vm.findForm.itemType" value="M"/> {{vm.vari[0].MANUFACTURING}}</label>
+                                    <label><input type="radio"  ng-model="vm.findForm.itemType" ng-focus="vm.helpModalListener(vm.vari[0].ITEM_TYPE_GB, 'Manufacturing')" value="M"/> {{vm.vari[0].MANUFACTURING}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <label><input type="radio"  ng-model="vm.findForm.itemType" value="P"/> {{vm.vari[0].PHANTOM}}</label>
+                                    <label><input type="radio"  ng-model="vm.findForm.itemType" ng-focus="vm.helpModalListener(vm.vari[0].ITEM_TYPE_GB, 'Phantom')" value="P"/> {{vm.vari[0].PHANTOM}}</label>
                                 </div>
                             </div>
                         </div>
@@ -109,7 +109,7 @@
                             <label >{{vm.vari[0].ROUTE_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.routeCode"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.routeCode" ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code')" name="none" autocomplete="off"/>
                         </div>
                     </div>             
                 </div>

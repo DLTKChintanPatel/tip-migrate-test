@@ -372,7 +372,8 @@ class ApqClosureController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "dateModified",
@@ -387,7 +388,8 @@ class ApqClosureController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "apqDocumentCompleted",
@@ -402,7 +404,8 @@ class ApqClosureController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "APQP_DOCUMENT_COMPLETE"
             },
             {
                 "id":                      "closureComment",
@@ -422,7 +425,8 @@ class ApqClosureController extends AdvProductQualityController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CLOSURE_COMMENTS"
             }
         ];
         if (this.isViewOnlyUIConfig()) {

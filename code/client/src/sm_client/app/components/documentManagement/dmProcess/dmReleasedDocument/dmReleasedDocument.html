@@ -8,13 +8,13 @@
                             <div class="col-md-12 col-sm-12">
                                 <div class="row" id="radioset">
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="radio" id="showTreeView" name="switchView" ng-model="vm.showChartView"
+                                        <input type="radio" id="showTreeView" name="switchView" ng-model="vm.showChartView" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_NODE_VIEW, 'Show_Node_View')"
                                             value="true" checked>
                                         <label for="showTreeView">{{vm.vari[0].SHOW_TREE_VIEW}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                         <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView"
-                                            value="false" ng-change="vm.viewChanged()" ng-disabled="!vm.releasedRow.dmsn">
+                                            value="false" ng-change="vm.viewChanged()" ng-disabled="!vm.releasedRow.dmsn" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_TREE_VIEW, 'Show_Tree_View')">
                                         <label for="showNodeView">{{vm.vari[0].SHOW_NODE_VIEW}}</label>
                                     </div>
                                 </div>

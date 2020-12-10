@@ -391,6 +391,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isReadOnly":     true,
                 "dataSourceName": "chEvaluation",
                 "bindValue":      "chLetter",
+                "helpdoc_key": "LETTER"
             },
             {
                 "id":             "letterHighest",
@@ -400,6 +401,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isReadOnly":     true,
                 "dataSourceName": "scope",
                 "bindValue":      "letterHighest",
+                "helpdoc_key": "HIGHEST_LETTER"
             },
             {
                 "id":                      "lineQty",
@@ -417,7 +419,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "QUANTITY"
             }
         ];
 
@@ -436,7 +439,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "COMPLAINT_VERIFIED"
             },
             {
                 "id":                      "dateActualReturn",
@@ -452,7 +456,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_ACTUAL_RETURN"
             },
             {
                 "id":                      "complaintCode",
@@ -471,7 +476,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key": "COMPLAINT_CODE"
             },
             {
                 "id":                      "costWorkType",
@@ -490,7 +496,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "COST_WORK_TYPE"
             },
             {
                 "id":                      "returnAuthNumber",
@@ -506,7 +513,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "RMA_NUMBER"
             },
             {
                 "id":                      "rplSalesOrderNumber",
@@ -522,7 +530,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "REPLACEMENT_SALES_ORDER_NUMBER"
             },
             {
                 "id":                      "defectCode",
@@ -539,7 +548,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": falsem,
+                "helpdoc_key": "DEFECT_CODE"
             },
             {
                 "id":                    "casn",
@@ -551,7 +561,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "bindValue":             "casn",
                 "ngChangeEventName":     "dataModified",
                 "externalLinkEventName": "navigateToCorrectiveAction",
-                "ngClickEventName":      "openCaNumberFindForm"
+                "ngClickEventName":      "openCaNumberFindForm",
+                "helpdoc_key": "CA_NUMBER"
             },
             {
                 "id":             "caStatus",
@@ -560,7 +571,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSourceName": "chEvaluation",
-                "bindValue":      "caStatus"
+                "bindValue":      "caStatus",
+                "helpdoc_key": "CA_STATUS"
             },
             {
                 "id":                    "ncsn",
@@ -570,7 +582,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isReadOnly":            true,
                 "dataSourceName":        "chEvaluation",
                 "bindValue":             "ncsn",
-                "externalLinkEventName": "navigateToNonconformance"
+                "externalLinkEventName": "navigateToNonconformance",
+                "helpdoc_key": "NC_NUMBER"
             },
             {
                 "id":             "ncStatus",
@@ -579,7 +592,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSourceName": "chEvaluation",
-                "bindValue":      "ncStatus"
+                "bindValue":      "ncStatus",
+                "helpdoc_key": "NC_STATUS"
             }
         ];
 
@@ -598,7 +612,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "attachmentSaveEventName": "saveCommentAttachments",
                 "ngChangeEventName":       "updateCommentsText",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "drawRedBorder":           false
+                "drawRedBorder":           false,
+                "helpdoc_key": "CLOSURE_COMMENTS"
             },
         ];
     }

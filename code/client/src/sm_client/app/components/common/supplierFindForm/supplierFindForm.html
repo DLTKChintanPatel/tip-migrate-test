@@ -32,7 +32,7 @@
                             <label for="routeCode">{{vm.vari[0].SM_SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control uppercase " ng-model="vm.findForm.supplier"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control uppercase " ng-model="vm.findForm.supplier" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier')" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -40,7 +40,7 @@
                             <label for="routeCode">{{vm.vari[0].SITE_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.siteCode"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.siteCode" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code')" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -48,7 +48,7 @@
                             <label for="routeCode">{{vm.vari[0].SUPPLIER_NAME }}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.supplierName"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.supplierName" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_NAME, 'Supplier_Name')" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -64,7 +64,7 @@
                             <label for="routeCode">{{vm.vari[0].SR_CATEGORY}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.srCategory"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.srCategory" ng-focus="vm.helpModalListener(vm.vari[0].SR_CATEGORY, 'SR_Category')" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -72,7 +72,7 @@
                             <label for="routeCode">{{vm.vari[0].CITY}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.city"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.city" ng-focus="vm.helpModalListener(vm.vari[0].CITY, 'City')" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -80,7 +80,7 @@
                             <label for="routeCode">{{vm.vari[0].STATE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.state"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.state" ng-focus="vm.helpModalListener(vm.vari[0].STATE, 'State')" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -88,7 +88,7 @@
                             <label for="routeCode">{{vm.vari[0].PURCHASING_CONTACT}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.purchasingContact"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.purchasingContact" ng-focus="vm.helpModalListener(vm.vari[0].PURCHASING_CONTACT, 'Purchasing_Contact')" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -104,7 +104,7 @@
                             <label for="routeCode">{{vm.vari[0].SM_SUPPLIER_TYPE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.supplierType"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.supplierType" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_TYPE, 'Supplier_Type')" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -112,13 +112,13 @@
                             <label for="routeCode">{{vm.vari[0].DATE_LAST_SURVEYED_FROM }}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateLastSurvayedFrom" />
+                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateLastSurvayedFrom" ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'Date_From')" />
                         </div>
                         <div class="col-sm-1">
                             <label for="routeCode">{{vm.vari[0].DATE_LAST_SURVEYED_TO }}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateLastSurvayedTo" />
+                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateLastSurvayedTo" ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'Date_To')" />
                         </div>
                     </div>
                     <div class="row">
@@ -126,7 +126,7 @@
                             <label for="routeCode">{{vm.vari[0].CERTIFIED}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <div id="certified" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.certified"></div>
+                            <div id="certified" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.certified" ng-focus="vm.helpModalListener(vm.vari[0].CERTIFIED, 'Certified')"></div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -134,7 +134,7 @@
                             <label for="routeCode">{{vm.vari[0].MRP_STATUS}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.mrpStatus"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.mrpStatus" ng-focus="vm.helpModalListener(vm.vari[0].MRP_STATUS, 'MRP_Staus')" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
@@ -142,7 +142,7 @@
                             <label for="routeCode">{{vm.vari[0].SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY }}</label>
                         </div>
                         <div class="col-sm-9">
-                            <div id="mfgOnly" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled, disabled: vm.mfgReadOnly}' ng-model="vm.findForm.mfgOnly"></div>
+                            <div id="mfgOnly" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled, disabled: vm.mfgReadOnly}' ng-model="vm.findForm.mfgOnly" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_LIMITED_TO_TOOL, 'Supplier_Limited_To_Tool')"></div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -150,7 +150,7 @@
                             <label for="routeCode">{{vm.vari[0].PARENT_SUPPLIER_ID}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.parentSupplierId"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.parentSupplierId" ng-focus="vm.helpModalListener(vm.vari[0].PARENT_SUPPLIER_ID, 'Parent_Supplier_ID')" name="none" autocomplete="off"/>
                         </div>
                     </div>                    
                 </div>

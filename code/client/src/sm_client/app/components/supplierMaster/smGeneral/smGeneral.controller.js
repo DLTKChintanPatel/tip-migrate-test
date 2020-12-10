@@ -397,6 +397,7 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "supplier",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "SUPPLIER"
             },
             {
                 "id":                "parentSupplierID",
@@ -409,6 +410,7 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "parentSupplierID",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "PARENT_SUPPLIER_ID"
             },
             {
                 "id":                "poYearToDate",
@@ -421,6 +423,7 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "poYearToDate",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "PO_YEAR_TO_DATE"
             },
             {
                 "id":                "supplierName",
@@ -433,6 +436,7 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "supplierName",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "SUPPLIER_NAME"
             },
             {
                 "id":                "subtierType",
@@ -445,7 +449,8 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName":    "smLineItem",
                 "bindValue":         "subtierType",
                 "dropdownselection": "abc",
-                "ngChangeEventName": "onSubtierTypeChange"
+                "ngChangeEventName": "onSubtierTypeChange",
+                "helpdoc_key": "SUB_TIER_TYPE"
             },
             {
                 "id":                "paymentYearToDate",
@@ -458,6 +463,7 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "paymentYearToDate",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "PAYMENT_YEAR_TO_DATE"
             },
             {
                 "id":                "srCategory",
@@ -470,7 +476,8 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName":    "smLineItem",
                 "bindValue":         "srCategory",
                 "dropdownselection": "src",
-                "ngChangeEventName": "onSrCategoryChange"
+                "ngChangeEventName": "onSrCategoryChange",
+                "helpdoc_key": "SR_CATEGORY"
             },
             {
                 "id":                "appliesToFracas",
@@ -483,6 +490,7 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "appliesToFracas",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "APPLIES_TO_FRACAS"
             },
             {
                 "id":                "previousYearPOTotal",
@@ -495,6 +503,7 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "previousYearPOTotal",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "PREVIOUS_YEAR_PO_TOTAL"
             },
             {
                 "id":                      "supplierType",
@@ -510,7 +519,8 @@ class SmGeneralController extends SupplierMasterController {
                 "ngChangeEventName":       "onSupplierTypeChange",
                 "isLookupIconVisible":     (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin),
                 "isNullIconVisible":       (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin),
-                "isValidationIconVisible": (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin)
+                "isValidationIconVisible": (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin),
+                "helpdoc_key": "SUPPLIER_TYPE"
             },
             {
                 "id":                "supplierLimitedToToolManufacturing",
@@ -523,6 +533,7 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "supplierLimitedToToolManufacturing",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "SUPPLIER_LIMITED_TO_TOOL"
             },
             {
                 "id":             "mrp_Status",
@@ -534,6 +545,7 @@ class SmGeneralController extends SupplierMasterController {
                 "drawRedBorder":  false,
                 "dataSourceName": "smRecord",
                 "bindValue":      "mrp_Status",
+                "helpdoc_key": "MRP_STATUS"
             },
             {
                 "id":             "supplierStatus",
@@ -569,6 +581,7 @@ class SmGeneralController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "supplierStatus",
+                "helpdoc_key": "SUPPLIER_STATUS"
             },*/
             {
                 "id":             "lastReceipt",
@@ -581,6 +594,7 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName": "smRecord",
                 "bindValue":      "lastReceipt",
                 //"ngChangeEventName": "dataModified",
+                "helpdoc_key": "LAST_RECEIPT"
             },
             {
                 "id":             "dateLastLogin",
@@ -593,6 +607,7 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName": "smRecord",
                 "bindValue":      "dateLastLogin",
                 //"ngChangeEventName": "dataModified",
+                "helpdoc_key": "DATE_LAST_LOGGED_IN "
             },
             {
                 "id":                      "comments",
@@ -608,7 +623,8 @@ class SmGeneralController extends SupplierMasterController {
                 "attachmentSettingsName":  "commentsAttachSettings",
                 "attachmentSaveEventName": "saveCommentsAttachments",
                 "ngChangeEventName":       "updateCommentsText",
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "helpdoc_key": "COMMENTS_GLOBAL"
             }
         ];
     }

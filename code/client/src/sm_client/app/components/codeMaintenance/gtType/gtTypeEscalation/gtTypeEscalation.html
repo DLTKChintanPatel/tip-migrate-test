@@ -151,7 +151,8 @@
                                 <div class="active-box" style="display: inline-block;">
                                     <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                                     ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.sendWarnDirectToEscid"
-                                        ng-change="vm.domain.setEditedGTType('sendWarnDirectToEscid', vm.domain.gtType.sendWarnDirectToEscid);" />
+                                        ng-change="vm.domain.setEditedGTType('sendWarnDirectToEscid', vm.domain.gtType.sendWarnDirectToEscid);" 
+                                        ng-focus="vm.helpModalListener(vm.vari[0].SEND_WARNING_EMAIL_DIRECTLY_TO_ESC_ID, 'Send_Warning_Email_Directly_To_Esc_ID')" />
                                 </div>{{vm.vari[0].SEND_WARNING_EMAIL_DIRECTLY_TO_ESC_ID}}
                             </label>
                         </div>
@@ -171,7 +172,8 @@
                                         <div class="active-box" style="display: inline-block;">
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                                                 ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                                ng-model="vm.domain.gtType.ccPrimaryLocationContact" ng-change="vm.domain.setEditedGTType('applyWclComntToEntireNc', vm.domain.gtType.applyWclComntToEntireNc);" />
+                                                ng-model="vm.domain.gtType.ccPrimaryLocationContact" ng-change="vm.domain.setEditedGTType('applyWclComntToEntireNc', vm.domain.gtType.applyWclComntToEntireNc);" 
+                                                ng-focus="vm.helpModalListener(vm.vari[0].SEND_ESCALATION_TO_LOCATION_CODE_CONTRACTS, 'SEND_ESCALATION_TO_LOCATION_CODE_CONTRACTS')" />
                                         </div> {{vm.vari[0].CC_PRIMARY_LOCATION_CONTACT}}
                                     </label>
     
@@ -186,7 +188,8 @@
                                         <div class="active-box" style="display: inline-block;">
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                                                 ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                                ng-model="vm.domain.gtType.ccSecondaryLocationContact" ng-change="vm.domain.setEditedGTType('applyWclComntToEntireNc', vm.domain.gtType.applyWclComntToEntireNc);" />
+                                                ng-model="vm.domain.gtType.ccSecondaryLocationContact" ng-change="vm.domain.setEditedGTType('applyWclComntToEntireNc', vm.domain.gtType.applyWclComntToEntireNc);"
+                                                ng-focus="vm.helpModalListener(vm.vari[0].SEND_ESCALATION_TO_LOCATION_CODE_CONTRACTS, 'SEND_ESCALATION_TO_LOCATION_CODE_CONTRACTS')" />
                                         </div>
                                         {{vm.vari[0].CC_SECONDARY_LOCATION_CONTACT}}
                                     </label>
@@ -203,7 +206,8 @@
                                         <div class="active-box" style="display: inline-block;">
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                                                 ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                                ng-model="vm.domain.gtType.ccAlternateLocationContact" ng-change="vm.domain.setEditedGTType('applyWclComntToEntireNc', vm.domain.gtType.applyWclComntToEntireNc);" />
+                                                ng-model="vm.domain.gtType.ccAlternateLocationContact" ng-change="vm.domain.setEditedGTType('applyWclComntToEntireNc', vm.domain.gtType.applyWclComntToEntireNc);"
+                                                ng-focus="vm.helpModalListener(vm.vari[0].SEND_ESCALATION_TO_LOCATION_CODE_CONTRACTS, 'SEND_ESCALATION_TO_LOCATION_CODE_CONTRACTS')" />
                                         </div> {{vm.vari[0].CC_ALTER_LOCATION_CONTACT}}
                                     </label>
     

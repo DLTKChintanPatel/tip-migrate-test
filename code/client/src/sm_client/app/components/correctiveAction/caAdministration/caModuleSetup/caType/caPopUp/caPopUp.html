@@ -107,7 +107,8 @@
                             <label>{{vm.vari[0].PRIMARY_CAUSE}}</label>
                         </div>
                         <div class="col-md-10">
-                            <select class="form-control" readonly></select>
+                            <select class="form-control" readonly
+                            ng-focus="vm.helpModalListener(vm.vari[0].PRIMARY_CAUSE, 'Primary_Cause')"></select>></select>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -115,7 +116,8 @@
                             <label>{{vm.vari[0].SECONDARY_CAUSE}}</label>
                         </div>
                         <div class="col-md-10">    
-                            <select class="form-control" readonly></select>
+                            <select class="form-control" readonly
+                            ng-focus="vm.helpModalListener(vm.vari[0].SECONDARY_CAUSE, 'Secondary_Cause')"></select>></select>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">        
@@ -123,7 +125,8 @@
                             <label>{{vm.vari[0].TERTIARY_CAUSE}}</label>
                         </div>
                         <div class="col-md-10">    
-                            <select class="form-control" readonly></select>
+                            <select class="form-control" readonly
+                            ng-focus="vm.helpModalListener(vm.vari[0].TERTIARY_CAUSE, 'Tertiary_Cause')"></select>></select>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -171,7 +174,8 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-1">
                         <label>{{vm.vari[0].SUPPLIER_RECOVERY_POPUP_LINE}}</label>
-                        <input type="text" class="form-control" readonly>  
+                        <input type="text" class="form-control" readonly
+                        ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_RECOVERY_POPUP_LINE, 'Supplier_Recovery_PopUp_Line')">  
                     </div>
                     <div class="col-md-3">
                         <label>{{vm.vari[0].CA_NUMBER}}</label>
@@ -216,37 +220,44 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vm.vari[0].TOTAL_COST_INCURRED}}</label>
-                                    <input type="text" class="form-control" readonly>
+                                    <input type="text" class="form-control" readonly
+                                    ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_COST_INCURRED, 'Total_Cost_Incurred')" >
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vm.vari[0].TOTAL_RECOVERED_AMOUNT}}</label>
-                                    <input type="text" class="form-control" readonly>
+                                    <input type="text" class="form-control" readonly
+                                    ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_RECOVERED_AMOUNT, 'Total_Recovered_Amount')" >>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vm.vari[0].RECOVERY_PERCENTAGE}}</label>
-                                    <input type="text"  class="form-control" readonly>
+                                    <input type="text"  class="form-control" readonly
+                                    ng-focus="vm.helpModalListener(vm.vari[0].RECOVERY_PERCENTAGE, 'Recovery_Percentage')" >
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vm.vari[0].TOTAL_LABOR_HOURS}}</label>
-                                    <input type="text"  class="form-control" readonly>
+                                    <input type="text"  class="form-control" readonly
+                                    ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_LABOR_HOURS, 'Total_Labor_Hours')" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vm.vari[0].TOTAL_LABOR_COST}}</label>
-                                    <input type="text"  class="form-control" readonly>
+                                    <input type="text"  class="form-control" readonly
+                                    ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_LABOR_COST, 'Total_Labor_Cost')" >
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vm.vari[0].TOTAL_OTHER_COST}}</label>
-                                    <input type="text"  class="form-control" readonly>
+                                    <input type="text"  class="form-control" readonly
+                                    ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_OTHER_COST, 'Total_Other_Cost')" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vm.vari[0].TOTAL_MATERIAL_COST}}</label>
-                                    <input type="text"  class="form-control" readonly>
+                                    <input type="text"  class="form-control" readonly 
+                                    ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_MATERIAL_COST, 'Total_Material_Cost')" >
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vm.vari[0].DATE_COMPLETED}}</label>

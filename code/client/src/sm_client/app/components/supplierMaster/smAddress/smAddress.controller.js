@@ -269,6 +269,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "siteCode",
                 "maxlength":         "15",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "SITE_CODE"
             },
             {
                 "id":                      "internalContact",
@@ -286,7 +287,8 @@ class SmAddressController extends SupplierMasterController {
                 "ngBlurEventName":         "validateInternalContact1",
                 "maxlength":               "8",
                 "ngChangeEventName":       "dataModified",
-                "cssStyle":                ".lowercase"
+                "cssStyle":                ".lowercase",
+                "helpdoc_key": "INTERNAL_CONTACT"
             },
             {
                 "id":                      "internalContact2",
@@ -304,7 +306,8 @@ class SmAddressController extends SupplierMasterController {
                 "ngBlurEventName":         "validateInternalContact2",
                 "maxlength":               "8",
                 "ngChangeEventName":       "dataModified",
-                "cssStyle":                ".lowercase"
+                "cssStyle":                ".lowercase",
+                "helpdoc_key": "INTERNAL_CONTACT_2"
             },
             {
                 "id":                "hostSiteId",
@@ -318,6 +321,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "hostSiteId",
                 "maxlength":         "40",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "HOST_SITE_ID"
             },
             {
                 "id":                "phone",
@@ -331,6 +335,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "phone",
                 "maxlength":         "32",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "PHONE"
             },
             {
                 "id":                "entidLdDoDaac",
@@ -344,6 +349,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "entidLdDoDaac",
                 "maxlength":         "10",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "LD_DO_DAAC"
             },
             {
                 "id":                "add1",
@@ -358,6 +364,7 @@ class SmAddressController extends SupplierMasterController {
                 // ngBlurEventName: "toggleReport",
                 "maxlength":         "80",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "ADDRESS"
             },
             {
                 "id":                "fax",
@@ -371,6 +378,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "fax",
                 "maxlength":         "32",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "FAX"
             },
             {
                 "id":                "entidUnDuns",
@@ -384,6 +392,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "entidUnDuns",
                 "maxlength":         "10",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "UN_DUNS"
             },
             {
                 "id":                "add2",
@@ -398,6 +407,7 @@ class SmAddressController extends SupplierMasterController {
                 // ngBlurEventName: "toggleReport",
                 "maxlength":         "80",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "ADDRESS"
             },
             {
                 "id":                "contact1",
@@ -411,6 +421,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "contact1",
                 "maxlength":         "80",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "PURCHASING_CONTACT"
             },
             {
                 "id":                "entidDCageCode",
@@ -424,6 +435,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "entidDCageCode",
                 "maxlength":         "10",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "D_CAGE_CODE"
             },
             {
                 "id":                "add3",
@@ -438,6 +450,7 @@ class SmAddressController extends SupplierMasterController {
                 // ngBlurEventName: "toggleReport",
                 "maxlength":         "80",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "ADDRESS"
             },
             {
                 "id":                "contact1Phone",
@@ -451,6 +464,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "contact1Phone",
                 "maxlength":         "32",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "PURCHASING_CONTACT_PHONE"
             },
             {
                 "id":                "city",
@@ -464,6 +478,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "city",
                 "maxlength":         "30",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "CITY"
             },
             {
                 "id":                "add4",
@@ -478,6 +493,7 @@ class SmAddressController extends SupplierMasterController {
                 // ngBlurEventName: "toggleReport",
                 "maxlength":         "35",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "ADDRESS"
             },
             {
                 "id":                "contact1Email",
@@ -491,6 +507,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "contact1Email",
                 "maxlength":         "100",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "PURCHASING_CONTACT_EMAIL"
             },
             {
                 "id":                "state",
@@ -504,6 +521,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "state",
                 "maxlength":         "2",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "STATE"
             },
             {
                 "id":                "add5",
@@ -518,6 +536,7 @@ class SmAddressController extends SupplierMasterController {
                 // ngBlurEventName: "toggleReport",
                 "maxlength":         "35",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "ADDRESS"
             },
             {
                 "id":                "qualityContact",
@@ -531,6 +550,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "contact2",
                 "maxlength":         "80",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "QUALITY_CONTACT"
             },
             {
                 "id":                "county",
@@ -544,6 +564,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "county",
                 "maxlength":         "25",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "COUNTY"
             },
             {
                 "id":                "add6",
@@ -558,6 +579,7 @@ class SmAddressController extends SupplierMasterController {
                 // ngBlurEventName: "toggleReport",
                 "maxlength":         "35",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "ADDRESS"
             },
             {
                 "id":                "contact2Phone",
@@ -571,6 +593,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "contact2Phone",
                 "maxlength":         "32",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "QUALITY_CONTACT_PHONE"
             },
             {
                 "id":                "zip",
@@ -584,6 +607,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "zip",
                 "maxlength":         "20",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "ZIP"
             },
             {
                 "id":                "www",
@@ -597,6 +621,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "www",
                 "maxlength":         "80",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "WEB_SITE_ADDRESS"
             },
             {
                 "id":                "contact2Email",
@@ -610,6 +635,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "contact2Email",
                 "maxlength":         "100",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "QUALITY_CONTACT_EMAIL"
             },
             {
                 "id":                "province",
@@ -623,6 +649,7 @@ class SmAddressController extends SupplierMasterController {
                 "bindValue":         "province",
                 "maxlength":         "25",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "PROVINCE"
             },
             {
                 "id":                "useForReports",
@@ -635,6 +662,7 @@ class SmAddressController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "useForReports",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "USE_FOR_REPORTS"
             },
 
         ];

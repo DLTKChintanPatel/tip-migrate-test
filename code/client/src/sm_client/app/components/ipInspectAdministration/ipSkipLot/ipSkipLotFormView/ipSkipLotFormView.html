@@ -6,7 +6,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input id="skipLotPartNumber" type="text" class="form-control uppercase" ng-model="vm.record.partNumber" ng-change="vm.clearPartGroup()" 
+                        <input id="skipLotPartNumber" type="text" class="form-control uppercase" ng-model="vm.record.partNumber" ng-change="vm.clearPartGroup()" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number')"
                                 ng-blur="vm.populatePartRevision()" name="none" autocomplete="off" ng-disabled="!vm.domain.newRecord" maxlength="50">
                         <span ng-click="vm.domain.newRecord && vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -16,14 +16,14 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                        <input type="text" class="form-control uppercase" ng-model="vm.record.operationCode" ng-change="vm.clearPartGroup()" name="none" autocomplete="off" ng-disabled="!vm.domain.newRecord" maxlength="15">
+                        <input type="text" class="form-control uppercase" ng-model="vm.record.operationCode" ng-change="vm.clearPartGroup()" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code')" name="none" autocomplete="off" ng-disabled="!vm.domain.newRecord" maxlength="15">
                         <span ng-click="vm.domain.newRecord && vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
-                        <input type="text" class="form-control uppercase" ng-disabled="!vm.domain.newRecord || vm.domain.ipGlobalSetup.ignorePartRev == 'T'" ng-model="vm.record.partRevision" ng-change="vm.clearPartGroup()" name="none" autocomplete="off" maxlength="20">
+                        <input type="text" class="form-control uppercase" ng-disabled="!vm.domain.newRecord || vm.domain.ipGlobalSetup.ignorePartRev == 'T'" ng-model="vm.record.partRevision" ng-change="vm.clearPartGroup()" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision')" name="none" autocomplete="off" maxlength="20">
                     </div>
                 </div>
                 <br>
@@ -37,7 +37,7 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}">{{vm.vari[0].PART_GROUP}}</label>
-                        <input id="skipLotPartGroup" type="text" class="form-control uppercase" ng-model="vm.record.partGroup" ng-change="vm.partGroupChanged()" name="none" autocomplete="off" ng-disabled="!vm.domain.newRecord" maxlength="20">
+                        <input id="skipLotPartGroup" type="text" class="form-control uppercase" ng-model="vm.record.partGroup" ng-change="vm.partGroupChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group')" name="none" autocomplete="off" ng-disabled="!vm.domain.newRecord" maxlength="20">
                         <span ng-click="vm.domain.newRecord && vm.openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -56,25 +56,25 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOTS_SKIPPED}}">{{vm.vari[0].LOTS_SKIPPED}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.record.currentSkipped" readonly name="none" autocomplete="off">
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.currentSkipped" ng-focus="vm.helpModalListener(vm.vari[0].LOT_SKIPPED, 'Lot_Skipped')" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUALIFICATION_LOTS}}">{{vm.vari[0].QUALIFICATION_LOTS}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.record.qualLotsCompl" readonly name="none" autocomplete="off">
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.qualLotsCompl" ng-focus="vm.helpModalListener(vm.vari[0].QUALIFICATION_LOTS, 'Qualification_Lots')" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_LAST_SKIPPED}}">{{vm.vari[0].DATE_LAST_SKIPPED}}</label>
-                                <input type="date" class="form-control uppercase" ng-model="vm.record.lastSkipDate" readonly name="none" autocomplete="off">
+                                <input type="date" class="form-control uppercase" ng-model="vm.record.lastSkipDate" ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_LOT_SKIPPED, 'Date_Last_Lot_Skipped')" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_LAST_INSPECTED}}">{{vm.vari[0].DATE_LAST_INSPECTED}}</label>
-                                <input type="date" class="form-control uppercase" ng-model="vm.record.lastInspection" readonly name="none" autocomplete="off">
+                                <input type="date" class="form-control uppercase" ng-model="vm.record.lastInspection" ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_INSPECTION, 'Date_Last_Inspection')" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                     </fieldset>
@@ -85,19 +85,19 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NUMBER_OF_LOTS_TO_SKIP}}">{{vm.vari[0].NUMBER_OF_LOTS_TO_SKIP}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.record.lotsSkipped" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'" ng-change="vm.domain.recordIsEdited()">
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.lotsSkipped" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'" ng-change="vm.domain.recordIsEdited()" ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_OF_LOTS_TO_SKIP, 'Number_Of_Lots_To_Skip')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.record.qualLotsReq" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'" ng-change="vm.domain.recordIsEdited()">
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.qualLotsReq" ng-focus="vm.helpModalListener(vm.vari[0].QUALIFYING_LOTS_RQSTD, 'Qualifying_Lots_Rqstd')" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'" ng-change="vm.domain.recordIsEdited()">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}">{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.record.overrideDays" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'" ng-change="vm.domain.recordIsEdited()">
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.overrideDays" ng-focus="vm.helpModalListener(vm.vari[0].OVERRIDE_NUM_DAYS, 'Override_Num_Days')" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'" ng-change="vm.domain.recordIsEdited()">
                             </div>
                         </div>
                     </fieldset>
@@ -115,7 +115,7 @@
                         <div class="row">
                             <div class="col-md-7">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
-                                <input type="number" class="form-control" ng-model="vm.record.revision" readonly name="none" autocomplete="off">
+                                <input type="number" class="form-control" ng-model="vm.record.revision" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision')" readonly name="none" autocomplete="off">
                             </div>
                             <div class="col-md-5">
                                 <button class="btn btn-md btn-primary" ng-click="vm.openAuditTrailModal()" ng-disabled="vm.disableAuditTrail()" style="margin-top:19px;">{{vm.vari[0].AUDIT_TRAIL}}</button>
@@ -124,13 +124,13 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                                <input type="datetime-local" class="form-control" ng-model="vm.record.dateModified" readonly name="none" autocomplete="off">
+                                <input type="datetime-local" class="form-control" ng-model="vm.record.dateModified" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED_OR_DATE_REVIEWED, 'Date_Revised_Or_Date_Reviewed')" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.whoModified" readonly name="none" autocomplete="off">
+                                <input type="text" class="form-control" ng-model="vm.record.whoModified" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY_OR_REVIEWED_BY, 'Revised_By_Or_Reviewed_By')" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                     </fieldset>

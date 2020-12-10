@@ -223,7 +223,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CALIBRATION_DUE_DATE"
             },
             {
                 "id":                      "commRefNum",

@@ -570,7 +570,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key": "ASSET_STATUS"
             },
             {
                 "id":                      "statusCodeLogin",
@@ -588,7 +589,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "drilldownClickEventName": "statusCodeLoginDrillDownOpen"
+                "drilldownClickEventName": "statusCodeLoginDrillDownOpen",
+                "helpdoc_key": "STATUS_REVISED_BY"
             },
             {
                 "id":                      "statusCodeDate",
@@ -604,7 +606,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_STATUS_CHANGED_REVISED"
             },
             {
                 "id":                      "toolCriticalityCode",
@@ -622,7 +625,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               "20"
+                "maxlength":               "20",
+                "helpdoc_key": "TOOL_CRITICALITY_CODE"
             },
             {
                 "id":                      "toolLimitationCode",
@@ -640,7 +644,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "TOOL_LIMITATION_CODE"
             },
             {
                 "id":                      "locationCode",
@@ -658,7 +663,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               "60"
+                "maxlength":               "60",
+                "helpdoc_key": "LOCATION_CODE"
             },
             {
                 "id":                      "dueDate",
@@ -674,7 +680,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_EXPECTED_RETURN"
             },
             {
                 "id":                      "priority",
@@ -691,7 +698,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "PRIORITY"
             },
             {
                 "id":                      "transOutDisplayMessage",
@@ -711,7 +719,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "isSummaryElement":        true
+                "isSummaryElement":        true,
+                "helpdoc_key": "DISPLAY_FOLLOWING_MESSAGE_ON_CHECK_TRANSFER_OUT"
             }
         ];
 
@@ -730,7 +739,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "RECALCULATE_CALDUEDATE"
             },
             {
                 "id":                      "recalcCalStatusDate",
@@ -747,7 +757,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "RECALCULATE_CALIBRATION_STATUS_DATE"
             }
         ];
 
@@ -771,7 +782,8 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "TOOL_LIMITATION_COMMENTS"
             },
         ];
     }

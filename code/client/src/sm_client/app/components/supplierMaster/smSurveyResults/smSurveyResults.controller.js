@@ -337,6 +337,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "surveyLast",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "DATE_LAST_SURVEYED"
             },
             {
                 "id":                      "surveyBy",
@@ -352,6 +353,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownSurveyBy",
                 "ngChangeEventName":       "dataModified",
+                "helpdoc_key": "SURVEY_BY"
             },
             {
                 "id":                "appClass",
@@ -365,7 +367,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "appClass",
                 "ngChangeEventName": "dataModified",
-                "ngClickEventName":  "openSurveyApprovalFind"
+                "ngClickEventName":  "openSurveyApprovalFind",
+                "helpdoc_key": "SURVEY_APPROVAL_CLASS"
             },
             {
                 "id":                "surveyNext",
@@ -378,6 +381,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "surveyNext",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "DATE_SURVEY_DUE"
             },
             {
                 "id":                "sfollowDue",
@@ -390,6 +394,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "sfollowDue",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "DATE_FOLLOW_UP_DUE"
             },
             {
                 "id":                "surveyType",
@@ -403,6 +408,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "surveyType",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "SURVEY_TYPE"
             },
             {
                 "id":                "sfollowDone",
@@ -415,6 +421,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "sfollowDone",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "DATE_FOLLOW_UP_COMPLETED"
             },
             {
                 "id":                "surveyReq",
@@ -428,6 +435,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "surveyReq",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "SURVEY_REQUIRED"
             },
             {
                 "id":                "certificationFlag",
@@ -440,6 +448,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "certificationFlag",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "CERTIFIED_SUPPLIER"
             },
             {
                 "id":                      "comments",
@@ -456,6 +465,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "attachmentSaveEventName": "saveCommentsAttachments",
                 "ngChangeEventName":       "updateCommentsText",
                 "zoomMemoEventName":       "openZoomMemoForm",
+                "helpdoc_key": "COMMENTS_GLOBAL"
             }
 
         ];
@@ -472,6 +482,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "amsn",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "SEQUENCE_NUMBER"
             },
             {
                 "id":                "pcntMaxWeighted",
@@ -484,6 +495,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "pcntMaxWeighted",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "PERCENT_MAX_WEIGHTED_SCORE"
             },
             {
                 "id":                "pcntPassed",
@@ -496,6 +508,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "pcntPassed",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "PERCENT_QUANTITY_PASSED"
             },
         ];
     }

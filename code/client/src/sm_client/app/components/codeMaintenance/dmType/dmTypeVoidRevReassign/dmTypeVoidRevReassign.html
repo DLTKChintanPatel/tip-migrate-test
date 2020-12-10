@@ -194,8 +194,8 @@
                         <div class="col-xs-12 col-sm-6 col-md-6">
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-model="vm.domain.dmType.editTitleWoReverse" ng-change="vm.dataModified()" />
-                                <label ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:18')" >{{vm.vari[0].TITLE}}</label>
+                                    ng-false-value="'F'" ng-model="vm.domain.dmType.editTitleWoReverse" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:18')"/>
+                                <label>{{vm.vari[0].TITLE}}</label>
                             </div>
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"

@@ -46,7 +46,8 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      10,
-                "bindValue":      "canumber"
+                "bindValue":      "canumber",
+                "helpdoc_key": "CA_NUMBER"
             },
             {
                 "id":             "caNcnumber",
@@ -59,7 +60,8 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      10,
-                "bindValue":      "canumber"
+                "bindValue":      "canumber",
+                "helpdoc_key": "NC_NUMBER"
             },
             {
                 "id":             "caRev",
@@ -72,7 +74,8 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      2,
-                "bindValue":      "caRev"
+                "bindValue":      "caRev",
+                "helpdoc_key": "NC_NUMBER "
             },
             {
                 "id":             "caStatus",
@@ -85,7 +88,8 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      3,
-                "bindValue":      "caStatus"
+                "bindValue":      "caStatus",
+                "helpdoc_key": "CA_STATUS"
             },
             {
                 "id":             "caQtyNc",
@@ -97,7 +101,8 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "caQtyNc"
+                "bindValue":      "caQtyNc",
+                "helpdoc_key": "QUANTITY_NONCONFORMING"
             },
             {
                 "id":             "caLotQty",
@@ -109,7 +114,8 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "caLotQty"
+                "bindValue":      "caLotQty",
+                "helpdoc_key": "LOT_QUANTITY"
             },
             {
                 "id":             "caQtyInsp",
@@ -121,7 +127,8 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "caQtyInsp"
+                "bindValue":      "caQtyInsp",
+                "helpdoc_key": "QUANTITY_INSPECTED"
             },
             {
                 "id":             "caWhoResp",
@@ -134,7 +141,8 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      10,
-                "bindValue":      "caWhoResp"
+                "bindValue":      "caWhoResp",
+                "helpdoc_key": "ASSIGNED_TO"
             },
             {
                 "id":             "workOrder",
@@ -147,7 +155,8 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      50,
-                "bindValue":      "workOrder"
+                "bindValue":      "workOrder",
+                "helpdoc_key": "WORK_ORDER"
             },
             {
                 "id":             "caRecNum",
@@ -160,7 +169,8 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      50,
-                "bindValue":      "caRecNum"
+                "bindValue":      "caRecNum",
+                "helpdoc_key": "RECEIVER_NUMBER"
             },
             {
                 "id":             "caSummary",
@@ -173,7 +183,8 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      255,
-                "bindValue":      "caSummary"
+                "bindValue":      "caSummary",
+                "helpdoc_key": "SUMMARY"
             },
             {
                 "id":             "caPo",
@@ -186,7 +197,8 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      20,
-                "bindValue":      "caPo"
+                "bindValue":      "caPo",
+                "helpdoc_key": "PO_NUMBER"
             },
             {
                 "id":             "caLn",
@@ -198,7 +210,8 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "caLn"
+                "bindValue":      "caLn",
+                "helpdoc_key": "PO_LINE_NUMBER"
             },
             {
                 "id":             "caSupplier",
@@ -210,7 +223,8 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "caSupplier"
+                "bindValue":      "caSupplier",
+                "helpdoc_key":"CA_SUPPLIER"
             },
             {
                 "id":             "caSupPn",
@@ -223,7 +237,8 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      50,
-                "bindValue":      "caSupPn"
+                "bindValue":      "caSupPn",
+                "helpdoc_key": "SUPPLIER_PART_NUMBER"
             },
             {
                 "id":             "caPn",
@@ -236,7 +251,8 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      50,
-                "bindValue":      "caPn"
+                "bindValue":      "caPn",
+                "helpdoc_key": "PART_NUMBER"
             },
             {
                 "id":             "caDateCreat",
@@ -248,7 +264,8 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "caDateCreat"
+                "bindValue":      "caDateCreat",
+                "helpdoc_key": "DATE_CREATED"
             },
             {
                 "id":             "modLinkFrom",
@@ -260,7 +277,8 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "modLinkFrom"
+                "bindValue":      "modLinkFrom",
+                "helpdoc_key": "LINKED_MODULE"
             },
             {
                 "id":             "modLinkSn",
@@ -272,7 +290,8 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "modLinkFrom"
+                "bindValue":      "modLinkFrom",
+                "helpdoc_key": "SEQUENCE_NUMBER"
             }
         ];
 

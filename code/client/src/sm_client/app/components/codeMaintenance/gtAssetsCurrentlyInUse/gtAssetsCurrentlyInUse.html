@@ -45,7 +45,8 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EMPLOYEE}}">{{vm.vari[0].EMPLOYEE}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.employee" name="none" autocomplete="off" style="text-transform: lowercase;">
+                    <input type="text"  class="form-control" ng-model="vm.record.employee" name="none" autocomplete="off" style="text-transform: lowercase;" 
+                    ng-focus="vm.helpModalListener(vm.vari[0].EMPLOYEE, 'Employee')">
                     <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>

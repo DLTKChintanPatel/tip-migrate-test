@@ -250,6 +250,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "chLineItem",
                 "bindValue":      "chLetter",
+                "helpdoc_key": "LETTER"
             },
             {
                 "id":             "letterHighest",
@@ -260,6 +261,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "scope",
                 "bindValue":      "letterHighest",
+                "helpdoc_key": "HIGHEST_LEVEL"
             },
             {
                 "id":                      "whoModified",
@@ -271,7 +273,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 "dataSourceName":          "chLineItem",
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownRevisedBy"
+                "drilldownClickEventName": "drilldownRevisedBy",
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":             "dateModified",
@@ -282,6 +285,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "chLineItem",
                 "bindValue":      "dateModified",
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "causeCode",
@@ -296,7 +300,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 "codePropertyName":        "causeCode",
                 "descriptionPropertyName": "causeLongDesc",
                 "ngChangeEventName":       "causeCodeModified",
-                "drawRedBorder":           false
+                "drawRedBorder":           false,
+                "helpdoc_key": "CAUSE_CODE"
             },
             {
                 "id":                      "correctCode",
@@ -311,7 +316,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 "codePropertyName":        "correctCode",
                 "descriptionPropertyName": "correctLongDesc",
                 "ngChangeEventName":       "correctCodeModified",
-                "drawRedBorder":           false
+                "drawRedBorder":           false,
+                "helpdoc_key": "CORRECTIVE_ACTION"
             },
             {
                 "id":                      "causeDescription",
@@ -325,7 +331,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 "attachmentSettingsName":  "causeAttachSettings",
                 "attachmentSaveEventName": "saveCauseAttachments",
                 "ngChangeEventName":       "updateCauseDescription",
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "helpdoc_key": "CAUSE_DESCRIPTION"
             },
             {
                 "id":                      "correctiveActionDescription",
@@ -339,7 +346,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 "attachmentSettingsName":  "correctiveActionAttachSettings",
                 "attachmentSaveEventName": "saveCorrectiveActionAttachments",
                 "ngChangeEventName":       "updateCorrectiveActionDescription",
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "helpdoc_key": "CORRECTIVE_ACTION_DESCRIPTION"
             },
             {
                 "id":                      "preventiveActionDescription",
@@ -353,7 +361,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 "attachmentSettingsName":  "preventiveActionAttachSettings",
                 "attachmentSaveEventName": "savePreventiveActionAttachments",
                 "ngChangeEventName":       "updatePreventiveActionDescription",
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "helpdoc_key": "PREVENTATIVE_ACTION_DESCRIPTION"
             }
         ];
     }

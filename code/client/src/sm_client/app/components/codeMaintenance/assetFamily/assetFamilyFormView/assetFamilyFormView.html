@@ -4,7 +4,7 @@
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].ASSET_FAMILY}}</label>
-                <input id="AF" type="text" class="form-control" maxlength="80" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.record.revision > 0 || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.toolFamily" ng-change="vm.valueChanged()" capitalize="true" autocomplete="off">
+                <input id="AF" type="text" class="form-control" maxlength="80" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.record.revision > 0 || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.toolFamily" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_FAMILY, 'Asset_Family')" ng-change="vm.valueChanged()" capitalize="true" autocomplete="off">
             </div>
         </div>
         <div class="col-md-5 col-sm-8">
@@ -110,7 +110,7 @@
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].REQRD_CALIBRATED_WITH_ADJ_FLAG}}</label>
-                <select class="form-control input-sm" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" ng-model="vm.record.reqCalAdjustment"  ng-change="vm.valueChanged()" ng-options="item.id as item.name for item in vm.nmpOptions"></select>
+                <select class="form-control input-sm" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" ng-model="vm.record.reqCalAdjustment" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_CALIBRATED_WITH_ADJUSTMENTS, 'Require_Calibrated_With_Adjustments')" ng-change="vm.valueChanged()" ng-options="item.id as item.name for item in vm.nmpOptions"></select>
             </div>
         </div>
     </div>

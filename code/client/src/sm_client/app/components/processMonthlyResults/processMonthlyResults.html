@@ -19,19 +19,22 @@
         <div class="col-sm-4">
             <div class="col-sm-12">
                 <label class="radio-inline">
-                    <input type="radio" name="processType" ng-model="vm.domain.resultType" ng-change="vm.selectResultType()" id="bySupplier" value="bySupplier" checked="checked" > 
+                    <input type="radio" name="processType" ng-model="vm.domain.resultType" ng-change="vm.selectResultType()"  id="bySupplier" value="bySupplier" checked="checked" 
+                    ng-focus="vm.helpModalListener(vm.vari[0].BY_SUPPLIER, 'By_Supplier')"> 
                     {{vm.vari[0].BY_SUPPLIER}}
                 </label>
             </div>
             <div class="col-sm-12">
                 <label class="radio-inline">
-                    <input type="radio" name="processType" ng-model="vm.domain.resultType" ng-change="vm.selectResultType()" id="byPartNumber" value="byPartNumber"> 
+                    <input type="radio" name="processType" ng-model="vm.domain.resultType" ng-change="vm.selectResultType()" id="byPartNumber" value="byPartNumber"
+                    ng-focus="vm.helpModalListener(vm.vari[0].BY_PART_NUMBER, 'By_Part_Number')"> 
                     {{vm.vari[0].BY_PART_NUMBER}}
                 </label>
             </div>
             <div class="col-sm-12">
                 <label class="radio-inline">
-                    <input type="radio" name="processType" ng-model="vm.domain.resultType" ng-change="vm.selectResultType()" id="byCommodityCode" value="byCommodityCode">
+                    <input type="radio" name="processType" ng-model="vm.domain.resultType" ng-change="vm.selectResultType()" id="byCommodityCode" value="byCommodityCode"
+                    ng-focus="vm.helpModalListener(vm.vari[0].BY_COMMODITY_CODE, 'By_Commodity_Code')">
                     {{vm.vari[0].BY_COMMODITY_CODE}}
                 </label>
             </div>
@@ -83,7 +86,8 @@
         </div>
         <div class="col-sm-6">
             <label for="printGroup">{{vm.vari[0].PRINT_GROUP}}</label>
-            <input type="text" size="3" class="form-control input-sm" id="printGroup" ng-model="vm.printGroup" name="printGroup" autocomplete="off">
+            <input type="text" size="3" class="form-control input-sm" id="printGroup" ng-model="vm.printGroup" name="printGroup" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].PRINT_GROUP, 'Print_Group')">
         </div>
         <div class="col-sm-10">
             <div class="col-sm-5">
@@ -96,9 +100,9 @@
             </div>
             <div class="col-sm-7">
                 <label for="">{{vm.vari[0].DATE}}</label>
-                <input type="text" size="10" class="form-control input-sm" id="fromDate" readonly ng-model="vm.fromDateFormat" name="fromDate" name="fromDate" autocomplete="off">
+                <input type="text" size="10" class="form-control input-sm" id="fromDate" readonly ng-model="vm.fromDateFormat" name="fromDate" name="fromDate" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'Date_From')">
                 <label for="">&lt;</label>
-                <input type="text" size="10" class="form-control input-sm" id="toDate" readonly ng-model="vm.toDateFormat" name="toDate" name="toDate" autocomplete="off">
+                <input type="text" size="10" class="form-control input-sm" id="toDate" readonly ng-model="vm.toDateFormat" name="toDate" name="toDate" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'Date_To')">
             </div>
         </div>
         <div class="col-sm-2">               

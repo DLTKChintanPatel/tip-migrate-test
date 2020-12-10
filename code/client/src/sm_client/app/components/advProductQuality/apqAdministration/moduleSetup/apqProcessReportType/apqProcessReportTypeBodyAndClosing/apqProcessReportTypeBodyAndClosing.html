@@ -19,7 +19,8 @@
                                 {{vm.vari[0].SHOW_PROCESSING}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showProcessingValue"></div>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showProcessingValue" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].SHOW_PROCESSING 'Show_Processing')"></div>
                             </div>
                             <div class="col-sm-4 text-center">
                             </div>
@@ -29,10 +30,10 @@
                                 {{vm.vari[0].SHOW_APPROVALS}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showApprovalsValue"></div>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showApprovalsValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_APPROVALS, 'Show_Approvals')"></div>
                             </div>
                             <div class="col-sm-4 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankApprovalValue"></div>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankApprovalValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_APPROVALS, 'Show_Approvals')"></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -40,10 +41,10 @@
                                 {{vm.vari[0].SHOW_CLOSURE}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showClosureValue"></div>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showClosureValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSURE, 'Show_Closure')"></div>
                             </div>
                             <div class="col-sm-4 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankClosureValue"></div>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankClosureValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSURE, 'Show_Closure')"></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -51,7 +52,7 @@
                                 {{vm.vari[0].SHOW_ACTION_HISTORY}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showActionHistValue"></div>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showActionHistValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ACT_HIST, 'Show_Action_History')"></div>
                             </div>
                         </div>
                     </div>

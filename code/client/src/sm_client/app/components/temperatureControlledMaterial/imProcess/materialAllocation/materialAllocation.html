@@ -53,7 +53,7 @@
                 <label>{{vm.vari[0].ALLOCATION_STATUS}}</label>
                 <span class="required">*</span>
                 <select ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.submitData.allocationStatus" ng-options="allocationStatus.allocStatus as (allocationStatus.allocStatus | uppercase) for allocationStatus in vm.allocationStatusList | orderBy: 'allocStatus'"     
-                        class="form-control required-field">
+                        class="form-control required-field" ng-focus="vm.helpModalListener(vm.vari[0].ALLOCATION_STATUS, 'Allocation_Status')">
                 </select>
             </div>
         </div>
@@ -68,7 +68,7 @@
         <div class="col-md-2">
             <div class="row no-gutters has-feedback">
                 <label>{{vm.vari[0].WORKING_QUANTITY}}</label>
-                <input id="workingQty" type="text" validate-number min="0" ng-disabled="vm.domain.currentUpperSelectedRecord.serialized" ng-model="vm.workingQty" ng-blur="vm.validateWorkingQty()" class="form-control"/>
+                <input id="workingQty" type="text" validate-number min="0" ng-disabled="vm.domain.currentUpperSelectedRecord.serialized" ng-model="vm.workingQty" ng-blur="vm.validateWorkingQty()" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].WORKING_QUANTITY, 'Working_Quantity')"/>
             </div>
         </div>
     </div>
@@ -131,7 +131,8 @@
                     ng-disabled="vm.domain.isScreenReadOnly"
                     capitalize = "true"
                     class="form-control"
-                    ng-keydown="vm.keypressOnInvItemNumber($event)" ng-blur="vm.loadPn()" name="invItemNumberMaterialAllocation" autocomplete="off">
+                    ng-keydown="vm.keypressOnInvItemNumber($event)" ng-blur="vm.loadPn()" name="invItemNumberMaterialAllocation" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number')">
                 <span
                     ng-hide="vm.domain.isScreenReadOnly"
                     ng-click="vm.openInventoryItemNumberFindForm()" 
@@ -161,7 +162,8 @@
 		
 		<div class="col-md-offset-1 col-md-2">
             <label class="ng-binding">{{vm.vari[0].QTY_PER_ASSEMBLY}}</label>
-            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.snBomLower.llQuantity" class="form-control" readonly/>
+            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.snBomLower.llQuantity" class="form-control" readonly
+            ng-focus="vm.helpModalListener(vm.vari[0].QTY_PER_ASSEMBLY, 'Qty_Per_Assembly')"/>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -176,11 +178,11 @@
         </div>
 		<div class="col-md-2">
             <label class="ng-binding">{{vm.vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
-            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.totalWoQtyRequired" class="form-control" readonly/>
+            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.totalWoQtyRequired" class="form-control" readonly ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_WO_QTY_REQUIRED, 'Total_WO_Qty_Required')"/>
         </div>
         <div class="col-md-2">
             <label class="ng-binding">{{vm.vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
-            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.totalQtyToAllocate" class="form-control" readonly/>
+            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.totalQtyToAllocate" class="form-control" readonly ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_QTY_TO_ALLOCATE, 'Total_Qty_To_Allocate')"/>
         </div>
     </div>
     <div class="row margin-btn-rows">

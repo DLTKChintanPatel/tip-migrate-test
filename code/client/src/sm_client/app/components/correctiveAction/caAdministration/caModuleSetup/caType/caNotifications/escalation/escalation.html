@@ -77,7 +77,7 @@
                 <div class="row equal-margin">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-xs-12 col-sm-12"> 
-                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.effectivenessValue"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.useDateEffectivenessDue" ng-change="vm.dataModified()"/>
+                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.effectivenessValue"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.useDateEffectivenessDue" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].USE_DATE_EFFECTIVENESS_DUE_FOR_CA_STATUS_WCL, 'Use_Date_Effectivenss_Due_For_CA_Status_WCL')"/>
                             <label>{{vm.vari[0].USE_DATE_EFFECT_DUE_FOR_CA_WHEN_WCL}}</label>                             
                         </div>
                     </div>
@@ -193,7 +193,7 @@
                                 <div class="row">
                                     <div class="col-md-12 col-xs-12 col-sm-12">
                                         <div>
-                                            <input type="checkbox" ng-disabled="vm.domain.isScreenReadOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRecord.caTypeExt.reqTaskActionDueDate" ng-change="vm.dataModified()"/>
+                                            <input type="checkbox" ng-disabled="vm.domain.isScreenReadOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRecord.caTypeExt.reqTaskActionDueDate" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_ACTION_DUE_DATE_FOR, 'Require_Action_Due_Date_For')" />
                                             <label>{{vm.vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID}}</label>
                                         </div>
                                         <fieldset class="scheduler-border">
@@ -205,7 +205,7 @@
                                                 </div>
                                                 <div class="col-md-6 col-sm-12">
                                                     <label>{{vm.vari[0].WAITING_FOLLOW_UP}}</label>
-                                                    <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" value="W"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.statusForTaskEmail" ng-change="vm.dataModified();"/>
+                                                    <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" value="W"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.statusForTaskEmail" ng-change="vm.dataModified();" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_FOLLOW_UP, 'Waiting_Follow_Up')"/>
                                                 </div>
                                             </div>
                                         </fieldset>
@@ -219,19 +219,19 @@
                                                 <div class="col-md-12 col-xs-12 col-sm-12">
                                                     <div class="row margin-btn-rows">
                                                         <div class="col-md-6 col-sm-6">
-                                                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.sendTaskEmailAssigned" ng-change="vm.dataModified()"/>
+                                                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.sendTaskEmailAssigned" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAIL_WHEN_ASSIGNED, 'Send_Email_When_Assigned')"/>
                                                             <label>{{vm.vari[0].SEND_EMAIL_WHEN_ASSIGNED}}</label>
                                                         </div>
                                                     </div>
                                                     <div class="row margin-btn-rows">
                                                         <div class="col-md-6 col-sm-6">
-                                                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.newRecord || (vm.domain.currentSelectedRecord.caTypeExt.statusForTaskEmail == 'P')"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.sendTaskEmailApproved" ng-change="vm.dataModified()"/>
+                                                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.newRecord || (vm.domain.currentSelectedRecord.caTypeExt.statusForTaskEmail == 'P')"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.sendTaskEmailApproved" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAIL_WHEN_CA_APPROVED, 'Send_Email_When_CA_Approved')"/>
                                                             <label>{{vm.vari[0].SEND_EMAIL_WHEN_CA_APPROVED}}</label>
                                                         </div>
                                                     </div>
                                                     <div class="row margin-btn-rows">
                                                         <div class="col-md-6 col-sm-6">
-                                                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.newRecord || (vm.domain.currentSelectedRecord.caTypeExt.statusForTaskEmail == 'P')"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.sendTaskEmailPrior" ng-change="vm.dataModified()"/>
+                                                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.newRecord || (vm.domain.currentSelectedRecord.caTypeExt.statusForTaskEmail == 'P')"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.sendTaskEmailPrior" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAIL_WHEN_PREVIOUS_TASK_IN_SEQUENCE_IS_COMPLETED, 'Send_Email_When_Previous_Task_In_Sequence_Is_Completed')"/>
                                                             <label>{{vm.vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED}}</label>
                                                         </div>
                                                     </div>
@@ -249,7 +249,7 @@
                         </div>
                         <div class="col-md-4">
                             <input id="notificationTemplate" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.notiTempltAssigned"
-                                ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notiTempltAssigned')"/>
+                                ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notiTempltAssigned')" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')"/>
                             <span ng-click="vm.openNotificationTemplateFindForm('notiTempltAssigned')"
                                 ng-hide="vm.domain.isScreenReadOnly"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"

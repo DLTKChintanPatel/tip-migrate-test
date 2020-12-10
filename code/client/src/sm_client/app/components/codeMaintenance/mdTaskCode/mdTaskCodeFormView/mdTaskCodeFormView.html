@@ -50,7 +50,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="header" dx-check-box='{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.domain.isScreenReadOnly"}}' ng-model="vm.record.header" ng-change="vm.dataModified()"></div>&nbsp;
+                        <div id="header" dx-check-box='{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.domain.isScreenReadOnly"}}' ng-model="vm.record.header" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].HEADER, 'Header')"></div>&nbsp;
                         <label ng-attr-title="{{vm.vari[0].HEADER}}">{{vm.vari[0].HEADER}}</label>
                     </div>
                 </div>
@@ -58,7 +58,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="riskAssesmentRequired" dx-check-box='{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.domain.isScreenReadOnly || !vm.record.appliesToAPQ"}}' ng-model="vm.record.riskAssesmentRequired" ng-change="vm.dataModified()"></div>&nbsp;
+                        <div id="riskAssesmentRequired" dx-check-box='{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.domain.isScreenReadOnly || !vm.record.appliesToAPQ"}}' ng-model="vm.record.riskAssesmentRequired" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].RISK_ASSESSMENT_REQUIRED, 'Risk_Assessment_Required')"></div>&nbsp;
                         <label ng-attr-title="{{vm.vari[0].RISK_ASSESMENT_REQUIRED}}">{{vm.vari[0].RISK_ASSESMENT_REQUIRED}}</label>
                     </div>
                 </div>
@@ -112,7 +112,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_INSTRUCTIONS}}">{{vm.vari[0].TASK_INSTRUCTIONS}}</label>
                 <div id="mdTaskCodeMemo" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropup" settings="vm.mdTaskCodeAttachSettings" save-parent="vm.saveTaskCodeAttachments(attachmentGrp)"
-                ng-focus="vm.helpModalListener(vm.vari[0].TASK_INSTRUCTIONS, 'Instructions', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:9')" ></attachmentbar>
+                ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions')" ></attachmentbar>
             </div>
         </div>
     </fieldset>

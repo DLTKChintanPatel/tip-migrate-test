@@ -565,7 +565,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               8
+                "maxlength":               8,
+                "helpdoc_key": "APPROVED_BY"
             },
             {
                 "id":                      26,
@@ -580,7 +581,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "ASSIGNED_TO"
             },
             {
                 "id":                      27,
@@ -597,6 +599,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               1,
+                "helpdoc_key": "AUDIT_APPROVED"
             },
             {
                 "id":                      28,
@@ -614,7 +617,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               8
+                "maxlength":               8,
+                "helpdoc_key": "AUDIT_PERFORMED_BY"
             },
             {
                 "id":                      29,
@@ -629,7 +633,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "AUDIT_PERFORMED_BY_NAME"
             },
             {
                 "id":                      30,
@@ -644,7 +649,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "COMPLETED_BY_NAME"
             },
             {
                 "id":                      31,
@@ -662,7 +668,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               8
+                "maxlength":               8,
+                "helpdoc_key": "COMPLETED_BY"
             },
             {
                 "id":                      32,
@@ -677,7 +684,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CUSTOMER_NAME"
             },
             {
                 "id":                      33,
@@ -692,7 +700,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_APPROVED"
             },
             {
                 "id":                      34,
@@ -708,7 +717,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               1
+                "maxlength":               1,
+                "helpdoc_key": "PASS_OR_FAIL_CODE"
             },
             {
                 "id":                      35,
@@ -724,7 +734,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "SCHEDULE_COMMENTS"
             },
             {
                 "id":                      36,
@@ -739,7 +750,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "TYPE_REVISION"
             },
         ];
         this.criticalView = [
@@ -759,7 +771,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "isSummaryElement":        true
+                "isSummaryElement":        true,
+                "helpdoc_key": "SUMMARY"
             },
             {
                 "id":                      2,
@@ -779,7 +792,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "STANDARD_AUDIT_OBJECTIVE"
             },
             {
                 "id":                      3,
@@ -794,7 +808,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "SUPPLIER_NAME"
             },
             {
                 "id":                      4,
@@ -814,7 +829,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isValidationIconVisible": true,
                 "isDrilldown":             true,
                 "drilldownClickEventName": "supplierDrillDownOpen",
-                "maxlength":               30
+                "maxlength":               30,
+                "helpdoc_key": "SUPPLIER"
             },
             {
                 "id":                      5,
@@ -831,7 +847,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": true,
-                "maxlength":               15
+                "maxlength":               15,
+                "helpdoc_key": "SITE_CODE"
             },
             {
                 "id":                      6,
@@ -846,7 +863,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_AUDIT_DUE"
             },
             {
                 "id":                      7,
@@ -863,7 +881,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               8
+                "maxlength":               8,
+                "helpdoc_key": "TO_BE_AUDITED"
             },
             {
                 "id":                      8,
@@ -878,7 +897,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_COMPLETED"
             },
             {
                 "id":                      9,
@@ -895,8 +915,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               8
-
+                "maxlength":               8,
+                "helpdoc_key": "ASSIGNED_TO"
             }
         ];
         this.standardView = [
@@ -916,7 +936,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "maxlength":               60
+                "maxlength":               60,
+                "helpdoc_key": "LOCATION_CODE"
             },
             {
                 "id":                      11,
@@ -934,7 +955,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "maxlength":               10
+                "maxlength":               10,
+                "helpdoc_key": "FACTORY_CODE"
             },
             {
                 "id":                      12,
@@ -951,7 +973,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "maxlength":               20
+                "maxlength":               20,
+                "helpdoc_key": "PROGRAM_CODE"
             },
             {
                 "id":                      13,
@@ -966,7 +989,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_STARTED"
             },
             {
                 "id":                      14,
@@ -984,7 +1008,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               8
+                "maxlength":               8,
+                "helpdoc_key": "STARTED_BY"
             },
             {
                 "id":                      15,
@@ -1001,7 +1026,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "maxlength":               50
+                "maxlength":               50,
+                "helpdoc_key": "PROJECT"
             },
             {
                 "id":                      16,
@@ -1018,7 +1044,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "maxlength":               15
+                "maxlength":               15,
+                "helpdoc_key": "FRACAS_IDENTIFIER"
             },
             {
                 "id":                      17,
@@ -1034,7 +1061,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               9
+                "maxlength":               9,
+                "helpdoc_key": "REVISION"
             },
             {
                 "id":                      18,
@@ -1051,7 +1079,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               8
+                "maxlength":               8,
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      19,
@@ -1066,7 +1095,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      20,
@@ -1083,7 +1113,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "maxlength":               30
+                "maxlength":               30,
+                "helpdoc_key": "CUSTOMER"
             },
             {
                 "id":                      21,
@@ -1099,7 +1130,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               1
+                "maxlength":               1,
+                "helpdoc_key": "AUDIT_STATUS"
             },
             {
                 "id":                      22,
@@ -1115,7 +1147,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               10
+                "maxlength":               10,
+                "helpdoc_key": "AUDIT_TYPE"
             },
             {
                 "id":                      23,
@@ -1131,7 +1164,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               3
+                "maxlength":               3,
+                "helpdoc_key": "BUSINESS_UNIT"
             },
             {
                 "id":                      24,
@@ -1146,7 +1180,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "SEQUENCE_NUMBER"
             },
         ];
     }
