@@ -662,7 +662,12 @@ public class AuditService {
             smSurvey.setSurveyLast(amRecord.getDateCompleted());
             smSurvey.setSurveyNext(amRecord.getScheduledDate());
             smSurvey.setSurveyType(amRecord.getAuditType());
-            smSurvey.setSurveyReq("F");
+            if(!isNullorEmpty(amType.getFreqType()) && amType.getFreqNumber() != null) {
+                smSurvey.setSurveyReq("Y");
+            } else {
+                smSurvey.setSurveyReq("N");
+            }
+
             smSurvey.setSurveyBy(amRecord.getAuditPerformedBy());
             gVendorSurveyDAO.createOrUpdateVendorSurvey(smSurvey);
         }
