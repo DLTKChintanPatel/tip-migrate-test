@@ -656,7 +656,7 @@ class TransferController extends ComponentController {
                         $log.info('documentprocess return values', data);       
                         this.$timeout(() => {
                             window.close();
-                        }, 100);            
+                        }, 300);            
                     }
                 });
         }
