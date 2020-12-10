@@ -482,7 +482,7 @@ class GtProcessPmResultsController extends GtResultController {
             "isRequiredIconVisible": false,
             "ngChangeEventName":     "screenDataModified",
             "dropdownselection":     "siteCodeList",
-            "helpdoc_key": "SITE_CODE"
+            "helpdoc_key":           "SITE_CODE"
         },
         {
             "id":                "cirtificateNumber",
@@ -493,7 +493,7 @@ class GtProcessPmResultsController extends GtResultController {
             "dataSourceName":    "currentPrevMaintRec",
             "bindValue":         "cirtificateNumber",
             "ngChangeEventName": "screenDataModified",
-            "helpdoc_key": "CERTIFICATE_NUMBER"
+            "helpdoc_key":       "CERTIFICATE_NUMBER"
         },
         {
             "id":                "completeDate",
@@ -505,7 +505,7 @@ class GtProcessPmResultsController extends GtResultController {
             "bindValue":         "completeDate",
             "ngBlurEventName":   "",
             "ngChangeEventName": "screenDataModified",
-            "helpdoc_key": "DATE_CALIBRATION_COMPLETED"
+            "helpdoc_key":       "DATE_CALIBRATION_COMPLETED"
         },
         {
             "id":                "endLogin",
@@ -517,7 +517,7 @@ class GtProcessPmResultsController extends GtResultController {
             "bindValue":         "endLogin",
             "ngChangeEventName": "screenDataModified",
             "ngClickEventName":  "openAssignedToFindForm",
-            "helpdoc_key": "COMPLETED_BY"
+            "helpdoc_key":       "COMPLETED_BY"
         },
         // {
         //     "id": "calDueDate",
@@ -528,7 +528,7 @@ class GtProcessPmResultsController extends GtResultController {
         //     "dataSourceName": "currentPrevMaintRec",
         //     "bindValue": "calDueDate",
         //     "ngChangeEventName": "calibDataModified",
-                "helpdoc_key": "DATE_CURRENT_CALIBRATION_DUE"
+        //        "helpdoc_key": "DATE_CURRENT_CALIBRATION_DUE"
 
         // },
         // {
