@@ -1,4 +1,4 @@
-// LINT_TAG 93E6D0EE8DA4A4EBE653D47FF8108F5EF82C0F33DAF4D23CE648B07D8ABB6C8E
+// LINT_TAG B90A406C10BC62FC699DF93553C61E6571B23798B2E710028804E76BDA4F0DA3
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -19,7 +19,7 @@ class WarehousePartNumberController extends WarehouseController {
         this.warehousePartNumberService = warehousePartNumberService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.warehouseService = warehouseService;
-
+        this.dataService = dataService;
         this.warehouseGridContainer = this.enums.WAREHOUSE_PART_NUMBER_LIST_GRID_CONTAINER;
         this.warehouseGenericName = this.enums.WAREHOUSE_PART_NUMBER_LIST_GENERIC_NAME;
 
@@ -286,13 +286,17 @@ class WarehousePartNumberController extends WarehouseController {
 
         this.warehousePartNumberService.updateWarehouseItemRelations(params).then(data => {
             if (data.success) {
-                selectedRowsData = selectedRowsData.map(row => {
-                    row.traceByHeatCode = traceByHeatCode;
-                    row.traceByTraceCode = traceByTraceCode;
-                    row.traceByDateCode = traceByDateCode;
-                    row.itemType = itemType;
-                    this.updateOriginalData(row);
-                    return row;
+                this.dataService.getCurrentDBTime().then(result => {
+                    selectedRowsData = selectedRowsData.map(row => {
+                        row.traceByHeatCode = traceByHeatCode;
+                        row.traceByTraceCode = traceByTraceCode;
+                        row.traceByDateCode = traceByDateCode;
+                        row.itemType = itemType;
+                        row.whoModified = this.userData.loginId;
+                        row.dateModified = result.data.currentDate;
+                        this.updateOriginalData(row);
+                        return row;
+                    });
                 });
                 this.onFilterChange();
             } else {
