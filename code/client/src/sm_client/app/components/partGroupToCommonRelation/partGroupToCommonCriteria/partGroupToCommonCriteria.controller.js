@@ -1,4 +1,4 @@
-// LINT_TAG F0B99E62E34FECC2CD94AFC6C677B552F270E0603AAFBDEE4987B97ED85ED228
+// LINT_TAG C87F1ABA8A0E05871F24CC7D1B0472C2C1EDEF1DA1152F15C3CCDEF2AE53B414
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -352,14 +352,15 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
 
     saveRow ( row ) {
         let params = {
-            "partGroup":     this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
-            "criteriaCode":  row.criteriaCode,
-            "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
-            "businessUnit":  row.businessUnit,
-            "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
-            "warehouse":     row.warehouse ? row.warehouse : null,
-            "loginId":       this.userData.loginId,
-            "isNew":         this.relationNewRecord
+            "partGroup":      this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
+            "criteriaCode":   row.criteriaCode,
+            "critCodeOrder":  row.critCodeOrder ? row.critCodeOrder : null,
+            "businessUnit":   row.businessUnit,
+            "operationCode":  row.operationCode ? row.operationCode.toUpperCase() : null,
+            "warehouse":      row.warehouse ? row.warehouse : null,
+            "loginId":        this.userData.loginId,
+            "isNew":          this.relationNewRecord,
+            "ipPgrpToCritPk": row.ipPgrpToCritPk
         };
         return this.$q((resolve, reject) => {
             this.partGroupToCommonCriteriaService.saveOrUpdatePartGroupToCommonCriteria( params ).then( data =>{
@@ -424,10 +425,11 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
 
     deleteRow ( row ) {
         let params = {
-            "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
-            "criteriaCode": row.criteriaCode,
-            "businessUnit": row.businessUnit,
-            "loginId":      this.userData.loginId
+            "partGroup":      this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
+            "criteriaCode":   row.criteriaCode,
+            "businessUnit":   row.businessUnit,
+            "loginId":        this.userData.loginId,
+            "ipPgrpToCritPk": row.ipPgrpToCritPk
         };
         return this.$q((resolve, reject) => {
             this.partGroupToCommonCriteriaService.deletePartGroupToCommonCriteria(params).then(data => {
