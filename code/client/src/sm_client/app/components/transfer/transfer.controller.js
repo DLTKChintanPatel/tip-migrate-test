@@ -18,6 +18,7 @@ class TransferController extends ComponentController {
         this.$timeout = $timeout;
         this.ncApprovalsDataCount = [];
         this.chApprovalsDataCount = [];
+        this.caApprovalsDataCount = [];
         this.curruntRevision = "";
         REST.set(this, dataService);
         this.vari = this.dataService.returnLanguage();
@@ -520,17 +521,7 @@ class TransferController extends ComponentController {
                 this.processToNextNcStatus();
             }
         }
-    }
-
-    getCurruntRevision ( data ) {
-        let revisions = [];
-        for ( let i = 0; i < data.length; i++ ) {
-            revisions.push( data[i].revision );
-        }
-        revisions.sort();
-        let result = revisions[revisions.length - 1];
-        this.curruntRevision = result;
-    }
+    }   
 
     processToNextNcStatus () {
         let params = {
@@ -697,7 +688,7 @@ class TransferController extends ComponentController {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
                          //Process to Next state of CA Approval      
-                         this.processToWFL(true);  
+                         this.caProcess(null,true);  
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
@@ -709,6 +700,40 @@ class TransferController extends ComponentController {
                     }, 400);
                 }
             } );
+    }
+
+    caProcess (reassignTo, canAutoProcess) {
+        if (canAutoProcess) {
+            let param = {
+                "casn":         localStorage.getItem('moduleSn'),
+                "businessUnit": localStorage.getItem('businessUnit'),
+            };
+            this.caApprovalsDataCount = this.dataService.getCAApprovals( param )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.$state.go( 'error', { "data": data.message } );
+                    } else {
+                        this.caApprovalsDataCount = data.approvalsResponseDTO;
+                        this.getCurruntRevision( this.caApprovalsDataCount );
+                    }
+                } );
+            let approvedList = [];
+            for ( let i = 0; i < this.caApprovalsDataCount.length; i++ ) {
+                if (this.caApprovalsDataCount[i].revision == this.curruntRevision ) {
+                    approvedList.push( this.caApprovalsDataCount[i].datetimeAppr );
+                }
+            }
+            let count = 0;
+            for ( let j = 0; j < approvedList.length; j++ ) {
+                if ( approvedList[j] == null ) {
+                    count = count + 1;
+                }
+            }
+            if ( count == 0 ) {
+                this.processToWFL(reassignTo);
+            }
+        }
     }
 
     processToWFL (canAutoProcess) {
@@ -873,6 +898,15 @@ class TransferController extends ComponentController {
             } );
     }
    
+    getCurruntRevision ( data ) {
+        let revisions = [];
+        for ( let i = 0; i < data.length; i++ ) {
+            revisions.push( data[i].revision );
+        }
+        revisions.sort();
+        let result = revisions[revisions.length - 1];
+        this.curruntRevision = result;
+    }
     donePassword() {
         angular.element('#successForce').modal('hide');
         angular.element('#forcePassword').modal('hide');
