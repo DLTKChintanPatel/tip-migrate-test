@@ -482,7 +482,7 @@ class TransferController extends ComponentController {
                     }
                     this.$timeout(() => {
                         this.clearLocalStorage();
-                    }, 400);                   
+                    }, 300);                   
                     
                 }
             });
@@ -604,7 +604,7 @@ class TransferController extends ComponentController {
             "dmApprPk":       localStorage.getItem('dmApprPk'),
             "dmsn":           localStorage.getItem('moduleSn'),
             "docRev":         localStorage.getItem('docRev'),
-            "approvedBy":     localStorage.getItem('approvedBy'),
+            "approvedBy":     localStorage.getItem('loginId'),
             "businessUnit":   localStorage.getItem('businessUnit'),
             "presp":          localStorage.getItem('presp'),
             "approvalStatus": localStorage.getItem('approvalStatus'),
@@ -634,27 +634,32 @@ class TransferController extends ComponentController {
                 }
                 this.$timeout(() => {
                     this.clearDmLocalStorage
-                }, 400);    
+                }, 300);    
            
             }
         });
     } 
 
-    process() {     
-        let params = {
-            'dmsn':         localStorage.getItem('moduleSn'),
-            'businessUnit': localStorage.getItem('businessUnit'),
-            'dmStatus':     'WA'
-        };
-        this.dataService.documentProcessToNextStatus(params)
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    $log.info('documentprocess return values', data);                   
-                }
-            });
+    dmProcess(canAutoProcess) {     
+        if (canAutoProcess) {
+            let params = {
+                'dmsn':         localStorage.getItem('moduleSn'),
+                'businessUnit': localStorage.getItem('businessUnit'),
+                'dmStatus':     'WA'
+            };
+            this.dataService.documentProcessToNextStatus(params)
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.$state.go( 'error', { "data": data.message } );
+                    } else {
+                        $log.info('documentprocess return values', data);       
+                        this.$timeout(() => {
+                            window.close();
+                        }, 100);            
+                    }
+                });
+        }
     }
 
     caUpdateAppr() {
@@ -697,7 +702,7 @@ class TransferController extends ComponentController {
 
                     this.$timeout(() => {
                         this.clearCaLocalStorage();
-                    }, 400);
+                    }, 300);
                 }
             } );
     }
@@ -807,7 +812,7 @@ class TransferController extends ComponentController {
 
                     this.$timeout(() => {
                         this.clearChLocalStorage();
-                    }, 400);  
+                    }, 300);  
                 }
             } );
     }
