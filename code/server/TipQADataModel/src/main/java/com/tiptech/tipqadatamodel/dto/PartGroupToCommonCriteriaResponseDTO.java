@@ -1,4 +1,4 @@
-// LINT_TAG 65612B5575FF4C7BF9ED194877C9480B999D98D930478E061A6335A3EA56EAF
+// LINT_TAG A41DAD421D02145BFC0A2CCBF40775AAC5FD974D30A4F7F70D06FBBECD1AC06C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ public class PartGroupToCommonCriteriaResponseDTO extends BaseDTO{
     private String originatingBusinessUnit;
     private String businessUnit;
     private String warehouse;
+    private long ipPgrpToCritPk;
 
     public PartGroupToCommonCriteriaResponseDTO() {
     }
@@ -102,5 +103,13 @@ public class PartGroupToCommonCriteriaResponseDTO extends BaseDTO{
 
     public void setWarehouse(String warehouse) {
         this.warehouse = warehouse;
+    }
+
+    public long getIpPgrpToCritPk() {
+        return ipPgrpToCritPk;
+    }
+
+    public void setIpPgrpToCritPk(long ipPgrpToCritPk) {
+        this.ipPgrpToCritPk = ipPgrpToCritPk;
     }
 }
