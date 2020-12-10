@@ -11,6 +11,10 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_null EXCEPTION;
+  already_not_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(already_null, -1451);
+  PRAGMA EXCEPTION_INIT(already_not_null, -1442);
 BEGIN
   filename := 'o201126b';
   res := update_begin_step(filename, '10.0.0.15');
@@ -26,9 +30,20 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-    Execute Immediate 'alter table RI_PO_DISTRIBUTIONS modify PROJECT varchar2(50 char) NULL';
+    BEGIN
+		  Execute Immediate 'alter table RI_PO_DISTRIBUTIONS modify PROJECT varchar2(50 char) NULL';
+	  EXCEPTION
+	    WHEN already_null THEN
+		  NULL;
+	  END;
 
-    Execute Immediate 'alter table AC_IDS_BUM_EXT modify DM_VIEWER_ONLY varchar2(1 char) default ''F'' NOT NULL';
+    
+    BEGIN
+		  Execute Immediate 'alter table AC_IDS_BUM_EXT modify DM_VIEWER_ONLY varchar2(1 char) default ''F'' NOT NULL';
+	  EXCEPTION
+	    WHEN already_not_null THEN
+		  NULL;
+	  END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
