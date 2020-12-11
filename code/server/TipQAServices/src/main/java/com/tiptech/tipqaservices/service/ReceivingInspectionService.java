@@ -6817,7 +6817,7 @@ public class ReceivingInspectionService {
         List<Long> riTransToUpdate = new ArrayList<>();
         //Non-serialized
         if(transactList == null || transactList.isEmpty()) {
-            if("F".equals(bu.getSendOnlyCompletedReceiver())) {
+            if("F".equals(bu.getSendOnlyCompletedReceiver()) && !isInterfaceBeingUsed(MRP_TYPE.TIPQA, webInterfaceProfiles, bu)) {
                 //send the difference only
                 if(!isNull(oldRecord.getQtyAccepted())) {
                     riRecordQtyAccepted = riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted());
@@ -6938,7 +6938,7 @@ public class ReceivingInspectionService {
             }
         } else {
             //Handle LOT, SERIAL, etc... 
-            if("T".equals(bu.getSendOnlyCompletedReceiver())) {
+            if("T".equals(bu.getSendOnlyCompletedReceiver()) || isInterfaceBeingUsed(MRP_TYPE.TIPQA, webInterfaceProfiles, bu)) {
                 // 1 record in G_HOST_TRAN for each RI_TRANSACT
                 for (RiTransact riTransact : transactList) {
                     BigDecimal qtySn = !isNull(riTransact.getQtySn()) ? riTransact.getQtySn() : BigDecimal.ZERO;
@@ -7040,7 +7040,7 @@ public class ReceivingInspectionService {
         }
 
         //If we are not inserting record in G_HOST_TRANS then do not need to insert in G_HOST_TRANS_DISP (SendOnlyCompletedReceiver is only applicable for oracle)
-        if (isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu) && !"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
+        if (isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu) && !"C".equals(riRecord.getInspStatus()) && ("T".equals(bu.getSendOnlyCompletedReceiver()) || isInterfaceBeingUsed(MRP_TYPE.TIPQA, webInterfaceProfiles, bu))) {
             return;
         }
 
@@ -7295,7 +7295,7 @@ public class ReceivingInspectionService {
             logger.log( Level.DEBUG, "save gHostTrans data" );
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
         */} else {
-            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
+            if(!"C".equals(riRecord.getInspStatus()) && ("T".equals(bu.getSendOnlyCompletedReceiver()) || isInterfaceBeingUsed(MRP_TYPE.TIPQA, webInterfaceProfiles, bu))) {
                 return;
             } else {
                 logger.log(Level.DEBUG, "save gHostTrans data");
