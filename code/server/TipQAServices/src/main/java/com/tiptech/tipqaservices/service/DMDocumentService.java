@@ -1,4 +1,4 @@
-// LINT_TAG 9D414A2937046679EB71765CB9C5E3A14A638C9286E4497DC5E9CFED131313B6
+// LINT_TAG 8AF19FF2A361EED8825019B564481C75B88E4919637591404EC521922B491ED7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1786,7 +1786,7 @@ public class DMDocumentService {
                         apprReq.setForceLoginidUse("T");
                         ApprGroupsListResponseDTO apprGroups = approvalGroupService.getApprovalGroupsList(apprReq);
                         if (apprGroups.getGroupList().size() > 0) {
-                            ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprGroups.getGroupList().get(0).getApprovalGroup(),"DM", req.getBusinessUnit()), false);
+                            ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprGroups.getGroupList().get(0).getApprovalGroup(),"DM", req.getBusinessUnit()), true);
                             if (isNull(apprGrpResponse.getLoginIdList()) && isNullorEmpty(req.getAssignTo())) {
                                 dmDocument.setWhoResp(approvalList.get(0).getPresp());
                             } else if (!isNull(apprGrpResponse.getLoginIdList()) && !isNullorEmpty(req.getAssignTo())) {
