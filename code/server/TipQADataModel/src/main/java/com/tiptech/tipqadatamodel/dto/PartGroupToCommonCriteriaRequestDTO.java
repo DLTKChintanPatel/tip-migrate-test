@@ -1,4 +1,4 @@
-// LINT_TAG BE681C8133C117AB2C96CFF9DDDE01EA80645FEC7D9304A539085CF110325EA5
+// LINT_TAG 3F47CAB8F3DA7877285351293E9F29E39FDF33BC613E7E815B5AF1A9FFD4598C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class PartGroupToCommonCriteriaRequestDTO extends BaseDTO{
     private String loginId;
     private boolean rStatus; //nullable
     private boolean isNew; //nullable
+    private long ipPgrpToCritPk;
 
     public String getPartGroup() {
         return partGroup;
@@ -91,5 +92,13 @@ public class PartGroupToCommonCriteriaRequestDTO extends BaseDTO{
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
-    }       
+    }
+
+    public long getIpPgrpToCritPk() {
+        return ipPgrpToCritPk;
+    }
+
+    public void setIpPgrpToCritPk(long ipPgrpToCritPk) {
+        this.ipPgrpToCritPk = ipPgrpToCritPk;
+    }
 }

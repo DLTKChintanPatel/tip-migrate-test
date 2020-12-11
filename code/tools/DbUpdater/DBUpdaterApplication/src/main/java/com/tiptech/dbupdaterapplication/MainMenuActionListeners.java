@@ -1,5 +1,7 @@
 package com.tiptech.dbupdaterapplication;
 
+import com.tiptech.dbupdaterapplication.entities.IgnoreColumnsToCompareWithHibernate;
+import com.tiptech.dbupdaterapplication.entities.LegacyOnlyTables;
 import org.apache.commons.io.IOUtils;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -453,7 +455,7 @@ public class MainMenuActionListeners implements ActionListener {
                         boolean alReadyErrorFound = false;
                         if (sourceProperty == null) {
                             misMatchList.add(columnCount + ") Column Name: " + properties.getColumnName());
-                            misMatchList.add( "\t\tOnly Exist In Source Database");
+                            misMatchList.add( "\t\tOnly Exist In Target Database");
                             columnCount++;
                         }                       
                         else {
@@ -547,9 +549,11 @@ public class MainMenuActionListeners implements ActionListener {
                     }
                     if(!sourceColumnProperty.isEmpty()) {
                         for(String key : sourceColumnProperty.keySet()) {
-                            misMatchList.add(columnCount + ") Column Name: " + key.split(":")[1]);
-                            misMatchList.add( "\t\tOnly Exist In Target Database");
-                            columnCount++;
+                            if (!IgnoreColumnsToCompareWithHibernate.columnList.contains(key.trim().toUpperCase())) {
+                                misMatchList.add(columnCount + ") Column Name: " + key.split(":")[1]);
+                                misMatchList.add( "\t\tOnly Exist In Source Database");
+                                columnCount++;
+                            }
                         }
                     }
                 }
@@ -581,9 +585,11 @@ public class MainMenuActionListeners implements ActionListener {
         if(!sourceDatabase.isEmpty()) {
             StringJoiner mismatch  = new StringJoiner("");
             for(String tableName : sourceDatabase.keySet()) {
-                char c = tableName.charAt(0);
-                if( Character.isUpperCase(c) && !tableName.toLowerCase().startsWith("old_") &&  !"sql_update".equalsIgnoreCase(tableName)) {
-                    mismatch.add("\n\t"+ tableName);
+                if (!LegacyOnlyTables.tableList.contains(tableName.trim().toUpperCase())) {
+                    char c = tableName.charAt(0);
+                    if( Character.isUpperCase(c) && !tableName.toLowerCase().startsWith("old_") &&  !"sql_update".equalsIgnoreCase(tableName)) {
+                        mismatch.add("\n\t"+ tableName);
+                    }
                 }
             }
             Log.appendLog("Tables Found Only In Database, but not in the hibernate \n\t"+ mismatch.toString());

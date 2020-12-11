@@ -36,7 +36,7 @@
           <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0"/>
       </property>
       <property name="revisedBy" type="string">
-          <column name="REVISED_BY" length="10"/>
+          <column name="REVISED_BY" length="20"/>
       </property>
       <property name="dateRevised" type="timestamp">
           <column name="DATE_REVISED"/>

@@ -10117,4 +10117,10 @@ ALL_CUSTOM_FIELD_LINKED = All Custom fields are linked to active Data Segments
 DATA_SEGMENT_REACTIVATION_NOT_ALLOWED = An active data segment is linked to the associated custom field. Reactivation is not allowed for this Data Segment
 ALLOW_USERS_TO_ENABLE_THE_SHOW_SQL_FOR_REPORTS = Allow users to Enable the 'Show SQL' for reports
 CAUTION_ENABLING_SHOW_SQL_CAN_EXPOSE_THE_BACKGROUND_TABLES_TO_USERS = Caution: Enabling 'Show SQL' can expose the background tables to users.
-
+DATE_PURCHASED = Date Purchased
+CA_STATUS_WCL = Status Changed to WCL
+MANUFACTURING_PLAN_REQUIRED_DO_YOU_WISH_TO_CONTINUE = The Part Number entered will be marked as "Manufacturing Plan Required". Do you wish to continue?
+MANUFACTURE_DATE_IN_FUTURE = Date of Manufacture is in the future
+SHELF_LIFE_EXPIRATION_DATE_IN_PAST = Shelf Life Expiration Date is in the past. Do you wish to continue?
+SHELF_LIFE_WIP_EXPIRATION_DATE_IN_PAST = Shelf Life WIP Expiration Date is in the past. Do you wish to continue?
+LIFE_LIMIT_EXPIRATION_DATE_IN_PAST = Life Limit Expiration Date is in the past. Do you wish to continue?

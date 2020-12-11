@@ -778,7 +778,11 @@ public class GtMasterDAO extends BaseDAO {
         idx++; // 110
         obj.setUseAsFreqAdj((String)item[idx]);
         idx++;
-        obj.setUseAsTstStation((String)item[idx]);
+        if(item[idx] instanceof String) {
+            obj.setUseAsTstStation((String) item[idx]);
+        } else {
+            obj.setUseAsTstStation(String.valueOf(item[idx]));
+        }
         idx++;
         obj.setVNumber((String)item[idx]);
         idx++;

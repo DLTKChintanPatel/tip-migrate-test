@@ -1,11 +1,11 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
-    mods by: Enosis
+    mods by: Riley
        date: 12/08/2020
    versions: 10.0.0.15
-      issue: TWJ-2214
-       desc: Add column ALLOW_SHOW_SQL_FOR_REPORT to the AC_SECURITY_GROUP_EXT 
+      issue: TWJ-1755
+       desc: Resolving Frequency type query to be editable
 */
 
 
@@ -15,7 +15,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o201208a';
+  filename := 'o201208c';
   res := update_begin_step(filename, '10.0.0.15');
   if res = 1 then
     Begin
@@ -30,10 +30,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
       BEGIN
-        EXECUTE IMMEDIATE 'ALTER TABLE AC_SECURITY_GROUP_EXT ADD ALLOW_SHOW_SQL_FOR_REPORT VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
-      EXCEPTION
-        WHEN column_exists THEN
-          NULL;
+        UPDATE Q_OPERATION SET VALUE_ALLOWED = 'T' WHERE ID = 334;
       END;
 
       -- ----------------------------------------------------------------------

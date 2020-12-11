@@ -1,4 +1,4 @@
-// LINT_TAG FE66FEE1E90FB093C7A5835DD971706A07A94D9AF573127DDBEC780C57C3EE1A
+// LINT_TAG E3D2761997C7C7EAAF910DD7E6743018FCE24CBE59AFC489C81B5F9270D7CBB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6632,6 +6632,7 @@ public class CommonCodeMaintService {
                                         SaveLabelDataProcessDTO saveLabelDataProcessDTO) throws Exception{
         LabelRiInsp labelRiInsp = new LabelRiInsp();
         PropertyHelper.copyProperties(riResultCSVData, labelRiInsp);
+        labelRiInsp.setRemarks(new SerialClob(riResultCSVData.getRemarks().toCharArray()));
         labelRiInsp.setBusinessUnit(saveLabelDataProcessDTO.getBusinessUnit());
         labelRiInsp.setDateGenerated(saveLabelDataProcessDTO.getCurrentDate());
         businessUnitDao.saveOrUpdateObject(labelRiInsp);

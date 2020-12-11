@@ -1,4 +1,4 @@
-// LINT_TAG 4A68271E1EF81716989B8AB0051E0C2C99609E6D6CF5726F87E13E60B0F57948
+// LINT_TAG 436C66B6E3450DE6FC4D8BC61AD1F1DD3F7333F096E19156C6B11B9F8998DDE4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2269,11 +2269,11 @@ public class InspectionService {
              */
             criteriaFromThisPass.addAll( inspectionDAO.getCommonCriteria( processCodes, buList, ipRec.getOperationCode(),
                     ipSetup.getReqCritApproval(), criteriaType.name(), ipRec.getCommRefNum(),
-                    ipRec.getPartGroup(), true, ipRec.getIptype() ) );
+                    ipRec.getPartGroup(), true, ipRec.getIptype(), ipRec.getWarehouse() ) );
             
             criteriaFromThisPass.addAll( inspectionDAO.getCommonCriteria( processCodes, buList, null,
                     ipSetup.getReqCritApproval(), criteriaType.name(), ipRec.getCommRefNum(),
-                    ipRec.getPartGroup(), ipRec.getIptype() ) );
+                    ipRec.getPartGroup(), ipRec.getIptype(), ipRec.getWarehouse() ) );
             
             criteriaDTOList.addAll( loadCommonCriteria( criteriaFromThisPass, criteriaType, lotQty, ipType, buList.get( 0 ), ipRec.getPartNumber(), ipRec.getOperationCode() ) );
         }
@@ -2489,11 +2489,11 @@ public class InspectionService {
                  */
                 criteriaFromThisPass.addAll( inspectionDAO.getCommonCriteria( inspectionListingRequestDTO.getProcessCodes(), businessUnits, inspectionResponseDTO.getOperation(),
                         ipSetup.getReqCritApproval(), criteriaType.name(), inspectionResponseDTO.getCommRefNum(),
-                        inspectionResponseDTO.getPartGroup(), true, inspectionType ) );
-                
+                        inspectionResponseDTO.getPartGroup(), true, inspectionType, inspectionResponseDTO.getWarehouse() ) );
+
                 criteriaFromThisPass.addAll( inspectionDAO.getCommonCriteria( inspectionListingRequestDTO.getProcessCodes(), businessUnits, null,
                         ipSetup.getReqCritApproval(), criteriaType.name(), inspectionResponseDTO.getCommRefNum(),
-                        inspectionResponseDTO.getPartGroup(), inspectionType ) );
+                        inspectionResponseDTO.getPartGroup(), inspectionType, inspectionResponseDTO.getWarehouse() ) );
                 
                 criteriaDTOList.addAll( loadCommonCriteria( criteriaFromThisPass, criteriaType, inspectionResponseDTO.getLotQty(), ipType, inspectionListingRequestDTO.getBusinessUnit(),inspectionResponseDTO.getPartNumber(), inspectionResponseDTO.getOperationCode() ) );
             }
@@ -5199,12 +5199,15 @@ public class InspectionService {
         String letter = null;
         //BigDecimal pq;
         GAqlSample gas;
+        BigDecimal quotient;
 
         switch(planCode) {
             case "%":
 //                pq = percentQty;
 //                sampleSize = lotQty.multiply(percentQty).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
-                sampleSize = new BigDecimal(((double) percentQty/100) * (lotQty).longValue()); 
+                /* Calcualte all the values using BigDecimal calculation to avoid exception while saving the value */
+                quotient = new BigDecimal(percentQty).divide(new BigDecimal(100));
+                sampleSize = lotQty.multiply(quotient);
                 break;
             case "F":
                 sampleSize = new BigDecimal(percentQty);
@@ -5221,7 +5224,8 @@ public class InspectionService {
                         case "%":
                             //pq = new BigDecimal(autoLevel.getPercentQty());
 //                        sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
-                            sampleSize = new BigDecimal(((double) autoLevel.getPercentQty()/100) * (lotQty).longValue()); //DDD: changed to mach iframe calculation
+                            quotient = new BigDecimal(percentQty).divide(new BigDecimal(100));
+                            sampleSize = lotQty.multiply(quotient);
                             break;
                         case "F":
                             sampleSize = new BigDecimal(autoLevel.getPercentQty());
