@@ -1,4 +1,4 @@
-// LINT_TAG B50B910E74D8FCE9B87D1ECDB364D341B9FFF8682D713B40B9755BD2A78DB376
+// LINT_TAG 24E645BDF932FEA7AD666BF41EF7DA8AAA4C0786509F7E3693890ADA7702C518
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -157,7 +157,7 @@ class IpSkipLotController extends ComponentController {
     deleteIpSkipLotRecord() {
         let params = {
             "newRecord":       false,
-            "ipSkipLotRecord": this.formatRecordToSave(this.domain.currentSelectedRecord),
+            "ipSkipLotRecord": angular.copy(this.formatRecordToSave(this.domain.currentSelectedRecord)),
             "businessUnit":    this.userData.businessUnit
         };
         params.ipSkipLotRecord.rStatus = "I";

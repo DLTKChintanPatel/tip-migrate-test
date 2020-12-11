@@ -1,4 +1,4 @@
-// LINT_TAG AF703A393B7888A421DDCF7D459D3EF4D472E9F2F0CDCA6FB1D792753BABFF5
+// LINT_TAG FC6E2DD616CDF5E697A98C67262A58BE34191A6E4A4631F7E1CBCEC587138867
 /**
  * Base controller class
  */
@@ -452,9 +452,9 @@ class ComponentController {
     }
 
     samlUserLogout() {
-        $log.info("Saml Logout");              
+        $log.info("Saml Logout");
         window.localStorage.clear();
-        window.location.replace("../saml/logout");    
+        window.location.replace("../saml/logout");
     }
 
     cleanup(eventType) {
@@ -1219,6 +1219,17 @@ class ComponentController {
             if (ignoreSeconds) {
                 date.setSeconds(0);
             }
+            return date;
+        } else {
+            return null;
+        }
+    }
+
+    /** Convert string date into javascript object without time*/
+    frmtDateToDateWithoutTime(strDate) {
+        if (strDate) {
+            let date = new Date(strDate);
+            date.setHours(0, 0, 0, 0);
             return date;
         } else {
             return null;

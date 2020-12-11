@@ -1,5 +1,5 @@
 
-// LINT_TAG FB1B26E9E243301CB55E8E2841A3A845D19437B6BF065F06776C1CF1588BBE4E
+// LINT_TAG 76F40DDC92593D05F278800DBCE38977804A1D12C90A2AFCC4DB552CFD8093C5
 'use strict';
 
 class Enums {
@@ -346,13 +346,6 @@ class Enums {
                 "key":     "Interval",
                 "display": "INTERVAL"
             }
-        ];
-
-        this.iptype = [
-            'L',
-            'F',
-            'R',
-            'E'
         ];
 
         /**Module Names*/
