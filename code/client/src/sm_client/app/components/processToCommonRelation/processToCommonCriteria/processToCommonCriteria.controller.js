@@ -1,4 +1,4 @@
-// LINT_TAG 579FA4FA396A4505897EAEF5A2924F6857CE15656482FD2533BBD03BFF46F71
+// LINT_TAG CE2446D56181D1F76B8A37A609BBDEF71E0850F717DA45F8D6B678EE69EB77D4
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -160,7 +160,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         };
         gridConfig.onInitNewRow = ( e ) =>{
             $log.info( 'onInitNewRow', e );
-            e.component.columnOption( "criteriaCode", "allowEditing", true );                
+            e.component.columnOption( "criteriaCode", "allowEditing", true );
         };
         gridConfig.onCellPrepared = ( e ) =>{
             if ( e.rowType == "data" && e.column.command == "edit" ) {
@@ -182,10 +182,34 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 }
             }
             if ( e.column.dataField === 'warehouse') {
-                let template = "";
-                self.warehouseSelectedRowIndex = e.rowIndex;
-                template += `<i style="margin-top: -18px; position: relative; padding-top: 0px; right:6px" class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${e.rowIndex})"></i>`;
-                e.cellElement.append(self.$compile(template)(self.$scope));                
+                col.cellTemplate = (container, options) => {
+                    if (options.data.warehouse) {
+                        container.append(`${options.data.warehouse} `);
+                    } else {
+                        container.append(`${""} `);
+                    }
+                    if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})"></i>`)(self.$scope));
+                    }
+                };
+                col.editCellTemplate = (cellElement, options) => {
+                    $('<div>')
+                        .appendTo(cellElement)
+                        .dxTextBox({
+                            "value":          options.data.warehouse,
+                            "onValueChanged": (e) => {
+                                options.setValue(e.value ? e.value.toUpperCase() : '');
+                                self.relationDataEdited = true;
+                            }
+                        });
+                    if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.$scope));
+                    }
+                };
             }
             if ($links) {
                 $links.filter(".dx-link-cancel").on("click", function(args) {

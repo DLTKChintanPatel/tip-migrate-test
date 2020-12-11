@@ -482,6 +482,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "bindValue":         "vqualFirst",
                 "maxlength":         "20",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "FIRST_NAME"
             },
             {
                 "id":                "vqualLast",
@@ -495,6 +496,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "bindValue":         "vqualLast",
                 "maxlength":         "30",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "LAST_NAME"
             },
             {
                 "id":                "vqualEmail",
@@ -508,6 +510,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "bindValue":         "vqualEmail",
                 "maxlength":         "100",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "EMAIL_ADDRESS"
             },
         ];
         this.targetView = [
@@ -522,6 +525,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "dlvrPrfmTrgt",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "TARGET_DELIVERY_PERFORMANCE"
             },
             {
                 "id":                "qltyPrfmTrgt",
@@ -534,6 +538,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "qltyPrfmTrgt",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "TARGET_QUALITY_PERFORMANCE"
             },
         ];
         this.printView = [
@@ -549,6 +554,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "bindValue":         "letterGroup",
                 "maxlength":         "3",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "PRINT_GROUP"
             },
         ];
         this.destinationView = [
@@ -561,6 +567,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "ngChangeEventName": "destinationPrinterModified",
                 "bindValue":         "destByPrinter",
+                "helpdoc_key": " DEST_BY"
             },
             {
                 "id":                "destByEmail",
@@ -571,6 +578,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "ngChangeEventName": "destinationEmailModified",
                 "bindValue":         "destByEmail",
+                "helpdoc_key": " DEST_BY"
             },
         ];
         this.ratingAlertView = [
@@ -585,6 +593,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "useAlertRating",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "RATING_ALERT_NOTIFICATION"
             },
             {
                 "id":                "ratingAlertUser",
@@ -597,7 +606,8 @@ class SmReportSetupController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "ratingAlertUser",
                 "ngChangeEventName": "dataModified",
-                "ngClickEventName":  "openloginIdFind"
+                "ngClickEventName":  "openloginIdFind",
+                "helpdoc_key": "RATING_ALERT_NOTIFICATION"
             },
             {
                 "id":                "alertUseRate",
@@ -611,6 +621,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "dropdownselection": "alertUseRateOptions",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "RATING_ALERT_NOTIFICATION"
             },
             {
                 "id":                "alertRatingPercnt",
@@ -623,6 +634,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "alertRatingPercnt",
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "RATING_ALERT_NOTIFICATION"
             }
         ];
         this.standardView = [];

@@ -258,6 +258,7 @@ class chClosureController extends ComplaintHandlingController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "chLineItem",
                 "bindValue":      "chLetter",
+                "helpdoc_key": "LETTER"
             },
             {
                 "id":             "letterHighest",
@@ -268,6 +269,7 @@ class chClosureController extends ComplaintHandlingController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "scope",
                 "bindValue":      "letterHighest",
+                "helpdoc_key": "HIGHEST_LETTER"
             },
             {
                 "id":             "revision",
@@ -278,7 +280,8 @@ class chClosureController extends ComplaintHandlingController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "chLineItem",
                 "bindValue":      "revision",
-                "drawRedBorder":  false
+                "drawRedBorder":  false,
+                "helpdoc_key": "REVISION"
             },
             {
                 "id":                      "whoModified",
@@ -290,7 +293,8 @@ class chClosureController extends ComplaintHandlingController {
                 "dataSourceName":          "chLineItem",
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownRevisedBy"
+                "drilldownClickEventName": "drilldownRevisedBy",
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":             "dateModified",
@@ -301,6 +305,7 @@ class chClosureController extends ComplaintHandlingController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "chLineItem",
                 "bindValue":      "dateModified",
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":             "lineQty",
@@ -311,7 +316,8 @@ class chClosureController extends ComplaintHandlingController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "chLineItem",
                 "bindValue":      "lineQty",
-                "drawRedBorder":  false
+                "drawRedBorder":  false,
+                "helpdoc_key": "QUANTITY"
             },
             {
                 "id":                "shipDate",
@@ -324,6 +330,7 @@ class chClosureController extends ComplaintHandlingController {
                 "bindValue":         "shipDate",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "SHIP_DATE"
             },
             {
                 "id":                "trackingNumber",
@@ -337,6 +344,7 @@ class chClosureController extends ComplaintHandlingController {
                 "bindValue":         "trackingNumber",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "TRACKING_NUMBER"
             },
             {
                 "id":                "customerNotified",
@@ -349,6 +357,7 @@ class chClosureController extends ComplaintHandlingController {
                 "bindValue":         "customerNotified",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "CUSTOMER_NOTIFIED"
             }
         ];
 
@@ -366,7 +375,8 @@ class chClosureController extends ComplaintHandlingController {
                 "attachmentSaveEventName": "saveClsCommentsAttachments",
                 "ngChangeEventName":       "updateClsCommentsText",
                 "drawRedBorder":           false,
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "helpdoc_key": "CLOSURE_COMMENTS"
             },
         ];
     }

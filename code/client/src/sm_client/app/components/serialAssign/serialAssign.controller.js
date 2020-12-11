@@ -505,6 +505,7 @@ class SerialAssignController extends ComponentController {
                 "drawRedBorder":  false,
                 "dataSourceName": "headerData",
                 "bindValue":      "operator",
+                "helpdoc_key": "OPERATOR"
             },
             {
                 "id":               "workOrder",
@@ -517,7 +518,8 @@ class SerialAssignController extends ComponentController {
                 "dataSourceName":   "workOrderData",
                 "bindValue":        "workOrder",
                 "ngClickEventName": "openWorkOrderFind",
-                "ngBlurEventName":  "woChanged"
+                "ngBlurEventName":  "woChanged",
+                "helpdoc_key": "WORK_ORDER"
             },
             {
                 "id":             "orderQty",
@@ -529,6 +531,7 @@ class SerialAssignController extends ComponentController {
                 "drawRedBorder":  false,
                 "dataSourceName": "workOrderData",
                 "bindValue":      "orderQty",
+                "helpdoc_key": "Work_Order_QTY"
             },
             {
                 "id":             "totAssign",
@@ -539,7 +542,8 @@ class SerialAssignController extends ComponentController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "headerData",
-                "bindValue":      "totAssign"
+                "bindValue":      "totAssign",
+                "helpdoc_key": "TOTAL_SNS_ASSIGNED"
             },
             {
                 "id":               "partNumber",
@@ -552,7 +556,8 @@ class SerialAssignController extends ComponentController {
                 "dataSourceName":   "workOrderData",
                 "bindValue":        "partNumber",
                 "ngClickEventName": "openPartFind",
-                "ngBlurEventName":  "partNumberChanged"
+                "ngBlurEventName":  "partNumberChanged",
+                "helpdoc_key": "PART_NUMBER"
             },
             {
                 "id":              "partRevision",
@@ -565,7 +570,8 @@ class SerialAssignController extends ComponentController {
                 "dataSourceName":  "workOrderData",
                 "bindValue":       "partRevision",
                 "maxlength":       20,
-                "ngBlurEventName": "partRevChanged"
+                "ngBlurEventName": "partRevChanged",
+                "helpdoc_key": "PART_REVISION"
             },
             {
                 "id":             "phantomQty",
@@ -625,7 +631,8 @@ class SerialAssignController extends ComponentController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "userData.businessUnitObj",
-                "bindValue":      "issuingAgencyCode"
+                "bindValue":      "issuingAgencyCode",
+                "helpdoc_key": "ISSUING_AGENCY_CODE"
             }
 
         ];

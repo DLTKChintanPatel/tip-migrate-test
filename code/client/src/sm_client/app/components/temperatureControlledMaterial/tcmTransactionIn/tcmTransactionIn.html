@@ -25,7 +25,7 @@
                             <div class="col-md-12">
                                 <label><input type="radio" ng-model="vm.currentRecord.transactionType" value="Inventory"
                                     ng-disabled="vm.transactionGridData.length"
-                                    ng-change="vm.valueChanged($event,'transactionType')" />
+                                    ng-change="vm.valueChanged($event,'transactionType')" ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY, 'Inventory')" />
                                 {{vm.vari[0].INVENTORY}}</label>
                             </div>
                         </div>
@@ -33,7 +33,7 @@
                             <div class="col-md-12">
                                 <label><input type="radio" ng-model="vm.currentRecord.transactionType" value="WorkOrder"
                                     ng-disabled="vm.transactionGridData.length"
-                                    ng-change="vm.valueChanged($event,'transactionType')" />
+                                    ng-change="vm.valueChanged($event,'transactionType')" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order')" />
                                 {{vm.vari[0].WORK_ORDER}}</label>
                             </div>
                         </div>
@@ -51,7 +51,8 @@
                         maxlength="60"
                         ng-keydown="vm.keydown($event, 'inventoryItemNumber')"
 						ng-blur="vm.loadPn()"
-                        ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" name="tcm-itemnumber" autocomplete="off">
+                        ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" name="tcm-itemnumber" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number')"  >
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openInventoryItemNumberFindForm()"
                             class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly">
@@ -79,7 +80,8 @@
             <select class="form-control required-field" ng-change="vm.inventoryStatusChanged()"
                 ng-options="type for type in vm.inventoryStatusList"
                 ng-model="vm.currentRecord.inventoryStatus"
-                ng-disabled="vm.screenReadOnly">
+                ng-disabled="vm.screenReadOnly"
+                ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_STATUS, 'Inventory_Status')" >
             </select>
         </div>
     </div>
@@ -91,7 +93,7 @@
                 </span>
                 <div class="input-group">
                     <input type="text" class="form-control" ng-class="{'required-field': (vm.tcmSetup.reqToolNum == 'T' || vm.tcmSetup.toolNumValidate == 'V') && !vm.screenReadOnly}" ng-model="vm.currentRecord.toolNum" id="assetNumberFld"
-                        ng-change="vm.valueChanged($event,'toolNum')" ng-disabled="vm.screenReadOnly"  name="none" autocomplete="off"/>
+                        ng-change="vm.valueChanged($event,'toolNum')" ng-disabled="vm.screenReadOnly"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER, 'Storage_Location_Asset_Number')"  />
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openAssetNumberFindForm()"
                             class="btn btn-default" style="line-height: inherit">
@@ -152,13 +154,14 @@
             <select class="form-control" ng-class="{'required-field': vm.currentRecord.transactionType != 'Inventory'}" ng-change="vm.allocationStatusChanged()"
                 ng-model="vm.currentRecord.allocationStatus" ng-disabled="vm.currentRecord.transactionType == 'Inventory'|| vm.screenReadOnly"
                 ng-options = "type for type in vm.allocationStatusList"
+                ng-focus="vm.helpModalListener(vm.vari[0].ALLOCATION_STATUS, 'Allocation_Status')" 
                 >
             </select>
         </div>
         <div class = "col-md-4"> 
             <label>{{vm.vari[0].STORAGE_TYPE}} </label> 
             <span>
-                <select class="form-control" ng-model="vm.currentRecord.storageType" >
+                <select class="form-control" ng-model="vm.currentRecord.storageType" ng-focus="vm.helpModalListener(vm.vari[0].STORAGE_TYPE, 'STORAGE_TYPE')" >
                     <option ng-repeat="select in ['N/A', 'COOLER', 'FREEZER']" value="{{select}}">{{select}}</option>
                 </select> 
             </span>

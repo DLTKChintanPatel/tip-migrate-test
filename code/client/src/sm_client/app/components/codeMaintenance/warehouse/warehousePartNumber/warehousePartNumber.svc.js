@@ -1,4 +1,4 @@
-// LINT_TAG 887BE84AEAE9EAE0DA50371281B39D051E53E2198BC8AA535E5A32DB3DB67AD
+// LINT_TAG 40BD8A6DCE5AFA2E63B4A635D96801455B9C44F83A1630ABAFE4F37DF0C157DC
 'use strict';
 
 class WarehousePartNumberService {
@@ -7,109 +7,109 @@ class WarehousePartNumberService {
     }
 
     getListGridColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'partNumber',
+            "caption":   lang.PART_NUMBER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'description',
+            "caption":   lang.DESCRIPTION
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'traceBySerialNumber',
+            "caption":            lang.TRACE_BY_SERIAL_NUMBER,
+            "calculateCellValue": function (data) {
+                let cellValue = (data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true) ? true : false;
+                return cellValue;
             },
-            {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.DESCRIPTION
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'traceByLotCode',
+            "caption":            lang.TRACE_BY_LOT_CODE,
+            "calculateCellValue": function (data) {
+                let cellValue = (data.traceByLotCode == 'T' || data.traceByLotCode == true) ? true : false;
+                return cellValue;
             },
-            {
-                alignment: 'center',
-                dataField: 'traceBySerialNumber',
-                caption: lang.TRACE_BY_SERIAL_NUMBER,
-                calculateCellValue: function (data) {
-                    let cellValue = (data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true) ? true : false;
-                    return cellValue;
-                },
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'traceByShelfLife',
+            "caption":            lang.TRACE_BY_SHELF_LIFE,
+            "calculateCellValue": function (data) {
+                let cellValue = (data.traceByShelfLife == 'T' || data.traceByShelfLife == true) ? true : false;
+                return cellValue;
             },
-            {
-                alignment: 'center',
-                dataField: 'traceByLotCode',
-                caption: lang.TRACE_BY_LOT_CODE,
-                calculateCellValue: function (data) {
-                    let cellValue = (data.traceByLotCode == 'T' || data.traceByLotCode == true) ? true : false;
-                    return cellValue;
-                },
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'shelfLife',
+            "caption":   lang.SHELF_LIFE
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'traceByHeatCode',
+            "caption":            lang.TRACE_BY_HEAT_CODE,
+            "calculateCellValue": function (data) {
+                let cellValue = (data.traceByHeatCode == 'T' || data.traceByHeatCode == true) ? true : false;
+                return cellValue;
             },
-            {
-                alignment: 'center',
-                dataField: 'traceByShelfLife',
-                caption: lang.TRACE_BY_SHELF_LIFE,
-                calculateCellValue: function (data) {
-                    let cellValue = (data.traceByShelfLife == 'T' || data.traceByShelfLife == true) ? true : false;
-                    return cellValue;
-                },
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'traceByTraceCode',
+            "caption":            lang.TRACE_BY_TRACE_CODE,
+            "calculateCellValue": function (data) {
+                let cellValue = (data.traceByTraceCode == 'T' || data.traceByTraceCode == true) ? true : false;
+                return cellValue;
             },
-            {
-                alignment: 'center',
-                dataField: 'shelfLife',
-                caption: lang.SHELF_LIFE
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'traceByDateCode',
+            "caption":            lang.TRACE_BY_DATE_CODE,
+            "calculateCellValue": function (data) {
+                let cellValue = (data.traceByDateCode == 'T' || data.traceByDateCode == true) ? true : false;
+                return cellValue;
             },
-            {
-                alignment: 'center',
-                dataField: 'traceByHeatCode',
-                caption: lang.TRACE_BY_HEAT_CODE,
-                calculateCellValue: function (data) {
-                    let cellValue = (data.traceByHeatCode == 'T' || data.traceByHeatCode == true) ? true : false;
-                    return cellValue;
-                },
-            },
-            {
-                alignment: 'center',
-                dataField: 'traceByTraceCode',
-                caption: lang.TRACE_BY_TRACE_CODE,
-                calculateCellValue: function (data) {
-                    let cellValue = (data.traceByTraceCode == 'T' || data.traceByTraceCode == true) ? true : false;
-                    return cellValue;
-                },
-            },
-            {
-                alignment: 'center',
-                dataField: 'traceByDateCode',
-                caption: lang.TRACE_BY_DATE_CODE,
-                calculateCellValue: function (data) {
-                    let cellValue = (data.traceByDateCode == 'T' || data.traceByDateCode == true) ? true : false;
-                    return cellValue;
-                },
-            },
-            {
-                alignment: 'center',
-                dataField: 'itemType',
-                caption: lang.ITEM_TYPE,
-                lookup: {
-                    dataSource: {
-                        store: {
-                            type: 'array',
-                            data: [
-                                { id: 'M', name: lang.MANUFACTURING },
-                                { id: 'E', name: lang.ENGINEERING },
-                                { id: 'R', name: lang.REPAIR },
-                            ],
-                            key: "id"
-                        },
-                        pageSize: 10,
-                        paginate: true
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'itemType',
+            "caption":   lang.ITEM_TYPE,
+            "lookup":    {
+                "dataSource": {
+                    "store": {
+                        "type": 'array',
+                        "data": [
+                            { "id": 'M', "name": lang.MANUFACTURING },
+                            { "id": 'E', "name": lang.ENGINEERING },
+                            { "id": 'R', "name": lang.REPAIR },
+                        ],
+                        "key": "id"
                     },
-                    valueExpr: 'id',
-                    displayExpr: 'name'
-                }
-            },
-            {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
-                caption: lang.DATE_REVISED
+                    "pageSize": 10,
+                    "paginate": true
+                },
+                "valueExpr":   'id',
+                "displayExpr": 'name'
             }
-        ]
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'whoModified',
+            "caption":   lang.REVISED_BY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateModified',
+            "dataType":  'date',
+            "caption":   lang.DATE_REVISED
+        }
+        ];
         return columns;
     }
 
@@ -153,5 +153,5 @@ class WarehousePartNumberService {
     }
 }
 
-WarehousePartNumberService.factory.$inject = ['dataService'];
+WarehousePartNumberService.factory.$inject = [ 'dataService' ];
 export default WarehousePartNumberService;

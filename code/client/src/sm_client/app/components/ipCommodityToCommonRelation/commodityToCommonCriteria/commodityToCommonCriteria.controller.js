@@ -1,4 +1,4 @@
-// LINT_TAG 164BF0C7BA902CB89FBC56A3803923BF9F0346EE11A08805CEEB4A34C9A4972B
+// LINT_TAG 898705469E5CD6B54DC35420550F2760F2FB5EB8A1BB64F9332A4FB232CCFD05
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -239,6 +239,15 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.warehouse,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                }
+                            });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 

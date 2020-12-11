@@ -59,7 +59,8 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_EMP_SUPERVISOR}}">{{vm.vari[0].OUT_EMP_SUPERVISOR}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.outEmployeeSupervisor" ng-change="vm.domain.recordIsEdited()"
-                            capitalize="true" id="outEmpSupervisor" name="outEmpSupervisor" autocomplete="off" readonly>
+                            capitalize="true" id="outEmpSupervisor" name="outEmpSupervisor" autocomplete="off" readonly 
+                            ng-focus="vm.helpModalListener(vm.vari[0].OUT_EMP_SUPERVISOR, 'Out_Employee_Supervisor')" >
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
                             ng-click="vm.viewInfoDrilldown(vm.record.outEmployeeSupervisor, vm.vari[0].OUT_EMP_SUPERVISOR, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)">
                             <i class="glyphicon glyphicon-info-sign"></i>
@@ -218,7 +219,7 @@
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IN_TOOL_TYPE}}">{{vm.vari[0].IN_TOOL_TYPE}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.inToolType" ng-change="vm.domain.recordIsEdited()"
-                                id="inToolType" name="inToolType" autocomplete="off" readonly>
+                                id="inToolType" name="inToolType" autocomplete="off" readonly ng-focus="vm.helpModalListener(vm.vari[0].IN_ASSET_TYPE, 'In_Asset_Type')">
     
                         </div>
                     </div>
@@ -226,7 +227,7 @@
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TOOL_TYPE}}">{{vm.vari[0].OUT_TOOL_TYPE}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.outToolType" ng-change="vm.domain.recordIsEdited()"
-                                id="outToolType" name="outToolType" autocomplete="off" readonly>
+                                id="outToolType" name="outToolType" autocomplete="off" readonly ng-focus="vm.helpModalListener(vm.vari[0].OUT_ASSET_TYPE, 'Out_Asset_Type')">
     
                         </div>
                     </div>
@@ -256,7 +257,7 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECEIVING_DOCUMENT}}">{{vm.vari[0].RECEIVING_DOCUMENT}}</label>
-                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.receivingDocument" ng-change="vm.domain.recordIsEdited()"
+                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.receivingDocument" ng-change="vm.domain.recordIsEdited()"  ng-focus="vm.helpModalListener(vm.vari[0].RECEIVING_DOCUMENT, 'Receiving_Document')"
                                 id="receivingDocument" name="receivingDocument" autocomplete="off" ng-disabled="vm.isScreenReadOnly || vm.record.gtStatusCode != 'IC'">
     
                         </div>
@@ -273,7 +274,7 @@
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UID_HEADER_SERIAL_NO}}">{{vm.vari[0].UID_HEADER_SERIAL_NO}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.uidHeaderSerialNum" ng-change="vm.domain.recordIsEdited()"
-                                id="uidHeaderSerialNum" name="uidHeaderSerialNum" autocomplete="off" readonly >
+                                id="uidHeaderSerialNum" name="uidHeaderSerialNum" autocomplete="off" readonly ng-focus="vm.helpModalListener(vm.vari[0].UID_HEADER_SERIAL_NO, 'UID_Header_Serial_Number')" >
                         </div>
                     </div>
                     <div class="col-md-6">

@@ -35,19 +35,19 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SEND_EXPIRATION_NOTIFICATION_TO}}">{{vm.vari[0].SEND_EXPIRATION_NOTIFICATION_TO}}</legend>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="U" ng-change="vm.dataChanged()"/>
+                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="U" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].USER, 'Send_Class_Absence_Notification_to')"/>
                             <label>{{vm.vari[0].USER}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="S" ng-change="vm.dataChanged()"/>
+                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="S" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR, 'Send_Class_Absence_Notification_to')"/>
                             <label>{{vm.vari[0].SUPERVISOR }}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="B" ng-change="vm.dataChanged()"/>
+                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="B" ng-change="vm.dataChanged()"ng-focus="vm.helpModalListener(vm.vari[0].BOTH, 'Send_Class_Absence_Notification_to')"/>
                             <label>{{vm.vari[0].BOTH }}</label>
                         </div>
                     </div>

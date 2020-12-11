@@ -1,4 +1,4 @@
-// LINT_TAG B3998BC5D2657655C8F1EBC6224AC7D42E165ED3D7914EBC6B1F63BFBB923903
+// LINT_TAG 3DAE28AD6DCF774BDA9BDF3ECCFA41CFE202AD4160E33E74363CBD5F3192DA2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -60,8 +60,25 @@ class IpInspectController extends ComponentController {
         this.aa = true;
         $log.info( "IPAccess: ", this.domain.IPAccess );
 
+        $scope.$on('UPDATE_LANG', (event, arg) => {
+            this.vari = this.dataService.returnLanguage();
+            this.defaultIptype = [
+                { "id": 'F', "name": this.vari[0].INSP_FIRST_ARTICLE },
+                { "id": 'L', "name": this.vari[0].INSP_LOT_BY_LOT },
+                { "id": 'R', "name": this.vari[0].INSP_REWORK },
+                { "id": 'E', "name": this.vari[0].INSP_ENGINEERING }
+            ];
+        });
+
         if (!this.vari) {
             this.initLanguage($timeout);
+        } else {
+            this.defaultIptype = [
+                { "id": 'F', "name": this.vari[0].INSP_FIRST_ARTICLE },
+                { "id": 'L', "name": this.vari[0].INSP_LOT_BY_LOT },
+                { "id": 'R', "name": this.vari[0].INSP_REWORK },
+                { "id": 'E', "name": this.vari[0].INSP_ENGINEERING }
+            ];
         }
 
         this.$stateParams = $stateParams;
@@ -892,7 +909,7 @@ class IpInspectController extends ComponentController {
             },
             {
                 "id":                "iptype",
-                "elementType":       "dropdown",
+                "elementType":       "dropdownOper",
                 "displayLabelID":    "INSPECTION_TYPE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -2187,10 +2204,10 @@ class IpInspectController extends ComponentController {
                     self.iptypeSetFlag = true;
                 }
                 if ( ipType.forceFiIfFirst === 'T' && !fai_complete ) {
-                    self.newRec.enumTypes = [ 'F' ];
+                    self.newRec.enumTypes = [ { "id": 'F', "name": this.vari[0].INSP_FIRST_ARTICLE, "group": 1 } ];
                     self.newRec.iptype = 'F';
                 } else {
-                    self.newRec.enumTypes = self.enums.iptype;
+                    self.newRec.enumTypes = self.defaultIptype;
                 }
                 self.newRec.enumTypes.sort();
                 if (this.domain.locus == "SFE") {
@@ -2210,7 +2227,7 @@ class IpInspectController extends ComponentController {
                 }
             } );
         } else {
-            self.newRec.enumTypes = self.enums.iptype;
+            self.newRec.enumTypes = self.defaultIptype;
             self.newRec.enumTypes.sort();
             self.iptypeSetFlag = false;
             self.domain.ipDto.faiIpsn = null;
@@ -2557,10 +2574,10 @@ class IpInspectController extends ComponentController {
 
         this.newRec = {};
         this.newRec.ipTypes = [];
-        this.newRec.enumTypes = this.enums.iptype;
+        this.newRec.enumTypes = this.defaultIptype;
         if (isInitiating) {
             this.newRec = this.domain.ipSelectRow;
-            this.newRec.enumTypes = this.enums.iptype;
+            this.newRec.enumTypes = this.defaultIptype;
             if (this.domain.ipDtoOrig) {
                 this.domain.ipDto = angular.copy(this.domain.ipDtoOrig);
             }

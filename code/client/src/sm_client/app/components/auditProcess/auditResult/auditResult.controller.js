@@ -578,7 +578,8 @@ class AuditResultController extends AuditProcessController {
                 "dataSourceName":         "uiDataSource",
                 "bindValue":              "instructionText",
                 "attachmentSettingsName": "instructionAttachSettings",
-                "zoomMemoEventName":      "openZoomMemoForm"
+                "zoomMemoEventName":      "openZoomMemoForm",
+                "helpdoc_key": "INSTRUCTIONS"
             }, {
                 "id":                      2,
                 "elementType":             "attachmentbarWithTextarea",
@@ -590,7 +591,8 @@ class AuditResultController extends AuditProcessController {
                 "attachmentSettingsName":  "resultAttachSettings",
                 "attachmentSaveEventName": "saveResultAttachments",
                 "ngChangeEventName":       "recChanged",
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "helpdoc_key": "RESULTS"
             }, {
                 "id":             3,
                 "elementType":    "input",
@@ -598,7 +600,8 @@ class AuditResultController extends AuditProcessController {
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSourceName": "uiDataSource",
-                "bindValue":      "revision"
+                "bindValue":      "revision",
+                "helpdoc_key": "REVISION"
             }, {
                 "id":             4,
                 "elementType":    "input",
@@ -606,7 +609,8 @@ class AuditResultController extends AuditProcessController {
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSourceName": "uiDataSource",
-                "bindValue":      "revisionDate"
+                "bindValue":      "revisionDate",
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             }
         ];
 
@@ -623,7 +627,8 @@ class AuditResultController extends AuditProcessController {
                 "attachmentSettingsName":  "auditorsRemarksAttachSettings",
                 "attachmentSaveEventName": "saveAuditorRemarksAttachments",
                 "ngChangeEventName":       "recChanged",
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "helpdoc_key": "AUDITORS_REMARKS"
             }, {
                 "id":                6,
                 "elementType":       "dropdown",
@@ -634,6 +639,7 @@ class AuditResultController extends AuditProcessController {
                 "bindValue":         "passFail",
                 "dropdownselection": "fracasIdentifierList",
                 "ngChangeEventName": "recChanged",
+                "helpdoc_key": "PASS_OR_FAIL_CODE"
             }, {
                 "id":                8,
                 "elementType":       "datetime",
@@ -642,7 +648,8 @@ class AuditResultController extends AuditProcessController {
                 "isReadOnly":        this.domain.amType.alwDateCompleteEdit == "T" ? false : true,
                 "dataSourceName":    "uiDataSource",
                 "bindValue":         "dateAuditCompleted",
-                "ngChangeEventName": "recChanged"
+                "ngChangeEventName": "recChanged",
+                "helpdoc_key": "DATE_COMPLETED"
             }, {
                 "id":                      9,
                 "elementType":             "mixedcaseinput",
@@ -652,7 +659,8 @@ class AuditResultController extends AuditProcessController {
                 "dataSourceName":          "uiDataSource",
                 "bindValue":               "revisedBy",
                 "isDrilldown":             true,
-                "drilldownClickEventName": 'drilldownStandaloneRevisedBy'
+                "drilldownClickEventName": 'drilldownStandaloneRevisedBy',
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             }, {
                 "id":                      10,
                 "elementType":             "input",
@@ -662,7 +670,8 @@ class AuditResultController extends AuditProcessController {
                 "dataSourceName":          "uiDataSource",
                 "bindValue":               "completedByName",
                 "isDrilldown":             false,
-                "drilldownClickEventName": 'drilldownCompletedBy'
+                "drilldownClickEventName": 'drilldownCompletedBy',
+                "helpdoc_key": "COMPLETED_BY"
             },
             {
                 "id":                11,
@@ -672,7 +681,8 @@ class AuditResultController extends AuditProcessController {
                 "isReadOnly":        this.domain.amType.alwDateInspEdit == "T" ? false : true,
                 "dataSourceName":    "uiDataSource",
                 "bindValue":         "dateStarted",
-                "ngChangeEventName": "recChanged"
+                "ngChangeEventName": "recChanged",
+                "helpdoc_key": "DATE_STARTED"
             },
             {
                 "id":                      12,
@@ -685,6 +695,7 @@ class AuditResultController extends AuditProcessController {
                 "isDrilldown":             true,
                 "drilldownClickEventName": 'drilldownStandalonePerfromedBy',
                 "ngChangeEventName":       "recChanged",
+                "helpdoc_key": "PERFORMED_BY"
             },
         ];
     }

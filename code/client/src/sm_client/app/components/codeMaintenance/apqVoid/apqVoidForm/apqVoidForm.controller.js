@@ -45,7 +45,8 @@ class apqVoidFormController extends apqVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      10,
-                "bindValue":      "apqnumber"
+                "bindValue":      "apqnumber",
+                "helpdoc_key": "APQ_NUMBER"
             },
             {
                 "id":             "apqType",
@@ -58,7 +59,8 @@ class apqVoidFormController extends apqVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      10,
-                "bindValue":      "apqType"
+                "bindValue":      "apqType",
+                "helpdoc_key": "APQ_TYPE"
             },
             {
                 "id":             "apqStatus",
@@ -71,7 +73,8 @@ class apqVoidFormController extends apqVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      3,
-                "bindValue":      "apqStatus"
+                "bindValue":      "apqStatus",
+                "helpdoc_key": "APQ_STATUS"
             },
             {
                 "id":             "apqPn",
@@ -84,7 +87,8 @@ class apqVoidFormController extends apqVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      50,
-                "bindValue":      "apqPn"
+                "bindValue":      "apqPn",
+                "helpdoc_key": "PART_NUMBER"
             },
             {
                 "id":             "apqPo",
@@ -97,7 +101,8 @@ class apqVoidFormController extends apqVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      20,
-                "bindValue":      "apqPo"
+                "bindValue":      "apqPo",
+                "helpdoc_key": "PO_NUMBER"
             },
             {
                 "id":             "apqSummary",
@@ -110,7 +115,8 @@ class apqVoidFormController extends apqVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      255,
-                "bindValue":      "apqSummary"
+                "bindValue":      "apqSummary",
+                "helpdoc_key": "SUMMARY"
             },
             {
                 "id":             "apqWhoResp",
@@ -123,7 +129,8 @@ class apqVoidFormController extends apqVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      10,
-                "bindValue":      "apqWhoResp"
+                "bindValue":      "apqWhoResp",
+                "helpdoc_key": "ASSIGNED_TO"
             },
             {
                 "id":             "whoModified",
@@ -136,7 +143,8 @@ class apqVoidFormController extends apqVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      10,
-                "bindValue":      "whoModified"
+                "bindValue":      "whoModified",
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":             "dateModified",
@@ -148,7 +156,8 @@ class apqVoidFormController extends apqVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "dateModified"
+                "bindValue":      "dateModified",
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":             "businessUnit",
@@ -161,7 +170,8 @@ class apqVoidFormController extends apqVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      3,
-                "bindValue":      "businessUnit"
+                "bindValue":      "businessUnit",
+                "helpdoc_key": "BUSINESS_UNIT"
             }
         ];
     }

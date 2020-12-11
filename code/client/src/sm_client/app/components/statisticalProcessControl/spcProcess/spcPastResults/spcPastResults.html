@@ -38,7 +38,7 @@
                     <label>{{vm.vari[0].EMPLOYEE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.employee" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.employee" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].EMPLOYEE, 'Employee')">
                 </div>
             </div>
             <div class="row" style="margin-top: 10px;">

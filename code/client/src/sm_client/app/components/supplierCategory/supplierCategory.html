@@ -556,7 +556,8 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size"  ng-model="vm.receivingDeliveryWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size"  ng-model="vm.receivingDeliveryWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOTS, 'LOTS')">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>

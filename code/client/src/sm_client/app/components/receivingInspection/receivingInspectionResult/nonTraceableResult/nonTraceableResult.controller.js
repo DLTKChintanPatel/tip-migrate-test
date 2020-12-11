@@ -257,6 +257,7 @@ class NonTraceableResultController extends RIResultController {
             "isReadOnly":     true,
             "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
             "bindValue":      "lotQty",
+            "helpdoc_key": "INSPECTED"
         },
         ];
         this.quantityView = [ {
@@ -267,6 +268,7 @@ class NonTraceableResultController extends RIResultController {
             "isReadOnly":     true,
             "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
             "bindValue":      "qtyOpen",
+            "helpdoc_key": "QUANTITY_OPEN_GLOBAL"
         },
         {
             "id":              "qtyOpenChanged",
@@ -277,7 +279,8 @@ class NonTraceableResultController extends RIResultController {
             "dataSourceName":  "quantities",
             "bindValue":       "qtyOpenChanged",
             "ngBlurEventName": "updateNewOpenQuantity",
-            "defaultValue":    0
+            "defaultValue":    0,
+            "helpdoc_key": "CHANGED_OPEN_QTY"
         },
         {
             "id":             "qtyOpenNew",
@@ -287,7 +290,8 @@ class NonTraceableResultController extends RIResultController {
             "isReadOnly":     true,
             "dataSourceName": "quantities",
             "bindValue":      "qtyOpenNew",
-            "defaultValue":   0
+            "defaultValue":   0,
+            "helpdoc_key":  "NEW_OPEN_QTY"
         },
         {
             "id":             "qtyAccepted",
@@ -297,6 +301,7 @@ class NonTraceableResultController extends RIResultController {
             "isReadOnly":     true,
             "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
             "bindValue":      "qtyAccepted",
+            "helpdoc_key": "QUANTITY_ACCEPTED"
         },
         {
             "id":              "qtyAcceptedChanged",
@@ -307,7 +312,8 @@ class NonTraceableResultController extends RIResultController {
             "dataSourceName":  "quantities",
             "bindValue":       "qtyAcceptedChanged",
             "ngBlurEventName": "updateNewAcceptedQuantity",
-            "defaultValue":    0
+            "defaultValue":    0,
+            "helpdoc_key": "CHANGED_OPEN_QTY"
         },
         {
             "id":             "qtyAcceptedNew",
@@ -317,7 +323,8 @@ class NonTraceableResultController extends RIResultController {
             "isReadOnly":     true,
             "dataSourceName": "quantities",
             "bindValue":      "qtyAcceptedNew",
-            "defaultValue":   0
+            "defaultValue":   0,
+            "helpdoc_key": "NEW_ACCEPTED_QTY"
         },
         {
             "id":             "qtyRejected",
@@ -327,6 +334,7 @@ class NonTraceableResultController extends RIResultController {
             "isReadOnly":     true,
             "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
             "bindValue":      "qtyRejected",
+            "helpdoc_key": "QUANTITY_RTV"
         },
         {
             "id":              "qtyRejectedChanged",
@@ -337,7 +345,8 @@ class NonTraceableResultController extends RIResultController {
             "dataSourceName":  "quantities",
             "bindValue":       "qtyRejectedChanged",
             "ngBlurEventName": "updateNewRejectedQuantity",
-            "defaultValue":    0
+            "defaultValue":    0,
+            "helpdoc_key": "CHANGED_RTV_QTY"
         },
         {
             "id":             "qtyRejectedNew",
@@ -347,7 +356,8 @@ class NonTraceableResultController extends RIResultController {
             "isReadOnly":     true,
             "dataSourceName": "quantities",
             "bindValue":      "qtyRejectedNew",
-            "defaultValue":   0
+            "defaultValue":   0,
+            "helpdoc_key": "NEW_RTV_QTY"
         },
         {
             "id":             "qtyMrb",
@@ -357,6 +367,7 @@ class NonTraceableResultController extends RIResultController {
             "isReadOnly":     true,
             "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
             "bindValue":      "qtyMrb",
+            "helpdoc_key": "QUANTITY_NCR"
         },
         {
             "id":              "qtyMrbChanged",
@@ -367,7 +378,8 @@ class NonTraceableResultController extends RIResultController {
             "dataSourceName":  "quantities",
             "bindValue":       "qtyMrbChanged",
             "ngBlurEventName": "updateNewMrbQuantity",
-            "defaultValue":    0
+            "defaultValue":    0,
+            "helpdoc_key": "CHANGED_NCR_QTY"
         },
         {
             "id":             "qtyMrbNew",
@@ -377,7 +389,8 @@ class NonTraceableResultController extends RIResultController {
             "isReadOnly":     true,
             "dataSourceName": "quantities",
             "bindValue":      "qtyMrbNew",
-            "defaultValue":   0
+            "defaultValue":   0,
+            "helpdoc_key": "NEW_NCR_QTY"
         },
         {
             "id":             "qtyScrap",
@@ -387,6 +400,7 @@ class NonTraceableResultController extends RIResultController {
             "isReadOnly":     true,
             "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
             "bindValue":      "qtyScrap",
+            "helpdoc_key": "QUANTITY_SCRAPPED"
         },
         {
             "id":              "qtyScrapChanged",
@@ -397,7 +411,8 @@ class NonTraceableResultController extends RIResultController {
             "dataSourceName":  "quantities",
             "bindValue":       "qtyScrapChanged",
             "ngBlurEventName": "updateNewScrapQuantity",
-            "defaultValue":    0
+            "defaultValue":    0,
+            "helpdoc_key": "CHANGED_SCRAPPED_QTY"
         },
         {
             "id":             "qtyScrapNew",
@@ -407,7 +422,8 @@ class NonTraceableResultController extends RIResultController {
             "isReadOnly":     true,
             "dataSourceName": "quantities",
             "bindValue":      "qtyScrapNew",
-            "defaultValue":   0
+            "defaultValue":   0,
+            "helpdoc_key": "NEW_SCRAPPED_QTY"
         },
         {
             "id":             "qtyDestroyed",
@@ -417,6 +433,7 @@ class NonTraceableResultController extends RIResultController {
             "isReadOnly":     true,
             "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
             "bindValue":      "qtyDestroyed",
+            "helpdoc_key": "QUANTITY_DESTROYED"
         },
         {
             "id":              "qtyDestroyedChanged",
@@ -427,7 +444,8 @@ class NonTraceableResultController extends RIResultController {
             "dataSourceName":  "quantities",
             "bindValue":       "qtyDestroyedChanged",
             "ngBlurEventName": "updateNewDestroyedQuantity",
-            "defaultValue":    0
+            "defaultValue":    0,
+            "helpdoc_key": "CHANGED_DESTROYED_QTY"
         },
         {
             "id":             "qtyDestroyedNew",
@@ -437,7 +455,8 @@ class NonTraceableResultController extends RIResultController {
             "isReadOnly":     true,
             "dataSourceName": "quantities",
             "bindValue":      "qtyDestroyedNew",
-            "defaultValue":   0
+            "defaultValue":   0,
+            "helpdoc_key": "NEW_DESTROYED_QTY"
         },
         {
             "id":             "qtyStocked",
@@ -447,7 +466,8 @@ class NonTraceableResultController extends RIResultController {
             "isReadOnly":     true,
             "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
             "bindValue":      "qtyStocked",
-            "defaultValue":   0
+            "defaultValue":   0,
+            "helpdoc_key": "QUANTITY_STOCKED"
         },
         ];
         this.criticalView = [ {
@@ -459,6 +479,7 @@ class NonTraceableResultController extends RIResultController {
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
             "bindValue":         "dateInsp",
             "ngChangeEventName": "valueChanged",
+            "helpdoc_key": "DATE_INSPECTION_STARTED"
         }, {
             "id":                "dateCompleted",
             "elementType":       "input",
@@ -468,6 +489,7 @@ class NonTraceableResultController extends RIResultController {
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
             "bindValue":         "dateCompleted",
             "ngChangeEventName": "valueChanged",
+            "helpdoc_key": "DATE_INSPECTION_COMPLETED"
         }, {
             "id":                      "inspBy",
             "elementType":             "input",
@@ -479,6 +501,7 @@ class NonTraceableResultController extends RIResultController {
             "isDrilldown":             true,
             "drilldownClickEventName": "drilldownInspectedBy",
             "ngChangeEventName":       "valueChanged",
+            "helpdoc_key": "INSPECTED_BY"
         }, {
             "id":                "country",
             "elementType":       "input",
@@ -489,6 +512,7 @@ class NonTraceableResultController extends RIResultController {
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
             "bindValue":         "country",
             "ngChangeEventName": "valueChanged",
+            "helpdoc_key": "COUNTRY_OF_ORIGIN"
         }, {
             "id":                "countryOfMelt",
             "elementType":       "input",
@@ -499,6 +523,7 @@ class NonTraceableResultController extends RIResultController {
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
             "bindValue":         "countryOfMelt",
             "ngChangeEventName": "valueChanged",
+            "helpodc_key": "COUNTRY_OF_MELT"
         }, {
             "id":                "additionalChanges",
             "elementType":       "input",
@@ -508,6 +533,7 @@ class NonTraceableResultController extends RIResultController {
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
             "bindValue":         "additionalChanges",
             "ngChangeEventName": "valueChanged",
+            "helpdoc_key": "ADDITIONAL_CHANGES"
         },
         ];
     }

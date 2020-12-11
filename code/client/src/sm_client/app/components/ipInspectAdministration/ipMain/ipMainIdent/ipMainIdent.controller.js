@@ -728,6 +728,7 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.inspectDetails.ipRec",
                 "bindValue":      "ipsn",
+                "helpdoc_key": "INSPECTION_SEQUENCE_NUMBER"
             },
             {
                 "id":                "inspStatus",
@@ -739,7 +740,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "inspStatus",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "INSPECTION_STATUS"
             },
             {
                 "id":                "iptype",
@@ -752,7 +754,8 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "iptype",
                 "ngChangeEventName": "valChanged",
-                "dropdownselection": [ 'F', 'L', 'P', 'E' ]
+                "dropdownselection": [ 'F', 'L', 'P', 'E' ],
+                "helpdoc_key": "IP_TYPE_USED_FOR_IP_INSP"
             },
             {
                 "id":                "typeCode",
@@ -765,7 +768,8 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "typeCode",
                 "ngChangeEventName": "typeCodesShift",
-                "dropdownselection": "ipTypes"
+                "dropdownselection": "ipTypes",
+                "helpdoc_key": "INSPECTION_TYPE"
             },
             {
                 "id":                "typeCodeRev",
@@ -777,7 +781,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "typeRev",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "INSPECTION_TYPE_REVISION"
             },
             {
                 "id":                "partNumber",
@@ -792,6 +797,7 @@ class IpMainIdentController extends IpMainController {
                 "ngClickEventName":  "openPartFind",
                 "ngChangeEventName": "valChanged",
                 "ngBlurEventName":   "partSubLoad",
+                "helpdoc_key": "PART_NUMBER"
             },
             {
                 "id":                "partDesc",
@@ -803,7 +809,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "partDesc",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "PART_DESCRIPTION"
             },
             {
                 "id":                "partRevision",
@@ -816,7 +823,8 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "partRevision",
                 "maxlength":         20,
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "PART_REVISION"
             },
             {
                 "id":                "drawingRev",
@@ -828,7 +836,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "drawingRev",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "DRAWING_REVISION"
             },
             {
                 "id":                "orderDate",
@@ -840,7 +849,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "orderDate",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "DATE_RELEASED"
             },
             {
                 "id":                "supplier",
@@ -854,6 +864,7 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "supplier",
                 "ngChangeEventName": "valChanged",
                 "ngClickEventName":  "openSupplierFind",
+                "helpdoc_key": "SUPPLIER"
             },
             {
                 "id":                "dateInsp",
@@ -865,7 +876,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "dateInsp",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "DATE_INSPECTION_STARTED"
             },
             {
                 "id":                    "lotQty",
@@ -878,7 +890,8 @@ class IpMainIdentController extends IpMainController {
                 "isRequiredIconVisible": true,
                 "dataSourceName":        "domain.inspectDetails.ipRec",
                 "bindValue":             "lotQty",
-                "ngChangeEventName":     "valChanged"
+                "ngChangeEventName":     "valChanged",
+                "helpdoc_key": "INSPECTION_QUANTITY"
             },
             {
                 "id":                "qtyAccepted",
@@ -890,7 +903,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "qtyAccepted",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "QUANTITY_ACCEPTED"
             },
             {
                 "id":                "qtyScrap",
@@ -902,7 +916,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "qtyScrap",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "QUANTITY_SCRAPPED"
             },
             {
                 "id":                "country",
@@ -914,7 +929,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "country",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "COUNTRY"
             },
             {
                 "id":                "currentOperation",
@@ -926,7 +942,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "currentOperation",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "CURRENT_OPERATION"
             },
             {
                 "id":                "currentOperDesc",
@@ -938,7 +955,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "currentOperDesc",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "OPERATION_DESCRIPTION"
             },
             {
                 "id":                "drawingNumber",
@@ -950,7 +968,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "drawingNumber",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "DRAWING_NUMBER"
             },
             {
                 "id":                "additionalChanges",
@@ -963,6 +982,7 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "additionalChanges",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "ADDITIONAL_CHANGES"
             },
             {
                 "id":                "mfgProcessRef",
@@ -974,7 +994,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "mfgProcessRef",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "MANUFACTURING_PROCESS_REF"
             },
             {
                 "id":                "supplierPartNumber",
@@ -987,6 +1008,7 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "supplierPartNumber",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "SUPPLIER_PART_NUMBER"
             },
             {
                 "id":                "mfgPartNumber",
@@ -998,7 +1020,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "mfgPartNumber",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "MANUFACTURING_PART_NUMBER"
             },
             {
                 "id":                "fracasIdentifier",
@@ -1011,7 +1034,8 @@ class IpMainIdentController extends IpMainController {
                 "ngClickEventName":  "openFracasIdentifierFind",
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "fracasIdentifier",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "FRACAS_IDENTIFIER"
             },
             {
                 "id":                "productGroup",
@@ -1024,7 +1048,8 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "productGroup",
                 "ngClickEventName":  "openProdGroupFind",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "PRODUCT_GROUP"
             },
             {
                 "id":                "productSubgroup",
@@ -1038,6 +1063,7 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "productSubgroup",
                 "ngClickEventName":  "openProdSubGroupFind",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "PRODUCT_SUB_GROUP"
             },
             {
                 "id":                "orgLotQty",
@@ -1050,6 +1076,7 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "origLotQty",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "ORIGINAL_LOT_QUANTITY"
             },
             {
                 "id":                "location",
@@ -1062,6 +1089,7 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "location",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "LOCATION_CODE"
             },
             {
                 "id":                "workOrder",
@@ -1075,6 +1103,7 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "workOrder",
                 "ngClickEventName":  "openWorkOrderFind",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "WORK_ORDER"
             },
             {
                 "id":                "warehouse",
@@ -1087,6 +1116,7 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "warehouse",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "WAREHOUSE"
             },
             {
                 "id":                "dueDate",
@@ -1098,7 +1128,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "dueDate",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "DATE_COMPLETION_SCHEDULED"
             },
             {
                 "id":                "dateComp",
@@ -1110,7 +1141,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "dateCompleted",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "DATE_COMPLETED"
             },
             {
                 "id":                "factoryCode",
@@ -1123,6 +1155,7 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "factoryCode",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "FACTORY_CODE"
             },
             {
                 "id":                "contract",
@@ -1136,6 +1169,7 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "contract",
                 "ngClickEventName":  "openContractFind",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "CONTRACT"
             },
             {
                 "id":                "project",
@@ -1149,6 +1183,7 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "project",
                 "ngClickEventName":  "openProjectFind",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "PROJECT"
             },
             {
                 "id":                "operationCode",
@@ -1163,6 +1198,7 @@ class IpMainIdentController extends IpMainController {
                 "ngClickEventName":  "openOperationFind",
                 "ngBlurEventName":   "getOperationCodeData",
                 "ngChangeEventName": "operationCodeChanged",
+                "helpdoc_key": "OPERATION_CODE"
             },
             {
                 "id":                "stepOrder",
@@ -1175,6 +1211,7 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "stepOrder",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "STEP_ORDER_SUB_STEP_ORDER"
             },
             {
                 "id":                "stepOrderSub",
@@ -1187,6 +1224,7 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "stepOrderSub",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "STEP_ORDER_SUB_STEP_ORDER"
             },
             {
                 "id":                "programCode",
@@ -1200,6 +1238,7 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "programCode",
                 "ngClickEventName":  "openProgramFind",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "PROGRAM_CODE"
             },
             {
                 "id":                "workCenter",
@@ -1213,6 +1252,7 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "workCenter",
                 "ngClickEventName":  "openWorkCenterFind",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "WORK_CENTER"
             },
             {
                 "id":                "commRefNum",
@@ -1226,6 +1266,7 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "commRefNum",
                 "ngClickEventName":  "openCommodityFind",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "COMMODITY_CODE"
             },
             {
                 "id":                "partGroup",
@@ -1239,6 +1280,7 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "partGroup",
                 "ngClickEventName":  "openPartGroupFind",
                 "ngChangeEventName": "valChanged",
+                "helpdoc_key": "PART_GROUP"
             },
             {
                 "id":                "hostOrderNumber",
@@ -1250,7 +1292,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "hostOrderNumber",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "HOST_ORDER_NUMBER"
             },
             {
                 "id":                "partCriticalityCode",
@@ -1263,7 +1306,8 @@ class IpMainIdentController extends IpMainController {
                 "ngClickEventName":  "openPartCriticalityForm",
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "partCriticalityCode",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "PART_CRITICALITY"
             },
             {
                 "id":                "salesOrderNumber",
@@ -1275,7 +1319,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "salesOrderNumber",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "SALES_ORDER_NUMBER"
             },
             {
                 "id":                "salesOrderLineNumber",
@@ -1287,7 +1332,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "salesOrderLineNumber",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "SALES_ORDER_LINE_ITEM"
             },
             {
                 "id":                      "workSupervisor",
@@ -1303,6 +1349,7 @@ class IpMainIdentController extends IpMainController {
                 "ngChangeEventName":       "valChanged",
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownWorkSupervisor",
+                "helpdoc_key": "WORK_SUPERVISOR"
             },
             {
                 "id":                "customerNumber",
@@ -1315,7 +1362,8 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "customerNumber",
                 "ngClickEventName":  "openCustomerFind",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "CUSTOMER_NUM"
             },
             {
                 "id":                "partPlanner",
@@ -1328,7 +1376,8 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "partPlanner",
                 "ngClickEventName":  "findPlanner",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "PLANNER"
 
             },
             {
@@ -1343,7 +1392,8 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":               "startedBy",
                 "ngChangeEventName":       "valChanged",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownStartedBy"
+                "drilldownClickEventName": "drilldownStartedBy",
+                "helpdoc_key": "STARTED_BY"
             },
             {
                 "id":                "comments",
@@ -1358,7 +1408,8 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "comments",
                 "ngChangeEventName": "valChanged",
                 "zoomMemoEventName": "openZoomMemoForm",
-                "isSummaryElement":  true
+                "isSummaryElement":  true,
+                "helpdoc_key": "COMMENTS_GLOBAL"
             },
             {
                 "id":                "reinspect",
@@ -1370,7 +1421,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "reinspect",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "REINSPECTION_CB"
             },
             {
                 "id":                "fromHost",
@@ -1382,7 +1434,8 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "fromHost",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "helpdoc_key": "FROM_HOST"
             },
         ];
     }

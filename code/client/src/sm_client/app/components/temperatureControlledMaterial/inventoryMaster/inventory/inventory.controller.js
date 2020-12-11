@@ -1,4 +1,4 @@
-// LINT_TAG C01E6C950E3C949D00514F5D2C2079AE2CEF9026184695086A4543283AF15ACF
+// LINT_TAG 958C86EDCFCDC0F51FACE6866C955AF7FE25AA4183B5C250AF7C0FCA2668B5F8
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -420,7 +420,7 @@ class inventoryController extends InventoryMasterController {
 
         self.formateBeforeSaving(params);
 
-        self.validateBeforeSave(self.record)
+        self.validateBeforeSave(this.record)
             .then(validationData => {
                 if (validationData.data === true) {
                     self.dataService.saveOrUpdateInventory(params).then(data => {
@@ -468,11 +468,15 @@ class inventoryController extends InventoryMasterController {
                     });
                 } else {
                     if (validationData.warningMessage) {
-                        self.messageDialogBoxService.show(validationData.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-
-                        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                        self.messageDialogBoxService.show(validationData.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                angular.element(validationData.focusElement).focus();
+                            }, 100);
+                        });
+                    } else {
+                        this.timeout(() => {
                             angular.element(validationData.focusElement).focus();
-                        }, 0);
+                        }, 100);
                     }
                     self.clearRecordMultipleCopyChanges();
                 }
@@ -579,111 +583,129 @@ class inventoryController extends InventoryMasterController {
     validateBeforeSave(inventory) {
         const self = this;
         return new Promise((resolve, reject) => {
-            if (!inventory.lotCode) {
-                resolve({ "warningMessage": "ENTER_VALID_LOT_CODE", "data": false, "focusElement": '#lotCodeInput' });
-            } else if (!inventory.container) {
-                resolve({ "warningMessage": "ENTER_VALID_CONTAINER", "data": false, "focusElement": '#containerInput' });
-            } else if (!inventory.partNumber) {
-                let warningMessage = this.vari[0].ENTER_VALID_PART_NUMBER;
-                resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#partNumberField' });
-            } else if ( (!inventory.workOrder && !inventory.receiverNumber) && (inventory.poLine === null || inventory.poReleaseNum === null)) {
-                resolve({ "warningMessage": "PO_VALIDATION_MESSAGE", "data": false, "focusElement": '#poNumberInput' });
-            } else if (!inventory.partNumber) {
-                resolve({ "warningMessage": "ENTER_PART_NUMBER", "data": false, "focusElement": '#partNumberInput' });
-            } else if (!inventory.toolNum) {
-                if (self.domain.imSetup.reqToolNum === 'T') {
-                    resolve({ "warningMessage": "TOOL_NUM_REQUIRED", "data": false, "focusElement": '#toolNumInput' });
+            this.dataService.getCurrentDBTime().then(result => result.data).then(timeData => {
+                let date = this.frmtDateToDateWithoutTime(timeData.currentDate);
+                if (!inventory.lotCode) {
+                    resolve({ "warningMessage": "ENTER_VALID_LOT_CODE", "data": false, "focusElement": '#lotCodeInput' });
+                } else if (!inventory.container) {
+                    resolve({ "warningMessage": "ENTER_VALID_CONTAINER", "data": false, "focusElement": '#containerInput' });
+                } else if (!inventory.partNumber) {
+                    let warningMessage = this.vari[0].ENTER_VALID_PART_NUMBER;
+                    resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#partNumberField' });
+                } else if ( (!inventory.workOrder && !inventory.receiverNumber) && (inventory.poLine === null || inventory.poReleaseNum === null)) {
+                    resolve({ "warningMessage": "PO_VALIDATION_MESSAGE", "data": false, "focusElement": '#poNumberInput' });
+                } else if (!inventory.partNumber) {
+                    resolve({ "warningMessage": "ENTER_PART_NUMBER", "data": false, "focusElement": '#partNumberInput' });
+                } else if (!inventory.toolNum) {
+                    if (self.domain.imSetup.reqToolNum === 'T') {
+                        resolve({ "warningMessage": "TOOL_NUM_REQUIRED", "data": false, "focusElement": '#toolNumInput' });
+                    } else {
+                        resolve({ "data": true });
+                    }
+                } else if (inventory.requireManufactureDate == 'T' && !inventory.manufactureDate) {
+                    resolve({ "warningMessage": "PLEASE_ENTER_MANUFACTURE_DATE", "data": false, "focusElement": '#manufactureDate' });
+                } else if (inventory.manufactureDate && inventory.manufactureDate > date) {
+                    resolve({ "warningMessage": "MANUFACTURE_DATE_IN_FUTURE", "data": false, "focusElement": '#manufactureDate' });
+                } else if (inventory.shelfLifeExpirationDate && inventory.shelfLifeExpirationDate < date) {
+                    return this.messageDialogBoxService.show("SHELF_LIFE_EXPIRATION_DATE_IN_PAST", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            return this.continueValidateBeforeSave(inventory, resolve, reject);
+                        } else {
+                            resolve({ "data": false, "focusElement": '#shelfLifeExpirationDate' });
+                        }
+                    });
                 } else {
-                    resolve({ "data": true });
+                    return this.continueValidateBeforeSave(inventory, resolve, reject);
                 }
-            } else if (inventory.requireManufactureDate == 'T' && !inventory.manufactureDate) {
-                resolve({ "warningMessage": "PLEASE_ENTER_MANUFACTURE_DATE", "data": false, "focusElement": '#manufactureDate' });
-            } else {
-                if (!inventory.workOrder && !inventory.receiverNumber && !self.partNumberOnly) {
-                    const poValidationParam = {
-                        "poLine":     inventory.poLine,
-                        "releaseNum": inventory.poReleaseNum,
-                        "poNumber":   inventory.poNumber
-                    };
+            });
+        });
+    }
 
-                    this.dataService.validatePoData(poValidationParam)
-                        .then(data => {
-                            if (data.data.validData === true) {
-                                return self.dataService.toolNumLookUp({
-                                    "toolNum":      inventory.toolNum,
-                                    "businessUnit": self.userData.businessUnit
-                                });
-                            } else {
-                                let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
-                                resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#poNumberInput' });
-                            }
-                        })
-                        .then(data => {
-                            if (data.data.valid === false) {
-                                if (self.domain.imSetup.toolNumValidate === 'V') {
-                                    let warningMessage = this.vari[0].ENTER_A_VALID_STORAGE_LOCATION;
-                                    resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#toolNumInput' });
-                                } else if (self.domain.imSetup.toolNumValidate === 'O') {
-                                    resolve({ "data": true });
-                                } else {
-                                    let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
-                                    return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
-                                        .then(response => {
-                                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                                resolve({ "data": true });
-                                            } else {
-                                                resolve({ "data": false, "focusElement": '#toolNumInput' });
-                                            }
-                                        });
-                                }
-                            } else {
-                                return this.warningOverdueFreezerOrCoolerCalibrations(inventory).then(res => {
-                                    if (res === true) {
+    continueValidateBeforeSave (inventory, resolve, reject) {
+        const self = this;
+        if (!inventory.workOrder && !inventory.receiverNumber && !self.partNumberOnly) {
+            const poValidationParam = {
+                "poLine":     inventory.poLine,
+                "releaseNum": inventory.poReleaseNum,
+                "poNumber":   inventory.poNumber
+            };
+
+            this.dataService.validatePoData(poValidationParam)
+                .then(data => {
+                    if (data.data.validData === true) {
+                        return self.dataService.toolNumLookUp({
+                            "toolNum":      inventory.toolNum,
+                            "businessUnit": self.userData.businessUnit
+                        });
+                    } else {
+                        let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
+                        resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#poNumberInput' });
+                    }
+                })
+                .then(data => {
+                    if (data.data.valid === false) {
+                        if (self.domain.imSetup.toolNumValidate === 'V') {
+                            let warningMessage = this.vari[0].ENTER_A_VALID_STORAGE_LOCATION;
+                            resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#toolNumInput' });
+                        } else if (self.domain.imSetup.toolNumValidate === 'O') {
+                            resolve({ "data": true });
+                        } else {
+                            let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
+                            return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                .then(response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         resolve({ "data": true });
                                     } else {
                                         resolve({ "data": false, "focusElement": '#toolNumInput' });
                                     }
                                 });
-                                // resolve({ "data": true });
-                            }
-                        });
-                } else {
-                    this.dataService.toolNumLookUp({
-                        "toolNum":      inventory.toolNum,
-                        "businessUnit": this.userData.businessUnit
-                    }).then(data =>{
-                        if (data.data.valid === false) {
-                            if (self.domain.imSetup.toolNumValidate === 'V') {
-                                let warningMessage = this.vari[0].ENTER_A_VALID_STORAGE_LOCATION;
-                                resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#toolNumInput' });
-                            } else if (self.domain.imSetup.toolNumValidate === 'O') {
+                        }
+                    } else {
+                        return this.warningOverdueFreezerOrCoolerCalibrations(inventory).then(res => {
+                            if (res === true) {
                                 resolve({ "data": true });
                             } else {
-                                let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
-                                return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
-                                    .then(response => {
-                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                            resolve({ "data": true });
-                                        } else {
-                                            resolve({ "data": false, "focusElement": '#toolNumInput' });
-                                        }
-                                    });
+                                resolve({ "data": false, "focusElement": '#toolNumInput' });
                             }
-                        } else {
-                            return this.warningOverdueFreezerOrCoolerCalibrations(inventory).then(res => {
-                                if (res === true) {
+                        });
+                        // resolve({ "data": true });
+                    }
+                });
+        } else {
+            this.dataService.toolNumLookUp({
+                "toolNum":      inventory.toolNum,
+                "businessUnit": this.userData.businessUnit
+            }).then(data =>{
+                if (data.data.valid === false) {
+                    if (self.domain.imSetup.toolNumValidate === 'V') {
+                        let warningMessage = this.vari[0].ENTER_A_VALID_STORAGE_LOCATION;
+                        resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#toolNumInput' });
+                    } else if (self.domain.imSetup.toolNumValidate === 'O') {
+                        resolve({ "data": true });
+                    } else {
+                        let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
+                        return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     resolve({ "data": true });
                                 } else {
                                     resolve({ "data": false, "focusElement": '#toolNumInput' });
                                 }
                             });
-                            // resolve({ "data": true });
+                    }
+                } else {
+                    return this.warningOverdueFreezerOrCoolerCalibrations(inventory).then(res => {
+                        if (res === true) {
+                            resolve({ "data": true });
+                        } else {
+                            resolve({ "data": false, "focusElement": '#toolNumInput' });
                         }
                     });
                     // resolve({ "data": true });
                 }
-            }
-        });
+            });
+            // resolve({ "data": true });
+        }
     }
 
     warningOverdueFreezerOrCoolerCalibrations(inventory) {

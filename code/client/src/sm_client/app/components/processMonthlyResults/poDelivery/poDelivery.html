@@ -46,7 +46,8 @@
                 <div class="col-sm-12">
                     <div class="col-md-4 col-sm-6"><label for="" style="float:right">{{vm.vari[0].ORDERED}}</label></div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" size="8" class="form-control input-sm" id="orderedPieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.qtyOrdered" name="orderedPieces" name="orderedPieces" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="orderedPieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.qtyOrdered" name="orderedPieces" name="orderedPieces" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ORDERED, 'Ordered')">
                     </div>
                     <div class="col-md-6 hidden-sm">
                     </div>
@@ -54,45 +55,54 @@
                 <div class="col-sm-12">
                     <div class="col-md-4 col-sm-6"><label for="" style="float:right">{{vm.vari[0].ONTIME}}</label></div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" size="8" class="form-control input-sm" id="onTimePieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.qtyOnTime" name="onTimePieces" name="onTimePieces" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="onTimePieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.qtyOnTime" name="onTimePieces" name="onTimePieces" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ON_TIME, 'On_Time')">
                     </div>
                     <div class="col-md-4 col-sm-6"><label for="" style="float:right">% {{vm.vari[0].ONTIME}}</label></div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" size="8" class="form-control input-sm" id="percentonTimePieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultOnTime" name="percentonTimePieces" name="percentonTimePieces" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="percentonTimePieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultOnTime" name="percentonTimePieces" name="percentonTimePieces" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PERCENT_ON_TIME, 'Percent_On_Time')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-md-4 col-sm-6"><label for="" style="float:right">{{vm.vari[0].OUTSTANDING}}</label></div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" size="8" class="form-control input-sm" id="outstandingPieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.qtyOutstanding" name="outstandingPieces" name="outstandingPieces" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="outstandingPieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.qtyOutstanding" name="outstandingPieces" name="outstandingPieces" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].OUTSTANDING, 'Outstanding')">
                     </div>
                     <div class="col-md-4 col-sm-6"><label for="" style="float:right">% {{vm.vari[0].OUTSTANDING}}</label></div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" size="8" class="form-control input-sm" id="percentOutstandingPieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultOutstanding" name="percentOutstandingPieces" name="percentOutstandingPieces" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="percentOutstandingPieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultOutstanding" name="percentOutstandingPieces" name="percentOutstandingPieces" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PERCENT_OUTSTANDING, 'Percent_Outstanding')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-md-4 col-sm-6"><label for="" style="float:right">{{vm.vari[0].EARLY}}</label></div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" size="8" class="form-control input-sm" id="earlyPieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.qtyEarly" name="earlyPieces" name="earlyPieces" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="earlyPieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.qtyEarly" name="earlyPieces" name="earlyPieces" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].EARLY, 'Early')">
                     </div>
                     <div class="col-md-4 col-sm-6"><label for="" style="float:right">% {{vm.vari[0].EARLY}}</label></div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" size="8" class="form-control input-sm" id="percentEarlyPieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultEarly" name="percentEarlyPieces" name="percentEarlyPieces" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="percentEarlyPieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultEarly" name="percentEarlyPieces" name="percentEarlyPieces" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PERCENT_EARLY, 'Percent_Early')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-md-4 col-sm-6"><label for="" style="float:right">{{vm.vari[0].LATE}}</label></div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" size="8" class="form-control input-sm" id="latePieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.qtyLate" name="latePieces" name="latePieces" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="latePieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.qtyLate" name="latePieces" name="latePieces" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LATE, 'Late')">
                     </div>
                     <div class="col-md-4 col-sm-6"><label for="" style="float:right">% {{vm.vari[0].LATE}}</label></div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" size="8" class="form-control input-sm" id="percentLatePieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultLate" name="percentLatePieces" name="percentLatePieces" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="percentLatePieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultLate" name="percentLatePieces" name="percentLatePieces" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PERCENT_LATE, 'Percent_Late')">
                     </div>
                     <div class="col-sm-10"><label for="" style="float:right">{{vm.vari[0].PO_LINE_RATING}}</label></div>
                     <div class="col-sm-2">
-                        <input type="text" size="8" class="form-control input-sm" id="poLineRating" readonly ng-model="vm.domain.poDelivery.result" name="poLineRating" name="poLineRating" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="poLineRating" readonly ng-model="vm.domain.poDelivery.result" name="poLineRating" name="poLineRating" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_RATING, 'PO_Line_Rating')">
                     </div>
                 </div>
             </div>

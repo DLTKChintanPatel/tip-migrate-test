@@ -481,19 +481,19 @@ class GtProcessPmResultsController extends GtResultController {
             "bindValue":             "siteCode",
             "isRequiredIconVisible": false,
             "ngChangeEventName":     "screenDataModified",
-            "dropdownselection":     "siteCodeList"
-
+            "dropdownselection":     "siteCodeList",
+            "helpdoc_key":           "SITE_CODE"
         },
         {
             "id":                "cirtificateNumber",
             "elementType":       "input",
-            "displayLabelID":    "CIRTIFICATE_NUMBER",
+            "displayLabelID":    "CERTIFICATE_NUMBER",
             "isVisible":         true,
             "isReadOnly":        true,
             "dataSourceName":    "currentPrevMaintRec",
             "bindValue":         "cirtificateNumber",
             "ngChangeEventName": "screenDataModified",
-
+            "helpdoc_key":       "CERTIFICATE_NUMBER"
         },
         {
             "id":                "completeDate",
@@ -505,7 +505,7 @@ class GtProcessPmResultsController extends GtResultController {
             "bindValue":         "completeDate",
             "ngBlurEventName":   "",
             "ngChangeEventName": "screenDataModified",
-
+            "helpdoc_key":       "DATE_CALIBRATION_COMPLETED"
         },
         {
             "id":                "endLogin",
@@ -517,6 +517,7 @@ class GtProcessPmResultsController extends GtResultController {
             "bindValue":         "endLogin",
             "ngChangeEventName": "screenDataModified",
             "ngClickEventName":  "openAssignedToFindForm",
+            "helpdoc_key":       "COMPLETED_BY"
         },
         // {
         //     "id": "calDueDate",
@@ -527,6 +528,7 @@ class GtProcessPmResultsController extends GtResultController {
         //     "dataSourceName": "currentPrevMaintRec",
         //     "bindValue": "calDueDate",
         //     "ngChangeEventName": "calibDataModified",
+        //        "helpdoc_key": "DATE_CURRENT_CALIBRATION_DUE"
 
         // },
         // {
@@ -557,7 +559,6 @@ class GtProcessPmResultsController extends GtResultController {
         //     "dataSourceName": "currentPrevMaintRec",
         //     "bindValue": "nextCalDate",
         //     "ngChangeEventName": "calibDataModified",
-
         // },
         {
             "id":                "passOrFail",

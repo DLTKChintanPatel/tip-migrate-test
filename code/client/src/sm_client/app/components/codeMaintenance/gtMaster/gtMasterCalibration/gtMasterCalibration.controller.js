@@ -480,7 +480,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "maxlength":               "81"
+                "maxlength":               "81",
+                "helpdoc_key": "PROCEDURE_CODE"
             },
             {
                 "id":                      "calIntOrExt",
@@ -497,7 +498,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CALIBRATION_INTERNAL_EXTERNAL"
             },
             {
                 "id":                      "frequency",
@@ -513,7 +515,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CURRENT_FREQUENCY"
             },
             {
                 "id":                      "origFrequency",
@@ -529,7 +532,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "ORIGINAL_FREQUENCY"
             },
             {
                 "id":                      "frequencyType",
@@ -546,7 +550,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "FREQUENCY_TYPE"
             },
             {
                 "id":                      "lastCalDate",
@@ -562,7 +567,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_LAST_CALIBRATION"
             },
             {
                 "id":                      "calDueDate",
@@ -578,7 +584,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_NEXT_CALIBRATION_DUE"
             },
             {
                 "id":                      "calUses",
@@ -594,7 +601,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "USES_SINCE_LAST_CALIB_INSP"
             },
             {
                 "id":                      "totalNumUses",
@@ -610,7 +618,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "TOTAL_USES_TO_DATE"
             },
             {
                 "id":                      "certificateNum",
@@ -627,7 +636,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               "30"
+                "maxlength":               "30",
+                "helpdoc_key": "CERTIFICATE_NUMBER"
             },
             {
                 "id":                      "freqChangeDate",
@@ -643,7 +653,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_FREQUENCY_CHANGED"
             },
             {
                 "id":                      "vnumber",
@@ -663,7 +674,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
                 "drilldownClickEventName": "supplierDrillDownOpen",
-                "maxlength":               "30"
+                "maxlength":               "30",
+                "helpdoc_key": "CALIBRATION_SUPPLIER"
             },
             {
                 "id":                      "siteCode",
@@ -680,7 +692,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "SITE_CODE"
             },
             {
                 "id":                      "calibrationCost",
@@ -696,7 +709,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CALIBRATION_COST"
             },
             {
                 "id":                      "toolFamily",
@@ -715,6 +729,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "maxlength":               80,
+                "helpdoc_key": "ASSET_FAMILY"
             },
             {
                 "id":                      "passFail",
@@ -731,7 +746,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "PASS_OR_FAIL_CODE"
             },
             {
                 "id":                      "useAsFreqAdj",
@@ -747,7 +763,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "USE_AUTOMATIC_FREQ_ADJ"
             },
         ];
     }

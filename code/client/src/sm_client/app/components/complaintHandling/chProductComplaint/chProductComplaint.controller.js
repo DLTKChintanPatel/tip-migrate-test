@@ -1,4 +1,4 @@
-// LINT_TAG 71B9EA4E35195B2D6CC1EC1251474C0310FA58D0341890E02D17E11DCD0929F2
+// LINT_TAG C268ECA6B0B244D5F694E18ABD484C0E7DBFA21CD298B7FF147975420376FBC9
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -30,6 +30,13 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.siState = this.domain.getSiStateData();
         } else {
             this.siState = this.$state.previousState.name;
+        }
+
+        if (!this.domain.userCanViewProduct) {
+            //angular.element('#complaint').trigger('click');
+            this.complaintVisible = true;
+        } else {
+            this.complaintVisible = false;
         }
 
         this.lookUp = {};
@@ -473,6 +480,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isReadOnly":     true,
                 "dataSourceName": "chProductComplaint.product",
                 "bindValue":      "chLetter",
+                "helpdoc_key":    "LETTER"
             },
             {
                 "id":             "letterHighest",
@@ -482,6 +490,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isReadOnly":     true,
                 "dataSourceName": "scope",
                 "bindValue":      "letterHighest",
+                "helpdoc_key":    "HIGHEST_LETTER"
             },
             {
                 "id":                      "lineQty",
@@ -499,7 +508,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "QUANTITY"
             },
         ];
 
@@ -521,7 +531,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "WORK_ORDER"
             },
             {
                 "id":                      "partNumber",
@@ -539,7 +550,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "PART_NUMBER"
             },
             {
                 "id":             "partDescription",
@@ -550,6 +562,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isReadOnly":     true, // never editable
                 "dataSourceName": "chProductComplaint.product",
                 "bindValue":      "partDescription",
+                "helpdoc_key":    "PART_DESCRIPTION"
             },
             {
                 "id":             "casn",
@@ -560,7 +573,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "dataSourceName": "chProductComplaint.product",
                 "bindValue":      "casn",
                 // "ngChangeEventName": "handleCaChange",
-                // "ngClickEventName":  "handleCaSearch"
+                // "ngClickEventName":  "handleCaSearch",
+                "helpdoc_key":    "CA_NUMBER"
             },
             {
                 "id":             "caStatus",
@@ -571,7 +585,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "dataSourceName": "chProductComplaint.product",
                 "bindValue":      "caStatus",
                 // "ngChangeEventName": "handleCaChange",
-                // "ngClickEventName":  "handleCaSearch"
+                // "ngClickEventName":  "handleCaSearch",
+                "helpdoc_key":    "CA_STATUS"
             },
             {
                 "id":                      "manufactureSite",
@@ -588,7 +603,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "MANUFACTURING_SITE"
             },
             {
                 "id":                      "locateCode",
@@ -605,7 +621,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "LOCATION_CODE"
             },
             {
                 "id":                      "workSupervisor",
@@ -623,7 +640,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "WORK_SUPERVISOR"
             },
             {
                 "id":                      "deviceType",
@@ -639,7 +657,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "DEVICE_TYPE"
             },
             {
                 "id":                      "productModelNum",
@@ -655,7 +674,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "MODULE_NUMBER"
             },
             {
                 "id":                      "lotNumber",
@@ -671,7 +691,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "LOT_CODE"
             },
             {
                 "id":                      "other",
@@ -687,7 +708,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "OTHER"
             },
             {
                 "id":                      "supplierPartNumber",
@@ -704,7 +726,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "SUPPLIER_PART_NUMBER"
             },
             {
                 "id":                      "mfgPartNumber",
@@ -721,7 +744,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "MFG_PART_NUMBER"
             },
             {
                 "id":                      "contract",
@@ -739,7 +763,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "ngBlurEventName":         "contractChanged"
+                "ngBlurEventName":         "contractChanged",
+                "helpdoc_key":             "CONTRACT"
             },
             {
                 "id":                      "project",
@@ -757,7 +782,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "ngBlurEventName":         "projectChanged"
+                "ngBlurEventName":         "projectChanged",
+                "helpdoc_key":             "PROJECT"
             },
             {
                 "id":                      "returnAuthNumber",
@@ -773,7 +799,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "RMA_NUMBER"
             },
             {
                 "id":                      "toBeReturned",
@@ -789,7 +816,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "TO_BE_RETURNED"
             },
             {
                 "id":                      "dateExpectReturn",
@@ -805,7 +833,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "DATE_EXPECTED_RETURN"
             },
             {
                 "id":                      "dateActualReturn",
@@ -821,7 +850,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "DATE_ACTUAL_RETURN"
             },
             {
                 "id":                      "orgSalesOrderNumber",
@@ -837,7 +867,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "SALES_ORDER_NUMBER"
             },
             {
                 "id":                      "orgSalesLineItemNumber",
@@ -853,7 +884,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "SALES_ORDER_LINE_ITEM"
             },
             {
                 "id":                      "invoiceDocNumber",
@@ -869,7 +901,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "INVOICE_DOCUMENT_NUMBER"
             },
             {
                 "id":                      "customerQarNumber",
@@ -885,7 +918,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "CUSTOMER_QAR_NUMBER"
             },
             {
                 "id":                      "value",
@@ -903,7 +937,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               10
+                "maxlength":               10,
+                "helpdoc_key":             "VALUE"
             },
             {
                 "id":                      "quantityShipped",
@@ -919,7 +954,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "QUANTITY_SHIPPED"
             },
             {
                 "id":             "revision",
@@ -928,7 +964,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSourceName": "chProductComplaint.product",
-                "bindValue":      "revision"
+                "bindValue":      "revision",
+                "helpdoc_key":    "REVISION"
             },
             {
                 "id":                      "whoModified",
@@ -939,7 +976,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownRevisedBy"
+                "drilldownClickEventName": "drilldownRevisedBy",
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":             "dateModified",
@@ -949,6 +987,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isReadOnly":     true,
                 "dataSourceName": "chProductComplaint.product",
                 "bindValue":      "dateModified",
+                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             }
         ];
 
@@ -967,7 +1006,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "attachmentSaveEventName": "saveCommentAttachments",
                 "ngChangeEventName":       "updateCommentsText",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "drawRedBorder":           false
+                "drawRedBorder":           false,
+                "helpdoc_key":             "CLOSURE_COMMENTS"
             },
         ];
 
@@ -991,7 +1031,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "EVENT_PROBLEM_DESCRIPTION"
             },
         ];
 
@@ -1006,7 +1047,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "dataSourceName":    "chProductComplaint.complaint",
                 "bindValue":         "dateOfIncident",
                 "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false
+                "drawRedBorder":     false,
+                "helpdoc_key":       "DATE_INCIDENT"
             },
             {
                 "id":                "dateShipped",
@@ -1018,7 +1060,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "dataSourceName":    "chProductComplaint.complaint",
                 "bindValue":         "dateShipped",
                 "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false
+                "drawRedBorder":     false,
+                "helpdoc_key":       "DATE_SHIPPED"
             },
             {
                 "id":                "elapsedTimeIndicator",
@@ -1030,7 +1073,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "dataSourceName":    "chProductComplaint.complaint",
                 "bindValue":         "elapsedTimeIndicator",
                 "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false
+                "drawRedBorder":     false,
+                "helpdoc_key":       "ELAPSED_TIME_INDICATOR"
             },
             {
                 "id":                "dateWarrantyExp",
@@ -1042,7 +1086,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "dataSourceName":    "chProductComplaint.complaint",
                 "bindValue":         "dateWarrantyExp",
                 "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false
+                "drawRedBorder":     false,
+                "helpdoc_key":       "DATE_WARRANTY_EXPIRES"
             },
             {
                 "id":                      "eventLocation",
@@ -1061,7 +1106,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "EVENT_LOCATION"
             },
             {
                 "id":                      "programCode",
@@ -1078,7 +1124,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "PROGRAM_CODE"
             },
             {
                 "id":                      "complaintCode",
@@ -1097,7 +1144,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "COMPLAINT_CODE"
             },
             {
                 "id":                      "productGroup",
@@ -1117,7 +1165,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "maxlength":               16
+                "maxlength":               16,
+                "helpdoc_key":             "PRODUCT_GROUP"
             },
             {
                 "id":                      "productSubGroup",
@@ -1136,7 +1185,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "PRODUCT_SUB_GROUP"
             },
             {
                 "id":                      "environment",
@@ -1155,7 +1205,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "ENVIRONMENT"
             },
             {
                 "id":                "deviceSiteLoc",
@@ -1167,7 +1218,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "dataSourceName":    "chProductComplaint.complaint",
                 "bindValue":         "deviceSiteLoc",
                 "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false
+                "drawRedBorder":     false,
+                "helpdoc_key":       "DEVICE_SITE_LOCATION"
             },
             {
                 "id":             "revision",
@@ -1176,7 +1228,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSourceName": "chProductComplaint.complaint",
-                "bindValue":      "revision"
+                "bindValue":      "revision",
+                "helpdoc_key":    "REVISION"
             },
             {
                 "id":                      "whoModified",
@@ -1187,7 +1240,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownRevisedBy"
+                "drilldownClickEventName": "drilldownRevisedBy",
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":             "dateModified",
@@ -1197,6 +1251,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isReadOnly":     true,
                 "dataSourceName": "chProductComplaint.complaint",
                 "bindValue":      "dateModified",
+                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
         ];
     }

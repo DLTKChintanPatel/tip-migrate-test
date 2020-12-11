@@ -541,7 +541,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "UNIT_OF_MEASURE"
             },
             {
                 "id":                      "weight",
@@ -557,7 +558,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "WEIGHT"
             },
             {
                 "id":                      "toolClass",
@@ -576,7 +578,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key": "ASSET_CLASSIFICATION"
             },
             {
                 "id":                      "natoStockroomNumber",
@@ -592,7 +595,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "NATO_STOCK_NUMBER"
             },
             {
                 "id":                      "loantype",
@@ -608,7 +612,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "UK_MD_LOAN_TYPE"
             },
             {
                 "id":                      "industrialSecClass",
@@ -627,7 +632,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "INDUSTRIAL_SECURITY_CLASSIFICATION"
             },
             {
                 "id":                      "toolQuantity",
@@ -643,7 +649,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "QUANTITY"
             },
             {
                 "id":                      "cost",
@@ -659,7 +666,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "COST"
             },
             {
                 "id":                      "extendedCost",
@@ -675,7 +683,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "EXTENDED_COST"
             },
             {
                 "id":                      "fedSupplyCode",
@@ -694,7 +703,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key": "FEDERAL_SUPPLY_CODE"
             },
             {
                 "id":                      "fedSupplyClass",
@@ -713,7 +723,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key": "FEDERAL_SUPPLY_CLASSIFICATION"
             }
         ];
 
@@ -733,7 +744,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "OWNING_CONTRACT"
             },
             {
                 "id":                      "owningDepartment",
@@ -750,7 +762,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "OWNING_DEPARTMENT"
             },
             {
                 "id":                      "contractAuthDoc",
@@ -766,7 +779,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "AUTHORIZING_DOCUMENT_NUMBER"
             },
             {
                 "id":                      "owningOrganization",
@@ -783,7 +797,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CUSTOMER"
             },
             {
                 "id":                      "contractPostDate",
@@ -799,7 +814,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_CONTRACT_POSTED"
             },
             {
                 "id":                      "contractAuthDate",
@@ -815,7 +831,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_OF_AUTHORIZING_DOCUMENT"
             }
         ];
 
@@ -834,7 +851,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_OF_INVENTORY"
             },
             {
                 "id":                      "invPostDate",
@@ -850,7 +868,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_INVENTORY_POSTED"
             },
             {
                 "id":                      "invRefDoc",
@@ -866,7 +885,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "INVENTORY_AUTHORIZING_DOCUMENT"
             },
             {
                 "id":                      "invRefDocDate",
@@ -882,7 +902,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_OF_AUTHORIZING_DOCUMENT"
             },
             {
                 "id":                      "invLastAccounted",
@@ -898,7 +919,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "ACCOUNT_DURING_LAST_INV"
             }
         ];
     }

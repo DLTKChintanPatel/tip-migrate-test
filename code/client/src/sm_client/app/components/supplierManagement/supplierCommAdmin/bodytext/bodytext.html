@@ -19,7 +19,7 @@
                 <div class="col-sm-4">
                     <label class="pull-right">
                         {{vm.vari[0].RECEIVER_DETAILS}}
-                        <input type="checkbox" id="showRecDetails" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showDeliveryDtl" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showRecDetails" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showDeliveryDtl" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_DETAILS, 'Receiver_Details')">
                     </label>
                 </div>
                 <div class="col-sm-2">
@@ -29,22 +29,22 @@
                 <div class="col-sm-6 pull-left">
                     <label>
                         {{vm.vari[0].ON_TIME}}
-                        <input type="checkbox" id="showRecDetailsOnTime" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.commAdminData.showDeliveryDtl == 'F' || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showOntime" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showRecDetailsOnTime" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.commAdminData.showDeliveryDtl == 'F' || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showOntime" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].ON_TIME, 'On_Time')">
                     </label>
                     <label>
                         {{vm.vari[0].EARLY}}
-                        <input type="checkbox" id="showRecDetailsEarly" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.commAdminData.showDeliveryDtl == 'F' || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showEarly" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showRecDetailsEarly" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.commAdminData.showDeliveryDtl == 'F' || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showEarly" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].EARLY, 'Early')">
                     </label>
                     <label>
                         {{vm.vari[0].LATE}}
-                        <input type="checkbox" id="showRecDetailsLate" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.commAdminData.showDeliveryDtl == 'F' || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showLate" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showRecDetailsLate" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.commAdminData.showDeliveryDtl == 'F' || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showLate" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].LATE, 'Late')">
                     </label>
                 </div>
                 <div>&nbsp; </div>
                 <div class="col-sm-4">
                     <label class="pull-right">
                         {{vm.vari[0].PURCHASE_ORDER_DETAILS}}
-                        <input type="checkbox" id="showPoDelivery" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin"  ng-change="vm.updateField()" ng-model="vm.bodytextService.letterSetupQmData.showPoDelivery" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showPoDelivery" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin"  ng-change="vm.updateField()" ng-model="vm.bodytextService.letterSetupQmData.showPoDelivery" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].PURCHASE_ORDER_DETAILS, 'Purchase_Order_Details')">
                     </label>
                 </div>
                 <div class="col-sm-2">
@@ -54,19 +54,19 @@
                 <div class="col-sm-6 pull-left">
                     <label>
                         {{vm.vari[0].ON_TIME}}
-                        <input type="checkbox" id="showPoDeliveryOnTime" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.letterSetupQmData.showPoDelivery == 'F' || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.letterSetupQmData.showPoDeliveryOntime" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showPoDeliveryOnTime" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.letterSetupQmData.showPoDelivery == 'F' || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.letterSetupQmData.showPoDeliveryOntime" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].ON_TIME, 'On_Time')">
                     </label>
                     <label>
                         {{vm.vari[0].EARLY}}
-                        <input type="checkbox" id="showPoDeliveryEarly" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.letterSetupQmData.showPoDelivery == 'F' || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.letterSetupQmData.showPoDeliveryEarly" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showPoDeliveryEarly" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.letterSetupQmData.showPoDelivery == 'F' || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.letterSetupQmData.showPoDeliveryEarly" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].EARLY, 'Early')">
                     </label>
                     <label>
                         {{vm.vari[0].LATE}}
-                        <input type="checkbox" id="showPoDeliveryLate" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.letterSetupQmData.showPoDelivery == 'F' || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.letterSetupQmData.showPoDeliveryLate" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showPoDeliveryLate" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.letterSetupQmData.showPoDelivery == 'F' || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.letterSetupQmData.showPoDeliveryLate" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].LATE, 'Late')">
                     </label>
                     <label>
                         {{vm.vari[0].OUTSTANDING}}
-                        <input type="checkbox" id="showPoDeliveryOutstanding" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextServiceletterSetupQmData.showPoDelivery == 'F' || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.letterSetupQmData.showPoDeliveryOutstanding" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showPoDeliveryOutstanding" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextServiceletterSetupQmData.showPoDelivery == 'F' || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.letterSetupQmData.showPoDeliveryOutstanding" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].OUTSTANDING, 'Outstanding')">
                     </label>
                 </div>
             </div>

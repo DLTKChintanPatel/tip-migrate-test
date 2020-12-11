@@ -5,7 +5,7 @@
                 }}</label>
             <input type="text" id="critCode" ng-disabled="vm.isScreenReadOnly || vm.critRecord.critSn != 0"
                 ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" maxlength="20" capitalize="true"
-                ng-class="{'required-field': vm.element.drawRedBorder}"  name="critCode" autocomplete="off"/>
+                ng-class="{'required-field': vm.element.drawRedBorder}" ng-focus="vm.helpModalListener(vm.vari[0].COMMON_CALIBRATION_CODE, 'Common_Calibration_Code')" name="critCode" autocomplete="off"/>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>

@@ -4,31 +4,31 @@
             <!-- <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].PART}}">{{vm.vari[0].REVISION}}</label> -->
             <div class="row">
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].WAITING_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.waitingInspection"
+                    <div dx-check-box='{value: null, text: vm.vari[0].WAITING_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.waitingInspection" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_INSPECTION, 'Waiting_Inspection')"
                         class="dx-check-box-font-fix"></div>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].STARTED_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.startedInspection"
+                    <div dx-check-box='{value: null, text: vm.vari[0].STARTED_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.startedInspection" ng-focus="vm.helpModalListener(vm.vari[0].STARTED_INSPECTION, 'Started_Inspection')"
                         class="dx-check-box-font-fix"></div>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].COMPLETED_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.completedInspection"
+                    <div dx-check-box='{value: null, text: vm.vari[0].COMPLETED_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.completedInspection" ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED_INSPECTION, 'Completed_Inspection')"
                         class="dx-check-box-font-fix"></div>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].WAITING_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.waitingSourceInspection"
+                    <div dx-check-box='{value: null, text: vm.vari[0].WAITING_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.waitingSourceInspection" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_SOURCE_INSPECTION, 'Waiting_Source_Inspection')"
                         class="dx-check-box-font-fix"></div>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].STARTED_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.startedSourceInspection"
+                    <div dx-check-box='{value: null, text: vm.vari[0].STARTED_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.startedSourceInspection" ng-focus="vm.helpModalListener(vm.vari[0].STARTED_SOURCE_INSPECTION, 'Started_Source_Inspection')"
                         class="dx-check-box-font-fix"></div>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].COMPLETED_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.completedSourceInspection"
+                    <div dx-check-box='{value: null, text: vm.vari[0].COMPLETED_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.completedSourceInspection" ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED_SOURCE_INSPECTION, 'Completed_Source_Inspection')"
                         class="dx-check-box-font-fix"></div>
                 </div>
                 <div class="col-md-4">
-                    <div id="riListQuerySkippable" dx-check-box='{value: null, text: vm.vari[0].SKIPPABLE, onValueChanged: checkBoxToggled }' ng-model="vm.domain.queryCheckBoxData.skippable"
+                    <div id="riListQuerySkippable" dx-check-box='{value: null, text: vm.vari[0].SKIPPABLE, onValueChanged: checkBoxToggled }' ng-model="vm.domain.queryCheckBoxData.skippable" ng-focus="vm.helpModalListener(vm.vari[0].SKIPPABLE, 'Skippable')"
                         class="dx-check-box-font-fix"></div>
                 </div>
             </div>

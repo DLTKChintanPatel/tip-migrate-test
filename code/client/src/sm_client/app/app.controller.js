@@ -1,4 +1,4 @@
-// LINT_TAG A0C738854B70178986A5801D5B55ADF8030F7381218A1E9D0362162C4909A8BD
+// LINT_TAG AFB05D14305D77151ABEA04BDF7327CE2388B9AB656E1CBBDC1CA3B084875ACA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -9,6 +9,7 @@ import { openAssetTypeStockRoomSelect } from './components/common/assetTypeStock
 import { popTheMotdPopUp } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.controller';
 import lodash from 'lodash';
 import { gridDoubleClick, gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
+import { getTreeListInstance } from './components/treeList/treeList.controller';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
 var context = {};
 
@@ -633,9 +634,8 @@ class AppController extends ComponentController {
                             window.localStorage.removeItem('loginIdModify');
                             window.localStorage.removeItem('ncNumber');
                             window.localStorage.removeItem('siteCode');
-                            window.localStorage.removeItem('supplierNumber');        
-                            window.localStorage.removeItem('securityGroups');  
-
+                            window.localStorage.removeItem('supplierNumber');
+                            window.localStorage.removeItem('securityGroups');
                         }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
@@ -1375,8 +1375,8 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('loginIdModify');
                     window.localStorage.removeItem('ncNumber');
                     window.localStorage.removeItem('siteCode');
-                    window.localStorage.removeItem('supplierNumber');        
-                    window.localStorage.removeItem('securityGroups');  
+                    window.localStorage.removeItem('supplierNumber');
+                    window.localStorage.removeItem('securityGroups');
                 }
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
@@ -1496,32 +1496,34 @@ class AppController extends ComponentController {
     }
 
     updateSelectedFavoriteMenu() {
-        this.selectedFavoriteMenu = [];
-        this.isSelectFavoriteModalOpen = false;
-        this.setToSelectedFavoriteMenu(this.favorite.acMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.amMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.caMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.chMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.dmMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.gtMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.ipMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.riMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.mdMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.apqMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.ncMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.smMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.snMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.spcMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.tmMenu);
-        // save on server
-        let loginId = this.dataService.getUser().getUserData().loginId;
-        let ldata = angular.toJson(this.favorite);
-        let params = {
-            "loginId": loginId,
-            "lData":   ldata
-        };
-        this.dataService.saveUserFavorites(params).then(result => {
-            console.log("result", result);
+        getTreeListInstance(this.treeViewListGridContainer).saveEditData().then(() => {
+            this.selectedFavoriteMenu = [];
+            this.isSelectFavoriteModalOpen = false;
+            this.setToSelectedFavoriteMenu(this.favorite.acMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.amMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.caMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.chMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.dmMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.gtMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.ipMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.riMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.mdMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.apqMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.ncMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.smMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.snMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.spcMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.tmMenu);
+            // save on server
+            let loginId = this.dataService.getUser().getUserData().loginId;
+            let ldata = angular.toJson(this.favorite);
+            let params = {
+                "loginId": loginId,
+                "lData":   ldata
+            };
+            this.dataService.saveUserFavorites(params).then(result => {
+                console.log("result", result);
+            });
         });
     }
 

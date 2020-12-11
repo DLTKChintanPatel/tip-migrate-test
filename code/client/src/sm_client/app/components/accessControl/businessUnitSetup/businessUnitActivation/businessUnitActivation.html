@@ -98,7 +98,7 @@
                                     <label>{{vm.vari[0].ESCALATION_LEVEL_LIMIT}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="text" validate-number min="0" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.escLevelLimitBlurred()" ng-model="vm.domain.currentBuRecord.escLevelLimit"/>
+                                    <input type="text" validate-number min="0" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.escLevelLimitBlurred()" ng-model="vm.domain.currentBuRecord.escLevelLimit" ng-focus="vm.helpModalListener(vm.vari[0].ESCALATION_LEVEL_LIMIT, 'Escalation_Level_Limit')"/>
                                 </div>
                             </div>
                         </div>
@@ -111,7 +111,7 @@
                                 </div>
                                 <div class="col-md-4 col-sm-6 has-feedback">
                                     <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.escLimitExcContact" ng-blur="vm.dataModified()"/><span ng-click="!vm.screenIsViewOnly && vm.openApprovalGroupFindForm('ESC_LIMIT_EXC_CONTACT')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"  ng-focus="vm.helpModalListener(vm.vari[0].ESCALATION_LIMIT_EXCEEDED_CONTACTS, 'Escalation_Limit_Exceeded_Contacts')"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -425,7 +425,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-2">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateTmPm" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_PERSONNEL_MASTER, 'Activate_Personnel_Master')" >
                                 </div>
                             </div>
                         </div>
@@ -475,7 +475,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-2">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateWoGroupProcessing" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_WORK_ORDER_GROUP_PROCESSING, 'Activate_Work_Order_Group_Processing')">
                                 </div>
                             </div>
                         </div>
@@ -490,7 +490,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-2">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateOpWitness" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_OPERATION_WITNESS, 'Activate_Operation_Witness')">
                                 </div>
                             </div>
                         </div>

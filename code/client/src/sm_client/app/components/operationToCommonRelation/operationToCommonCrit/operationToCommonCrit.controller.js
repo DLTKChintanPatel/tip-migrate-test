@@ -1,4 +1,4 @@
-// LINT_TAG EA339372BBA03B0518A9E4450470A72233E8BDB0B0CAEB408DFAD9321FC447C3
+// LINT_TAG A5DE16888BE14205F469D6ED8B503C50AF7ED13CE87B84F875360B1A95BF38FF
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -153,13 +153,17 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
-                        .appendTo(cellElement)
-                        .dxTextBox({
-                            "value":     options.data.criteriaCode,
-                            "inputAttr": {
-                                'style': "text-transform: uppercase"
-                            },                           
-                        });
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.criteriaCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    self.relationDataEdited = true;
+                                },
+                            });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
@@ -181,17 +185,17 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
-                        .appendTo(cellElement)
-                        .dxTextBox({
-                            "value":     options.data.warehouse,
-                            "inputAttr": {
-                                'style': "text-transform: uppercase"
-                            },
-                            "onValueChanged": (e) => {
-                                options.setValue(e.value ? e.value.toUpperCase() : '');
-                                self.domain.relationDataEdited = true;
-                            }
-                        });
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.warehouse,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                }
+                            });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 

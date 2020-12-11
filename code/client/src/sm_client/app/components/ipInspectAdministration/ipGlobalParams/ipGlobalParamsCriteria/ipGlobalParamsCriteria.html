@@ -54,7 +54,7 @@
                 <div class="col-md-12">
                     <div><label>
                         <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-disabled="!vm.domain.setScreenAccess()" 
-                            ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.autoExpCritInstr"/>
+                            ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.autoExpCritInstr" ng-focus="vm.helpModalListener(vm.vari[0].Auto_Expand_Criteria_Instructions, 'AUTO_EXPAND_CRITERIA_INSTRUCTIONS')"/>
                         {{vm.vari[0].AUTO_EXPAND_CRITERIA_INSTRUCTIONS}}</label>
                     </div>
                 </div>

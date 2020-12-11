@@ -74,7 +74,7 @@
                                 <label style="float:right">{{vm.vari[0].INVOKE_TRACEABILITY_CONTROL_IP}}</label>
                             </div>
                             <div class="col-md-2 col-sm-2 col-xs-2 ">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.ipTypeExt.invokeTraceabilityControlIp" ng-disabled="!vm.domain.setScreenAccess()" ng-options="select.id as select.name for select in vm.messageTypeArray" ng-change="vm.dataChanged()">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.ipTypeExt.invokeTraceabilityControlIp" ng-disabled="!vm.domain.setScreenAccess()" ng-options="select.id as select.name for select in vm.messageTypeArray" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].INVOKE_TRACEABILITY_CONTROL_IP, 'Invoke_Traceability_Control_IP')">
                                 </select>
                             </div>
                         </div>
@@ -94,7 +94,8 @@
                                 <label style="float:right">{{vm.vari[0].VALIDATE_THAT_THE_OPERATION_CODE_STEP_ORDER_ENTERED_DURING_THE_INSPECTION_EXIST_ON_THE_ROUTING}}</label>
                             </div>
                             <div class="col-md-2 col-sm-2 col-xs-2 ">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.rnmbrValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-options="select.id as select.name for select in vm.messageTypeArray" ng-change="vm.dataChanged()">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.rnmbrValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-options="select.id as select.name for select in vm.messageTypeArray" ng-change="vm.dataChanged()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].VALIDATE_THAT_THE_OPERATION_CODE_STEP_ORDER_ENTERED_DURING_THE_INSPECTION_EXISTS_ON_THE_ROUTING, 'Validate_That_The_Operation_Code_Step_Order_Entered_During_The_Inspection_Exists_On_The_Routing')">
                                 </select>
                             </div>
                         </div>
@@ -123,7 +124,7 @@
                                 <label style="float:right">{{vm.vari[0].FILTER_THE_OPERATION_CODE_FIND_FORM_BASED_ON_ROUTING_WHEN_CREATING_AN_INSPECTION}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled=" !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.filterOpcodeFindForm"/>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled=" !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.filterOpcodeFindForm" ng-focus="vm.helpModalListener(vm.vari[0].FILTER_THE_OPERATION_CODE_FIND_FORM_BASED_ON_ROUTING_WHEN_CREATING_AN_INSPECTION, 'Filter_The_Operation_Code_Find_Form_Based_On_Routing_When_Creating_An_Inspection')"/>
                             </div>
                         </div>
                     </div>
@@ -141,7 +142,7 @@
                                 <label style="float:right">{{vm.vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-4 col-sm-4 col-xs-4 ">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.gageValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-options="type.id as type.name for type in vm.validateOptions" ng-change="vm.dataChanged()">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.gageValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-options="type.id as type.name for type in vm.validateOptions" ng-change="vm.dataChanged()"ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number')">
                                 </select>
                             </div>
                         </div>

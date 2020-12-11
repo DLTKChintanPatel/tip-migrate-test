@@ -255,7 +255,7 @@
                         <label for="transactionStatus" style="float:right">{{vm.vari[0].TRANSACTION_STATUS}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select type="text" class="form-control input-sm" id="transactionStatus" ng-options="key as value for (key, value) in vm.transactionStatusMap" ng-model="vm.purchaseData.transactionStatus"></select>
+                        <select type="text" class="form-control input-sm" id="transactionStatus" ng-options="key as value for (key, value) in vm.transactionStatusMap" ng-model="vm.purchaseData.transactionStatus" ng-focus="vm.helpModalListener(vm.vari[0].TRANSACTION_STATUS, 'Transaction_Status')"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
