@@ -336,6 +336,7 @@ export function openReceiverFindForm ( pageScope, pnValue ) {
         modalScope.findForm.partNumber = pnValue;
         modalScope.isPartNumReadOnly = true;
     }
+    modalScope.$scope.$apply();
 }
 
 export default ReceiverFindFormController;
