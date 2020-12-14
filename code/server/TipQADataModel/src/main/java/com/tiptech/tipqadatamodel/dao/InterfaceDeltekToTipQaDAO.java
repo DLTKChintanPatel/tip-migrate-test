@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -116,8 +117,17 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         return sql;
     }
 
-    public void addOrganizationIdFilter(DeltekToQAOptions agentOptions, StringBuilder str) {
-        if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
+    public void addOrganizationIdFilter(DeltekToQAOptions agentOptions, StringBuilder str, AgentInfoDTO agentInfo) {
+        agentOptions.NLCharsForOrgFilter = 1;
+        if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty() && agentOptions.NLCharsForOrgFilter != null && agentOptions.NLCharsForOrgFilter > 0) {
+            InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+            String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
+            if("MSSQL".equals(databaseType)) {
+                str.append(" AND SUBSTRING(ORG_ID IN, 1, "+ agentOptions.NLCharsForOrgFilter +") IN :orgIdFilter ");
+            } else {
+                str.append(" AND SUBSTR(ORG_ID IN, 1, "+ agentOptions.NLCharsForOrgFilter +") IN :orgIdFilter ");
+            }
+        } else if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
             str.append(" AND ORG_ID IN :orgIdFilter ");
         }
     }
@@ -269,7 +279,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 " from ");
         sql.append(viewName);
         sql.append(" where HOST_ORGANIZATION IN (:companyIdFilter) ");
-        addOrganizationIdFilter(agentOptions, sql);
+        addOrganizationIdFilter(agentOptions, sql, agentInfo);
         sql = appendLastRun(sql);
         Session session = null;
         List<Object[]> departmentRecords;
@@ -323,7 +333,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append( " from ");
             sql.append(viewName);
             sql.append(" where HOST_ORGANIZATION IN (:companyIdFilter) ");
-            addOrganizationIdFilter(agentOptions, sql);
+            addOrganizationIdFilter(agentOptions, sql, agentInfo);
             sql.append(" and (EMPL_TIME_STAMP > :lastRan)  ");
 
             session = sessionFactoryDeltek.openSession();
@@ -540,7 +550,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append("AND HOST_ORGANIZATION IN (:orgIds) ");
         }
         sql = appendLastRun(sql);
-        addOrganizationIdFilter(agentOptions, sql);
+        addOrganizationIdFilter(agentOptions, sql, agentInfo);
         addWareHouseFilter(agentOptions, sql);
         Session session = null;
         List<Object[]> hostWorkOrders;
@@ -594,7 +604,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append(" WHERE 1=1 ");
         addHostOrganizationFilter(agentOptions, sql);
         sql = appendLastRun(sql);
-        addOrganizationIdFilter(agentOptions, sql);
+        addOrganizationIdFilter(agentOptions, sql, agentInfo);
         addWareHouseFilter(agentOptions, sql);
         Session session = null;
         List<Object[]> hostWoOperations;
@@ -813,7 +823,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         woPicklistSql = appendLastRun(woPicklistSql);
         addHostOrganizationFilter(agentOptions, woPicklistSql);
         addWareHouseFilter(agentOptions, woPicklistSql);
-        addOrganizationIdFilter(agentOptions, woPicklistSql);
+        addOrganizationIdFilter(agentOptions, woPicklistSql, agentInfo);
         woPicklistSql.append(" ORDER BY WORK_ORDER ");
         List<Object[]> pickListRecords;
         Session session = null;
@@ -1091,7 +1101,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append(viewName);
         sql.append(" where 1=1 ");
         addHostOrganizationFilter(agentOptions, sql);
-        addOrganizationIdFilter(agentOptions, sql);
+        addOrganizationIdFilter(agentOptions, sql, agentInfo);
         sql = appendLastRun(sql);
 
         Session session = null;
@@ -1549,7 +1559,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         sql.append(viewName);
         sql.append(" WHERE 1=1 ");
         addHostOrganizationFilter(agentOptions, sql);
-        addOrganizationIdFilter(agentOptions, sql);
+        addOrganizationIdFilter(agentOptions, sql, agentInfo);
         appendLastRun(sql);
         Session session = null;
         List<Object[]> hostSnAssign;
