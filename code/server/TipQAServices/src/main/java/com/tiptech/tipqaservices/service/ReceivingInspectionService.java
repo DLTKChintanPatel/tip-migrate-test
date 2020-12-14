@@ -5635,7 +5635,7 @@ public class ReceivingInspectionService {
         }
 
         List<InterfaceProfileToBuDTO> webInterfaceProfiles = interfaceDAO.getInterfaceProfilesForList(MRP_TYPE.getAllMRPTypes());
-        if (isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, gBusinessUnit)) {
+        if (MRP_TYPE.DELTEK.getValue().equals(req.getRiRecord().getHostMrpType())) {
             saveGHostTransDeltek(req.getRiRecord(), req.getTransactList(), existRecord);
         } else {
             saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord);
@@ -5967,7 +5967,7 @@ public class ReceivingInspectionService {
             receivingDAO.saveRiRecord(session, riRecord);
             GBusinessUnit bu = businessUnitDao.getGBusinessUnit(riRecord.getBusinessUnit());
             List<InterfaceProfileToBuDTO> webInterfaceProfiles = interfaceDAO.getInterfaceProfilesForList(MRP_TYPE.getAllMRPTypes());
-            if (isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu)) {
+            if (MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType())) {
                 saveGHostTransDeltek(riRecord, riTransactList, origRiRecord);
             } else {
                 saveGHostTrans(riRecord, riTransactList, new ArrayList<>(), origRiRecord);
@@ -6658,7 +6658,7 @@ public class ReceivingInspectionService {
             gHostTrans.setDateCompleted( null );
         }
 
-        if (isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu)) {
+        if (MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType())) {
             List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, riRecord.getWarehouse(), null, null, null, null);
             if (warehouses.size() == 1) {
                 GWarehouse warehouse = warehouses.get(0);
@@ -6698,7 +6698,7 @@ public class ReceivingInspectionService {
         }
 
         GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
-        boolean isDeltekInterface = isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu);
+        boolean isDeltekInterface = MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType());
         if(transactList != null) {
             RiTransactDAO.sortRiTransactForDeltek(transactList); // till now there is no way to relate GhostTransDisp with RiTransact later, Only probable way is to depend on order
         }
@@ -6817,7 +6817,7 @@ public class ReceivingInspectionService {
         List<Long> riTransToUpdate = new ArrayList<>();
         //Non-serialized
         if(transactList == null || transactList.isEmpty()) {
-            if("F".equals(bu.getSendOnlyCompletedReceiver()) && !isInterfaceBeingUsed(MRP_TYPE.TIPQA, webInterfaceProfiles, bu)) {
+            if("F".equals(bu.getSendOnlyCompletedReceiver()) && !MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
                 //send the difference only
                 if(!isNull(oldRecord.getQtyAccepted())) {
                     riRecordQtyAccepted = riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted());
@@ -6938,7 +6938,7 @@ public class ReceivingInspectionService {
             }
         } else {
             //Handle LOT, SERIAL, etc... 
-            if("T".equals(bu.getSendOnlyCompletedReceiver()) || isInterfaceBeingUsed(MRP_TYPE.TIPQA, webInterfaceProfiles, bu)) {
+            if("T".equals(bu.getSendOnlyCompletedReceiver()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
                 // 1 record in G_HOST_TRAN for each RI_TRANSACT
                 for (RiTransact riTransact : transactList) {
                     BigDecimal qtySn = !isNull(riTransact.getQtySn()) ? riTransact.getQtySn() : BigDecimal.ZERO;
@@ -7040,18 +7040,18 @@ public class ReceivingInspectionService {
         }
 
         //If we are not inserting record in G_HOST_TRANS then do not need to insert in G_HOST_TRANS_DISP (SendOnlyCompletedReceiver is only applicable for oracle)
-        if (isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu) && !"C".equals(riRecord.getInspStatus()) && ("T".equals(bu.getSendOnlyCompletedReceiver()) || isInterfaceBeingUsed(MRP_TYPE.TIPQA, webInterfaceProfiles, bu))) {
+        if (MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType()) && !"C".equals(riRecord.getInspStatus()) && ("T".equals(bu.getSendOnlyCompletedReceiver()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType()))) {
             return;
         }
 
         GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
-        boolean isDeltekInterface = isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu);
+        boolean isDeltekInterface = MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType());
 
         //removed this unnecessary condition-
         //if(!(isDeltekInterface &&
         //       "Receipt".equals(bu.getSerialLotAssignmentAt()))) {
 
-            boolean isOracleInterface = isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu);
+            boolean isOracleInterface = MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType());
             for (RiTransact riTransact : transactList) {
                 if(!riTransToUpdate.contains(riTransact.getRiTransactPk())) {
                     continue;
@@ -7216,7 +7216,7 @@ public class ReceivingInspectionService {
             }
         }
         //
-        if (isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu)) {
+        if (MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType())) {
             if (warehouse != null) {
                 String costpointQcInspectId = "";
                 if (!isNullorEmpty(warehouse.getCostpointPrepend())) {
@@ -7295,7 +7295,7 @@ public class ReceivingInspectionService {
             logger.log( Level.DEBUG, "save gHostTrans data" );
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
         */} else {
-            if(!"C".equals(riRecord.getInspStatus()) && ("T".equals(bu.getSendOnlyCompletedReceiver()) || isInterfaceBeingUsed(MRP_TYPE.TIPQA, webInterfaceProfiles, bu))) {
+            if(!"C".equals(riRecord.getInspStatus()) && ("T".equals(bu.getSendOnlyCompletedReceiver()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType()))) {
                 return;
             } else {
                 logger.log(Level.DEBUG, "save gHostTrans data");
