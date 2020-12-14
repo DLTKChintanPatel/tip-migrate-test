@@ -1,4 +1,4 @@
-// LINT_TAG 898705469E5CD6B54DC35420550F2760F2FB5EB8A1BB64F9332A4FB232CCFD05
+// LINT_TAG A3D40FDBB7341740183A9AAE7FB37FE049AD9E0A3603679982129A2531C28D06
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -214,8 +214,13 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
-                                "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                // "onValueChanged": (e) => {
+                                //     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                //     self.relationDataEdited = true;
+                                // }
+                                "onFocusOut": (e) => {
+                                    let value = e.component.option('value').toUpperCase();
+                                    options.data.operationCode = value;
                                     self.relationDataEdited = true;
                                 }
                             });
@@ -242,9 +247,17 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":          options.data.warehouse,
+                                "value":     options.data.warehouse,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                },
+                                "onFocusOut": (e) => {
+                                    let value = e.component.option('value').toUpperCase();
+                                    options.data.warehouse = value;
                                     self.relationDataEdited = true;
                                 }
                             });
@@ -295,6 +308,10 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             } else if (!this.relationNewRecord && e.column.dataField == 'critCode') {
                 e.cancel = true;
             } else {
+                e.cancel = true;
+            }
+            if (e.column.dataField == 'revisedBy' || e.column.dataField == 'dateRevised' || e.column.dataField == 'originatingBusinessUnit' || e.column.dataField == 'businessUnit'
+            || e.column.dataField == 'description') {
                 e.cancel = true;
             }
         };

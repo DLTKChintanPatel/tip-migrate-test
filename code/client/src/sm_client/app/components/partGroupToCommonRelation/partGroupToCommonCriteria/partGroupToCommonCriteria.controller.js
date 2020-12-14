@@ -1,4 +1,4 @@
-// LINT_TAG C87F1ABA8A0E05871F24CC7D1B0472C2C1EDEF1DA1152F15C3CCDEF2AE53B414
+// LINT_TAG 68D3A3F12687603141B8CF52E1F03C65C3F5ED5848D1CA046A8884C13F121A70
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -209,8 +209,13 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
-                                "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                // "onValueChanged": (e) => {
+                                //     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                //     self.relationDataEdited = true;
+                                // }
+                                "onFocusOut": (e) => {
+                                    let value = e.component.option('value').toUpperCase();
+                                    options.data.operationCode = value;
                                     self.relationDataEdited = true;
                                 }
                             });
@@ -243,6 +248,11 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                },
+                                "onFocusOut": (e) => {
+                                    let value = e.component.option('value').toUpperCase();
+                                    options.data.warehouse = value;
                                     self.relationDataEdited = true;
                                 }
                             });
@@ -295,6 +305,10 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             } else if (!this.relationNewRecord && e.column.dataField == 'criteriaCode') {
                 e.cancel = true;
             } else {
+                e.cancel = true;
+            }
+            if (e.column.dataField == 'revisedBy' || e.column.dataField == 'dateRevised' || e.column.dataField == 'originatingBusinessUnit' ||
+            e.column.dataField == 'businessUnit' || e.column.dataField == 'description') {
                 e.cancel = true;
             }
         };

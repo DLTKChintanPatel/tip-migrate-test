@@ -1,4 +1,4 @@
-// LINT_TAG A5DE16888BE14205F469D6ED8B503C50AF7ED13CE87B84F875360B1A95BF38FF
+// LINT_TAG 61BAC0B3D5D06AD64464C6D7549A526CCE763BCF6096015E3683FFE0681BE660
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -194,6 +194,11 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.relationDataEdited = true;
+                                },
+                                "onFocusOut": (e) => {
+                                    let value = e.component.option('value').toUpperCase();
+                                    options.data.warehouse = value;
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
@@ -217,6 +222,10 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                 this.oldData = angular.copy(this.currentSelectedRecord);
                 this.changeSelectedRow();
                 row.cancel = false;
+            }
+            if (row.column.dataField == 'revisedBy' || row.column.dataField == 'dateRevised' || row.column.dataField == 'originatingBusinessUnit' ||
+            row.column.dataField == 'businessUnit' || row.column.dataField == 'description') {
+                row.cancel = true;
             }
         };
         return gridConfig;
@@ -257,7 +266,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
             this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
             // this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
             this.locationGridKey.businessUnit = this.userData.businessUnit;
-            this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
+            this.locationGridKey.originatingBusinessUnit = selectedCriterias[0].businessUnit;
             this.locationGridKey.rStatus = 'A';
             this.locationGridKey.operationCode = this.domain.currentSelectedOperationRecord.operationCode;
             this.relationNewRecord = true;
@@ -267,13 +276,13 @@ class OperationToCommonCritController extends OperationToCommonRelation {
             const maxCritCodeOrder = this.getMaxCritCodeOrder();
             for (let i = 0;i < selectedCriterias.length ; i++) {
                 let criteriaObj = {
-                    "criteriaCode":     selectedCriterias[i].critCode,
-                    "critDesc":         selectedCriterias[i].critDesc,
-                    "critCodeOrder":    maxCritCodeOrder + 1 + i,
-                    "origBusinessUnit": selectedCriterias[i].businessUnit,
-                    "businessUnit":     this.userData.businessUnit,
-                    "loginId":          this.userData.loginId,
-                    "operationCode":    this.domain.currentSelectedOperationRecord.operationCode
+                    "criteriaCode":            selectedCriterias[i].critCode,
+                    "critDesc":                selectedCriterias[i].critDesc,
+                    "critCodeOrder":           maxCritCodeOrder + 1 + i,
+                    "originatingBusinessUnit": selectedCriterias[i].businessUnit,
+                    "businessUnit":            this.userData.businessUnit,
+                    "loginId":                 this.userData.loginId,
+                    "operationCode":           this.domain.currentSelectedOperationRecord.operationCode
                 };
                 newCriterias.push(criteriaObj);
             }

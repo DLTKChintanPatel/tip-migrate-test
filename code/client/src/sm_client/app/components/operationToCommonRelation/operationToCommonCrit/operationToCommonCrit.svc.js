@@ -1,4 +1,4 @@
-// LINT_TAG 8A1D743ED667D0B4A131465D47D0EA3D3A308AD8CFC53E902256FBC93F2AB2BD
+// LINT_TAG A281A746137DBDFCC4D21008DBCB7D494E40CC28887786EE5F4F176BAF470528
 'use strict';
 import $log from 'hlog';
 
@@ -16,10 +16,10 @@ class OperationToCommonCritService {
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null
             },
             {
-                "alignment":    'center',
-                "dataField":    'critDesc',
-                "caption":      lang.DESCRIPTION,
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'critDesc',
+                "caption":   lang.DESCRIPTION,
+                "cssClass":  'readonly'
             },
             {
                 "alignment":    'center',
@@ -30,36 +30,36 @@ class OperationToCommonCritService {
                 "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'warehouse',
+                "alignment":    'center',
+                "dataField":    'warehouse',
                 "allowEditing": true,
-                "caption":   lang.WAREHOUSE
+                "caption":      lang.WAREHOUSE
             },
             {
-                "alignment":    'center',
-                "dataField":    'revisedBy',
-                "caption":      lang.REVISED_BY,
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateRevised',
-                "caption":      lang.DATE_REVISED,
-                "dataType":     'date',
-                "format":       'M/d/yyyy',
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang.DATE_REVISED,
+                "dataType":  'date',
+                "format":    'M/d/yyyy',
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'originatingBusinessUnit',
+                "caption":   lang.ORIGINATING_BUSINESS_UNIT,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
+                "cssClass":  'readonly'
             }
         ];
         return columns;
