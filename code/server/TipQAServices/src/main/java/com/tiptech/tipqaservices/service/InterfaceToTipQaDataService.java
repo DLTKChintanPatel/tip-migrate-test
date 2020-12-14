@@ -1,4 +1,4 @@
-// LINT_TAG 75C075351599308A75DA458C964A98D8E3C749E443E3EDC0FDBE4D41A1CF3BFF
+// LINT_TAG 5A38602058DF3731FDBF5C0D5A7A9B2008907C440031357B3ECD998C4E0DBACF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -282,6 +282,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -2797,13 +2798,6 @@ public class InterfaceToTipQaDataService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     agentRecordProcessCount + " Records have been processed by the Work Orders Agent", logs);
 
-            // WO Pick List
-            boolean shouldProcessPickList = shouldRunPickList(agentInfo, oracleAgentOptions, deltekToQAOptions,
-                    hostToQaOptions);
-            if (shouldProcessPickList) {
-                response = processSubAgentWOPickList(businessUnitObject, agentInfo, logId, logs);
-            }
-
             // WO Customer
             boolean shouldProcessWoCustomer = shouldRunWoCustomer(agentInfo, oracleAgentOptions);
             if (shouldProcessWoCustomer) {
@@ -2843,6 +2837,13 @@ public class InterfaceToTipQaDataService {
                     EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true))) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "0 Records have been processed by the Work Order SN Agent");
+            }
+
+            // WO Pick List
+            boolean shouldProcessPickList = shouldRunPickList(agentInfo, oracleAgentOptions, deltekToQAOptions,
+                    hostToQaOptions);
+            if (shouldProcessPickList) {
+                response = processSubAgentWOPickList(businessUnitObject, agentInfo, logId, logs);
             }
 
         } catch (Exception e) {
@@ -6567,7 +6568,7 @@ public class InterfaceToTipQaDataService {
                         riRecord.setDateCompleted(dateUtils.getDateTime());
                     }
                 }
-                riRecord.setInspOrigin(stgReceiver.getInspOrigin() == null ? "R" : stgReceiver.getInspOrigin());
+                riRecord.setInspOrigin(StringHelper.isNullorEmpty(stgReceiver.getInspOrigin()) ? "R" : stgReceiver.getInspOrigin());
                 riRecord.setInspRequired(stgReceiver.getInspRequired());
                 riRecord.setWdsProject(stgReceiver.getProject());
                 if (newRecord && riRecord.getInspPriority() == null) {
