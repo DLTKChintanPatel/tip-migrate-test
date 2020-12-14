@@ -1,4 +1,4 @@
-// LINT_TAG A3D40FDBB7341740183A9AAE7FB37FE049AD9E0A3603679982129A2531C28D06
+// LINT_TAG 626B950BC58384048DC508A344ECE9CD4DFDE316B9A7A3CA3A1DFAEC2B0A7105
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -310,8 +310,11 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             } else {
                 e.cancel = true;
             }
-            if (e.column.dataField == 'revisedBy' || e.column.dataField == 'dateRevised' || e.column.dataField == 'originatingBusinessUnit' || e.column.dataField == 'businessUnit'
-            || e.column.dataField == 'description') {
+            if (e.column && e.column.dataField && (e.column.dataField == 'revisedBy' || e.column.dataField == 'dateRevised' || e.column.dataField == 'originatingBusinessUnit' || e.column.dataField == 'businessUnit'
+            || e.column.dataField == 'description')) {
+                e.cancel = true;
+            }
+            if (e.column && e.column.dataField && e.column.dataField == 'critCode' && this.relationNewRecord != true) {
                 e.cancel = true;
             }
         };

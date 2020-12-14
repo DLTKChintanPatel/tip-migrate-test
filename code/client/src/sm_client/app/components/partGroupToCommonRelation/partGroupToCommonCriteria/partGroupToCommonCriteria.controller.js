@@ -1,4 +1,4 @@
-// LINT_TAG 68D3A3F12687603141B8CF52E1F03C65C3F5ED5848D1CA046A8884C13F121A70
+// LINT_TAG 5604F17BC0CF06DE9E91ADDE0F2E9CB4FBC01C690DE91FA6A614DB93BAEF8522
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -307,8 +307,11 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             } else {
                 e.cancel = true;
             }
-            if (e.column.dataField == 'revisedBy' || e.column.dataField == 'dateRevised' || e.column.dataField == 'originatingBusinessUnit' ||
-            e.column.dataField == 'businessUnit' || e.column.dataField == 'description') {
+            if (e.column && e.column.dataField && (e.column.dataField == 'revisedBy' || e.column.dataField == 'dateRevised' || e.column.dataField == 'originatingBusinessUnit' ||
+            e.column.dataField == 'businessUnit' || e.column.dataField == 'description')) {
+                e.cancel = true;
+            }
+            if (e.column && e.column.dataField && e.column.dataField == 'criteriaCode' && this.relationNewRecord != true) {
                 e.cancel = true;
             }
         };
