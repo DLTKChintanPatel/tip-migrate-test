@@ -1,4 +1,4 @@
-// LINT_TAG 4FE213A0BF981BD0AE7BE4A4569045416AA98C57E760258322B01385F7D22301
+// LINT_TAG 45BCCDF400B5BC96C563F89F9BAA8CC807EC04C0FFDA5D5AA4040EE24EAC9CB2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6294,6 +6294,14 @@ public class InspectionService {
         IpSkipLot ipSkipLotRecord = ipSkipLotDAO.getIpSkipLotRecord(request.getPartGroup(),
                 request.getPartNumber(), request.getOperationCode(), request.getPartRevision(),
                 "A", request.getBusinessUnit(), true);
+        if (isNull(ipSkipLotRecord) && isNullorEmpty(request.getPartGroup())) {
+            GItemMaster itemMaster = itemDAO.getItemMaster(request.getPartNumber(), request.getBusinessUnit());
+            if (!isNullorEmpty(itemMaster.getPartGroup())) {
+                ipSkipLotRecord = ipSkipLotDAO.getIpSkipLotRecord(itemMaster.getPartGroup(),
+                        null, null, null, "A",
+                        request.getBusinessUnit(), true);
+            }
+        }
         if (isNull(ipSkipLotRecord)) {
             return response;
         } else {
