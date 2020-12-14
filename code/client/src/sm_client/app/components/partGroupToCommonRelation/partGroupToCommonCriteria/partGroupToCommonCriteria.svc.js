@@ -1,4 +1,4 @@
-// LINT_TAG 2EAE25EB2F806F1D1503E5B131576E4BDF20868728454037BB7CF8CFEDC7D7D3
+// LINT_TAG F9F8813B008ECB886DE640AE02FD5CEF7C440ED58F605C195C8C33F5ED1C378C
 'use strict';
 import $log from 'hlog';
 
@@ -30,10 +30,10 @@ class PartGroupToCommonCriteriaService {
     getCriteriaGridColumns ( lang ) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'criteriaCode',
-                "allowEditing": false,
-                "caption":      lang.COMMON_CRITERIA_CODE,
+                "alignment": 'center',
+                "dataField": 'criteriaCode',
+                // "allowEditing": false,
+                "caption":   lang.COMMON_CRITERIA_CODE,
                 // "cellTemplate": (container, options) => {
                 //     container.addClass('uppercase');
                 //     container[0].innerText = options.data.criteriaCode ? options.data.criteriaCode.toUpperCase() : options.data.criteriaCode;
