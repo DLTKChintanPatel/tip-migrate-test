@@ -1,4 +1,4 @@
-// LINT_TAG 3DAE28AD6DCF774BDA9BDF3ECCFA41CFE202AD4160E33E74363CBD5F3192DA2F
+// LINT_TAG A88123B89C0B8BFFA415D9F2BF5757F0712E8956E97FB10C841628C5353228AD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5139,6 +5139,8 @@ class IpInspectController extends ComponentController {
             } else {
                 if (data.ipSkipLotRecord) {
                     this.ipSkipLotRecord = data.ipSkipLotRecord;
+                    this.ipSkipLotRecord.lastSkipDate = this.frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastSkipDate);
+                    this.ipSkipLotRecord.lastInspection = this.frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastInspection);
                     angular.element('#ipSkipLotModal').modal('show');
                 } else {
                     this.domain.isSkipDone = true;
