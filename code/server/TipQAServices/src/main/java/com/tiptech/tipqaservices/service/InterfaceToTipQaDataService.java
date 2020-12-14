@@ -282,6 +282,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -6567,7 +6568,7 @@ public class InterfaceToTipQaDataService {
                         riRecord.setDateCompleted(dateUtils.getDateTime());
                     }
                 }
-                riRecord.setInspOrigin(stgReceiver.getInspOrigin() == null ? "R" : stgReceiver.getInspOrigin());
+                riRecord.setInspOrigin(StringHelper.isNullorEmpty(stgReceiver.getInspOrigin()) ? "R" : stgReceiver.getInspOrigin());
                 riRecord.setInspRequired(stgReceiver.getInspRequired());
                 riRecord.setWdsProject(stgReceiver.getProject());
                 if (newRecord && riRecord.getInspPriority() == null) {

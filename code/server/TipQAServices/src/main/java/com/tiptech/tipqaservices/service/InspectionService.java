@@ -1,4 +1,4 @@
-// LINT_TAG 436C66B6E3450DE6FC4D8BC61AD1F1DD3F7333F096E19156C6B11B9F8998DDE4
+// LINT_TAG 4FE213A0BF981BD0AE7BE4A4569045416AA98C57E760258322B01385F7D22301
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6235,7 +6235,7 @@ public class InspectionService {
         IpSetup ipSetup = ipSetupDAO.getIpSetup(request.getBusinessUnit());
         GBusinessUnit bu = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
 
-        boolean controlSampleFaSkipInMbuParam = (bu != null && !"T".equals(bu.getBuIsMasterBu()) && !isNullorEmpty(bu.getParentBu()) && "T".equals(bu.getControlInspectionsAtMbu()));
+        boolean controlSampleFaSkipInMbuParam = (bu != null && "T".equals(bu.getBuIsMasterBu()) && "T".equals(bu.getControlInspectionsAtMbu()));
 
         if (controlSampleFaSkipInMbuParam) {
             List<String> businessUnitList = new ArrayList<>();
@@ -6258,11 +6258,12 @@ public class InspectionService {
             }
         }
 
-        IpSkipLot existingRecord = ipSkipLotDAO.getIpSkipLotRecord(ipSkipLotRecord.getPartGroup(),
-                ipSkipLotRecord.getPartNumber(), !controlSampleFaSkipInMbuParam ? null : ipSkipLotRecord.getOperationCode(), (!controlSampleFaSkipInMbuParam || "T".equals(ipSetup.getIgnorePartRev())) ? null : ipSkipLotRecord.getPartRevision(),
-                "A", request.getBusinessUnit(), false);
+        IpSkipLot existingRecord = null;
 
         if (request.isNewRecord()) {
+            existingRecord = ipSkipLotDAO.getIpSkipLotRecord(ipSkipLotRecord.getPartGroup(),
+                    ipSkipLotRecord.getPartNumber(), !controlSampleFaSkipInMbuParam ? null : ipSkipLotRecord.getOperationCode(), (!controlSampleFaSkipInMbuParam || "T".equals(ipSetup.getIgnorePartRev())) ? null : ipSkipLotRecord.getPartRevision(),
+                    "A", request.getBusinessUnit(), false);
             if (!isNull(existingRecord)) {
                 if (!isNullorEmpty(existingRecord.getPartGroup())) {
                     response.setMessage("DUPLICATE_PART_GROUP");
@@ -6273,6 +6274,9 @@ public class InspectionService {
             }
             ipSkipLotRecord.setRevision(1);
         } else {
+            existingRecord = ipSkipLotDAO.getIpSkipLotRecord(ipSkipLotRecord.getPartGroup(),
+                    ipSkipLotRecord.getPartNumber(), ipSkipLotRecord.getOperationCode(), ipSkipLotRecord.getPartRevision(),
+                    "A", request.getBusinessUnit(), false);
             if (isNull(existingRecord)) {
                 response.setMessage("IP_SKIP_LOT_NOT_FOUND");
                 return response;

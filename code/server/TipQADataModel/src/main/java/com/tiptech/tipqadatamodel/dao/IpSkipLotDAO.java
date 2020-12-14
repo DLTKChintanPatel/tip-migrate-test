@@ -1,4 +1,4 @@
-// LINT_TAG F0CFC3964B4E6DD5289BCFD82B92A87C796390748D8A4EADE4A1A1E4887377D3
+// LINT_TAG C8438EEE3439E740D592F8F435FC1A51E52B163BCF2074C58DCA35FDE5DEAF91
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpSkipLot;
@@ -76,7 +76,6 @@ public class IpSkipLotDAO extends BaseDAO{
 
     public IpSkipLot getIpSkipLotRecord(String partGroup, String partNumber, String operationCode, String partRevision,
                                         String rStatus, String businessUnit, boolean isForSkipping) {
-        Session session = sessionFactory.getCurrentSession();
         List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
         conditions.add(new BaseDAO.QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "rStatus", rStatus));
@@ -93,7 +92,13 @@ public class IpSkipLotDAO extends BaseDAO{
                 conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "partRevision", partRevision));
             }
         }
-        return querySingle(session, IpSkipLot.class, conditions);
+        List<IpSkipLot> response = queryList(IpSkipLot.class, conditions);
+        IpSkipLot skipLotRecord = null;
+        if (response != null && !response.isEmpty()) {
+            skipLotRecord = response.get(0);
+        }
+
+        return skipLotRecord;
     }
 
     public List<IpSkipLotAudit> getIpSkipLotAuditTrailList(IpSkipLotAuditTrailRequestDTO request, List<String> businessUnits) {
