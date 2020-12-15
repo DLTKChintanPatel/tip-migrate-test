@@ -1,4 +1,4 @@
-// LINT_TAG 5AA3453C9FC0AC8212A3F323A1A25F29906131C214626A40D1472CD7C722F320
+// LINT_TAG 50C4D48C8A00E82FD3ADD032B722867BD0B92F231415777A086230ECC4BD5433
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2034,7 +2034,7 @@ public class CorrectiveActionService extends BaseDAO {
                     if(ccLoginId == null) {
                         ccLoginId = "";
                     }
-                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getWcaAssignmnt(),"CA", req.getBusinessUnit()), true);
+                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getWcaAssignmnt(),"CA", req.getBusinessUnit()), false);
                     //added in for incorrect setup
                     if(!isNullorEmpty(apprGrpResponse.getMessage())){
                         response.setMessage(apprGrpResponse.getMessage());
@@ -2079,7 +2079,7 @@ public class CorrectiveActionService extends BaseDAO {
                     for (int i = 0; i < approvalGroups.size(); i++) {
                         //Reassign to fist approval group in list
                         if (i == 0 && "F".equals(caTypeObj.getAutoAssignAuthorWa())) {
-                            ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(approvalGroups.get(i).getGroupId(),"CA", req.getBusinessUnit()), false);
+                            ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(approvalGroups.get(i).getGroupId(),"CA", req.getBusinessUnit()), true);
                             //added in for incorrect setup
                             if(!isNullorEmpty(apprGrpResponse.getMessage())){
                                 response.setMessage(apprGrpResponse.getMessage());
@@ -2171,7 +2171,7 @@ public class CorrectiveActionService extends BaseDAO {
                 if ("T".equals(caTypeObj.getAutoAssignAuthorWfl())) {
                     assignedTo = correctObj.getCaInspector();
                 } else if (!isNullorEmpty(caTypeObj.getFlwAssignmnt())) {
-                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getFlwAssignmnt(),"CA", req.getBusinessUnit()), true);
+                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getFlwAssignmnt(),"CA", req.getBusinessUnit()), false);
                     ccLoginId = caTypeObj.getFlwAssignmntCc();
                     if(ccLoginId == null) {
                         ccLoginId = "";
@@ -2209,7 +2209,7 @@ public class CorrectiveActionService extends BaseDAO {
                 if ("T".equals(caTypeObj.getAutoAssignAuthorWcl())) {
                     assignedToWcl = correctObj.getCaInspector();
                 } else if (!isNullorEmpty(caTypeObj.getWaitClsAssignmnt())) {
-                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getWaitClsAssignmnt(),"CA", req.getBusinessUnit()), true);
+                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getWaitClsAssignmnt(),"CA", req.getBusinessUnit()), false);
                     ccLoginId = caTypeObj.getWaitClsAssignmntCc();
                     if(ccLoginId == null) {
                         ccLoginId = "";
@@ -2365,7 +2365,7 @@ public class CorrectiveActionService extends BaseDAO {
         //get first record that you are not completing to assign to || get same record if rejecting
         for (CaAppr apprList : approvalGroups) {
             if (apprList.getDatetimeAppr() == null && (!apprList.getPresp().equals(request.getGroupId()) || ("REJ").equals(request.getApprovalStatus()))) {
-                ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprList.getPresp(),"CA", correctObj.getBusinessUnit()), false);
+                ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprList.getPresp(),"CA", correctObj.getBusinessUnit()), true);
                 //added in for incorrect setup
                 if(!isNullorEmpty(apprGrpResponse.getMessage())){
                     response.setMessage(apprGrpResponse.getMessage());

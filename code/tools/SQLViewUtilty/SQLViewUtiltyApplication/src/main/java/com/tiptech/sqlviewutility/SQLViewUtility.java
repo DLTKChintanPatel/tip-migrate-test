@@ -1,19 +1,9 @@
 package com.tiptech.sqlviewutility;
 
-import com.tiptech.sqlviewutility.controllers.MainWindowController;
-import javafx.application.Application;
-import javafx.stage.Stage;
+import com.tiptech.sqlviewutility.controllers.StartController;
 
-public class SQLViewUtility extends Application {
-    @Override
-    public void start(Stage stage) throws Exception {
-        (new MainWindowController()).start(stage);
-    }
-
-    /**
-     * @param args the command line arguments
-     */
+public class SQLViewUtility {
     public static void main(String[] args) {
-        launch(args);
+        StartController.main(args);
     }
 }

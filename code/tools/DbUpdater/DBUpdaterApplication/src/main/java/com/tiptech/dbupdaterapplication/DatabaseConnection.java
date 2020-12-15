@@ -281,6 +281,14 @@ public class DatabaseConnection {
         prop.setProperty("hibernate.connection.username", userName);
         prop.setProperty("hibernate.connection.password", password);
 
+        if(Settings.enableHikari){
+            prop.setProperty("hibernate.connection.provider_class", "org.hibernate.hikaricp.internal.HikariCPConnectionProvider");
+            prop.setProperty("hibernate.hikari.connectionTimeout", Settings.hibernateHikariConnectionTimeout);
+            prop.setProperty("hibernate.hikari.minimumIdle", Settings.hibernateHikariMinimumIdle);
+            prop.setProperty("hibernate.hikari.maximumPoolSize", Settings.hibernateHikariMaximumPoolSize);
+            prop.setProperty("hibernate.hikari.idleTimeout", Settings.hibernateHikariIdleTimeout);
+        }
+
         SessionFactory sessionFactoryHost = new Configuration().configure("hibernate.cfg.xml")
                 .addPackage("com.tiptech.dbupdaterapplication")
                 .addProperties(prop)

@@ -1,4 +1,4 @@
-// LINT_TAG CB1FF1C2B64B879C491996A38794AB0C1AA453C7D0A19D8DFAE2DD297E7D3914
+// LINT_TAG 52BDF61703F1DC0B1ED4965951CA1BFE6B35235B7FDBA05CF7D329D0F447A62
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -799,7 +799,11 @@ public class ManufacturingPlanService {
         while (iter.hasNext()) {
             GRouteOperationSteps addstep = (GRouteOperationSteps) iter.next();
             GOperation addOperationRecord = operationDAO.getOperation(addstep.getOperationCode(), addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList);
-            if ( addOperationRecord == null || "T".equals(addOperationRecord.getCommonOperation())) {
+//            if ( addOperationRecord == null || "T".equals(addOperationRecord.getCommonOperation())) {
+//                iter.remove();
+//            }
+            //twj - 2251 -jmw copy and step regardless of the operation Method
+            if ( addOperationRecord == null) {
                 iter.remove();
             }
         }

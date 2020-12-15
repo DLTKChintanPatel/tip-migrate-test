@@ -59,4 +59,16 @@ public class Settings {
         absolutePath = absolutePath.replaceAll("%20"," ");
         return absolutePath;
     }
+
+    //Hibernate hikariCP connection pool settings.
+    public static boolean enableHikari = true;
+
+    // Maximum waiting time for a connection from the pool
+    public static String hibernateHikariConnectionTimeout = "20000";
+    //Minimum number of ideal connections in the pool
+    public static String hibernateHikariMinimumIdle = "10";
+    //Maximum number of actual connection in the pool
+    public static String hibernateHikariMaximumPoolSize = "250";
+    //Maximum time that a connection is allowed to sit ideal in the pool
+    public static String hibernateHikariIdleTimeout = "300000";
 }

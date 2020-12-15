@@ -1,4 +1,4 @@
-// LINT_TAG CD8F7C6A62FA779BB5E20D63FE7EAC1B316FAF6DEECF15674F45D165128E2804
+// LINT_TAG 216966516B478BADE30384ADBC6466554C7AF16239A9BF0C7F1C455116E1904C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,15 @@ public class OperationToCommonCriteriaRequestDTO {
     private String loginId;
     private boolean rStatus; //nullable
     private boolean isNew; //nullable
+    private String originatingBusinessUnit;
+
+    public String getOriginatingBusinessUnit() {
+        return originatingBusinessUnit;
+    }
+
+    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
+        this.originatingBusinessUnit = originatingBusinessUnit;
+    }
 
     public String getOperationCode() {
         return operationCode;

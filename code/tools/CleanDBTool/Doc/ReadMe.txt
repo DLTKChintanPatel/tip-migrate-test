@@ -31,3 +31,7 @@ Run
 21. Build project
 22. Right click cleanDBTool Class from the project tree and select Run cleanDBTool.main() (needed first time to create configuration)
 23. Next time, clicking the run button will work.
+
+Troubleshoot
+24. If your CleanDBTool will not open by double click in Linux server, please right click and go Properties > Permission tab and then checked the option Allow executing file as program
+
