@@ -1,4 +1,4 @@
-// LINT_TAG C8438EEE3439E740D592F8F435FC1A51E52B163BCF2074C58DCA35FDE5DEAF91
+// LINT_TAG 60B00A0D56AD71BFAF4709D31D0B8335AE10D3D8D9901854B752805C732E4EC4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpSkipLot;
@@ -106,5 +106,13 @@ public class IpSkipLotDAO extends BaseDAO{
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "ipSkipLotPk", request.getIpSkipLotPk()));
         return queryList(IpSkipLotAudit.class, conditions);
+    }
+
+    public List<IpSkipLot> getIpSkipLotListByPartNumber(String partNumber, String rStatus, String businessUnit) {
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "rStatus", rStatus));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "partNumber", partNumber));
+        return queryList(IpSkipLot.class, conditions);
     }
 }

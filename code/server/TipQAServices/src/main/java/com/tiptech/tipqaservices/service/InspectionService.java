@@ -1,4 +1,4 @@
-// LINT_TAG 45BCCDF400B5BC96C563F89F9BAA8CC807EC04C0FFDA5D5AA4040EE24EAC9CB2
+// LINT_TAG 4FB07603A7EDEED89665C42FB4DA95AB3C51B44DF7810D734B5E05616E323DC1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6291,9 +6291,39 @@ public class InspectionService {
 
     public IpSkipLotSaveUpdateRequestResponseDTO ipCheckSkipLotRecord(IpCheckSkipLotRecordRequestDTO request) {
         IpSkipLotSaveUpdateRequestResponseDTO response = new IpSkipLotSaveUpdateRequestResponseDTO();
-        IpSkipLot ipSkipLotRecord = ipSkipLotDAO.getIpSkipLotRecord(request.getPartGroup(),
-                request.getPartNumber(), request.getOperationCode(), request.getPartRevision(),
-                "A", request.getBusinessUnit(), true);
+        IpSkipLot ipSkipLotRecord = null;
+        List<IpSkipLot> ipSkipLotList = new ArrayList<>();
+        if (!isNullorEmpty(request.getPartNumber())) {
+            ipSkipLotList = ipSkipLotDAO.getIpSkipLotListByPartNumber(request.getPartNumber(), "A", request.getBusinessUnit());
+        }
+        if (!isNullorEmpty(request.getPartNumber()) && !isNullorEmpty(request.getOperationCode()) && !isNullorEmpty(request.getPartRevision())) {
+            ipSkipLotRecord = ipSkipLotList.stream().
+                    filter(x -> x.getPartNumber().equals(request.getPartNumber()) &&
+                            x.getOperationCode().equals(request.getOperationCode()) &&
+                            x.getPartRevision().equals(request.getPartRevision())).
+                    findFirst().
+                    orElse(null);
+        }
+        if (isNull(ipSkipLotRecord) && !isNullorEmpty(request.getPartNumber()) && !isNullorEmpty(request.getOperationCode())) {
+            ipSkipLotRecord = ipSkipLotList.stream().
+                    filter(x -> x.getPartNumber().equals(request.getPartNumber()) &&
+                            x.getOperationCode().equals(request.getOperationCode())).
+                    findFirst().
+                    orElse(null);
+        }
+        if (isNull(ipSkipLotRecord) && !isNullorEmpty(request.getPartNumber()) && !isNullorEmpty(request.getPartRevision())) {
+            ipSkipLotRecord = ipSkipLotList.stream().
+                    filter(x -> x.getPartNumber().equals(request.getPartNumber()) &&
+                            x.getPartRevision().equals(request.getPartRevision())).
+                    findFirst().
+                    orElse(null);
+        }
+        if (isNull(ipSkipLotRecord) && !isNullorEmpty(request.getPartNumber())) {
+            ipSkipLotRecord = ipSkipLotList.stream().
+                    filter(x -> x.getPartNumber().equals(request.getPartNumber())).
+                    findFirst().
+                    orElse(null);
+        }
         if (isNull(ipSkipLotRecord) && isNullorEmpty(request.getPartGroup())) {
             GItemMaster itemMaster = itemDAO.getItemMaster(request.getPartNumber(), request.getBusinessUnit());
             if (!isNullorEmpty(itemMaster.getPartGroup())) {
