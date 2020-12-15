@@ -109,7 +109,8 @@ class SmAddressController extends SupplierMasterController {
             if (self.addressList && self.addressList.length && self.addressIdx > -1) {
                 self.gotoAddress();
             } else {
-                self.createAddress();
+                // self.createAddress();
+                self.cancelAddress();
             }
         });
 
@@ -1120,6 +1121,26 @@ class SmAddressController extends SupplierMasterController {
         // }
         // this.lookUpUIElementById.siteCode.isReadOnly = false;
         //this.assignViewDataSources(this.criticalView, this.adminDrawerView);
+
+        if ((!this.activateBySiteCode) && (this.smRecord.siteCode == this.userData.businessUnitObj.defaultSiteCode)) {
+            this.setScreenViewOnly();
+        } else {
+            if (this.isSmAddressViewOnly) {
+                this.setScreenViewOnly();
+            } else {
+                this.enableFields();
+            }
+        }
+    }
+
+    cancelAddress() {
+        if (this.addressList.length > 0 && this.addressIdx != -1) {
+            this.smRecord = angular.copy(this.addressList[this.addressIdx]);
+        }
+        this.smRecord.isSmUpdating = "T";
+        this.smRecord.isSmCreating = "F";
+        this.domain.dataEdited = false;
+        this.addressEdited = false;
 
         if ((!this.activateBySiteCode) && (this.smRecord.siteCode == this.userData.businessUnitObj.defaultSiteCode)) {
             this.setScreenViewOnly();
