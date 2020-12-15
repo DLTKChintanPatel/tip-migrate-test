@@ -1,4 +1,4 @@
-// LINT_TAG 626B950BC58384048DC508A344ECE9CD4DFDE316B9A7A3CA3A1DFAEC2B0A7105
+// LINT_TAG D47CB30D6C45A1D6A11C97C8723E7A4EE4A6D8AEF29C76EF6A59ADB5B3E67592
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -141,9 +141,13 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            let selectedRowKeys = e.component.getSelectedRowKeys();
-            if (!selectedRowKeys || selectedRowKeys.length == 0) {
-                e.component.selectRowsByIndexes( 0 );
+            let dataGrid = getGridInstance(this.ipCommodityToCommonCriteriaGridContainer);
+            let lastSelectedRow = self.currentCriteriaRecord;
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                e.component.selectRowsByIndexes(0);
+            } else if (lastSelectedRow) {
+                this.changeSelectedRow();
             }
         };
         gridConfig.onCellClick = (e) => {
@@ -214,15 +218,15 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
-                                // "onValueChanged": (e) => {
-                                //     options.setValue(e.value ? e.value.toUpperCase() : '');
-                                //     self.relationDataEdited = true;
-                                // }
-                                "onFocusOut": (e) => {
-                                    let value = e.component.option('value').toUpperCase();
-                                    options.data.operationCode = value;
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.relationDataEdited = true;
                                 }
+                                // "onFocusOut": (e) => {
+                                //     let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
+                                //     options.data.operationCode = value;
+                                //     self.relationDataEdited = true;
+                                // }
                             });
                         if (!self.screenIsViewOnly) {
                             let template = "";
@@ -255,11 +259,11 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.relationDataEdited = true;
                                 },
-                                "onFocusOut": (e) => {
-                                    let value = e.component.option('value').toUpperCase();
-                                    options.data.warehouse = value;
-                                    self.relationDataEdited = true;
-                                }
+                                // "onFocusOut": (e) => {
+                                //     let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
+                                //     options.data.warehouse = value;
+                                //     self.relationDataEdited = true;
+                                // }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             let template = "";

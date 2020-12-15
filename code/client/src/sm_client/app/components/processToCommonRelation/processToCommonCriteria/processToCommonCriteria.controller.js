@@ -1,4 +1,4 @@
-// LINT_TAG CE2446D56181D1F76B8A37A609BBDEF71E0850F717DA45F8D6B678EE69EB77D4
+// LINT_TAG 3B3B1C33A8306F81ED74C4431F65D7272169C1FA902F6036FA1F0C5FA7DF0D1F
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -120,7 +120,14 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            e.component.selectRowsByIndexes( 0 );
+            let dataGrid = getGridInstance(this.gridContainer);
+            let lastSelectedRow = self.selectedRelation;
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                e.component.selectRowsByIndexes(0);
+            } else if (lastSelectedRow) {
+                this.changeSelectedRow();
+            }
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
@@ -300,7 +307,8 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 "businessUnit":      this.userData.businessUnit,
                 "loginId":           this.userData.loginId,
                 "isNew":             this.isCreatingNewRelation,
-                "ipProcessToCritPk": row.ipProcessToCritPk ? row.ipProcessToCritPk : 0
+                "ipProcessToCritPk": row.ipProcessToCritPk ? row.ipProcessToCritPk : 0,
+                "warehouse":         row.warehouse ? row.warehouse : null,
             };
             this.processToCommonCriteriaService.saveOrUpdateProcessToCommonCriteria( params ).then( data =>{
                 $log.info( 'inserting row: ', data );
@@ -445,6 +453,13 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             if (self.domain.relationDataEdited == true && self.selectedRelation != e.data) {
                 e.cancel = true;
             }
+            if (e.column && e.column.dataField && (e.column.dataField == 'revisedBy' || e.column.dataField == 'dateRevised' || e.column.dataField == 'originatingBusinessUnit' ||
+            e.column.dataField == 'businessUnit' || e.column.dataField == 'description')) {
+                e.cancel = true;
+            }
+            if (e.column && e.column.dataField && e.column.dataField == 'criteriaCode' && this.isCreatingNewRelation != true) {
+                e.cancel = true;
+            }
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -461,7 +476,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                         } else {
                             container.append(`${""} `);
                         }
-                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                        if (self.isCreatingNewRelation && !self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaFindFormSingle(${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };
@@ -492,6 +507,36 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                             "message": self.vari[0].PLEASE_ENTER_VALID_CRITERIA
                         },
                     ];
+                }
+                if ( col.dataField === 'warehouse') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.warehouse) {
+                            container.append(`${options.data.warehouse} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})"></i>`)(self.$scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.warehouse,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.$scope));
+                        }
+                    };
                 }
             });
         };
@@ -618,7 +663,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         let index = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.selectRowsByIndexes(index);
-        this.openCommonCriteriaFindFormSingle(index);
+        //this.openCommonCriteriaFindFormSingle(index);
     }
 
     saveRelationChanges() {
@@ -649,8 +694,10 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
     warehouseFindFormGridClickOK(rowData) {
         angular.element('#warehouseQuery').modal('hide');
         if (rowData) {
-            let gridInstance = getGridInstance( this.processToCommonCriteriaGridContainer );
-            gridInstance.cellValue(this.warehouseSelectedRowIndex, 'warehouse', rowData.warehouse);
+            this.selectedRelation.warehouse = rowData.warehouse;
+            // let gridInstance = getGridInstance( this.gridContainer );
+            // gridInstance.cellValue(this.warehouseSelectedRowIndex, 'warehouse', rowData.warehouse);
+            this.domain.relationDataEdited = true;
         }
     }
 }

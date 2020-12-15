@@ -1,4 +1,4 @@
-// LINT_TAG 9596AB2618E681058D6832276D0FC17A412EDBE6B707DD7A5BEF66FF7AB4FEF2
+// LINT_TAG DDBE95FEE668A7656A0153E2210CD27ACFA14FC694C4DF52D4B2E734D9EDBA32
 'use strict';
 import $log from 'hlog';
 
@@ -30,10 +30,9 @@ class ProcessToCommonCriteriaService {
     getCriteriaGridColumns (lang, isReadOnly) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'criteriaCode',
-                "allowEditing": false,
-                "caption":      lang.COMMON_CRITERIA_CODE,
+                "alignment": 'center',
+                "dataField": 'criteriaCode',
+                "caption":   lang.COMMON_CRITERIA_CODE,
                 // "cellTemplate":   ( container, options ) => { // NOT WORKING, when you click edit you completely lose the button to open the findform
                 //     if ( options.data.criteriaCode ) {
                 //         container.append( `${options.data.criteriaCode} ` );
@@ -42,11 +41,10 @@ class ProcessToCommonCriteriaService {
                 // }
             },
             {
-                "alignment":    'center',
-                "dataField":    'description',
-                "caption":      lang.DESCRIPTION,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption":   lang.DESCRIPTION,
+                "cssClass":  'readonly'
             },
             {
                 "alignment":    'center',
@@ -61,33 +59,29 @@ class ProcessToCommonCriteriaService {
                 "allowEditing": isReadOnly ? false : true
             },
             {
-                "alignment":    'center',
-                "dataField":    'revisedBy',
-                "caption":      lang.REVISED_BY,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateRevised',
-                "dataType":     'date',
-                "caption":      lang.DATE_REVISED,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'originatingBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'originatingBusinessUnit',
+                "caption":   lang.ORIGINATING_BUSINESS_UNIT,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
+                "cssClass":  'readonly'
             },
         ];
         return columns;

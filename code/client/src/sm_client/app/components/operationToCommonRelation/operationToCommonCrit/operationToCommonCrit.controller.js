@@ -1,4 +1,4 @@
-// LINT_TAG A87628EFCD3ECCABFC09FC6F8666A5F470F3D6F8C3F477277775E0DAA609A40F
+// LINT_TAG 5BA7A86D528E9B1590ADF092BB00705F63C963F800E4BDE82C45112BE6B370E1
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -195,11 +195,11 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.relationDataEdited = true;
                                 },
-                                "onFocusOut": (e) => {
-                                    let value = e.component.option('value').toUpperCase();
-                                    options.data.warehouse = value;
-                                    self.relationDataEdited = true;
-                                }
+                                // "onFocusOut": (e) => {
+                                //     let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
+                                //     options.data.warehouse = value;
+                                //     self.relationDataEdited = true;
+                                // }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
                             let template = "";
@@ -223,7 +223,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                 this.changeSelectedRow();
                 row.cancel = false;
             }
-            if (e.column && e.column.dataField && (row.column.dataField == 'revisedBy' || row.column.dataField == 'dateRevised' || row.column.dataField == 'originatingBusinessUnit' ||
+            if (row.column && row.column.dataField && (row.column.dataField == 'revisedBy' || row.column.dataField == 'dateRevised' || row.column.dataField == 'originatingBusinessUnit' ||
             row.column.dataField == 'businessUnit' || row.column.dataField == 'description')) {
                 row.cancel = true;
             }
