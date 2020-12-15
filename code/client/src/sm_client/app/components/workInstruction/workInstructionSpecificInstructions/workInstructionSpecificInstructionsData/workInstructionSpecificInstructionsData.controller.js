@@ -1,4 +1,4 @@
-// LINT_TAG E26CD749C8FA2C506EA68E12A1D5B46CD038C4608EEAC3BD0A9C972303348DA1
+// LINT_TAG 74F03B1817686CCBF98DCF57D02C06C92A41AECB7E38EA2B663CC35FF34A6EA
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -142,7 +142,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 [ 'style', [ 'bold', 'italic', 'underline', 'superscript', 'subscript', 'strikethrough', 'clear' ] ],
                 [ 'fontface', [ 'fontname' ] ],
                 [ 'textsize', [ 'fontsize' ] ],
-                [ 'fontclr', [ 'color' ] ],
+                [ 'color', [ 'color' ] ],
                 [ 'alignment', [ 'ul', 'ol', 'paragraph', 'lineheight' ] ],
                 [ 'height', [ 'height' ] ],
                 [ 'table', [ 'table' ] ],
@@ -160,6 +160,11 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     }
                 }
             },
+            'popover': {
+                "image": [],
+                "link":  [],
+                "air":   []
+            }
         };
         return config;
     }
