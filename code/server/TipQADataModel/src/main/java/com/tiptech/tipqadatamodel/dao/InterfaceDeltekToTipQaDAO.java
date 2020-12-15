@@ -123,9 +123,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
             String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
             if("MSSQL".equals(databaseType)) {
-                str.append(" AND SUBSTRING(ORG_ID IN, 1, "+ agentOptions.NLCharsForOrgFilter +") IN :orgIdFilter ");
+                str.append(" AND SUBSTRING(ORG_ID, 1, "+ agentOptions.NLCharsForOrgFilter +") IN :orgIdFilter ");
             } else {
-                str.append(" AND SUBSTR(ORG_ID IN, 1, "+ agentOptions.NLCharsForOrgFilter +") IN :orgIdFilter ");
+                str.append(" AND SUBSTR(ORG_ID, 1, "+ agentOptions.NLCharsForOrgFilter +") IN :orgIdFilter ");
             }
         } else if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
             str.append(" AND ORG_ID IN :orgIdFilter ");
