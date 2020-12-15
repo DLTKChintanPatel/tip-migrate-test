@@ -2748,12 +2748,13 @@ public class GageAndToolService {
                 fails.put("workOrder", validation.getText());
             }
         }
-        
-        validation = ValidationType.Validation;
-        resultPair = validationService.validateWorkCenter(itemSepecificData.getWorkCenter(), businessUnit, validation);
-        if (addThisFailure(resultPair, validation, false)) {
-            fails.put("workCenter", validation.getText());
-        }
+
+//        42094 - Removed work center validation
+//        validation = ValidationType.Validation;
+//        resultPair = validationService.validateWorkCenter(itemSepecificData.getWorkCenter(), businessUnit, validation);
+//        if (addThisFailure(resultPair, validation, false)) {
+//            fails.put("workCenter", validation.getText());
+//        }
         
         return fails;
     }
