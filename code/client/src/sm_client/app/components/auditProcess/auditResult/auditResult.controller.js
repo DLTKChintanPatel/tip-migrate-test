@@ -1,4 +1,4 @@
-// LINT_TAG 9A65C68EB2E3415AB3290F24BFFDDA820D14C0CDFE2F312B980B9648E6576B06
+// LINT_TAG 24C91C95ADB5B7A127258D3902A5B394C7F613D6F224D406D627782F7CC09957
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -579,7 +579,7 @@ class AuditResultController extends AuditProcessController {
                 "bindValue":              "instructionText",
                 "attachmentSettingsName": "instructionAttachSettings",
                 "zoomMemoEventName":      "openZoomMemoForm",
-                "helpdoc_key": "INSTRUCTIONS"
+                "helpdoc_key":            "INSTRUCTIONS"
             }, {
                 "id":                      2,
                 "elementType":             "attachmentbarWithTextarea",
@@ -592,7 +592,7 @@ class AuditResultController extends AuditProcessController {
                 "attachmentSaveEventName": "saveResultAttachments",
                 "ngChangeEventName":       "recChanged",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "helpdoc_key": "RESULTS"
+                "helpdoc_key":             "RESULTS"
             }, {
                 "id":             3,
                 "elementType":    "input",
@@ -601,7 +601,7 @@ class AuditResultController extends AuditProcessController {
                 "isReadOnly":     true,
                 "dataSourceName": "uiDataSource",
                 "bindValue":      "revision",
-                "helpdoc_key": "REVISION"
+                "helpdoc_key":    "REVISION"
             }, {
                 "id":             4,
                 "elementType":    "input",
@@ -610,7 +610,7 @@ class AuditResultController extends AuditProcessController {
                 "isReadOnly":     true,
                 "dataSourceName": "uiDataSource",
                 "bindValue":      "revisionDate",
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             }
         ];
 
@@ -628,7 +628,7 @@ class AuditResultController extends AuditProcessController {
                 "attachmentSaveEventName": "saveAuditorRemarksAttachments",
                 "ngChangeEventName":       "recChanged",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "helpdoc_key": "AUDITORS_REMARKS"
+                "helpdoc_key":             "AUDITORS_REMARKS"
             }, {
                 "id":                6,
                 "elementType":       "dropdown",
@@ -639,7 +639,7 @@ class AuditResultController extends AuditProcessController {
                 "bindValue":         "passFail",
                 "dropdownselection": "fracasIdentifierList",
                 "ngChangeEventName": "recChanged",
-                "helpdoc_key": "PASS_OR_FAIL_CODE"
+                "helpdoc_key":       "PASS_OR_FAIL_CODE"
             }, {
                 "id":                8,
                 "elementType":       "datetime",
@@ -649,7 +649,7 @@ class AuditResultController extends AuditProcessController {
                 "dataSourceName":    "uiDataSource",
                 "bindValue":         "dateAuditCompleted",
                 "ngChangeEventName": "recChanged",
-                "helpdoc_key": "DATE_COMPLETED"
+                "helpdoc_key":       "DATE_COMPLETED"
             }, {
                 "id":                      9,
                 "elementType":             "mixedcaseinput",
@@ -660,7 +660,7 @@ class AuditResultController extends AuditProcessController {
                 "bindValue":               "revisedBy",
                 "isDrilldown":             true,
                 "drilldownClickEventName": 'drilldownStandaloneRevisedBy',
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             }, {
                 "id":                      10,
                 "elementType":             "input",
@@ -671,7 +671,7 @@ class AuditResultController extends AuditProcessController {
                 "bindValue":               "completedByName",
                 "isDrilldown":             false,
                 "drilldownClickEventName": 'drilldownCompletedBy',
-                "helpdoc_key": "COMPLETED_BY"
+                "helpdoc_key":             "COMPLETED_BY"
             },
             {
                 "id":                11,
@@ -682,7 +682,7 @@ class AuditResultController extends AuditProcessController {
                 "dataSourceName":    "uiDataSource",
                 "bindValue":         "dateStarted",
                 "ngChangeEventName": "recChanged",
-                "helpdoc_key": "DATE_STARTED"
+                "helpdoc_key":       "DATE_STARTED"
             },
             {
                 "id":                      12,
@@ -695,7 +695,7 @@ class AuditResultController extends AuditProcessController {
                 "isDrilldown":             true,
                 "drilldownClickEventName": 'drilldownStandalonePerfromedBy',
                 "ngChangeEventName":       "recChanged",
-                "helpdoc_key": "PERFORMED_BY"
+                "helpdoc_key":             "PERFORMED_BY"
             },
         ];
     }
@@ -856,6 +856,7 @@ class AuditResultController extends AuditProcessController {
             this.auditCriteriaAndDetails.auditRecord = this.domain.amRecord;
             this.domain.selectedListRow = this.domain.amRecord;
             this.setHeaderInfo(this.domain.amRecord, this.parentScope);
+            this.saveCustomElementsData();
             this.updateResultSection(this.domain.amRecord);
             return this.saveCriteriaRowData(rowDataToSave, hideLoadPanel, key);
         });
@@ -1021,6 +1022,7 @@ class AuditResultController extends AuditProcessController {
             } else {
                 cont = true;
             }
+            let deferred2 = self2.$q.defer();
             if (cont) {
                 //Save Auditor's remarks
                 let params = {
@@ -1033,44 +1035,42 @@ class AuditResultController extends AuditProcessController {
                     "passFailCode":     self2.uiDataSource.passFail,
                     "auditPerformedBy": self2.uiDataSource.auditPerformedBy
                 };
-
-                if (self2.auditorsRemarksText != self2.uiDataSource.auditorsRemarks) {
-                    //TODO need to be able to handle change to empty comments
-                    params.auditRemarksText = self2.uiDataSource.auditorsRemarks;
-                    params.memoChanged = true;
-                    if (cleanup) {
-                        self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup).then(() => {
-                            self2.clearRecordChanged();
-                            self2.saveCustomElementsData().then(() => {
-                                self2.unlockAudit();
-                                deferred1.resolve([]);
-                            });
-                        });
-                    } else {
-                        self2.auditResultService.saveAuditRecord(params).then(data => {
-                            if (data.message) {
-                                self2.warningMessage = data.message;
-                                angular.element('#warningMess').modal('show');
-                            }
-                            self2.clearRecordChanged();
-                            self2.auditorsRemarksText = angular.copy(self2.uiDataSource.auditorsRemarks);
-                            self2.saveCustomElementsData().then(() => {
-                                self2.unlockAudit();
-                                deferred1.resolve([]);
-                            });
-                        });
-                    }
-                } else {
+                if (cleanup) {
                     self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup).then(() => {
-                        self2.clearRecordChanged();
-                        self2.saveCustomElementsData().then(() => {
-                            self2.unlockAudit();
-                            deferred1.resolve([]);
-                        });
+                        deferred2.resolve(null);
+                    });
+                } else {
+                    if (self2.auditorsRemarksText != self2.uiDataSource.auditorsRemarks) {
+                        //TODO need to be able to handle change to empty comments
+                        params.auditRemarksText = self2.uiDataSource.auditorsRemarks;
+                        params.memoChanged = true;
+                    }
+                    self2.auditResultService.saveAuditRecord(params).then(data => {
+                        if (data.message) {
+                            deferred2.resolve(data.message);
+                        } else {
+                            deferred2.resolve(null);
+                        }
                     });
                 }
-                self2.unsavedDataIsOk = true;
+            } else {
+                deferred2.resolve(null);
             }
+            deferred2.promise.then(message => {
+                if (message) {
+                    self2.warningMessage = this.getVariMessage(message);
+                    angular.element('#warningMess').modal('show');
+                    self2.unsavedDataIsOk = true;
+                    deferred1.resolve([]);
+                } else {
+                    self2.clearRecordChanged();
+                    self2.saveCustomElementsData().then(() => {
+                        self2.unlockAudit();
+                        self2.unsavedDataIsOk = true;
+                        deferred1.resolve([]);
+                    });
+                }
+            });
         });
         return deferred1.promise;
     }

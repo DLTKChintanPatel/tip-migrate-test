@@ -1,4 +1,4 @@
-// LINT_TAG A88123B89C0B8BFFA415D9F2BF5757F0712E8956E97FB10C841628C5353228AD
+// LINT_TAG 4D60D78A4B286245A69797B674E7E57017A43622EA478A3BB5B4692610D54B0D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,6 +24,7 @@ import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
 import { openNcWorkflowHoldStatusPrompt } from '../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
+import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 
 class IpInspectController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
@@ -543,6 +544,12 @@ class IpInspectController extends ComponentController {
                 this[elementToView.ngChangeEventName]( );
             };
         }
+    }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show");
+        openZoomMemoForm(this);
     }
 
     dataModified() {
