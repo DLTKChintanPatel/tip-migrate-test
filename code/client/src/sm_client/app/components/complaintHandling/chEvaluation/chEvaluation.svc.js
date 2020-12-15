@@ -1,4 +1,4 @@
-// LINT_TAG 5F9B509C5B6AB3805062B5DC979DC42AD588C59992E2D009D4C00C081B414223
+// LINT_TAG F9D252772DF47508EDAF786FF33387380542D641B8D446871848F08066427058
 'use strict';
 import $log from 'hlog';
 
@@ -239,6 +239,18 @@ class chEvaluationService {
                 "dataField": 'loginid',
                 "dataType":  'string',
                 "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "dataType":  'string',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "dataType":  'string',
+                "caption":   lang.LAST_NAME
             },
             {
                 "alignment": 'center',
