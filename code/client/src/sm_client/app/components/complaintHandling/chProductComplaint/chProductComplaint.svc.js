@@ -1,4 +1,4 @@
-// LINT_TAG CD2909DDF03C152BC2CB20D44F6ECD5CED213E583CFCD191CE444DBD02C8F8CC
+// LINT_TAG 51A70E664272BC39468D87EF28D48C420EBD8193B398D79868445ADA6E17A603
 'use strict';
 import $log from 'hlog';
 
@@ -223,6 +223,18 @@ class chProductComplaintService {
                 "dataField": 'loginid',
                 "dataType":  'string',
                 "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "dataType":  'string',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "dataType":  'string',
+                "caption":   lang.LAST_NAME
             },
             {
                 "alignment": 'center',

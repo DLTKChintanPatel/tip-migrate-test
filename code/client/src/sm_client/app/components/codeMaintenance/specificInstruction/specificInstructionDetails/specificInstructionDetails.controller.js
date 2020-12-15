@@ -1,4 +1,4 @@
-// LINT_TAG BF50701791EC461921EFE9C47A1C5FE756D0DBB6B1DC00906EE05E3403538A65
+// LINT_TAG B865735CBC42118368FB4F5C5BD5D82F05A709724A75B8DB94453CAA517ACD4F
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -133,7 +133,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 [ 'style', [ 'bold', 'italic', 'underline', 'superscript', 'subscript', 'strikethrough', 'clear' ] ],
                 [ 'fontface', [ 'fontname' ] ],
                 [ 'textsize', [ 'fontsize' ] ],
-                [ 'fontclr', [ 'color' ] ],
+                [ 'color', [ 'color' ] ],
                 [ 'alignment', [ 'ul', 'ol', 'paragraph', 'lineheight' ] ],
                 [ 'height', [ 'height' ] ],
                 [ 'table', [ 'table' ] ],
@@ -151,6 +151,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     }
                 }
             },
+            'popover': {
+                "image": [],
+                "link":  [],
+                "air":   []
+            }
         };
         return config;
     }
