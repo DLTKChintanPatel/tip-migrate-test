@@ -1,4 +1,4 @@
-// LINT_TAG CC1CAEF8121C4973A95F1DBC820B1E00262249FA098610BDF2A17ECBC059949B
+// LINT_TAG D373479163252BEABE58D07CA1BFD6FF86581CAD95B9234C5D743E7FE7008BD6
 'use strict';
 import $log from 'hlog';
 
@@ -30,10 +30,9 @@ class OperationToCommonCriteriaService {
     getCriteriaGridColumns ( lang, $scope, $compile ) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'critCode',
-                "allowEditing": false,
-                "caption":      lang.COMMON_CRITERIA_CODE,
+                "alignment": 'center',
+                "dataField": 'critCode',
+                "caption":   lang.COMMON_CRITERIA_CODE,
             },
             {
                 "alignment": 'center',

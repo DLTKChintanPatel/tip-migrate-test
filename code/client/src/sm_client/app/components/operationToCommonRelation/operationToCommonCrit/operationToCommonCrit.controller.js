@@ -1,4 +1,4 @@
-// LINT_TAG 61BAC0B3D5D06AD64464C6D7549A526CCE763BCF6096015E3683FFE0681BE660
+// LINT_TAG A87628EFCD3ECCABFC09FC6F8666A5F470F3D6F8C3F477277775E0DAA609A40F
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -223,8 +223,8 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                 this.changeSelectedRow();
                 row.cancel = false;
             }
-            if (row.column.dataField == 'revisedBy' || row.column.dataField == 'dateRevised' || row.column.dataField == 'originatingBusinessUnit' ||
-            row.column.dataField == 'businessUnit' || row.column.dataField == 'description') {
+            if (e.column && e.column.dataField && (row.column.dataField == 'revisedBy' || row.column.dataField == 'dateRevised' || row.column.dataField == 'originatingBusinessUnit' ||
+            row.column.dataField == 'businessUnit' || row.column.dataField == 'description')) {
                 row.cancel = true;
             }
         };

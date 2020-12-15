@@ -49,7 +49,12 @@ class SmStatusUpdateController extends SupplierMasterController {
             // get main record
             let supCond = { "columnValue": 2, "operationValue": "1", "criteriaValue": [ this.stateParams.params.supplier ] };
             let siteCond = { "columnValue": 18, "operationValue": "31", "criteriaValue": [ this.stateParams.params.siteCode ] };
-            let crit = { "relation": "AND", "conditions": [ supCond, siteCond ] };
+            let crit = null;
+            if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
+                crit = { "relation": "AND", "conditions": [ supCond, siteCond ] };
+            } else {
+                crit = { "relation": "AND", "conditions": [ supCond ] };
+            }
             let params = {};
             params.queryType = "SM";
             params.conditions = JSON.stringify(crit);
