@@ -195,11 +195,11 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.relationDataEdited = true;
                                 },
-                                // "onFocusOut": (e) => {
-                                //     let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
-                                //     options.data.warehouse = value;
-                                //     self.relationDataEdited = true;
-                                // }
+                                "onFocusOut": (e) => {
+                                    let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
+                                    options.data.warehouse = value;
+                                    self.relationDataEdited = true;
+                                }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
                             let template = "";
