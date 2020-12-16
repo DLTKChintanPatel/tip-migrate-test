@@ -1,4 +1,4 @@
-// LINT_TAG 1076F9D6C82FE9F9446BB557F303A52989265004B6CF974F648F909DF1C6217
+// LINT_TAG 2FADDD587990ABB1186FFA1B369124ED4F186C713E39C72A4F00E68216C55710
 'use strict';
 import $log from 'hlog';
 
@@ -265,6 +265,18 @@ class chClosureService {
                 "dataField": 'loginid',
                 "dataType":  'string',
                 "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "dataType":  'string',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "dataType":  'string',
+                "caption":   lang.LAST_NAME
             },
             {
                 "alignment": 'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 4FB5B7AA75409D496D7ACD4B92DD3FA8A3226EC9D6205254436C040A419270CD
+// LINT_TAG 201B3EB64C30F0E0810BDD4704576FEBBE58F28927B90BD9D9EC8A78E59F553D
 'use strict';
 import $log from 'hlog';
 
@@ -56,6 +56,18 @@ class chCauseCorrectiveActionService {
                 "dataField": 'loginid',
                 "dataType":  'string',
                 "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "dataType":  'string',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "dataType":  'string',
+                "caption":   lang.LAST_NAME
             },
             {
                 "alignment": 'center',
