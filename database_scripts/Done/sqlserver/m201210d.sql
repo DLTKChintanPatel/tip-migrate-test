@@ -43,8 +43,28 @@ Else
             ALTER TABLE SR_QIC_RANKS_AUDIT ALTER COLUMN REVISED_BY NVARCHAR(20);
         end;
 
-
-        --
+		-- DELETE THE CONSTRAINT FIRST  -BEGINS
+		DECLARE @cname  NVARCHAR(128);
+        DECLARE constraint_cur CURSOR
+          FOR select o.name constraint_name
+          from sys.sysconstraints c 
+          join sys.objects o ON o.object_id = c.constid
+          where c.id = object_id('Q_JOIN')
+              
+        OPEN constraint_cur;
+        
+        FETCH NEXT FROM constraint_cur INTO @cname;
+        
+        WHILE @@FETCH_STATUS = 0
+        BEGIN
+          EXEC('ALTER TABLE Q_JOIN DROP CONSTRAINT ' + @cname);
+        
+          FETCH NEXT FROM constraint_cur INTO @cname;
+        END;
+        
+        CLOSE constraint_cur;
+        -- DELETE THE CONSTRAINT FIRST  -ENDS
+		
         set @ex = dbo.indexExists('Q_JOIN', 'Q_JOIN_IDX');
         if @ex > 0
         begin
