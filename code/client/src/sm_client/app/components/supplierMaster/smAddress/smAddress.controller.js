@@ -264,7 +264,7 @@ class SmAddressController extends SupplierMasterController {
                 "displayLabelID":    "SITE_CODE",
                 "isVisible":         true,
                 "isReadOnly":        true,
-                "isRequired":        this.activateBySiteCode,
+                "isRequired":        true,
                 "drawRedBorder":     false,
                 "dataSourceName":    "smRecord",
                 "bindValue":         "siteCode",
@@ -839,7 +839,7 @@ class SmAddressController extends SupplierMasterController {
             return item.siteCode == this.smRecord.siteCode;
         });
 
-        if (!site || (site && site.gvendorSitesPk == this.smRecord.gvendorSitesPk) || !this.activateBySiteCode) {
+        if (!site || (site && site.gvendorSitesPk == this.smRecord.gvendorSitesPk)) {
             return true;
         } else {
             this.messageDialogBoxService.show('SITE_CODE_ALREADY_EXISTS', this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -850,7 +850,7 @@ class SmAddressController extends SupplierMasterController {
     /**Validate required fields */
     validateRequiredField() {
         let isValid = true;
-        if ( !this.smRecord.siteCode && this.activateBySiteCode ) {
+        if ( !this.smRecord.siteCode) {
             isValid = false;
         }
         if (this.lookUpUIElementById["entidLdDoDaac"].isRequired && !this.smRecord.entidLdDoDaac) {
