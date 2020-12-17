@@ -60,7 +60,7 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      10,
-                "bindValue":      "canumber",
+                "bindValue":      "caNcnumber",
                 "helpdoc_key": "NC_NUMBER"
             },
             {
@@ -290,7 +290,7 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "modLinkFrom",
+                "bindValue":      "modLinkSn",
                 "helpdoc_key": "SEQUENCE_NUMBER"
             }
         ];
