@@ -483,7 +483,7 @@ class GtProcessCaliResultsController extends GtResultController {
         {
             "id":                "cirtificateNumber",
             "elementType":       "input",
-            "displayLabelID":    "CIRTIFICATE_NUMBER",
+            "displayLabelID":    "CERTIFICATE_NUMBER",
             "isVisible":         true,
             "isReadOnly":        true,
             "dataSourceName":    "currentCalibRec",
@@ -503,6 +503,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "bindValue":         "completeDate",
             "ngBlurEventName":   "",
             "ngChangeEventName": "screenDataModified",
+            "helpdoc_key": "CALIBRATION_COMPLETED"
 
         },
         {
@@ -527,7 +528,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":    "currentCalibRec",
             "bindValue":         "calDueDate",
             "ngChangeEventName": "screenDataModified",
-
+            "helpdoc_key": "DATE_CURRENT_CALIBRATION_DUE"
         },
         {
             "id":              "frequency",

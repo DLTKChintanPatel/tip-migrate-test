@@ -125,7 +125,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="apq" ng-attr-title="{{vm.vari[0].ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APQ_MODULE}}</label>
-                    <div id="appliesToApq" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToApq"></div>
+                    <div id="appliesToApq" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToApq" ng-focus="vm.helpModalListener(vm.vari[0].APQ_MODULE, 'Modules_MOTD_Applies_to')"></div>
                 </div>
                 <!-- <div class="row margin-btn-rows">
                     <label style="width: 30px" for="spr">{{vm.vari[0].SPR_MODULE}}</label>

@@ -317,7 +317,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "LETTER"
             },
             {
                 "id":                      "letterHighest",
@@ -332,7 +333,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "HIGHEST_LETTER"
             },
             {
                 "id":                      "revisedBy",
@@ -348,7 +350,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "revisedDate",
@@ -362,7 +365,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "caCategory",
@@ -381,7 +385,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "drawRedBorder":           false
+                "drawRedBorder":           false,
+                "helpdoc_key": "CATEGORY_CODE"
             },
             {
                 "id":                      "processCode",
@@ -400,7 +405,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false, // true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key": "PROCESS_CODE"
             },
             {
                 "id":                      "defectLocation",
@@ -418,7 +424,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key": "DEFECT_LOCATION"
             },
             {
                 "id":                      "d2ProblemDefined",

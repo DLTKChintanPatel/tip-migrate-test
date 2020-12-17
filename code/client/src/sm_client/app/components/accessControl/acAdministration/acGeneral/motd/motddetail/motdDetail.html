@@ -135,7 +135,7 @@
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="apq" ng-attr-title="{{vm.vari[0].ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APQ_MODULE}}</label>
                     <div id="appliesToApq" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || !vm.appliesToModuleProperties.APQ.enabled || vm.domain.readOnly || vm.recordIsReadOnly'}}"
-                    ng-model="vm.record.gMotdExt.appliesToApq" ng-change="vm.valueChanged()"></div>
+                    ng-model="vm.record.gMotdExt.appliesToApq" ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].APQ_MODULE, 'Modules_MOTD_Applies_to')"></div>
                 </div>
                 <!-- <div class="row margin-btn-rows">
                     <label for="tm">{{vm.vari[0].SPR_MODULE}}</label>
