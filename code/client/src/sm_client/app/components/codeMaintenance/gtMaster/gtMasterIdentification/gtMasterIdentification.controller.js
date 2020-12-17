@@ -1558,7 +1558,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "EXTENDED_COST"
             },
             {
                 "id":                      "unitOfMeasure",
@@ -1576,6 +1577,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "4",
+                "helpdoc_key": "UNIT_OF_MEASURE"
             },
             {
                 "id":                      "weight",
@@ -1592,7 +1594,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               "10"
+                "maxlength":               "10",
+                "helpdoc_key": "WEIGHT"
             },
             {
                 "id":                      "toolClass",
@@ -1629,7 +1632,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               "30"
+                "maxlength":               "30",
+                "helpdoc_key": "UK_MD_LOAN_TYPE"
             },
             {
                 "id":                      "industrialSecClass",
@@ -1648,7 +1652,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "INDUSTRIAL_SECURITY_CLASSIFICATION"
             },
             {
                 "id":                      "storageType",
@@ -1745,7 +1750,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               "130"
+                "maxlength":               "130",
+                "helpdoc_key": "OWNING_CONTRACT"
             },
             {
                 "id":                      "owningDepartment",
@@ -1763,7 +1769,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               "20"
+                "maxlength":               "20",
+                "helpdoc_key": "OWNING_DEPARTMENT"
             },
             {
                 "id":                      "contractAuthDoc",
@@ -1781,7 +1788,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "20",
-
+                "helpdoc_key": "AUTHORIZING_DOCUMENT_NUMBER"
             },
             {
                 "id":                      "owningOrganization",
@@ -1801,7 +1808,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
                 "drilldownClickEventName": "customerDrillDownOpen",
-                "maxlength":               "30"
+                "maxlength":               "30",
+                "helpdoc_key": "CUSTOMER"
             },
             {
                 "id":                      "contractPostDate",
@@ -1853,7 +1861,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_OF_INVENTORY"
             },
             {
                 "id":                      "invPostDate",
@@ -1870,6 +1879,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_INVENTORY_POSTED"
             },
             {
                 "id":                      "invRefDoc",
@@ -1886,7 +1896,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               "20"
+                "maxlength":               "20",
+                "helpdoc_key": "INVENTORY_AUTHORIZING_DOCUMENT"
             },
             {
                 "id":                      "invRefDocDate",
@@ -1903,6 +1914,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_OF_AUTHORIZING_DOCUMENT"
             },
             {
                 "id":                      "invLastAccounted",
@@ -1918,7 +1930,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "ACCOUNTED_FOR_DURING_LAST_INVENTORY"
             }
         ];
 

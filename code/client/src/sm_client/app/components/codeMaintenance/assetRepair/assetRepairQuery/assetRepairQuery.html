@@ -22,7 +22,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                 <input type="text" id="repairAssetNumber" class="form-control" ng-model="vm.record.toolNum" ng-blur="vm.validateAssetNumber()" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openToolNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"
-                ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:1')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number')" >
                 <i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -150,7 +150,7 @@
             <fieldset class="scheduler-border">
             <div class="row equal-margin form-group-checkbox">
                 <div id="ncRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                    ng-model="vm.record.ncRequired" ng-focus="vm.helpModalListener(vm.vari[0].NONCONFORMANCE_REQUIRED, 'Nonconformance_Required')" ></div>&nbsp;
+                    ng-model="vm.record.ncRequired" ng-focus="vm.helpModalListener(vm.vari[0].NONCONFORMANCE_REQ, 'Nonconformance_Required')" ></div>&nbsp;
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NONCONFORMANCE_REQ}}">{{vm.vari[0].NONCONFORMANCE_REQ}}</label>
             </div>
             <div class="row equal-margin form-group-checkbox">
