@@ -1,4 +1,4 @@
-// LINT_TAG 4D60D78A4B286245A69797B674E7E57017A43622EA478A3BB5B4692610D54B0D
+// LINT_TAG 21EA419BC559C226D7C2A5FBB5DBF8C8AFA1FDB9172A5817A2B635F6BCC516D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5146,6 +5146,7 @@ class IpInspectController extends ComponentController {
             } else {
                 if (data.ipSkipLotRecord) {
                     this.ipSkipLotRecord = data.ipSkipLotRecord;
+                    this.ipSkipLotRecordActual = angular.copy(data.ipSkipLotRecord);
                     this.ipSkipLotRecord.lastSkipDate = this.frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastSkipDate);
                     this.ipSkipLotRecord.lastInspection = this.frmtDateToDateWithoutTime(this.ipSkipLotRecord.lastInspection);
                     angular.element('#ipSkipLotModal').modal('show');
@@ -5158,7 +5159,7 @@ class IpInspectController extends ComponentController {
     }
 
     skipLotModalSkipClicked() {
-        this.domain.ipDto.ipSkipLotRecord = this.ipSkipLotRecord;
+        this.domain.ipDto.ipSkipLotRecord = this.ipSkipLotRecordActual;
         this.skipLotModalContinueClicked();
     }
 
