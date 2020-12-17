@@ -2019,12 +2019,14 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     data.guiElementsFk = element.guiElementsPk;
                     switch (element.elementType) {
                         case 'input':
-                        case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup': {
                             data.textValue = this.customElementInstData[key];
                             break;
                         }
+                        case 'checkbox':
+                            data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
+                            break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea': {
                             data.memoText = this.customElementInstData[key];

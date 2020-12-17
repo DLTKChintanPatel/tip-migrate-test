@@ -3166,11 +3166,13 @@ class NonconformanceController extends ComponentController {
                     data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
                     switch (this.lookUpUIElementById[key].elementType) {
                         case 'input':
-                        case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
                         case 'receiverInterface':
                             data.textValue = this.customElementData[key];
+                            break;
+                        case 'checkbox':
+                            data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':

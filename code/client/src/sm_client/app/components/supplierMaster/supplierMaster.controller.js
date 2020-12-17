@@ -567,10 +567,12 @@ class SupplierMasterController extends ComponentController {
                     if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
                         switch ( this.lookUpUIElementById[key].elementType ) {
                             case 'input':
-                            case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'checkbox':
+                                data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':

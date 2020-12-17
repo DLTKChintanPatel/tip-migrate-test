@@ -475,11 +475,13 @@ class ReceivingInspectionController extends ComponentController {
                     data.guiElementsFk = this.domain.lookUpUIElementById[key].guiElementsPk;
                     switch ( this.domain.lookUpUIElementById[key].elementType ) {
                         case 'input':
-                        case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
                         case 'receiverInterface':
                             data.textValue = this.domain.customElementData[key];
+                            break;
+                        case 'checkbox':
+                            data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
