@@ -134,7 +134,7 @@ public class LoginController {
     public UserLoginResponseDTO iframeLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {  //mob: Added HttpServletRequest to get client ipAddress
             userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
-            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, EnumTypes.APPLICATION_ID.IFRAME, context.getRealPath(""));
+            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, EnumTypes.APPLICATION_ID.IFRAME, context.getRealPath(""), request.getSession().getId());
             setSessionTimeout(resp, request);
             return resp;
         } catch (Throwable e) {
@@ -175,7 +175,7 @@ public class LoginController {
         }       
         try {
             requestDTO.setRemoteHost(request.getRemoteHost());
-            response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED, context.getRealPath(""));
+            response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
 
             if (addTipInfoToAuth) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
@@ -208,7 +208,7 @@ public class LoginController {
             
             try {
                 login.setRemoteHost(request.getRemoteHost());
-                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFS, context.getRealPath(""));
+                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFS, context.getRealPath(""), request.getSession().getId());
             } catch (Exception e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
@@ -253,9 +253,9 @@ public class LoginController {
             
             //If module id doesn't work in request then default it to SQM for now
             if(userLoginRequestDTO.getModuleId() != null && "SFE".equals(userLoginRequestDTO.getModuleId())) {
-                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFE, context.getRealPath(""));
+                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFE, context.getRealPath(""), request.getSession().getId());
             } else {
-                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM, context.getRealPath(""));
+                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM, context.getRealPath(""), request.getSession().getId());
             }
             if (Objects.nonNull(response) && response.isIsAuthenticated()) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
@@ -330,10 +330,10 @@ public class LoginController {
             requestDTO.setRemoteHost(request.getRemoteHost());
             //If module id doesn't work in request then default it to SQM for now
             if(applicationId != null && "SFE".equals(applicationId)) {
-                response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED, context.getRealPath(""));
+                response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
 
             } else {
-                response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""));
+                response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
             }
             if(samlAuthEnabled) {
                 response.setSamlUser(true);
@@ -373,7 +373,7 @@ public class LoginController {
             UserLoginResponseDTO response = null;
             try {
                 login.setRemoteHost(request.getRemoteHost());
-                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED, context.getRealPath(""));
+                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
             } catch (Throwable e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
@@ -403,7 +403,7 @@ public class LoginController {
     @RequestMapping(value = "/sqm/callback", method = RequestMethod.POST)
     public String sqmCallback(@RequestParam(name = "username", required = false) String username, @RequestParam(name = "businessUnit", required = false) String businessUnit, @RequestParam(name = "moduleId", required = false) String moduleId, HttpServletRequest request){
          try {
-          
+
             UserLoginRequestDTO login = new UserLoginRequestDTO();
             login.setLoginId(username);
             login.setBusinessUnit(businessUnit); 
@@ -412,9 +412,9 @@ public class LoginController {
             try {
                 login.setRemoteHost(request.getRemoteHost());
                 if("SFE".equals(moduleId)) {
-                    response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED, context.getRealPath(""));
+                    response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
                 } else {
-                    response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""));
+                    response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
                 }
             } catch (Throwable e) {
                 e.printStackTrace();
@@ -455,7 +455,7 @@ public class LoginController {
         UserLoginResponseDTO response = null;
         try {
             if (userLoginRequestDTO != null && userLoginRequestDTO.validate()) {
-                response = userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.IFRAME.toString(), false);
+                response = userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.IFRAME.toString(), false, request.getSession().getId());
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);

@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.TipQALicenseInfo;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -268,7 +269,7 @@ public class LicenseDAO extends BaseDAO {
      * @param isLogout: A flag denotes whether login or logout is being triggered. False means Login, True means Logout
      * @return true/false
      */
-    public boolean syncAudit(String client, String moduleId, String moduleFrom,  String loginId, String businessUnit, boolean isLogout) {
+    public boolean syncAudit(String client, String moduleId, String moduleFrom,  String loginId, String businessUnit, boolean isLogout, String sessionId) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         logger.info("Syncing audit for "+ loginId);
@@ -292,6 +293,14 @@ public class LicenseDAO extends BaseDAO {
             cr.addOrder(Order.desc("lastPingTime"));
             List<GAudit> gAuditList = cr.list();
             GAudit gAudit = null;
+
+            if(gAuditList.isEmpty() && !StringHelper.isNullorEmpty(sessionId)) {
+                cr = session.createCriteria(GAudit.class);
+                cr.add(Restrictions.eq("sessionName", sessionId));
+                cr.addOrder(Order.desc("lastPingTime"));
+                gAuditList = cr.list();
+            }
+
             if (!gAuditList.isEmpty()) {
                 gAudit = gAuditList.get(0);
             }
@@ -307,6 +316,7 @@ public class LicenseDAO extends BaseDAO {
                     gNewAudit.setLastPingTime(dateUtils.getCurrentDBDate());
                     gNewAudit.setModulefrom(moduleFrom);
                     gNewAudit.setServerName(serverName);
+                    gNewAudit.setSessionName(sessionId);
                     session.save(gNewAudit);
                     logger.info("Syncing audit: login id "+ loginId + " added");
                 }
@@ -325,6 +335,8 @@ public class LicenseDAO extends BaseDAO {
                     //updating just the PingTime doesn't actually updateRelation the GAudit for some reason, couldn't figure out why, may be a bug in hibernate.
                     //Updating PingTime along with another field (eg Comments) updates just fine.  So wrote a separate function updateAudit and called instead.
                     gAudit.setLastPingTime(dateUtils.getCurrentDBDate());
+                    gAudit.setModuleid(moduleId);
+                    gAudit.setBusinessUnit(businessUnit);
                     gAudit.setComments(dateUtils.getCurrentDBDate().toString());
                     session.update(gAudit);
                     logger.info("Syncing audit: login id "+ loginId + " updated");

@@ -58,9 +58,9 @@ public class LoginController {
                 login.setRemoteHost(request.getRemoteHost());
             //If module id doesn't work in request then default it to SQM for nows
             if(userLoginRequestDTO.getModuleId() != null && "SFE".equals(userLoginRequestDTO.getModuleId())) {
-                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFE, context.getRealPath(""));
+                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFE, context.getRealPath(""), request.getSession().getId());
             } else {
-                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM, context.getRealPath(""));
+                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM, context.getRealPath(""), request.getSession().getId());
             }
             if (Objects.nonNull(response) && response.isIsAuthenticated()) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();

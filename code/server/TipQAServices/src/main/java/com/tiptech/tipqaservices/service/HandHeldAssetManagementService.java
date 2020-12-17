@@ -90,13 +90,13 @@ public class HandHeldAssetManagementService {
     
     private static Properties parseProperties;
     
-    public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
+    public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath, String sessionId) throws Throwable{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         HandHeldUpdateLocationAndCheckOutResponseDTO updateLocationAndCheckOutResponseObj = new HandHeldUpdateLocationAndCheckOutResponseDTO();
         loginRequestObj.setLoginId(req.getLoginId());
         loginRequestObj.setRemoteHost(remoteHost);
-        loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
+        loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath, sessionId);
         LocationCodeRequestDTO locationCodeObj = new LocationCodeRequestDTO();
         String businessUnit;
         String loginId;
@@ -171,7 +171,7 @@ public class HandHeldAssetManagementService {
             updateLocationAndCheckOutResponseObj.setMessageType(assetSaveResponseObj.getMessageType());
         }finally{
             if(!StringHelper.isNullorEmpty(loginUserObj.getDefaultBU()) && !StringHelper.isNullorEmpty(loginUserObj.getLoginId())){
-                logout(loginUserObj.getLoginId(),loginUserObj.getDefaultBU(),remoteHost,absoluteContexPath);
+                logout(loginUserObj.getLoginId(),loginUserObj.getDefaultBU(),remoteHost,absoluteContexPath,sessionId);
             }
         }
        
@@ -179,13 +179,13 @@ public class HandHeldAssetManagementService {
         
     }
     
-    public HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
+    public HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath, String sessionId) throws Throwable{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         HandHeldUpdateLocationAndCheckOutResponseDTO updateLocationAndCheckOutResponseObj = new HandHeldUpdateLocationAndCheckOutResponseDTO();
         loginRequestObj.setLoginId(req.getLoginId());
         loginRequestObj.setRemoteHost(remoteHost);
-        loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
+        loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath, sessionId);
         LocationCodeRequestDTO locationCodeObj = new LocationCodeRequestDTO();
         String businessUnit;
         String loginId;
@@ -259,21 +259,21 @@ public class HandHeldAssetManagementService {
             updateLocationAndCheckOutResponseObj.setMessageType(assetSaveResponseObj.getMessageType());
         }finally{
             if(!StringHelper.isNullorEmpty(loginUserObj.getDefaultBU()) && !StringHelper.isNullorEmpty(loginUserObj.getLoginId())){
-                logout(loginUserObj.getLoginId(),loginUserObj.getDefaultBU(),remoteHost,absoluteContexPath);
+                logout(loginUserObj.getLoginId(),loginUserObj.getDefaultBU(),remoteHost,absoluteContexPath,sessionId);
             }
         }
-        logout(loginUserObj.getLoginId(),loginUserObj.getDefaultBU(),remoteHost,absoluteContexPath);
+        logout(loginUserObj.getLoginId(),loginUserObj.getDefaultBU(),remoteHost,absoluteContexPath,sessionId);
         return updateLocationAndCheckOutResponseObj;
     }
     
     
-     public HandHeldToolUsageGetOperationResponseDTO getHandHeldToolUsageOperation(HandHeldToolUsageGetOperationRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
+     public HandHeldToolUsageGetOperationResponseDTO getHandHeldToolUsageOperation(HandHeldToolUsageGetOperationRequestDTO req, String remoteHost, String absoluteContexPath, String sessionId) throws Throwable{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         HandHeldToolUsageGetOperationResponseDTO toolUsageGetOperationResponseObj = new HandHeldToolUsageGetOperationResponseDTO();
         loginRequestObj.setLoginId(req.getLoginId());
         loginRequestObj.setRemoteHost(remoteHost);
-        loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
+        loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath, sessionId);
         req.setWorkOrder(getStrippedWorkOrderId(req.getWorkOrder(), absoluteContexPath));
         String businessUnit;
         
@@ -292,7 +292,7 @@ public class HandHeldAssetManagementService {
         return toolUsageGetOperationResponseObj;
      }
      
-     public HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(HandHeldToolUsageUpdateWORequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable {
+     public HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(HandHeldToolUsageUpdateWORequestDTO req, String remoteHost, String absoluteContexPath, String sessionId) throws Throwable {
         HandHeldToolUsageUpdateWOResponseDTO toolUsageUpdateWO = new HandHeldToolUsageUpdateWOResponseDTO();
         List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
@@ -301,7 +301,7 @@ public class HandHeldAssetManagementService {
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         loginRequestObj.setLoginId(req.getLoginId());
         loginRequestObj.setRemoteHost(remoteHost);
-        UserLoginResponseDTO loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj, absoluteContexPath);
+        UserLoginResponseDTO loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj, absoluteContexPath, sessionId);
 
         req.setLoginId(loginUserObj.getLoginId());
         req.setWorkOrder(getStrippedWorkOrderId(req.getWorkOrder(), absoluteContexPath));
@@ -353,13 +353,13 @@ public class HandHeldAssetManagementService {
             toolUsageUpdateWO.setMessage(assetSaveResponseObj.getMessage());
             toolUsageUpdateWO.setMessageType(assetSaveResponseObj.getMessageType());
         } finally {
-            logout(req.getLoginId(), req.getBusinessUnit(),remoteHost,absoluteContexPath);
+            logout(req.getLoginId(), req.getBusinessUnit(),remoteHost,absoluteContexPath, sessionId);
         }
         
         return toolUsageUpdateWO;
      }
      
-     public AssetSaveResponseDTO updateAssetsUsageIP(HandHeldToolUsageUpdateIPRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable {
+     public AssetSaveResponseDTO updateAssetsUsageIP(HandHeldToolUsageUpdateIPRequestDTO req, String remoteHost, String absoluteContexPath, String sessionId) throws Throwable {
         AssetSaveResponseDTO assetSaveResponseObj = new AssetSaveResponseDTO();
         List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
@@ -368,7 +368,7 @@ public class HandHeldAssetManagementService {
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         loginRequestObj.setLoginId(req.getLoginId());
         loginRequestObj.setRemoteHost(remoteHost);
-        UserLoginResponseDTO loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj, absoluteContexPath);
+        UserLoginResponseDTO loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj, absoluteContexPath, sessionId);
         
         req.setLoginId(loginUserObj.getLoginId());
         req.setWorkOrder(getStrippedWorkOrderId(req.getWorkOrder(), absoluteContexPath));
@@ -429,19 +429,19 @@ public class HandHeldAssetManagementService {
             gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
             gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
         } finally {
-            logout(req.getLoginId(), req.getBusinessUnit(),remoteHost,absoluteContexPath);
+            logout(req.getLoginId(), req.getBusinessUnit(),remoteHost,absoluteContexPath, sessionId);
         }
         return assetSaveResponseObj;
      }
      
      
-    public HandHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(HandHeldCheckInToolGetBURequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
+    public HandHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(HandHeldCheckInToolGetBURequestDTO req, String remoteHost, String absoluteContexPath, String sessionId) throws Throwable{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         HandHeldCheckInToolGetBUResponseDTO getBuRequestObj = new HandHeldCheckInToolGetBUResponseDTO();
         loginRequestObj.setLoginId(req.getLoginId());
         loginRequestObj.setRemoteHost(remoteHost);
-        loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
+        loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath, sessionId);
         String businessUnit;
         
         if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
@@ -460,13 +460,13 @@ public class HandHeldAssetManagementService {
     
     }
     
-    public AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(HandHeldToolUsageGetOperationRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
+    public AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(HandHeldToolUsageGetOperationRequestDTO req, String remoteHost, String absoluteContexPath, String sessionId) throws Throwable{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         AssetUsageIpSnResponseListDTO toolUsageOperationAndIpSnResponseListObj = new AssetUsageIpSnResponseListDTO();
         loginRequestObj.setLoginId(req.getLoginId());
         loginRequestObj.setRemoteHost(remoteHost);
-        loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
+        loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath, sessionId);
         req.setWorkOrder(getStrippedWorkOrderId(req.getWorkOrder(), absoluteContexPath));
         String businessUnit;
         
@@ -563,9 +563,9 @@ public class HandHeldAssetManagementService {
         return handHeldToolUsageGetOperationResponseObj;
     }
     
-    public UserLoginResponseDTO validateLoginIdAndGetUserObj(UserLoginRequestDTO req, String absoluteContexPath) throws Throwable {
+    public UserLoginResponseDTO validateLoginIdAndGetUserObj(UserLoginRequestDTO req, String absoluteContexPath, String sessionId) throws Throwable {
         req.setLoginId(getStrippedLoginId(req.getLoginId(), absoluteContexPath));
-        return (userService.login(req, false, EnumTypes.APPLICATION_ID.HANDHELD_ASSET, absoluteContexPath));
+        return (userService.login(req, false, EnumTypes.APPLICATION_ID.HANDHELD_ASSET, absoluteContexPath, sessionId));
     }
     
     private static void loadParseProperties(String absoluteContexPath) throws FileNotFoundException, IOException {
@@ -636,12 +636,12 @@ public class HandHeldAssetManagementService {
         return isValid;
     }
     
-    public UserLoginResponseDTO logout(String loginId, String businessUnit, String client, String absoluteContexPath) throws Exception{
+    public UserLoginResponseDTO logout(String loginId, String businessUnit, String client, String absoluteContexPath, String sessionId) throws Exception{
         UserLoginResponseDTO res = new UserLoginResponseDTO();
         UserLoginRequestDTO loginObj = new UserLoginRequestDTO();
         loginObj.setBusinessUnit(businessUnit);
         loginObj.setLoginId(loginId);
-        userService.logout(loginObj, client, absoluteContexPath, APPLICATION_ID.HANDHELD_ASSET.toString(), false);
+        userService.logout(loginObj, client, absoluteContexPath, APPLICATION_ID.HANDHELD_ASSET.toString(), false, sessionId);
         return res;
     }
             

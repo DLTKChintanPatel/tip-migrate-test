@@ -36,6 +36,8 @@ import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpServletRequest;
+
 /**
  *
  * @author mob
@@ -122,11 +124,11 @@ public class AssetManagementController {
     }
     
     @RequestMapping(value = "/AssetManagement/checkInAssets", method = RequestMethod.PUT)
-    public AssetSaveResponseDTO checkInAssets(@RequestBody AssetSaveRequestListDTO req) {
+    public AssetSaveResponseDTO checkInAssets(@RequestBody AssetSaveRequestListDTO req, HttpServletRequest request) {
         AssetSaveResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = assetManagementService.checkInAssets(req, null, null, null);
+                response = assetManagementService.checkInAssets(req, null, null, null, request.getSession().getId());
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);

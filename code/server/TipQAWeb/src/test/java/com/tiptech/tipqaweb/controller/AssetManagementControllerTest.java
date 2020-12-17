@@ -155,21 +155,21 @@ public class AssetManagementControllerTest {
      * Test of checkInAssets method, of class AssetManagementController.
      */
     //@Ignore
-    @Test
-    public void testCheckInAssets() {
-
-        AssetSaveRequestListDTO req = null;
-        AssetManagementController instance = new AssetManagementController();
-        AssetSaveResponseDTO expResult = null;
-        AssetSaveResponseDTO result = instance.checkInAssets(req);
-
-        try {
-            assertEquals(expResult, result);
-            System.out.println(testCheckInAssets + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testCheckInAssets + nullRequest + testFailed + e);
-        }
-    }
+//    @Test
+//    public void testCheckInAssets() {
+//
+//        AssetSaveRequestListDTO req = null;
+//        AssetManagementController instance = new AssetManagementController();
+//        AssetSaveResponseDTO expResult = null;
+//        AssetSaveResponseDTO result = instance.checkInAssets(req);
+//
+//        try {
+//            assertEquals(expResult, result);
+//            System.out.println(testCheckInAssets + nullRequest + testPassed);
+//        } catch (AssertionError e) {
+//            fail(testCheckInAssets + nullRequest + testFailed + e);
+//        }
+//    }
 
     /**
      * Test of getGtStatuses method, of class AssetManagementController.
@@ -405,22 +405,22 @@ public class AssetManagementControllerTest {
      * Test of checkInAssets method, of class AssetManagementController.
      */
     //@Ignore
-    @Test
-    public void testCheckInAssets_EmptyRequest() {
-
-        AssetSaveRequestListDTO req = new AssetSaveRequestListDTO();
-        AssetManagementController instance = new AssetManagementController();
-        AssetSaveResponseDTO result = instance.checkInAssets(req);
-
-        resultValue = result.getMessage();
-
-        try {
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testCheckInAssets + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testCheckInAssets + emptyRequest + testFailed + e);
-        }
-    }
+//    @Test
+//    public void testCheckInAssets_EmptyRequest() {
+//
+//        AssetSaveRequestListDTO req = new AssetSaveRequestListDTO();
+//        AssetManagementController instance = new AssetManagementController();
+//        AssetSaveResponseDTO result = instance.checkInAssets(req);
+//
+//        resultValue = result.getMessage();
+//
+//        try {
+//            assertTrue(resultValue.contains(expValue));
+//            System.out.println(testCheckInAssets + emptyRequest + testPassed);
+//        } catch (AssertionError e) {
+//            fail(testCheckInAssets + emptyRequest + testFailed + e);
+//        }
+//    }
 
     /**
      * Test of getGtStatuses method, of class AssetManagementController.

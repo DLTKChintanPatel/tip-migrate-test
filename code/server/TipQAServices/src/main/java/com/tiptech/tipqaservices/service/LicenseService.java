@@ -50,7 +50,7 @@ public class LicenseService {
     @Autowired
     private DateUtils dateUtils;
 
-    public LicenseResponseDTO verifyLicense(LicenseRequestDTO licenseRequestDTO, String absoluteContextPath) throws Exception {
+    public LicenseResponseDTO verifyLicense(LicenseRequestDTO licenseRequestDTO, String absoluteContextPath, String sessionId) throws Exception {
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
         String client = licenseRequestDTO.getClient();
         String moduleId = licenseRequestDTO.getModuleId();
@@ -143,7 +143,7 @@ public class LicenseService {
 
         //Sync up the G_AUDIT: Insert org Update on login, Delete on logout
         if ( (!EnumTypes.MRP_TYPE.getInterfaceKeyIds().contains(moduleId)) &&
-             (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout))) {
+             (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout, sessionId))) {
                 licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 licenseResponseDTO.setMessage(String.format("Error on sync up GAudit"));
                 return licenseResponseDTO;
@@ -152,7 +152,7 @@ public class LicenseService {
         return licenseResponseDTO;
     }    
 
-    public LicenseResponseDTO removeAudit(LicenseRequestDTO licenseRequestDTO, String absoluteContextPath) throws Exception {
+    public LicenseResponseDTO removeAudit(LicenseRequestDTO licenseRequestDTO, String absoluteContextPath, String sessionId) throws Exception {
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
         String client = licenseRequestDTO.getClient();
         String moduleId = licenseRequestDTO.getModuleId();
@@ -182,7 +182,7 @@ public class LicenseService {
         }
         
         //Sync up the G_AUDIT: Delete on logout
-        if (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout)) {
+        if (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout, sessionId)) {
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(String.format("Error on sync up GAudit"));
             return licenseResponseDTO;

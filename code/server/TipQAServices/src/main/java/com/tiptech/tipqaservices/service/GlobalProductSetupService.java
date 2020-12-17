@@ -104,7 +104,7 @@ public class GlobalProductSetupService {
         return result;
     }
     
-    private LicenseResponseDTO getLicenseInfo(String client) throws Exception {
+    private LicenseResponseDTO getLicenseInfo(String client, String sessionId) throws Exception {
         String absoluteContextPath = context.getRealPath("");
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
         licenseRequestDTO.setLoginId(userInfo.getLoginId());
@@ -113,18 +113,18 @@ public class GlobalProductSetupService {
         licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.TIPQA.toString());
         licenseRequestDTO.setIsSupplierRestricted(userInfo.getRestrictSupplier() != null);
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
-        LicenseResponseDTO response = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
+        LicenseResponseDTO response = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath, sessionId);
         return response;
     }
 
-    public GSetupDTO getGSetup(String client) throws Exception {
+    public GSetupDTO getGSetup(String client, String sessionId) throws Exception {
         GSetupDTO response = new GSetupDTO();
         GSetup gSetup = gSetupDao.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         BeanUtils.copyProperties(gSetup, response);
         
         List<GSetupModule> modList = modulesToList(response.getClientEnabledModules());
         
-        LicenseResponseDTO lic = getLicenseInfo(client);
+        LicenseResponseDTO lic = getLicenseInfo(client, sessionId);
         response.setLicenseInfo(lic);
         
         if(!lic.isSfe()) {
@@ -156,13 +156,13 @@ public class GlobalProductSetupService {
         return response;
     }
 
-    public GSetupHistDTO getGSetupHist(String client) throws Exception {
+    public GSetupHistDTO getGSetupHist(String client, String sessionId) throws Exception {
         GSetupHistDTO response = new GSetupHistDTO();
         
         List<GSetup> gSetupList = gSetupDao.getGSetupHist();
         
         List<GSetupDTO> gSetupDtoList = new ArrayList<>();
-        LicenseResponseDTO licDto = getLicenseInfo(client);
+        LicenseResponseDTO licDto = getLicenseInfo(client, sessionId);
         
         for(GSetup gSetup : gSetupList) {
             GSetupDTO gSetupDto = new GSetupDTO();
@@ -178,7 +178,7 @@ public class GlobalProductSetupService {
     }
 
     @Transactional
-    public GSetupDTO updateGSetup(GSetupDTO request, String client) throws Exception {
+    public GSetupDTO updateGSetup(GSetupDTO request, String client, String sessionId) throws Exception {
         // there is no 'updateRelation', we always create a new record
         Session session = sessionFactory.getCurrentSession();
 
@@ -202,7 +202,7 @@ public class GlobalProductSetupService {
             newSetup.setCommentsMtsn(mtsn);
         }
         List<GSetupModule> modList = request.getClientModuleList();
-        LicenseResponseDTO lic = getLicenseInfo(client);
+        LicenseResponseDTO lic = getLicenseInfo(client, sessionId);
         if("T".equals(newSetup.getStoreAttachmentsToFile())) {
             if(StringHelper.isNullorEmpty(newSetup.getFileStoragePath())) {
                 response.setMessage("FILE_STORAGE_PATH_CANNOT_BE_EMPTY");
@@ -242,7 +242,7 @@ public class GlobalProductSetupService {
         if(request.getLicenseInfo() != null) {
             response.setLicenseInfo(request.getLicenseInfo());
         } else {
-            response.setLicenseInfo(getLicenseInfo(client));
+            response.setLicenseInfo(getLicenseInfo(client, sessionId));
         }
 
         return response;

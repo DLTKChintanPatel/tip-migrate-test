@@ -305,7 +305,7 @@ public class AssetManagementService {
         updateGtMaster(asset, toolType, stockRoom, EnumTypes.ASSET_TRANSACTION_TYPE.UPDATE_LOCATION_EMPLOYEE, gtType);
     }
 
-    public AssetSaveResponseDTO checkInAssets(AssetSaveRequestListDTO req, String calledFrom, String remoteHost, String absPath) throws Exception {
+    public AssetSaveResponseDTO checkInAssets(AssetSaveRequestListDTO req, String calledFrom, String remoteHost, String absPath, String sessionId) throws Exception {
         AssetSaveResponseDTO assetSave = new AssetSaveResponseDTO();
         String loginId;
         String businessUnit;
@@ -341,7 +341,7 @@ public class AssetManagementService {
                 UserLoginRequestDTO obj = new UserLoginRequestDTO();
                 obj.setLoginId(loginId);
                 obj.setBusinessUnit(businessUnit);
-                userService.logout(obj, remoteHost, absPath, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(), false);
+                userService.logout(obj, remoteHost, absPath, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(), false, sessionId);
             }
         }
         return assetSave;
