@@ -1,4 +1,4 @@
-// LINT_TAG 593193D87479A11605BAD406BF59B63ECB69647B3622B071914750CC60B3D47E
+// LINT_TAG 56EB39161CE140ED86528F7C7B036B67FE46EB3BBA32A376B9AF0E554DD4DE89
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -238,6 +238,7 @@ class ReceivingInspectionController extends ComponentController {
             elementToView.isFlowOverIconVisible = true;
             if (elementToView.elementType === 'receiverInterface') {
                 elementToView.isLockIconVisible = true;
+                elementToView.maxlength = 50;
             }
         }
 

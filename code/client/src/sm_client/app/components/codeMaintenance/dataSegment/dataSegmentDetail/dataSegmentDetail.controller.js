@@ -1,4 +1,4 @@
-// LINT_TAG 794CB8D8BE0CD7A4A2F765BADF100AC84012C3F8FFB99D3D69B92D425ED74120
+// LINT_TAG 2F0EB041594DD7A8992831F115B9F71C08654C49D0F5F88F0E94BCB58A11FB7D
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -304,6 +304,8 @@ class DataSegmentDetailController extends DataSegmentController {
             }
             if (this.previewElement.elementType == 'attachmentbarWithTextarea') {
                 this.previewElement.attachmentSettings = this.getAttachmentSettings();
+            } else if (this.previewElement.elementType == "receiverInterface" && !this.newRecord) {
+                this.filteredReceiverIntefaceFieldList = angular.copy(this.receiverIntefaceFieldList);
             }
             if (this.previewElement.elementType == 'recordAsset') {
                 let subElements = [];
@@ -1778,10 +1780,10 @@ class DataSegmentDetailController extends DataSegmentController {
         }
         if (this.newRecord && this.segmentRecord.appliesToRI && this.selectedElementType.id == 'receiverInterface') {
             this.filterReceiverInterfaceSegmentOptions();
-            return;
+        } else if (!this.objectIsEmpty(this.segmentRecord)) {
+            this.dataModified();
+            this.updatePreviewElement();
         }
-        this.dataModified();
-        this.updatePreviewElement();
     }
 
     onRICheckBoxSelect() {

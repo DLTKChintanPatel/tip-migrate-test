@@ -1,4 +1,4 @@
-// LINT_TAG C8ED9695C265E7BA4232AC12222114FBBE63993EBF86F324C8AFF94A74C6750B
+// LINT_TAG 3D86F3FE43AAC2D37EB961CB08FB6FF103938010947B930AE5B45CC40A6BD405
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -311,6 +311,9 @@ class TraceableResultController extends RIResultController {
                     $log.info( 'onValueChanged', args );
                     self.valueChanged();
                 };
+            }
+            if (e.dataField == 'custom1' || e.dataField == 'custom2' || e.dataField == 'custom3') {
+                e.editorOptions.maxLength = 50;
             }
         };
         return gridConfig;

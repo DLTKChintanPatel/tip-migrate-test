@@ -1,4 +1,4 @@
-// LINT_TAG 2A1A25B826FA8C5D2192A1AD915C7CF04EE9E84DCE06E6679E956A6808AAAC21
+// LINT_TAG 78CF50798DBE3E44CA5B6EDE77533F74D340311708DFE19449EAED30469EC699
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2743,6 +2743,7 @@ class NonconformanceController extends ComponentController {
                 elementToView.isRequiredIconVisible = false;
                 elementToView.canFlowOver = false;
                 elementToView.isRequired = false;
+                elementToView.maxlength = 50;
             }
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
