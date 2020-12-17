@@ -1,4 +1,4 @@
-// LINT_TAG 4FB07603A7EDEED89665C42FB4DA95AB3C51B44DF7810D734B5E05616E323DC1
+// LINT_TAG 81E2609C894D9ECFD5A49A528EC3A84BEF05A7104C1DE9967A4797788D6A389A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6335,6 +6335,7 @@ public class InspectionService {
         if (isNull(ipSkipLotRecord)) {
             return response;
         } else {
+            Date currentDate = dateUtils.getCurrentDBDate();
             if (!isNullorEmpty(ipSkipLotRecord.getPartGroup())) {
                 IpSkipLot newIpSkipLot = new IpSkipLot();
                 String [] excludeList = {"ipSkipLotPk"};
@@ -6345,7 +6346,7 @@ public class InspectionService {
                 newIpSkipLot.setPartRevision(request.getPartRevision());
                 newIpSkipLot.setOperationCode(request.getOperationCode());
                 newIpSkipLot.setWhoModified(userInfo.getLoginId());
-                newIpSkipLot.setDateModified(dateUtils.getCurrentDBDate());
+                newIpSkipLot.setDateModified(currentDate);
                 ipSkipLotRecord = this.saveAndFetchIpSkipLot(newIpSkipLot, true, request.getBusinessUnit());
             }
 
@@ -6353,7 +6354,8 @@ public class InspectionService {
                 ipSkipLotRecord.setQualLotsCompl(ipSkipLotRecord.getQualLotsCompl() + 1);
                 ipSkipLotRecord.setRevision(ipSkipLotRecord.getRevision() + 1);
                 ipSkipLotRecord.setWhoModified(userInfo.getLoginId());
-                ipSkipLotRecord.setDateModified(dateUtils.getCurrentDBDate());
+                ipSkipLotRecord.setDateModified(currentDate);
+                ipSkipLotRecord.setLastInspection(currentDate);
                 ipSkipLotDAO.saveOrUpdateIpSkipLot(ipSkipLotRecord, false);
                 return response;
             }
@@ -6373,6 +6375,7 @@ public class InspectionService {
         IPInspectRecord createdIp = response.getIpRec();
         IpRecord ipRecord = inspectionDAO.getIpRecord( createdIp.getBusinessUnit(), createdIp.getIpsn() );
         ipRecord.setInspStatus("C");
+        ipRecord.setQtyAccepted(ipRecord.getLotQty());
         ipRecord.setDateCompleted( curDate );
         ipRecord.setIptype("S");
         ipRecord.setRevision(ipRecord.getRevision() + 1);
