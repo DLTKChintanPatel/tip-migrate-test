@@ -1,4 +1,4 @@
-// LINT_TAG A27804930CF5EB5F993B248497857CDEF3746B6FEF974DF30BC4CBAA30496856
+// LINT_TAG 267591D90B90E201EFC420F4F12C81B5E02E3661DEED9A63CB02F9D624A1C34A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
@@ -642,19 +643,48 @@ public class ApprovalGroupService {
         return response;
     }
     
-    public ApprGroupsOverviewResponseDTO getApprGroupsIds(ApprGroupsRequestDTO req) throws Throwable {
+    public ApprGroupsOverviewResponseDTO getApprGroupsIds(ApprGroupsRequestDTO req) {
         ApprGroupsOverviewResponseDTO response = new ApprGroupsOverviewResponseDTO();
         List<ApprGroupsOverviewDTO> res = new ArrayList<>();
 //                gApprGroupsToLoginRelDAO.getApprGroupsIds(req.getApprovalGroup(), req.getModule(), req.getBusinessUnit(), req.isApproval());
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        Set<String> loginIdSet = new HashSet<>();
+        if(!isNullorEmpty(req.getModule())) {
+            List<GApprGroupsToLoginRel> gApprGroupsRelRecords = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(null,
+                    req.getApprovalGroup(), buList, req.getModule(), null);
+            if (gApprGroupsRelRecords != null) {
+                for (GApprGroupsToLoginRel relation : gApprGroupsRelRecords) {
+                    if (!loginIdSet.contains(relation.getLoginid())) {
+                        loginIdSet.add(relation.getLoginid());
+                        AcIds acIds = userDAO.getAcIds(relation.getLoginid());
+                        ApprGroupsOverviewDTO rec = new ApprGroupsOverviewDTO();
+                        if(acIds != null) {
+                            rec.setFirstname(acIds.getFirstname());
+                            rec.setLastname(acIds.getLastname());
+                            rec.setPhone(acIds.getPhone());
+                            rec.setPhoneExtension(acIds.getPhoneExtension());
+                            rec.setEmail(acIds.getEmail());
+                            AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(relation.getLoginid(), req.getBusinessUnit());
+                            if(acIdsBum != null) {
+                                rec.setPersonnelTitle(acIdsBum.getPersonnelTitle());
+                            }
+                        }
+                        rec.setLoginid(relation.getLoginid());
+                        rec.setBusinessUnit(req.getBusinessUnit());
+                        res.add(rec);
+                    }
+                }
+            }
+        }
+
         List<GSecToApprGrp> gSecToApprList = securityDao.getSecGrpAssociatedToApprovalGrp(req.getApprovalGroup(), req.getBusinessUnit());
         if (gSecToApprList != null && !gSecToApprList.isEmpty()) {
-            List<String> uniqueLoginIdList = new ArrayList<String>();
             for (GSecToApprGrp rel : gSecToApprList) {
                 List<SecGroupLoginRelDTO> loginIdList = securityDao.getSecGrpToLoginIdList(rel.getSecurityGroup(), req.getBusinessUnit());
                 if(!isNull(loginIdList) && !loginIdList.isEmpty()){
                     for(SecGroupLoginRelDTO secToLoginId : loginIdList){
-                        if(!uniqueLoginIdList.contains(secToLoginId.getLoginId())){
-                            uniqueLoginIdList.add(secToLoginId.getLoginId());
+                        if(!loginIdSet.contains(secToLoginId.getLoginId())){
+                            loginIdSet.add(secToLoginId.getLoginId());
                             ApprGroupsOverviewDTO rec = new ApprGroupsOverviewDTO();
                             rec.setFirstname(secToLoginId.getFirstName());
                             rec.setLastname(secToLoginId.getLastName());
