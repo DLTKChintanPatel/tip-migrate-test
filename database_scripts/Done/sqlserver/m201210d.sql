@@ -63,6 +63,7 @@ Else
         END;
         
         CLOSE constraint_cur;
+        DEALLOCATE constraint_cur;
         -- DELETE THE CONSTRAINT FIRST  -ENDS
 		
         set @ex = dbo.indexExists('Q_JOIN', 'Q_JOIN_IDX');
