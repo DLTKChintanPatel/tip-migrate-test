@@ -822,39 +822,47 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
 
     private void populateBomLowerIdFromView(StgBomLower stgBomLower, Object[] lowerQueryResult) {
-        stgBomLower.setLlOrder(BigDecimal.valueOf(((Short) lowerQueryResult[0]).longValue()));
-        stgBomLower.setLlPartNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[1]));
-        stgBomLower.setTraceBySerialNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[6]));
-        stgBomLower.setTraceByLotCode(StringHelper.getStringValueFromQueryResult(lowerQueryResult[7]));
-        stgBomLower.setTraceByDateCode((lowerQueryResult[8] != null)? String.valueOf(lowerQueryResult[8]) : "F");
-        stgBomLower.setTraceByReceiverNumber((lowerQueryResult[9] != null)? String.valueOf(lowerQueryResult[9]) : "F");
-        stgBomLower.setLlComponentRelease(StringHelper.getStringValueFromQueryResult(lowerQueryResult[14]));
-        stgBomLower.setTraceByUid((lowerQueryResult[20] != null)? String.valueOf(lowerQueryResult[20]) : "F");
-        stgBomLower.setTraceByHeatCode((lowerQueryResult[21] != null)? String.valueOf(lowerQueryResult[21]) : "F");
-        stgBomLower.setTraceByWorkOrder((lowerQueryResult[22] != null)? String.valueOf(lowerQueryResult[22]) : "F");
-        stgBomLower.setTraceByShelfLife(StringHelper.getStringValueFromQueryResult(lowerQueryResult[23]));
-        stgBomLower.setTimeControlledItem((lowerQueryResult[25] != null)? String.valueOf(lowerQueryResult[25]) : "F");
-        stgBomLower.setSoftwareRequired((lowerQueryResult[26] != null)? String.valueOf(lowerQueryResult[26]) : "F");
-        stgBomLower.setItemType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[27]));
-        stgBomLower.setSoftwareType((lowerQueryResult[28] != null)? String.valueOf(lowerQueryResult[28]) : "F");
-        stgBomLower.setAttachmentGrp((lowerQueryResult[32] != null)? Long.valueOf(String.valueOf(lowerQueryResult[32])) : 0L);
-        stgBomLower.setLlPartRev(StringHelper.getStringValueFromQueryResult(lowerQueryResult[2]));
-        stgBomLower.setLlQuantity((BigDecimal) lowerQueryResult[3]);
-        stgBomLower.setLlCustCode((lowerQueryResult[4] != null)? String.valueOf(lowerQueryResult[4]) : null);
-        stgBomLower.setLlRefDesignator(StringHelper.getStringValueFromQueryResult(lowerQueryResult[5]));
-        stgBomLower.setLlQtyType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[10]));
-        stgBomLower.setLlComponentFindNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[11]));
-        stgBomLower.setLlComponentLnNumber(lowerQueryResult[12] == null ? null: Long.valueOf(String.valueOf(lowerQueryResult[12])));
-        stgBomLower.setLlComponentType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[13]));
-        stgBomLower.setLlComponentReleaseDate((lowerQueryResult[15] != null)? (Date) lowerQueryResult[15] : null);
-        stgBomLower.setLlComponentBomConfigId(StringHelper.getStringValueFromQueryResult(lowerQueryResult[16]));
-        stgBomLower.setLlMakeBuy(StringHelper.getStringValueFromQueryResult(lowerQueryResult[17]));
-        stgBomLower.setLlEffectStartDate((lowerQueryResult[18] != null)? (Date) lowerQueryResult[18] : null);
-        stgBomLower.setLlEffectEndDate((lowerQueryResult[19] != null)? (Date) lowerQueryResult[19] : null);
-        stgBomLower.setLifeCycleDuration((lowerQueryResult[24] != null)?  Long.valueOf(String.valueOf(lowerQueryResult[24])) : null);
-        stgBomLower.setPhantomNextAssembly(StringHelper.getStringValueFromQueryResult(lowerQueryResult[29]));
-        stgBomLower.setEcpNumber((lowerQueryResult[30] != null)? String.valueOf(lowerQueryResult[30]) : null);
-        stgBomLower.setLlCustMtsn((lowerQueryResult[31] != null)? Long.valueOf(String.valueOf(lowerQueryResult[31])) : null);
+        if(lowerQueryResult != null && lowerQueryResult.length > 0) {
+            Number llOrder = (Number) lowerQueryResult[0];
+            if(llOrder != null) {
+                stgBomLower.setLlOrder(BigDecimal.valueOf(llOrder.longValue()));
+            } else {
+                stgBomLower.setLlOrder(BigDecimal.ZERO);
+            }
+
+            stgBomLower.setLlPartNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[1]));
+            stgBomLower.setTraceBySerialNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[6]));
+            stgBomLower.setTraceByLotCode(StringHelper.getStringValueFromQueryResult(lowerQueryResult[7]));
+            stgBomLower.setTraceByDateCode((lowerQueryResult[8] != null) ? String.valueOf(lowerQueryResult[8]) : "F");
+            stgBomLower.setTraceByReceiverNumber((lowerQueryResult[9] != null) ? String.valueOf(lowerQueryResult[9]) : "F");
+            stgBomLower.setLlComponentRelease(StringHelper.getStringValueFromQueryResult(lowerQueryResult[14]));
+            stgBomLower.setTraceByUid((lowerQueryResult[20] != null) ? String.valueOf(lowerQueryResult[20]) : "F");
+            stgBomLower.setTraceByHeatCode((lowerQueryResult[21] != null) ? String.valueOf(lowerQueryResult[21]) : "F");
+            stgBomLower.setTraceByWorkOrder((lowerQueryResult[22] != null) ? String.valueOf(lowerQueryResult[22]) : "F");
+            stgBomLower.setTraceByShelfLife(StringHelper.getStringValueFromQueryResult(lowerQueryResult[23]));
+            stgBomLower.setTimeControlledItem((lowerQueryResult[25] != null) ? String.valueOf(lowerQueryResult[25]) : "F");
+            stgBomLower.setSoftwareRequired((lowerQueryResult[26] != null) ? String.valueOf(lowerQueryResult[26]) : "F");
+            stgBomLower.setItemType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[27]));
+            stgBomLower.setSoftwareType((lowerQueryResult[28] != null) ? String.valueOf(lowerQueryResult[28]) : "F");
+            stgBomLower.setAttachmentGrp((lowerQueryResult[32] != null) ? Long.valueOf(String.valueOf(lowerQueryResult[32])) : 0L);
+            stgBomLower.setLlPartRev(StringHelper.getStringValueFromQueryResult(lowerQueryResult[2]));
+            stgBomLower.setLlQuantity((BigDecimal) lowerQueryResult[3]);
+            stgBomLower.setLlCustCode((lowerQueryResult[4] != null) ? String.valueOf(lowerQueryResult[4]) : null);
+            stgBomLower.setLlRefDesignator(StringHelper.getStringValueFromQueryResult(lowerQueryResult[5]));
+            stgBomLower.setLlQtyType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[10]));
+            stgBomLower.setLlComponentFindNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[11]));
+            stgBomLower.setLlComponentLnNumber(lowerQueryResult[12] == null ? null : Long.valueOf(String.valueOf(lowerQueryResult[12])));
+            stgBomLower.setLlComponentType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[13]));
+            stgBomLower.setLlComponentReleaseDate((lowerQueryResult[15] != null) ? (Date) lowerQueryResult[15] : null);
+            stgBomLower.setLlComponentBomConfigId(StringHelper.getStringValueFromQueryResult(lowerQueryResult[16]));
+            stgBomLower.setLlMakeBuy(StringHelper.getStringValueFromQueryResult(lowerQueryResult[17]));
+            stgBomLower.setLlEffectStartDate((lowerQueryResult[18] != null) ? (Date) lowerQueryResult[18] : null);
+            stgBomLower.setLlEffectEndDate((lowerQueryResult[19] != null) ? (Date) lowerQueryResult[19] : null);
+            stgBomLower.setLifeCycleDuration((lowerQueryResult[24] != null) ? Long.valueOf(String.valueOf(lowerQueryResult[24])) : null);
+            stgBomLower.setPhantomNextAssembly(StringHelper.getStringValueFromQueryResult(lowerQueryResult[29]));
+            stgBomLower.setEcpNumber((lowerQueryResult[30] != null) ? String.valueOf(lowerQueryResult[30]) : null);
+            stgBomLower.setLlCustMtsn((lowerQueryResult[31] != null) ? Long.valueOf(String.valueOf(lowerQueryResult[31])) : null);
+        }
     }
 
     public Boolean processWorkOrderBomLower(AgentInfoDTO agentInfo, long logId, DeltekToQAOptions agentOptions, List<AgentLogDTO> logs,
