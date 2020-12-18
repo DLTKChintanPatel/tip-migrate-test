@@ -6047,6 +6047,10 @@ class NcIdentificationController extends NonconformanceController {
         }
         let ncMultipleReceiverList = [];
         for (let i = 0; i < this.assocaitedReceiversGridData.length; i++) {
+            let addedReceiverQty = null;
+            if (this.newlyAddedReceiverRow.receiverNum == this.assocaitedReceiversGridData[i].receiverNum) {
+                addedReceiverQty = this.assignGridData.length;
+            }
             let ncMutipleReceivers = {
                 "ncMultipleReceiversPk": this.assocaitedReceiversGridData[i].ncMultipleReceiversPk,
                 "ncsn":                  this.assocaitedReceiversGridData[i].ncsn,
@@ -6054,7 +6058,7 @@ class NcIdentificationController extends NonconformanceController {
                 "poNumber":              this.assocaitedReceiversGridData[i].poNumber,
                 "lineNumber":            this.assocaitedReceiversGridData[i].lineNumber,
                 "businessUnit":          this.assocaitedReceiversGridData[i].businessUnit,
-                "addedReceiverQty":      this.assocaitedReceiversGridData[i].addedReceiverQty,
+                "addedReceiverQty":      this.assocaitedReceiversGridData[i].addedReceiverQty ? this.assocaitedReceiversGridData[i].addedReceiverQty : addedReceiverQty,
                 "releaseNum":            this.assocaitedReceiversGridData[i].releaseNum,
                 "lotQty":                this.assocaitedReceiversGridData[i].lotQty
             };
