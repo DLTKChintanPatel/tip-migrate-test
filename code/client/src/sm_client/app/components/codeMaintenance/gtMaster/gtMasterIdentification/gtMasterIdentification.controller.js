@@ -1825,7 +1825,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_CONTRACT_POSTED"
             },
             {
                 "id":                      "contractAuthDate",
@@ -1841,7 +1842,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_OF_AUTHORIZING_DOCUMENT"
             }
         ];
 

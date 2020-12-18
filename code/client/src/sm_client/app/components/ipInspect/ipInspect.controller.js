@@ -1,4 +1,4 @@
-// LINT_TAG 21EA419BC559C226D7C2A5FBB5DBF8C8AFA1FDB9172A5817A2B635F6BCC516D
+// LINT_TAG 76D5DECB193A1577DCAF7430361AA0871211F483D7CA5B86F406B137B28AB1F5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1682,6 +1682,7 @@ class IpInspectController extends ComponentController {
         this.domain.ipDto.isInitiating = this.isInitiating;
         this.saveFunc = this.saveNewIpRecord;
         if ( this.localCreateValidate() ) {
+            this.domain.isSkipDone = this.domain.ipSetup.skipactive == 'F' ? true : this.domain.isSkipDone;
             if (this.domain.isSkipDone) {
                 this.createIpRecord( this.domain.ipDto ).then( data =>{
                     $log.info( "saveNewIpRecord: ", data );

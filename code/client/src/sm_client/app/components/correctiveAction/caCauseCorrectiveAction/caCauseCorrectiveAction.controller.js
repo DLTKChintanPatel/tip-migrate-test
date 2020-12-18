@@ -475,7 +475,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "LETTER"
             },
             {
                 "id":                      "letterHighest",
@@ -490,7 +491,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "HIGHEST_LETTER"
             },
             {
                 "id":                      "revisedBy",
@@ -506,7 +508,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "revisedDate",
@@ -520,7 +523,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "actionDueDate",
@@ -535,7 +539,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "ACTION_DUE"
             },
             {
                 "id":                      "causeCode",
@@ -557,7 +562,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "drawRedBorder":           false
+                "drawRedBorder":           false,
+                "helpdoc_key": "CAUSE_CODE"
             },
             {
                 "id":                      "correctCode",
@@ -579,7 +585,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "drawRedBorder":           false
+                "drawRedBorder":           false,
+                "helpdoc_key": "CORRECTIVE_ACTION_CODE"
             },
             {
                 "id":                      "costOfQuality",
@@ -594,7 +601,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "COST_OF_QUALITY"
             },
             {
                 "id":                      "preventiveAction",
@@ -609,7 +617,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "PREVENTATIVE_ACTION"
             },
             {
                 "id":                      "correctiveAction",
@@ -624,7 +633,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CORRECTIVE_ACTION"
             },
             {
                 "id":                      "detailTaskPlanReq",
@@ -639,7 +649,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DETAIL_TASK_PLANNING_REQUIRED_FOR_THIS_LINE_ITEM"
             },
 
         ];
@@ -658,7 +669,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "SUB_TIER_SUPPLIER"
             }
 
         ];
@@ -719,7 +731,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "ROOT_CAUSE_TEXT_BUTTON"
             },
 
         ];
@@ -743,7 +756,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CORRECTIVE_ACTION_DESCRIPTION"
             },
 
         ];
@@ -767,7 +781,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "PREVENTATIVE_ACTION_DESCRIPTION"
             },
 
         ];
