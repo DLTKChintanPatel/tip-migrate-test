@@ -6861,17 +6861,23 @@ public class NonconformanceService {
 
         saveTraceableElements(elements, request.getNcsn());
 
+        if (request.isIsAutoAllocate()) {
+            for (NcMultipleReceivers ncMultipleReceiver : request.getNcMultipleReceiverList()) {
+                if(ncMultipleReceiver.getNcMultipleReceiversPk() == 0) {
+                    //Add quantity only for new row
+                    qtyToAdd = qtyToAdd.add(ncMultipleReceiver.getLotQty());
+                    ncMultipleReceiver.setAddedReceiverQty(ncMultipleReceiver.getLotQty());
+                }
+            }
+        }
+
         SaveMultipleReceiverForNcRequestDTO saveReceivers = new SaveMultipleReceiverForNcRequestDTO();
         saveReceivers.setNcMultipleReceiverList(request.getNcMultipleReceiverList());
         saveReceivers.setNcsn(request.getNcsn());
         saveReceivers.setBusinessUnit(request.getBusinessUnit());
         saveReceivers.setNcRecord(request.getNcRecord());
         GetNcMultipleReceiverResponseDTO response = saveNcMultipleReceivers(saveReceivers);
-        if (request.isIsAutoAllocate()) {
-            for (NcMultipleReceivers ncMultipleReceiver : request.getNcMultipleReceiverList()) {
-                qtyToAdd = qtyToAdd.add(ncMultipleReceiver.getLotQty());
-            }
-        }
+
         response.setNcRecord(updateNcData(qtyToAdd, BigDecimal.ZERO, saveReceivers.getNcsn(), saveReceivers.getBusinessUnit(), request.getNcRecord()));
 
         if (request.isIsAutoAllocate()) {
