@@ -142,7 +142,7 @@ class riLabelController extends ReceivingInspectionController {
 
     createLabelDownloadForm (qty) {
         this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + '/ri/downloadLabel';
+        var url = this.API_BASE_URL + 'ri/downloadLabel';
         var form = document.createElement( "form" );
         form.method = "POST";
         form.action = url;
@@ -195,7 +195,7 @@ class riLabelController extends ReceivingInspectionController {
 
     constructCsvDownloadForm () {
         this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + '/ri/downloadCSV';
+        var url = this.API_BASE_URL + 'ri/downloadCSV';
         var form = document.createElement( "form" );
         form.method = "POST";
         form.action = url;
