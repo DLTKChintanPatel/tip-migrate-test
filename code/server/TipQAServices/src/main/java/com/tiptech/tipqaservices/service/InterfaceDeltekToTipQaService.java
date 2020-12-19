@@ -313,7 +313,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgBomLower.setLlQtyType(StringHelper.getStringValueFromQueryResult(queryResult[7]));
                         stgBomLower.setLlMakeBuy(StringHelper.getStringValueFromQueryResult(queryResult[20]));
                         stgBomLower.setLlComponentType(StringHelper.getStringValueFromQueryResult(queryResult[16]));
-                        stgBomLower.setLlComponentLnNumber((long)(short)queryResult[15]);
+
+                        Number llComponentLnNumber = (Number) queryResult[15];
+                        if(llComponentLnNumber != null) {
+                            stgBomLower.setLlComponentLnNumber(llComponentLnNumber.longValue());
+                        } else {
+                            stgBomLower.setLlComponentLnNumber(0L);
+                        }
                         stgBomLower.setLlComponentRelease(StringHelper.getStringValueFromQueryResult(queryResult[17]));
                         stgBomLower.setTraceByDateCode(StringHelper.getStringValueFromQueryResult(queryResult[12]));
                         stgBomLower.setTraceByLotCode(StringHelper.getStringValueFromQueryResult(queryResult[11]));
