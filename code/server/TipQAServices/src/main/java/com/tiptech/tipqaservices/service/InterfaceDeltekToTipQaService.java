@@ -294,12 +294,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgBomLower.setBomUpperId(stgBomUpper.getBomUpperId());
                         stgBomLower.setLlComponentBomConfigId(StringHelper.getStringValueFromQueryResult(queryResult[19]));
 
-                        BigDecimal llOrder = BigDecimal.ZERO;
-                        Integer llOrderFromQuery = (Integer)(queryResult[3]);
-                        if (llOrderFromQuery != null) {
-                            llOrder = new BigDecimal(llOrderFromQuery);
+
+                        Number llOrder = ((Number) queryResult[3]);
+                        if (llOrder != null) {
+                            stgBomLower.setLlOrder(BigDecimal.valueOf(llOrder.longValue()));
+                        } else {
+                            stgBomLower.setLlOrder(BigDecimal.ZERO);
                         }
-                        stgBomLower.setLlOrder(llOrder);
 
                         stgBomLower.setLlPartNumber(StringHelper.getStringValueFromQueryResult(queryResult[4]));
                         stgBomLower.setLlPartRev(StringHelper.getStringValueFromQueryResult(queryResult[5]));
