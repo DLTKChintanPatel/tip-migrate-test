@@ -4477,6 +4477,9 @@ public class InterfaceToTipQaDataService {
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                         }
                     }
+                    if("A".equals(transTmp.getRStatus())) {
+                        changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, true);
+                    }
                 }
             }
             if (!isNull(snSetup) && !isNull(stgWorkOrder)) {
@@ -4592,7 +4595,7 @@ public class InterfaceToTipQaDataService {
                 if (!isSuccess) {
                     intSnTransTmp.setRStatus("E");
                 } else {
-                    intSnTransTmp.setRStatus("D");
+                    intSnTransTmp.setRStatus("C");
                 }
                 response = stgWorkOrderDAO.saveIntSnTransTmp(intSnTransTmp, false, logId, agentInfo);
             }
