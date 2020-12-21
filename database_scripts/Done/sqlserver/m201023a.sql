@@ -26,6 +26,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
+	
+	-- DELETE THE CONSTRAINT FIRST  -BEGINS
         DECLARE @cname  NVARCHAR(128);
         DECLARE constraint_cur CURSOR
           FOR select o.name constraint_name
@@ -46,6 +48,8 @@ Begin
         END;
         
         CLOSE constraint_cur;
+		    DEALLOCATE constraint_cur;
+        -- DELETE THE CONSTRAINT FIRST  -ENDS
 
         set @ex = dbo.columnExists('G_OPERATION_EXT ', 'APPLIES_TO_MFG_PLAN');
         if @ex > 0

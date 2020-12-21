@@ -26,14 +26,31 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	DECLARE @ConstraintName nvarchar(200);
-	SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS 
-	WHERE PARENT_OBJECT_ID = OBJECT_ID('NC_TYPE_EXT')
-	AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
-							WHERE NAME = N'NOTI_TEMPLT_WARN_USER'
-							AND object_id = OBJECT_ID(N'NC_TYPE_EXT'));
-	IF @ConstraintName IS NOT NULL EXEC('ALTER TABLE NC_TYPE_EXT DROP CONSTRAINT ' + @ConstraintName);
-	
+	-- DELETE THE CONSTRAINT FIRST  -BEGINS
+		DECLARE @cname  NVARCHAR(128);
+        DECLARE constraint_cur CURSOR
+          FOR SELECT NAME constraint_name
+          FROM SYS.DEFAULT_CONSTRAINTS 
+		  WHERE PARENT_OBJECT_ID = OBJECT_ID('NC_TYPE_EXT')
+		  AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+		  WHERE NAME = N'NOTI_TEMPLT_WARN_USER'
+		  AND object_id = OBJECT_ID(N'NC_TYPE_EXT'));
+              
+        OPEN constraint_cur;
+        
+        FETCH NEXT FROM constraint_cur INTO @cname;
+        
+        WHILE @@FETCH_STATUS = 0
+        BEGIN
+          EXEC('ALTER TABLE NC_TYPE_EXT DROP CONSTRAINT ' + @cname);
+        
+          FETCH NEXT FROM constraint_cur INTO @cname;
+        END;
+        
+        CLOSE constraint_cur;
+        DEALLOCATE constraint_cur;
+   -- DELETE THE CONSTRAINT FIRST  -ENDS
+
   IF COL_LENGTH('NC_TYPE_EXT','NOTI_TEMPLT_WARN_USER') IS NOT NULL
     ALTER TABLE NC_TYPE_EXT DROP COLUMN NOTI_TEMPLT_WARN_USER;
 	

@@ -44,19 +44,30 @@ Begin
         ALTER TABLE STG_GT_CAL_RECORD ADD CAL_RECORD_MEMO_TEXT NVARCHAR(MAX);
     end;
 	
-	-- drop the default constraints from the table which is preventing the alter
-	DECLARE @Command  NVARCHAR(1000)
-
-	SELECT @Command = 'ALTER TABLE STG_GT_CAL_RECORD DROP CONSTRAINT ' + D.NAME 
-	 FROM SYS.TABLES T
-	  JOIN SYS.DEFAULT_CONSTRAINTS D ON D.PARENT_OBJECT_ID = T.OBJECT_ID
-	  JOIN SYS.COLUMNS C ON C.OBJECT_ID = T.OBJECT_ID AND C.COLUMN_ID = D.PARENT_COLUMN_ID
-	 WHERE T.NAME = 'STG_GT_CAL_RECORD'
-	  AND C.NAME = 'ATTACHMENT_GRP';
-
-	-- PRINT @Command
-
-	EXECUTE (@Command)
+	-- DELETE THE CONSTRAINT FIRST  -BEGINS
+		DECLARE @cname  NVARCHAR(128);
+        DECLARE constraint_cur CURSOR
+          FOR select D.NAME constraint_name
+          FROM SYS.TABLES T
+		  JOIN SYS.DEFAULT_CONSTRAINTS D ON D.PARENT_OBJECT_ID = T.OBJECT_ID
+		  JOIN SYS.COLUMNS C ON C.OBJECT_ID = T.OBJECT_ID AND C.COLUMN_ID = D.PARENT_COLUMN_ID
+		  WHERE T.NAME = 'STG_GT_CAL_RECORD'
+		  AND C.NAME = 'ATTACHMENT_GRP';
+              
+        OPEN constraint_cur;
+        
+        FETCH NEXT FROM constraint_cur INTO @cname;
+        
+        WHILE @@FETCH_STATUS = 0
+        BEGIN
+          EXEC('ALTER TABLE STG_GT_CAL_RECORD DROP CONSTRAINT ' + @cname);
+        
+          FETCH NEXT FROM constraint_cur INTO @cname;
+        END;
+        
+        CLOSE constraint_cur;
+        DEALLOCATE constraint_cur;
+    -- DELETE THE CONSTRAINT FIRST  -ENDS
 
 	set @ex = dbo.columnExists('STG_GT_CAL_RECORD', 'ATTACHMENT_GRP');
     if @ex = 1

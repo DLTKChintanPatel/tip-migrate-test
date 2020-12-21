@@ -87,7 +87,29 @@ Begin
 	CREATE UNIQUE INDEX G_OPERATION_TO_SKILL001 ON G_OPERATION_TO_SKILL (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, SKILL_LEVEL, BUSINESS_UNIT);
 	CREATE UNIQUE INDEX G_OPERATION_TO_SN_DEFECT001 ON G_OPERATION_TO_SN_DEFECT (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT);
 
-	Alter Table G_OPERATION_EXT Drop Constraint G_OPERATION_EXT_PK;
+	-- DELETE THE CONSTRAINT FIRST  -BEGINS
+        DECLARE @cname  NVARCHAR(128);
+        DECLARE constraint_cur CURSOR
+          FOR select o.name constraint_name
+          from sys.sysconstraints c 
+          join sys.objects o ON o.object_id = c.constid
+          where c.id = object_id('G_OPERATION_EXT')
+          and o.name = 'G_OPERATION_EXT_PK'
+              
+        OPEN constraint_cur;
+        
+        FETCH NEXT FROM constraint_cur INTO @cname;
+        
+        WHILE @@FETCH_STATUS = 0
+        BEGIN
+          EXEC('ALTER TABLE G_OPERATION_EXT DROP CONSTRAINT ' + @cname);
+        
+          FETCH NEXT FROM constraint_cur INTO @cname;
+        END;
+        
+        CLOSE constraint_cur;
+		DEALLOCATE constraint_cur;
+        -- DELETE THE CONSTRAINT FIRST  -ENDS
 	
 end
 go
