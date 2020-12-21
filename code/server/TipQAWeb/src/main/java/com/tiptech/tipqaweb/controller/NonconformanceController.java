@@ -303,7 +303,7 @@ public class NonconformanceController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(aRequest.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false);
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false, request.getSession().getId());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -344,7 +344,7 @@ public class NonconformanceController {
                 userLoginRequestDTO.setLoginId(aRequest.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
 
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false);
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false, request.getSession().getId());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1356,7 +1356,7 @@ public class NonconformanceController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(aRequest.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false);
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

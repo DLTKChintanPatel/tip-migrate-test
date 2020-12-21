@@ -4696,9 +4696,20 @@ public class InterfaceToTipQaDataService {
                                 gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
                             }
                             try {
+                                ///if vendor type is not in SR_VENDOR_TYPE table then insert into SR_VENDOR_TYPE
+                                String vType = gVendor.getVType();
+                                if (!isNull(vType) && !vendorTypeList.contains(vType)) {
+                                    insetSrVendorType(vType, businessUnit);
+                                    vendorTypeList.add(vType);
+                                }
+
                                 saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor);
                             } catch (Exception ex) {
                                 errorMessage = ex.getMessage();
+                                logger.error(ex);
+                                String stackTrace = AgentUtil.getStackTraceMessage(ex);
+                                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        "InterfaceToTipQaDAO.processAgentVendor Exception: " + ex.getMessage(), stackTrace);
                                 logger.error(ex);
                             }
 
@@ -4719,18 +4730,16 @@ public class InterfaceToTipQaDataService {
                                             EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), gVendor.getSrCategory());
                                 }
 
-                                ///if vendor type is not in SR_VENDOR_TYPE table then insert into SR_VENDOR_TYPE
-                                String vType = gVendor.getVType();
-                            	if (!isNull(vType) && (!vendorTypeList.contains(vType) && !vendorTypeList.contains(vType.trim()))) {
-                                    insetSrVendorType(vType, businessUnit);
-                                    vendorTypeList.add(vType);
-                                }
-
                                 stgVendor.setrStatus(saveResult ? "C" : "E");
                                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgVendor);
                                 stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
                             } catch (Exception ex) {
                                 errorMessage = ex.getMessage();
+                                String stackTrace = AgentUtil.getStackTraceMessage(ex);
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        "InterfaceToTipQaDAO.processAgentOperation Exception: " + ex.getMessage(), logs,
+                                        stackTrace);
                                 logger.error(ex);
                             }
                     }

@@ -185,7 +185,7 @@ public class UserService {
     }
 
     @LoggableAccess
-    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, APPLICATION_ID applicationId, String absoluteContextPath) throws Throwable {
+    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, APPLICATION_ID applicationId, String absoluteContextPath, String sessionId) throws Throwable {
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
 
@@ -386,7 +386,7 @@ public class UserService {
         }
 
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
-        LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
+        LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath, sessionId);
 
         String resp = licenseResponseDTO.getMessage();
         userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -629,7 +629,7 @@ public class UserService {
 
     //mob: Added logout to remove GAudit for a loginId
     @LoggableAccess
-    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath, String applicationId, boolean isRestrictedSupplier) throws Exception {
+    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath, String applicationId, boolean isRestrictedSupplier, String sessionId) throws Exception {
         if(isNull(userLoginRequestDTO)) {
             throw new IllegalArgumentException(DebugUtility.objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
         }
@@ -690,7 +690,7 @@ public class UserService {
         licenseRequestDTO.setIsLogout(true);
 
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
-        LicenseResponseDTO licenseResponseDTO = licenseService.removeAudit(licenseRequestDTO, absoluteContextPath);
+        LicenseResponseDTO licenseResponseDTO = licenseService.removeAudit(licenseRequestDTO, absoluteContextPath, sessionId);
         String resp = licenseResponseDTO.getMessage();
 
         userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

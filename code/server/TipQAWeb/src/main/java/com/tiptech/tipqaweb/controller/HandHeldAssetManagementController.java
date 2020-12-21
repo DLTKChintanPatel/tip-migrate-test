@@ -59,7 +59,7 @@ public class HandHeldAssetManagementController {
         HandHeldUpdateLocationAndCheckOutResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = handHeldAssetManagementService.updateLocations(req, request.getRemoteHost(), context.getRealPath(""));
+                response = handHeldAssetManagementService.updateLocations(req, request.getRemoteHost(), context.getRealPath(""), request.getSession().getId());
             }
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -75,7 +75,7 @@ public class HandHeldAssetManagementController {
         HandHeldUpdateLocationAndCheckOutResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = handHeldAssetManagementService.checkOutTools(req, request.getRemoteHost(), context.getRealPath(""));
+                response = handHeldAssetManagementService.checkOutTools(req, request.getRemoteHost(), context.getRealPath(""), request.getSession().getId());
             }
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -91,7 +91,7 @@ public class HandHeldAssetManagementController {
         HandHeldToolUsageGetOperationResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = handHeldAssetManagementService.getHandHeldToolUsageOperation(req, request.getRemoteHost(), context.getRealPath(""));
+                response = handHeldAssetManagementService.getHandHeldToolUsageOperation(req, request.getRemoteHost(), context.getRealPath(""), request.getSession().getId());
             }
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -107,7 +107,7 @@ public class HandHeldAssetManagementController {
         HandHeldToolUsageUpdateWOResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = handHeldAssetManagementService.updateAssetsUsageWO(req, request.getRemoteHost(), context.getRealPath(""));
+                response = handHeldAssetManagementService.updateAssetsUsageWO(req, request.getRemoteHost(), context.getRealPath(""), request.getSession().getId());
             }
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -123,7 +123,7 @@ public class HandHeldAssetManagementController {
         HandHeldCheckInToolGetBUResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = handHeldAssetManagementService.getBusinessUnitForCheckIn(req, request.getRemoteHost(), context.getRealPath(""));
+                response = handHeldAssetManagementService.getBusinessUnitForCheckIn(req, request.getRemoteHost(), context.getRealPath(""), request.getSession().getId());
             }
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -151,7 +151,7 @@ public class HandHeldAssetManagementController {
                         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
                         loginRequestObj.setLoginId(assetSaveReq.getLoginId());
                         loginRequestObj.setRemoteHost(request.getRemoteHost());
-                        loginUserObj = handHeldAssetManagementService.validateLoginIdAndGetUserObj(loginRequestObj, context.getRealPath(""));
+                        loginUserObj = handHeldAssetManagementService.validateLoginIdAndGetUserObj(loginRequestObj, context.getRealPath(""), request.getSession().getId());
 
                         strippedLoginId = loginUserObj.getLoginId();
                     }
@@ -163,7 +163,8 @@ public class HandHeldAssetManagementController {
                         req,
                         EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(),
                         request.getRemoteHost(),
-                        context.getRealPath(""));
+                        context.getRealPath(""),
+                        request.getSession().getId());
             }
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -177,7 +178,8 @@ public class HandHeldAssetManagementController {
                             loginUserObj.getLoginId(),
                             loginUserObj.getBusinessUnit(),
                             request.getRemoteHost(),
-                            context.getRealPath(""));
+                            context.getRealPath(""),
+                            request.getSession().getId());
                 } catch (Exception ex) {
                     logger.error("Exception Occured : " + ex.getMessage(), ex);
                     response = new AssetSaveResponseDTO();
@@ -194,7 +196,7 @@ public class HandHeldAssetManagementController {
         AssetUsageIpSnResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = handHeldAssetManagementService.getHandHeldToolUsageOperationAndIpSn(req, request.getRemoteHost(), context.getRealPath(""));
+                response = handHeldAssetManagementService.getHandHeldToolUsageOperationAndIpSn(req, request.getRemoteHost(), context.getRealPath(""), request.getSession().getId());
             }
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -210,7 +212,7 @@ public class HandHeldAssetManagementController {
         AssetSaveResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = handHeldAssetManagementService.updateAssetsUsageIP(req, request.getRemoteHost(), context.getRealPath(""));
+                response = handHeldAssetManagementService.updateAssetsUsageIP(req, request.getRemoteHost(), context.getRealPath(""), request.getSession().getId());
             }
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -230,13 +232,14 @@ public class HandHeldAssetManagementController {
                     UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
                     loginRequestObj.setLoginId(req.getLoginId());
                     loginRequestObj.setRemoteHost(request.getRemoteHost());
-                    UserLoginResponseDTO loginUserObj = handHeldAssetManagementService.validateLoginIdAndGetUserObj(loginRequestObj, context.getRealPath(""));
+                    UserLoginResponseDTO loginUserObj = handHeldAssetManagementService.validateLoginIdAndGetUserObj(loginRequestObj, context.getRealPath(""), request.getSession().getId());
 
                     UserLoginResponseDTO obj = handHeldAssetManagementService.logout(
                             loginUserObj.getLoginId(),
                             loginRequestObj.getBusinessUnit(),
                             request.getRemoteHost(),
-                            context.getRealPath(""));
+                            context.getRealPath(""),
+                            request.getSession().getId());
 
                     if (obj != null) {
                         response = new HandHeldLogOutResponseDTO();

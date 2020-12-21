@@ -25,19 +25,30 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	-- drop the default constraints from the table which is preventing the alter
-	DECLARE @Command  NVARCHAR(1000)
-
-	SELECT @Command = 'ALTER TABLE STG_COMM_CODE DROP CONSTRAINT ' + D.NAME 
-	 FROM SYS.TABLES T
-	  JOIN SYS.DEFAULT_CONSTRAINTS D ON D.PARENT_OBJECT_ID = T.OBJECT_ID
-	  JOIN SYS.COLUMNS C ON C.OBJECT_ID = T.OBJECT_ID AND C.COLUMN_ID = D.PARENT_COLUMN_ID
-	 WHERE T.NAME = 'STG_COMM_CODE'
-	  AND C.NAME = 'HOST_LAST_IMPORT_DATE';
-
-	-- PRINT @Command
-
-	EXECUTE (@Command)
+	-- DELETE THE CONSTRAINT FIRST  -BEGINS
+		DECLARE @cname  NVARCHAR(128);
+        DECLARE constraint_cur CURSOR
+          FOR select D.NAME constraint_name
+          FROM SYS.TABLES T
+		  JOIN SYS.DEFAULT_CONSTRAINTS D ON D.PARENT_OBJECT_ID = T.OBJECT_ID
+		  JOIN SYS.COLUMNS C ON C.OBJECT_ID = T.OBJECT_ID AND C.COLUMN_ID = D.PARENT_COLUMN_ID
+		  WHERE T.NAME = 'STG_COMM_CODE'
+		  AND C.NAME = 'HOST_LAST_IMPORT_DATE'
+              
+        OPEN constraint_cur;
+        
+        FETCH NEXT FROM constraint_cur INTO @cname;
+        
+        WHILE @@FETCH_STATUS = 0
+        BEGIN
+          EXEC('ALTER TABLE STG_COMM_CODE DROP CONSTRAINT ' + @cname);
+        
+          FETCH NEXT FROM constraint_cur INTO @cname;
+        END;
+        
+        CLOSE constraint_cur;
+        DEALLOCATE constraint_cur;
+    -- DELETE THE CONSTRAINT FIRST  -ENDS
 	
 	UPDATE STG_COMM_CODE SET HOST_LAST_IMPORT_DATE = GETDATE();
 	-- alter the table

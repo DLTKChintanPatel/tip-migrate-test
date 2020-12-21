@@ -32,7 +32,7 @@ public class GlobalProductSetupController {
     GSetupDTO getGSetup(HttpServletRequest request) {
         GSetupDTO response;
         try {
-            response = globalProductSetupService.getGSetup(request.getRemoteHost());
+            response = globalProductSetupService.getGSetup(request.getRemoteHost(), request.getSession().getId());
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new GSetupDTO();
@@ -46,7 +46,7 @@ public class GlobalProductSetupController {
     GSetupDTO updateGSetup(@RequestBody GSetupDTO request, HttpServletRequest hreq) {
         GSetupDTO response = new GSetupDTO();
         try {
-            response = globalProductSetupService.updateGSetup(request, hreq.getRemoteHost());
+            response = globalProductSetupService.updateGSetup(request, hreq.getRemoteHost(), hreq.getSession().getId());
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new GSetupDTO();
@@ -60,7 +60,7 @@ public class GlobalProductSetupController {
         GSetupHistDTO response;
         try {
 //            if (req != null && req.validate()) {
-            response = globalProductSetupService.getGSetupHist(request.getRemoteHost());
+            response = globalProductSetupService.getGSetupHist(request.getRemoteHost(), request.getSession().getId());
 //            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

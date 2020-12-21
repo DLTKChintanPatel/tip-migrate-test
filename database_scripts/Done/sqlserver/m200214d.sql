@@ -24,20 +24,31 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-
-	-- first drop the default constraints from the table which is preventing the alter
-	declare @Command  nvarchar(1000)
-
-	select @Command = 'ALTER TABLE STG_LOCATION_CODES DROP CONSTRAINT ' + d.name 
-	 from sys.tables t
-	  join sys.default_constraints d on d.parent_object_id = t.object_id
-	  join sys.columns c on c.object_id = t.object_id and c.column_id = d.parent_column_id
-	 where t.name = 'STG_LOCATION_CODES'
-	  and c.name = 'HOST_LAST_IMPORT_DATE';
-
-	-- print @Command
-
-	execute (@Command)
+	
+	-- DELETE THE CONSTRAINT FIRST  -BEGINS
+		DECLARE @cname  NVARCHAR(128);
+        DECLARE constraint_cur CURSOR
+          FOR select d.name constraint_name
+          from sys.tables t
+		  join sys.default_constraints d on d.parent_object_id = t.object_id
+		  join sys.columns c on c.object_id = t.object_id and c.column_id = d.parent_column_id
+		  where t.name = 'STG_LOCATION_CODES'
+		  and c.name = 'HOST_LAST_IMPORT_DATE'
+              
+        OPEN constraint_cur;
+        
+        FETCH NEXT FROM constraint_cur INTO @cname;
+        
+        WHILE @@FETCH_STATUS = 0
+        BEGIN
+          EXEC('ALTER TABLE STG_LOCATION_CODES DROP CONSTRAINT ' + @cname);
+        
+          FETCH NEXT FROM constraint_cur INTO @cname;
+        END;
+        
+        CLOSE constraint_cur;
+        DEALLOCATE constraint_cur;
+    -- DELETE THE CONSTRAINT FIRST  -ENDS
 
 	UPDATE STG_LOCATION_CODES SET HOST_LAST_IMPORT_DATE = GETDATE();
 	-- alter the table

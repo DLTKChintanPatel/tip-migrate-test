@@ -1,4 +1,4 @@
-// LINT_TAG 52BDF61703F1DC0B1ED4965951CA1BFE6B35235B7FDBA05CF7D329D0F447A62
+// LINT_TAG 41E28E38D16EA0300935ABEC2438C8B4AD9D4935926A2A0724C00B0138EE70BA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1813,7 +1813,7 @@ public class ManufacturingPlanService {
 
     public void applyApprovalToWOs(UpdateReadyForApprovalStatusRequestDTO request, UpdateReadyForApprovalStatusResponseDTO response) throws Throwable {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        if ("PLAN HEADER".equals(request.getPlanItem()) && "APPROVED".equals(response.getgPlanApprResponse().getPlanApprovalStatus())) {
+        if ("PLAN HEADER".equals(request.getPlanItem()) && (!isNull(response.getgPlanApprResponse())) && "APPROVED".equals(response.getgPlanApprResponse().getPlanApprovalStatus())) {
             response.setWorkOrderList(applyPlanRoutingToWorkOrders(response.getgPlanApprResponse().getPlanNumber(), response.getgPlanApprResponse().getPlanRevision(), businessUnitList, true));
         }
     }
@@ -2754,7 +2754,9 @@ public class ManufacturingPlanService {
             return response;
         }
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = null;
+        try {
+            session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(3000);
             
@@ -2942,6 +2944,8 @@ public class ManufacturingPlanService {
                 tx.rollback();
             }
             System.err.println(e);
+        } finally {
+            session.close();
         }
         List<GPlanAppr> newApprovalList = manufacturingPlanDAO.getGPlanApprovalList(request.getPlanItem(), 
                         request.getPlanNumber(), 

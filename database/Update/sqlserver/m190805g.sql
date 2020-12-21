@@ -25,14 +25,31 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	DECLARE @ConstraintName nvarchar(200);
-	SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS 
-	WHERE PARENT_OBJECT_ID = OBJECT_ID('G_LOGGED_IN_USERS')
-	AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
-							WHERE NAME = N'R_STATUS'
-							AND object_id = OBJECT_ID(N'G_LOGGED_IN_USERS'));
-	IF @ConstraintName IS NOT NULL EXEC('ALTER TABLE G_LOGGED_IN_USERS DROP CONSTRAINT ' + @ConstraintName);
-	
+	-- DELETE THE CONSTRAINT FIRST  -BEGINS
+		DECLARE @cname  NVARCHAR(128);
+        DECLARE constraint_cur CURSOR
+          FOR SELECT NAME constraint_name
+          FROM SYS.DEFAULT_CONSTRAINTS 
+	      WHERE PARENT_OBJECT_ID = OBJECT_ID('G_LOGGED_IN_USERS')
+	      AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+		  WHERE NAME = N'R_STATUS'
+		  AND object_id = OBJECT_ID(N'G_LOGGED_IN_USERS'));
+              
+        OPEN constraint_cur;
+        
+        FETCH NEXT FROM constraint_cur INTO @cname;
+        
+        WHILE @@FETCH_STATUS = 0
+        BEGIN
+          EXEC('ALTER TABLE G_LOGGED_IN_USERS DROP CONSTRAINT ' + @cname);
+        
+          FETCH NEXT FROM constraint_cur INTO @cname;
+        END;
+        
+        CLOSE constraint_cur;
+        DEALLOCATE constraint_cur;
+   -- DELETE THE CONSTRAINT FIRST  -ENDS
+
   IF COL_LENGTH('G_LOGGED_IN_USERS','R_STATUS') IS NOT NULL
     ALTER TABLE G_LOGGED_IN_USERS DROP COLUMN R_STATUS;
 	

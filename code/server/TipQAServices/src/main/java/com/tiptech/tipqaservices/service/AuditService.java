@@ -644,6 +644,10 @@ public class AuditService {
     }
 
     private void updateSmPerAudit(AmRecord amRecord, AmType amType, String supplier, String siteCode, List<String> buList) {
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit( amRecord.getBusinessUnit() );
+        if("F".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
+            siteCode = gBusinessUnit.getDefaultSiteCode();
+        }
         //check for supplier
         GVendorSites smRecord = gVendorSitesDAO.getVendorDetails( amRecord.getBusinessUnit(), siteCode, supplier );
         if(isNull(smRecord)){
@@ -653,7 +657,7 @@ public class AuditService {
         //update survey result tab
         if("A".equals(amType.getVUpdateResults())){
             GVendorSurvey smSurvey = gVendorSurveyDAO.getSurveyRecord( amRecord.getBusinessUnit(), smRecord.getVNumber(), smRecord.getSiteCode() );
-            if(isNull(smSurvey)){
+            if(isNull(smSurvey) || StringHelper.isNullorEmpty(smSurvey.getSupplier())){
                 smSurvey = new GVendorSurvey(smRecord.getVNumber(), smRecord.getSiteCode(), amRecord.getBusinessUnit(), "F", 0, "F");
             }
             smSurvey.setAmsn(amRecord.getAmsn());

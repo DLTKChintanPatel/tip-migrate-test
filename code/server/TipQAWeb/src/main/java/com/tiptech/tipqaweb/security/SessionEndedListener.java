@@ -76,7 +76,7 @@ public class SessionEndedListener implements ApplicationListener<SessionDestroye
                     loggedInUsersService.deleteLoggedInUsers(deleteLoggedInUsersReq, user.getSessionId());
                     
                     recordLockingService.unLockRecord(0, null, user.getUsername(), user.getBusinessUnit(), user.getSessionId());
-                    userService.logout(userLoginRequestDTO, user.getRemoteHost(), context.getRealPath(""), user.getModuleId(), user.isIsRestrictSupplier());
+                    userService.logout(userLoginRequestDTO, user.getRemoteHost(), context.getRealPath(""), user.getModuleId(), user.isIsRestrictSupplier(), user.getSessionId());
                 } catch (Exception e) {
                     System.out.println(userLoginRequestDTO.toString());
                     logger.error(e.getMessage(), e);
