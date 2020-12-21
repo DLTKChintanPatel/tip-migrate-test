@@ -68,7 +68,10 @@ Begin
 		CLOSE @cht ;
 		DEALLOCATE @cht;
         
-        set @cnt += 1;
+		if @cnt is null
+			set @cnt = 0
+		else
+			set @cnt += 1;
         
         select @ex = count(1) from Z_GLOBAL_ID where name = 'AM_TYPE_KEY';
         if @ex < 1
