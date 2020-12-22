@@ -4744,7 +4744,7 @@ public class InterfaceToTipQaDataService {
                                 errorMessage = ex.getMessage();
                                 logger.error(ex);
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                        "Unable to process the record: " +  stgVendor.getvNumber(), logs);
+                                        "Unable to process the record: " +  stgVendor.getVNumber(), logs);
                                 logger.error(ex);
                             }
 
@@ -4770,7 +4770,7 @@ public class InterfaceToTipQaDataService {
                                 stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
                             } catch (Exception ex) {
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                        "Unable to process the record: " +  stgVendor.getvNumber(), logs);
+                                        "Unable to process the record: " +  stgVendor.getVNumber(), logs);
                                 logger.error(ex);
                             }
                     }
