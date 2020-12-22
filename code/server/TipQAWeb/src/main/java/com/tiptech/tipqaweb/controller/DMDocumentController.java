@@ -1,4 +1,4 @@
-// LINT_TAG 3FD10C120E6BD1497718206F68C4DCBB05BF5E1FE074856B69C1B394D59A2663
+// LINT_TAG BBAF864BB0A21E8ABA33073922772BA41EBF628FD6DEFBC63C899CB7D5504B9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmAttachmentToRiLinkRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentWithoutContentDTO;
@@ -103,6 +104,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -1167,4 +1169,23 @@ public class DMDocumentController {
         }
         return response;
     }
+
+    @RequestMapping(value = "dm/linkDmAttachmentToRi", method = RequestMethod.POST,  consumes = {"multipart/form-data"})
+    public BaseDTO linkDmAttachmentToRi( @RequestParam(name = "attachmentFile", required = false) MultipartFile attachmentFile ,
+                                          @ModelAttribute DmAttachmentToRiLinkRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response  = dmDocumentService.linkDmAttachmentToRi(attachmentFile, request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+
 }
