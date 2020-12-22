@@ -1,5 +1,5 @@
 
-// LINT_TAG 19433D250B4BF427F5F591F33C3D8C5B57F9932B8B739F41F49D1DFA3EA478AD
+// LINT_TAG 2A25A89AE044AB1C4BCB01748B41A97E10122278BBC1A45CB375566E7B9BD546
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9562,6 +9562,10 @@ class DataService {
 
     linkDmAttachmentToRi(files, params) {
         return this.uploadFileMultipart('dm/linkDmAttachmentToRi', files, params, "attachmentFile");
+    }
+
+    getSupplierAddressForReport(params) {
+        return this.doPut('SupplierPerformance/getSupplierAddressForReport', params);
     }
 
     static factory($q, $http, restService) {
