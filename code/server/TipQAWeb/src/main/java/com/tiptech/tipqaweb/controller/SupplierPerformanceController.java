@@ -1,4 +1,4 @@
-// LINT_TAG F2EB3D2EB783B6781BB4017AC2B17271EE4FA91D8E195044B2D4EB3AC3F34060
+// LINT_TAG 7EC27957EC8CA0B12B5678D927E46EBEB0723EDF5812907FAEB319185D13065
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierAddressResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMonthlyResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMonthlyResultResponseDTO;
@@ -18,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierSearchDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateCommodityRequestDTO;
@@ -343,6 +345,21 @@ public class SupplierPerformanceController {
             response = new SrLetterDistributionListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+
+    @RequestMapping(value = "/SupplierPerformance/getSupplierAddressForReport", method = RequestMethod.PUT)
+    public @ResponseBody
+    SupplierAddressResponseDTO getSupplierAddressForReport(@RequestBody SupplierSearchDTO req) {
+        SupplierAddressResponseDTO response = null;
+        try {
+            response = supplierPerformanceReportService.getSupplierAddressForReport(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SupplierAddressResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

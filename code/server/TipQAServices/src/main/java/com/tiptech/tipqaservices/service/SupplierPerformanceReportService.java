@@ -1,4 +1,4 @@
-// LINT_TAG BCB59A4532A9CBD23DFD503C6409C2B05AB7F2CCB0AFBB9ECEC80B663637ADAD
+// LINT_TAG 2B10BF45716BAC3A0FE12AADD0513F33FE19D547032CCFBEA98DA1AE79CD8CA7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.RatingFilterDTO;
 import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierAddressDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierAddressResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListResponseDTO;
@@ -643,5 +644,16 @@ public class SupplierPerformanceReportService {
         response.setSrLetterDistributionList(srLetterDistributionList);
 
         return response;
+    }
+
+    public SupplierAddressResponseDTO getSupplierAddressForReport(SupplierSearchDTO request){
+        SupplierAddressResponseDTO supplierAddressResponseDTO = new SupplierAddressResponseDTO();
+        SupplierAddressDTO supplierAddressDTO = supplierPerformanceReportDAO.getSupplierAddressForReport(request);
+
+        if(supplierAddressDTO != null){
+            supplierAddressResponseDTO.setSupplierAddress(supplierAddressDTO);
+        }
+
+        return supplierAddressResponseDTO;
     }
 }
