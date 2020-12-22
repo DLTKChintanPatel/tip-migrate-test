@@ -1,5 +1,5 @@
 
-// LINT_TAG 1B1CD1A3FBA2DCB254D59F7B322F4F8CAE215E101223847B7D7C27E7E23E9513
+// LINT_TAG 19433D250B4BF427F5F591F33C3D8C5B57F9932B8B739F41F49D1DFA3EA478AD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9558,6 +9558,10 @@ class DataService {
 
     checkSerialsForNcHoldStatusWorkflow(params) {
         return this.doPut('nc/checkSerialsForNcHoldStatusWorkflow', params);
+    }
+
+    linkDmAttachmentToRi(files, params) {
+        return this.uploadFileMultipart('dm/linkDmAttachmentToRi', files, params, "attachmentFile");
     }
 
     static factory($q, $http, restService) {
