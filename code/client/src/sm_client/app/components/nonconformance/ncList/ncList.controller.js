@@ -414,7 +414,7 @@ class NcListController extends NonconformanceController {
                     self.loadSelectedListRow(self.domain.selectedListRow);
                 }
 
-                if (self.ncListGridData && self.ncListGridData.length == 1 && self.autoSelectFirst) {
+                if (self.ncListGridData && self.ncListGridData.length == 1 && this.domain.lastQuery.previewQuery != true && self.autoSelectFirst) {
                     self.autoSelectFirst = false;
                     self.listGridSelect(self.ncListGridData[0], true);
                 }
@@ -614,7 +614,7 @@ class NcListController extends NonconformanceController {
                     self.domain.currentRecordIndex = 0;
                     self.firstLoad = true;
                     self.repaintGrid = false;
-                    if (self.ncListGridData && self.ncListGridData.length == 1) {
+                    if (self.ncListGridData && self.ncListGridData.length == 1 && params.previewQuery != true) {
                         self.autoSelectFirst = true;
                         // self.listGridSelect(self.ncListGridData[0], true);
                     }

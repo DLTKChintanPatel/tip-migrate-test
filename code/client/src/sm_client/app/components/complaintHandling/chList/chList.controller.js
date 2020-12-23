@@ -502,7 +502,7 @@ class ChListController extends ComplaintHandlingController {
                         self.firstLoad = true;
                         self.domain.setSelectedListRow(null);
                         self.repaintGrid = true;
-                        if (data.data.chList && data.data.chList.length == 1) {
+                        if (data.data.chList && data.data.chList.length == 1 && params.previewQuery != true) {
                             this.listGridSelect(data.data.chList[0], true);
                         }
                     }
