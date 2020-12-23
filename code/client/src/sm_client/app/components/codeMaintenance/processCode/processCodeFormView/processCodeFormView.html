@@ -74,7 +74,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_APPROVAL_REQUIRED}}">{{vm.vari[0].CUSTOMER_APPROVAL_REQUIRED}}</label>
                 <select class="form-control" ng-model="vm.record.customerApproval" ng-change="vm.domain.recordIsEdited()" 
-                ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
+                ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_APPROVAL_REQUIRED, 'Customer_Approval_Required')">
                         <option value="Yes">{{vm.vari[0].YES}}</option>
                         <option value="No">{{vm.vari[0].NO}}</option>
                         <option value="N/A">{{vm.vari[0].NA}}</option>
@@ -87,7 +87,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SPECIAL_PROCESSES}}">{{vm.vari[0].SPECIAL_PROCESSES}}</label>
                 <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
-                    class="form-control" ng-model="vm.record.specialProcess" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                    class="form-control" ng-model="vm.record.specialProcess" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SPECIAL_PROCESSES, 'Special_Processes')">
             </div>
         </div>
     </div>
