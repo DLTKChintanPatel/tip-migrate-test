@@ -4415,7 +4415,7 @@
     <Map Name="MANUFACTURING_PROCESSES" Link="TIPQADefinitions/maddefM/Manufacturing Processes.htm" />
     <Map Name="MANUFACTURING_SOURCES" Link="TIPQADefinitions/maddefM/Manufacturing Sources.htm" />
     <Map Name="MODULE_CODE" Link="TIPQADefinitions/maddefM/Module Code.htm" />
-    <Map Name="MODULE_LICENSE" Link="TIPQADefinitions/maddefM/Module License.htm" />
+    <Map Name="MODULE_LICENSE" Link="TIPQADefinitions/maddefM/Module License.htm" ResolvedId="4333" />
     <Map Name="NEW_ACCEPTED_QTY" Link="TIPQADefinitions/maddefN/New Accepted QTY.htm" />
     <Map Name="NEW_DESTROYED_QTY" Link="TIPQADefinitions/maddefN/New Destroyed QTY.htm" />
     <Map Name="NEW_NCR_QTY" Link="TIPQADefinitions/maddefN/New NCR QTY.htm" />
