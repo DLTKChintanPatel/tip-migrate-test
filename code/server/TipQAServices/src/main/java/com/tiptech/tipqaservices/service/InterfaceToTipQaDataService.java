@@ -4441,6 +4441,9 @@ public class InterfaceToTipQaDataService {
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                         }
                     }
+                    if("A".equals(transTmp.getRStatus())) {
+                        changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, true);
+                    }
                 }
             }
             if (!isNull(snSetup) && !isNull(stgWorkOrder)) {
@@ -4556,7 +4559,7 @@ public class InterfaceToTipQaDataService {
                 if (!isSuccess) {
                     intSnTransTmp.setRStatus("E");
                 } else {
-                    intSnTransTmp.setRStatus("D");
+                    intSnTransTmp.setRStatus("C");
                 }
                 response = stgWorkOrderDAO.saveIntSnTransTmp(intSnTransTmp, false, logId, agentInfo);
             }
@@ -4707,9 +4710,8 @@ public class InterfaceToTipQaDataService {
                             } catch (Exception ex) {
                                 errorMessage = ex.getMessage();
                                 logger.error(ex);
-                                String stackTrace = AgentUtil.getStackTraceMessage(ex);
-                                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                        "InterfaceToTipQaDAO.processAgentVendor Exception: " + ex.getMessage(), stackTrace);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        "Unable to process the record: " +  stgVendor.getVNumber(), logs);
                                 logger.error(ex);
                             }
 
@@ -4734,12 +4736,8 @@ public class InterfaceToTipQaDataService {
                                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgVendor);
                                 stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
                             } catch (Exception ex) {
-                                errorMessage = ex.getMessage();
-                                String stackTrace = AgentUtil.getStackTraceMessage(ex);
-                                agentLog.addAgentLogDetails(agentInfo, logId,
-                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                        "InterfaceToTipQaDAO.processAgentOperation Exception: " + ex.getMessage(), logs,
-                                        stackTrace);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        "Unable to process the record: " +  stgVendor.getVNumber(), logs);
                                 logger.error(ex);
                             }
                     }
