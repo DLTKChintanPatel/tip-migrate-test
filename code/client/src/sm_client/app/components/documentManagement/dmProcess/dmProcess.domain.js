@@ -1,4 +1,4 @@
-// LINT_TAG 785E9A13CE58D8E89C2A79C72C148394017575B4A1BC05CC7F71258422910410
+// LINT_TAG 47ED9D4F017248E330FBDEF3A1590F523B685C0860A6D467B0C66B7253662E60
 'use strict';
 import $log from 'hlog';
 
@@ -107,6 +107,7 @@ class DmProcessDomain {
             } else if (dmType.type.autoLinkDoc === "R") {
                 this.dmData.dmRecord.docLinkFrom = "RI";
                 this.dmData.dmRecord.docLinkSn = dmType.docLinkSn;
+                this.dmData.dmRecord.risn = dmType.risn;
             } else if (dmType.type.autoLinkDoc === "P") {
                 this.dmData.dmRecord.poNumber = "PO";
                 this.dmData.dmRecord.poNumber = dmType.poNumber;

@@ -1,4 +1,4 @@
-// LINT_TAG 2D67A5F5A31FAEA805E996B85A5F257D04969E38A8948D7EBB9BF18A87D50DDC
+// LINT_TAG 41CE1EFC28493638D943922AE79D445B617ECA38DFA33A449619E658A2DA4405
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -294,9 +294,10 @@ class dmProcessController extends ComponentController {
     receiverFindFormGridClickOK(row) {
         angular.element('#receiverQuery').modal('hide');
         this.createDm.docLinkSn = row.risn;
-        this.createDm.programCode = rows.programCode ? rows.programCode : null;
-        this.createDm.factoryCode = rows.factoryCode ? rows.factoryCode : null;
-        this.createDm.location = rows.location ? rows.location : null;
+        this.createDm.programCode = row.programCode ? row.programCode : null;
+        this.createDm.factoryCode = row.factoryCode ? row.factoryCode : null;
+        this.createDm.location = row.location ? row.location : null;
+        this.createDm.risn = row.risn ? row.risn : null;
         this.createDocRevision();
     }
 
@@ -631,7 +632,22 @@ class dmProcessController extends ComponentController {
         });
     }
 
+    linkDmAttachmentsToRI(attachedDocuments, index) {
+        let params = {
+            'risn':         this.createDm.risn,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (index < attachedDocuments.length) {
+            this.dataService.linkDmAttachmentToRi(attachedDocuments[index], params)
+                .then(data => {
+                    index++;
+                    this.linkDmAttachmentsToRI(attachedDocuments, index);
+                });
+        }
+    }
+
     submitMultipleRecords() {
+        let attachedDocuments = this.attachedDocuments.map(attachment => attachment.file);
         this.uploadMultipleFilesAndGetAttachObjectWithDmrsn(this.attachedDocuments).then(({ uploadedAttachmentList, errorUploadingFiles }) => {
             if (uploadedAttachmentList.length) {
                 this.attachedDocuments = uploadedAttachmentList;
@@ -647,6 +663,9 @@ class dmProcessController extends ComponentController {
                         this.warningMessage = data.data.message;
                         angular.element("#warningMessDm").modal("show");
                     } else {
+                        if (this.createDm.risn) {
+                            this.linkDmAttachmentsToRI(attachedDocuments, 0) ;
+                        }
                         if (data.data.documentList.length > 0) {
                             for (var i = 0; i < data.data.documentList.length; i++) {
                                 this.domain.dmResults.push(data.data.documentList[i]);

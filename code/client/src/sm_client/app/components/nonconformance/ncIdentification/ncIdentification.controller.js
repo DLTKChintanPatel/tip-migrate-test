@@ -1801,10 +1801,10 @@ class NcIdentificationController extends NonconformanceController {
             this.assigned = angular.copy(this.assignedTemp);
             this.unassigned = angular.copy(this.unassignedTemp);
         }
-        if (this.assigned.length > this.ncRecord.ncQtyNc) {
+        /*if (this.assigned.length > this.ncRecord.ncQtyNc) {
             this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_NC_QTY;
             angular.element('#warningMessForSerial').modal('show');
-        } else {
+        } else {*/
             this.traceBySerialGridData = [];
             for (let i = 0; i < this.assigned.length; i++) {
                 let obj = {
@@ -1818,7 +1818,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.isNcUpdating = true;
             }
             this.processNextFromSerialModel();
-        }
+        //}
     }
 
     processNextFromSerialModel() {
@@ -6047,6 +6047,10 @@ class NcIdentificationController extends NonconformanceController {
         }
         let ncMultipleReceiverList = [];
         for (let i = 0; i < this.assocaitedReceiversGridData.length; i++) {
+            let addedReceiverQty = null;
+            if (this.newlyAddedReceiverRow.receiverNum == this.assocaitedReceiversGridData[i].receiverNum) {
+                addedReceiverQty = this.assignGridData.length;
+            }
             let ncMutipleReceivers = {
                 "ncMultipleReceiversPk": this.assocaitedReceiversGridData[i].ncMultipleReceiversPk,
                 "ncsn":                  this.assocaitedReceiversGridData[i].ncsn,
@@ -6054,7 +6058,7 @@ class NcIdentificationController extends NonconformanceController {
                 "poNumber":              this.assocaitedReceiversGridData[i].poNumber,
                 "lineNumber":            this.assocaitedReceiversGridData[i].lineNumber,
                 "businessUnit":          this.assocaitedReceiversGridData[i].businessUnit,
-                "addedReceiverQty":      this.assocaitedReceiversGridData[i].addedReceiverQty,
+                "addedReceiverQty":      this.assocaitedReceiversGridData[i].addedReceiverQty ? this.assocaitedReceiversGridData[i].addedReceiverQty : addedReceiverQty,
                 "releaseNum":            this.assocaitedReceiversGridData[i].releaseNum,
                 "lotQty":                this.assocaitedReceiversGridData[i].lotQty
             };

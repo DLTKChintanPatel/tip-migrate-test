@@ -1,4 +1,4 @@
-// LINT_TAG B61DC9C389DE40528BB13915958620ED9AAB7A4B70BDE63EBF6479066757A496
+// LINT_TAG 4F3252ADFD3CF2C8E5C602A734D0FCC0553969E93E7F70F3CE2EBDFED813B8BF
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -150,12 +150,25 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     }
 
     downloadFile(newWindow) {
-        if (this.validateRequestData()) {
-            let form = this.constructDownloadForm();
-            form.submit();
-            document.body.removeChild(form);
-        }
-        return;
+        let params = {
+            "supplier":     this.record.supplier,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getSupplierAddressForReport( params ).then( result =>{
+            if (result && result.data && result.data.supplierAddress) {
+                if (this.validateRequestData()) {
+                    let form = this.constructDownloadForm();
+                    form.submit();
+                    document.body.removeChild(form);
+                }
+                return;
+            } else {
+                let preventionMsg = this.getVariMessage("NO_ADDRESS_HAS_BEEN_SELECTED_FOR_SUPPLIER");
+                preventionMsg = preventionMsg.replace("%1%", this.record.supplier);
+                this.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
     }
 
     constructDownloadForm() {

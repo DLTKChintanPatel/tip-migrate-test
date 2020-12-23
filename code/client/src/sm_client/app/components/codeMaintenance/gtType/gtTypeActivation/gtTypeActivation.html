@@ -238,7 +238,7 @@
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.forceAutoSequenceUse"
                                         ng-change="vm.domain.setRecordEdited()" 
                                         ng-disabled="vm.domain.gtType.autoSequenceToolnumbers == 'F' || vm.domain.screenIsViewOnly" 
-                                        ng-focus="vm.helpModalListener(vm.vari[0].FORCE_USE_OF_AUTO_SEQUENCE, 'Force_Use_Of_Auto_Sequence')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].FORCE_USE_AUTO_SEQUENCE, 'Force_Use_Auto_Sequence')" />
                                 </div>
                             </div>
                         </div>
@@ -285,12 +285,12 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SCRN_LAYOUT_PREF}}">{{vm.vari[0].SCRN_LAYOUT_PREF}}</legend>
                         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
                             <label class="radio-inline">
-                                    <input type="radio" ng-model="vm.domain.gtType.maintScreen" id="maintScreen0"  value="0"  ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].SCREEN_LAYOUT_PREFERENCES, 'Screen_Layout_Preferences')" >{{vm.vari[0].DEFAULT}}
+                                    <input type="radio" ng-model="vm.domain.gtType.maintScreen" id="maintScreen0"  value="0"  ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].SCREEN_LAYOUT_PREFERENCES, 'Default')" >{{vm.vari[0].DEFAULT}}
                             </label>
                         </div>
                         <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
                             <label class="radio-inline">
-                                    <input type="radio"  ng-model="vm.domain.gtType.maintScreen" id="maintScreen5" value="5" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].SCREEN_LAYOUT_PREFERENCES, 'Screen_Layout_Preferences')" >{{vm.vari[0].GOVT_PROPERTY_CTRL}}
+                                    <input type="radio"  ng-model="vm.domain.gtType.maintScreen" id="maintScreen5" value="5" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].SCREEN_LAYOUT_PREFERENCES, 'Government_Property_Controls')" >{{vm.vari[0].GOVT_PROPERTY_CTRL}}
                             </label>
                         </div>
                             <!-- <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">

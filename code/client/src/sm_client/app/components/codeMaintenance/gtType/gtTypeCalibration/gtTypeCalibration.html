@@ -130,19 +130,19 @@
                             {{vm.vari[0].MANAGE_CALIBRATION_BASED_ON_ASSET_STATUS}}</legend>
                            <div class="row">
                                <div class="col-md-10">
-                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="N">
+                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="N" ng-focus="vm.helpModalListener(vm.vari[0].MANAGE_CALIBRATION_BASED_ON_ASSET_STATUS, 'No_Restrictions')">
                                     <label>{{vm.vari[0].NO_RESTRICTION}}</label>
                                </div>
                            </div>
                            <div class="row margin-btn-rows">
                                 <div class="col-md-10">
-                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="I">
+                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="I" ng-focus="vm.helpModalListener(vm.vari[0].MANAGE_CALIBRATION_BASED_ON_ASSET_STATUS, 'PREVENT_CALIBRATION_WHEN_ASSET_STATUS_DOES_NOT_EQUAL_IN')">
                                     <label>{{vm.vari[0].PREVENT_CALIBRATION_WHEN_ASSET_STATUS_DOES_NOT_EQUAL_IN}}</label>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-10">
-                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="P">
+                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="P" ng-focus="vm.helpModalListener(vm.vari[0].MANAGE_CALIBRATION_BASED_ON_ASSET_STATUS, 'PREVENT_CALIBRATION_BASED_ON_ASSET_STATUS')">
                                     <label>{{vm.vari[0].PREVENT_CALIBRATION_BASED_ON_ASSET_STATUS}}</label>
                                 </div>
                             </div>

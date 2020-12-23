@@ -1,4 +1,4 @@
-// LINT_TAG C8AF68F7E3A57C8A93514C69247D8B325DA50A1F4D62B20C33B13426D6FBEE56
+// LINT_TAG BCA5F4D24F2211DB346A3F815ADB60DB570F7124880A3B832AC9393684A25D39
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -698,11 +698,27 @@ class DmParentDocumentController extends dmEvaluationController {
         if (this.validateFields()) {
             let uploadPromise = Promise.resolve(true);
             if (params.dmsn == 0 && this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
+                let uploadedFile = this.domain.dmData.attachedDocuments.slice(0, 1)[0].file;
                 uploadPromise = this.uploadMultipleFilesAndGetAttachObjectWithDmrsn(this.domain.dmData.attachedDocuments.slice(0, 1)).then(({ uploadedAttachmentList, errorUploadingFiles }) => {
                     if (uploadedAttachmentList && uploadedAttachmentList.length) {
                         this.domain.dmData.attachedDocuments = uploadedAttachmentList;
                         params.uploadedAttachment = this.domain.dmData.attachedDocuments[0];
                         params.filename = this.domain.dmData.attachedDocuments[0].filename;
+
+                        if (this.domain.dmData.dmRecord.risn) {
+                            //link to risn. link document with RI;
+                            let dmToRiAttachmentUpdateParams = {
+                                'risn':         this.domain.dmData.dmRecord.risn,
+                                'businessUnit': this.userData.businessUnit,
+                            };
+                            return this.dataService.linkDmAttachmentToRi(uploadedFile, dmToRiAttachmentUpdateParams)
+                                .then(data => {
+                                    if (data.data.message) {
+                                        return false;
+                                    }
+                                    return true;
+                                });
+                        }
                         return true;
                     } else {
                         this.showUploadErrorMessage(errorUploadingFiles);
@@ -1409,21 +1425,21 @@ class DmParentDocumentController extends dmEvaluationController {
         };
 
         let params = {
-            "parentRecord":      dmRecord,     //Object from where you want to copy data to NC identification
-            "parentLines":       dmRecord,       //Object(s) from where you want to copy data to NC Discrepancy
-            "propertyMap":       propertyMap,      //Map which map properties of two module
-            "currentModule":     'DM',           //Module in which you are currently in
-            "letterFieldName":   'chLetter',    //Filled name of letter eg: ncLetter, chLetter
-            "allowLetterSelect": false,     //If you want to create NC using multiple letter then true, else false
-            "defaultLine":       dmRecord,     //allowLetterSelect is false than set the current line as default line
-            "serialList":        [],
-            "ncDataField":       'ncsn',       //ncsn or ncnumber in defaultLine/serialList
-            "isSerialized":      false,
-            "moduleFk":          ((this.domain.dmData.dmType) ? this.domain.dmData.dmType.dmTypePk : 0),
-            "moduleRev":         ((this.domain.dmData.revision ) ? this.domain.dmData.dmType.revision : 1),
-            "moduleName":        "DM",
-            "moduleSn":          this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.dmsn : "",
-            "screenNameforCustomData":        "dmParentDocument"
+            "parentRecord":            dmRecord,     //Object from where you want to copy data to NC identification
+            "parentLines":             dmRecord,       //Object(s) from where you want to copy data to NC Discrepancy
+            "propertyMap":             propertyMap,      //Map which map properties of two module
+            "currentModule":           'DM',           //Module in which you are currently in
+            "letterFieldName":         'chLetter',    //Filled name of letter eg: ncLetter, chLetter
+            "allowLetterSelect":       false,     //If you want to create NC using multiple letter then true, else false
+            "defaultLine":             dmRecord,     //allowLetterSelect is false than set the current line as default line
+            "serialList":              [],
+            "ncDataField":             'ncsn',       //ncsn or ncnumber in defaultLine/serialList
+            "isSerialized":            false,
+            "moduleFk":                ((this.domain.dmData.dmType) ? this.domain.dmData.dmType.dmTypePk : 0),
+            "moduleRev":               ((this.domain.dmData.revision ) ? this.domain.dmData.dmType.revision : 1),
+            "moduleName":              "DM",
+            "moduleSn":                this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.dmsn : "",
+            "screenNameforCustomData": "dmParentDocument"
         };
         this.domain.findFormLoaded.tiplinkednccreationprompt = true;
         this.timeout(() => {
@@ -2294,7 +2310,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               255,
-                "helpdoc_key": "TITLE"
+                "helpdoc_key":             "TITLE"
             },
             {
                 "id":                      2,
@@ -2312,7 +2328,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PRIMARY_DOCUMENT"
+                "helpdoc_key":             "PRIMARY_DOCUMENT"
             },
             {
                 "id":                      3,
@@ -2329,7 +2345,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               45,
-                "helpdoc_key": "IDENTIFIER"
+                "helpdoc_key":             "IDENTIFIER"
             },
             {
                 "id":                      4,
@@ -2346,7 +2362,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               30,
-                "helpdoc_key": "DOCUMENT_REVISION"
+                "helpdoc_key":             "DOCUMENT_REVISION"
             },
             {
                 "id":                      5,
@@ -2364,7 +2380,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               8,
-                "helpdoc_key": "AUTHOR"
+                "helpdoc_key":             "AUTHOR"
             },
             {
                 "id":                      7,
@@ -2383,7 +2399,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               8,
-                "helpdoc_key": "OWNER"
+                "helpdoc_key":             "OWNER"
             },
             {
                 "id":                      8,
@@ -2401,7 +2417,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "maxlength":               10,
-                "helpdoc_key": "FACTORY_CODE"
+                "helpdoc_key":             "FACTORY_CODE"
             },
             {
                 "id":                      10,
@@ -2417,7 +2433,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_CREATED"
+                "helpdoc_key":             "DATE_CREATED"
             },
             {
                 "id":                      12,
@@ -2433,7 +2449,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CHECKED_OUT_BY"
+                "helpdoc_key":             "CHECKED_OUT_BY"
             },
             {
                 "id":                      13,
@@ -2449,7 +2465,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CHECKED_OUT_LOCATION"
+                "helpdoc_key":             "CHECKED_OUT_LOCATION"
             },
             {
                 "id":                      14,
@@ -2465,7 +2481,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_CHECKED_IN_CHECKED_OUT"
+                "helpdoc_key":             "DATE_CHECKED_IN_CHECKED_OUT"
             },
             {
                 "id":                      15,
@@ -2483,7 +2499,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               60,
-                "helpdoc_key": "LOCATION CODE"
+                "helpdoc_key":             "LOCATION CODE"
             },
             {
                 "id":                      16,
@@ -2500,7 +2516,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               30,
-                "helpdoc_key": "REFERENCE_DOCUMENT"
+                "helpdoc_key":             "REFERENCE_DOCUMENT"
             },
             // {
             //     "id":                      11,
@@ -2531,7 +2547,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "TASK_PLAN_REQUIRED"
+                "helpdoc_key":             "TASK_PLAN_REQUIRED"
             },
         ];
 
@@ -2552,7 +2568,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "maxlength":               50,
-                "helpdoc_key": "PROJECT"
+                "helpdoc_key":             "PROJECT"
             },
             {
                 "id":                      19,
@@ -2570,7 +2586,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "maxlength":               130,
-                "helpdoc_key": "CONTRACT"
+                "helpdoc_key":             "CONTRACT"
             },
             {
                 "id":                      20,
@@ -2587,7 +2603,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               30,
-                "helpdoc_key": "PRIORITY_RATING"
+                "helpdoc_key":             "PRIORITY_RATING"
             },
             {
                 "id":                      21,
@@ -2606,7 +2622,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               15,
-                "helpdoc_key": "FRACAS_IDENTIFIER"
+                "helpdoc_key":             "FRACAS_IDENTIFIER"
             },
             {
                 "id":                      22,
@@ -2624,7 +2640,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               16,
-                "helpdoc_key": "PRODUCT_GROUP"
+                "helpdoc_key":             "PRODUCT_GROUP"
             },
             {
                 "id":                      23,
@@ -2642,7 +2658,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               10,
-                "helpdoc_key": "PRODUCT_SUB_GROUP"
+                "helpdoc_key":             "PRODUCT_SUB_GROUP"
             },
             {
                 "id":                      '23b',
@@ -2660,7 +2676,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               20,
-                "helpdoc_key": "PROGRAM_CODE"
+                "helpdoc_key":             "PROGRAM_CODE"
             },
         ];
         this.classificationView = [
@@ -2678,7 +2694,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DM_TYPE_CODE"
+                "helpdoc_key":             "DM_TYPE_CODE"
             },
             {
                 "id":                      25,
@@ -2696,7 +2712,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "maxlength":               30,
-                "helpdoc_key": "DM_CATEGORY_CODE"
+                "helpdoc_key":             "DM_CATEGORY_CODE"
             },
             {
                 "id":                      26,
@@ -2714,7 +2730,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               20,
-                "helpdoc_key": "DEPARTMENT_NUMBER"
+                "helpdoc_key":             "DEPARTMENT_NUMBER"
             },
             {
                 "id":                      27,
@@ -2734,7 +2750,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CLOSURE_COMMENTS"
+                "helpdoc_key":             "CLOSURE_COMMENTS"
             },
         ];
         this.linkView = [
@@ -2752,7 +2768,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "MODULE_CODE"
+                "helpdoc_key":             "MODULE_CODE"
             },
             {
                 "id":                      29,
@@ -2768,7 +2784,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PO_NUMBER"
+                "helpdoc_key":             "PO_NUMBER"
             },
             {
                 "id":                      30,
@@ -2785,7 +2801,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "RELEASE_NUMBER"
+                "helpdoc_key":             "RELEASE_NUMBER"
             },
             {
                 "id":                      31,
@@ -2801,7 +2817,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SEQUENCE_NUMBER"
+                "helpdoc_key":             "SEQUENCE_NUMBER"
             },
             {
                 "id":                      32,
@@ -2817,7 +2833,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PO_LINE_NUMBER"
+                "helpdoc_key":             "PO_LINE_NUMBER"
             },
             {
                 "id":                      37,
@@ -2831,7 +2847,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "RELINK_BUTTON"
+                "helpdoc_key":             "RELINK_BUTTON"
             },
         ];
         this.nonconfomView = [
@@ -2849,7 +2865,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "NC_NUMBER"
+                "helpdoc_key":             "NC_NUMBER"
             },
             {
                 "id":                      34,
@@ -2865,7 +2881,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_CREATED"
+                "helpdoc_key":             "DATE_CREATED"
             },
             {
                 "id":                      35,
@@ -2881,7 +2897,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "NC_STATUS"
+                "helpdoc_key":             "NC_STATUS"
             },
             {
                 "id":                      36,
@@ -2897,7 +2913,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_CLOSED"
+                "helpdoc_key":             "DATE_CLOSED"
             },
         ];
     }
