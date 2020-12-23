@@ -1499,8 +1499,8 @@ class ShopFloorExecutionController extends ComponentController {
             "masterBusinessUnit":    self.userData.masterBusinessUnit,
             "loginid":               self.userData.loginId,
             "workOrder":             self.domain.selectedWorkOrderData.workOrder,
-            "stepOrder":             selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "1",
-            "stepOrderSub":          selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "1",
+            "stepOrder":             selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
+            "stepOrderSub":          selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
             "stepSn":                selectedRow.stepSn,
             "gOperationPk":          selectedRow.goperationPk,
             "operationCodeRevision": selectedRow.opcodeRevision,
@@ -4844,8 +4844,8 @@ class ShopFloorExecutionController extends ComponentController {
                 "masterBusinessUnit": this.userData.masterBusinessUnit,
                 "loginid":            this.userData.loginId,
                 "workOrder":          this.domain.selectedWorkOrderData.workOrder,
-                "stepOrder":          this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder.toString() : "1",
-                "stepOrderSub":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub.toString() : "1",
+                "stepOrder":          this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder.toString() : "",
+                "stepOrderSub":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub.toString() : "",
                 "stepSn":             this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
                 "planNumber":         lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
                 "planRevision":       lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
@@ -7977,8 +7977,12 @@ class ShopFloorExecutionController extends ComponentController {
     actuallyUpdateRows(upperLevels) {
         if (upperLevels.length > 0) {
             this.tcDetailService.updateTcLowerLevel(upperLevels[0]).then(data => {
-                upperLevels.splice(0, 1);
-                this.actuallyUpdateRows(upperLevels);
+                if (data.data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        upperLevels.splice(0, 1);
+                        this.actuallyUpdateRows(upperLevels);
+                    }
             });
         } else {
             this.getTcLowerLevelListForMassDataEntry();
