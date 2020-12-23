@@ -1,4 +1,4 @@
-// LINT_TAG 21355AA28B6F422AA7F11615BEC473D449B55050B6CFC802A03FB3C613AF0BC1
+// LINT_TAG AB12453808E829EAA87D0B5F3A3CF77596418E8F0C60341D42222152C8ED5EC6
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -321,7 +321,13 @@ class WOOpStepRelController extends WorkInstructionController {
                 "caption":      lang.PLAN_APPROVAL_STATUS,
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alternateGrp',
+                "caption":   lang.ALTERNATE_GROUP,
+                "dataType":  'number'
+            },
         ];
         return columns;
     }
@@ -431,7 +437,7 @@ class WOOpStepRelController extends WorkInstructionController {
         // this.domain.workInstructions.header.approvalStatus = 'NEW';
     }
 
-    RowValidation(data) {
+    RowValidation(data, applyingStepList) {
         let response = true;
         if (data.stepOrder) {
             if (data.operationCode) {
@@ -472,11 +478,15 @@ class WOOpStepRelController extends WorkInstructionController {
             angular.element('#generalRoutingOpWarningModal').modal('show');
         }
 
+        if (data.planNumber !== 0) {
+            response = this.opStepListValid(data, applyingStepList);
+        }
+
         return response;
     }
 
     saveStepRelation() {
-        if (this.RowValidation(this.selectedStep) == true) {
+        if (this.RowValidation(this.selectedStep, false)) {
             this.newRec = this.selectedStepIndex;
 
             //needed for only sending over edited records moving record edited and new rec checks to this method
@@ -575,7 +585,7 @@ class WOOpStepRelController extends WorkInstructionController {
     applyStepRelation() {
         var allowSave = true;
         for (var i = 0; i < this.opStepListGridData.length; i++) {
-            if (this.RowValidation(this.opStepListGridData[i]) == false) {
+            if (!this.RowValidation(this.opStepListGridData[i], true)) {
                 allowSave = false;
             }
         }
@@ -815,6 +825,14 @@ class WOOpStepRelController extends WorkInstructionController {
                         "valueExpr":   'key',
                         "displayExpr": 'value'
                     };
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.altOperation);
+                        if (options.data.planNumber !== 0 && !!options.data.alternateGrp) {
+                            container.addClass('readonly');
+                        } else {
+                            container.removeClass('readonly');
+                        }
+                    };
                 }
                 if (col.dataField === 'operationCode') {
                     col.cellTemplate = (container, options) => {
@@ -931,6 +949,36 @@ class WOOpStepRelController extends WorkInstructionController {
                         }
                     };
                 }
+                if (col.dataField === 'stepOrder') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.stepOrder);
+                        if (options.data.planNumber !== 0 && !!options.data.alternateGrp) {
+                            container.addClass('readonly');
+                        } else {
+                            container.removeClass('readonly');
+                        }
+                    };
+                }
+                if (col.dataField === 'stepOrderSub') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.stepOrderSub);
+                        if (options.data.planNumber !== 0 && !!options.data.alternateGrp) {
+                            container.addClass('readonly');
+                        } else {
+                            container.removeClass('readonly');
+                        }
+                    };
+                }
+                if (col.dataField === 'alternateGrp') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.alternateGrp);
+                        if (options.data.planNumber !== 0 && options.data.altOperation !== 'Y') {
+                            container.addClass('readonly');
+                        } else {
+                            container.removeClass('readonly');
+                        }
+                    };
+                }
             });
         };
 
@@ -960,6 +1008,13 @@ class WOOpStepRelController extends WorkInstructionController {
                     }
                     if (e.dataField == "altOperation") {
                         e.row.data.altOperation = args.value;
+                        e.editorOptions.readOnly = e.row.data.planNumber === 0 && !!e.row.data.alternateGrp;
+                    } else if ( e.dataField == 'stepOrder' ) {
+                        e.editorOptions.readOnly = e.row.data.planNumber !== 0 && !!e.row.data.alternateGrp;
+                    } else if ( e.dataField == 'stepOrderSub' ) {
+                        e.editorOptions.readOnly = e.row.data.planNumber !== 0 && !!e.row.data.alternateGrp;
+                    } else if ( e.dataField == 'alternateGrp' ) {
+                        e.editorOptions.readOnly = e.row.data.planNumber !== 0 && e.row.data.altOperation !== 'Y';
                     }
                     e.setValue(args.value);
                     self.domain.recordEdited = true;
@@ -1540,6 +1595,19 @@ class WOOpStepRelController extends WorkInstructionController {
             "dataField": 'routingSequenceId',
             "caption":   lang.ROUTE_SEQ_ID
         },
+        {
+            "alignment":    'center',
+            "dataField":    'alternateGrp',
+            "caption":      lang.ALTERNATE_GROUP,
+            "allowEditing": (data) => {
+                if (data.planNumber !== 0) {
+                    return data.altOperation === 'Y';
+                } else {
+                    return true;
+                }
+            },
+            "dataType": 'number'
+        }
         ];
         return columns;
     }
@@ -1557,6 +1625,34 @@ class WOOpStepRelController extends WorkInstructionController {
             "viewingDoc":          false
         };
         this.setupAttachBars(this.stepOrderAttachSettings);
+    }
+
+    gapInAlternateGroupExists(currentPos, limit, currentOpStep, previousOpStep, nextOpStep) {
+        return (currentPos > 0 && currentPos + 1 < limit
+            && currentOpStep.alternateGrp !== nextOpStep.alternateGrp
+            && previousOpStep.alternateGrp === nextOpStep.alternateGrp);
+    }
+
+    opStepListValid(data, applyingStepList) {
+        let isValid = true;
+        let errorMessage = applyingStepList ?
+            'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE'
+            :
+            this.opNewRecord ? 'INSERTION_OP_STEP_ALT_GRP_BREAKS_SEQUENCE' : 'EDITING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE';
+
+        let currentPos = this.opStepListGridData
+            .findIndex(row => row.stepOrder === data.stepOrder
+                                        && row.stepOrderSub === data.stepOrderSub && row.businessUnit === data.businessUnit);
+
+        if (this.gapInAlternateGroupExists(currentPos, this.opStepListGridData.length,
+            this.opStepListGridData[currentPos], this.opStepListGridData[currentPos - 1], this.opStepListGridData[currentPos + 1])) {
+            isValid = false;
+            this.messageDialogBoxService.show(this.getVariMessage(errorMessage).replace("%1%", data.alternateGrp),
+                this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                focusGridCell(this.gridListContainer, currentPos, 'alternateGrp');
+            });
+        }
+        return isValid;
     }
 }
 

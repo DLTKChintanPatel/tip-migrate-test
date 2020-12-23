@@ -1,4 +1,4 @@
-// LINT_TAG 5CB5B06B5FD042A94444A6A3612A1FAC17A98F670A1DB0335BAD5DD1D75FB168
+// LINT_TAG 843AB7D5408A9B89C5D447064D60CA2D499103C2B1C89518CCFE6739072B1313
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,6 +15,7 @@ import mdRoutingQuery from './mdRoutingQuery/mdRoutingQuery';
 import mdRoutingRoute from './mdRoutingRoute/mdRoutingRoute';
 import mdRoutingOpStep from './mdRoutingOpStep/mdRoutingOpStep';
 import massUpdateWorkOrder from './mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 import 'angular-ui-sortable';
 
@@ -26,6 +27,7 @@ let mdRouting = angular.module('mdrouting', [
     mdRoutingRoute.name,
     mdRoutingOpStep.name,
     massUpdateWorkOrder.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

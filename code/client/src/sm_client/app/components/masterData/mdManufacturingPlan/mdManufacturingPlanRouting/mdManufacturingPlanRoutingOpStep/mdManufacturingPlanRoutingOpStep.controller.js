@@ -1,4 +1,4 @@
-// LINT_TAG A3CE8147DA15D8C7C3046E72DCF487E0AB018F6CD08F70CA1818770AEA54A577
+// LINT_TAG 66FE065F8E753D27D1DB82BDE396C7616F7E682BC96C22C8D5E700B0B3D1B92A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -174,7 +174,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         this.clearCommonOperationCheck(this);
     }
 
-    RowValidation(data) {
+    RowValidation(data, applyingStepList) {
         let response = true;
         if (data.stepOrder) {
             if (data.operationCode) {
@@ -215,11 +215,13 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             angular.element('#generalRoutingOpWarningModal').modal('show');
         }
 
+        response = this.opStepListValid(data, applyingStepList);
+
         return response;
     }
 
     saveStepRelation() {
-        if (this.RowValidation(this.selectedStep) == true) {
+        if (this.RowValidation(this.selectedStep, false)) {
             this.opRecordedEdited = false;
             this.domain.recordEdited = false;
             this.recordEdited = true;
@@ -311,7 +313,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
     applyStepRelation() {
         var allowSave = true;
         for (var i = 0; i < this.opStepListGridData.length;i++) {
-            if (this.RowValidation(this.opStepListGridData[i]) == false) {
+            if (!this.RowValidation(this.opStepListGridData[i], true)) {
                 allowSave = false;
             }
             this.trueToT(this.opStepListGridData[i]);
@@ -539,6 +541,14 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         "valueExpr":   'key',
                         "displayExpr": 'value'
                     };
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.altOperation);
+                        if (options.data.planNumber === 0 && !!options.data.alternateGrp) {
+                            container.addClass('readonly');
+                        } else {
+                            container.removeClass('readonly');
+                        }
+                    };
                 }
                 if ( col.dataField === 'operationCode' ) {
                     col.cellTemplate = (container, options) => {
@@ -666,6 +676,36 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         cellElement.append(self.$compile(template)(self.Scope));
                     };
                 }
+                if (col.dataField === 'stepOrder') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.stepOrder);
+                        if (options.data.alternateGrp) {
+                            container.addClass('readonly');
+                        } else {
+                            container.removeClass('readonly');
+                        }
+                    };
+                }
+                if (col.dataField === 'stepOrderSub') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.stepOrderSub);
+                        if (options.data.alternateGrp) {
+                            container.addClass('readonly');
+                        } else {
+                            container.removeClass('readonly');
+                        }
+                    };
+                }
+                if (col.dataField === 'alternateGrp') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.alternateGrp);
+                        if (options.data.altOperation !== 'Y') {
+                            container.addClass('readonly');
+                        } else {
+                            container.removeClass('readonly');
+                        }
+                    };
+                }
             });
         };
 
@@ -754,6 +794,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         self.opRecordedEdited = true;
                     };
                 } else if ( e.dataField == 'altOperation' ) {
+                    e.editorOptions.readOnly = !!e.row.data.alternateGrp;
                     e.editorElement.addClass( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
                         if (self.opRecordedEdited == false)  {
@@ -803,6 +844,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         }
                     };
                 } else if (e.dataField == 'stepOrder') {
+                    e.editorOptions.readOnly = !!e.row.data.alternateGrp;
                     e.editorOptions.onValueChanged = (args) => {
                         if (self.opRecordedEdited == false) {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
@@ -819,6 +861,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         self.opRecordedEdited = true;
                     };
                 } else if (e.dataField == 'stepOrderSub') {
+                    e.editorOptions.readOnly = !!e.row.data.alternateGrp;
                     e.editorOptions.onValueChanged = (args) => {
                         if (self.opRecordedEdited == false) {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
@@ -858,6 +901,8 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         e.setValue(args.value);
                         self.opRecordedEdited = true;
                     };
+                } else if ( e.dataField == 'alternateGrp' ) {
+                    e.editorOptions.readOnly = e.row.data.altOperation !== 'Y';
                 }
             }
             self.domain.recordEdited = self.opRecordedEdited;
@@ -1079,6 +1124,34 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             this.opRecordedEdited = true;
             this.domain.recordEdited = true;
         }
+    }
+
+    gapInAlternateGroupExists(currentPos, limit, currentOpStep, previousOpStep, nextOpStep) {
+        return (currentPos > 0 && currentPos + 1 < limit
+            && currentOpStep.alternateGrp !== nextOpStep.alternateGrp
+            && previousOpStep.alternateGrp === nextOpStep.alternateGrp);
+    }
+
+    opStepListValid(data, applyingStepList) {
+        let isValid = true;
+        let errorMessage = applyingStepList ?
+            'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE'
+            :
+            this.opNewRecord ? 'INSERTION_OP_STEP_ALT_GRP_BREAKS_SEQUENCE' : 'EDITING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE';
+
+        let currentPos = this.opStepListGridData
+            .findIndex(row => row.stepOrder === data.stepOrder
+                                        && row.stepOrderSub === data.stepOrderSub && row.businessUnit === data.businessUnit);
+
+        if (this.gapInAlternateGroupExists(currentPos, this.opStepListGridData.length,
+            this.opStepListGridData[currentPos], this.opStepListGridData[currentPos - 1], this.opStepListGridData[currentPos + 1])) {
+            isValid = false;
+            this.messageDialogBoxService.show(this.getVariMessage(errorMessage).replace("%1%", data.alternateGrp),
+                this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                focusGridCell(this.gridListContainer, currentPos, 'alternateGrp');
+            });
+        }
+        return isValid;
     }
 }
 
