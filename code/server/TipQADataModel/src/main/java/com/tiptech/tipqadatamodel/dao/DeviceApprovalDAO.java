@@ -1,4 +1,4 @@
-// LINT_TAG 3871DDE476AD1FF4B971617512CEA41FDBC3C729261FC7161C9720B0756CCD10
+// LINT_TAG 603AC2D9A748926665590444EFF3CFFEA17DD90A35ED97D0A78B926299616344
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -848,7 +848,7 @@ public class DeviceApprovalDAO {
                 sb.append("from g_work_order_operation_steps gwo ");
                 sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT) ");
                 if (useAltOpDeviceApproval) {
-                    sb.append("and (ALT_OPERATION = 'N')  ");
+                    sb.append("and (OPERATION_STATUS <> 'A')  ");
                 }
                 sb.append("and R_STATUS = 'A' ");
                 sb.append("and STEP_SN in (  ");
@@ -928,7 +928,7 @@ public class DeviceApprovalDAO {
                     sb.append("      and op2.business_unit = :businessUnit ) = 0 ) ");
                     sb.append(" ) ");
                     if(!isNullorEmpty(snSteup.getUseAltOpDeviceApproval()) && snSteup.getUseAltOpDeviceApproval().equals("T")){
-                        sb.append("  and gwo.alt_operation = 'N' \n");
+                        sb.append("  and gwo.OPERATION_STATUS <> 'A' \n");
                     }
                     sb.append("  and gwo.business_unit = :businessUnit\n "+
                                 " and gwo.work_order = :workOrder ");
