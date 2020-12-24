@@ -1,4 +1,4 @@
-// LINT_TAG AB12453808E829EAA87D0B5F3A3CF77596418E8F0C60341D42222152C8ED5EC6
+// LINT_TAG ACD294719C2F1BD672345784A73B4123A26630264425D6CEC18B5A6D3F50D7DC
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1633,6 +1633,26 @@ class WOOpStepRelController extends WorkInstructionController {
             && previousOpStep.alternateGrp === nextOpStep.alternateGrp);
     }
 
+    existAlternateGroupWithoutSeq(currentPos, limit) {
+        if ((currentPos - 1) >= 0 &&
+            (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
+            for (let index = currentPos - 2 ; index >= 0; index--) {
+                if (this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
+                    return true;
+                }
+            }
+        }
+
+        if ((currentPos + 1) < limit &&
+            (this.opStepListGridData[currentPos + 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
+            for (let index = currentPos + 2 ; index < limit; index++) {
+                if (this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
+                    return true;
+                }
+            }
+        }
+    }
+
     opStepListValid(data, applyingStepList) {
         let isValid = true;
         let errorMessage = applyingStepList ?
@@ -1647,6 +1667,13 @@ class WOOpStepRelController extends WorkInstructionController {
         if (this.gapInAlternateGroupExists(currentPos, this.opStepListGridData.length,
             this.opStepListGridData[currentPos], this.opStepListGridData[currentPos - 1], this.opStepListGridData[currentPos + 1])) {
             isValid = false;
+            this.messageDialogBoxService.show(this.getVariMessage(errorMessage).replace("%1%", data.alternateGrp),
+                this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                focusGridCell(this.gridListContainer, currentPos, 'alternateGrp');
+            });
+        } else if (this.existAlternateGroupWithoutSeq(currentPos, this.opStepListGridData.length)) {
+            isValid = false;
+            errorMessage = 'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE';
             this.messageDialogBoxService.show(this.getVariMessage(errorMessage).replace("%1%", data.alternateGrp),
                 this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 focusGridCell(this.gridListContainer, currentPos, 'alternateGrp');
