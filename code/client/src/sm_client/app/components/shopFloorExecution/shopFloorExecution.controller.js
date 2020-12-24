@@ -1,4 +1,4 @@
-// LINT_TAG 8996F37D4492330D14159BE131AAB18E5BC36D1075D97C644BB24419CAF8870A
+// LINT_TAG B0A536ECC1A4AE919EDCB4855E93E3937092514E49446D510BEB3DA520B93234
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12585,7 +12585,6 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getGroupManagementWoGridColumns(lang) {
-        // !:
         let columns = [
             {
                 "alignment": 'center',
