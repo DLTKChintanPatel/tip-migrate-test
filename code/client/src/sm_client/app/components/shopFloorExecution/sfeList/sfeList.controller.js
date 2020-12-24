@@ -1,4 +1,4 @@
-// LINT_TAG 87E0A09B4C531492A6084983BA965668FB42AC5193F161A2E10064A1CD410C0A
+// LINT_TAG 289C6C7688C2A3B8F2CBB68445BB73C7BBC4707CC206336AFC6772639FF56C03
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -537,6 +537,7 @@ class SfeListController extends ShopFloorExecutionController {
         super.subMenuDisableAll(this.parentScope);
         $log.info("executeQuery: " + queryType);
         let self = this;
+        this.domain.allowAlternateGrpInTheList = params.showGroupOp === 'T';
         params.showRouteOperations = (queryType === 'SFE_WO' ? this.domain.current.showRouteOperations : false);
         if (params.showGroupOp === 'T' || params.showRouteOperations) {
             this.domain.selectedGroupOperationListRows = [];
@@ -1042,6 +1043,13 @@ class SfeListController extends ShopFloorExecutionController {
                 var columns = self.sfeListService.getListGridColumnsWO(self.vari[0]);
                 //Add routing info columns
                 let routeOperationColumns = self.sfeListService.getRoutingOperationFields(self.vari[0]);
+                if (self.domain.allowAlternateGrpInTheList && routeOperationColumns.length > 0) {
+                    routeOperationColumns.push({
+                        "alignment": 'center',
+                        "dataField": 'alternateGrp',
+                        "caption":   this.vari[0].ALTERNATE_GROUP
+                    });
+                }
                 for (let i = 0; i < routeOperationColumns.length; i++) {
                     columns.push(routeOperationColumns[i]);
                 }
