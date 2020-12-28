@@ -48,16 +48,20 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <div class="row">
-                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CORRECTIVE_ACTION}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCa" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_CA')"/>{{vm.vari[0].APPLIES_TO_CA}}</label>
+                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CORRECTIVE_ACTION}}">{{vm.vari[0].APPLIES_TO_CA}}</label>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCa" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_CA')" />
                     </div>
                     <div class="row">
-                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_COMPLAINT_HANDLING}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCh" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_CH')"/>{{vm.vari[0].APPLIES_TO_CH}}</label>
+                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_COMPLAINT_HANDLING}}">{{vm.vari[0].APPLIES_TO_CH}}</label>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCh" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_CH')" />
                     </div>
                     <div class="row">
-                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToDm" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_DM')"/>{{vm.vari[0].APPLIES_TO_DM}}</label>
+                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_DM}}</label>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToDm" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_DM')" />
                     </div>
                     <div class="row">
-                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NONCONFORMANCE}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToNc" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_NC')"/>{{vm.vari[0].APPLIES_TO_NC}}</label>
+                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NONCONFORMANCE}}">{{vm.vari[0].APPLIES_TO_NC}}</label>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToNc" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_NC')" />
                     </div>
                 </div>
             </div>

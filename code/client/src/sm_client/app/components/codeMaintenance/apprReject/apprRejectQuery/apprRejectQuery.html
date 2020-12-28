@@ -31,16 +31,20 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <div class="row">
-                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CORRECTIVE_ACTION}}"><div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_CA')"></div>{{vm.vari[0].APPLIES_TO_CA}}</label>
+                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CORRECTIVE_ACTION}}">{{vm.vari[0].APPLIES_TO_CA}}</label>
+                    <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_CA')"></div>
                 </div>
                 <div class="row">
-                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_COMPLAINT_HANDLING}}"><div id="appliesToCh" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCh" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_CH')"></div>{{vm.vari[0].APPLIES_TO_CH}}</label>
+                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_COMPLAINT_HANDLING}}">{{vm.vari[0].APPLIES_TO_CH}}</label>
+                    <div id="appliesToCh" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCh" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_CH')"></div>
                 </div>
                 <div class="row">
-                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT}}"><div id="appliesToDm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDm" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_DM')"></div>{{vm.vari[0].APPLIES_TO_DM}}</label>
+                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_DM}}</label>
+                    <div id="appliesToDm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDm" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_DM')"></div>
                 </div>
                 <div class="row">
-                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NONCONFORMANCE}}"><div id="appliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNc" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_NC')"></div>{{vm.vari[0].APPLIES_TO_NC}}</label>
+                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NONCONFORMANCE}}">{{vm.vari[0].APPLIES_TO_NC}}</label>
+                    <div id="appliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNc" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO, 'Applies_To_NC')"></div>
                 </div>
             </div>
         </div>
