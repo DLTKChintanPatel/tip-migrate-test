@@ -1,4 +1,4 @@
-// LINT_TAG D28E71FE276D741F4568EFD14A461F477813A5E18FB4AF00478C40983C6823A0
+// LINT_TAG 114115342948D3D9AE84D4D0194E9C78C9DFBB2CF32F7D652F9BE1B0DC11D308
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -120,6 +120,7 @@ public class OperationDAO extends BaseDAO {
                 operationObj.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
                 operationObj.setGOperationPk(operationObjCurrent.getGOperationPk());
                 operationObj.setCommonOperation(ext == null ? "F": ext.getCommonOperation());
+                operationObj.setCloneAssociatedSpecInst(ext == null ? "F" : ext.getCloneAssociatedSpecInst());
             }
         }
         
@@ -697,6 +698,16 @@ public class OperationDAO extends BaseDAO {
                     }
                 })
                 .collect(Collectors.toList());
+        }
+
+        if (request.getCloneAssociatedSpecInst() != null) {
+            operations = operations.stream().filter(item -> {
+                if (item.getCloneAssociatedSpecInst() == null) {
+                    return false;
+                } else {
+                    return item.getCloneAssociatedSpecInst().equals(request.getCloneAssociatedSpecInst());
+                }
+            }).collect(Collectors.toList());
         }
         
         if(request.getAllowProcessPreReleaseTcm()!= null){

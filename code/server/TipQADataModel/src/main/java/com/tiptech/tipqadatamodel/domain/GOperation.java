@@ -1,4 +1,4 @@
-// LINT_TAG 6984064EBF172A5035E6A0625B4B235C078DA2F8826E9C9C1A5314C3D5A1E79F
+// LINT_TAG C8EC06E57802256A30EB2F0AB7F0468EBC4909A76B9D0040C1FC0291455171C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -73,6 +73,7 @@ public class GOperation  extends DomainBase {
      private String allowGroupOpCompletion;
      private String appliesToMfg;
      private String appliesToTc;
+     private String cloneAssociatedSpecInst;
      // Non DB Field
      private String isAttachmentGrpTemplateRevised;
      private String customDataCaptureEnabled;
@@ -654,6 +655,14 @@ public class GOperation  extends DomainBase {
 
     public void setAllowGroupOpCompletion(String allowGroupOpCompletion) {
         this.allowGroupOpCompletion = allowGroupOpCompletion;
+    }
+
+    public String getCloneAssociatedSpecInst() {
+        return cloneAssociatedSpecInst;
+    }
+
+    public void setCloneAssociatedSpecInst(String cloneAssociatedSpecInst) {
+        this.cloneAssociatedSpecInst = cloneAssociatedSpecInst;
     }
 
     @Override
