@@ -1,4 +1,4 @@
-// LINT_TAG 2B0C1159BA9F612790065547C968EE78FC3BFF46CFBD4BA2F334C108257EDE54
+// LINT_TAG C541D50226E4C4113F4B652E446F7ADA2B2A20DD9964F516D7F8E35E2763082B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1234,9 +1234,11 @@ public class DMDocumentService {
                     0L, "F", req.getDocRev(), "F", "F", "F", "F", "F", "T", 1L, "F", "F", "F", "WE", req.getDmType(),
                     req.getDocumentRevision(), userInfo.getLoginId(), temp.getOwner(), temp.getDocAuthor(),
                     userInfo.getLoginId());
-            if(dmType.getAutoFillTitle().equals("T")){
+            if("T".equals(dmType.getAutoFillTitle()) || "T".equals(temp.getAutoFillTitle())){
                 saveDocument.setDocTitle(temp.getFilename());
             }
+            PropertyHelper.copyProperties(req.getDmDocument(), saveDocument, PropertyHelper.getNullPropertyNames(req.getDmDocument()));
+            saveDocument.setFilename(temp.getFilename());
             saveDocument.setDateModified(dateUtils.getCurrentDBDate());
             saveDocument.setDateCreate(dateUtils.getCurrentDBDate());
             saveDocument.setNextEscDate(setDmEscDate("WE",dmType.getDmTypeCode(),temp.getBusinessUnit()));
