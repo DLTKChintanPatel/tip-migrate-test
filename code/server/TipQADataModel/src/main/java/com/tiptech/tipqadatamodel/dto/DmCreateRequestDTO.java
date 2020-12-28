@@ -1,10 +1,12 @@
-// LINT_TAG 97A69FEC34F0AFC1869B707BE4526DD2D6610E48D83ABCF8F274643CD243C70B
+// LINT_TAG 6F6B67E122EEA9FD729E546D996F89385AB084FD08D29791031B547BAC0F7E25
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.DmDocument;
 
 import java.util.List;
 
@@ -17,6 +19,7 @@ public class DmCreateRequestDTO extends BaseRequestDTO {
     private String docRev;
     private String documentRevision;
     private List<DmCreateAttachmentWithoutContentDTO> uploadedAttachmentList;
+    private DmDocument dmDocument;
 
     public String getDocRev() {
         return docRev;
@@ -50,4 +53,13 @@ public class DmCreateRequestDTO extends BaseRequestDTO {
     public void setUploadedAttachmentList(List<DmCreateAttachmentWithoutContentDTO> uploadedAttachmentList) {
         this.uploadedAttachmentList = uploadedAttachmentList;
     }
+
+    public DmDocument getDmDocument() {
+        return dmDocument;
+    }
+
+    public void setDmDocument(DmDocument dmDocument) {
+        this.dmDocument = dmDocument;
+    }
+
 }
