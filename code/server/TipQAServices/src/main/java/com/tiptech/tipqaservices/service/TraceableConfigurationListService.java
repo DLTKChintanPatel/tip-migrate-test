@@ -6,6 +6,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
@@ -43,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
@@ -65,6 +67,7 @@ import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedTreeView;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -285,6 +288,9 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private InterfaceDAO interfaceDAO;
 
     @Transactional
     public BaseDTO updateDrillDownOperations(UpdateDrillDownOperationsRequestDTO req) throws Exception {
@@ -1081,14 +1087,31 @@ public class TraceableConfigurationListService {
                     inventoryItemList, requestDTO.getBusinessUnit())
                     .stream().map(item -> item.getSnLowerLevelPk())
                     .collect(Collectors.toList());
-
+            boolean isOracleInterfaceConfiguredForBU = false;
+            List<InterfaceProfileToBuDTO> oracleInterfaceProfileList = interfaceDAO.getInterfaceProfilesByMrpAndBU(EnumTypes.MRP_TYPE.ORACLE, businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit()));
+            if(oracleInterfaceProfileList != null && !oracleInterfaceProfileList.isEmpty()) {
+                isOracleInterfaceConfiguredForBU = true;
+            }
             for(LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {
                 LowerConfigurationDTO responseConfig = new LowerConfigurationDTO();
                 lowerConfigurationDTO.setUlRev(UlRev);
                 lowerConfigurationDTO.setIsModified(true);
+
                 if(isNull(lowerConfigurationDTO.isIsDeleted()) || isNull(lowerConfigurationDTO.isIsInserted()) || isNull(lowerConfigurationDTO.isIsModified())) {
                     throw new IllegalArgumentException(objToString(lowerConfigurationDTO, LowerConfigurationDTO.class));
                 }
+
+                if(isOracleInterfaceConfiguredForBU && !lowerConfigurationDTO.isIsDeleted() && lowerConfigurationDTO.getStepOrder() == null) {
+                    GWorkOrders workOrder = workOrderDAO.getGWorkOrder(newSnUpperLevel.getWorkOrder(), requestDTO.getBusinessUnit());
+                    if(workOrder != null && EnumTypes.MRP_TYPE.ORACLE.getValue().equals(workOrder.getHostMrpType())) {
+                        //We now have a problem where the Oracle outbound records will crash, if there are no Step Order values. Hence throw an error.
+                        //TWJ-2239
+                        response.setSuccess("F");
+                        response.setErrorMessage("PLEASE_ENTER_AN_STEP_ORDER_VALUE_BEFORE_CONTINUING");
+                        return response;
+                    }
+                }
+
                 if(lowerConfigurationDTO.isIsDeleted()) {
                     memosDAO.deleteMemo("SN", requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn());
                 } else if(lowerConfigurationDTO.isIsInserted()) {
