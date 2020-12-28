@@ -434,7 +434,7 @@ class CaListController extends CorrectiveActionController {
                     this.firstLoad = true;
                     this.domain.setCurrentGridResults( this.caListGridData );
                     this.domain.setGridResults( this.caListGridData );
-                    if (this.caListGridData && this.caListGridData.length == 1) {
+                    if (this.caListGridData && this.caListGridData.length == 1 && params.previewQuery != true) {
                         this.domain.currentCaRecordIndex = 0;
                         this.domain.setSelectedListRow(this.caListGridData[0]);
                         this.getDataAndGo(this.domain.getSelectedListRow());

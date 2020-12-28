@@ -363,7 +363,7 @@ class AuditListController extends AuditProcessController {
                         } else {
                             self.clearHeaderInfo(self.parentScope);
                         }
-                        if (self.auditListGridData.length == 1) {
+                        if (self.auditListGridData.length == 1 && params.previewQuery != true) {
                             self.domain.currentAuditRecordIndex = 0;
                             let record = self.auditListGridData[0];
                             self.domain.setSelectedListRow(record);

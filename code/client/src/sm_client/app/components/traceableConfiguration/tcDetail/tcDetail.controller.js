@@ -2431,16 +2431,20 @@ class TcDetailController extends TraceableConfigurationController {
                     "lowerConfigurationList": lowerLevelList
                 };
                 this.tcDetailService.updateTcLowerLevel(params).then(data => {
-                    if (data.success === 'T') {
-                        this.snUpperLevel.ulRev = data.ulRev;
-                        this.haveChangesBeenMade = false;
-                        // this.hasAddData = false;
-                        this.getTcLowerLevelList().then(() => {
-                            if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
-                                this.unlockRecord(this.snUpperLevel.ulsn);
-                            }
-                            resolve([]);
-                        });
+                    if (data.data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.success === 'T') {
+                            this.snUpperLevel.ulRev = data.ulRev;
+                            this.haveChangesBeenMade = false;
+                            // this.hasAddData = false;
+                            this.getTcLowerLevelList().then(() => {
+                                if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
+                                    this.unlockRecord(this.snUpperLevel.ulsn);
+                                }
+                                resolve([]);
+                            });
+                        }
                     }
                 });
             } else {
@@ -2502,8 +2506,12 @@ class TcDetailController extends TraceableConfigurationController {
                     this.actuallyUpdateRows( upperLevels );
                 } else {
                     this.tcDetailService.updateTcLowerLevel( upperLevels[0] ).then( data => {
-                        upperLevels.splice( 0, 1 );
-                        this.actuallyUpdateRows( upperLevels );
+                        if (data.data.message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            upperLevels.splice( 0, 1 );
+                            this.actuallyUpdateRows( upperLevels );
+                        }
                     } );
                 }
             });

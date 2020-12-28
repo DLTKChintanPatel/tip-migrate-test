@@ -4333,4 +4333,183 @@
     <Map Name="TM_EXERCISE_12D___CLASS_SCHEDULING" Link="TIPQATrainingExercises/TM/TM_Exercise_12D_-_Class_Scheduling.htm" ResolvedId="4331" />
     <Map Name="AS9102FAIINITIATIONANDEVALUATIONFLOW" Link="TIPQATrainingHelp/GlobalProcessFlows/AS9102FAIInitiationandEvaluationFlow.htm" ResolvedId="4332" />
     <Map Name="NATO_STOCK_NUMBER" Link="TIPQADefinitions/maddefN/NATO Stock Number.htm" ResolvedId="4423" />
+	<Map Name="NATO_STOCK_NUMBER" Link="TIPQADefinitions/maddefN/NATO Stock Numbers.htm" />
+    <Map Name="NC_ACTIVITY" Link="TIPQADefinitions/maddefN/NC Activity.htm" />
+    <Map Name="NATURAL_MAN_MADE_EVENT" Link="TIPQADefinitions/maddefN/Natural Man Made Event.htm" />
+    <Map Name="ACCOUNTED_FOR_DURING_LAST_INVENTORY" Link="TIPQADefinitions/maddefA/Accounted for During Last Inventory.htm" />
+    <Map Name="ACTIVATE_MATERIAL_ALLOCATION_PROJECT_VALIDATION" Link="TIPQADefinitions/maddefA/Activate Material Allocation Project Validation.htm" />
+    <Map Name="ACTIVATE_OPERATION_WITNESS" Link="TIPQADefinitions/maddefA/Activate Operation Witness.htm" />
+    <Map Name="ACTIVATE_WORK_ORDER_GROUP_PROCESSING" Link="TIPQADefinitions/maddefA/Activate Work Order Group Processing.htm" />
+    <Map Name="APQ_NUMBER" Link="TIPQADefinitions/maddefA/APQ Number.htm" />
+    <Map Name="APQ_STATUS" Link="TIPQADefinitions/maddefA/APQ Status.htm" />
+    <Map Name="APQ_SUMMARY" Link="TIPQADefinitions/maddefA/APQ Summary.htm" />
+    <Map Name="APQ_TYPE" Link="TIPQADefinitions/maddefA/APQ Type.htm" />
+    <Map Name="APQP_DOCUMENT_COMPLETE" Link="TIPQADefinitions/maddefA/APQP Document Complete.htm" />
+    <Map Name="AUDIT_PERFORMED_BY" Link="TIPQADefinitions/maddefA/Audit Performed By.htm" />
+    <Map Name="AUDIT_PERFORMED_BY_NAME" Link="TIPQADefinitions/maddefA/Audit Performed By Name.htm" />
+    <Map Name="AUTO_EXPAND_CRITERIA_INSTRUCTIONS" Link="TIPQADefinitions/maddefA/Auto Expand Criteria Instructions.htm" />
+    <Map Name="BY_APQ_TYPE" Link="TIPQADefinitions/maddefB/By AQP Type.htm" />
+    <Map Name="BY_CUSTOMER" Link="TIPQADefinitions/maddefB/By Customer.htm" />
+    <Map Name="BY_DRAWING_NUMBER" Link="TIPQADefinitions/maddefB/By Drawing Number.htm" />
+    <Map Name="BY_OWNER" Link="TIPQADefinitions/maddefB/By Owner.htm" />
+    <Map Name="BY_RISK_ASSESSMENT_LEVEL" Link="TIPQADefinitions/maddefB/By Risk Assessment Level.htm" />
+    <Map Name="BY_SCHEDULE_STATUS" Link="TIPQADefinitions/maddefB/By Schedule Status.htm" />
+    <Map Name="CALIBRATION_DUE_DATE" Link="TIPQADefinitions/maddefC/Calibration Due Date.htm" />
+    <Map Name="CALIBRATION_SUPPLIER" Link="TIPQADefinitions/maddefC/Calibration Supplier.htm" />
+    <Map Name="CAUSE_DESCRIPTION" Link="TIPQADefinitions/maddefC/Cause Description.htm" />
+    <Map Name="CH_LETTER_TYPE" Link="TIPQADefinitions/maddefC/CH Letter Type.htm" />
+    <Map Name="CHANGED_ACCEPTED_QTY" Link="TIPQADefinitions/maddefC/Changed Accepted QTY.htm" />
+    <Map Name="CHANGED_DESTROYED_QTY" Link="TIPQADefinitions/maddefC/Changed Destroyed QTY.htm" />
+    <Map Name="CHANGED_NCR_QTY" Link="TIPQADefinitions/maddefC/Changed NCR QTY.htm" />
+    <Map Name="CHANGED_OPEN_QTY" Link="TIPQADefinitions/maddefC/Changed Open QTY.htm" />
+    <Map Name="CHANGED_RTV_QTY" Link="TIPQADefinitions/maddefC/Changed RTV QTY.htm" />
+    <Map Name="CHANGED_SCRAPPED_QTY" Link="TIPQADefinitions/maddefC/Changed Scrapped QTY.htm" />
+    <Map Name="CLASS_PURPOSE" Link="TIPQADefinitions/maddefC/Class Purpose.htm" />
+    <Map Name="COMPLETED_BY_NAME" Link="TIPQADefinitions/maddefC/Completed By Name.htm" />
+    <Map Name="COMPLETED_SOURCE_INSPECTION" Link="TIPQADefinitions/maddefC/Completed Source Inspection.htm" />
+    <Map Name="CONCLUSION_CODE" Link="TIPQADefinitions/maddefC/Conclusion Code.htm" />
+    <Map Name="CONFIGURATION_REPORTABLE" Link="TIPQADefinitions/maddefC/Configuration Reportable.htm" />
+    <Map Name="CORRECTIVE_ACTION_DESCRIPTION" Link="TIPQADefinitions/maddefC/Corrective Action Description.htm" />
+    <Map Name="CURRENT_DAY_AVERAGE" Link="TIPQADefinitions/maddefC/Current Day Average.htm" />
+    <Map Name="CURRENT_DAY_PEAK" Link="TIPQADefinitions/maddefC/Current Day Peak.htm" />
+    <Map Name="CURRENT_OPERATION_DESCRIPTION" Link="TIPQADefinitions/maddefC/Current Operation Description.htm" />
+    <Map Name="CUSTOMER_ENGINEERING_EVALUATION" Link="TIPQADefinitions/maddefC/Customer Engineering Evaluation.htm" />
+    <Map Name="CUSTOMER_NC_NUMBER" Link="TIPQADefinitions/maddefC/Customer NC Number.htm" />
+    <Map Name="CUSTOMER_NOTIFIED" Link="TIPQADefinitions/maddefC/Customer Notified.htm" />
+    <Map Name="CUSTOMER_OVERSIGHT_REQUIRED" Link="TIPQADefinitions/maddefC/Customer Oversight Required.htm" />
+    <Map Name="D_CAGE_CODE" Link="TIPQADefinitions/maddefD/D-Cage Code.htm" />
+    <Map Name="DATE_CALIBRATION_COMPLETED" Link="TIPQADefinitions/maddefD/Date Calibration Completed.htm" />
+    <Map Name="DATE_CURRENT_CALIBRATION_DUE" Link="TIPQADefinitions/maddefD/Date Current Calibration Due.htm" />
+    <Map Name="DATE_EXTENDED" Link="TIPQADefinitions/maddefD/Date Extended.htm" />
+    <Map Name="DATE_FOLLOW_UP_COMPLETED" Link="TIPQADefinitions/maddefD/Date Follow Up Completed.htm" />
+    <Map Name="DATE_FOLLOW_UP_DUE" Link="TIPQADefinitions/maddefD/Date Follow Up Due.htm" />
+    <Map Name="DATE_INSPECTION_COMPLETED" Link="TIPQADefinitions/maddefD/Date Inspection Completed.htm" />
+    <Map Name="DATE_INSPECTION_STARTED" Link="TIPQADefinitions/maddefD/Date Inspection Started.htm" />
+    <Map Name="DATE_RISK_ASSESSMENT_COMPLETED" Link="TIPQADefinitions/maddefD/Date Risk Assessment Completed.htm" />
+    <Map Name="DATE_SOURCE_INSPECTION_DUE" Link="TIPQADefinitions/maddefD/Date Source Inspection Due.htm" />
+    <Map Name="DELIVERY_1_3_6_12_MONTH_AVGERAGE" Link="TIPQADefinitions/maddefD/Delivery 1, 3, 6, 12 Month Average.htm" />
+    <Map Name="DESIGN_CHANGE" Link="TIPQADefinitions/maddefD/Design Change.htm" />
+    <Map Name="DISPLAY_FOLLOWING_MESSAGE_ON_CHECK_TRANSFER_OUT" Link="TIPQADefinitions/maddefD/Display Following Message On Check Transfer Out.htm" />
+    <Map Name="DISPLAY_LABEL_SUPPLIER_ADDRESS_BEFORE_DISPLAYING_THE_SUPPLIER_ADDRESS" Link="TIPQADefinitions/maddefD/Display Label Supplier Address Before Displaying the Supplier Address.htm" />
+    <Map Name="DISPLAY_LABEL_SUPPLIER_BEFORE_DISPLAYING_THE_SUPPLIER_NAME" Link="TIPQADefinitions/maddefD/Display Label Supplier Before Displaying the Supplier Name.htm" />
+    <Map Name="DM_DOCUMENT_REV" Link="TIPQADefinitions/maddefD/DM Document Rev.htm" />
+    <Map Name="ESCALATION_LEVEL_LIMIT" Link="TIPQADefinitions/maddefE/Escalation Level Limit.htm" />
+    <Map Name="ESCALATION_LIMIT_EXCEEDED_CONTACTS" Link="TIPQADefinitions/maddefE/Escalation Limit Exceeded Contacts.htm" />
+    <Map Name="ESCALATION_TEMPLATE" Link="TIPQADefinitions/maddefE/Escalation Template.htm" />
+    <Map Name="EVENT_PROBLEM_DESCRIPTION" Link="TIPQADefinitions/maddefE/Event Problem Description.htm" />
+    <Map Name="FAI_SUPPLIER_CODE" Link="TIPQADefinitions/maddefF/FAI Supplier Code.htm" />
+    <Map Name="FAILURE_CHAIN_LEVEL" Link="TIPQADefinitions/maddefF/Failure Chain Level.htm" />
+    <Map Name="FILE_STORAGE_PATH" Link="TIPQADefinitions/maddefF/File Storage Path.htm" />
+    <Map Name="GENERATE_DATABASE_RECORD" Link="TIPQADefinitions/maddefG/Generate Database Record.htm" />
+    <Map Name="HEADER" Link="TIPQADefinitions/maddefH/Header.htm" />
+    <Map Name="IN_ASSET_TYPE" Link="TIPQADefinitions/maddefI/In Asset Type.htm" />
+    <Map Name="INSPECTION_SEQUENCE_NUMBER" Link="TIPQADefinitions/maddefI/Inspection Sequence Number.htm" />
+    <Map Name="INSPECTION_TYPE_REVISION" Link="TIPQADefinitions/maddefI/Inspection Type Revision.htm" />
+    <Map Name="INSTRUCTOR_COMMENTS" Link="TIPQADefinitions/maddefI/Instructor Comments.htm" />
+    <Map Name="INVENTORY_AUTHORIZING_DOCUMENT" Link="TIPQADefinitions/maddefI/Inventory Authorizing Document.htm" />
+    <Map Name="INVOKE_TRACEABILITY_CONTROL_IP" Link="TIPQADefinitions/maddefI/Invoke Traceability Control IP.htm" />
+    <Map Name="LD_DODAAC" Link="TIPQADefinitions/maddefL/LD-DoDAAC.htm" />
+    <Map Name="LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY" Link="TIPQADefinitions/maddefL/Limit Edit User To Change Inventory Status Only.htm" />
+    <Map Name="MANUFACTURING_INSPECTION_METHODS" Link="TIPQADefinitions/maddefM/Manufacturing Inspection Methods.htm" />
+    <Map Name="MANUFACTURING_LOCATION" Link="TIPQADefinitions/maddefM/Manufacturing Location.htm" />
+    <Map Name="MANUFACTURING_PLAN_REQUIRED" Link="TIPQADefinitions/maddefM/Manufacturing Plan Required.htm" />
+    <Map Name="MANUFACTURING_PROCESSES" Link="TIPQADefinitions/maddefM/Manufacturing Processes.htm" />
+    <Map Name="MANUFACTURING_SOURCES" Link="TIPQADefinitions/maddefM/Manufacturing Sources.htm" />
+    <Map Name="MODULE_CODE" Link="TIPQADefinitions/maddefM/Module Code.htm" />
+    <Map Name="MODULE_LICENSE" Link="TIPQADefinitions/maddefM/Module License.htm" ResolvedId="4333" />
+    <Map Name="NEW_ACCEPTED_QTY" Link="TIPQADefinitions/maddefN/New Accepted QTY.htm" />
+    <Map Name="NEW_DESTROYED_QTY" Link="TIPQADefinitions/maddefN/New Destroyed QTY.htm" />
+    <Map Name="NEW_NCR_QTY" Link="TIPQADefinitions/maddefN/New NCR QTY.htm" />
+    <Map Name="NEW_OPEN_QTY" Link="TIPQADefinitions/maddefN/New Open QTY.htm" />
+    <Map Name="NEW_RTV_QTY" Link="TIPQADefinitions/maddefN/New RTV QTY.htm" />
+    <Map Name="NEW_SCRAPPED_QTY" Link="TIPQADefinitions/maddefN/New Scrapped QTY.htm" />
+    <Map Name="NONCONFORMANCE_SUMMARY" Link="TIPQADefinitions/maddefN/Nonconformance Summary.htm" />
+    <Map Name="NUMBER_CORRECTIVE_ACTIONS" Link="TIPQADefinitions/maddefN/Number Corrective Actions.htm" />
+    <Map Name="NUMBER_LATE_ACTIONS" Link="TIPQADefinitions/maddefN/Number Late Actions.htm" />
+    <Map Name="NUMBER_OF_APPROVALS" Link="TIPQADefinitions/maddefN/Number of Approvals.htm" />
+    <Map Name="NUMBER_OF_CAUSE" Link="TIPQADefinitions/maddefN/Number of Cause.htm" />
+    <Map Name="NUMBER_OF_CLOSURES" Link="TIPQADefinitions/maddefN/Number of Closures.htm" />
+    <Map Name="NUMBER_OF_DISPOSITION" Link="TIPQADefinitions/maddefN/Number of Disposition.htm" />
+    <Map Name="NUMBER_OF_LINE_ITEMS" Link="TIPQADefinitions/maddefN/Number of Line Items.htm" />
+    <Map Name="NUMBER_OF_LOTS_TO_SKIP" Link="TIPQADefinitions/maddefN/Number of Lots to Skip.htm" />
+    <Map Name="OPERATION_DESCRIPTION" Link="TIPQADefinitions/maddefO/Operation Description.htm" />
+    <Map Name="ORIGINAL_LOT_QUANTITY" Link="TIPQADefinitions/maddefO/Original Lot Quantity.htm" />
+    <Map Name="OUT_ASSET_TYPE" Link="TIPQADefinitions/maddefO/Out Asset Type.htm" />
+    <Map Name="OVERALL_MONTH_AVGERAGE" Link="TIPQADefinitions/maddefO/Overall Month Average.htm" />
+    <Map Name="PART_CRITICALITY_DESCRIPTION" Link="TIPQADefinitions/maddefP/Part Criticality Description.htm" />
+    <Map Name="PAYMENT_YEAR_TO_DATE" Link="TIPQADefinitions/maddefP/Payment Year to Date.htm" />
+    <Map Name="PERCENT_EARLY" Link="TIPQADefinitions/maddefP/Percent Early.htm" />
+    <Map Name="PERCENT_IMPROVEMENT" Link="TIPQADefinitions/maddefP/Percent Improvement.htm" />
+    <Map Name="PERCENT_LATE" Link="TIPQADefinitions/maddefP/Percent Late.htm" />
+    <Map Name="PERCENT_ON_TIME" Link="TIPQADefinitions/maddefP/Percent on Time.htm" />
+    <Map Name="PERCENT_OUTSTANDING" Link="TIPQADefinitions/maddefP/Percent Outstanding.htm" />
+    <Map Name="PO_ACTIVITY" Link="TIPQADefinitions/maddefP/PO Activity.htm" />
+    <Map Name="PO_CONTRACT_HEADER" Link="TIPQADefinitions/maddefP/PO Contract Header.htm" />
+    <Map Name="PO_CONTRACT_LINE_ITEM" Link="TIPQADefinitions/maddefP/PO Contract Line Item.htm" />
+    <Map Name="PO_PRIORITY_RATING" Link="TIPQADefinitions/maddefP/PO Priority Rating.htm" />
+    <Map Name="PO_YEAR_TO_DATE" Link="TIPQADefinitions/maddefP/PO Year to Date.htm" />
+    <Map Name="POLLING_RETRIEVAL_METHOD" Link="TIPQADefinitions/maddefP/Polling Retrieval Method.htm" />
+    <Map Name="PORTAL_LICENSE" Link="TIPQADefinitions/maddefP/Portal License.htm" />
+    <Map Name="PREVENTATIVE_ACTION_DESCRIPTION" Link="TIPQADefinitions/maddefP/Preventation Action Description.htm" />
+    <Map Name="PREVIOUS_7_DAYS_AVERAGE" Link="TIPQADefinitions/maddefP/Previous 7 Days Average.htm" />
+    <Map Name="PREVIOUS_7_DAYS_PEAK" Link="TIPQADefinitions/maddefP/Previous 7 Days Peak.htm" />
+    <Map Name="PREVIOUS_30_DAYS_AVERAGE" Link="TIPQADefinitions/maddefP/Previous 30 Days Average.htm" />
+    <Map Name="PREVIOUS_30_DAYS_PEAK" Link="TIPQADefinitions/maddefP/Previous 30 Days Peak.htm" />
+    <Map Name="PREVIOUS_YEAR_PO_TOTAL" Link="TIPQADefinitions/maddefP/Previous Year PO Total.htm" />
+    <Map Name="PRIMARY_DOCUMENT" Link="TIPQADefinitions/maddefP/Primary Document.htm" />
+    <Map Name="PRIOR_TO_WAITING_FOLLOW_UP" Link="TIPQADefinitions/maddefP/Prior to Waiting Follow Up.htm" />
+    <Map Name="PRODUCT_CB" Link="TIPQADefinitions/maddefP/Product CB.htm" />
+    <Map Name="PRODUCTION_LAPSE" Link="TIPQADefinitions/maddefP/Production Lapse.htm" />
+    <Map Name="PROGRAM_NOTIFICATION_TEMPLATE" Link="TIPQADefinitions/maddefP/Program Notification Template.htm" />
+    <Map Name="PURCHASING_CONTACT_EMAIL" Link="TIPQADefinitions/maddefP/Purchasing Contact Email.htm" />
+    <Map Name="PURCHASING_CONTACT_PHONE" Link="TIPQADefinitions/maddefP/Purchasing Contact Phone.htm" />
+    <Map Name="PURGE_DATABASE_RECORDS_OLDER_THAN" Link="TIPQADefinitions/maddefP/Purge Database Records Older Than.htm" />
+    <Map Name="QUALITY_CONTACT" Link="TIPQADefinitions/maddefQ/Quality Contact.htm" />
+    <Map Name="QUALITY_CONTACT_EMAIL" Link="TIPQADefinitions/maddefQ/Quality Contact Email.htm" />
+    <Map Name="QUALITY_CONTACT_PHONE" Link="TIPQADefinitions/maddefQ/Quality Contact Phone.htm" />
+    <Map Name="QUALITY_MONTH_AVERAGE" Link="TIPQADefinitions/maddefQ/Quality Month Average.htm" />
+    <Map Name="RECALCULATE_CALIBRATION_STATUS_DATE" Link="TIPQADefinitions/maddefR/Recalculate Calibration Status Date.htm" />
+    <Map Name="REMAINING_QUANTITY_ACCEPTED" Link="TIPQADefinitions/maddefR/Remaining Quantity Accepted.htm" />
+    <Map Name="REQUIRE_AN_INVENTORY_MASTER_STORAGE_LOCATION" Link="TIPQADefinitions/maddefR/Require An Inventory Master Storage Location.htm" />
+    <Map Name="REQUIRE_MANUFACTURE_DATE" Link="TIPQADefinitions/maddefR/Require Manufacturer Date.htm" />
+    <Map Name="RESULT_CODE" Link="TIPQADefinitions/maddefR/Result Code.htm" />
+    <Map Name="REVIEW_DATE" Link="TIPQADefinitions/maddefR/Review Date.htm" />
+    <Map Name="RISK_ASSESSMENT_COMMENTS" Link="TIPQADefinitions/maddefR/Risk Assessment Comments.htm" />
+    <Map Name="RISK_ASSESSMENT_COMPLETED_BY" Link="TIPQADefinitions/maddefR/Risk Assessment Completed By.htm" />
+    <Map Name="RISK_ASSESSMENT_LEVEL" Link="TIPQADefinitions/maddefR/Risk Assessment Level.htm" />
+    <Map Name="RISK_ASSESSMENT_REQUIRED" Link="TIPQADefinitions/maddefR/Risk Assessment Required.htm" />
+    <Map Name="SALES_ORDER" Link="TIPQADefinitions/maddefS/Sales Order.htm" />
+    <Map Name="SCHEDULE_STATUS" Link="TIPQADefinitions/maddefS/Schedule Status.htm" />
+    <Map Name="SEND_EMAIL_WHEN_ASSIGNED" Link="TIPQADefinitions/maddefS/Send Email When Assigned.htm" />
+    <Map Name="SEND_EMAIL_WHEN_CA_APPROVED" Link="TIPQADefinitions/maddefS/Send Email When CA Approved.htm" />
+    <Map Name="SEND_EMAIL_WHEN_PREVIOUS_TASK_IN_SEQUENCE_IS_COMPLETED" Link="TIPQADefinitions/maddefS/Send Email When Previous Task in Sequence Completed.htm" />
+    <Map Name="SHIP_DATE" Link="TIPQADefinitions/maddefS/Ship Date.htm" />
+    <Map Name="SHOP_FLOOR_LICENSE" Link="TIPQADefinitions/maddefS/Shop Floor License.htm" />
+    <Map Name="SHOW_NAME" Link="TIPQADefinitions/maddefS/Show Name.htm" />
+    <Map Name="SHOW_PROCESSING" Link="TIPQADefinitions/maddefS/Show Processing.htm" />
+    <Map Name="STARTED_SOURCE_INSPECTION" Link="TIPQADefinitions/maddefS/Started Source Inspection.htm" />
+    <Map Name="STATIC_RETRIEVAL_METHOD" Link="TIPQADefinitions/maddefS/Static Retrieval Method.htm" />
+    <Map Name="STATUS_REVISED_BY" Link="TIPQADefinitions/maddefS/Status Revised By.htm" />
+    <Map Name="STEP_ORDER_DESCRIPTION" Link="TIPQADefinitions/maddefS/Step Order Description.htm" />
+    <Map Name="STORE_ATTACHMENTS_TO_FILE_STORAGE" Link="TIPQADefinitions/maddefS/Store Attachments To File Storage.htm" />
+    <Map Name="SYSTEMIC" Link="TIPQADefinitions/maddefS/Systemic.htm" />
+    <Map Name="TASK_PLAN_TEMPLATE" Link="TIPQADefinitions/maddefT/Task Plan Template.htm" />
+    <Map Name="TEMPERATURE_CONTROLLED_ITEM" Link="TIPQADefinitions/maddefT/Temperature Controlled Item.htm" />
+    <Map Name="TO_BE_RETURNED" Link="TIPQADefinitions/maddefT/To Be Returned.htm" />
+    <Map Name="TOOL_LIMITATION_COMMENTS" Link="TIPQADefinitions/maddefT/Tool Limitation Comments.htm" />
+    <Map Name="TOOLING_MATERIALS" Link="TIPQADefinitions/maddefT/Tooling Materials.htm" />
+    <Map Name="UN_DUNS" Link="TIPQADefinitions/maddefU/UN-DUNS.htm" />
+    <Map Name="TYPE_REVISION" Link="TIPQADefinitions/maddefT/Type Revision.htm" />
+    <Map Name="USE_DATE_EFFECTIVNESS_DUE_FOR_CA_STATUS_WCL" Link="TIPQADefinitions/maddefU/Use Date Effectiveness Due for CA Staus WCL.htm" />
+    <Map Name="VIEW_CHART" Link="TIPQADefinitions/maddefV/View Chart.htm" />
+    <Map Name="VIEW_REPORT" Link="TIPQADefinitions/maddefV/View Report.htm" />
+    <Map Name="WAITING_SOURCE_INSPECTION" Link="TIPQADefinitions/maddefW/Waiting Source Inspection.htm" />
+    <Map Name="WEB_SITE_ADDRESS" Link="TIPQADefinitions/maddefW/Web Site Address.htm" />
+    <Map Name="TRACKING_NUMBER" Link="TIPQADefinitions/maddefT/Tracking Number.htm" />
+    <Map Name="SPLIT_FROM_NC_NUMBER" Link="TIPQADefinitions/maddefS/Split From NC Number.htm" />
+    <Map Name="ALTERNATE" Link="TIPQADefinitions/maddefA/Alternate.htm" />
+    <Map Name="SHOW_COMPLAINT" Link="TIPQADefinitions/maddefS/Show Complaint.htm" />
+    <Map Name="SHOW_EVALUATION" Link="TIPQADefinitions/maddefS/Show Evaluation.htm" />
+    <Map Name="SHOW_IDENTIFICATION" Link="TIPQADefinitions/maddefS/Show Identification.htm" />
+    <Map Name="SHOW_PRODUCT" Link="TIPQADefinitions/maddefS/Show Product.htm" />
 </CatapultAliasFile>

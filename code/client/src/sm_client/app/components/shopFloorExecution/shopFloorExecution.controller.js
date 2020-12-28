@@ -1,4 +1,4 @@
-// LINT_TAG 1EEC9FA7A3F169C25FE498FDADEFDF3F9C6C84B912EA7C3E65F63251CDBD6605
+// LINT_TAG 894EA2430838B0839C601169FA9565F6D4B30CA8937BD3FDEE991EEC928BDF88
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -170,6 +170,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.showDetailsForQty = false;
         this.suppressingMatAllocForInventory = false;
         this.tempInventoryItemData = {};
+        this.hasSelectedLotCode = false;
+        this.selectedLotCode = null;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -1499,8 +1501,8 @@ class ShopFloorExecutionController extends ComponentController {
             "masterBusinessUnit":    self.userData.masterBusinessUnit,
             "loginid":               self.userData.loginId,
             "workOrder":             self.domain.selectedWorkOrderData.workOrder,
-            "stepOrder":             selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "1",
-            "stepOrderSub":          selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "1",
+            "stepOrder":             selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
+            "stepOrderSub":          selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
             "stepSn":                selectedRow.stepSn,
             "gOperationPk":          selectedRow.goperationPk,
             "operationCodeRevision": selectedRow.opcodeRevision,
@@ -4844,8 +4846,8 @@ class ShopFloorExecutionController extends ComponentController {
                 "masterBusinessUnit": this.userData.masterBusinessUnit,
                 "loginid":            this.userData.loginId,
                 "workOrder":          this.domain.selectedWorkOrderData.workOrder,
-                "stepOrder":          this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder.toString() : "1",
-                "stepOrderSub":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub.toString() : "1",
+                "stepOrder":          this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder.toString() : "",
+                "stepOrderSub":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub.toString() : "",
                 "stepSn":             this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
                 "planNumber":         lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
                 "planRevision":       lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
@@ -7977,8 +7979,12 @@ class ShopFloorExecutionController extends ComponentController {
     actuallyUpdateRows(upperLevels) {
         if (upperLevels.length > 0) {
             this.tcDetailService.updateTcLowerLevel(upperLevels[0]).then(data => {
-                upperLevels.splice(0, 1);
-                this.actuallyUpdateRows(upperLevels);
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    upperLevels.splice(0, 1);
+                    this.actuallyUpdateRows(upperLevels);
+                }
             });
         } else {
             this.getTcLowerLevelListForMassDataEntry();
@@ -10237,11 +10243,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     openTransactMaterialModal() {
+        this.clearTransactMaterialLotCodedata();
         this.currentLowerRecord = this.getSelectedRow();
         if (this.currentLowerRecord) {
             if (this.currentLowerRecord.traceByInventoryItemNumber == 'T') {
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
+            } else if (!this.isNullOrEmpty(this.currentLowerRecord.lotCode) && this.currentLowerRecord.traceByLotCode == 'T') {
+                this.openTransactMaterialLotCodePrompt();
             } else {
                 this.appliedThroughInventoryItemNumber = false;
                 this.actualOpenTransactMaterialModal();
@@ -10273,7 +10282,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.lowerLevelTransactionTypeList = this.getLowerLevelTransactionTypeList();
         if (!this.suppressingMatAllocForInventory) {
             this.getLowerLevelTransactMaterialGridData({
-                "lotNumber": inventoryItemLotCode ? inventoryItemLotCode : this.currentLowerRecord.lotCode,
+                "lotNumber": inventoryItemLotCode || this.hasSelectedLotCode ? inventoryItemLotCode : this.currentLowerRecord.lotCode,
                 "serialnum": this.currentLowerRecord.llSerialNumber
             })
                 .then(data => {
@@ -10792,6 +10801,16 @@ class ShopFloorExecutionController extends ComponentController {
         $("#shelfLifeWIPExpiration").css("color", "black");
     }
 
+    openTransactMaterialLotCodePrompt () {
+        this.hasSelectedLotCode = true;
+        angular.element('#transactMaterialLotCodePrompt').modal('show');
+    }
+
+    clearTransactMaterialLotCodedata() {
+        this.selectedLotCode = null;
+        this.hasSelectedLotCode = false;
+    }
+
     isNull(field) {
         return (field == null || field == '');
     }
@@ -10938,6 +10957,11 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         }
+    }
+
+    selectTransactMaterialLotCode () {
+        this.appliedThroughInventoryItemNumber = false;
+        this.actualOpenTransactMaterialModal(this.selectedLotCode);
     }
 
     dateContainerOpenedChanged() {
