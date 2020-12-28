@@ -912,8 +912,8 @@ class TcMassDataEntryController extends TraceableConfigurationController {
     actuallyUpdateRows(upperLevels) {
         if (upperLevels.length > 0) {
             this.tcMassDataEntryService.updateTcLowerLevel(upperLevels[0]).then(data => {
-                if (data.data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     upperLevels.splice(0, 1);
                     this.actuallyUpdateRows(upperLevels);
