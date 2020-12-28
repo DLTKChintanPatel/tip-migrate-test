@@ -1067,7 +1067,6 @@ public class TraceableConfigurationListService {
         newSnUpperLevel.setDateConfirmed(now);
         newSnUpperLevel.setDateModified(now);  //JPC 7/24/16 ID#33126
         newSnUpperLevel.setSnUpperLevelPk(0);  //For insert of new row.                    
-        itemDAO.saveSnUpperLevel(newSnUpperLevel);
         List<Long> newLlSnList = requestDTO.getLowerConfigurationList()
                 .stream()
                 .map(LowerConfigurationDTO::getLlsn)
@@ -1108,6 +1107,7 @@ public class TraceableConfigurationListService {
                         //TWJ-2239
                         response.setSuccess("F");
                         response.setErrorMessage("PLEASE_ENTER_AN_STEP_ORDER_VALUE_BEFORE_CONTINUING");
+                        response.setMessage(response.getErrorMessage());
                         return response;
                     }
                 }
@@ -1220,13 +1220,15 @@ public class TraceableConfigurationListService {
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(oldSnLowerLevel);
                 }
             }
+            itemDAO.saveSnUpperLevel(newSnUpperLevel);
             response.setSuccess("T");
             response.setUlRev(UlRev);
             response.setLowerConfigurationList(responseConfigList);
             if(snSetup.getEnableLowerTraceConfEmail().equals("T") && (addedLowerLevelConfigurations.size() > 0 || deletedLowerLevelConfigurations.size() > 0)) {
                 try{
-                    notificationTemplateService.sendEmailWhileAddedOrRemovedLowerLevelData(oldSnUpperLevel, deletedLowerLevelConfigurations, addedLowerLevelConfigurations, businessUnits , 
-        snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit()));
+                    notificationTemplateService.sendEmailWhileAddedOrRemovedLowerLevelData(
+                            oldSnUpperLevel, deletedLowerLevelConfigurations, addedLowerLevelConfigurations,
+                            businessUnits, snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit()));
                 }
                 catch(Exception e){
                     logger.error("Email sending failed due to " + e.getCause().getMessage());
