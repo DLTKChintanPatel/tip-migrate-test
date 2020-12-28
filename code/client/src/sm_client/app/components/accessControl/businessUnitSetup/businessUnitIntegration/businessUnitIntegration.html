@@ -248,7 +248,7 @@
                         <label style="float:right"> {{vm.vari[0].DEFAULT_EXCESSIVE_DELIDDING_LIMIT }} </label>
                     </div>
                     <div class="col-md-2 col-sm-2 col-xs-4" ng-if="vm.domain.currentBuRecord.activateExcessiveDelidding == 'T'"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_EXCESSIVE_DELIDDING_LIMIT, 'Test_Insp_Control_GB')" >
+                    ng-focus="vm.helpModalLisng-focus(vm.vari[0].DEFAULT_EXCESSIVE_REWORK_LIMIT, 'Test_Insp_Control_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:20')" >
                         <select class="form-control" ng-model="vm.domain.currentBuRecord.dfltItemMasterDelidLimit" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataChanged()">
                             <option ng-repeat="select in vm.limitArray" value="{{select}}">{{select}}</option>
                         </select> 
@@ -333,7 +333,7 @@
                     </div>
                     <div class="col-md-1 col-sm-1 col-xs-1">
                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified();vm.showWarningMessage()" ng-model="vm.domain.currentBuRecord.activateSnSpecialChars" ng-true-value="'T'" ng-false-value="'F'"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBER, 'ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBERS')">
+                        ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBERS, 'ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBERS')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows" ng-if="vm.domain.currentBuRecord.activateSnSpecialChars == 'T'">

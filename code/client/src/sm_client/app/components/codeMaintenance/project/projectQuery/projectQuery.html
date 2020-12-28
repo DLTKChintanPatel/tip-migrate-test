@@ -61,7 +61,7 @@
         <div class="row">
             <div class="col-md-12">
                 <div id="fracasTriState" dx-check-box='{value: null, onValueChanged: checkBoxToggled, text: vm.vari[0].APPLIES_TO_FRACAS}'
-                    ng-model="vm.domain.queryData.appliesToFracas" class="dx-check-box-font-fix"></div>
+                    ng-model="vm.domain.queryData.appliesToFracas" class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_FRACAS, 'Applies_To_Fracas')"></div>
             </div>
         </div>
     </form>

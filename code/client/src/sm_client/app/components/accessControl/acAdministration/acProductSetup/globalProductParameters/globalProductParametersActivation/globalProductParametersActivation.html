@@ -54,10 +54,10 @@
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
                             <div class="row">
                                 <div class="col-md-2 col-sm-2">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccess">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccess" ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_ACCESS_TO_ENTIRE_SYSTEM, 'Restrict_Access_to_Entire_System')">
                                 </div>
                                 <div class="col-md-10 col-sm-10" ng-if="vm.domain.currentSelectedRecord.restrictAccess == 'T'">
-                                    <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccessId" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_ACCESS_TO_ENTIRE_SYSTEM, 'Restrict_Access_to_Entire_System')">
+                                    <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccessId" name="none" autocomplete="off">
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                         ng-click="!vm.domain.viewOnly && vm.openLoginIdForm('restrictUser')"><i class="fa fa-ellipsis-v" /></span>
                                 </div>

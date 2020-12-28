@@ -29,10 +29,9 @@
                     <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly"
                         ng-model="vm.interfaceAgentOptionsData.AdminLoginId" ng-change="vm.valueChanged()" name="none"
                         maxlength="8"
-                        autocomplete="off"><span ng-hide="vm.screenIsViewOnly"
+                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator')"><span ng-hide="vm.screenIsViewOnly"
                         ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
-                        class="form-control-feedback"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator', '53f2140540be1d918f52be186ccca74fe306f481045c5fc36ae3ef90ad8d7e38:2')" >
+                        class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>

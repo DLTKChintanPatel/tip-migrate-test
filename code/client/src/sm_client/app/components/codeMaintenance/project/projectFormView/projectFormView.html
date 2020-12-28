@@ -57,13 +57,13 @@
     <div class="row">
         <div class="col-md-12">
             <div dx-check-box='{value: null, text: vm.vari[0].USE_PROJECT_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROJECT, bindingOptions: {disabled: "vm.isFieldReadOnly()"}}'
-                ng-change="vm.valueChanged()" ng-model="vm.record.useProjMrbAppr" class="dx-check-box-font-fix"></div>
+            ng-change="vm.valueChanged()" ng-model="vm.record.useProjMrbAppr" class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].USE_PROJECT_TO_NCR, 'Use_Project_to_NCR')"></div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-12">
             <div dx-check-box='{value: null, text: vm.vari[0].APPLIES_TO_FRACAS, bindingOptions: {disabled: "vm.isFieldReadOnly()"}}' ng-change="vm.valueChanged()"
-                ng-model="vm.record.appliesToFracas" class="dx-check-box-font-fix"></div>
+            ng-model="vm.record.appliesToFracas" class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_FRACAS, 'Applies_To_Fracas')"></div>
         </div>
     </div>
 
@@ -72,8 +72,7 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" class="form-control input-sm" ng-model="vm.record.whoModified" readonly name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'REVISED_BY', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:6')"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:7')"/>
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY_OR_REVIEWED_BY, 'Revised_By')" />
             </div>
         </div>
     </div>
@@ -82,8 +81,7 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control input-sm" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateModified)" readonly name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'DATE_REVISED', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:8')"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:9')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED_OR_DATE_REVIEWED, 'Date_Revised')" />
             </div>
         </div>
     </div>

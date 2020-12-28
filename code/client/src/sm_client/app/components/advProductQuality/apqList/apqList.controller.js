@@ -244,7 +244,7 @@ class ApqListController extends AdvProductQualityController {
                     this.domain.currentApqRecordIndex = 0;
                     this.domain.selectedApqListRow = this.apqListGridData[0];
                     this.domain.setHeaderInfo(this.domain.selectedApqListRow);
-                    if (this.apqListGridData && this.apqListGridData.length == 1) {
+                    if (this.apqListGridData && this.apqListGridData.length == 1 && params.previewQuery != true) {
                         this.getDataAndGo(this.domain.selectedApqListRow);
                     }
                 }
