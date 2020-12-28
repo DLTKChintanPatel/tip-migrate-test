@@ -1,4 +1,4 @@
-// LINT_TAG EE81D4A8921D600FEFFBB55635E5EBB9A1CD045694B524BA02EF5CA0C01555C0
+// LINT_TAG 450EFD4977CFA009C996F77A2D8D6A24DF2F7E5C6F094FCD97358C26ED7E41BB
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -75,6 +75,7 @@ class OperationCodeQueryController extends OperationCodeController {
         this.reqSfeWitness = "";
         this.planNumber = undefined;
         this.commonOperation = undefined;
+        this.cloneAssociatedSpecInst = undefined;
     }
 
     performQuery() {
@@ -103,6 +104,7 @@ class OperationCodeQueryController extends OperationCodeController {
             "reqSfeWitness":             this.reqSfeWitness,
             "planNumber":                this.planNumber,
             "commonOperation":           this.commonOperation === true ? 'T' : (this.commonOperation === false ? 'F' : this.commonOperation),
+            "cloneAssociatedSpecInst":   this.cloneAssociatedSpecInst === true ? 'T' : (this.cloneAssociatedSpecInst === false ? 'F' : this.cloneAssociatedSpecInst),
             "allowProcessPreReleaseTcm": this.allowProcessPreReleaseTcm === true ? 'T' : (this.allowProcessPreReleaseTcm === false ? 'F' : this.allowProcessPreReleaseTcm)
         };
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data =>{

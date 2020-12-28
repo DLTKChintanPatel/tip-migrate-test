@@ -121,8 +121,22 @@
                 <input type="text" validate-number class="form-control" ng-model="vm.planNumber">
             </div>
             <div>
-                <div id="commonOperationChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.commonOperation" ></div>
-                <label>{{vm.vari[0].COMMON_OPERATION}}</label>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].MANUFACTURING_PLAN}}">
+                        {{vm.vari[0].MANUFACTURING_PLAN}}</legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div id="commonOperationChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                ng-model="vm.commonOperation"></div>
+                            <label>{{vm.vari[0].COMMON_OPERATION}}</label>
+                        </div>
+                        <div class="col-md-12">
+                            <div id="cloneAssociatedSpecInstChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                ng-model="vm.cloneAssociatedSpecInst"></div>
+                            <label>{{vm.vari[0].CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS}}</label>
+                        </div>
+                    </div>
+                </fieldset>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">

@@ -161,10 +161,26 @@
             </div>
             <div>
                 <!-- <input type="checkbox" ng-model="vm.operationRecord.commonOperation" ng-disabled="vm.disableCommonOperation()" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].COMMON_OPERATION}}</label> -->
-                <div dx-check-box="{bindingOptions: {disabled: 'vm.disableCommonOperation()'}, value: false}" 
-                ng-change="vm.dataModified()" 
-                ng-model="vm.operationRecord.commonOperation"
-                ng-focus="vm.helpModalListener(vm.vari[0].COMMON_OPERATION, 'COMMON_OPERATION', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:22')" ></div><label>{{vm.vari[0].COMMON_OPERATION}}</label>
+
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].MANUFACTURING_PLAN}}">
+                        {{vm.vari[0].MANUFACTURING_PLAN}}</legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.disableCommonOperation()'}, value: false}"
+                                ng-change="vm.dataModified()" ng-model="vm.operationRecord.commonOperation"
+                                ng-focus="vm.helpModalListener(vm.vari[0].COMMON_OPERATION, 'COMMON_OPERATION', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:22')">
+                            </div>
+                            <label>{{vm.vari[0].COMMON_OPERATION}}</label>
+                        </div>
+                        <div class="col-md-12">
+                            <div dx-check-box="{bindingOptions: {disabled: '!vm.operationRecord.commonOperation'}, value: true}"
+                                ng-change="vm.dataModified()" ng-model="vm.operationRecord.cloneAssociatedSpecInst">
+                            </div>
+                            <label>{{vm.vari[0].CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS}}</label>
+                        </div>
+                    </div>
+                </fieldset>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
