@@ -177,7 +177,7 @@
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].MOTD}}">{{vm.vari[0].MOTD}}</label>
                 <!-- <textarea id="motdMemo" class="form-control" ng-disabled="vm.record.isScreenReadOnly" ng-change="vm.motdTextUpdated()" rows="15" ng-model="vm.record.motdCommentText"></textarea> -->
                 <div id="motdMemoContainer" dx-html-editor="vm.getEditorConfig()" record="vm.record"
-                ng-focus="vm.helpModalListener(vm.vari[0].MOTD, 'Message_of_the_Day', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:20')" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].MESSAGE_OF_THE_DAY, 'Message_of_the_Day', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:20')" ></div>
                 <attachmentbar class="dropup" settings="vm.motdAttachmentSettings" save-parent="vm.saveMotdAttachment(attachmentGrp)"
                 ng-focus="vm.helpModalListener(vm.vari[0].MOTD, 'Message_of_the_Day', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:21')" ></attachmentbar>
             </div>
