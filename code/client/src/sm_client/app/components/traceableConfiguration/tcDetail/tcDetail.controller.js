@@ -2431,8 +2431,8 @@ class TcDetailController extends TraceableConfigurationController {
                     "lowerConfigurationList": lowerLevelList
                 };
                 this.tcDetailService.updateTcLowerLevel(params).then(data => {
-                    if (data.data.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.success === 'T') {
                             this.snUpperLevel.ulRev = data.ulRev;
@@ -2506,8 +2506,8 @@ class TcDetailController extends TraceableConfigurationController {
                     this.actuallyUpdateRows( upperLevels );
                 } else {
                     this.tcDetailService.updateTcLowerLevel( upperLevels[0] ).then( data => {
-                        if (data.data.message) {
-                            this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        if (data.message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             upperLevels.splice( 0, 1 );
                             this.actuallyUpdateRows( upperLevels );

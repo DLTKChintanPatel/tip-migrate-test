@@ -7979,12 +7979,12 @@ class ShopFloorExecutionController extends ComponentController {
     actuallyUpdateRows(upperLevels) {
         if (upperLevels.length > 0) {
             this.tcDetailService.updateTcLowerLevel(upperLevels[0]).then(data => {
-                if (data.data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    upperLevels.splice(0, 1);
-                    this.actuallyUpdateRows(upperLevels);
-                }
+                if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        upperLevels.splice(0, 1);
+                        this.actuallyUpdateRows(upperLevels);
+                    }
             });
         } else {
             this.getTcLowerLevelListForMassDataEntry();

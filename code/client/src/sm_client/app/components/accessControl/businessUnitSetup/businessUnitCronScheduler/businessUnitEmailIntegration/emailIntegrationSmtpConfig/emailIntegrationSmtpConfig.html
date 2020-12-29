@@ -31,10 +31,9 @@
             </div>
             <div class="col-md-3 has-feedback">
                 <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly"
-                    ng-model="vm.TEmailOptions.AdminLoginId" name="none" autocomplete="off" ng-change="vm.valueChanged()"><span
+                    ng-model="vm.TEmailOptions.AdminLoginId" name="none" autocomplete="off" ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator')"><span
                     ng-hide="vm.screenIsViewOnly" ng-click="vm.lookupAssignedTo()"
-                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback"
-                    ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:1')" >
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
@@ -47,7 +46,7 @@
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0;">
                 <input type="text" validate-number class="form-control" min="1" max="999" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" ng-model="vm.TEmailOptions.SMTPEmailPurgeDays"
-                ng-focus="vm.helpModalListener(vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN, 'PURGE_SENT_RECORDS_OLDER_THAN', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:2')" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN, 'PURGE_SENT_RECORDS_OLDER_THAN')" ></div>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0; padding-top:8px">
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>

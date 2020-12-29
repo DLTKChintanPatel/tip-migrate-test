@@ -17,7 +17,7 @@
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <div id="isReplacementAction" dx-check-box='{value: undefined, text: vm.vari[0].REPLACEMENT_ACTION, onValueChanged: checkBoxToggled}' ng-model="vm.domain.query.isReplacementAction" class="dx-check-box-font-fix"></div>
+                    <div id="isReplacementAction" dx-check-box='{value: undefined, text: vm.vari[0].REPLACEMENT_ACTION, onValueChanged: checkBoxToggled}' ng-model="vm.domain.query.isReplacementAction" class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].REPLACEMENT_ACTION, 'Replacement_Action')"></div>
                 </div>
             </div>
         </div>

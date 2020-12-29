@@ -2,11 +2,11 @@
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdRoutingNum">{{vm.vari[0].CURR_ROUTING_HEADER_REV}}</label>
-            <input class="form-control   input-sm" ng-model="vm.domain.selectedListRow.routeRev" readonly capitalize="true"> 
+            <input class="form-control   input-sm" ng-model="vm.domain.selectedListRow.routeRev" readonly capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_REVISON, 'Current_Routing_Header_Revision')"> 
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdRoutingNum">{{vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-            <input type="text" validate-number class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-disabled="vm.isScreenReadOnly" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}">
+            <input type="text" validate-number class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-disabled="vm.isScreenReadOnly" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}" ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_REVISON, 'Audit_Trail_Routing_Header_Revision')">
         </div>  
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div style="padding-bottom: 10px" class="pull-right">
@@ -53,7 +53,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12">
-            <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || vm.preventPriorCompleteForOperationSteps(vm.domain.workInstructions.selectedOperationStep)))" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+            <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || vm.preventPriorCompleteForOperationSteps(vm.domain.workInstructions.selectedOperationStep)))" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER_NOTES, 'Step_Order_Notes')"></textarea>
         </div>
     </div>
     <div class="row">
