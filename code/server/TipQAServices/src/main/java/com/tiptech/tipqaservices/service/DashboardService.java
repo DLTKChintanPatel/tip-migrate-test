@@ -999,7 +999,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardDAO.getApqCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), amTypesToView, true);
+                mapMap = gDashboardDAO.getApqCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), apqTypesToView, true);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
