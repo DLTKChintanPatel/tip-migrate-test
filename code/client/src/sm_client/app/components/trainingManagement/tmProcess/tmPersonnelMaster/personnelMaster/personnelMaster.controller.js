@@ -34,13 +34,14 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         //     };
         // }
 
-        if (this.domain.newRecord) {
+        if (this.domain.newRecord && !this.domain.recordEdited) {
             this.domain.currentRecord = {
                 "businessUnit":   this.userData.businessUnit,
                 "RStatus":        "A",
                 "validDl":        "F",
                 "devPlanCreated": "F",
             };
+            this.domain.currentSelectedRecord = this.domain.currentRecord;
         }
 
         let self = this;
@@ -53,6 +54,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         $scope.$on( 'SAVE_DATA', function ( ) {
             if ( self.domain.currentRecord.personnelId && self.domain.currentRecord.personnelId.length > 0) {
                 self.saveData(self.domain.currentRecord);
+                self.domain.recordEdited = false;
             } else {
                 self.warningMessage = self.vari[0]['PLEASE_ENTER_A_VALID_PERSONNEL_ID'];
                 angular.element('#warningMessTmClass').modal('show');
@@ -65,6 +67,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
             self.domain.currentRecord = angular.copy(self.domain.currentSelectedRecord);
             self.convertDate(self.domain.currentRecord);
             this.scope.$apply();
+            self.domain.recordEdited = false;
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.domain.currentRecord = [];
@@ -74,6 +77,8 @@ class PersonnelMasterController extends TmPersonnelMasterController {
                 "validDl":        "F",
                 "devPlanCreated": "F",
             };
+            self.domain.currentSelectedRecord = self.domain.currentRecord;
+            self.domain.recordEdited = true;
             // $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -98,10 +103,6 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         this.domain.currentRecord.nextAssessmentDate = this.frmtDateToDate(record.nextAssessmentDate);
         this.domain.currentRecord.dateAssigned = this.frmtDateToDate(record.dateAssigned);
         this.domain.currentRecord.dateModified = this.dateToFrmtDateDetailedCorrectHours( record.dateModified );
-    }
-
-    valChanged () {
-        this.domain.setCurrentModified();
     }
 
     loginIdValModified() {

@@ -48,6 +48,13 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             self.loadCommentData();
         }, this);
 
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if ( self.domain.saveDataDisable == false && self.isTheAppChangingState()) {
+                event.preventDefault();
+                self.messageDialogBoxService.show(self.vari[0].SAVE_DATA_WARNING, self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+
         this.initAttachmentBars();
         this.loadData();
     }
