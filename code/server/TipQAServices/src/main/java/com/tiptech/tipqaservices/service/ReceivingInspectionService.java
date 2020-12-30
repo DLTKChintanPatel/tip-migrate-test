@@ -5634,6 +5634,7 @@ public class ReceivingInspectionService {
             riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
         }
 
+        List<InterfaceProfileToBuDTO> webInterfaceProfiles = interfaceDAO.getInterfaceProfilesForList(MRP_TYPE.getAllMRPTypes());
         if (MRP_TYPE.DELTEK.getValue().equals(req.getRiRecord().getHostMrpType())) {
             saveGHostTransDeltek(req.getRiRecord(), req.getTransactList(), existRecord);
         } else {
@@ -5965,6 +5966,7 @@ public class ReceivingInspectionService {
             riRecord.setWhoModified(userInfo.getLoginId());
             receivingDAO.saveRiRecord(session, riRecord);
             GBusinessUnit bu = businessUnitDao.getGBusinessUnit(riRecord.getBusinessUnit());
+            List<InterfaceProfileToBuDTO> webInterfaceProfiles = interfaceDAO.getInterfaceProfilesForList(MRP_TYPE.getAllMRPTypes());
             if (MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType())) {
                 saveGHostTransDeltek(riRecord, riTransactList, origRiRecord);
             } else {

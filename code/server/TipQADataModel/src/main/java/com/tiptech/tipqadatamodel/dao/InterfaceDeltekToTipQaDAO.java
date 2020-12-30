@@ -118,6 +118,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public void addOrganizationIdFilter(DeltekToQAOptions agentOptions, StringBuilder str, AgentInfoDTO agentInfo) {
+        agentOptions.NLCharsForOrgFilter = 1;
         if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty() && agentOptions.NLCharsForOrgFilter != null && agentOptions.NLCharsForOrgFilter > 0) {
             InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
             String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();

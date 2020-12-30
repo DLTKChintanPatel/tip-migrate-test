@@ -653,6 +653,9 @@ public class DMDocumentDAO extends BaseDAO {
         if ( !isNull( req.getDocReviewDateTo() ) ) {
             query.setParameter( "docReviewDateTo", req.getDocReviewDateTo() );
         }
+        if ( StringUtils.isNotEmpty( req.getPriorityRating() ) ) {
+            query.setParameter( "priorityRating", req.getPriorityRating() );
+        }
 
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
