@@ -58,10 +58,10 @@
                         <span ng-hide="vm.domain.currentBuRecord.reportImageFilename == null || vm.domain.currentBuRecord.reportImageFilename == '' ">{{ vm.domain.currentBuRecord.reportImageFilename }} </span> 
                         <div class="row">
                             <div class="col-md-7 col-sm-7 col-xs-7">
-                                <span> {{vm.vari[0].INCLUDE_IMAGE_ON_REPORTS }} <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.printReportImage" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].REPORT_HEADER_GRAPHIC_IMAGE, 'Include_Image_On_Reports')"></span>
+                                <span> {{vm.vari[0].INCLUDE_IMAGE_ON_REPORTS }} <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.printReportImage" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_IMAGE_ON_REPORTS, 'Report_Header_Graphic_Image')"></span>
                             </div>
                             <div class="col-md-5 col-sm-5 col-xs-5">
-                                <span> {{vm.vari[0].INCLUDE_IMAGE_ON_HOME_SCREEN }} <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.includeHomescreenImage" ng-true-value="'T'" ng-false-value="'F'"></span>
+                                <span> {{vm.vari[0].INCLUDE_IMAGE_ON_HOME_SCREEN }} <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.includeHomescreenImage" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_IMAGE_ON_HOME_SCREEN, 'REPORT_HEADER_GRAPHIC_IMAGE')"></span>
                             </div>
                         </div>
                     </div>

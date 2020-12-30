@@ -36,7 +36,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVER}}">{{vm.vari[0].AGENT_SERVER}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.agentServer" ng-change="vm.valueChanged()" >
+                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.agentServer" ng-change="vm.valueChanged()">
                         <option ng-repeat="select in vm.interfaceServer" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
@@ -51,7 +51,7 @@
                         maxlength="8"
                         autocomplete="off"><span ng-hide="vm.screenIsViewOnly"
                         ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
-                        class="form-control-feedback" ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator')" >
+                        class="form-control-feedback" ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator')"/>
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
@@ -61,7 +61,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGGING_LEVEL}}">{{vm.vari[0].LOGGING_LEVEL}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ErrorLoggingName" >
+                    <select ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ErrorLoggingName" ng-focus="vm.helpModalListener(vm.vari[0].LOGGING_LEVEL, 'Logging_Level')">
                             <option ng-repeat="select in vm.loggingLevel" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
@@ -71,7 +71,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_STATUS}}">{{vm.vari[0].AGENT_STATUS}}</label>
                 </div>
                 <div class="col-md-3">
-                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.agentStatus" ng-focus="vm.helpModalListener(vm.vari[0].AGENT_STATUS, 'Agent_Staus')" />    
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.agentStatus" ng-focus="vm.helpModalListener(vm.vari[0].AGENT_STATUS, 'Agent_Staus')"/>    
                 </div>
                 <div class="col-md-2">
                     <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled="vm.interfaceAgentOptionsData.EnableAutomateEmail == 'F'" ng-click="vm.refreshDataFields()"><i class="fa fa-refresh"></i></button>
@@ -82,7 +82,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_COMPLETE_TIME}}">{{vm.vari[0].LAST_COMPLETE_TIME}}</label>
                 </div>
                 <div class="col-md-4">
-                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.lastRunTime" ng-focus="vm.helpModalListener(vm.vari[0].LAST_COMPLETE_TIME, 'Last_Complete_Time')" />
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.lastRunTime" ng-focus="vm.helpModalListener(vm.vari[0].LAST_COMPLETE_TIME, 'Last_Complete_Time')"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -90,7 +90,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_START_TIME}}">{{vm.vari[0].NEXT_START_TIME}}</label>
                 </div>
                 <div class="col-md-4">
-                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.nextStartTime" ng-focus="vm.helpModalListener(vm.vari[0].NEXT_START_TIME, 'Next_Start_Time')" />
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.nextStartTime" ng-focus="vm.helpModalListener(vm.vari[0].NEXT_START_TIME, 'Next_Start_Time')"/>
                 </div>
             </div>
         </div>
@@ -101,7 +101,7 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}">{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" validate-number class="form-control" min="1" max="90" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.NoOfDaysToPurgeLog" ng-focus="vm.helpModalListener(vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN, 'Purge_Log_Entries_Older_Than')" >
+                        <input type="text" validate-number class="form-control" min="1" max="90" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.NoOfDaysToPurgeLog" ng-focus="vm.helpModalListener(vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN, 'Purge_Log_Entries_Older_Than')"/>
                     </div>
                     <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
                         <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
@@ -112,7 +112,7 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" validate-number class="form-control" min="0" max="9999999999" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec" ng-focus="vm.helpModalListener(vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN, 'Purge_Successful_Records_Older_Than')" >
+                        <input type="text" validate-number class="form-control" min="0" max="9999999999" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec" ng-focus="vm.helpModalListener(vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN, 'Purge_Successful_Records_Older_Than')"/>
                     </div>
                     <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
                         <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>

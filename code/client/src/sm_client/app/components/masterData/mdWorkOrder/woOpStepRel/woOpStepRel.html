@@ -2,11 +2,11 @@
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdRoutingNum">{{vm.vari[0].CURR_ROUTING_HEADER_REV}}</label>
-            <input class="form-control   input-sm" ng-model="vm.domain.selectedListRow.routeRev" readonly capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_REVISON, 'Current_Routing_Header_Revision')"> 
+            <input class="form-control   input-sm" ng-model="vm.domain.selectedListRow.routeRev" readonly capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].CURRENT_ROUTING_HEADER_REVISION, 'Route Revision')"> 
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdRoutingNum">{{vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-            <input type="text" validate-number class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-disabled="vm.isScreenReadOnly" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}" ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_REVISON, 'Audit_Trail_Routing_Header_Revision')">
+            <input type="text" validate-number class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-disabled="vm.isScreenReadOnly" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REVISION, 'Route_revision')">
         </div>  
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div style="padding-bottom: 10px" class="pull-right">
