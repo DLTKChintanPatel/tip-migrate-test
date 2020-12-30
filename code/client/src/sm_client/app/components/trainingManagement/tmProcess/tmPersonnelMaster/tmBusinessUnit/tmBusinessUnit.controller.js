@@ -44,6 +44,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             self.saveData(self.domain.currentRecord);
+            self.domain.recordEdited = false;
         } );
         $scope.$on( 'SAVE_JOB_DATA', function ( ) {
             self.saveJobData();
@@ -54,18 +55,24 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         } );
 
         $scope.$on( 'CANCEL_DATA', function ( ) {
-            self.domain.currentRecord = angular.copy(self.domain.currentSelectedRecord);
-            self.tmBusinessUnitListData = angular.copy(self.domain.currentRecord.tmpersonnelJobDTO);
+            self.domain.currentRecord = self.domain.newRecord ? [] : angular.copy(self.domain.currentSelectedRecord);
+            self.tmBusinessUnitListData = self.domain.newRecord ? [] : angular.copy(self.domain.currentRecord.tmpersonnelJobDTO);
             self.convertDate(self.domain.currentRecord);
             self.cancelData();
             self.scope.$apply();
+            self.domain.recordEdited = false;
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.domain.currentRecord = [];
             self.domain.currentRecord = {
-                "businessUnit": self.userData.businessUnit
+                "businessUnit":   self.userData.businessUnit,
+                "RStatus":        "A",
+                "validDl":        "F",
+                "devPlanCreated": "F",
             };
             self.tmBusinessUnitListData = [];
+            self.domain.currentSelectedRecord = self.domain.currentRecord;
+            self.domain.recordEdited = true;
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.domain.currentRecord = angular.copy(self.domain.currentSelectedRecord);
@@ -109,7 +116,8 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
 
     loadBusinessUnitData() {
         //this.domain.currentRecord = angular.copy(this.domain.currentSelectedRecord);
-        this.tmBusinessUnitListData = angular.copy(this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.tmpersonnelJobDTO : []);
+        this.tmBusinessUnitListData = ((this.domain.currentRecord) ? this.domain.currentRecord.tmpersonnelJobDTO : (
+            (this.domain.currentSelectedRecord) ?  angular.copy(this.domain.currentSelectedRecord.tmpersonnelJobDTO) : []));
         this.originalTmBusinessUnitListData = angular.copy( this.tmBusinessUnitListData );
         this.convertDate(this.domain.currentRecord);
     }
