@@ -23,7 +23,8 @@
                     ng-attr-title="{{vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}">{{vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}</label>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                <input type="text" validate-number class="form-control" min="1" max="999" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" ng-model="vm.TEmailOptions.SMTPEmailPurgeDays"></div>
+                <input type="text" validate-number class="form-control" min="1" max="999" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" ng-model="vm.TEmailOptions.SMTPEmailPurgeDays"
+                ng-focus="vm.helpModalListener(vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN, 'Purge_Sent_Records_Older_Than')"></div>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0; padding-top:8px">
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>

@@ -89,12 +89,12 @@
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="nc" ng-attr-title="{{vm.vari[0].NC}}">{{vm.vari[0].NC_MODULE}}</label>
                     <div id="appliesToNc" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToNc"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NC_MODULE, 'Modules_MOTD_Applies_to')"></div>
+                    ng-focus="vm.helpModalListener(vm.vari[0].NC_MODULE, 'Modules_MOTD_Applies_to')" ></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="ri" ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}">{{vm.vari[0].RI_MODULE}}</label> 
                     <div id="appliesToRi" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToRi" 
-                    ng-focus="vm.helpModalListener(vm.vari[0].RI_MODULE, 'Modules_MOTD_Applies_to')"></div>
+                    ng-focus="vm.helpModalListener(vm.vari[0].RI_MODULE, 'Modules_MOTD_Applies_to')" ></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="sn" ng-attr-title="{{vm.vari[0].SERIALIZED_TEST_INSPECTION}}">{{vm.vari[0].SN_MODULE}}</label>
