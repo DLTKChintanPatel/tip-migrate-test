@@ -113,7 +113,7 @@
                                     <div class="col-md-12">
                                         <div class="pull-right">
                                             <label>{{vm.vari[0].PRINT_LABELS}}</label>
-                                            <input type="radio" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.printCsvLblFile" value="P" ng-click="vm.changePurgeDbRecordsOlderThanValue()" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].PRINT_LABEL_LOCAL, 'Print_Local_Label')"/>
+                                            <input type="radio" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.printCsvLblFile" value="P" ng-click="vm.changePurgeDbRecordsOlderThanValue()" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].PRINT_LABELS, 'Print_Label_Local')"/>
                                         </div>
                                     </div>
                                 </div>
@@ -123,7 +123,7 @@
                                             <label style="float:right" > {{vm.vari[0].DEFAULT_TO_CODE_39_EXTENDED }} </label>
                                         </div>
                                         <div class="col-md-1">
-                                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.printCsvLblFile != 'P'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useCode39Extended" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_TO_CODE39_EXTENDED, 'Default_To_Code39_Extended')" ng-true-value="'T'" ng-false-value="'F'">
+                                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.printCsvLblFile != 'P'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useCode39Extended" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_TO_CODE_39_EXTENDED, 'Default_To_Code39_Extended')" ng-true-value="'T'" ng-false-value="'F'">
                                         </div>
                                     </div>
                                 </div>
@@ -131,7 +131,7 @@
                                     <div class="col-md-12">
                                         <div class="pull-right">
                                             <label>{{vm.vari[0].GENERATE_DATEBASE_RECORD}}</label>
-                                            <input type="radio" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.printCsvLblFile" value="D" ng-change="vm.dataModified()"/>
+                                            <input type="radio" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.printCsvLblFile" value="D" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_DATABASE_RECORD, 'Generate_Database_Record)"/>
                                         </div>
                                     </div>
                                 </div>
@@ -141,7 +141,7 @@
                                             <label style="float:right" > {{vm.vari[0].PURGE_DATABASE_RECORDS_OLDER_THAN }} </label>
                                         </div>
                                         <div class="col-md-3">
-                                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.printCsvLblFile != 'D'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.purgeDbRecordsOlderThan">
+                                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.printCsvLblFile != 'D'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.purgeDbRecordsOlderThan"  ng-focus="vm.helpModalListener(vm.vari[0].PURGE_DATABASE_RECORDS_OLDER_THAN, 'Purge_Database_Records_Older_Than')"/>
                                         </div>
                                     </div>
                                 </div>
@@ -149,7 +149,7 @@
                                     <div class="col-md-12">
                                         <div class="pull-right">
                                             <label>{{vm.vari[0].GENERATE_CSV_FILE}}</label>
-                                            <input type="radio" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.printCsvLblFile" value="C" ng-click="vm.changePurgeDbRecordsOlderThanValue()" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_LABEL_FILE, 'Generate_Label_File')"/>
+                                            <input type="radio" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.printCsvLblFile" value="C" ng-click="vm.changePurgeDbRecordsOlderThanValue()" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_CSV_FILE, 'Generate_Label_File')"/>
                                         </div>
                                     </div>
                                 </div>
@@ -248,7 +248,7 @@
                         <label style="float:right"> {{vm.vari[0].DEFAULT_EXCESSIVE_DELIDDING_LIMIT }} </label>
                     </div>
                     <div class="col-md-2 col-sm-2 col-xs-4" ng-if="vm.domain.currentBuRecord.activateExcessiveDelidding == 'T'"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_EXCESSIVE_DELIDDING_LIMIT, 'Test_Insp_Control_GB')" >
+                    ng-focus="vm.helpModalLisng-focus(vm.vari[0].DEFAULT_EXCESSIVE_REWORK_LIMIT, 'Test_Insp_Control_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:20')" >
                         <select class="form-control" ng-model="vm.domain.currentBuRecord.dfltItemMasterDelidLimit" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataChanged()">
                             <option ng-repeat="select in vm.limitArray" value="{{select}}">{{select}}</option>
                         </select> 
@@ -333,7 +333,7 @@
                     </div>
                     <div class="col-md-1 col-sm-1 col-xs-1">
                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified();vm.showWarningMessage()" ng-model="vm.domain.currentBuRecord.activateSnSpecialChars" ng-true-value="'T'" ng-false-value="'F'"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBER, 'ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBERS')">
+                        ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBERS, 'ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBERS')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows" ng-if="vm.domain.currentBuRecord.activateSnSpecialChars == 'T'">

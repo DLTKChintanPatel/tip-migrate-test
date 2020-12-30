@@ -31,14 +31,14 @@
     <div class="row">
         <div class="col-md-12">
             <div dx-check-box='{bindingOptions: {disabled: "vm.isReadOnly()"}, value: null, text: vm.vari[0].AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS}'
-                ng-change="vm.valueChanged()" ng-model="vm.record.reqBaanAutomation" class="dx-check-box-font-fix"></div>
+                ng-change="vm.valueChanged()" ng-model="vm.record.reqBaanAutomation" class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATE_INSPECTION__FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS, 'Automate_Inspection')"></div>
         </div>
     </div>
     <br />
     <div class="row">
         <div class="col-md-12">
             <div dx-check-box='{bindingOptions: {disabled: "vm.isReadOnly()"}, value: null, text: vm.vari[0].AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ACCOCIATED_WITH_THIS_WAREHOUSE}'
-                ng-change="vm.valueChanged()" ng-model="vm.record.autoCompleteReceiver" class="dx-check-box-font-fix"></div>
+                ng-change="vm.valueChanged()" ng-model="vm.record.autoCompleteReceiver" class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ASSOCIATED_WITH_THIS_WAREHOUSE, 'Automatically_Complete_All_Receivers')"></div>
         </div>
     </div>
     <br />

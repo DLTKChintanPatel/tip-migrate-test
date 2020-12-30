@@ -1631,7 +1631,7 @@ class ItemMasterQueryController extends ItemMasterController {
         {
             "id":                      "emailReceipt",
             "elementType":             "tristatecheckbox",
-            "displayLabelID":          "EMAIL_RECEIPIENT",
+            "displayLabelID":          "EMAIL_RECIPIENT",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,

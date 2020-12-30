@@ -31,7 +31,7 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.useLocToBinLocRel"/>
+                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.useLocToBinLocRel" ng-focus="vm.helpModalListener(vm.vari[0].USE_LOCATION_TO_BIN_LOCATION, 'Use_Location_To_Bin_Location')"/>
                 <label>{{vm.vari[0].USE_LOCATION_TO_BIN_LOCATION}}</label>
             </div>
         </div>

@@ -756,6 +756,7 @@ class QueryBuilderController extends ComponentController {
             } else if ( qbc.qbContext.addCol && qbc.qbContext.addCol.active && qbc.qbContext.addCol.active.display ) {
                 params.rStatus = qbc.qbContext.addCol.active.val ? 'A' : 'I';
             }
+            params.previewQuery = true;
             params.conditions = JSON.stringify(crit);
             qbc.loadData(params, 'QB');
             qbc.selectQueryId = 0;
