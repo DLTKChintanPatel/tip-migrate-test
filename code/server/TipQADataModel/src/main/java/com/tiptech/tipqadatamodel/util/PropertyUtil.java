@@ -214,7 +214,6 @@ public final class PropertyUtil {
         Iterator<String> fieldNames = updateNode.fieldNames();
         while (fieldNames.hasNext()) {
             String fieldName = fieldNames.next();
-            System.out.println(fieldName);
             JsonNode jsonNode = mainNode.get(fieldName);
             if (jsonNode != null && jsonNode.isObject()) {
                 merge(jsonNode, updateNode.get(fieldName));
