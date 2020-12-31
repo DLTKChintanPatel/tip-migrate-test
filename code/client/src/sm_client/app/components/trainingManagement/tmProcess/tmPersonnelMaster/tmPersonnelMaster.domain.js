@@ -18,7 +18,7 @@ class tmPersonnelMasterDomain {
     }
 
     createRecord() {
-        this.recordEdited = true;
+        //this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
