@@ -1,4 +1,4 @@
-// LINT_TAG 5E9D3315E9F5A385632D6548D0305233BF4EE4C7C3A18F08EF39D9B589D3F036
+// LINT_TAG 99A90BA562825A38C2181D357709A31A9779D8E6A5D0356A34DB8B054EAF2225
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1375,6 +1375,11 @@ class TcDetailController extends TraceableConfigurationController {
         return this.tcDetailService.getTraceableConfig( params ).then( data => self.tcShowData( data ) );
     }
 
+    getTraceableDrillDownData(params) {
+        var self = this;
+        return this.tcDetailService.getTraceableDrillDownData( params ).then( data => self.tcShowData( data ) );
+    }
+
     getTcLowerLevelList () {
         let deferred = this.$q.defer();
         if ( !this.massDataEntry ) {
@@ -1471,10 +1476,14 @@ class TcDetailController extends TraceableConfigurationController {
                 "inventoryItemNumber": row.inventoryItemNumber,
                 "workOrder":           row.workOrder,
                 "lotCode":             row.lotCode,
+                "heatCode":            row.heatCode,
+                "traceCode":           row.traceCode,
+                "dateCode":            row.dateCode,
+                "receiverNumber":      row.receiverNumber,
                 "businessUnit":        this.userData.businessUnit
             };
             let self = this;
-            this.getTcDetailData( params ).then( message => {
+            this.getTraceableDrillDownData( params ).then( message => {
                 if ( message ) {
                     self.warningMessage = self.vari[0].LL_CONFIGURATION_NOT_FOUND;
                     angular.element( '#warningMessageTcDetail' ).modal( 'show' );
