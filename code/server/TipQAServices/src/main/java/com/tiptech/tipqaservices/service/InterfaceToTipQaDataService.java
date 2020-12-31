@@ -1,4 +1,4 @@
-// LINT_TAG 5A38602058DF3731FDBF5C0D5A7A9B2008907C440031357B3ECD998C4E0DBACF
+// LINT_TAG E71849AA8AA44185F1467578D7E92EFC477FE6360BA530CFF0C1135E317CC06F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -282,7 +282,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -3590,6 +3589,34 @@ public class InterfaceToTipQaDataService {
                 businessUnit, true);
         Map<BigDecimal, Boolean> lowerConfigProcessedCnt = new HashMap<>();
 
+        Map<String, List<String> > serialNumberCountMap = new HashMap<>();
+        Map<String, List<String> > lotCodeCountMap = new HashMap<>();
+
+        for(GWorkOrdersPickList pickList : gWoPickListsResult) {
+            String bomConfigId = pickList.getLlComponentBomConfigId();
+            if (!isNullorEmpty(pickList.getSerialNumber())) {
+                List<String> serialNumberCountList = serialNumberCountMap.get(bomConfigId);
+                if(serialNumberCountList == null) {
+                    serialNumberCountList = new ArrayList<>();
+                }
+                if(!serialNumberCountList.contains(pickList.getSerialNumber())) {
+                    serialNumberCountList.add(pickList.getSerialNumber());
+                }
+                serialNumberCountMap.put(bomConfigId, serialNumberCountList);
+            }
+
+            if (!isNullorEmpty(pickList.getBatchLotCode())) {
+                List<String> lotCodeCountList = lotCodeCountMap.get(bomConfigId);
+                if(lotCodeCountList == null) {
+                    lotCodeCountList = new ArrayList<>();
+                }
+                if(!lotCodeCountList.contains(pickList.getBatchLotCode())) {
+                    lotCodeCountList.add(pickList.getBatchLotCode());
+                }
+                lotCodeCountMap.put(bomConfigId, lotCodeCountList);
+            }
+        }
+
 
         for (GWorkOrdersPickList pickList : gWoPickListsResult) {
             BigDecimal totalQtyIssued = stgWoPickListDAO.getTotalQty(pickList.getSerialNumber(),
@@ -3611,6 +3638,15 @@ public class InterfaceToTipQaDataService {
                     continue;
                 }
             }
+
+            if(serialNumberCountMap.get(pickList.getLlComponentBomConfigId()) != null &&  serialNumberCountMap.get(pickList.getLlComponentBomConfigId()).size() > 1) {
+                pickList.setSerialNumber(null);
+            }
+
+            if(lotCodeCountMap.get(pickList.getLlComponentBomConfigId()) != null &&  lotCodeCountMap.get(pickList.getLlComponentBomConfigId()).size() > 1) {
+                pickList.setBatchLotCode(null);
+            }
+
             BigDecimal qtyAllocated = BigDecimal.ZERO;
             for (int i = 0; i < filteredList.size(); i++) {
                 if (qtyAllocated.compareTo(BigDecimal.ZERO) != 0 && !equalBigDecimal(totalQtyIssued, qtyPerLine)) {
@@ -6577,7 +6613,7 @@ public class InterfaceToTipQaDataService {
                         riRecord.setDateCompleted(dateUtils.getDateTime());
                     }
                 }
-                riRecord.setInspOrigin(StringHelper.isNullorEmpty(stgReceiver.getInspOrigin()) ? "R" : stgReceiver.getInspOrigin());
+                riRecord.setInspOrigin(isNullorEmpty(stgReceiver.getInspOrigin()) ? "R" : stgReceiver.getInspOrigin());
                 riRecord.setInspRequired(stgReceiver.getInspRequired());
                 riRecord.setWdsProject(stgReceiver.getProject());
                 if (newRecord && riRecord.getInspPriority() == null) {
