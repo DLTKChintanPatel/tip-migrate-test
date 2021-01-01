@@ -1,4 +1,4 @@
-// LINT_TAG 913223A02C633C2EF8AA785B2F579007DC3E3C8BEB11E8CE9EB6069D04C9D8B7
+// LINT_TAG F5EE3324BBFD5AC6EACFFD57022C34392BBC54DB6F28C16D48D3233134545BC0
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -92,6 +92,11 @@ class OperationCodeDetailsController extends OperationCodeController {
         if (this.operationRecord && this.operationRecord.commonOperation) {
             this.operationRecord.commonOperation = this.operationRecord.commonOperation == 'T' ? true : false;
         }
+
+        if (this.operationRecord && this.operationRecord.cloneAssociatedSpecInst) {
+            this.operationRecord.cloneAssociatedSpecInst = this.operationRecord.cloneAssociatedSpecInst == 'T' ? true : false;
+        }
+
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
         this.originalOperationRecord = angular.copy( this.operationRecord );
         this.screenIsViewOnly = false;
@@ -239,6 +244,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? "NEW" : "APPROVED";
 
         this.operationRecord.commonOperation = false;
+        this.operationRecord.cloneAssociatedSpecInst = true;
 
         this.operationRecord.planNumber = this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
@@ -560,6 +566,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             } else {
                 if ( this.isDataModified ) {
                     this.operationRecord.commonOperation = this.operationRecord.commonOperation == false ? "F" : "T";
+                    this.operationRecord.cloneAssociatedSpecInst = this.operationRecord.cloneAssociatedSpecInst == false ? "F" : "T";
                     this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
                     this.operationRecord.operationCode = this.operationRecord.operationCode.toUpperCase();
                     let params = {
@@ -583,6 +590,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                         } else {
                             this.operationRecord = data.operationRecord;
                             this.operationRecord.commonOperation = data.operationRecord.commonOperation == 'T' ? true : false;
+                            this.operationRecord.cloneAssociatedSpecInst = data.operationRecord.cloneAssociatedSpecInst == 'T' ? true : false;
                             this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
                             this.updateOperationCodeGridData();
                             this.requiredToolsList = data.requiredToolsList;
@@ -634,6 +642,7 @@ class OperationCodeDetailsController extends OperationCodeController {
     deleteOperationCode () {
         this.operationRecord.rstatus = "I";
         this.operationRecord.commonOperation = this.operationRecord.commonOperation == false ? "F" : "T";
+        this.operationRecord.cloneAssociatedSpecInst = this.operationRecord.cloneAssociatedSpecInst == false ? "F" : "T";
         let params = {
             "isOperationCodeDetailUpdated":   true,
             "isOpCodeToSkillLevelRelUpdated": false,

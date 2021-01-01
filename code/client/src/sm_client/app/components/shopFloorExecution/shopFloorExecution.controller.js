@@ -1,4 +1,4 @@
-// LINT_TAG 894EA2430838B0839C601169FA9565F6D4B30CA8937BD3FDEE991EEC928BDF88
+// LINT_TAG CEF69AC26EACA084EEB6C3DA8B8E9F3751670B1A854654F7D22B46504F5C3769
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8010,11 +8010,11 @@ class ShopFloorExecutionController extends ComponentController {
         if (upperLevels.length > 0) {
             this.tcDetailService.updateTcLowerLevel(upperLevels[0]).then(data => {
                 if (data.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        upperLevels.splice(0, 1);
-                        this.actuallyUpdateRows(upperLevels);
-                    }
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    upperLevels.splice(0, 1);
+                    this.actuallyUpdateRows(upperLevels);
+                }
             });
         } else {
             this.getTcLowerLevelListForMassDataEntry();
@@ -11918,7 +11918,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.objectIsEmpty(groupManagementInfo)) {
             groupManagementEditionalCondition = !this.domain.isNewBatch;
         }
-        return this.domain.workOrderSerializable || this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C' || groupManagementEditionalCondition;
+        return this.domain.workOrderSerializable || this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C' || groupManagementEditionalCondition || (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.commonOperation == 'T' && this.domain.currentOperationInfo.woOperationStepRecord.cloneAssociatedSpecInst == 'F');
     }
 
     viewSerialNumber() {

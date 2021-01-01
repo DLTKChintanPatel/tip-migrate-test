@@ -50,7 +50,7 @@
                 <label> {{vm.vari[0].MANUFACTURING}}</label>
             </div>
             <div >
-                <div id="opControlInspChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlInspection" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION, 'Operation_Control_GB')"></div>
+                <div id="opControlInspChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlInspection" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION, 'Operation_Control_GB')" ></div>
                 <label>{{vm.vari[0].INSPECTION}}</label>
             </div>
             <div>
@@ -113,15 +113,29 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEGMENT_NAME}}">{{vm.vari[0].SEGMENT_NAME}}</label>
-                <input type="text" maxlength="40" class="form-control" ng-model="vm.segmentName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SEGMENT_NAME, 'Segment_Name')"></div>
+                <input type="text" maxlength="40" class="form-control" ng-model="vm.segmentName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SEGMENT_NAME, 'Segment_Name')">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
-                <input type="text" validate-number class="form-control" ng-model="vm.planNumber" ng-focus="vm.helpModalListener(vm.vari[0].PLAN_NUMBER, 'Plan_Number')"></div>
+                <input type="text" validate-number class="form-control" ng-model="vm.planNumber" ng-focus="vm.helpModalListener(vm.vari[0].PLAN_NUMBER, 'Plan_Number')">
            </div>    
             <div>
-                <div id="commonOperationChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.commonOperation" ng-focus="vm.helpModalListener(vm.vari[0].COMMON_OPERATION, 'Common_Operation')"></div>
-                <label>{{vm.vari[0].COMMON_OPERATION}}</label>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].MANUFACTURING_PLAN}}">
+                        {{vm.vari[0].MANUFACTURING_PLAN}}</legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div id="commonOperationChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                ng-model="vm.commonOperation" ng-focus="vm.helpModalListener(vm.vari[0].COMMON_OPERATION, 'Common_Operation')"></div>
+                            <label>{{vm.vari[0].COMMON_OPERATION}}</label>
+                        </div>
+                        <div class="col-md-12">
+                            <div id="cloneAssociatedSpecInstChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                ng-model="vm.cloneAssociatedSpecInst"></div>
+                            <label>{{vm.vari[0].CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS}}</label>
+                        </div>
+                    </div>
+                </fieldset>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">

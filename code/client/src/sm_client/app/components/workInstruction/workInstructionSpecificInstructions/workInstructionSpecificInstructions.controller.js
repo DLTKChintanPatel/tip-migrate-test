@@ -1,4 +1,4 @@
-// LINT_TAG E9C459A975AD0483637224D8BCBA6C4025945A0AB8C3FD37A397E39068267DC0
+// LINT_TAG 53AA1F967831D2740D8DC1EB0E24004400B825A4AE5157F596E8BEA046B175B8
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -242,7 +242,8 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         && (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'W' && this.domain.canEditCurrentOperationStep)
         && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         ) && (this.domain.workInstructions.queryType != 'routing' || !this.domain.workInstructions.selectedRouting ||
-        this.domain.workInstructions.selectedRouting.planNumber === 0);
+        this.domain.workInstructions.selectedRouting.planNumber === 0)
+        && (this.domain.workInstructions.selectedOperationStep.commonOperation == 'F' || this.domain.workInstructions.selectedOperationStep.cloneAssociatedSpecInst == 'T');
     }
 
     concatenateAllSpecificInstructions() {

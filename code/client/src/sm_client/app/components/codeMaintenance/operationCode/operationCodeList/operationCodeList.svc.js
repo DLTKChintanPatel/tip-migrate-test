@@ -1,4 +1,4 @@
-// LINT_TAG 49212A4F6A09A023F0224D2B139F66EC7B328E93D2DB5F2B23523AC7A74FD324
+// LINT_TAG DB9FC953C90685B38BC23B175E4865D7ED65D5FBEEFF174D7DAABC1F5A7C0C31
 'use strict';
 import $log from 'hlog';
 
@@ -268,6 +268,16 @@ class OperationCodeListService {
                     let cellvalue = (data.allowProcessPreReleaseTcm == 'T' || data.allowProcessPreReleaseTcm == true) ? true : false;
                     return cellvalue;
                 },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'cloneAssociatedSpecInst',
+                "caption":            lang.CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.cloneAssociatedSpecInst == 'T' || data.cloneAssociatedSpecInst == true) ? true : false;
+                    return cellvalue;
+                }
             }
         ];
         return columns;
