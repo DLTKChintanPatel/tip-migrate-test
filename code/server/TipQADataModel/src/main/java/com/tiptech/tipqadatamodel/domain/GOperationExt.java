@@ -1,4 +1,4 @@
-// LINT_TAG EFB4DF32A420A0BD8F9F693AF9121582B2D1E0C9992F1C61E2672636D8EFDAF3
+// LINT_TAG 66157C3C24E2D83CDC1243CD02AAF4C81E9302D06E52B10DF5D35954586C25C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ public class GOperationExt extends DomainBase{
     private String allowGroupOpCompletion;
     private String appliesToTc;
     private String appliesToMfg;
+    private String cloneAssociatedSpecInst;
 
     public String getAppliesToMfg() {
         return appliesToMfg;
@@ -166,6 +167,14 @@ public class GOperationExt extends DomainBase{
 
     public void setAllowGroupOpCompletion(String allowGroupOpCompletion) {
         this.allowGroupOpCompletion = allowGroupOpCompletion;
+    }
+
+    public String getCloneAssociatedSpecInst() {
+        return cloneAssociatedSpecInst;
+    }
+
+    public void setCloneAssociatedSpecInst(String cloneAssociatedSpecInst) {
+        this.cloneAssociatedSpecInst = cloneAssociatedSpecInst;
     }
     
 }

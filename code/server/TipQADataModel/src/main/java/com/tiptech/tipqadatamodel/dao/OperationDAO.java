@@ -1,4 +1,4 @@
-// LINT_TAG D28E71FE276D741F4568EFD14A461F477813A5E18FB4AF00478C40983C6823A0
+// LINT_TAG 26E1174DE51934777FFA138144A01DEBB90D4C64A5C85ED41A93B118165827AB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -120,6 +120,7 @@ public class OperationDAO extends BaseDAO {
                 operationObj.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
                 operationObj.setGOperationPk(operationObjCurrent.getGOperationPk());
                 operationObj.setCommonOperation(ext == null ? "F": ext.getCommonOperation());
+                operationObj.setCloneAssociatedSpecInst(ext == null ? "F" : ext.getCloneAssociatedSpecInst());
             }
         }
         
@@ -697,6 +698,16 @@ public class OperationDAO extends BaseDAO {
                     }
                 })
                 .collect(Collectors.toList());
+        }
+
+        if (request.getCloneAssociatedSpecInst() != null) {
+            operations = operations.stream().filter(item -> {
+                if (item.getCloneAssociatedSpecInst() == null) {
+                    return false;
+                } else {
+                    return item.getCloneAssociatedSpecInst().equals(request.getCloneAssociatedSpecInst());
+                }
+            }).collect(Collectors.toList());
         }
         
         if(request.getAllowProcessPreReleaseTcm()!= null){
@@ -1586,5 +1597,13 @@ public class OperationDAO extends BaseDAO {
         cr.add(Restrictions.eq("GOperationPk", gOperationPk));
         GOperation gOp = (GOperation) cr.uniqueResult();
         return gOp;
+    }
+
+    public GOperation getOperationCodeForStep(String operationCode, List<String> businessUnitList, Long planNumber, Long planRevision, long opcodeRevision) {
+        GOperation operation = getOperationByRev(operationCode, businessUnitList, planNumber, planRevision, opcodeRevision);
+        if (isNull(operation) || operation.getGOperationPk() == 0) {
+            operation = getOperationByRev(operationCode, businessUnitList, 0L, 0L, opcodeRevision);
+        }
+        return operation;
     }
 }

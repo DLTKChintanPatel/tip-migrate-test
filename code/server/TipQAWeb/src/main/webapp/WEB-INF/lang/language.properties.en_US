@@ -10130,3 +10130,4 @@ ALTERNATE_GROUP = Alternate Group
 APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE = The Alternate Group value %1% exists in the Routing and need to be listed sequentially
 INSERTION_OP_STEP_ALT_GRP_BREAKS_SEQUENCE = The Alternate Group value %1% for the inserted row creates a gap within the Alternate Group as they are no longer listed sequentially
 EDITING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE = Changing the Alternate Group value %1% creates a gap within the Alternate Group as they need to be listed sequentially
+CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS = Clone Associated Specific Instructions

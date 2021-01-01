@@ -59,6 +59,7 @@ public class GRouteOperationSteps  extends DomainBase {
      private String workCenterDesc;
      private String operationDesc;
      private String commonOperation;
+     private String cloneAssociatedSpecInst;
 
     public String getWorkCenterDesc() {
         return workCenterDesc;
@@ -344,6 +345,14 @@ public class GRouteOperationSteps  extends DomainBase {
 
     public void setAlternateGrp(Long alternateGrp) {
         this.alternateGrp = alternateGrp;
+    }
+
+    public String getCloneAssociatedSpecInst() {
+        return cloneAssociatedSpecInst;
+    }
+
+    public void setCloneAssociatedSpecInst(String cloneAssociatedSpecInst) {
+        this.cloneAssociatedSpecInst = cloneAssociatedSpecInst;
     }
 
     @Override

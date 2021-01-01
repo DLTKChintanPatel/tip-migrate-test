@@ -74,6 +74,8 @@ public class WoOpStepResultDTO {
     //GOperationHist
     private String operationDesc;
     private String preventIfPriorIncomplete;
+    private String commonOperation;
+    private String cloneAssociatedSpecInst;
 
 
     public WoOpStepResultDTO () {
@@ -505,6 +507,22 @@ public class WoOpStepResultDTO {
 
     public void setAlternateGrp(Long alternateGrp) {
         this.alternateGrp = alternateGrp;
+    }
+
+    public String getCommonOperation() {
+        return commonOperation;
+    }
+
+    public void setCommonOperation(String commonOperation) {
+        this.commonOperation = commonOperation;
+    }
+
+    public String getCloneAssociatedSpecInst() {
+        return cloneAssociatedSpecInst;
+    }
+
+    public void setCloneAssociatedSpecInst(String cloneAssociatedSpecInst) {
+        this.cloneAssociatedSpecInst = cloneAssociatedSpecInst;
     }
 
     @Override

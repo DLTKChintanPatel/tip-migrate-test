@@ -460,6 +460,14 @@ public class WorkOrderService {
             }
             response.setSfeToolUsage(toolList);
             response.getRequiredToolsList().addAll(operationDAO.getOpCriteriaReqToolList(item.getOperationCode(), item.getOpcodeRevision(), item.getBusinessUnit()));
+
+            if (!isNullorEmpty(item.getOperationCode())) {
+                GOperation operationCode = operationDAO.getOperationCodeForStep(item.getOperationCode(), businessUnitList, item.getPlanNumber(), item.getPlanRevision(), item.getOpcodeRevision());
+                if (!isNull(operationCode)) {
+                    item.setCommonOperation(operationCode.getCommonOperation());
+                    item.setCloneAssociatedSpecInst(operationCode.getCloneAssociatedSpecInst());
+                }
+            }
         }
 
         response.setWorkOrderOperationsList(resultList);
@@ -783,7 +791,6 @@ public class WorkOrderService {
 //            if(workOrderNew.getPlanNumber() != 0) {
 //                workOrderNew.setPlanApprovalStatus("NEW");
 //            }
-            workOrderNew.setWorkOrderRevision(workOrderNew.getWorkOrderRevision() + 1);
             workOrderDAO.saveGWorkOrders(workOrderNew);
             response.setWorkOrder(workOrderNew);
             sfePriorityDAO.saveOrUpdateWorkOrderPriority(workOrderNew.getWorkOrder(),
@@ -1043,6 +1050,18 @@ public class WorkOrderService {
         GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
         if(!isNull(workOrderObj)) {
             WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
+        }
+
+        if (WoOpStepRelList != null && WoOpStepRelList.size() > 0) {
+            for (WoOpStepResultDTO opstep : WoOpStepRelList) {
+                if (!isNullorEmpty(opstep.getOperationCode())) {
+                    GOperation operationCode = operationDAO.getOperationCodeForStep(opstep.getOperationCode(), businessUnitList, opstep.getPlanNumber(), opstep.getPlanRevision(), opstep.getOpcodeRevision());
+                    if (!isNull(operationCode)) {
+                        opstep.setCommonOperation(operationCode.getCommonOperation());
+                        opstep.setCloneAssociatedSpecInst(operationCode.getCloneAssociatedSpecInst());
+                    }
+                }
+            }
         }
         response.setWoOpStepList(getWoOpStepRelText(WoOpStepRelList));
 

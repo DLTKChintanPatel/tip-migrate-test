@@ -1,4 +1,4 @@
-// LINT_TAG AAAFCB5901F73E5C64149ADBEE5F36FB615A795808301B424ACC7BC80B4A60A9
+// LINT_TAG C16C032980B902F356B852B907539BE1B4AB792F7004B28B0F2AEAB4408BA2BB
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -460,7 +460,13 @@ public class OperationCodeService {
             }
         }
     }
-    
+
+    /**
+     * Clone operation code when steps are copied from one route to another
+     * @param req contains the info such as operation, mfg plan, routes to clone the operation for one route to another
+     * @return Returns the cloned operation when original operation is not common, returns null otherwise
+     * @throws Exception
+     */
     public GOperation cloneOperationCode(CloneOperationCodeRequestDTO req) throws Exception {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         
@@ -478,7 +484,7 @@ public class OperationCodeService {
             newOperationRecord = existingOpCodeRecord;
         } else {
             GOperation oldOperationRecord = operationDAO.getOperation(req.getOldOperationCode(), req.getOldPlanNumber(), req.getOldPlanRevision(), businessUnitList);
-            if (oldOperationRecord != null) {
+            if (oldOperationRecord != null && !"T".equals(oldOperationRecord.getCommonOperation())) {
                 newOperationRecord = new GOperation();
                 BeanUtils.copyProperties(oldOperationRecord, newOperationRecord);
                 newOperationRecord.setGOperationPk(0);

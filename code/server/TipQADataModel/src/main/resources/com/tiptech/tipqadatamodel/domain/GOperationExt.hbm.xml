@@ -69,6 +69,9 @@
         <property name="appliesToMfg" type="string">
             <column length="1" name="APPLIES_TO_MFG" not-null="true" default="'T'"/>
         </property>
+        <property name="cloneAssociatedSpecInst" type="string">
+            <column length="1" name="CLONE_ASSOCIATED_SPEC_INST" not-null="true" default="'T'"/>
+        </property>
     </class>
 
   <database-object>
