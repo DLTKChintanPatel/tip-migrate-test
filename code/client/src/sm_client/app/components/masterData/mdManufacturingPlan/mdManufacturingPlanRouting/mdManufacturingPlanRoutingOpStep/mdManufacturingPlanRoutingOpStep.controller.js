@@ -1,4 +1,4 @@
-// LINT_TAG A5C7D542E7D5107221DB5F033D4B4B4DB1FC32E8C0F8A4D87BABAB339EDB615C
+// LINT_TAG 2F0692645B74D2259F004E1381A9E21022609624FAF9F0BB205BF66CB07C5C8E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -543,7 +543,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     };
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.altOperation);
-                        if (options.data.planNumber === 0 && !!options.data.alternateGrp) {
+                        if (options.data.alternateGrp) {
                             container.addClass('readonly');
                         } else {
                             container.removeClass('readonly');
