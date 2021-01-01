@@ -1,4 +1,4 @@
-// LINT_TAG 1559440F4FD5E368D45042A741A2EDD2793BB5DE7F245951988F62BEECC58AF4
+// LINT_TAG 3330100364913A2AD76954F0BD1F6F565022579254D4F137A54F9650B1B29732
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,6 +70,7 @@ public class WoOpStepResultDTO {
     private long planRevision;
     private String planApprovalStatus;
     private long changeEventNum;
+    private Long alternateGrp;
     //GOperationHist
     private String operationDesc;
     private String preventIfPriorIncomplete;
@@ -125,8 +126,9 @@ public class WoOpStepResultDTO {
         this.planRevision = element[41] == null ? 0L : ((BigDecimal) element[41]).longValue();
         this.planApprovalStatus = (String) element[42];
         this.changeEventNum = element[43] == null ? 0L : ((BigDecimal) element[43]).longValue();
-        this.operationDesc = (String) element[44];
-        this.preventIfPriorIncomplete = ((element[45] != null) ? ((String)element[45]) : "F");
+        this.alternateGrp = element[44] == null ? null : ((BigDecimal) element[44]).longValue();
+        this.operationDesc = (String) element[45];
+        this.preventIfPriorIncomplete = ((element[46] != null) ? ((String)element[45]) : "F");
     }
 
     public long getGWorkOrderOperStepsPk() {
@@ -495,6 +497,14 @@ public class WoOpStepResultDTO {
 
     public void setChangeEventNum(long changeEventNum) {
         this.changeEventNum = changeEventNum;
+    }
+
+    public Long getAlternateGrp() {
+        return alternateGrp;
+    }
+
+    public void setAlternateGrp(Long alternateGrp) {
+        this.alternateGrp = alternateGrp;
     }
 
     @Override
