@@ -48,11 +48,11 @@
                     {{vm.vari[0].TEST_INSPECTION}}
                 </a>
             </li>
-            <li id="indentureDm" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a ng-attr-title="{{vm.vari[0].RELATED_DOCUMENTS}}" class="inner_tab wrap-lablel" ng-click="vm.openPage()" ui-sref="app.traceableconfiguration.tcmanageindenture.tcmanageindenturedm" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].RELATED_DOCUMENTS}}
-                </a>
-            </li>
+<!--            <li id="indentureDm" role="presentation" ui-sref-active="active" style="max-width:12em">-->
+<!--                <a ng-attr-title="{{vm.vari[0].RELATED_DOCUMENTS}}" class="inner_tab wrap-lablel" ng-click="vm.openPage()" ui-sref="app.traceableconfiguration.tcmanageindenture.tcmanageindenturedm" aria-controls="tab_disposition" role="tab">-->
+<!--                    {{vm.vari[0].RELATED_DOCUMENTS}}-->
+<!--                </a>-->
+<!--            </li>-->
         </ul>
         <button class="btn btn-md btn-sm btn-default; pull-right" ng-disabled = "vm.disablePrintButton()" ng-click = "vm.printTraceableConfigReport()">{{vm.vari[0].PRINT}}</button>
         <button class="btn btn-md btn-sm btn-default; pull-right" ui-sref="app.traceableconfiguration.tcdetail" >{{vm.vari[0].OK}}</button>

@@ -1,4 +1,4 @@
-// LINT_TAG C545B4B6209F6BCD796AA9BB1D1071D0114CF5FD0F3A86026F2226FD9E9C5ED0
+// LINT_TAG AE8FC6F86C4EB417734DE194D4EABB7D2657BCC43A8885AD179BC04CDA885237
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -18,6 +18,10 @@ class tcDetailService {
 
     getTraceableConfig ( params ) {
         return this.dataService.getTraceableConfig( params ).then( result => result.data );
+    }
+
+    getTraceableDrillDownData( params ) {
+        return this.dataService.getTraceableDrillDownData( params ).then( result => result.data );
     }
 
     getDrillUpTraceableConfig ( params ) {
