@@ -1,4 +1,4 @@
-// LINT_TAG 41E28E38D16EA0300935ABEC2438C8B4AD9D4935926A2A0724C00B0138EE70BA
+// LINT_TAG 50587C05C78B396345D024FD3452C2E7E4BF5A2BE9CDB37AEFC4594F465BBFFB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -412,8 +412,20 @@ public class ManufacturingPlanService {
         GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
         response.setgRouteCode(routeCode);
         if(routeCode != null) {
-            response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeCode.getRouteCode(), routeCode.getRouteRev(), routeCode.getRoutingSequenceId(), businessUnitList, routeCode.getRouteNumber(),
-                    routeCode.getPlanNumber(), routeCode.getPlanRevision(), routeCode.getMrpRouteRev(), routeCode.getAlternate()));
+            List<GRouteOperationSteps> opSteps = gRouteCodeDAO.getRouteOperationDetail(routeCode.getRouteCode(), routeCode.getRouteRev(), routeCode.getRoutingSequenceId(), businessUnitList, routeCode.getRouteNumber(),
+                    routeCode.getPlanNumber(), routeCode.getPlanRevision(), routeCode.getMrpRouteRev(), routeCode.getAlternate());
+            if (opSteps != null && opSteps.size() > 0) {
+                for (GRouteOperationSteps opstep : opSteps) {
+                    if (!isNullorEmpty(opstep.getOperationCode())) {
+                        GOperation operationCode = operationDAO.getOperationCodeForStep(opstep.getOperationCode(), businessUnitList, opstep.getPlanNumber(), opstep.getPlanRevision(), opstep.getOpcodeRevision());
+                        if (!isNull(operationCode)) {
+                            opstep.setCommonOperation(operationCode.getCommonOperation());
+                            opstep.setCloneAssociatedSpecInst(operationCode.getCloneAssociatedSpecInst());
+                        }
+                    }
+                }
+            }
+            response.setOperationSteps(opSteps);
         }
         return response;
     }
@@ -517,8 +529,8 @@ public class ManufacturingPlanService {
 
             boolean continueClone = true;
 
-            GOperation origOperation = operationDAO.getOperationByRev(step.getOperationCode(), businessUnitList, step.getPlanNumber(), step.getPlanRevision(), step.getOpcodeRevision());
-            if (!isNull(origOperation) && "A".equals(origOperation.getRStatus()) && "T".equals(origOperation.getCommonOperation())) {
+            GOperation origOperation = operationDAO.getOperationCodeForStep(step.getOperationCode(), businessUnitList, step.getPlanNumber(), step.getPlanRevision(), step.getOpcodeRevision());
+            if (!isNull(origOperation) && "A".equals(origOperation.getRStatus()) && "T".equals(origOperation.getCommonOperation()) && "F".equals(origOperation.getCloneAssociatedSpecInst())) {
                 step.setOpcodeRevision(origOperation.getRevision());
                 continueClone = false;
             } else {
@@ -530,7 +542,7 @@ public class ManufacturingPlanService {
                 }
             }
 
-            if(continueClone == false) {
+            if(!continueClone) {
                 continue;
             }
             
@@ -671,6 +683,9 @@ public class ManufacturingPlanService {
         List<Object> saveObjectList = new ArrayList<>();
         Long planNumber = req.getPlanNumber();
         Long planRevision = req.getPlanRevision();
+
+        List<String> opCodesForWhichSpecInstAlreadyCloned = new ArrayList<>();
+
         for (GRouteOperationSteps step : steps) {
             if("N/A".equals(step.getOperationCode())) {
                 continue;
@@ -678,8 +693,8 @@ public class ManufacturingPlanService {
 
             boolean continueClone = true;
 
-            GOperation origOperation = operationDAO.getOperationByRev(step.getOperationCode(), businessUnitList, step.getPlanNumber(), step.getPlanRevision(), step.getOpcodeRevision());
-            if (!isNull(origOperation) && "A".equals(origOperation.getRStatus()) && "T".equals(origOperation.getCommonOperation())) {
+            GOperation origOperation = operationDAO.getOperationCodeForStep(step.getOperationCode(), businessUnitList, step.getPlanNumber(), step.getPlanRevision(), step.getOpcodeRevision());
+            if (!isNull(origOperation) && "A".equals(origOperation.getRStatus()) && "T".equals(origOperation.getCommonOperation()) && "F".equals(origOperation.getCloneAssociatedSpecInst())) {
                 step.setOpcodeRevision(origOperation.getRevision());
                 continueClone = false;
             } else {
@@ -689,15 +704,31 @@ public class ManufacturingPlanService {
                         continueClone = false;
                     }
                 }
+
+                for (String opCode : opCodesForWhichSpecInstAlreadyCloned) {
+                    if (opCode == null ? step.getOperationCode() == null : opCode.equals(step.getOperationCode())) {
+                        continueClone = false;
+                    }
+                }
             }
 
-            if(continueClone == false) {
+            if(!continueClone) {
                 continue;
             }
             List<GUiCustomRecords> customRecords = new ArrayList<>();
-            GOperation gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
-                                    planNumber, planRevision, userInfo.getLoginId(),
-                                    true, saveObjectList, customRecords);
+
+            GOperation gOperationByPlanCheck = operationDAO.getOperation(step.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+
+            GOperation gOp = new GOperation();
+            if (gOperationByPlanCheck == null) {
+                gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
+                        planNumber, planRevision, userInfo.getLoginId(),
+                        true, saveObjectList, customRecords);
+                cloneSpecificInstructionsToPlanForOperationStep(step, plan, instructionList, instuctionRelList, businessUnitList);
+                opCodesForWhichSpecInstAlreadyCloned.add(step.getOperationCode());
+            } else {
+                gOp = gOperationByPlanCheck;
+            }
             
             if(gOp != null) {
                 GOperation oldOperation = new GOperation();
@@ -715,7 +746,6 @@ public class ManufacturingPlanService {
             }
             // TQ-2534, clone specific instruction even if the operation is common.
             // Note: gOp will be null if the operation is common
-            cloneSpecificInstructionsToPlanForOperationStep(step, plan, instructionList, instuctionRelList, businessUnitList);
         }
 
         for (GRouteOperationSteps step : steps) {
@@ -879,13 +909,20 @@ public class ManufacturingPlanService {
             reqc.setRouteStep(addstep);
 
             boolean continueCloneSpecInst = true;
-            GOperation existingOpCodeRecord = operationDAO.getOperation(reqc.getOldOperationCode(), reqc.getNewPlanNumber(), reqc.getNewPlanRevision(), businessUnitList);
-            if(!isNull(existingOpCodeRecord) && "A".equals(existingOpCodeRecord.getRStatus())) {
+
+            GOperation origOperation = operationDAO.getOperationCodeForStep(addstep.getOperationCode(), businessUnitList, addstep.getPlanNumber(), addstep.getPlanRevision(), addstep.getOpcodeRevision());
+            if(!isNull(origOperation) && "A".equals(origOperation.getRStatus()) && "T".equals(origOperation.getCommonOperation()) && "F".equals(origOperation.getCloneAssociatedSpecInst())) {
                 continueCloneSpecInst = false;
             }
 
-            GOperation newop = operationCodeService.cloneOperationCode(reqc);
-            
+            GOperation newop = new GOperation();
+            GOperation existingOpCodeRecord = operationDAO.getOperation(addstep.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+            if (existingOpCodeRecord == null) {
+                newop = operationCodeService.cloneOperationCode(reqc);
+            } else {
+                continueCloneSpecInst = false;
+                newop = existingOpCodeRecord;
+            }
             newOperationList.add(newop);
             
             GRouteOperationSteps newstep = new GRouteOperationSteps();
@@ -897,10 +934,13 @@ public class ManufacturingPlanService {
             newstep.setRoutingSequenceId(routeCode.getRoutingSequenceId());
             newstep.setPlanNumber(routeCode.getPlanNumber());
             newstep.setPlanRevision(routeCode.getPlanRevision());
-            newstep.setOperationCode(newop.getOperationCode());
-            newstep.setOpcodeRevision(newop.getRevision());
             newstep.setMrpRouteRev(routeCode.getMrpRouteRev());
             newstep.setAlternate(routeCode.getAlternate());
+
+            if (newop != null) {
+                newstep.setOperationCode(newop.getOperationCode());
+                newstep.setOpcodeRevision(newop.getRevision());
+            }
             
             gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(newstep, true);
 
@@ -3431,6 +3471,22 @@ public class ManufacturingPlanService {
             ) {
                 continue;
             }
+
+            List<SnSpecInstructions> existingSpecInstForCurrentPlan = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
+                    step.getOperationCode(),
+                    toPlan.getPlanNumber(),
+                    toPlan.getPlanRevision(),
+                    toPlan.getPartNumber(),
+                    toPlan.getPartRevision(),
+                    toPlan.getMrpRouteRev(),
+                    toPlan.getAlternate(),
+                    businessUnitList
+            );
+
+            if (existingSpecInstForCurrentPlan != null && !existingSpecInstForCurrentPlan.isEmpty()) {
+                continue;
+            }
+
             ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
             SnSpecInstructions instCopy = new SnSpecInstructions();
             BeanUtils.copyProperties(instruction, instCopy);

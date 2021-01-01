@@ -1,4 +1,4 @@
-// LINT_TAG 114115342948D3D9AE84D4D0194E9C78C9DFBB2CF32F7D652F9BE1B0DC11D308
+// LINT_TAG 26E1174DE51934777FFA138144A01DEBB90D4C64A5C85ED41A93B118165827AB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1597,5 +1597,13 @@ public class OperationDAO extends BaseDAO {
         cr.add(Restrictions.eq("GOperationPk", gOperationPk));
         GOperation gOp = (GOperation) cr.uniqueResult();
         return gOp;
+    }
+
+    public GOperation getOperationCodeForStep(String operationCode, List<String> businessUnitList, Long planNumber, Long planRevision, long opcodeRevision) {
+        GOperation operation = getOperationByRev(operationCode, businessUnitList, planNumber, planRevision, opcodeRevision);
+        if (isNull(operation) || operation.getGOperationPk() == 0) {
+            operation = getOperationByRev(operationCode, businessUnitList, 0L, 0L, opcodeRevision);
+        }
+        return operation;
     }
 }
