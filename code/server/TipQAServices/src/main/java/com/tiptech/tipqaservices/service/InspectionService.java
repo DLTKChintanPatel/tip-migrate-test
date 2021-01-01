@@ -6273,6 +6273,12 @@ public class InspectionService {
                 return response;
             }
             ipSkipLotRecord.setRevision(1);
+            if(StringUtils.isEmpty(ipSkipLotRecord.getPartNumber())) {
+                ipSkipLotRecord.setPartNumber("N/A");
+            }
+            if(StringUtils.isEmpty(ipSkipLotRecord.getOperationCode())) {
+                ipSkipLotRecord.setOperationCode("N/A");
+            }
         } else {
             existingRecord = ipSkipLotDAO.getIpSkipLotRecord(ipSkipLotRecord.getPartGroup(),
                     ipSkipLotRecord.getPartNumber(), ipSkipLotRecord.getOperationCode(), ipSkipLotRecord.getPartRevision(),

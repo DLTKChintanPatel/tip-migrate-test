@@ -1,4 +1,4 @@
-// LINT_TAG 41E28E38D16EA0300935ABEC2438C8B4AD9D4935926A2A0724C00B0138EE70BA
+// LINT_TAG C23C7B6B12E577402291FF1761F73D7AD2BF43E47F447B53839D310B0E4E958
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2708,11 +2708,10 @@ public class ManufacturingPlanService {
         response.setManufacturingPlanList(manufacturingPlanDAO.getManufacturingPlanForDashBoard(allowedApprovalGroupsList, userInfo.getBusinessUnit(), businessUnitList));
         return response;
     }
-    
-    public List<String> operationCodesAreInRoutingOperationStepRelation(UpdateReadyForApprovalStatusRequestDTO request, List<String> businessUnitList) {
-        List<GOperation> gOperationList = operationDAO.getOperationListByPlanNumber(request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
-        GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
+
+    public List<GRouteOperationSteps> getRouteOperationsStepsForPlan(Long planNumber, Long planRevision, List<String> businessUnitList) {
         List<GRouteOperationSteps> gRouteOpSteps = new ArrayList<>();
+        GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(planNumber, planRevision, businessUnitList);
         if(!isNull(routeCode)){
             gRouteOpSteps = gRouteCodeDAO.getRouteOperationDetail(
                     routeCode.getRouteCode(),
@@ -2724,6 +2723,14 @@ public class ManufacturingPlanService {
                     routeCode.getPlanRevision(),
                     routeCode.getMrpRouteRev(),
                     routeCode.getAlternate());
+        }
+        return gRouteOpSteps;
+    }
+    
+    public List<String> operationCodesAreInRoutingOperationStepRelation(UpdateReadyForApprovalStatusRequestDTO request, List<String> businessUnitList, List<GRouteOperationSteps> gRouteOpSteps) {
+        List<GOperation> gOperationList = operationDAO.getOperationListByPlanNumber(request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
+        if(gRouteOpSteps == null) {
+            gRouteOpSteps = getRouteOperationsStepsForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
         }
         List<String> opCodesNotConsumed = new ArrayList<String>();
         for (GOperation opCode : gOperationList) {
@@ -2740,17 +2747,57 @@ public class ManufacturingPlanService {
         }
         return opCodesNotConsumed;
     }
-    
+
+    /**
+     * @param routeStepA
+     * @param routeStepB
+     * @return 1 if order of routeStepA is greater than routeStepB
+     * -1 if order of routeStepA is less than routeStepB
+     * 0 if order of routeStepA and routeStepB are equal
+     */
+    private int compareRouteStepsOrder(GRouteOperationSteps routeStepA, GRouteOperationSteps routeStepB) {
+        int response;
+        if (routeStepA.getStepOrder() == routeStepB.getStepOrder()) {
+            if (routeStepA.getStepOrderSub() == routeStepB.getStepOrderSub()) {
+                if (routeStepA.getGRouteOperationStepsPk() == routeStepB.getGRouteOperationStepsPk()) {
+                    response = 0;
+                } else {
+                    response = routeStepA.getGRouteOperationStepsPk() > routeStepB.getGRouteOperationStepsPk() ? 1 : -1;
+                }
+            } else {
+                response = routeStepA.getStepOrderSub() > routeStepB.getStepOrderSub() ? 1 : -1;
+            }
+        } else {
+            response = routeStepA.getStepOrder() > routeStepB.getStepOrder() ? 1 : -1;
+        }
+        return response;
+    }
+
+    private boolean isTheLastRouteOperationStepAlternateOrParent(List<GRouteOperationSteps> routeSteps) {
+        GRouteOperationSteps lastOperationStep = null;
+        for (GRouteOperationSteps routeStep : routeSteps) {
+            if (lastOperationStep == null || compareRouteStepsOrder(routeStep, lastOperationStep) > 0) {
+                lastOperationStep = routeStep;
+            }
+        }
+        return lastOperationStep != null && "AP".contains(lastOperationStep.getLaunchExternalType());
+    }
+
     public UpdateReadyForApprovalStatusResponseDTO updateReadyForApprovalStatusForPlanHeader(UpdateReadyForApprovalStatusRequestDTO request) throws Throwable {
         UpdateReadyForApprovalStatusResponseDTO response = new UpdateReadyForApprovalStatusResponseDTO();
         String revision = null;
         GPlanAppr gPlanAppr = new GPlanAppr();
         GPlanAppr responsePlanAppr = new GPlanAppr();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<String> opCodesNotConsumed = this.operationCodesAreInRoutingOperationStepRelation(request, businessUnitList);
+        List<GRouteOperationSteps> routeStepsRelatedToPlan = getRouteOperationsStepsForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
+        List<String> opCodesNotConsumed = this.operationCodesAreInRoutingOperationStepRelation(request, businessUnitList, routeStepsRelatedToPlan);
         if (!opCodesNotConsumed.isEmpty()) {
             response.setOpCodesNotInRouting(opCodesNotConsumed);
             response.setMessage("OP_CODE_NOT_ADDED_TO_ROUTING");
+            return response;
+        }
+        if(isTheLastRouteOperationStepAlternateOrParent(routeStepsRelatedToPlan)) {
+            response.setMessage("THE_LAST_STEP_IN_THE_ROUTING_CANNOT_BE_A_PARENT_OR_ALTERNATE_OPERATION");
             return response;
         }
         Transaction tx = null;

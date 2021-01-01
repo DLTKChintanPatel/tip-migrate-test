@@ -1,11 +1,11 @@
-// LINT_TAG CF6E85C6D9052EA9499B7AF638CAC026A4EF6FEFCDDB0AA020402C15B0CE62FD
+// LINT_TAG 110AEBA77E027874E99110EF2DF4C04381B0240C6FD899CE4F8FC2937979E1D0
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
-import com.tiptech.tipqaservices.dto.TcGetLowerRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcInventoryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataResponseDTO;
@@ -1071,4 +1071,21 @@ public class TraceableConfigurationController {
         }
         return response;
     }
+
+
+    @RequestMapping(value = "/tc/getTcDrillDownData", method = RequestMethod.PUT)
+    public TcGetResponseDTO getTcDrillDownData(@RequestBody TcGetLowerRequestDTO request) throws Exception {
+        TcGetResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTcDrillDownData(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcGetResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 }
