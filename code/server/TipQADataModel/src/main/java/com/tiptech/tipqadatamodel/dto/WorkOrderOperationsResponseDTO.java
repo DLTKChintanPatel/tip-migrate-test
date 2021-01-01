@@ -1,4 +1,4 @@
-// LINT_TAG 95E6A9973F0ECFB22F65B23CDA783A9F2F7C5069289F93ACEF9B057A4DCCC99F
+// LINT_TAG 24DA4DFFB389795771F61038FD00C4FE1082B3D451CA6B7A78F62C741BDACF02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,6 +87,7 @@ public class WorkOrderOperationsResponseDTO {
     private String allowGroupOpCompletion;
     private BigDecimal availableQuantity;
     private boolean associatedToGroup;
+    private Long alternateGrp;
     private String commonOperation;
     private String cloneAssociatedSpecInst;
 
@@ -153,6 +154,7 @@ public class WorkOrderOperationsResponseDTO {
         this.allowProcessPreReleaseTcm = (String) element[55];
         this.minStepSn = ( element[56] != null ) ? ( (BigDecimal) element[56] ).longValue() : 0;
         this.allowGroupOpCompletion = (String) element[57];
+        this.alternateGrp = (element[58] != null) ? ( (BigDecimal) element[58]).longValue() : null;
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -658,6 +660,14 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setAssociatedToGroup(boolean associatedToGroup) {
         this.associatedToGroup = associatedToGroup;
+    }
+
+    public Long getAlternateGrp() {
+        return alternateGrp;
+    }
+
+    public void setAlternateGrp(Long alternateGrp) {
+        this.alternateGrp = alternateGrp;
     }
 
     public String getCommonOperation() {
