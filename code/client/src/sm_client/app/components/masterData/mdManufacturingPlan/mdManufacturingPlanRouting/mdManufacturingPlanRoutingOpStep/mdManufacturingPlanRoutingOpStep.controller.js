@@ -1,11 +1,11 @@
-// LINT_TAG 4A6C613F6B35C575DD0638E0DA45F91BA2A6C27AF4462FF355C6AA76DB3214B2
+// LINT_TAG A5C7D542E7D5107221DB5F033D4B4B4DB1FC32E8C0F8A4D87BABAB339EDB615C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openDepartmentFindForm } from '../../../../common/departmentFindForm/departmentFindForm.controller';
-import GridController, { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../../../grid/grid.controller';
+import GridController, { getGridInstance, initGridStateStoring, getToolBarConfig, focusGridCell } from '../../../../grid/grid.controller';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 
 class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRoutingController {
@@ -902,6 +902,13 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         self.opRecordedEdited = true;
                     };
                 } else if ( e.dataField == 'alternateGrp' ) {
+                    e.editorOptions.onValueChanged = (args) => {
+                        if (self.opRecordedEdited == false) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value);
+                        self.opRecordedEdited = true;
+                    };
                     e.editorOptions.readOnly = e.row.data.altOperation !== 'Y';
                 }
             }
@@ -1126,17 +1133,19 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         }
     }
 
-    gapInAlternateGroupExists(currentPos, limit, currentOpStep, previousOpStep, nextOpStep) {
+    gapInAlternateGroupExists(currentPos, limit) {
         return (currentPos > 0 && currentPos + 1 < limit
-            && currentOpStep.alternateGrp !== nextOpStep.alternateGrp
-            && previousOpStep.alternateGrp === nextOpStep.alternateGrp);
+            && this.opStepListGridData[currentPos + 1].alternateGrp && this.opStepListGridData[currentPos - 1].alternateGrp
+            && this.opStepListGridData[currentPos].alternateGrp !== this.opStepListGridData[currentPos + 1].alternateGrp
+            && this.opStepListGridData[currentPos - 1].alternateGrp === this.opStepListGridData[currentPos + 1].alternateGrp);
     }
 
     existAlternateGroupWithoutSeq(currentPos, limit) {
         if ((currentPos - 1) >= 0 &&
             (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
             for (let index = currentPos - 2 ; index >= 0; index--) {
-                if (this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
+                if (this.opStepListGridData[index].alternateGrp
+                    && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
                 }
             }
@@ -1145,7 +1154,8 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         if ((currentPos + 1) < limit &&
             (this.opStepListGridData[currentPos + 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
             for (let index = currentPos + 2 ; index < limit; index++) {
-                if (this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
+                if (this.opStepListGridData[index].alternateGrp
+                    && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
                 }
             }
@@ -1163,8 +1173,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             .findIndex(row => row.stepOrder === data.stepOrder
                                         && row.stepOrderSub === data.stepOrderSub && row.businessUnit === data.businessUnit);
 
-        if (this.gapInAlternateGroupExists(currentPos, this.opStepListGridData.length,
-            this.opStepListGridData[currentPos], this.opStepListGridData[currentPos - 1], this.opStepListGridData[currentPos + 1])) {
+        if (this.gapInAlternateGroupExists(currentPos, this.opStepListGridData.length)) {
             isValid = false;
             this.messageDialogBoxService.show(this.getVariMessage(errorMessage).replace("%1%", data.alternateGrp),
                 this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {

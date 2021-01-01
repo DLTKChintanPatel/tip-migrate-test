@@ -1,4 +1,4 @@
-// LINT_TAG C20C8D9175B6103AA19277A32BF05C17D954035DB2A9F0212E525E9AE35EE2B3
+// LINT_TAG 2FD477AD6DCCF91B56C7A542625D69B4880EB5BF84794577C008C01F51A573B
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -177,7 +177,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             angular.element('#generalRoutingOpWarningModal').modal('show');
         }
 
-        if (data.planNumber === 0) {
+        if (this.domain.routingData.routeCode.planNumber === 0) {
             response = this.opStepListValid(data, applyingStepList);
         }
 
@@ -352,6 +352,8 @@ class mdRoutingOpStepController extends mdRoutingController {
             } else {
                 e.component.selectRowsByIndexes( self.newRec );
             }
+            e.component.columnOption("alternateGrp", "visible", self.domain.routingData.routeCode.planNumber === 0);
+            e.component.columnOption("alternateGrp", "showInColumnChooser", self.domain.routingData.routeCode.planNumber === 0);
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -436,10 +438,12 @@ class mdRoutingOpStepController extends mdRoutingController {
                     };
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.altOperation);
-                        if (options.data.planNumber === 0 && !!options.data.alternateGrp) {
-                            container.addClass('readonly');
-                        } else {
-                            container.removeClass('readonly');
+                        if (self.domain.routingData.routeCode.planNumber === 0) {
+                            if (options.data.alternateGrp) {
+                                container.addClass('readonly');
+                            } else {
+                                container.removeClass('readonly');
+                            }
                         }
                     };
                 }
@@ -554,27 +558,31 @@ class mdRoutingOpStepController extends mdRoutingController {
                 if (col.dataField === 'stepOrder') {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.stepOrder);
-                        if (options.data.planNumber === 0 && !!options.data.alternateGrp) {
-                            container.addClass('readonly');
-                        } else {
-                            container.removeClass('readonly');
+                        if (self.domain.routingData.routeCode.planNumber === 0) {
+                            if (options.data.alternateGrp) {
+                                container.addClass('readonly');
+                            } else {
+                                container.removeClass('readonly');
+                            }
                         }
                     };
                 }
                 if (col.dataField === 'stepOrderSub') {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.stepOrderSub);
-                        if (options.data.planNumber === 0 && !!options.data.alternateGrp) {
-                            container.addClass('readonly');
-                        } else {
-                            container.removeClass('readonly');
+                        if (self.domain.routingData.routeCode.planNumber === 0) {
+                            if (options.data.alternateGrp) {
+                                container.addClass('readonly');
+                            } else {
+                                container.removeClass('readonly');
+                            }
                         }
                     };
                 }
                 if (col.dataField === 'alternateGrp') {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.alternateGrp);
-                        if (options.data.planNumber === 0 && options.data.altOperation !== 'Y') {
+                        if (self.domain.routingData.routeCode.planNumber === 0 && options.data.altOperation !== 'Y' || self.domain.routingData.routeCode.planNumber !== 0) {
                             container.addClass('readonly');
                         } else {
                             container.removeClass('readonly');
@@ -659,12 +667,20 @@ class mdRoutingOpStepController extends mdRoutingController {
                         e.setValue(args.value);
                         self.opRecordedEdited = true;
                     };
-                    if ( e.dataField == 'stepOrder' ) {
-                        e.editorOptions.readOnly = e.row.data.planNumber === 0 && !!e.row.data.alternateGrp;
-                    } else if ( e.dataField == 'stepOrderSub' ) {
-                        e.editorOptions.readOnly = e.row.data.planNumber === 0 && !!e.row.data.alternateGrp;
-                    } else if ( e.dataField == 'alternateGrp' ) {
-                        e.editorOptions.readOnly = e.row.data.planNumber === 0 && e.row.data.altOperation !== 'Y';
+                    if (self.domain.routingData.routeCode.planNumber === 0) {
+                        if (e.dataField == "altOperation") {
+                            e.editorOptions.readOnly = !!e.row.data.alternateGrp;
+                        } else if ( e.dataField == 'stepOrder' ) {
+                            e.editorOptions.readOnly = !!e.row.data.alternateGrp;
+                        } else if ( e.dataField == 'stepOrderSub' ) {
+                            e.editorOptions.readOnly = !!e.row.data.alternateGrp;
+                        } else if ( e.dataField == 'alternateGrp' ) {
+                            e.editorOptions.readOnly = e.row.data.altOperation !== 'Y';
+                        }
+                    } else {
+                        if ( e.dataField == 'alternateGrp' ) {
+                            e.editorOptions.readOnly = true;
+                        }
                     }
                 }
             }
@@ -1102,17 +1118,19 @@ class mdRoutingOpStepController extends mdRoutingController {
         return doLogout;
     }
 
-    gapInAlternateGroupExists(currentPos, limit, currentOpStep, previousOpStep, nextOpStep) {
+    gapInAlternateGroupExists(currentPos, limit) {
         return (currentPos > 0 && currentPos + 1 < limit
-            && currentOpStep.alternateGrp !== nextOpStep.alternateGrp
-            && previousOpStep.alternateGrp === nextOpStep.alternateGrp);
+            && this.opStepListGridData[currentPos + 1].alternateGrp && this.opStepListGridData[currentPos - 1].alternateGrp
+            && this.opStepListGridData[currentPos].alternateGrp !== this.opStepListGridData[currentPos + 1].alternateGrp
+            && this.opStepListGridData[currentPos - 1].alternateGrp === this.opStepListGridData[currentPos + 1].alternateGrp);
     }
 
     existAlternateGroupWithoutSeq(currentPos, limit) {
         if ((currentPos - 1) >= 0 &&
             (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
             for (let index = currentPos - 2 ; index >= 0; index--) {
-                if (this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
+                if (this.opStepListGridData[index].alternateGrp
+                    && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
                 }
             }
@@ -1121,7 +1139,8 @@ class mdRoutingOpStepController extends mdRoutingController {
         if ((currentPos + 1) < limit &&
             (this.opStepListGridData[currentPos + 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
             for (let index = currentPos + 2 ; index < limit; index++) {
-                if (this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
+                if (this.opStepListGridData[index].alternateGrp
+                    && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
                 }
             }
@@ -1139,8 +1158,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             .findIndex(row => row.stepOrder === data.stepOrder
                                         && row.stepOrderSub === data.stepOrderSub && row.businessUnit === data.businessUnit);
 
-        if (this.gapInAlternateGroupExists(currentPos, this.opStepListGridData.length,
-            this.opStepListGridData[currentPos], this.opStepListGridData[currentPos - 1], this.opStepListGridData[currentPos + 1])) {
+        if (this.gapInAlternateGroupExists(currentPos, this.opStepListGridData.length)) {
             isValid = false;
             this.messageDialogBoxService.show(this.getVariMessage(errorMessage).replace("%1%", data.alternateGrp),
                 this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
