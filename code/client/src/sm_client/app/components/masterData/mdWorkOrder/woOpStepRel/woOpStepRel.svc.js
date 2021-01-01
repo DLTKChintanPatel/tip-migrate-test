@@ -1,4 +1,4 @@
-// LINT_TAG 75D92575F64795780363AC704A0E51D0DBFCF09DC2D19728B9A7DAF3699C307F
+// LINT_TAG 1C08215439D3754349DF45CAFF8CEF89381B6BC0119C0028B880EFC11C3F03DD
 'use strict';
 
 class woOpStepRelService {
@@ -272,6 +272,13 @@ class woOpStepRelService {
                 "caption":      lang.DATE_REVISED,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'alternateGrp',
+                "caption":      lang.ALTERNATE_GROUP,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

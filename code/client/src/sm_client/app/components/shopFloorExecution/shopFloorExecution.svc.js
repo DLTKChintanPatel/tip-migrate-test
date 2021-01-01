@@ -1,4 +1,4 @@
-// LINT_TAG 2DC45172B755D6FB997C38D8FC2A959BE71FED872344C17C684ED3183DFF5F81
+// LINT_TAG D42B7ED29617B7DDA07E4F6F5EC6B0DE9FAB42AD64E2FEA6B4EE332A2E17B042
 'use strict';
 import $log from 'hlog';
 
@@ -299,6 +299,11 @@ class ShopFloorExecutionService {
                 "dataField": 'reqSfeWitness',
                 "width":     140,
                 "caption":   lang.SFE_OP_WITNESS_REQUIRED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alternateGrp',
+                "caption":   lang.ALTERNATE_GROUP
             }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG 13D12A497A363D25B26D18C47ECB1E2C046A32D61E7FE25F9C173C245DFF6E8F
+// LINT_TAG D1E57F7FD0DDB62235B619331BC316DD33705972E73630F6CB7E01F8FC784452
 'use strict';
 
 class MdManufacturingPlanRoutingOpStepService {
@@ -142,7 +142,7 @@ class MdManufacturingPlanRoutingOpStepService {
         {
             "alignment": 'center',
             "dataField": 'altOperation',
-            "caption":   lang.ALTERNATE_OPERATION
+            "caption":   lang.ALTERNATE_OPERATION,
         },
         {
             "alignment": 'center',
@@ -201,6 +201,12 @@ class MdManufacturingPlanRoutingOpStepService {
             "alignment": 'center',
             "dataField": 'routingSequenceId',
             "caption":   lang.ROUTE_SEQ_ID
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'alternateGrp',
+            "caption":   lang.ALTERNATE_GROUP,
+            "dataType":  'number'
         },
         ];
         return columns;
