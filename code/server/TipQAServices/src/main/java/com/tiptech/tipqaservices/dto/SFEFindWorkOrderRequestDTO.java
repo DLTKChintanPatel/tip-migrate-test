@@ -1,4 +1,4 @@
-// LINT_TAG 3A6C74B038A96C73118DAE5A214155DC8C808C2606416842BE7F6146BFEE3263
+// LINT_TAG A8167215748467CB8F61433A9B647598A169C234C9858F7ED5D03D7AF16CC5A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ public class SFEFindWorkOrderRequestDTO {
     private String alternate;
     private boolean checkAlternate; // if true then will check alternate; if null then check for null alternate
     private String lotCode;
+    private List<String> excludingWorkOrders;
 
     public SFEFindWorkOrderRequestDTO () {
     }
@@ -279,4 +280,13 @@ public class SFEFindWorkOrderRequestDTO {
     public void setLotCode(String lotCode) {
         this.lotCode = lotCode;
     }
+
+    public List<String> getExcludingWorkOrders() {
+        return excludingWorkOrders;
+    }
+
+    public void setExcludingWorkOrders(List<String> excludingWorkOrders) {
+        this.excludingWorkOrders = excludingWorkOrders;
+    }
+
 }

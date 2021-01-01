@@ -1,4 +1,4 @@
-// LINT_TAG 550BCA7E0F1442044BE73C196F948A793CFC13FA0B950946FA23800889468A
+// LINT_TAG B655BB3C0D120A5BF0BDF103DC3619B805B25D5D3AC257F5D82BB8A5A1545D6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2629,6 +2629,19 @@ public class ShopFloorService {
         if(req.isExcludeWorkOrderOpSteps()) {
             joins.add(" LEFT JOIN G_WORK_ORDER_OPERATION_STEPS GWOOS ON G_WORK_ORDERS.WORK_ORDER = GWOOS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = GWOOS.BUSINESS_UNIT ");
             criteria.add(" GWOOS.WORK_ORDER IS NULL ");
+        }
+
+        if (req.getExcludingWorkOrders() != null && !req.getExcludingWorkOrders().isEmpty()) {
+            String concatenatedWorkOrders = req.getExcludingWorkOrders()
+                    .stream()
+                    .map(excludingWorkOrder -> "'" + excludingWorkOrder + "'")
+                    .collect(Collectors.joining(","));
+            StringBuilder sb = new StringBuilder(128);
+            sb.append("G_WORK_ORDERS.WORK_ORDER NOT IN (");
+            sb.append(concatenatedWorkOrders);
+            sb.append(")");
+
+            criteria.add(sb.toString());
         }
 
         List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates, maxCnt );

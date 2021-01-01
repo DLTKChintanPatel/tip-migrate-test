@@ -1,4 +1,4 @@
-// LINT_TAG A861A1E5C4F371F6CF248642182EEEF6BD2FF791F352FC62E28FB00B34BA7A5A
+// LINT_TAG A2DE73C9A414A35795BE8679E301ED08751132A810757B1C5AD9F1711B83DD09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1224,7 +1224,11 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.PART_FAMILY,  \n" );
         sb.append( "G_PROJECT.PRIORITY_RATING, \n" );
         sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP, \n" );
-        sb.append( " G_WORK_ORDERS.LOT_CODE ");
+        sb.append( " G_WORK_ORDERS.LOT_CODE, ");
+        sb.append( " G_WORK_ORDERS.PROJECT_ID, ");
+        sb.append( " G_WORK_ORDERS.TASK_ID, ");
+        sb.append( " G_WORK_ORDERS.PLANNING_GROUP, ");
+        sb.append( " G_WORK_ORDERS.HOST_ORGANIZATION ");
         sb.append( "FROM G_WORK_ORDERS \n" );
         for ( String join : joins ) {
             sb.append( join );
@@ -1318,6 +1322,14 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPriorityRating( (String) item[37] );
             dto.setAttachmentGrp(( (BigDecimal) item[38] ).longValue() );
             dto.setLotCode((String) item[39]);
+            if(item[40] != null) {
+                dto.setProjectId(( (BigDecimal) item[40] ).longValue() );
+            }
+            if(item[41] != null) {
+                dto.setTaskId(( (BigDecimal) item[41] ).longValue() );
+            }
+            dto.setPlanningGroup((String) item[42]);
+            dto.setHostOrganization((String) item[43]);
             response.add( dto );
         }
 
