@@ -1,4 +1,4 @@
-// LINT_TAG 43F01BCD8CDDD41D2706F1C5068C16A535F837F4889FB2948CCE291E685525AC
+// LINT_TAG C16C032980B902F356B852B907539BE1B4AB792F7004B28B0F2AEAB4408BA2BB
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -460,7 +460,13 @@ public class OperationCodeService {
             }
         }
     }
-    
+
+    /**
+     * Clone operation code when steps are copied from one route to another
+     * @param req contains the info such as operation, mfg plan, routes to clone the operation for one route to another
+     * @return Returns the cloned operation when original operation is not common, returns null otherwise
+     * @throws Exception
+     */
     public GOperation cloneOperationCode(CloneOperationCodeRequestDTO req) throws Exception {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         
