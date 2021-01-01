@@ -1,4 +1,4 @@
-// LINT_TAG 894EA2430838B0839C601169FA9565F6D4B30CA8937BD3FDEE991EEC928BDF88
+// LINT_TAG 6517AC4B660D443807F4BA31A5064A2610305595A78FB0C51D8E2AF97572CCA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -350,6 +350,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
         this.$onInit = () => {
             this.disableTraceabilityModalDragging();
+        };
+        this.WORK_ORDER_FIND_FORM_CONTEXT = {
+            "TRACEABILITY_MULTIPLE_WORK_ORDER": "TRACEABILITY_MULTIPLE_WORK_ORDER"
         };
     }
 
@@ -907,11 +910,15 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    selectWorkOrderFind(selectedRow) {
+    selectWorkOrderFind(selectedRows, context) {
         $log.info("selectWorkOrderFind");
-        if (selectedRow) {
-            this.QEValue = selectedRow.workOrder;
-            this.addQEMRUEntry(this.QEValue);
+        if (selectedRows) {
+            if (context == this.WORK_ORDER_FIND_FORM_CONTEXT.TRACEABILITY_MULTIPLE_WORK_ORDER) {
+                this.handleTraceabilityMultipleWorkOrders(selectedRows);
+            } else {
+                this.QEValue = selectedRows.workOrder; // if not multi-select then selectedRows is a work order object; not an array
+                this.addQEMRUEntry(this.QEValue);
+            }
         }
         angular.element('#WorkOrderFind').modal('hide');
     }
@@ -7507,26 +7514,32 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     this.openingRecordTraceabilityModal = false;
                 }
-                this.updateTotalIssuedQuantities();
-                setTimeout(() => {
-                    self.filterChange(self);
-                    self.tcGridLoaded = true;
-                    this.sortTraceableGrid();
-                    let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
-                    dataGrid.repaint();
-
-                    if (this.oldSelectedLower) {
-                        let visibleLowerList = dataGrid.getVisibleRows().map(row => row.data);
-                        let index = visibleLowerList.findIndex(row => row.snLowerLevelPk == this.oldSelectedLower.snLowerLevelPk);
-                        if (index != -1) {
-                            dataGrid.selectRowsByIndexes(index);
-                        }
-                    }
-                }, 300);
+                this.loadOpenTraceableConfigurationsForWorkOrders(this.tcMultipleWorkOrders)
+                    .then(() => this.handleUpdatedTcLowerLevelList());
                 return deferred.resolve([]);
             }
         });
         return deferred.promise;
+    }
+
+    handleUpdatedTcLowerLevelList() {
+        let self = this;
+        this.updateTotalIssuedQuantities();
+        setTimeout(() => {
+            self.filterChange(self);
+            self.tcGridLoaded = true;
+            this.sortTraceableGrid();
+            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+            dataGrid.repaint();
+
+            if (this.oldSelectedLower) {
+                let visibleLowerList = dataGrid.getVisibleRows().map(row => row.data);
+                let index = visibleLowerList.findIndex(row => row.snLowerLevelPk == this.oldSelectedLower.snLowerLevelPk);
+                if (index != -1) {
+                    dataGrid.selectRowsByIndexes(index);
+                }
+            }
+        }, 300);
     }
 
     getLowerLevelGridConfig(userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked) {
@@ -7980,11 +7993,11 @@ class ShopFloorExecutionController extends ComponentController {
         if (upperLevels.length > 0) {
             this.tcDetailService.updateTcLowerLevel(upperLevels[0]).then(data => {
                 if (data.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        upperLevels.splice(0, 1);
-                        this.actuallyUpdateRows(upperLevels);
-                    }
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    upperLevels.splice(0, 1);
+                    this.actuallyUpdateRows(upperLevels);
+                }
             });
         } else {
             this.getTcLowerLevelListForMassDataEntry();
@@ -10112,16 +10125,18 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getLowerLevelTransactMaterialGridData(filter = { "lotNumber": null, "serialnum": null }) {
+        let upperRecordWorkOrder = this.currentLowerRecord ? this.getWorkOrderDataForLowerRecord(this.currentLowerRecord) : this.domain.selectedWorkOrderData;
+        // TODO: 2646 has question: which work order should be used when select multiple work order
         let params = {
             "partNumber":             this.currentLowerRecord ? this.currentLowerRecord.llPartNumber : '',
-            "projectId":              this.domain.selectedWorkOrderData.projectId,
-            "taskId":                 this.domain.selectedWorkOrderData.taskId,
-            "planningGroup":          this.domain.selectedWorkOrderData.planningGroup,
-            "warehouse":              this.domain.selectedWorkOrderData.warehouse,
+            "projectId":              upperRecordWorkOrder.projectId,
+            "taskId":                 upperRecordWorkOrder.taskId,
+            "planningGroup":          upperRecordWorkOrder.planningGroup,
+            "warehouse":              upperRecordWorkOrder.warehouse,
             "businessUnit":           this.userData.businessUnit,
             "llComponentBomConfigId": this.currentLowerRecord ? this.currentLowerRecord.llComponentBomConfigId : null,
-            "hostOrganization":       this.domain.selectedWorkOrderData.hostOrganization,
-            "workOrder":              this.domain.selectedWorkOrderData.workOrder
+            "hostOrganization":       upperRecordWorkOrder.hostOrganization,
+            "workOrder":              this.currentLowerRecord ? this.currentLowerRecord.ulWorkOrder : upperRecordWorkOrder.workOrder
         };
         return this.shopFloorExecutionService.getLowerLevelTransactMaterialGridData(params).then(result => {
             if (result.message) {
@@ -10264,8 +10279,8 @@ class ShopFloorExecutionController extends ComponentController {
         selectedRows.forEach(row => {
             this.workingQty += row.ulQuantity;
         });
-        this.totalQtyRequired = this.llQuantity * this.domain.selectedWorkOrderData.orderQty;
-        this.transactMaterialModalTransactionQuantity = this.llQuantity * this.workingQty;
+        this.totalQtyRequired = this.llQuantity * this.domain.selectedWorkOrderData.orderQty; // TODO: 2646 has question. What if select lower record from multiple work order, which one should be used.
+        this.transactMaterialModalTransactionQuantity = this.llQuantity * this.workingQty; // TODO: 2646 has question. What if select lower record from multiple work order, which one should be used.
         angular.element("#transactMaterialModal").modal("show");
     }
 
@@ -10296,7 +10311,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     validateWorkingQty () {
         if (this.workingQty && this.workingQty > 0) {
-            if (this.workingQty > this.domain.selectedWorkOrderData.orderQty) {
+            if (this.workingQty > this.domain.selectedWorkOrderData.orderQty) { // TODO: 2646 which work order should be used
                 this.domain.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#workingQty').focus();
                 });
@@ -10409,15 +10424,24 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
+    getWorkOrderDataForLowerRecord(lowerRecord) {
+        let lowerRecordWorkOrder = this.tcWorkOrderMap.get(lowerRecord.ulWorkOrder);
+        if (!lowerRecordWorkOrder && lowerRecord.ulWorkOrder == this.domain.selectedWorkOrderData.workOrder) {
+            lowerRecordWorkOrder = this.domain.selectedWorkOrderData;
+        }
+        return lowerRecordWorkOrder;
+    }
+
     updateTransaction (lowerRecord, insertPickList = true) {
+        let lowerRecordWorkOrder = this.getWorkOrderDataForLowerRecord(lowerRecord);
         if (!this.currentSelectedTransactionModalRecord || this.suppressMatAllocToHost) {
             let pramasForWorkOrder = {
                 "businessUnit":                  this.userData.businessUnit,
                 "sendEmailNotification":         this.sendTransactionEmailNotification,
-                "upperLevelWorkOrderPartNumber": this.domain.selectedWorkOrderData.partNumber,
+                "upperLevelWorkOrderPartNumber": lowerRecordWorkOrder.partNumber,
                 "totalRequiredQuantity":         lowerRecord.totalRequiredQuantity,
                 "issuedQuantity":                lowerRecord.issuedQuantity,
-                "workOrder":                     this.domain.selectedWorkOrderData.workOrder,
+                "workOrder":                     lowerRecordWorkOrder.workOrder,
                 "lowerLevelPartNumber":          lowerRecord.llPartNumber,
                 "lotCode":                       lowerRecord.lotCode,
                 "partNumber":                    this.lowerItemMaster.partNumber,
@@ -10427,8 +10451,8 @@ class ShopFloorExecutionController extends ComponentController {
             if (insertPickList) {
                 pramasForWorkOrder.issuedQuantity = this.transactMaterialPartQuantity ;
                 pramasForWorkOrder.llComponentBomConfigId = lowerRecord ? lowerRecord.llComponentBomConfigId : null;
-                pramasForWorkOrder.projectId = this.domain.selectedWorkOrderData.projectId;
-                pramasForWorkOrder.taskId = this.domain.selectedWorkOrderData.taskId;
+                pramasForWorkOrder.projectId = lowerRecordWorkOrder.projectId;
+                pramasForWorkOrder.taskId = lowerRecordWorkOrder.taskId;
                 this.shopFloorExecutionService.createOrUpdateGWorkOrdersPickListRecord(pramasForWorkOrder).then(data => {
                     console.log("update WORK ORDERS PICK LIST RESPONSE " + data);
                 });
@@ -10442,10 +10466,10 @@ class ShopFloorExecutionController extends ComponentController {
                 "businessUnit":                  this.userData.businessUnit,
                 // "transactionRecord":             transactionRecord,
                 "sendEmailNotification":         this.sendTransactionEmailNotification,
-                "upperLevelWorkOrderPartNumber": this.domain.selectedWorkOrderData.partNumber,
+                "upperLevelWorkOrderPartNumber": lowerRecordWorkOrder.partNumber,
                 "totalRequiredQuantity":         lowerRecord.totalRequiredQuantity,
                 "issuedQuantity":                lowerRecord.issuedQuantity,
-                "workOrder":                     this.domain.selectedWorkOrderData.workOrder,
+                "workOrder":                     lowerRecordWorkOrder.workOrder,
                 "project":                       transactionRecord.project,
                 "lowerLevelPartNumber":          lowerRecord.llPartNumber
             };
@@ -10472,8 +10496,8 @@ class ShopFloorExecutionController extends ComponentController {
             if (insertPickList) {
                 pramasForWorkOrder.issuedQuantity = this.transactMaterialPartQuantity ;
                 pramasForWorkOrder.llComponentBomConfigId = lowerRecord ? lowerRecord.llComponentBomConfigId : null;
-                pramasForWorkOrder.projectId = this.domain.selectedWorkOrderData.projectId;
-                pramasForWorkOrder.taskId = this.domain.selectedWorkOrderData.taskId;
+                pramasForWorkOrder.projectId = lowerRecordWorkOrder.projectId;
+                pramasForWorkOrder.taskId = lowerRecordWorkOrder.taskId;
                 this.shopFloorExecutionService.createOrUpdateGWorkOrdersPickListRecord(pramasForWorkOrder).then(data => {
                     console.log("update WORK ORDERS PICK LIST RESPONSE " + data);
                 });
@@ -10482,11 +10506,12 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     createTransactOutBoundRecord (lowerRecord) {
+        let lowerRecordWorkOrder = this.getWorkOrderDataForLowerRecord(lowerRecord);
         let transactionMaterialList = [];
         transactionMaterialList.push(this.currentSelectedTransactionModalRecord);
         let params = {
             "businessUnit":            this.userData.businessUnit,
-            "workOrder":               this.domain.selectedWorkOrderData.workOrder,
+            "workOrder":               lowerRecordWorkOrder.workOrder,
             "stepOrder":               lowerRecord.stepOrder,
             "transactionTypeId":       this.currentLowerLevelTransactionType.hostTransactionTypeId,
             "transactionQuantity":     this.transactMaterialPartQuantity,
@@ -12245,6 +12270,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcLowerLevelGridContainer = 'tcLowerLevelShopDataGridContainer';
         this.tcLowerLevelConfigGenericName = 'tcLowerLevelShopData';
         this.openingRecordTraceabilityModal = true;
+        this.tcMultipleWorkOrders = [];
+        this.tcWorkOrderMap = new Map();
+        this.tcWorkOrderMap.set(this.domain.selectedWorkOrderData.workOrder, this.domain.selectedWorkOrderData);
         this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
         this.getLowerLevelTransactionTypeList();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
@@ -12282,6 +12310,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.tcOldLowerLevelList = [];
             this.tcModifiedLowerLevelList = [];
             this.tiOnly = false;
+            this.tcMultipleWorkOrders = [];
+            this.tcWorkOrderMap = new Map();
             this.traceableItemSelected = null;
             this.showTcmItemsOnly = false;
             this.showOpenQuantityOnly = false;
@@ -14805,7 +14835,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     sortTraceableGrid() {
-        this.tcLowerLevelList = lodash.sortBy(this.tcLowerLevelList, [ "llUlsn", "llPartNumber", "snLowerLevelPk" ]);
+        this.tcLowerLevelList = lodash.sortBy(this.tcLowerLevelList, [ "ulWorkOrder", "llUlsn", "llPartNumber", "snLowerLevelPk" ]);
     }
 
     inventoryItemNumberBarcodEvent(keyEvent) {
@@ -15560,6 +15590,66 @@ class ShopFloorExecutionController extends ComponentController {
         lowerLevel.qaConfirmed = 'F';
         lowerLevel.whoQaConfirmed = null;
         lowerLevel.dateQaConfirmed = null;
+    }
+
+    traceabilityMultipleWorkOrderClicked() {
+        const currentWorkOrder = lodash.get(this, "domain.selectedWorkOrderData.workOrder", null);
+        const workOrderFindFormParams = {
+            "partNumber":           lodash.get(this, "domain.selectedWorkOrderData.partNumber", null),
+            "disablePartNumber":    true,
+            "partRevision":         lodash.get(this, "domain.selectedWorkOrderData.partRevision", null),
+            "disablePartRevision":  true,
+            "alternate":            lodash.get(this, "domain.selectedWorkOrderData.alternate", null),
+            "disableAlternate":     true,
+            "checkAlternate":       true,
+            "excludingWorkOrders":  currentWorkOrder ? [ currentWorkOrder ] : [],
+            "excludeClsWorkOrders": true,
+        };
+        openWorkOrderFindForm(this, this.WORK_ORDER_FIND_FORM_CONTEXT.TRACEABILITY_MULTIPLE_WORK_ORDER, null, null, true, workOrderFindFormParams);
+    }
+
+    async handleTraceabilityMultipleWorkOrders(workOrders) {
+        if (!workOrders) {
+            workOrders = [];
+        }
+        workOrders.forEach(workOrder => {
+            if (!this.tcWorkOrderMap.has(workOrder.workOrder)) {
+                this.tcWorkOrderMap.set(workOrder.workOrder, workOrder);
+                this.tcMultipleWorkOrders.push(workOrder);
+            }
+        });
+        let oneOrMoreWorkOrderHasOpenTc = await this.loadOpenTraceableConfigurationsForWorkOrders(workOrders);
+        if (!oneOrMoreWorkOrderHasOpenTc) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage("NO_MATCHING_OPEN_TRACEABLE_CONFIGURATION_RECORD_FOUND"));
+        } else {
+            this.handleUpdatedTcLowerLevelList();
+        }
+    }
+
+    /**
+     *
+     * @param workOrders array of work order object (must have the following properties: workOrder, orderQty)
+     * @returns false if none of the work orders has any active open traceable configurations
+     * Otherwise will return true
+     */
+    async loadOpenTraceableConfigurationsForWorkOrders(workOrders) {
+        let oneOrMoreWorkOrderHasOpenTc = false;
+        for (let workOrder of workOrders) {
+            let params = {
+                "workOrder":                      workOrder.workOrder,
+                "businessUnit":                   this.userData.businessUnit,
+                "excludeCompletedConfigurations": true
+            };
+            const data = await this.tcDetailService.filterTraceableConfiguration(params);
+            if (!data.message && data.itemList) {
+                const hasTc = data.itemList.filter(item => item && item.lowerConfigurationList && item.lowerConfigurationList.length).length;
+                if (hasTc) {
+                    this.tcDetailService.updateTcDetailData(data.itemList, this, workOrder, true);
+                    oneOrMoreWorkOrderHasOpenTc = true;
+                }
+            }
+        }
+        return oneOrMoreWorkOrderHasOpenTc;
     }
 }
 

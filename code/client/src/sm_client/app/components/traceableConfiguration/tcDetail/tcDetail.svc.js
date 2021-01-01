@@ -1,4 +1,4 @@
-// LINT_TAG AE8FC6F86C4EB417734DE194D4EABB7D2657BCC43A8885AD179BC04CDA885237
+// LINT_TAG CEB1A94C99E0074CE5D73476E265575DB7256707249DCA95AF0E2F80DC7DBCF
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1637,10 +1637,16 @@ class tcDetailService {
         return columns;
     }
 
-    updateTcDetailData ( resultList, thisScope ) {
-        while ( thisScope.tcLowerLevelList.length > 0 ) {
-            thisScope.tcLowerLevelList.pop();
+    updateTcDetailData ( resultList, thisScope, associatedWorkOrder, doNotClearTcLowerLevelList ) {
+        if (!associatedWorkOrder) {
+            associatedWorkOrder = thisScope.domain.selectedWorkOrderData;
         }
+        if (!doNotClearTcLowerLevelList) {
+            while ( thisScope.tcLowerLevelList.length > 0 ) {
+                thisScope.tcLowerLevelList.pop();
+            }
+        }
+        let tcLowerLevelListForResultList = [];
         for ( let item of resultList ) {
             if ( item.snUpperLevel.rstatus !== 'A' ) {
                 console.log( `HAS NON A R STATUS: ${JSON.stringify( item.snUpperLevel )}` );
@@ -1653,33 +1659,35 @@ class tcDetailService {
                     "partDescription":       item.snUpperLevel.partDescription,
                     "ulQuantity":            item.snUpperLevel.ulQuantity,
                     "isConfigComplete":      item.snUpperLevel.isConfigComplete,
-                    "ulInventoryItemNumber": item.snUpperLevel.inventoryItemNumber
+                    "ulInventoryItemNumber": item.snUpperLevel.inventoryItemNumber,
+                    "ulWorkOrder":           item.snUpperLevel.workOrder
                 };
                 for ( let key in snLowerLevel ) {
                     entry[key] = snLowerLevel[key];
                 }
-                thisScope.tcLowerLevelList.push( entry );
+                tcLowerLevelListForResultList.push( entry );
                 if (!thisScope.isOperationalizedBom && snLowerLevel.stepOrder && snLowerLevel.stepOrder != 0) {
                     thisScope.isOperationalizedBom = true;
                 }
             }
         }
         this.nextId = 0;
-        thisScope.tcLowerLevelList.forEach( function ( element ) {
+        tcLowerLevelListForResultList.forEach( function ( element ) {
             element.id = this.nextId++;
-            if (!element.llSerialNumber && thisScope.domain.selectedWorkOrderData && thisScope.domain.selectedWorkOrderData.orderQty > 0 && element.llQtyType === 'I') {
-                element.totalRequiredQuantity = thisScope.domain.selectedWorkOrderData.orderQty * element.llQuantity;
-            } else if (thisScope.domain.selectedWorkOrderData && thisScope.domain.selectedWorkOrderData.orderQty > 0 && element.llQtyType === 'I') {
-                element.totalRequiredQuantity = thisScope.domain.selectedWorkOrderData.orderQty;
+            if (!element.llSerialNumber && associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'I') {
+                element.totalRequiredQuantity = associatedWorkOrder.orderQty * element.llQuantity;
+            } else if (associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'I') {
+                element.totalRequiredQuantity = associatedWorkOrder.orderQty;
             } else {
                 element.totalRequiredQuantity = element.llQuantity;
             }
         }, this );
-        for ( let row of thisScope.tcLowerLevelList ) {
+        for ( let row of tcLowerLevelListForResultList ) {
             if ( row.isConfigComplete !== 'T' ) {
                 thisScope.tcModifiedLowerLevelList.push( this.convertRow( row, false, false, false ) );
             }
         }
+        thisScope.tcLowerLevelList.push(...tcLowerLevelListForResultList);
         thisScope.mapSource = new DevExpress.data.DataSource( {
             "store":    thisScope.tcLowerLevelList,
             "paginate": false
@@ -1777,7 +1785,8 @@ class tcDetailService {
             'issuedQuantity',
             'cureStepOrder',
             'cureSubStepOrder',
-            'llSupplyType'
+            'llSupplyType',
+            'ulWorkOrder'
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;
