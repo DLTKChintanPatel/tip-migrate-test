@@ -1,4 +1,4 @@
-// LINT_TAG 833E63DD5D65217A0CE6053FCFF240CD8F1E28848AEDDAAB9C9310D7D1E3B3F7
+// LINT_TAG 95E6A9973F0ECFB22F65B23CDA783A9F2F7C5069289F93ACEF9B057A4DCCC99F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,6 +87,8 @@ public class WorkOrderOperationsResponseDTO {
     private String allowGroupOpCompletion;
     private BigDecimal availableQuantity;
     private boolean associatedToGroup;
+    private String commonOperation;
+    private String cloneAssociatedSpecInst;
 
     public WorkOrderOperationsResponseDTO () {
 
@@ -658,4 +660,19 @@ public class WorkOrderOperationsResponseDTO {
         this.associatedToGroup = associatedToGroup;
     }
 
+    public String getCommonOperation() {
+        return commonOperation;
+    }
+
+    public void setCommonOperation(String commonOperation) {
+        this.commonOperation = commonOperation;
+    }
+
+    public String getCloneAssociatedSpecInst() {
+        return cloneAssociatedSpecInst;
+    }
+
+    public void setCloneAssociatedSpecInst(String cloneAssociatedSpecInst) {
+        this.cloneAssociatedSpecInst = cloneAssociatedSpecInst;
+    }
 }

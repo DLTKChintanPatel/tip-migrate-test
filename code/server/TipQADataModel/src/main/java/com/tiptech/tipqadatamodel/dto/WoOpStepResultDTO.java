@@ -1,4 +1,4 @@
-// LINT_TAG 1559440F4FD5E368D45042A741A2EDD2793BB5DE7F245951988F62BEECC58AF4
+// LINT_TAG F68EC8CBFDCD4E29024BF54E1C42C21090BEDDB1EE95A7AD0C75E1B15D8C63CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,6 +73,8 @@ public class WoOpStepResultDTO {
     //GOperationHist
     private String operationDesc;
     private String preventIfPriorIncomplete;
+    private String commonOperation;
+    private String cloneAssociatedSpecInst;
 
 
     public WoOpStepResultDTO () {
@@ -495,6 +497,22 @@ public class WoOpStepResultDTO {
 
     public void setChangeEventNum(long changeEventNum) {
         this.changeEventNum = changeEventNum;
+    }
+
+    public String getCommonOperation() {
+        return commonOperation;
+    }
+
+    public void setCommonOperation(String commonOperation) {
+        this.commonOperation = commonOperation;
+    }
+
+    public String getCloneAssociatedSpecInst() {
+        return cloneAssociatedSpecInst;
+    }
+
+    public void setCloneAssociatedSpecInst(String cloneAssociatedSpecInst) {
+        this.cloneAssociatedSpecInst = cloneAssociatedSpecInst;
     }
 
     @Override

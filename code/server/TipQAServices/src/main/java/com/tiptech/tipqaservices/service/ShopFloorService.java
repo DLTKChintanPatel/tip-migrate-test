@@ -1,4 +1,4 @@
-// LINT_TAG 550BCA7E0F1442044BE73C196F948A793CFC13FA0B950946FA23800889468A
+// LINT_TAG EBB0DF513FB23C95F8676B1FCF6E2DEFC0241FCBA19862BD37D18EFCE06FC579
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1149,7 +1149,11 @@ public class ShopFloorService {
                 }
             }
         }
-        if (!instructions.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())) {
+
+        GOperation operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
+
+        if (!instructions.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())
+                && !includeSpecInstWithPlanZeroForCommonOperation(operationCode)) {
             final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(req.getPlanNumber(), req.getPlanRevision(), buList);
             instructions = instructions.stream()                
                 .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
@@ -3820,7 +3824,10 @@ public class ShopFloorService {
            }
        }
 
-        if (!instructionList.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())) {
+        GOperation operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), businessUnitList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
+
+        if (!instructionList.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())
+                && !includeSpecInstWithPlanZeroForCommonOperation(operationCode)) {
             final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
             instructionList = instructionList.stream()
                     .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent())
@@ -5411,4 +5418,7 @@ public class ShopFloorService {
         return response;
     }
 
+    public boolean includeSpecInstWithPlanZeroForCommonOperation(GOperation operationCode) {
+        return !isNull(operationCode) && "T".equals(operationCode.getCommonOperation()) && "F".equals(operationCode.getCloneAssociatedSpecInst());
+    }
 }
