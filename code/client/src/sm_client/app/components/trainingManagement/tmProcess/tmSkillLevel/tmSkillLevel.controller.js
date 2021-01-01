@@ -600,6 +600,16 @@ class TmSkillLevelController extends ComponentController {
             }
         });
     }
+
+    isTheAppChangingState() {
+        let appChangingState = false;
+        let goingToState = super.getGoingToState();
+        if ((!goingToState.includes("app.trainingmanagement.tmskilllevel.tmskillleveltraining"))
+            && (!goingToState.includes("app.trainingmanagement.tmskilllevel.tmskillleveldetail"))) {
+            appChangingState = true;
+        }
+        return appChangingState;
+    }
 }
 
 export default TmSkillLevelController;

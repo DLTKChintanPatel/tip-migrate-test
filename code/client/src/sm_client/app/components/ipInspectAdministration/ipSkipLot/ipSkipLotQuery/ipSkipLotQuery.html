@@ -6,7 +6,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.partNumber" ng-change="vm.clearPartGroup()"  ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number')" name="none" autocomplete="off">
+                        <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.partNumber" ng-change="vm.clearPartGroup()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number')" />
                         <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -15,14 +15,14 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                        <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.operationCode" ng-change="vm.clearPartGroup()" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code')" name="none" autocomplete="off">
+                        <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.operationCode" ng-change="vm.clearPartGroup()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code')" />
                         <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
-                        <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.partRevision" ng-change="vm.clearPartGroup()" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision')" name="none" autocomplete="off">
+                        <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.partRevision" ng-change="vm.clearPartGroup()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision')" />
                     </div>
                 </div>
                 <br>
@@ -36,7 +36,7 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}">{{vm.vari[0].PART_GROUP}}</label>
-                        <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.partGroup" ng-change="vm.partGroupChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group')" name="none" autocomplete="off">
+                        <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.partGroup" ng-change="vm.partGroupChanged()"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group')" />
                         <span ng-click="vm.openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -63,25 +63,25 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOTS_SKIPPED}}">{{vm.vari[0].LOTS_SKIPPED}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.domain.queryData.currentSkipped" ng-focus="vm.helpModalListener(vm.vari[0].LOT_SKIPPED, 'Lot_Skipped')" name="none" autocomplete="off">
+                                <input type="number" class="form-control uppercase" ng-model="vm.domain.queryData.currentSkipped" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOT_SKIPPED, 'Lot_Skipped')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUALIFICATION_LOTS}}">{{vm.vari[0].QUALIFICATION_LOTS}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.domain.queryData.qualLotsCompl" ng-focus="vm.helpModalListener(vm.vari[0].QUALIFICATION_LOTS, 'Qualification_Lots')" name="none" autocomplete="off">
+                                <input type="number" class="form-control uppercase" ng-model="vm.domain.queryData.qualLotsCompl" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].QUALIFICATION_LOTS, 'Qualification_Lots')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_LAST_SKIPPED}}">{{vm.vari[0].DATE_LAST_SKIPPED}}</label>
-                                <input type="date" class="form-control" ng-model="vm.domain.queryData.lastSkipDate" ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_LOT_SKIPPED, 'Date_Last_Lot_Skipped')"> 
+                                <input type="date" class="form-control" ng-model="vm.domain.queryData.lastSkipDate" ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_SKIPPED, 'Date_Last_Lot_Skipped')" /> 
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_LAST_INSPECTED}}">{{vm.vari[0].DATE_LAST_INSPECTED}}</label>
-                                <input type="date" class="form-control" ng-model="vm.domain.queryData.lastInspection" ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_INSPECTION, 'Date_Last_Inspection')">
+                                <input type="date" class="form-control" ng-model="vm.domain.queryData.lastInspection" ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_INSPECTED, 'Date_Last_Inspection')" />
                             </div>
                         </div>
                     </fieldset>
@@ -92,19 +92,19 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NUMBER_OF_LOTS_TO_SKIP}}">{{vm.vari[0].NUMBER_OF_LOTS_TO_SKIP}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.domain.queryData.lotsSkipped" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_OF_LOTS_TO_SKIP, 'Number_Of_Lots_To_Skip')">
+                                <input type="number" class="form-control uppercase" ng-model="vm.domain.queryData.lotsSkipped" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_OF_LOTS_TO_SKIP, 'Number_Of_Lots_To_Skip')" /> 
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.domain.queryData.qualLotsReq" ng-focus="vm.helpModalListener(vm.vari[0].QUALIFYING_LOTS_RQSTD, 'Qualifying_Lots_Rqstd')" name="none" autocomplete="off">
+                                <input type="number" class="form-control uppercase" ng-model="vm.domain.queryData.qualLotsReq" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}">{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.domain.queryData.overrideDays" ng-focus="vm.helpModalListener(vm.vari[0].OVERRIDE_NUM_DAYS, 'Override_Num_Days')" name="none" autocomplete="off">
+                                <input type="number" class="form-control uppercase" ng-model="vm.domain.queryData.overrideDays" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days')" />
                             </div>
                         </div>
                     </fieldset>

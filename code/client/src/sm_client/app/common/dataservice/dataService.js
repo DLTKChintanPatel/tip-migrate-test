@@ -1,5 +1,5 @@
 
-// LINT_TAG 2A25A89AE044AB1C4BCB01748B41A97E10122278BBC1A45CB375566E7B9BD546
+// LINT_TAG F224F56A8AE3DDB2745240FF7E01594B1A246B1E5C89F0E142B0DA73F7426C27
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4532,6 +4532,10 @@ class DataService {
 
     getTraceableConfig(params) {
         return this.doPut('tc/get', params);
+    }
+
+    getTraceableDrillDownData(params) {
+        return this.doPut('tc/getTcDrillDownData', params);
     }
 
     filterTraceableConfiguration(params) {

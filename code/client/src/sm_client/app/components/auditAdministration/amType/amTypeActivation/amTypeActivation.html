@@ -285,7 +285,7 @@
                 <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                 <input type="text" class="form-control"
                     ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltAssigned" ng-change="vm.dataModified()"
-                    ng-disabled="vm.isScreenReadOnly" />
+                    ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
                 <span ng-click="vm.openNotificationTemplateFindForm('notiTempltAssigned')"
                     ng-hide="vm.isScreenReadOnly"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
