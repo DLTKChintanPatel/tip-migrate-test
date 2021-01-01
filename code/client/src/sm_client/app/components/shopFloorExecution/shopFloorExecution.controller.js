@@ -170,6 +170,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.showDetailsForQty = false;
         this.suppressingMatAllocForInventory = false;
         this.tempInventoryItemData = {};
+        this.domain.readonlyOpSteps = false;
         this.hasSelectedLotCode = false;
         this.selectedLotCode = null;
 
@@ -786,6 +787,23 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    disableOpStepHeaderButtons(listOfOperationStep, selectedRowList) {
+        this.domain.readonlyOpSteps = false;
+        if (!selectedRowList || !selectedRowList[0]) {
+            return;
+        }
+        let selectedRow = selectedRowList[0];
+        if (this.isNull(selectedRow.alternateGrp) || selectedRow.operationStatus == 'C' || selectedRow.operationStatus == 'S') {
+            return;
+        }
+        listOfOperationStep.forEach( (opStep) => {
+            if (opStep.alternateGrp == selectedRow.alternateGrp &&
+                (opStep.operationStatus == 'C' || opStep.operationStatus == 'S')) {
+                this.domain.readonlyOpSteps = true;
+            }
+        });
+    }
+
     opListGetGridConfig() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -844,6 +862,7 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            this.disableOpStepHeaderButtons(this.domain.originalOperationGridData, e.selectedRowsData);
             // self.domain.clear();
         };
         gridConfig.onRowClick = (e) => {
@@ -3076,6 +3095,12 @@ class ShopFloorExecutionController extends ComponentController {
                 $log.info("domain.opResIndex: " + self.domain.opResIndex);
             }
         };
+
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.disableOpStepHeaderButtons(self.domain.originalOperationGridData, e.selectedRowsData);
+        };
+
         gridConfig.onRowClick = (e) => {
             if (this.domain.customElementsUpdated) {
                 e.cancel = true;
@@ -3330,6 +3355,11 @@ class ShopFloorExecutionController extends ComponentController {
                     let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
                     return cellvalue;
                 }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alternateGrp',
+                "caption":   lang.ALTERNATE_GROUP
             }
         ];
         return columns;
@@ -10812,7 +10842,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     isNull(field) {
-        return (field == null || field == '');
+        return (field == null || field == '' || field == undefined);
     }
 
     processInventoryItem(inventoryItem) {

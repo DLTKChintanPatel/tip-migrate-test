@@ -1,8 +1,8 @@
-// LINT_TAG F029A5736EF5EB457568202A1DA1A697122FE6DA768AF6E5CD999DC7F7243CCE
+// LINT_TAG 2FD477AD6DCCF91B56C7A542625D69B4880EB5BF84794577C008C01F51A573B
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridAddRow, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { gridAddRow, getGridInstance, getToolBarConfig, initGridStateStoring, focusGridCell } from '../../../grid/grid.controller';
 import { openMassUpdateWorkOrder } from './massUpdateWorkOrder/massUpdateWorkOrder.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
@@ -11,14 +11,15 @@ import { openDepartmentFindForm } from '../../../common/departmentFindForm/depar
 import $log from 'hlog';
 
 class mdRoutingOpStepController extends mdRoutingController {
-    constructor ( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
-        super( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout, $compile );
+    constructor ( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
+        super( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService );
         this.domain = mdroutingdomain;
         this.$scope = $scope;
         this.$compile = $compile;
         this.$timeout = $timeout;
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.mdRoutingOpStepService = mdroutingOpStepservice;
         this.vari = this.dataService.returnLanguage();
@@ -135,7 +136,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         }
     }
 
-    RowValidation(data) {
+    RowValidation(data, applyingStepList) {
         let response = true;
         if (data.stepOrder) {
             if (data.operationCode) {
@@ -176,12 +177,16 @@ class mdRoutingOpStepController extends mdRoutingController {
             angular.element('#generalRoutingOpWarningModal').modal('show');
         }
 
+        if (this.domain.routingData.routeCode.planNumber === 0) {
+            response = this.opStepListValid(data, applyingStepList);
+        }
+
         return response;
     }
 
     saveStepRelation() {
         let success = false;
-        if (this.RowValidation(this.selectedStep) == true) {
+        if (this.RowValidation(this.selectedStep, false)) {
             this.opRecordedEdited = false;
             this.opNewRecord = false;
             this.newRec = this.selectedStepIndex;
@@ -257,7 +262,7 @@ class mdRoutingOpStepController extends mdRoutingController {
     applyStepRelation() {
         var allowSave = true;
         for (var i = 0; i < this.opStepListGridData.length;i++) {
-            if (this.RowValidation(this.opStepListGridData[i]) == false) {
+            if (!this.RowValidation(this.opStepListGridData[i], true)) {
                 allowSave = false;
             }
             this.trueToT(this.opStepListGridData[i]);
@@ -347,6 +352,8 @@ class mdRoutingOpStepController extends mdRoutingController {
             } else {
                 e.component.selectRowsByIndexes( self.newRec );
             }
+            e.component.columnOption("alternateGrp", "visible", self.domain.routingData.routeCode.planNumber === 0);
+            e.component.columnOption("alternateGrp", "showInColumnChooser", self.domain.routingData.routeCode.planNumber === 0);
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -428,6 +435,16 @@ class mdRoutingOpStepController extends mdRoutingController {
                         ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
+                    };
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.altOperation);
+                        if (self.domain.routingData.routeCode.planNumber === 0) {
+                            if (options.data.alternateGrp) {
+                                container.addClass('readonly');
+                            } else {
+                                container.removeClass('readonly');
+                            }
+                        }
                     };
                 }
                 if ( col.dataField === 'operationCode' ) {
@@ -538,6 +555,40 @@ class mdRoutingOpStepController extends mdRoutingController {
                         cellElement.append(self.$compile(template)(self.$scope));
                     };
                 }
+                if (col.dataField === 'stepOrder') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.stepOrder);
+                        if (self.domain.routingData.routeCode.planNumber === 0) {
+                            if (options.data.alternateGrp) {
+                                container.addClass('readonly');
+                            } else {
+                                container.removeClass('readonly');
+                            }
+                        }
+                    };
+                }
+                if (col.dataField === 'stepOrderSub') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.stepOrderSub);
+                        if (self.domain.routingData.routeCode.planNumber === 0) {
+                            if (options.data.alternateGrp) {
+                                container.addClass('readonly');
+                            } else {
+                                container.removeClass('readonly');
+                            }
+                        }
+                    };
+                }
+                if (col.dataField === 'alternateGrp') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.alternateGrp);
+                        if (self.domain.routingData.routeCode.planNumber === 0 && options.data.altOperation !== 'Y' || self.domain.routingData.routeCode.planNumber !== 0) {
+                            container.addClass('readonly');
+                        } else {
+                            container.removeClass('readonly');
+                        }
+                    };
+                }
             });
         };
         gridConfig.onEditorPreparing = ( e ) => {
@@ -608,51 +659,6 @@ class mdRoutingOpStepController extends mdRoutingController {
                             }
                         });
                     };
-                } else if ( e.dataField == 'reworkType' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.onValueChanged = function ( args ) {
-                        if (!self.opRecordedEdited) {
-                            self.selectedStepCopy = angular.copy(self.selectedStep);
-                        }
-                        e.setValue(args.value.toUpperCase());
-                        self.opRecordedEdited = true;
-                    };
-                } else if ( e.dataField == 'operationHours' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.onValueChanged = function ( args ) {
-                        if (!self.opRecordedEdited) {
-                            self.selectedStepCopy = angular.copy(self.selectedStep);
-                        }
-                        e.setValue(args.value.toUpperCase());
-                        self.opRecordedEdited = true;
-                    };
-                } else if ( e.dataField == 'altOperation' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.onValueChanged = function ( args ) {
-                        if (!self.opRecordedEdited) {
-                            self.selectedStepCopy = angular.copy(self.selectedStep);
-                        }
-                        e.setValue(args.value.toUpperCase());
-                        self.opRecordedEdited = true;
-                    };
-                } else if ( e.dataField == 'priorityOverrideType' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.onValueChanged = function ( args ) {
-                        if (!self.opRecordedEdited) {
-                            self.selectedStepCopy = angular.copy(self.selectedStep);
-                        }
-                        e.setValue(args.value.toUpperCase());
-                        self.opRecordedEdited = true;
-                    };
-                } else if ( e.dataField == 'routingSequenceId' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.onValueChanged = function ( args ) {
-                        if (!self.opRecordedEdited) {
-                            self.selectedStepCopy = angular.copy(self.selectedStep);
-                        }
-                        e.setValue(args.value.toUpperCase());
-                        self.opRecordedEdited = true;
-                    };
                 } else  {
                     e.editorOptions.onValueChanged = function ( args ) {
                         if (!self.opRecordedEdited) {
@@ -661,6 +667,21 @@ class mdRoutingOpStepController extends mdRoutingController {
                         e.setValue(args.value);
                         self.opRecordedEdited = true;
                     };
+                    if (self.domain.routingData.routeCode.planNumber === 0) {
+                        if (e.dataField == "altOperation") {
+                            e.editorOptions.readOnly = !!e.row.data.alternateGrp;
+                        } else if ( e.dataField == 'stepOrder' ) {
+                            e.editorOptions.readOnly = !!e.row.data.alternateGrp;
+                        } else if ( e.dataField == 'stepOrderSub' ) {
+                            e.editorOptions.readOnly = !!e.row.data.alternateGrp;
+                        } else if ( e.dataField == 'alternateGrp' ) {
+                            e.editorOptions.readOnly = e.row.data.altOperation !== 'Y';
+                        }
+                    } else {
+                        if ( e.dataField == 'alternateGrp' ) {
+                            e.editorOptions.readOnly = true;
+                        }
+                    }
                 }
             }
         };
@@ -927,6 +948,12 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "dataField": 'routingSequenceId',
                 "caption":   lang.ROUTE_SEQ_ID
             },
+            {
+                "alignment": 'center',
+                "dataField": 'alternateGrp',
+                "caption":   lang.ALTERNATE_GROUP,
+                "dataType":  'number'
+            },
         ];
         return columns;
     }
@@ -1089,6 +1116,63 @@ class mdRoutingOpStepController extends mdRoutingController {
                 break;
         }
         return doLogout;
+    }
+
+    gapInAlternateGroupExists(currentPos, limit) {
+        return (currentPos > 0 && currentPos + 1 < limit
+            && this.opStepListGridData[currentPos + 1].alternateGrp && this.opStepListGridData[currentPos - 1].alternateGrp
+            && this.opStepListGridData[currentPos].alternateGrp !== this.opStepListGridData[currentPos + 1].alternateGrp
+            && this.opStepListGridData[currentPos - 1].alternateGrp === this.opStepListGridData[currentPos + 1].alternateGrp);
+    }
+
+    existAlternateGroupWithoutSeq(currentPos, limit) {
+        if ((currentPos - 1) >= 0 &&
+            (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
+            for (let index = currentPos - 2 ; index >= 0; index--) {
+                if (this.opStepListGridData[index].alternateGrp
+                    && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
+                    return true;
+                }
+            }
+        }
+
+        if ((currentPos + 1) < limit &&
+            (this.opStepListGridData[currentPos + 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
+            for (let index = currentPos + 2 ; index < limit; index++) {
+                if (this.opStepListGridData[index].alternateGrp
+                    && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
+                    return true;
+                }
+            }
+        }
+    }
+
+    opStepListValid(data, applyingStepList) {
+        let isValid = true;
+        let errorMessage = applyingStepList ?
+            'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE'
+            :
+            this.opNewRecord ? 'INSERTION_OP_STEP_ALT_GRP_BREAKS_SEQUENCE' : 'EDITING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE';
+
+        let currentPos = this.opStepListGridData
+            .findIndex(row => row.stepOrder === data.stepOrder
+                                        && row.stepOrderSub === data.stepOrderSub && row.businessUnit === data.businessUnit);
+
+        if (this.gapInAlternateGroupExists(currentPos, this.opStepListGridData.length)) {
+            isValid = false;
+            this.messageDialogBoxService.show(this.getVariMessage(errorMessage).replace("%1%", data.alternateGrp),
+                this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                focusGridCell(this.gridListContainer, currentPos, 'alternateGrp');
+            });
+        } else if (this.existAlternateGroupWithoutSeq(currentPos, this.opStepListGridData.length)) {
+            isValid = false;
+            errorMessage = 'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE';
+            this.messageDialogBoxService.show(this.getVariMessage(errorMessage).replace("%1%", data.alternateGrp),
+                this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                focusGridCell(this.gridListContainer, currentPos, 'alternateGrp');
+            });
+        }
+        return isValid;
     }
 }
 
