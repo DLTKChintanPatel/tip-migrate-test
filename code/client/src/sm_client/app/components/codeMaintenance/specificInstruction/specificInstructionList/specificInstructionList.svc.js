@@ -1,4 +1,4 @@
-// LINT_TAG FF375DAC057668BC3E93CF96DA5750CDB22FCFB2E14EC81180D114640573A7FD
+// LINT_TAG C257FDF375594D8F74C0113A2BF33C569346E85CB8E18D74AD56449E0354B2A4
 'use strict';
 import $log from 'hlog';
 
@@ -107,6 +107,10 @@ class SpecificInstructionListService {
 
     getSpecificInstructiosForPlan(params) {
         return this.dataService.getSpecificInstructiosForPlan(params).then(result => result.data);
+    }
+
+    getSpecificInstructionQueryResult(params) {
+        return this.dataService.getSpecificInstructionQueryResult(params).then(result => result.data);
     }
 
     static factory(dataService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 37018F75E14029FD3AEF201196D0710F0DE0113EDDC346934BE4C8DBF3096725
+// LINT_TAG A56CF8511B7D6D7FCF351694FA314F3A96986CD7902A184C265AEEE56A32FA6F
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -109,6 +109,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.isTimeLapseElementInStep = false;
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
+        if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord) {
+            this.domain.currentOperationInfo.isOperationReadOnly = this.domain.currentOperationInfo.isOperationReadOnly || (this.domain.currentOperationInfo.woOperationStepRecord.commonOperation == 'T' && this.domain.currentOperationInfo.woOperationStepRecord.cloneAssociatedSpecInst == 'F');
+            this.recordIsViewOnly = this.recordIsViewOnly || this.domain.currentOperationInfo.isOperationReadOnly;
+        }
         $log.info( "getSpecificInstructions enter" );
         if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
             && this.domain.current.gridData[this.domain.current.recordIndex] &&
@@ -117,6 +121,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 && this.domain.current.gridData[this.domain.current.recordIndex].planRevision))) {
             let request = {
                 "operationCode":        this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                "opcodeRevision":       this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
                 "partNumber":           this.domain.selectedWorkOrderData.partNumber,
                 "partRevision":         this.domain.selectedWorkOrderData.partRevision,
                 "workOrder":            this.domain.currentOperationInfo.woOperationStepRecord.workOrder,

@@ -1,4 +1,4 @@
-// LINT_TAG B865735CBC42118368FB4F5C5BD5D82F05A709724A75B8DB94453CAA517ACD4F
+// LINT_TAG 1CFDE3DDB12DADD47E71AE8FF604BA4BA30B88E96F36AA742AF5A911675AEB62
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -405,6 +405,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             || manufacturingPlansPlanNumber != specificInstructionsPlanNumber
             || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
             this.screenIsViewOnly |= condition;
+
+            if (this.domain.selectedStep && this.domain.selectedStep.operationCode &&
+                this.domain.selectedStep.commonOperation == 'T' && this.domain.selectedStep.cloneAssociatedSpecInst == 'F') {
+                this.screenIsViewOnly = true;
+            }
         }
         this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly;
         this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly;
