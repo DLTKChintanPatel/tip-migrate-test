@@ -1,4 +1,4 @@
-// LINT_TAG 378C6E31C47891BC2CCD622D383A58288578B02B6CB62A4AF1C7356F7ED05195
+// LINT_TAG B6C0AE1B54DFBCCC6490F45BAD26632F52309ECED325E6A5FC2C79AAE9A248DB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1171,6 +1171,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     saveTestInspect(params) {
         this.service.saveTestInspect(params).then(response => {
+            this.domain.disableReverseFunction = true;
             let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
             if (response && response.data && !this.isNullOrEmpty(response.data.woCloseVerificationMsg)) {
                 woCloseVerificationMsgPromise = this.messageDialogBoxService.show(response.data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,4 +1,4 @@
-// LINT_TAG 5AE62022B4514754598ED9518D4C94F37F242F35E1D22F3E3AA82BA05F06F121
+// LINT_TAG 8EA556E93C4541BDFF61E409384C584C67C948B2D26CE256634FD75BF509C606
 'use strict';
 import $log from 'hlog';
 
@@ -85,6 +85,10 @@ class ShopFloorExecutionService {
 
     startWorkOrderOperation(request) {
         return this.dataService.startWorkOrderOperation(request).then(result => result.data);
+    }
+
+    reverseOperationStatusFromStarted(params) {
+        return this.dataService.reverseOperationStatusFromStarted(params).then(result => result.data);
     }
 
     getLoginIdQueryResult(params) {
