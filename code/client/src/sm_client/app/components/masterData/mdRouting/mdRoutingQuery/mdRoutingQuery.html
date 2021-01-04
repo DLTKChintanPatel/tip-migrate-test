@@ -76,12 +76,12 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                        <input type="date" class="form-control" ng-model="vm.queryData.dateRevisedFrom"
+                                        <input type="date" class="form-control" max="9999-12-31" ng-model="vm.queryData.dateRevisedFrom"
                                         ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Revised_or_Date_Reviewed', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:10')">
                                     </div>
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                        <input type="date" class="form-control" ng-model="vm.queryData.dateRevisedTo"
+                                        <input type="date" class="form-control" max="9999-12-31" ng-model="vm.queryData.dateRevisedTo"
                                         ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Revised_or_Date_Reviewed', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:11')">
                                     </div>
                                 </div>
