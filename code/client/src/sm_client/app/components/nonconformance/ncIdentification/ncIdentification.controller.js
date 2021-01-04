@@ -3131,6 +3131,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              true,
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncDateCreat",
+            "max":                     "9999-12-31",
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -3148,6 +3149,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              this.isDueDateReadOnly(),
             "dataSourceName":          "ncRecord",
             "bindValue":               "dueDate",
+            "max":                     "9999-12-31",
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -4003,6 +4005,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "lotNumber",
             "ngChangeEventName": "dataModified",
+            "maxlength":          50,
             "helpdoc_key": "LOT_CODE"
         },
         {
