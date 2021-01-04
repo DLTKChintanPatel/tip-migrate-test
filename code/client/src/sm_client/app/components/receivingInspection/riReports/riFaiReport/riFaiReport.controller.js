@@ -119,8 +119,6 @@ class RiFaiReportController extends ComponentController {
         }, 0);
     }
 
-    siteCodeFindFormGridClickOK 
-
     supplierFindFormGridClickOK(row) {
         angular.element('#supplierQuery').modal('hide');
         this.params.supplier = row.supplier;
