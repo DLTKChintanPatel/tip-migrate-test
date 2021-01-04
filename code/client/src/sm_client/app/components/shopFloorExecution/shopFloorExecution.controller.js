@@ -1,4 +1,4 @@
-// LINT_TAG DC18BF622AAF0949B649571F1D899B588ABCB38B6F641E82C1C517E3C1414235
+// LINT_TAG A43231B4A8E410C47736D10310D1D4CC6C6FC12D5C56D7F913E3908E63DD1DD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15706,6 +15706,10 @@ class ShopFloorExecutionController extends ComponentController {
             }
         };
         return gridConfig;
+    }
+
+    hasWOEventChanged() {
+        return this.domain.selectedWorkOrderData.planApprovalStatus == 'NEW' || this.domain.selectedWorkOrderData.changeEventNum > 0;
     }
 }
 
