@@ -1,4 +1,4 @@
-// LINT_TAG A43231B4A8E410C47736D10310D1D4CC6C6FC12D5C56D7F913E3908E63DD1DD
+// LINT_TAG E74FC24D75B3D978D9930A88374794AF38A2D822D2440EF80230D7413D1A589A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -144,6 +144,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "loginId": "",
             };
         }
+        this.domain.disableReverseFunction = true;
         this.witnessComments = "";
         this.witnessQuantity = 0;
         this.witnessCompleteQuantity = 0;
@@ -1548,12 +1549,15 @@ class ShopFloorExecutionController extends ComponentController {
             "operationCodeRevision": selectedRow.opcodeRevision,
             "planNumber":            lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
             "planRevision":          lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
+            "operationStatus":       selectedRow.operationStatus,
+            "qtyMfg":                selectedRow.qtyMfg
         };
         return self.shopFloorExecutionService.validateUserSkillLevelForOperation(params).then(data => {
             if (data.message) {
                 self.warningMessage = self.getVariMessage(data.message);
                 self.openWarningModel();
             } else {
+                self.domain.disableReverseFunction = data.disableReverseButton;
                 self.domain.currentOperationInfo.operation = data.operationRecord;
                 self.domain.userHasSkill = true;
                 if ((self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == selectedRow.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == selectedRow.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == selectedRow.operationCode) || data.hasSkills) {
@@ -8134,7 +8138,8 @@ class ShopFloorExecutionController extends ComponentController {
             "businessUnit":    this.userData.businessUnit,
             "routeRev":        !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.routeRev :  this.domain.currentOperationInfo.woOperationStepRecord.routeRev ? this.domain.currentOperationInfo.woOperationStepRecord.routeRev : 0,
             "mfgQty":          null,
-            "partNumber":      !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.partNumber :  this.domain.selectedWorkOrderData.partNumber
+            "partNumber":      !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.partNumber :  this.domain.selectedWorkOrderData.partNumber,
+            "altOperation":    !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.altOperation :  this.domain.currentOperationInfo.woOperationStepRecord.altOperation
         };
         return gWorkOrderStep;
     }
@@ -15710,6 +15715,26 @@ class ShopFloorExecutionController extends ComponentController {
 
     hasWOEventChanged() {
         return this.domain.selectedWorkOrderData.planApprovalStatus == 'NEW' || this.domain.selectedWorkOrderData.changeEventNum > 0;
+    }
+
+    reverseOperationStatusFromStarted() {
+        this.domain.messageDialogBoxService.show(this.getVariMessage("REVERSING_THIS_OPERATION_WILL_DELETE_ANY_RECORDED_DATA_SEGMENT_INFORMATION"),
+            this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.shopFloorExecutionService.reverseOperationStatusFromStarted(this.getWorkOrderStep()).then(data => {
+                    if (data.message) {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.disableReverseFunction = true;
+                        this.domain.currentOperationInfo.woOperationStepRecord.operationStatus = data.reversedOperationStatus;
+                    }
+                });
+            }
+        });
+    }
+
+    disableReverseFunction() {
+        return this.objectIsEmpty(this.domain.currentOperationInfo) || this.objectIsEmpty(this.domain.currentOperationInfo.woOperationStepRecord) || this.domain.disableReverseFunction;
     }
 }
 

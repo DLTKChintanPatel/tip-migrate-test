@@ -1,5 +1,5 @@
 
-// LINT_TAG FCA1AEAB6BE5C646B1ECA0D75F945115CE9DA5F104DCB286968A381CA76A1EA6
+// LINT_TAG AFFD50F2C3FE5CE6DF6EDC039C60AF534D9B34659839E94FE475D20C66A84B58
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9574,6 +9574,10 @@ class DataService {
 
     getSupplierAddressForReport(params) {
         return this.doPut('SupplierPerformance/getSupplierAddressForReport', params);
+    }
+
+    reverseOperationStatusFromStarted(params) {
+        return this.doPut('sf/reverseWorkOrderOperation', params);
     }
 
     static factory($q, $http, restService) {

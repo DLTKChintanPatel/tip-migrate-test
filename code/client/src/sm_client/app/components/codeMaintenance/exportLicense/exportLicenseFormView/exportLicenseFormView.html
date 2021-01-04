@@ -33,7 +33,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXPORT_CLASSIFICATION_US}}">{{vm.vari[0].EXPORT_CLASSIFICATION_US}}</label>
                 <input type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
                     ng-model="vm.domain.currentSelectedRecord.exportClassificationUs" ng-focus="vm.helpModalListener(vm.vari[0].EXPORT_CLASSIFICATION_US, 'Export_Classification_US')" capitalize="true"
-                    name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openExportClassificationUsFind()"
+                    name="none" autocomplete="off"><span ng-if="!vm.isScreenReadOnly" ng-click="vm.openExportClassificationUsFind()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
                     class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -47,7 +47,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXPORT_CLASSIFICATION_UK}}">{{vm.vari[0].EXPORT_CLASSIFICATION_UK}}</label>
                 <input type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
                     ng-model="vm.domain.currentSelectedRecord.exportClassificationUk" ng-focus="vm.helpModalListener(vm.vari[0].EXPORT_CLASSIFICATION_UK, 'Export_Classification_UK')" capitalize="true"
-                    name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openExportClassificationUkFind()"
+                    name="none" autocomplete="off"><span ng-if="!vm.isScreenReadOnly" ng-click="vm.openExportClassificationUkFind()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
                     class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>

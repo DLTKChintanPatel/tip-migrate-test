@@ -1,4 +1,4 @@
-// LINT_TAG 76D5DECB193A1577DCAF7430361AA0871211F483D7CA5B86F406B137B28AB1F5
+// LINT_TAG 48070E925C95D38005568E81436CF2D1FEDD37540CB9F250D4088E6FDFC3A36E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1723,6 +1723,7 @@ class IpInspectController extends ComponentController {
                         this.domain.ipDto.userAcceptedWarnings = [];
                         angular.element( "#ipCreateModal" ).modal( "hide" );
                         if (data.ipRec) {
+                            this.domain.externalDomain.disableReverseFunction = true;
                             this.domain.isSkipDone = false;
                             this.saveCustomElementsData(data.ipRec.ipsn).then(() => {
                                 let idx = -1;
