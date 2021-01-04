@@ -1,4 +1,4 @@
-// LINT_TAG 3017B7764884849EEC5600C9C31B570711F3057D9996035999CDAD353D8A47DC
+// LINT_TAG CFF8C74F69C877FB2FD5DF89FD4DD2DC29A306BE587E6E72983A63FC3F663A74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -204,7 +204,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.LOT_CODE, \n" );
         sb.append(" G_PROJECT.PRIORITY_RATING, \n ");
         sb.append(" SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE ,\n ");
-        sb.append(" G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY \n ");
+        sb.append(" G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY, \n ");
+        sb.append(" G_WORK_ORDERS.CHANGE_EVENT_NUM \n ");
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
@@ -359,6 +360,9 @@ public class ShopFloorDAO extends BaseDAO {
             }
             if(item[68] != null) {
                 dto.setHostWorkOrderPriority(((BigDecimal)item[68]).longValue());
+            }
+            if(item[69] != null) {
+                dto.setChangeEventNum(((BigDecimal) item[69]).longValue());
             }
             response.add( dto );
         }
