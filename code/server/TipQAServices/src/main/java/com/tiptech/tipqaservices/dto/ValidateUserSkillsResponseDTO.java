@@ -1,3 +1,4 @@
+// LINT_TAG C6544F26795172038CE2A36BC4DDA0CFBE67B022A87B97E4F38B40DCD9D6BE19
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +20,7 @@ public class ValidateUserSkillsResponseDTO extends BaseDTO{
     private boolean clockOn;
     private GOperation operationRecord;
     private List<UserSkillLevelAccessInfo> userRequiredSkillLevelAccessInfo;
+    private boolean disableReverseButton;
 
     public boolean isClockOn() {
         return clockOn;
@@ -50,6 +52,14 @@ public class ValidateUserSkillsResponseDTO extends BaseDTO{
 
     public void setUserRequiredSkillLevelAccessInfo(List<UserSkillLevelAccessInfo> userRequiredSkillLevelAccessInfo) {
         this.userRequiredSkillLevelAccessInfo = userRequiredSkillLevelAccessInfo;
+    }
+
+    public boolean isDisableReverseButton() {
+        return disableReverseButton;
+    }
+
+    public void setDisableReverseButton(boolean disableReverseButton) {
+        this.disableReverseButton = disableReverseButton;
     }
 
     

@@ -10136,3 +10136,4 @@ WITNESS_APPROVAL_GROUP = Witness Approval Group
 AUTHORIZED_APPROVAL_GROUP = Authorized Approval Group
 LOGIN_ID_NOT_ASSOCIATED_WITH_AUTHORIZED_APPROVAL_GROUP = The login ID entered is not associated with the Authorized Approval Group
 DATE_WITNESSED = Date Witnessed
+REVERSING_THIS_OPERATION_WILL_DELETE_ANY_RECORDED_DATA_SEGMENT_INFORMATION = Reversing this Operation will delete any recorded Data Segment information. Do you wish to continue?

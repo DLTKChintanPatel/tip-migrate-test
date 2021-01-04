@@ -1,4 +1,4 @@
-// LINT_TAG 1990C28F337B82148D966A61D6948C61B11DF4944F5BE1905DD570DB1815997A
+// LINT_TAG D437159402900F3749EA8A0EA7BA53AE0DBBCD109B362E100D07613C79DCD71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReverseOpStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
@@ -1382,6 +1383,22 @@ public class ShopFloorController {
             }
         } catch (Exception e) {
             response = new GetAllOpenGroupsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/reverseWorkOrderOperation", method = RequestMethod.PUT)
+    public @ResponseBody
+    ReverseOpStatusResponseDTO reverseWorkOrderOperation(@RequestBody UpdateWorkOrderOperationStepsRequestDTO req) {
+        ReverseOpStatusResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = shopFloorService.reverseWorkOrderOperation(req);
+            }
+        } catch (Exception e) {
+            response = new ReverseOpStatusResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

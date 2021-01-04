@@ -1,4 +1,4 @@
-// LINT_TAG CFF8C74F69C877FB2FD5DF89FD4DD2DC29A306BE587E6E72983A63FC3F663A74
+// LINT_TAG B378445DC199A8B210C6ECEBD9D9784DA8FD4B0E8AAE52070E00F752B1D09EEA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2838,5 +2838,23 @@ public class ShopFloorDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "sfeWorkOrderGroupsPk", sfeWorkOrderGroupsPk));
         return queryList(SfeWorkOrderGroupsHist.class, conditions);
+    }
+
+    public List<SnTransHist> getSnTransHistListForAOpStep(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operation", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        return queryList(SnTransHist.class, conditions);
+    }
+
+    public List<SnCustomData> getCustomDataListBySnsn(long snsn, String businessUnit) {
+        List<QueryCondition>  conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(SnCustomData.class, conditions);
     }
 }
