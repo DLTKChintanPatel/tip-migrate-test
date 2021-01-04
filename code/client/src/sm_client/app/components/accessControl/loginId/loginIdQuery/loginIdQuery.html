@@ -78,14 +78,14 @@
                         <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="date" class="form-control" ng-model="vm.domain.loginIdQuery.lastLoggedInDateFrom" ng-change="vm.dateChanged('lastLoggedInDateFrom')"
+                        <input type="date" class="form-control" max="9999-12-31" ng-model="vm.domain.loginIdQuery.lastLoggedInDateFrom" ng-change="vm.dateChanged('lastLoggedInDateFrom')"
                         ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'Date_Last_Logged_In', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:13')">
                     </div>
                     <div class="col-sm-1">
                         <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
                     </div>
                     <div class="col-sm-5" style="padding-left: 0 !important;">
-                        <input type="date" class="form-control" ng-model="vm.domain.loginIdQuery.lastLoggedInDateTo" ng-blur="vm.dateChanged('lastLoggedInDateTo')"
+                        <input type="date" class="form-control" max="9999-12-31" ng-model="vm.domain.loginIdQuery.lastLoggedInDateTo" ng-blur="vm.dateChanged('lastLoggedInDateTo')"
                         ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'Date_Last_Logged_In', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:14')">
                     </div>
                 </div>
