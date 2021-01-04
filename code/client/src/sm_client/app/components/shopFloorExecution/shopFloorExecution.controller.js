@@ -1,4 +1,4 @@
-// LINT_TAG D4C2A952A2E7FD236566CF13D866BF93D31DF38FAFB89031B7A098E462DE8D96
+// LINT_TAG DC18BF622AAF0949B649571F1D899B588ABCB38B6F641E82C1C517E3C1414235
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8247,6 +8247,11 @@ class ShopFloorExecutionController extends ComponentController {
         this.$state.reload();
     }
 
+    isIncompletePriorStepOrder(operationStep) {
+        return (!(operationStep.preventIfPriorIncomplete == "T" && operationStep.operationStatus == "A")
+                    && (operationStep.operationStatus != "C" && operationStep.operationStatus != "A" && operationStep.launchExternalType != "P"));
+    }
+
     priorStepOrdersIncomplete(groupManagementInfo) {
         // let deferred = this.$q.defer();
         let row = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord : groupManagementInfo;
@@ -8256,7 +8261,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" && row.operationStatus != "C") {
             let selectedRowIndex = gridData.indexOf(row);
             for (let i = 0; i < selectedRowIndex; i++) {
-                if (!(gridData[i].preventIfPriorIncomplete == "T" && gridData[i].operationStatus == "A") && gridData[i].operationStatus != "C") {
+                if (this.isIncompletePriorStepOrder(gridData[i])) {
                     incompleteOperation = gridData[i].operationCode;
                     failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
                     // break;
