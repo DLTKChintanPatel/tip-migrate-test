@@ -1,4 +1,4 @@
-// LINT_TAG C8EC06E57802256A30EB2F0AB7F0468EBC4909A76B9D0040C1FC0291455171C
+// LINT_TAG 6ECB71879F0FBD30C09E4AA88CF2390CA6229ABD163B8A6DE8837777FE0C0317
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -74,6 +74,7 @@ public class GOperation  extends DomainBase {
      private String appliesToMfg;
      private String appliesToTc;
      private String cloneAssociatedSpecInst;
+     private String approvalGroup;
      // Non DB Field
      private String isAttachmentGrpTemplateRevised;
      private String customDataCaptureEnabled;
@@ -663,6 +664,14 @@ public class GOperation  extends DomainBase {
 
     public void setCloneAssociatedSpecInst(String cloneAssociatedSpecInst) {
         this.cloneAssociatedSpecInst = cloneAssociatedSpecInst;
+    }
+
+    public String getApprovalGroup() {
+        return approvalGroup;
+    }
+
+    public void setApprovalGroup(String approvalGroup) {
+        this.approvalGroup = approvalGroup;
     }
 
     @Override

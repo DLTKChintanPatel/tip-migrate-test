@@ -1,4 +1,4 @@
-// LINT_TAG BC517BE8615B1792E64AD7499EA3DB8DB688C210199C3F45A14FADD1CD408E91
+// LINT_TAG 1990C28F337B82148D966A61D6948C61B11DF4944F5BE1905DD570DB1815997A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -746,6 +746,20 @@ public class ShopFloorController {
         SFEWitnessTransResponseDTO response = null;
         try {
             response = shopFloorService.getWitnessOpTransListForWitness(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            response = new SFEWitnessTransResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getOpWitnessTransListWithLoginIdDetails", method = RequestMethod.PUT)
+    public SFEWitnessTransResponseDTO getActiveWitnessTransListWithLoginIdDetails(@RequestBody SFEWitnessTransRequestDTO req) {
+        SFEWitnessTransResponseDTO response = null;
+        try {
+            response = shopFloorService.getWitnessOpTransListForWitnessWithLoginIdDetails(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response = new SFEWitnessTransResponseDTO();

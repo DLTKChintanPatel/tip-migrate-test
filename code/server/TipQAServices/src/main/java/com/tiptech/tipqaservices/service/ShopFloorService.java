@@ -1,4 +1,4 @@
-// LINT_TAG EBB0DF513FB23C95F8676B1FCF6E2DEFC0241FCBA19862BD37D18EFCE06FC579
+// LINT_TAG D3B088D97E56F70CD6A373396BEE0A1BCFD14E7E4934B92EA1661A8FBFA08A22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -226,6 +226,9 @@ import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSfeGroupNotesRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveSpecificInstructionRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveSpecificInstructionResponseDTO;
+import com.tiptech.tipqaservices.dto.SecGrpRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToApprDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToApprRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignGetRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
@@ -474,6 +477,12 @@ public class ShopFloorService {
 
     @Autowired
     private GProjectTaskDAO gProjectTaskDAO;
+
+    @Autowired
+    private AccessService accessService;
+
+    @Autowired
+    private SecurityGroupService securityGroupService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -1387,6 +1396,11 @@ public class ShopFloorService {
             return;
         }
 
+        if (!isNullorEmpty(req.getApprovalGroup()) && !validateSuperVisorApprovalGroup(req)) {
+            response.setMessage("LOGIN_ID_NOT_ASSOCIATED_WITH_AUTHORIZED_APPROVAL_GROUP");
+            return;
+        }
+
         businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
 
 //        List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
@@ -1399,6 +1413,25 @@ public class ShopFloorService {
 //            response.setMessage("USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE");
 //        }
         return;
+    }
+
+    private Boolean validateSuperVisorApprovalGroup(SupervisorAuthenticateRequestDTO req) {
+        Boolean approvalGrpValidated = false;
+        List<String> securityGrpList = accessService.getSecurityGroupList(req.getLoginId(), req.getBusinessUnit());
+        SecGrpRelListRequestDTO secGrpRelListRequestDTO = new SecGrpRelListRequestDTO();
+        secGrpRelListRequestDTO.setSecurityGroupList(securityGrpList);
+        secGrpRelListRequestDTO.setBusinessUnit(req.getBusinessUnit());
+        SecGrpToApprRelListResponseDTO secGrpToApprRelListResponseDTO= securityGroupService.getSecToApprRelList(secGrpRelListRequestDTO);
+        List<SecGrpToApprDTO> secGrpToApprDTOList = secGrpToApprRelListResponseDTO.getSecurityGrpToApprRelList();
+
+        for(SecGrpToApprDTO secGrpToApprDTO: secGrpToApprDTOList){
+            if(secGrpToApprDTO.getApprovalGroup().equals(req.getApprovalGroup())) {
+                approvalGrpValidated = true;
+                break;
+            }
+        }
+
+        return approvalGrpValidated;
     }
 
     public SFEClockResponseDTO getViewTime ( SFEClockRequestDTO req ) throws Exception {
@@ -3731,6 +3764,14 @@ public class ShopFloorService {
         response.setSuccess(shopFloorDAO.saveWitnessTrans(req));
         return response;
     }
+
+    public SFEWitnessTransResponseDTO getWitnessOpTransListForWitnessWithLoginIdDetails(SFEWitnessTransRequestDTO req){
+        SFEWitnessTransResponseDTO response = new SFEWitnessTransResponseDTO();
+        List<SfeWitnessTrans> hasWitnessedList = shopFloorDAO.getWitnessOpStepTransListWithLoginIdDetails(req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
+        response.setHasWitnessedList(hasWitnessedList);
+        return response;
+    }
+
     public SFEWitnessTransResponseDTO getWitnessOpTransListForWitness(SFEWitnessTransRequestDTO req){
         SFEWitnessTransResponseDTO response = new SFEWitnessTransResponseDTO();
         List<SfeWitnessTrans> notWitnessedList = new ArrayList<SfeWitnessTrans>();

@@ -1,4 +1,4 @@
-// LINT_TAG 26E1174DE51934777FFA138144A01DEBB90D4C64A5C85ED41A93B118165827AB
+// LINT_TAG 33371F68CC8126F6FDA047DD2AF3DED54C45A26E7F805FC966459FDA1DF5E9E2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -155,7 +155,13 @@ public class OperationDAO extends BaseDAO {
                         gOp.getPlanNumber(), gOp.getPlanRevision(), gOp.getRevision());
                 String[] propertiesToIgnore = {"GOperationPk"};
                 BeanUtils.copyProperties(gOp, operationObj, propertiesToIgnore);
-                operationObj.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
+                if (ext != null) {
+                    operationObj.setReqSfeWitness(ext.getReqSfeWitness());
+                    operationObj.setApprovalGroup(ext.getApprovalGroup());
+                } else {
+                    operationObj.setReqSfeWitness("N");
+                }
+
                 operationObj.setGOperationPk(operationObjCurrent.getGOperationPk());
             }
         }
@@ -463,11 +469,20 @@ public class OperationDAO extends BaseDAO {
             cr.add(Restrictions.eq("appliesToMfg", request.getAppliesToMfg()));
         }
 
+        if(!StringHelper.isNullorEmpty(request.getApprovalGroup())){
+            if(request.getApprovalGroup().contains("%") || request.getApprovalGroup().contains("_")){
+                cr.add(Restrictions.like("approvalGroup", request.getApprovalGroup()));
+            }
+            else{
+                cr.add(Restrictions.eq("approvalGroup", request.getApprovalGroup()));
+            }
+        }
+
         List<GOperationExt> operationExts = cr.list();
         List<GOperation> filteredOperations = new ArrayList<>();
 
         for(GOperation operation : operations) {
-            if(StringHelper.isNullorEmpty(request.getAppliesToTc()) && StringHelper.isNullorEmpty(request.getAppliesToMfg())) {
+            if(areOperationExtensionParametersMissing(request)) {
                 filteredOperations.add(operation);
             }
             for(GOperationExt operationExt : operationExts) {
@@ -475,7 +490,7 @@ public class OperationDAO extends BaseDAO {
                         operation.getGOperationPk() == operationExt.getGOperationPk() &&
                         operation.getRevision() == operationExt.getRevision()) {
                     copyProperties(operationExt, operation);
-                    if(!StringHelper.isNullorEmpty(request.getAppliesToTc()) || !StringHelper.isNullorEmpty(request.getAppliesToMfg())) {
+                    if(!areOperationExtensionParametersMissing(request)) {
                         filteredOperations.add(operation);
                     }
                 }
@@ -483,6 +498,10 @@ public class OperationDAO extends BaseDAO {
         }
 
         return filteredOperations;
+    }
+
+    private Boolean areOperationExtensionParametersMissing(OperationCodeQueryRequestDTO request) {
+        return StringHelper.isNullorEmpty(request.getAppliesToTc()) && StringHelper.isNullorEmpty(request.getAppliesToMfg()) && StringHelper.isNullorEmpty(request.getApprovalGroup());
     }
     
 //    private GOperationExt getOperationCodeExtensionByRev(String operationCode, String businessUnit, long revision){
@@ -595,7 +614,8 @@ public class OperationDAO extends BaseDAO {
                 + " A.APPROVAL_MTSN, \n"
                 + " A.ATTACH_GRP_APPR, \n"
                 + " A.ALLOW_PROCESS_PRERELEASE_TCM, \n"
-                + " A.ALLOW_GROUP_OP_COMPLETION \n"
+                + " A.ALLOW_GROUP_OP_COMPLETION, \n"
+                + " A.APPROVAL_GROUP \n"
                 + " FROM G_OPERATION_EXT A\n"
                 + " INNER JOIN(\n"
                     + "SELECT OPERATION_CODE\n"
@@ -633,6 +653,7 @@ public class OperationDAO extends BaseDAO {
             ext.setAttachGrpAppr(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
             ext.setAllowProcessPreReleaseTcm((String )element[i++]);
             ext.setAllowGroupOpCompletion((String) element[i++]);
+            ext.setApprovalGroup((String) element[i++]);
             extensionList.add(ext);
         }
         return extensionList;
@@ -665,6 +686,7 @@ public class OperationDAO extends BaseDAO {
                    gOp.setAttachGrpAppr(ext.getAttachGrpAppr());
                    gOp.setAllowProcessPreReleaseTcm(ext.getAllowProcessPreReleaseTcm());
                    gOp.setAllowGroupOpCompletion(ext.getAllowGroupOpCompletion());
+                   gOp.setApprovalGroup(ext.getApprovalGroup());
                    break;
                 }
             }

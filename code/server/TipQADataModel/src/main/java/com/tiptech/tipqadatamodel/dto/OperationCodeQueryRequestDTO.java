@@ -1,4 +1,4 @@
-// LINT_TAG 1D9CA0FB3EDAA9527FB87CF1C53DFB658C5935FA9C19EA7636D76185F70DF7A6
+// LINT_TAG 1FDDA2D0171DA052EBEA9360CDBC42F7046827406661691BF86479C0228D7B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ public class OperationCodeQueryRequestDTO {
     private Long planRevision;
     private String commonOperation;
     private String cloneAssociatedSpecInst;
+    private String approvalGroup;
     //list of operations
     private List<String> opCodeList = new ArrayList<>();
     private String filterOpcodeFindForm;
@@ -345,5 +346,13 @@ public class OperationCodeQueryRequestDTO {
 
     public void setCloneAssociatedSpecInst(String cloneAssociatedSpecInst) {
         this.cloneAssociatedSpecInst = cloneAssociatedSpecInst;
+    }
+
+    public String getApprovalGroup() {
+        return approvalGroup;
+    }
+
+    public void setApprovalGroup(String approvalGroup) {
+        this.approvalGroup = approvalGroup;
     }
 }

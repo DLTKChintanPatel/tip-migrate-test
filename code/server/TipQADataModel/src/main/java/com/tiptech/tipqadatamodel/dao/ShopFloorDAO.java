@@ -1,4 +1,4 @@
-// LINT_TAG A861A1E5C4F371F6CF248642182EEEF6BD2FF791F352FC62E28FB00B34BA7A5A
+// LINT_TAG 3017B7764884849EEC5600C9C31B570711F3057D9996035999CDAD353D8A47DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1776,6 +1776,67 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add( Restrictions.eq( "RStatus", "A" ) );
         List<SfeWitnessTrans> sfeWitnessTransList = cr.list();
         return sfeWitnessTransList;
+    }
+
+    public List<SfeWitnessTrans> getWitnessOpStepTransListWithLoginIdDetails ( String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT\n"
+                + "     SWT.WORK_ORDER,\n"
+                + "     SWT.BUSINESS_UNIT,\n"
+                + "     SWT.OPERATION_CODE,\n"
+                + "     SWT.STEP_ORDER,\n"
+                + "     SWT.STEP_ORDER_SUB,\n"
+                + "     SWT.SERIALNUM,\n"
+                + "     SWT.QUANTITY,\n"
+                + "     SWT.WHO_WITNESSED,\n"
+                + "     SWT.DATE_WITNESSED, \n"
+                + "     SWT.WITNESS_COMMENT_MTSN, \n"
+                + "     SWT.R_STATUS, \n"
+                + "     SWT.ATTTACHMENT_GRP, \n"
+                + "     AID.FIRSTNAME, \n"
+                + "     AID.LASTNAME \n"
+                + " FROM SFE_WITNESS_TRANS SWT\n"
+                + " JOIN AC_IDS AID"
+                + " ON SWT.WHO_WITNESSED = AID.LOGINID"
+                + " WHERE  \n"
+                + "         SWT.WORK_ORDER = :workOrder\n"
+                + "     AND SWT.BUSINESS_UNIT = :businessUnit\n"
+                + "     AND SWT.OPERATION_CODE = :operationCode\n"
+                + "     AND SWT.STEP_ORDER = :stepOrder\n"
+                + "     AND SWT.STEP_ORDER_SUB = :stepOrderSub\n"
+                + "     AND SWT.R_STATUS = 'A'");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
+
+        List<Object[]> objects = query.list();
+        List<SfeWitnessTrans> results = new ArrayList<>();
+
+        for(Object[] object : objects) {
+            SfeWitnessTrans sfeWitnessTrans = new SfeWitnessTrans();
+            int resultIndex = 0;
+            sfeWitnessTrans.setWorkOrder((String)object[resultIndex++]);
+            sfeWitnessTrans.setBusinessUnit((String)object[resultIndex++]);
+            sfeWitnessTrans.setOperationCode((String)object[resultIndex++]);
+            sfeWitnessTrans.setStepOrder(((BigDecimal)object[resultIndex++]).longValue());
+            sfeWitnessTrans.setStepOrderSub(((BigDecimal)object[resultIndex++]).longValue());
+            sfeWitnessTrans.setSerialNum((String)object[resultIndex++]);
+            sfeWitnessTrans.setQuantity((BigDecimal) object[resultIndex++]);
+            sfeWitnessTrans.setWhoWitnessed((String) object[resultIndex++]);
+            sfeWitnessTrans.setDateWitnessed((Date) object[resultIndex++]);
+            sfeWitnessTrans.setWitnessCommentMtsn(((BigDecimal)object[resultIndex++]).longValue());
+            sfeWitnessTrans.setRStatus((String) object[resultIndex++]);
+            sfeWitnessTrans.setAttachmentGrp(((BigDecimal)object[resultIndex++]).longValue());
+            sfeWitnessTrans.setFirstName((String) object[resultIndex++]);
+            sfeWitnessTrans.setLastName((String) object[resultIndex++]);
+            results.add(sfeWitnessTrans);
+        }
+        return results;
     }
 
     public List<String> getWitnessedSNForOperation ( String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {

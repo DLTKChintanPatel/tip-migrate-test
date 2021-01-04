@@ -1,13 +1,15 @@
-// LINT_TAG C16C032980B902F356B852B907539BE1B4AB792F7004B28B0F2AEAB4408BA2BB
+// LINT_TAG EE5CE3F9D57927FD3DB8E6E2F3417C77DE6694ADB8E1CA4E1CC905C19599DA67
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
@@ -97,6 +99,9 @@ public class OperationCodeService {
     
     @Autowired
     private CustomElementDAO customElementDAO;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
     
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit) throws Exception{
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
@@ -148,6 +153,14 @@ public class OperationCodeService {
         Date dateModified = dateUtils.getCurrentDBDate();
         if(!isNull(request)){
             List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getOperationRecord().getBusinessUnit());
+            String approvalGroup = request.getOperationRecord().getApprovalGroup();
+            if(!StringHelper.isNullorEmpty(approvalGroup)){
+                GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(businessUnits, approvalGroup);
+                if(isNull(gApprGroups)) {
+                    response.setMessage("INVALID_APPROVAL_GROUP");
+                    return response;
+                }
+            }
             if(request.isIsOperationCodeDetailUpdated()){
                 ManufacturingPlanDTO existingManufacturingPlanDto = new ManufacturingPlanDTO();
                 if(request.getOperationRecord().getPlanNumber() != 0){
