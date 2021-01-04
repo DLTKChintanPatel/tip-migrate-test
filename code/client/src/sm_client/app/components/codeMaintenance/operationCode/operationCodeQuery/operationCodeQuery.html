@@ -57,14 +57,30 @@
                 <div id="opControlOspChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlOsp" ng-focus="vm.helpModalListener(vm.vari[0].OSP, 'Operation_Control_GB')"></div>
                 <label>{{vm.vari[0].OSP}}</label>
             </div>
-            <div>
-                <label>{{vm.vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
-            </div>
-            <div>
-                <select class="form-control" ng-model="vm.reqSfeWitness" ng-focus="vm.helpModalListener(vm.vari[0].SFE_OPERATION_WITNESS_REQUIRED, 'SFE_OP_WITNESS_REQUIRED')">
-                    <option ng-repeat="select in vm.reqSfeWitnessList" value="{{select.value}}">{{select.name}}</option>
-                </select>
-            </div>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPERATION_WITNESS}}">{{vm.vari[0].OPERATION_WITNESS}}</legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div>
+                                <label>{{vm.vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
+                            </div>
+                            <div>
+                                <select class="form-control" ng-model="vm.reqSfeWitness">
+                                    <option ng-repeat="select in vm.reqSfeWitnessList" value="{{select.value}}">{{select.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label>{{vm.vari[0].APPROVAL_GROUP }}</label>
+                            <input type="text" maxlength="8" ng-model="vm.approvalGroup" capitalize="true" class="form-control"/>
+                            <span ng-click="vm.openApprovalGroupFindForm()" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+            </fieldset>
         </div>
         <div class="col-md-4 col-sm-4">  
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}">{{vm.vari[0].OPERATION_CONTROL}}</label>
@@ -154,6 +170,9 @@
 
 <!-- Operation Code -->
 <tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+
+<!-- Approval Group find form -->
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 
 <!-- Warning Modal -->
 <div class="modal" id="operationCodeQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

@@ -1,4 +1,4 @@
-// LINT_TAG CEF69AC26EACA084EEB6C3DA8B8E9F3751670B1A854654F7D22B46504F5C3769
+// LINT_TAG D4C2A952A2E7FD236566CF13D866BF93D31DF38FAFB89031B7A098E462DE8D96
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -93,6 +93,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.sfeGroupManagementWoGridContainer = this.enums.SFE_GROUP_MANAGEMENT_WO_GRID_CONTAINER;
         this.domain.sfeSerialListingForGroupCreationGridContainer = this.enums.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_CONTAINER;
         this.domain.sfeSerialListingForGroupCreationGenericName = this.enums.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_GENERIC_NAME;
+        this.witnessHistContainer = this.enums.SFE_WITNESS_HISTORY_GRID_CONTAINER;
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData = [];
         this.viewTimeGridData = [];
@@ -240,6 +241,13 @@ class ShopFloorExecutionController extends ComponentController {
             "isReadOnly": true,
             "dataSource": this,
             "bindValue":  "witnessComments"
+        };
+
+        this.witnessHistCommentsTextElement = {
+            "id":         "witHistComText",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue":  "witnessHistComments"
         };
 
         $(document).keyup(function (e) {
@@ -500,9 +508,22 @@ class ShopFloorExecutionController extends ComponentController {
             "viewingDoc":          false
         };
 
+        this.witnessHistCommentAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
         this.setupAttachBars(this.resultsAttachSettings);
         this.setupAttachBars(this.witnessCommentAttachSettings);
         this.setupAttachBars(this.viewOverrideAttachSettings);
+        this.setupAttachBars(this.witnessHistCommentAttachSettings);
     }
 
     disableSubMenu(thisScope) {
@@ -1564,15 +1585,20 @@ class ShopFloorExecutionController extends ComponentController {
 
     //Memo text from G_MEMO_TEXT
     loadMemoText(rowData, thisScope) {
+        let mtsn = rowData.workOrderNoteMtsn ? rowData.workOrderNoteMtsn : rowData.witnessCommentMtsn ? rowData.witnessCommentMtsn : 0;
         let descriptionMemoReqDto = {
             "moduleType":   "G",
             "rStatus":      "A",
-            "mtsn":         rowData.workOrderNoteMtsn ? rowData.workOrderNoteMtsn : 0,
+            "mtsn":         mtsn,
             "businessUnit": this.userData.businessUnit
         };
         this.dataService.getMemoText(descriptionMemoReqDto)
             .then(data => {
-                thisScope.woNotes = data.data.text;
+                if (rowData.witnessCommentMtsn > 0) {
+                    thisScope.witnessHistComments = data.data.text;
+                } else {
+                    thisScope.woNotes = data.data.text;
+                }
             });
     }
 
@@ -4636,8 +4662,13 @@ class ShopFloorExecutionController extends ComponentController {
         this.witnessCommentAttachSettings.isViewOnly = true;
         this.witnessComments = "";
         this.witnessAuthenticated = false;
+        this.witnessHistCommentAttachSettings.attachmentGrp = 0;
+        this.witnessHistCommentAttachSettings.isViewOnly = true;
+        this.witnessHistComments = "";
+        this.forceSelectFirstRow = true;
         angular.element("#witnessModal").modal("show");
         this.setFocusToBarcodeInput("barCodeInputWitnessModal");
+        this.witnessHistConfig = this.getWitnessHistConfig();
     }
 
     disableWitness() {
@@ -4656,6 +4687,12 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    getCurrentOperationInfoOperationValue(value) {
+        let operationValue = this.domain.currentOperationInfo && this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation[value] ? this.domain.currentOperationInfo.operation[value] : "";
+
+        return operationValue;
+    }
+
     authWitnessLogin() {
         this.witnessSerialSet = false; //used to determine how witness serial assign is used.
         this.ssoAuth = false;
@@ -4663,9 +4700,12 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.ssoAuth) {
             //TODO when ssoAuth is done, just add in here
         } else {
+            let approvalGroup = this.getCurrentOperationInfoOperationValue('approvalGroup');
             let params = {
-                "loginId":  this.witnessLoginId,
-                "password": this.witnessPassword, //TODO encrypt somehow?
+                "loginId":       this.witnessLoginId,
+                "password":      this.witnessPassword, //TODO encrypt somehow?
+                "businessUnit":  this.userData.businessUnit,
+                "approvalGroup": approvalGroup,
             };
             var self = this;
             this.dataService.supervisorAuthenticate(params).then(data => {
@@ -4674,6 +4714,10 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element('#sfeWarningMess').modal('show');
                 } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
                     self.warningMessage = self.vari[0].CONTACT_SYSTEM_ADMIN;
+                    angular.element('#sfeWarningMess').modal('show');
+                } else if (data.data.message == 'LOGIN_ID_NOT_ASSOCIATED_WITH_AUTHORIZED_APPROVAL_GROUP') {
+                    self.warningMessage = self.vari[0].LOGIN_ID_NOT_ASSOCIATED_WITH_AUTHORIZED_APPROVAL_GROUP;
+                    self.focusId = 'witnessLoginId';
                     angular.element('#sfeWarningMess').modal('show');
                 } else if (data.data.message) {
                     self.warningMessage = self.getVariMessage(data.data.message);
@@ -4912,14 +4956,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     getWitnessTransQuantity() {
         let mfgQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : 0;
-        let currentOp = this.domain.currentOperationInfo;
-        let params = {
-            "workOrder":     this.domain.selectedWorkOrderData.workOrder,
-            "businessUnit":  this.userData.businessUnit,
-            "operationCode": currentOp.woOperationStepRecord.operationCode,
-            "stepOrder":     currentOp.woOperationStepRecord.stepOrder,
-            "stepOrderSub":  currentOp.woOperationStepRecord.stepOrderSub
-        };
+        let params = this.getWitnessTransListParams();
         let quantity = 0;
         this.shopFloorExecutionService.getOpWitnessTransList(params).then(data => {
             for (var item in data.hasWitnessedList) {
@@ -4928,6 +4965,26 @@ class ShopFloorExecutionController extends ComponentController {
             this.witnessCompleteQuantity = quantity;
             let completionQty = this.witnessCompleteQuantity - mfgQty;
             this.completionQty = completionQty < 0 ? 0 : completionQty;
+        });
+    }
+
+    getWitnessTransListParams() {
+        let currentOp = this.domain.currentOperationInfo;
+        let params = {
+            "workOrder":     this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit":  this.userData.businessUnit,
+            "operationCode": currentOp.woOperationStepRecord.operationCode,
+            "stepOrder":     currentOp.woOperationStepRecord.stepOrder,
+            "stepOrderSub":  currentOp.woOperationStepRecord.stepOrderSub
+        };
+        return params;
+    }
+
+    getWitnessTransQuantityWithLoginIdDetails() {
+        let params = this.getWitnessTransListParams();
+
+        this.shopFloorExecutionService.getOpWitnessTransListWithLoginIdDetails(params).then(data => {
+            this.witnessHistGridData = data.hasWitnessedList;
         });
     }
 
@@ -15590,6 +15647,60 @@ class ShopFloorExecutionController extends ComponentController {
         lowerLevel.qaConfirmed = 'F';
         lowerLevel.whoQaConfirmed = null;
         lowerLevel.dateQaConfirmed = null;
+    }
+
+    witnessModalTabChange(event, tabId) {
+        if (tabId == 'witnessHistory') {
+            this.getWitnessTransQuantityWithLoginIdDetails();
+        }
+        openTab(event, tabId);
+    }
+
+    witnessHistClickOk(event) {
+        angular.element("#witnessModal").modal("hide");
+        openTab(event, 'witnessAuthenticate');
+    }
+
+    getWitnessHistConfig() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = self.shopFloorExecutionService.getWitnessHistListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'cell'
+        };
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.paginate = false;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 320;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            var dataGrid = getGridInstance( self.witnessHistContainer );
+            var keys = dataGrid.getSelectedRowKeys();
+            if ( (keys.length == 0 || self.forceSelectFirstRow) && self.witnessHistGridData && self.witnessHistGridData.length > 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                self.forceSelectFirstRow = false;
+                let rowdata = e.component.getSelectedRowsData( 0 )[0];
+                if ( rowdata ) {
+                    self.loadMemoText ( rowdata, self );
+                    self.witnessHistCommentAttachSettings.attachmentGrp = rowdata.attachmentGrp || 0;
+                }
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if ( e.data ) {
+                self.loadMemoText (  e.data, self );
+                self.witnessHistCommentAttachSettings.attachmentGrp = e.data.attachmentGrp || 0;
+            }
+        };
+        return gridConfig;
     }
 }
 

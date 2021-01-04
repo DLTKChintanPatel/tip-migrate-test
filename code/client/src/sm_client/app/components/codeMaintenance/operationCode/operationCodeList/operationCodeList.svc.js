@@ -1,4 +1,4 @@
-// LINT_TAG DB9FC953C90685B38BC23B175E4865D7ED65D5FBEEFF174D7DAABC1F5A7C0C31
+// LINT_TAG DB61A152B93ED76DEDBF09FF36E95CEED7634CFE749BA06474636614BE778EF7
 'use strict';
 import $log from 'hlog';
 
@@ -277,7 +277,12 @@ class OperationCodeListService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.cloneAssociatedSpecInst == 'T' || data.cloneAssociatedSpecInst == true) ? true : false;
                     return cellvalue;
-                }
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.WITNESS_APPROVAL_GROUP
             }
         ];
         return columns;

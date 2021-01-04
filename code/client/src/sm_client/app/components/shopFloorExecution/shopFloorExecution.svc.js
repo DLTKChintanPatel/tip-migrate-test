@@ -1,4 +1,4 @@
-// LINT_TAG D42B7ED29617B7DDA07E4F6F5EC6B0DE9FAB42AD64E2FEA6B4EE332A2E17B042
+// LINT_TAG 5AE62022B4514754598ED9518D4C94F37F242F35E1D22F3E3AA82BA05F06F121
 'use strict';
 import $log from 'hlog';
 
@@ -51,6 +51,10 @@ class ShopFloorExecutionService {
         return this.dataService.getOpWitnessTransList(params).then(result => result.data);
     }
 
+    getOpWitnessTransListWithLoginIdDetails(params) {
+        return this.dataService.getOpWitnessTransListWithLoginIdDetails(params).then(result => result.data);
+    }
+
     getOperationNotes(request) {
         return this.dataService.getOperationNotes(request).then(result => result.data);
     }
@@ -93,6 +97,42 @@ class ShopFloorExecutionService {
 
     getTraceableConfigList ( params ) {
         return this.dataService.getTraceableConfigList( params ).then( result => result.data );
+    }
+
+    getWitnessHistListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'whoWitnessed',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateWitnessed',
+                "caption":   lang.DATE_WITNESSED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'serialNum',
+                "caption":   lang.SERIAL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption":   lang.WITNESS_QUANTITY
+            },
+        ];
+        return columns;
     }
 
     getOpListGridColumns(lang) {

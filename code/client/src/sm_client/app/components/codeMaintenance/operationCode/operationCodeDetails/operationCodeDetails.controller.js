@@ -1,4 +1,4 @@
-// LINT_TAG F5EE3324BBFD5AC6EACFFD57022C34392BBC54DB6F28C16D48D3233134545BC0
+// LINT_TAG 46B787EAD0A4A0BB2DEF9DC5EA7033C6E463D6E9269A09F5592AAC455AD5875A
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -8,6 +8,7 @@ import { openOperationUpdateForm } from '../../../common/operationUpdateForm/ope
 import { getToolBarConfig, initGridStateStoring, gridDoubleClick, getGridInstance } from '../../../grid/grid.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 class OperationCodeDetailsController extends OperationCodeController {
     constructor ( operationCodeDetailsService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService, $compile ) {
         super( 'operationCodeDetails', dataService, operationcodedomain, operationCodeDetailsService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService, $timeout, $location );
@@ -236,6 +237,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.isAttachmentGrpTemplateRevised = "F";
         this.operationRecord.useForFaiProcessing = "T";
         this.operationRecord.reqSfeWitness = "N";
+        this.operationRecord.approvalGroup = "";
         this.requiredToolsList = [];
 
         this.operationRecord.planApprovalStatus = this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
@@ -579,13 +581,10 @@ class OperationCodeDetailsController extends OperationCodeController {
                         "requiredToolsList":              this.requiredToolsList
                     };
                     this.operationCodeDetailsService.saveOrUpdateOperationCodeData( params ).then( data =>{
-                        if ( data.message == "DUPLICATE_OPERATION_CODE" ) {
-                            this.warningMessage = this.vari[0][data.message];
-                            angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-                        } else if ( data.message == "NO_DATA_CHANGES" ) {
+                        if ( data.message == "NO_DATA_CHANGES" ) {
                             this.isDataModified = false;
                         } else if ( data.message ) {
-                            this.warningMessage = data.message;
+                            this.warningMessage = this.getVariMessage(data.message);
                             angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
                         } else {
                             this.operationRecord = data.operationRecord;
@@ -706,6 +705,10 @@ class OperationCodeDetailsController extends OperationCodeController {
             setTimeout( function () {
                 $( "#operationCodeField" ).focus();
             }, 250 );
+        } else if ( this.warningMessage == this.vari[0].INVALID_APPROVAL_GROUP ) {
+            setTimeout( () => {
+                $( "#approvalGroupField" ).focus();
+            }, 250 );
         }
     }
 
@@ -777,6 +780,19 @@ class OperationCodeDetailsController extends OperationCodeController {
         if (this.operationRecord.allowGroupOpCompletion === 'T') {
             this.operationRecord.reqSfeWitness = 'N';
         }
+    }
+
+    disableSfeOpWitnessRequired() {
+        return this.operationRecord.launchExternalType != 'N' || this.screenIsViewOnly || this.isPlanApproved || this.operationRecord.allowGroupOpCompletion === 'T' || this.userData.businessUnitObj.activateOpWitness === 'F';
+    }
+
+    openApprovalGroupFindForm() {
+        openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
+    }
+
+    approvalGroupClickOk(data) {
+        this.operationRecord.approvalGroup = data.apprGrp;
+        this.dataModified();
     }
 }
 

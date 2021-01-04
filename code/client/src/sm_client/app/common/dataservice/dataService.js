@@ -1,5 +1,5 @@
 
-// LINT_TAG F224F56A8AE3DDB2745240FF7E01594B1A246B1E5C89F0E142B0DA73F7426C27
+// LINT_TAG FCA1AEAB6BE5C646B1ECA0D75F945115CE9DA5F104DCB286968A381CA76A1EA6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4952,6 +4952,10 @@ class DataService {
 
     getOpWitnessTransList(params) {
         return this.doPut('sf/getOpWitnessTransList', params);
+    }
+
+    getOpWitnessTransListWithLoginIdDetails(params) {
+        return this.doPut('sf/getOpWitnessTransListWithLoginIdDetails', params);
     }
 
     getTcManageIndentureList(params) {
