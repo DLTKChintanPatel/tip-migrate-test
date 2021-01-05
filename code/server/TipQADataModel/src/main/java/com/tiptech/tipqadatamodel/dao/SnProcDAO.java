@@ -657,6 +657,16 @@ public class SnProcDAO extends BaseDAO {
         return records;
     }
 
+    public List<GSerialAssignAudit> getGSerialAssignAuditList ( String serialnum, String partNumber, String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( GSerialAssignAudit.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "serialnum", serialnum ) );
+        ca.add( Restrictions.eq( "partNumber", partNumber ) );
+        List<GSerialAssignAudit> gSerialAssignAudit = ca.list();
+        return gSerialAssignAudit;
+    }
+
     public List<GSerialAssign> getGSerialAssignRecordsForPartSerialAndBUCombination ( String partNumber, String serialNumber, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -1176,6 +1186,13 @@ public class SnProcDAO extends BaseDAO {
                     snTransCurr.setNextOperationStepOrder( 0L );
                     snTransCurr.setNextOperationStepOrderSub( 0L );
                     saveSnTransCurrWithBatch( snTransCurr , null, null );
+                }
+
+                List<GSerialAssignAudit> gSerialAssignAudit = getGSerialAssignAuditList(serialAssignment.getSerialNum(), partNumber, businessUnit);
+                if ( !gSerialAssignAudit.isEmpty() ) {
+                    for (GSerialAssignAudit serialAssignAudit : gSerialAssignAudit) {
+                        session.delete(serialAssignAudit);
+                    }
                 }
             }
             tx.commit();
