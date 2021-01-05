@@ -14,9 +14,9 @@ class ApqTypeListController extends ApqTypeController {
         this.apqTypeListGenericName = this.enums.APQ_TYPE_LIST_GRID_GENERIC_NAME;
         this.apqTypeListCurrentGridConfig = this.getApqTypeListCurrentGridConfig(this);
 
-        if (!this.$state.previousState.name.includes("app.codemaintenance.countrycode")) {
-            this.domain.clear();
-        }
+        // if (!this.$state.previousState.name.includes("app.codemaintenance.countrycode")) {
+        //     this.domain.clear();
+        // }
 
         this.loadData();
         let self = this;
