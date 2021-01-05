@@ -2071,7 +2071,12 @@ public class TraceableConfigurationListService {
                 requestDTO.getUlTraceCode(),
                 requestDTO.getUlPartNumber(),
                 businessUnits);
-
+        if(snUpperLevelDtos != null && requestDTO.isExcludeCompletedConfigurations()) {
+            snUpperLevelDtos = snUpperLevelDtos
+                    .stream()
+                    .filter(upperLevel -> !"T".equals(upperLevel.getIsConfigComplete()))
+                    .collect(Collectors.toList());
+        }
         for(SnUpperLevelDTO snUpperLevelDto : snUpperLevelDtos) {
             if(snUpperLevelDto.getUlConfigMtsn() == null) {
                 snUpperLevelDto.setUlConfigMtsn(0L);

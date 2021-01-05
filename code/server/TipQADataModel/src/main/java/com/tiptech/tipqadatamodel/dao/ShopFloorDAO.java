@@ -1228,7 +1228,11 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.PART_FAMILY,  \n" );
         sb.append( "G_PROJECT.PRIORITY_RATING, \n" );
         sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP, \n" );
-        sb.append( " G_WORK_ORDERS.LOT_CODE ");
+        sb.append( " G_WORK_ORDERS.LOT_CODE, ");
+        sb.append( " G_WORK_ORDERS.PROJECT_ID, ");
+        sb.append( " G_WORK_ORDERS.TASK_ID, ");
+        sb.append( " G_WORK_ORDERS.PLANNING_GROUP, ");
+        sb.append( " G_WORK_ORDERS.HOST_ORGANIZATION ");
         sb.append( "FROM G_WORK_ORDERS \n" );
         for ( String join : joins ) {
             sb.append( join );
@@ -1322,6 +1326,14 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPriorityRating( (String) item[37] );
             dto.setAttachmentGrp(( (BigDecimal) item[38] ).longValue() );
             dto.setLotCode((String) item[39]);
+            if(item[40] != null) {
+                dto.setProjectId(( (BigDecimal) item[40] ).longValue() );
+            }
+            if(item[41] != null) {
+                dto.setTaskId(( (BigDecimal) item[41] ).longValue() );
+            }
+            dto.setPlanningGroup((String) item[42]);
+            dto.setHostOrganization((String) item[43]);
             response.add( dto );
         }
 
