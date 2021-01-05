@@ -1,4 +1,4 @@
-// LINT_TAG CEB1A94C99E0074CE5D73476E265575DB7256707249DCA95AF0E2F80DC7DBCF
+// LINT_TAG FE03DD0AABA13672AB7AD8382BF30264B74D8648979EF8B13F3EF047BFEE6CE8
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1671,7 +1671,7 @@ class tcDetailService {
                 }
             }
         }
-        this.nextId = 0;
+        this.nextId = thisScope.tcLowerLevelList.length;
         tcLowerLevelListForResultList.forEach( function ( element ) {
             element.id = this.nextId++;
             if (!element.llSerialNumber && associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'I') {
