@@ -1,4 +1,4 @@
-// LINT_TAG F82256659D076BD74959BA1714E40A65C0E317B558AE147FC67815AA302629B8
+// LINT_TAG FA4C83A40539CAB549F2F15A7D7C48A3E9F26C0195EDA55C19B4C1938ACB6D8A
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -79,7 +79,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         this.isScreenReadOnly = false;
         this.ipcommoncriteriadomain.createNewDisable = false;
         this.ipcommoncriteriadomain.saveDataDisable = this.ipcommoncriteriadomain.modifiedCritRecord ? false : true;
-        if ( this.ipcommoncriteriadomain.accessType != "E" || this.ipcommoncriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( this.ipcommoncriteriadomain.accessType != "E" || this.ipcommoncriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) || this.objectIsEmpty(this.ipcommoncriteriadomain.selectedListRow)) {
             this.isScreenReadOnly = true;
             // $( '#reviewApprovalComments' ).attr( 'contenteditable', !this.isScreenReadOnly );
             this.ipcommoncriteriadomain.deleteDisable = true;
