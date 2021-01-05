@@ -1,4 +1,4 @@
-// LINT_TAG 74F03B1817686CCBF98DCF57D02C06C92A41AECB7E38EA2B663CC35FF34A6EA
+// LINT_TAG 6E61645FF91BEDF9EC87638C4716B751492143DCAECD528ED8C7852D6A1A99DD
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -27,6 +27,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
         this.customElementData = {};
         this.buildElementsList = {};
+        this.originalTimeLapseEvents = [];
 
         this.visibleAttachSettings = {
             "isViewOnly":          !this.canEditOrDeleteSpecificInstruction(),
@@ -626,6 +627,15 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                             "operationCode":             this.domain.workInstructions.selectedOperationStep.operationCode
                         });
                     }
+
+                    if (dataSegments.length > 1) {
+                        //TWJ-3121: Last time lapse row should have the current operation code
+                        let selectedOperationRecord = data.find(opRecord => opRecord.operationCode == this.domain.workInstructions.selectedOperationStep.operationCode);
+                        if (selectedOperationRecord) {
+                            dataSegments[dataSegments.length - 1].operationCodeCollectionPk = selectedOperationRecord.operationCodeCollectionPk;
+                        }
+                    }
+
                     timeLapseEvent.attributes = dataSegments;
 
                     if ( isNew ) {
@@ -690,7 +700,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
     getTimeLapseEventListGridConfig(selectedRow) {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.specificInstructionDetailsService.getTimeLapseEventListColumns(this.vari[0]);
+        gridConfig['columns'] = this.getTimeLapseEventListColumns(this.vari[0]);
         gridConfig['filterRow'] = {
             "visible": false
         };
@@ -1651,6 +1661,110 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         this.assignUILayoutDataSources(this.customDataCaptureView);
         this.buildCustomDataElements();
         //this.customDataCaptureView = this.domain.customDataCaptureView ? angular.copy(this.domain.customDataCaptureView) : [];
+    }
+
+    getTimeLapseEventListColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'label',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.SEGMENT_NAME,
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'elementType',
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "caption":            lang.SEGMENT_TYPE,
+                "calculateCellValue": function (data) {
+                    let cellvalue = null;
+                    if (data.elementType == 'datetime')
+                        cellvalue = lang.DATE_AND_TIME;
+                    else if (data.elementType == 'timeLapseEvent')
+                        cellvalue = lang.TIME_LAPSE_EVENT;
+
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'warnPriorToFailure',
+                "caption":            lang.WARN_PRIOR_TO_FAILURE,
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.warnPriorToFailure == 'T' || data.warnPriorToFailure == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'warnMinutes',
+                "dataType":           'number',
+                "cssClass":           'readonly',
+                "caption":            lang.WARN_MINUTES,
+                "allowEditing":       false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.warnMinutes ? data.warnMinutes : null;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'minDuration',
+                "dataType":           'number',
+                "cssClass":           'readonly',
+                "caption":            lang.MINIMUM_DURATION,
+                "allowEditing":       false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.minDuration ? data.minDuration : null;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'maxDuration',
+                "dataType":           'number',
+                "cssClass":           'readonly',
+                "caption":            lang.MAXIMUM_DURATION,
+                "allowEditing":       false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.maxDuration ? data.maxDuration : null;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operationCodeCollectionPk',
+                "dataType":     'text',
+                "allowEditing": true,
+                "caption":      lang.OPERATION_CODE_COLLECTION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType":  'number',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subStepOrder',
+                "dataType":  'number',
+                "caption":   lang.SUB_STEP_ORDER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operationCodeEvaluated',
+                "dataType":     'text',
+                "cssClass":     'readonly',
+                "caption":      lang.OPERATION_CODE_EVALUATED,
+                "allowEditing": false
+            }
+        ];
+        return columns;
     }
 }
 

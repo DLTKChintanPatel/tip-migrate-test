@@ -1,4 +1,4 @@
-// LINT_TAG 1CFDE3DDB12DADD47E71AE8FF604BA4BA30B88E96F36AA742AF5A911675AEB62
+// LINT_TAG B72FA047F88C95093CA79641F21FCAB3DF5198EE70E34E4837AF5E6CFDAC3CB6
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1599,6 +1599,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             "operationCode":             this.specificInstructionRecord.operationCode
                         });
                     }
+
+                    if (dataSegments.length > 1) {
+                        //TWJ-3121: Last time lapse row should have the current operation code
+                        let selectedOperationRecord = data.find(opRecord => opRecord.operationCode == this.specificInstructionRecord.operationCode);
+                        if (selectedOperationRecord) {
+                            dataSegments[dataSegments.length - 1].operationCodeCollectionPk = selectedOperationRecord.operationCodeCollectionPk;
+                        }
+                    }
+
                     timeLapseEvent.attributes = dataSegments;
 
                     if ( isNew ) {
