@@ -1,4 +1,4 @@
-// LINT_TAG 1DE52538FDE5C24F7423A3E147CEE80BA1BED9A1AA6BF351CCFFE217FD701A4E
+// LINT_TAG DF2AA33321E36802094AB0B2FA3157E0D8A8DFC8FE7D63F4E6BC87BB4FBFF918
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -318,9 +318,14 @@ public class SecurityGroupService {
     public SecGrpToApprRelListResponseDTO getSecToApprRelList(SecGrpRelListRequestDTO request) {
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
         List<SecGrpToApprDTO> res = new ArrayList();
-
+        List<GSecToApprGrp> secGrpToApprList = new ArrayList();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<GSecToApprGrp> secGrpToApprList = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToApprGrp.class);
+
+        if (!isNull(request.getSecurityGroupList()) && request.getSecurityGroupList().size() > 0) {
+            secGrpToApprList = securityDao.getSecGrpRelList(request.getSecurityGroupList(), request.getBusinessUnit(), GSecToApprGrp.class);
+        } else {
+            secGrpToApprList = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToApprGrp.class);
+        }
 
         for (int i = 0; i < secGrpToApprList.size(); i++) {
             SecGrpToApprDTO obj = new SecGrpToApprDTO();

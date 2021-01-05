@@ -1,4 +1,4 @@
-// LINT_TAG 680F77B8DDAFE2EC55674580DE3E5F2CBD1859C8878BB429EF9645F25CCD2CFF
+// LINT_TAG 8250AFCFD0B394FCB0339E2E222BB5557B3A73F5FA041E12F31558A3F90A0F3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,6 +107,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String projectPriorityRating;
     private Long prioritySequence;
     private Long hostWorkOrderPriority;
+    private long changeEventNum;
     
 
     public String getPlanApprovalStatus() {
@@ -719,5 +720,13 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setHostWorkOrderPriority(Long hostWorkOrderPriority) {
         this.hostWorkOrderPriority = hostWorkOrderPriority;
+    }
+
+    public long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+    public void setChangeEventNum(long changeEventNum) {
+        this.changeEventNum = changeEventNum;
     }
 }

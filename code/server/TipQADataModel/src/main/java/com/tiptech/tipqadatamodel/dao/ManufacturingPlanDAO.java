@@ -1,4 +1,4 @@
-// LINT_TAG 1DD80B91FBE46D9FC53D368466E3A548D6BA8A4EF41D913110322DC08A079AAB
+// LINT_TAG A45A90A35D5E6BC4B915D8D4021A4CEE1EBA957D6ECBB9A0897F1CFB97D7FFFF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1750,5 +1750,64 @@ public class ManufacturingPlanDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.NE, "planNumber" ,ignoringPlanNumber));
         }
         return queryList(GManufacturingPlan.class, conditions);
+    }
+
+    public List<SnSpecInstructions> getSpecificInstructionsForMfgPlan(String operationCode,
+                                                                      long planNumber,
+                                                                      long planRevision,
+                                                                      String partNumber,
+                                                                      String partRevision,
+                                                                      String mrpRouteRev,
+                                                                      String alternate,
+                                                                      List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
+        sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
+        sql.append("        FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B");
+        sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
+        sql.append("        AND A.SPEC_INST_REV = B.SPEC_INST_REV");
+        sql.append("        AND A.BUSINESS_UNIT = B.BUSINESS_UNIT");
+        sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
+        sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
+        sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
+        sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
+        sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
+        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+        sql.append("        AND A.OPERATION_CODE = :operationCode");
+        sql.append("        AND A.PART_NUMBER = :partNumber");
+        sql.append("        AND A.PART_REVISION = :partRevision");
+
+        if (!isNullorEmpty(mrpRouteRev)) {
+            sql.append("        AND A.MRP_ROUTE_REV = :mrpRouteRev");
+        }
+
+        if (!isNullorEmpty(alternate)) {
+            sql.append("        AND A.ALTERNATE = :alternate");
+        }
+
+        sql.append("        AND A.R_STATUS = 'A'");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("partRevision", partRevision);
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        if (!isNullorEmpty(mrpRouteRev)) {
+            query.setParameter("mrpRouteRev", mrpRouteRev);
+        }
+
+        if (!isNullorEmpty(alternate)) {
+            query.setParameter("alternate", alternate);
+        }
+
+        List<SnSpecInstructions> specificInstructions = query.list();
+
+        return specificInstructions;
     }
 }

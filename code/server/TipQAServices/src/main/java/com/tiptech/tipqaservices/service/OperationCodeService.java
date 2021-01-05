@@ -1,13 +1,15 @@
-// LINT_TAG AAAFCB5901F73E5C64149ADBEE5F36FB615A795808301B424ACC7BC80B4A60A9
+// LINT_TAG EE5CE3F9D57927FD3DB8E6E2F3417C77DE6694ADB8E1CA4E1CC905C19599DA67
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
@@ -97,6 +99,9 @@ public class OperationCodeService {
     
     @Autowired
     private CustomElementDAO customElementDAO;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
     
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit) throws Exception{
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
@@ -148,6 +153,14 @@ public class OperationCodeService {
         Date dateModified = dateUtils.getCurrentDBDate();
         if(!isNull(request)){
             List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getOperationRecord().getBusinessUnit());
+            String approvalGroup = request.getOperationRecord().getApprovalGroup();
+            if(!StringHelper.isNullorEmpty(approvalGroup)){
+                GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(businessUnits, approvalGroup);
+                if(isNull(gApprGroups)) {
+                    response.setMessage("INVALID_APPROVAL_GROUP");
+                    return response;
+                }
+            }
             if(request.isIsOperationCodeDetailUpdated()){
                 ManufacturingPlanDTO existingManufacturingPlanDto = new ManufacturingPlanDTO();
                 if(request.getOperationRecord().getPlanNumber() != 0){
@@ -460,7 +473,13 @@ public class OperationCodeService {
             }
         }
     }
-    
+
+    /**
+     * Clone operation code when steps are copied from one route to another
+     * @param req contains the info such as operation, mfg plan, routes to clone the operation for one route to another
+     * @return Returns the cloned operation when original operation is not common, returns null otherwise
+     * @throws Exception
+     */
     public GOperation cloneOperationCode(CloneOperationCodeRequestDTO req) throws Exception {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         
@@ -478,7 +497,7 @@ public class OperationCodeService {
             newOperationRecord = existingOpCodeRecord;
         } else {
             GOperation oldOperationRecord = operationDAO.getOperation(req.getOldOperationCode(), req.getOldPlanNumber(), req.getOldPlanRevision(), businessUnitList);
-            if (oldOperationRecord != null) {
+            if (oldOperationRecord != null && !"T".equals(oldOperationRecord.getCommonOperation())) {
                 newOperationRecord = new GOperation();
                 BeanUtils.copyProperties(oldOperationRecord, newOperationRecord);
                 newOperationRecord.setGOperationPk(0);

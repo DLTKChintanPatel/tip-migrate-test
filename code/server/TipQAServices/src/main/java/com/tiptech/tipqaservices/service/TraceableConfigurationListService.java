@@ -1,4 +1,4 @@
-// LINT_TAG 3788C6A5ECB9885BCE239282AB383E5E8C5533DC6E4F77236DAE6B9622F72E04
+// LINT_TAG 5F9A84A87B6B29DFB02DFE9615DF8E72083BFDA8853D2C929DC77AC2A3822BFB
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1454,7 +1454,7 @@ public class TraceableConfigurationListService {
                             ncChildChart.setNcsn(nc.getNcsn());
                             ncChildChart.setNcStatus(nc.getNcStatus());
                             ncChildChart.setNcWhoResp(nc.getNcWhoResp());
-                            ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, null, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp(), false, false, false));
+                            ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, null, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp(), false, false, false, null));
                             lastChildren.add(ncChildChart);
                         }
                     }
@@ -1490,7 +1490,7 @@ public class TraceableConfigurationListService {
                 tempChart.setTiCount(0);
             }
 
-            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, lowerList1.getLotCode(), lowerList1.getDateCode(), lowerList1.getHeatCode(), lowerList1.getTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen));
+            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, lowerList1.getLotCode(), lowerList1.getDateCode(), lowerList1.getHeatCode(), lowerList1.getTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen, lowerList1.getInventoryItemNumber()));
             tempChart.setTraceableItem(isTraceableItem(lowerList1));
             boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
@@ -1549,7 +1549,7 @@ public class TraceableConfigurationListService {
                         ncChildChart.setNcsn(nc.getNcsn());
                         ncChildChart.setNcStatus(nc.getNcStatus());
                         ncChildChart.setNcWhoResp(nc.getNcWhoResp());
-                        ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, null, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp(), false, false, false));
+                        ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, null, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp(), false, false, false, null));
                         chartChildren.add(ncChildChart);
                     }
                 }
@@ -1590,7 +1590,7 @@ public class TraceableConfigurationListService {
             responseChart.setTiCount(0);
         }
 
-        responseChart.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(), req.getUlPartNumber(), null, req.getUlOperation(), responseChart.getNcCount(), responseChart.getIpCount(), responseChart.getRiCount(), responseChart.getTiCount(), req.getWorkOrder(), req.getUlLotCode(), req.getUlDateCode(), req.getUlHeatCode(), req.getUlTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen));
+        responseChart.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(), req.getUlPartNumber(), null, req.getUlOperation(), responseChart.getNcCount(), responseChart.getIpCount(), responseChart.getRiCount(), responseChart.getTiCount(), req.getWorkOrder(), req.getUlLotCode(), req.getUlDateCode(), req.getUlHeatCode(), req.getUlTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen, null));
         responseChart.setChildren(chartChildren);
 
         response.setTraceableIndenturedTreeView(responseTree);
@@ -1600,7 +1600,7 @@ public class TraceableConfigurationListService {
         return response;
     }
 
-    public String traceableConfigurationChartStgGen(String sn, String pn, String partDesc, String op, int nc, int ip, int ri, int ti, String wo, String lotCode, String dateCode, String heatCode, String traceCode, String ncnumber, String ncStatus, String ncWhoResp, boolean isNcOpen, boolean isRiOpen, boolean isIpOpen) {
+    public String traceableConfigurationChartStgGen(String sn, String pn, String partDesc, String op, int nc, int ip, int ri, int ti, String wo, String lotCode, String dateCode, String heatCode, String traceCode, String ncnumber, String ncStatus, String ncWhoResp, boolean isNcOpen, boolean isRiOpen, boolean isIpOpen, String inventoryItemNumber) {
         String response = "";
         if(!isNullorEmpty(sn)) {
             response += ("S/N: " + sn + "</br>");
@@ -1619,6 +1619,9 @@ public class TraceableConfigurationListService {
         }
         if(!isNullorEmpty(traceCode)) {
             response += ("T/C: " + traceCode + "</br>");
+        }
+        if(!isNullorEmpty(inventoryItemNumber)) {
+            response += ("IIN: " + inventoryItemNumber + "</br>");
         }
         if(!isNullorEmpty(partDesc)) {
             response += (partDesc + "</br>");

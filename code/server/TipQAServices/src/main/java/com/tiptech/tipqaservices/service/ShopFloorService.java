@@ -1,4 +1,4 @@
-// LINT_TAG B655BB3C0D120A5BF0BDF103DC3619B805B25D5D3AC257F5D82BB8A5A1545D6B
+// LINT_TAG D3696206CCD3E2264B1220F8FD83EFA3BB0D4C9FAC6AD8FCFD7883D3F9E54E22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstReviewHistDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
+import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
@@ -108,6 +109,7 @@ import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponse
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GLotTransactMaterialGridDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.OpCodeSpecificSerializedGroupCreateInfoDTO;
@@ -119,6 +121,7 @@ import com.tiptech.tipqadatamodel.dto.OperationStepBatchDTO;
 import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReverseOpStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
@@ -155,6 +158,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransactMaterialGridDataDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateGWorkOrdersPickListRequestDTO;
@@ -203,6 +207,7 @@ import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDT
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnRequestDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnResponseDTO;
+import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonCompletableOpStepBatchDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeFailedDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
@@ -226,6 +231,9 @@ import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSfeGroupNotesRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveSpecificInstructionRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveSpecificInstructionResponseDTO;
+import com.tiptech.tipqaservices.dto.SecGrpRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToApprDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToApprRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignGetRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
@@ -250,6 +258,7 @@ import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseEventAttributesDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataForAllBatchesResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
@@ -474,6 +483,18 @@ public class ShopFloorService {
 
     @Autowired
     private GProjectTaskDAO gProjectTaskDAO;
+
+    @Autowired
+    private AccessService accessService;
+
+    @Autowired
+    private SecurityGroupService securityGroupService;
+
+    @Autowired
+    private NonconformanceListService nonconformanceListService;
+
+    @Autowired
+    private TestInspectListDAO testInspectListDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -1149,7 +1170,11 @@ public class ShopFloorService {
                 }
             }
         }
-        if (!instructions.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())) {
+
+        GOperation operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
+
+        if (!instructions.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())
+                && !includeSpecInstWithPlanZeroForCommonOperation(operationCode)) {
             final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(req.getPlanNumber(), req.getPlanRevision(), buList);
             instructions = instructions.stream()                
                 .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
@@ -1383,6 +1408,11 @@ public class ShopFloorService {
             return;
         }
 
+        if (!isNullorEmpty(req.getApprovalGroup()) && !validateSuperVisorApprovalGroup(req)) {
+            response.setMessage("LOGIN_ID_NOT_ASSOCIATED_WITH_AUTHORIZED_APPROVAL_GROUP");
+            return;
+        }
+
         businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
 
 //        List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
@@ -1395,6 +1425,25 @@ public class ShopFloorService {
 //            response.setMessage("USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE");
 //        }
         return;
+    }
+
+    private Boolean validateSuperVisorApprovalGroup(SupervisorAuthenticateRequestDTO req) {
+        Boolean approvalGrpValidated = false;
+        List<String> securityGrpList = accessService.getSecurityGroupList(req.getLoginId(), req.getBusinessUnit());
+        SecGrpRelListRequestDTO secGrpRelListRequestDTO = new SecGrpRelListRequestDTO();
+        secGrpRelListRequestDTO.setSecurityGroupList(securityGrpList);
+        secGrpRelListRequestDTO.setBusinessUnit(req.getBusinessUnit());
+        SecGrpToApprRelListResponseDTO secGrpToApprRelListResponseDTO= securityGroupService.getSecToApprRelList(secGrpRelListRequestDTO);
+        List<SecGrpToApprDTO> secGrpToApprDTOList = secGrpToApprRelListResponseDTO.getSecurityGrpToApprRelList();
+
+        for(SecGrpToApprDTO secGrpToApprDTO: secGrpToApprDTOList){
+            if(secGrpToApprDTO.getApprovalGroup().equals(req.getApprovalGroup())) {
+                approvalGrpValidated = true;
+                break;
+            }
+        }
+
+        return approvalGrpValidated;
     }
 
     public SFEClockResponseDTO getViewTime ( SFEClockRequestDTO req ) throws Exception {
@@ -3770,6 +3819,14 @@ public class ShopFloorService {
         response.setSuccess(shopFloorDAO.saveWitnessTrans(req));
         return response;
     }
+
+    public SFEWitnessTransResponseDTO getWitnessOpTransListForWitnessWithLoginIdDetails(SFEWitnessTransRequestDTO req){
+        SFEWitnessTransResponseDTO response = new SFEWitnessTransResponseDTO();
+        List<SfeWitnessTrans> hasWitnessedList = shopFloorDAO.getWitnessOpStepTransListWithLoginIdDetails(req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
+        response.setHasWitnessedList(hasWitnessedList);
+        return response;
+    }
+
     public SFEWitnessTransResponseDTO getWitnessOpTransListForWitness(SFEWitnessTransRequestDTO req){
         SFEWitnessTransResponseDTO response = new SFEWitnessTransResponseDTO();
         List<SfeWitnessTrans> notWitnessedList = new ArrayList<SfeWitnessTrans>();
@@ -3863,7 +3920,10 @@ public class ShopFloorService {
            }
        }
 
-        if (!instructionList.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())) {
+        GOperation operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), businessUnitList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
+
+        if (!instructionList.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())
+                && !includeSpecInstWithPlanZeroForCommonOperation(operationCode)) {
             final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
             instructionList = instructionList.stream()
                     .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent())
@@ -5454,4 +5514,133 @@ public class ShopFloorService {
         return response;
     }
 
+    public boolean includeSpecInstWithPlanZeroForCommonOperation(GOperation operationCode) {
+        return !isNull(operationCode) && "T".equals(operationCode.getCommonOperation()) && "F".equals(operationCode.getCloneAssociatedSpecInst());
+    }
+
+
+    public boolean decideDisableLogicForReverseFunction(TestInspectListRequestDTO req) throws Throwable {
+        if("S".equals(req.getOperationStatus()) && req.getQtyMfg().compareTo(BigDecimal.ZERO) == 0) {
+            //Fetch Associated nonconformance records
+            QueryRequestDTO ncQueryReq = new QueryRequestDTO();
+            ncQueryReq.setQueryType("NC");
+            ncQueryReq.setIgnoreSupplierRestriction(true);
+            String conditions = "{\"relation\":\"AND\",\"conditions\":[{\"columnValue\":121,\"operationValue\":\"31\",\"criteriaValue\":[\""
+                    + req.getWorkOrder()
+                    + "\"]},{\"columnValue\":232,\"operationValue\":\"1\",\"criteriaValue\":[\""
+                    + req.getStepOrder()
+                    + "\"]},{\"columnValue\":235,\"operationValue\":\"1\",\"criteriaValue\":[\""
+                    + req.getStepOrderSub()
+                    + "\"]},{\"columnValue\":218,\"operationValue\":\"1\",\"criteriaValue\":[\""
+                    + req.getOperationCode()
+                    + "\"]}]}\"";
+            ncQueryReq.setConditions(conditions);
+            NcSQMListResponseDTO associatedNcRecords = nonconformanceListService.queryListNc(ncQueryReq);
+
+            if(associatedNcRecords != null && associatedNcRecords.getNcList() != null && associatedNcRecords.getNcList().size() > 0) {
+                return true;
+            }
+
+            //fetch associated ip inspect records
+            List<String> busUnits = new ArrayList();
+            busUnits.add( userInfo.getBusinessUnit() );
+            if ( userInfo.getMasterBusinessUnit() != null ) {
+                busUnits.add( userInfo.getMasterBusinessUnit() );
+            }
+            List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList( busUnits, req.getWorkOrder(), req.getOperationCode(), Long.parseLong(req.getStepOrder()), Long.parseLong(req.getStepOrderSub()), "", userInfo.getRestrictCustomer() );
+
+            if(ipList != null && ipList.size() > 0) {
+                return true;
+            }
+
+            //fetch associated serialized test and inspect records
+            List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getMasterBusinessUnit(), req.getSerials());
+            if(testInspectList != null && testInspectList.size() > 0) {
+                if(testInspectList.size() == 1 && testInspectList.get(0).getDateCodeQuantity().equals(0L)) {
+                    return false;
+                }
+                return true;
+            }
+
+            return false;
+        }
+        return true;
+    }
+
+
+    public ReverseOpStatusResponseDTO reverseWorkOrderOperation(UpdateWorkOrderOperationStepsRequestDTO req) throws Exception {
+        ReverseOpStatusResponseDTO response = new ReverseOpStatusResponseDTO();
+
+        //Delete associated data segment batches
+        findAndDeleteAllAssocaitedBatchRecordsAndTransactionsForAStep(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit());
+
+
+        if("Y".equals(req.getAltOperation())) {
+            req.setOperationStatus("A");
+        } else {
+            req.setOperationStatus("W");
+        }
+        /*Even though the method name states start operation but it actually
+        updates the operation status of step according to the request dto */
+        workOrderDAO.startOperationStep(req, null);
+
+        response.setReversedOperationStatus(req.getOperationStatus());
+
+        return response;
+    }
+
+    public void findAndDeleteAllAssocaitedBatchRecordsAndTransactionsForAStep(String workOrder, String operationCode, long stepOrder, long stepOrderSub, String businessUnit) throws Exception {
+        long minStepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, stepOrderSub, businessUnit);
+        List<Object> recordsToBeDeleted = new ArrayList<>();
+
+        //Fetch Batch info
+        GetSfeBatchRecordsRequestDTO batchReq = new GetSfeBatchRecordsRequestDTO();
+        batchReq.setBusinessUnit(businessUnit);
+        batchReq.setSnsn(minStepSn);
+        batchReq.setWorkOrderSerializable(true);
+        GetSfeBatchRecordsResponseDTO batchResponse = getSfeBatchRecords(batchReq);
+        if(batchResponse != null && batchResponse.getBatchRecods() != null && batchResponse.getBatchRecods().size() > 0) {
+            for(SfeBatchRecordsDTO batchDto : batchResponse.getBatchRecods()) {
+                if(batchDto.getBatchReocord() != null) {
+                    List<SfeBatchRecordsHist> batchRecordHist = shopFloorDAO.getBatchRecordsHistoryByBatchPk(batchDto.getBatchReocord().getSfeBatchRecordsPk());
+                    recordsToBeDeleted.add(batchDto.getBatchReocord());
+                    if(batchRecordHist != null && batchRecordHist.size() > 0) {
+                        recordsToBeDeleted.addAll(batchRecordHist);
+                    }
+                }
+                if(batchDto.getSerialNumbersAssociatedToBatch() != null && batchDto.getSerialNumbersAssociatedToBatch().size() > 0) {
+                    recordsToBeDeleted.addAll(batchDto.getSerialNumbersAssociatedToBatch());
+                }
+            }
+
+            List<SnCustomData> allRecordedData = shopFloorDAO.getCustomDataListBySnsn(minStepSn, businessUnit);
+            if(allRecordedData != null && allRecordedData.size() > 0) {
+                recordsToBeDeleted.addAll(allRecordedData);
+            }
+
+
+            //Clear batch info from group records for the step
+            List<SfeWorkOrderGroups> workOrderGroupsForTheStep = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(minStepSn, businessUnit);
+            if(workOrderGroupsForTheStep != null && workOrderGroupsForTheStep.size() > 0) {
+                Date now = dateUtils.getCurrentDBDate();
+                for(SfeWorkOrderGroups groupRec : workOrderGroupsForTheStep) {
+                    groupRec.setBatchNumber(null);
+                    groupRec.setWhoModified(userInfo.getLoginId());
+                    groupRec.setRevision(groupRec.getRevision() + 1);
+                    groupRec.setDateModified(now);
+                }
+                shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(workOrderGroupsForTheStep, false);
+            }
+        }
+        //Delete 0 qty transaction (inserted to maintain integrity while starting the operation)
+        List<SnTransHist> transHistRecords = shopFloorDAO.getSnTransHistListForAOpStep(workOrder, operationCode, stepOrder, stepOrderSub, businessUnit);
+        transHistRecords = transHistRecords.stream().filter(record -> record.getDateCodeQuantity().equals(0L)).collect(Collectors.toList());
+        if(transHistRecords != null && transHistRecords.size() > 0) {
+            recordsToBeDeleted.addAll(transHistRecords);
+        }
+
+        if(recordsToBeDeleted.size() > 0) {
+            shopFloorDAO.deleteObjects(recordsToBeDeleted);
+        }
+    }
 }
