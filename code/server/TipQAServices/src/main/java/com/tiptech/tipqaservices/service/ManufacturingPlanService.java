@@ -1,4 +1,4 @@
-// LINT_TAG C23C7B6B12E577402291FF1761F73D7AD2BF43E47F447B53839D310B0E4E958
+// LINT_TAG 90530B5CF214974103B35D2A0DA534E3C25A28761B954F70C018823CCE533937
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -553,7 +553,7 @@ public class ManufacturingPlanService {
                 gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
                         req.getPlanNumber(), req.getPlanRevision(), userInfo.getLoginId(),
                         true, saveObjectList, customRecords, req.getForceCloneOperationList().contains(step.getOperationCode()));
-                cloneSpecificInstructionsToPlanForOperationStep(step, plan, instructionList, null, businessUnitList);
+                cloneSpecificInstructionsToPlanForOperationStep(step, plan, origOperation, instructionList, null, businessUnitList);
             } else {
                 gOp = gOperationByPlanCheck;
             }
@@ -716,7 +716,7 @@ public class ManufacturingPlanService {
                 gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
                         planNumber, planRevision, userInfo.getLoginId(),
                         true, saveObjectList, customRecords);
-                cloneSpecificInstructionsToPlanForOperationStep(step, plan, instructionList, instuctionRelList, businessUnitList);
+                cloneSpecificInstructionsToPlanForOperationStep(step, plan, origOperation, instructionList, instuctionRelList, businessUnitList);
             } else {
                 gOp = gOperationByPlanCheck;
             }
@@ -941,7 +941,7 @@ public class ManufacturingPlanService {
 
             if (continueCloneSpecInst) {
                 List<SnSpecInstructions> instructionList = new ArrayList<>();
-                cloneSpecificInstructionsToPlanForOperationStep(addstep, plan, instructionList, null, businessUnitList);
+                cloneSpecificInstructionsToPlanForOperationStep(addstep, plan, origOperation, instructionList, null, businessUnitList);
                 operationDAO.saveObjectListOfOperationWithCapture(Collections.<Object>emptyList(), Collections.<GOperation>emptyList(), null, instructionList);
             }
         }
@@ -3481,6 +3481,7 @@ public class ManufacturingPlanService {
 
     public void cloneSpecificInstructionsToPlanForOperationStep(GRouteOperationSteps step,
                                                                 GManufacturingPlan toPlan,
+                                                                GOperation origOperation,
                                                                 List<SnSpecInstructions> instructionsList,
                                                                 Map<Long,SnSpecInstructions> instructionRelList,
                                                                 List<String> businessUnitList) {
@@ -3549,6 +3550,12 @@ public class ManufacturingPlanService {
             instruction.setPartRevision(toPlan.getPartRevision());
             instruction.setMrpRouteRev(toPlan.getMrpRouteRev());
             instruction.setAlternate(toPlan.getAlternate());
+
+            if (origOperation != null && "T".equals(origOperation.getCommonOperation())) {
+                instruction.setStepOrder(step.getStepOrder());
+                instruction.setStepOrderSub(step.getStepOrderSub());
+            }
+
             instructionsList.add(instruction);
         }
     }
