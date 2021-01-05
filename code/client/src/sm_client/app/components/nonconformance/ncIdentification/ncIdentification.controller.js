@@ -982,25 +982,27 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     getDefaultContacts() {
-        let params = {
-            "supplier":     this.ncRecord.ncSupplier,
-            "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
-            "businessUnit": this.ncRecord.businessUnit
-        };
+        if(this.ncRecord && this.ncRecord.ncSupplier) {
+            let params = {
+                "supplier":     this.ncRecord.ncSupplier,
+                "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
+                "businessUnit": this.ncRecord.businessUnit
+            };
 
-        this.dataService.getSupplierDefaultContacts(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                angular.element('#warningMessNcIdent').modal('show');
-            } else {
-                if (data.data.contactList.length > 0) {
-                    this.defaultContacts[0] = data.data.contactList[0];
-                    if (data.data.contactList[1]) {
-                        this.defaultContacts[1] = data.data.contactList[1];
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    angular.element('#warningMessNcIdent').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.defaultContacts[1] = data.data.contactList[1];
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
     }
 
     /**Set screen in view only mode */

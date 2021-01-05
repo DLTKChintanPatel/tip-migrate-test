@@ -2194,10 +2194,10 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     getDefaultContacts () {
-        if ( this.caRecord ) {
+        if ( this.caRecord && this.caRecord.caSupplier ) {
             let params = {
                 "supplier":     this.caRecord.caSupplier,
-                "siteCode":     this.caRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.caRecord.siteCode ) ? 'N/A' : this.caRecord.siteCode,
                 "businessUnit": this.caRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{

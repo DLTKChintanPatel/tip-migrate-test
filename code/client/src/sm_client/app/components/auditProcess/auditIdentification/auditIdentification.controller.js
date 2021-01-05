@@ -2258,26 +2258,28 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     getDefaultContacts() {
-        let params = {
-            "supplier":     this.amRecord.supplier,
-            "siteCode":     this.amRecord.siteCode,
-            "businessUnit": this.amRecord.businessUnit
-        };
-        var self = this;
-        this.dataService.getSupplierDefaultContacts(params).then(data =>{
-            if (data.data.message) {
-                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                angular.element('#warningMess').modal('show');
-            } else {
-                self.defaultContacts = [];
-                if ( data.data.contactList.length > 0 ) {
-                    self.defaultContacts[0] = data.data.contactList[0];
-                    if ( data.data.contactList[1] ) {
-                        self.defaultContacts[1] = data.data.contactList[1];
+        if(this.amRecord && this.amRecord.supplier) {
+            let params = {
+                "supplier":     this.amRecord.supplier,
+                "siteCode":     this.isNullOrEmpty(this.amRecord.siteCode) ? 'N/A' : this.amRecord.siteCode,
+                "businessUnit": this.amRecord.businessUnit
+            };
+            var self = this;
+            this.dataService.getSupplierDefaultContacts(params).then(data =>{
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    self.defaultContacts = [];
+                    if ( data.data.contactList.length > 0 ) {
+                        self.defaultContacts[0] = data.data.contactList[0];
+                        if ( data.data.contactList[1] ) {
+                            self.defaultContacts[1] = data.data.contactList[1];
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
     }
 
     reassignAmPrompt() {

@@ -2468,24 +2468,26 @@ class SourceResultsController extends SourceInspectionController {
 
     getDefaultContacts() {
         let selected = this.domain.getResultData();
-        let params = {
-            "supplier":     selected.supplier,
-            "siteCode":     selected.riRecord ? selected.riRecord.siteCode : null,
-            "businessUnit": selected.businessUnit
-        };
-        this.dataService.getSupplierDefaultContacts(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                angular.element('#warningMess').modal('show');
-            } else {
-                if (data.data.contactList.length > 0) {
-                    this.defaultContacts[0] = data.data.contactList[0];
-                    if (data.data.contactList[1]) {
-                        this.defaultContacts[1] = data.data.contactList[1];
+        if (selected && selected.supplier) {
+            let params = {
+                "supplier":     selected.supplier,
+                "siteCode":     ((selected.riRecord && selected.riRecord.siteCode) ?  selected.riRecord.siteCode : 'N/A'),
+                "businessUnit": selected.businessUnit
+            };
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.defaultContacts[1] = data.data.contactList[1];
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
     }
 
     isNullOrEmpty(field) {
