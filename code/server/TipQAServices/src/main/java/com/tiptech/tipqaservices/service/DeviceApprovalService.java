@@ -1,10 +1,11 @@
-// LINT_TAG 6DAE012C34BD3BF375164C6175FC04FC411AC441FA493667C21EE4021EA6F91E
+// LINT_TAG 27CF2CA5605D25652B4ACC51DD4E6C85FA76403A4947C6EBB4313C1E0C776E0F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
@@ -74,6 +75,8 @@ public class DeviceApprovalService {
     private SnSetupDAO snSetupDAO;
     @Autowired
     private UserInfo userInfo;
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
 
     final static Logger logger = LogManager.getLogger(DeviceApprovalService.class);
 
@@ -370,6 +373,24 @@ public class DeviceApprovalService {
         return getLineMessage(snUpperLevel, false);
     }
 
+    private  boolean isAlterOperation(GWorkOrderOperationSteps opStep){
+        return ("A".equals(opStep.getOperationStatus()) && ("Y".equals(opStep.getAltOperation())));
+    }
+
+    private boolean traceableValidationCheck(SnLowerLevel lowerLevel, String workOrder, String businessUnit) {
+        if(isNullorEmpty(workOrder) || lowerLevel == null ) {
+            return true;
+        }
+        List<GWorkOrderOperationSteps> opStepListFromWO = workOrderDAO.getGWorkOrderOperationSteps(workOrder, businessUnit);
+        for(GWorkOrderOperationSteps opStep : opStepListFromWO) {
+            if(lowerLevel.getStepOrder() != null && lowerLevel.getStepOrderSub() != null
+                    && opStep.getStepOrder()==lowerLevel.getStepOrder() && opStep.getStepOrderSub() == lowerLevel.getStepOrderSub()){
+                return !isAlterOperation(opStep);
+            }
+        }
+        return true;
+    }
+
     private List<String> loadDeviceHistory(SnUpperLevel snUpperLevel, SnLowerLevel snLowerLevel, DeviceApprovalRequestDTO aRequest) throws SQLException {
         if(isNull(snUpperLevel.getIsConfigComplete()) || isNull(snUpperLevel.getDeviceApproved())) {
             throw new IllegalArgumentException(objToString(snUpperLevel, SnUpperLevel.class));
@@ -404,7 +425,8 @@ public class DeviceApprovalService {
         }
         if(snLowerLevel != null) {
             logger.log(Level.DEBUG, "Checking Lower Level Exceptions");
-            resultList.addAll(checkLlExceptions(snLowerLevel));
+            boolean traceabilityCheck = traceableValidationCheck(snLowerLevel, snUpperLevel.getWorkOrder(), snUpperLevel.getBusinessUnit());
+            resultList.addAll(checkLlExceptions(snLowerLevel, traceabilityCheck));
         }
         logger.log(Level.DEBUG, "Checking Upper Level Exceptions");
         resultList.addAll(checkUlExceptions(snUpperLevel, aRequest.getMasterBusinessUnit(), aRequest));
@@ -443,7 +465,8 @@ public class DeviceApprovalService {
                     resultList.add(getLineMessage(lowerUpperLevel));
                 }
                 logger.log(Level.DEBUG, "Processing Lower Level records - checking Lower Level Exceptions");
-                resultList.addAll(checkLlExceptions(newSnLowerLevel));
+                boolean traceabilityCheck = traceableValidationCheck(newSnLowerLevel, snUpperLevel.getWorkOrder(), snUpperLevel.getBusinessUnit());
+                resultList.addAll(checkLlExceptions(newSnLowerLevel, traceabilityCheck));
                 logger.log(Level.DEBUG, "Processing Lower Level records - checking Upper Level Exceptions");
                 resultList.addAll(checkUlExceptions(lowerUpperLevel, aRequest.getMasterBusinessUnit(), aRequest));
             } else {
@@ -934,13 +957,16 @@ public class DeviceApprovalService {
         return resultList;
     }
 
-    private List<String> checkLlExceptions(SnLowerLevel snLowerLevel) throws SQLException {
+    private List<String> checkLlExceptions(SnLowerLevel snLowerLevel, boolean checkTraceabilityValidation) throws SQLException {
         if(isNull(snLowerLevel.getAllowRevDifference())) {
             throw new IllegalArgumentException(objToString(snLowerLevel, SnLowerLevel.class));
         }
 
         List<String> resultList = new ArrayList();
-        String trace = checkTraceability(snLowerLevel);
+        String trace = "";
+        if(checkTraceabilityValidation) {
+            trace = checkTraceability(snLowerLevel);
+        }
         if(!trace.isEmpty()) {
             resultList.add(trace);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 5F9A84A87B6B29DFB02DFE9615DF8E72083BFDA8853D2C929DC77AC2A3822BFB
+// LINT_TAG 66C6915F99DB3CB49B100B2C087160959B7DD47F6B452B8CD514EC8EB28E6A22
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -3960,11 +3961,30 @@ public class TraceableConfigurationListService {
                 snUpperLevelDto.setUlConfigMtsn(0L);
             }
             List<LowerLevelResponseDTO> lowerLevelConfiguration = getLowerLevelConfiguration(snUpperLevelDto, businessUnits, gbu);
+            if(!isNullorEmpty(snUpperLevelDto.getWorkOrder()) && lowerLevelConfiguration.size() > 0) {
+                setAlterOperationFlag(lowerLevelConfiguration, snUpperLevelDto.getWorkOrder(), snUpperLevelDto.getBusinessUnit());
+            }
             response.setSnUpperLevel(snUpperLevelDto);
             response.setLowerConfigurationList(lowerLevelConfiguration);
         }
 
         return response;
+    }
+
+    private  boolean isAlterOperation(GWorkOrderOperationSteps opStep){
+        return ("A".equals(opStep.getOperationStatus()) && ("Y".equals(opStep.getAltOperation())));
+    }
+
+    private void setAlterOperationFlag(List<LowerLevelResponseDTO> lowerLevelConfiguration, String workOrder, String businessUnit) throws Exception {
+        List<GWorkOrderOperationSteps> opStepListFromWO = workOrderDAO.getGWorkOrderOperationSteps(workOrder, businessUnit);
+        for(LowerLevelResponseDTO lowerLevel : lowerLevelConfiguration) {
+            for(GWorkOrderOperationSteps opStep : opStepListFromWO) {
+                if(lowerLevel.getStepOrder() != null && lowerLevel.getStepOrderSub() != null
+                        && opStep.getStepOrder()==lowerLevel.getStepOrder() && opStep.getStepOrderSub() == lowerLevel.getStepOrderSub()){
+                    lowerLevel.setAlterOperation(isAlterOperation(opStep));
+                }
+            }
+        }
     }
 
     public TcGetResponseDTO getTcDrillDownData(TcGetLowerRequestDTO request) throws Exception {
