@@ -1,4 +1,4 @@
-// LINT_TAG 71C5BC828D6053B1385FCEC01D0E7B2CCB19FC54C8A71A1847C8BDD8D270AD57
+// LINT_TAG 7AB1BD3A3F843922F973CC95B181354DA12F5C403C5097CD399D34FC993A83D3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10374,6 +10374,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
             } else if (!this.isNullOrEmpty(this.currentLowerRecord.lotCode) && this.currentLowerRecord.traceByLotCode == 'T') {
+                this.selectedLotCode = this.currentLowerRecord.lotCode;
                 this.openTransactMaterialLotCodePrompt();
             } else {
                 this.appliedThroughInventoryItemNumber = false;
@@ -10958,6 +10959,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     openTransactMaterialLotCodePrompt () {
         this.hasSelectedLotCode = true;
+        this.selectInput("selectedTransactMaterialLotCode");
         angular.element('#transactMaterialLotCodePrompt').modal('show');
     }
 
@@ -15824,6 +15826,12 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element('#WorkOrderFind').modal('show');
             openWorkOrderFindForm(this, this.WORK_ORDER_FIND_FORM_CONTEXT.TRACEABILITY_MULTIPLE_WORK_ORDER, null, null, true, workOrderFindFormParams);
         }, 100);
+    }
+
+    selectInput(id) {
+        setTimeout(() => {
+            angular.element('#' + id).select();
+        }, 50);
     }
 
     async handleTraceabilityMultipleWorkOrders(workOrders) {
