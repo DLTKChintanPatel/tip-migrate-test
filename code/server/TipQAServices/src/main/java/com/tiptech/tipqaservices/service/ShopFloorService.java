@@ -2680,6 +2680,49 @@ public class ShopFloorService {
             criteria.add(" GWOOS.WORK_ORDER IS NULL ");
         }
 
+        if (req.getExcludingWorkOrders() != null && !req.getExcludingWorkOrders().isEmpty()) {
+            String concatenatedWorkOrders = req.getExcludingWorkOrders()
+                    .stream()
+                    .map(excludingWorkOrder -> "'" + excludingWorkOrder + "'")
+                    .collect(Collectors.joining(","));
+            StringBuilder sb = new StringBuilder();
+            sb.append("G_WORK_ORDERS.WORK_ORDER NOT IN (");
+            sb.append(concatenatedWorkOrders);
+            sb.append(")");
+
+            criteria.add(sb.toString());
+        }
+
+        if(req.getProjectId() != null) {
+            criteria.add("G_WORK_ORDERS.PROJECT_ID = '"+req.getProjectId()+"'");
+        } else if(req.getParametersNeedToBeChecked() != null && req.getParametersNeedToBeChecked().contains("projectId")) {
+            criteria.add("G_WORK_ORDERS.PROJECT_ID IS NULL");
+        }
+
+        if(req.getTaskId() != null) {
+            criteria.add("G_WORK_ORDERS.TASK_ID = '"+req.getTaskId()+"'");
+        } else if(req.getParametersNeedToBeChecked() != null && req.getParametersNeedToBeChecked().contains("taskId")) {
+            criteria.add("G_WORK_ORDERS.TASK_ID IS NULL");
+        }
+
+        if(!isNullorEmpty(req.getPlanningGroup())) {
+            criteria.add("G_WORK_ORDERS.PLANNING_GROUP = '"+req.getPlanningGroup()+"'");
+        } else if(req.getParametersNeedToBeChecked() != null && req.getParametersNeedToBeChecked().contains("planningGroup")) {
+            criteria.add("(G_WORK_ORDERS.PLANNING_GROUP IS NULL OR G_WORK_ORDERS.PLANNING_GROUP = '')");
+        }
+
+        if(!isNullorEmpty(req.getWarehouse())) {
+            criteria.add("G_WORK_ORDERS.WAREHOUSE = '"+req.getWarehouse()+"'");
+        } else if(req.getParametersNeedToBeChecked() != null && req.getParametersNeedToBeChecked().contains("warehouse")) {
+            criteria.add("(G_WORK_ORDERS.WAREHOUSE IS NULL OR G_WORK_ORDERS.WAREHOUSE = '')");
+        }
+
+        if(!isNullorEmpty(req.getHostOrganization())) {
+            criteria.add("G_WORK_ORDERS.HOST_ORGANIZATION = '"+req.getHostOrganization()+"'");
+        } else if(req.getParametersNeedToBeChecked() != null && req.getParametersNeedToBeChecked().contains("hostOrganization")) {
+            criteria.add("(G_WORK_ORDERS.HOST_ORGANIZATION IS NULL OR G_WORK_ORDERS.HOST_ORGANIZATION = '')");
+        }
+
         List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates, maxCnt );
         if(temp != null && maxCnt > 0 && temp.size() > maxCnt) {
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");

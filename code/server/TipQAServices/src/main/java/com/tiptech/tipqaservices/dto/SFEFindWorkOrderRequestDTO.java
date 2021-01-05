@@ -1,4 +1,4 @@
-// LINT_TAG 3A6C74B038A96C73118DAE5A214155DC8C808C2606416842BE7F6146BFEE3263
+// LINT_TAG A8167215748467CB8F61433A9B647598A169C234C9858F7ED5D03D7AF16CC5A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,13 @@ public class SFEFindWorkOrderRequestDTO {
     private String alternate;
     private boolean checkAlternate; // if true then will check alternate; if null then check for null alternate
     private String lotCode;
+    private List<String> excludingWorkOrders;
+    private Long projectId;
+    private Long taskId;
+    private String planningGroup;
+    private String warehouse;
+    private String hostOrganization;
+    private List<String> parametersNeedToBeChecked;
 
     public SFEFindWorkOrderRequestDTO () {
     }
@@ -278,5 +285,61 @@ public class SFEFindWorkOrderRequestDTO {
 
     public void setLotCode(String lotCode) {
         this.lotCode = lotCode;
+    }
+
+    public List<String> getExcludingWorkOrders() {
+        return excludingWorkOrders;
+    }
+
+    public void setExcludingWorkOrders(List<String> excludingWorkOrders) {
+        this.excludingWorkOrders = excludingWorkOrders;
+    }
+
+    public Long getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(Long projectId) {
+        this.projectId = projectId;
+    }
+
+    public Long getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(Long taskId) {
+        this.taskId = taskId;
+    }
+
+    public String getPlanningGroup() {
+        return planningGroup;
+    }
+
+    public void setPlanningGroup(String planningGroup) {
+        this.planningGroup = planningGroup;
+    }
+
+    public List<String> getParametersNeedToBeChecked() {
+        return parametersNeedToBeChecked;
+    }
+
+    public void setParametersNeedToBeChecked(List<String> parametersNeedToBeChecked) {
+        this.parametersNeedToBeChecked = parametersNeedToBeChecked;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
     }
 }
