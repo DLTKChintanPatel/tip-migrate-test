@@ -2483,6 +2483,10 @@
                     <div class="col-md-4" style="display: inline-block;">
                         <div class="pull-right">
                             <button type="button" class="btn btn-sm btn-primary btn-inline" 
+                                ng-disabled="vm.domain.sfeViewOnly" 
+                                ng-click="vm.traceabilityMultipleWorkOrderClicked()">{{vm.vari[0].MULTIPLE_WORK_ORDER}}
+                            </button>
+                            <button type="button" class="btn btn-sm btn-primary btn-inline" 
                                 ng-disabled="vm.domain.sfeViewOnly || !vm.valueSelected || !vm.traceableItemSelected" 
                                 ng-click="vm.applyValue()">{{vm.vari[0].APPLY_VALUE}}
                             </button>
