@@ -1,4 +1,4 @@
-// LINT_TAG F5C2B1B4C90FD4891865F824D46CFFDC33F2718E5C48BFD6BEACB45437D1E740
+// LINT_TAG F67180C436CB8DCCA689E969D83E5F3C1C1D51E032762405B9145EBB906BB725
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,6 +16,8 @@ class AcSecurityGroupController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
         let self = this;
+
+        this.validateUnAuthorizedAccess("ACfrmSecGroupMaint326", "NOT_AUTHORIZED");
 
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
