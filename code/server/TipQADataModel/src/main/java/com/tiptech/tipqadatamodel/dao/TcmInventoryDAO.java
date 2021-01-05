@@ -1,4 +1,4 @@
-// LINT_TAG E7AC69469F61F070607413B6B38A4264FD30A1054CD9CF65742B39771E8B0FC4
+// LINT_TAG B13FD99B745006CB388F26D37B7F3704EA7E17E18F779FE9D9EA66409846BE76
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -627,7 +627,9 @@ public class TcmInventoryDAO extends BaseDAO{
         public List<ImMaterialAllocation> getMaterialAllocationList(List<String> workOrderList, List<String> inventoryItemNumberList, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "workOrder", workOrderList));
-        conditions.add(new QueryCondition(ConditionType.IN, "inventoryItemNumber", inventoryItemNumberList));
+        if(!inventoryItemNumberList.isEmpty()) {
+            conditions.add(new QueryCondition(ConditionType.IN, "inventoryItemNumber", inventoryItemNumberList));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<ImMaterialAllocation> inventory =  queryList(ImMaterialAllocation.class, conditions);
         return inventory;
