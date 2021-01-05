@@ -33,7 +33,7 @@ BEGIN
 				SELECT MAX(UL_REV) FROM SN_UPPER_LEVEL B 
 				WHERE SN_UPPER_LEVEL.ULSN = B.ULSN
 				AND SN_UPPER_LEVEL.BUSINESS_UNIT = B.BUSINESS_UNIT
-			)
+			);
       
       -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
