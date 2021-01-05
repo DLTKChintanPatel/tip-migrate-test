@@ -45,6 +45,12 @@ public class SFEFindWorkOrderRequestDTO {
     private boolean checkAlternate; // if true then will check alternate; if null then check for null alternate
     private String lotCode;
     private List<String> excludingWorkOrders;
+    private Long projectId;
+    private Long taskId;
+    private String planningGroup;
+    private String warehouse;
+    private String hostOrganization;
+    private List<String> parametersNeedToBeChecked;
 
     public SFEFindWorkOrderRequestDTO () {
     }
@@ -289,4 +295,51 @@ public class SFEFindWorkOrderRequestDTO {
         this.excludingWorkOrders = excludingWorkOrders;
     }
 
+    public Long getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(Long projectId) {
+        this.projectId = projectId;
+    }
+
+    public Long getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(Long taskId) {
+        this.taskId = taskId;
+    }
+
+    public String getPlanningGroup() {
+        return planningGroup;
+    }
+
+    public void setPlanningGroup(String planningGroup) {
+        this.planningGroup = planningGroup;
+    }
+
+    public List<String> getParametersNeedToBeChecked() {
+        return parametersNeedToBeChecked;
+    }
+
+    public void setParametersNeedToBeChecked(List<String> parametersNeedToBeChecked) {
+        this.parametersNeedToBeChecked = parametersNeedToBeChecked;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
 }
