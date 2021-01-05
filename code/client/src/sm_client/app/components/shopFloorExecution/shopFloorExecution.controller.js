@@ -1,4 +1,4 @@
-// LINT_TAG 7AB1BD3A3F843922F973CC95B181354DA12F5C403C5097CD399D34FC993A83D3
+// LINT_TAG FEA7B8634B0C44D5769B55F15F396C2097AD8446D2D7162647E68069B4471542
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4735,6 +4735,7 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element('#sfeWarningMess').modal('show');
                 } else {
                     self.witnessAuthenticated = true;
+                    self.witnessCommentAttachSettings.isViewOnly = false;
                     self.getWitnessTransQuantity();
                     self.doExtendChecks = false;
                     runClockOn(self.witnessLoginId, self.domain, self).then(result => {
@@ -4897,16 +4898,16 @@ class ShopFloorExecutionController extends ComponentController {
     completeAddWitness() {
         let currentOp = this.domain.currentOperationInfo;
         let params = {
-            "workOrder":              this.domain.selectedWorkOrderData.workOrder,
-            "businessUnit":           this.userData.businessUnit,
-            "operationCode":          currentOp.woOperationStepRecord.operationCode,
-            "stepOrder":              currentOp.woOperationStepRecord.stepOrder,
-            "stepOrderSub":           currentOp.woOperationStepRecord.stepOrderSub,
-            "serialNums":             this.witnessSerialNumbers ? this.witnessSerialNumbers : null,
-            "quantity":               this.witnessQuantity,
-            "witnessId":              this.witnessLoginId,
-            "witnessComments":        this.witnessComments,
-            "witnessAttachmentGroup": this.witnessCommentAttachSettings.attachmentGrp
+            "workOrder":       this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit":    this.userData.businessUnit,
+            "operationCode":   currentOp.woOperationStepRecord.operationCode,
+            "stepOrder":       currentOp.woOperationStepRecord.stepOrder,
+            "stepOrderSub":    currentOp.woOperationStepRecord.stepOrderSub,
+            "serialNums":      this.witnessSerialNumbers ? this.witnessSerialNumbers : null,
+            "quantity":        this.witnessQuantity,
+            "witnessId":       this.witnessLoginId,
+            "witnessComments": this.witnessComments,
+            "attachmentGroup": this.witnessCommentAttachSettings.attachmentGrp
         };
         this.dataService.saveSFEWitnessData(params).then(data => {
             if (data.data.message) {
