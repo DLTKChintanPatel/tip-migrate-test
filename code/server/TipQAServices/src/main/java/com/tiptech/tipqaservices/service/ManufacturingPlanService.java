@@ -1,4 +1,4 @@
-// LINT_TAG 90530B5CF214974103B35D2A0DA534E3C25A28761B954F70C018823CCE533937
+// LINT_TAG 54CBB06B9FD3351C7B486470560BC660BCAEE4D58AF88FA50FB2508BBBE14E45
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2815,7 +2815,7 @@ public class ManufacturingPlanService {
                 lastOperationStep = routeStep;
             }
         }
-        return lastOperationStep != null && "AP".contains(lastOperationStep.getLaunchExternalType());
+        return lastOperationStep != null && ("P".equals(lastOperationStep.getLaunchExternalType()) || "Y".equals(lastOperationStep.getAltOperation()));
     }
 
     public UpdateReadyForApprovalStatusResponseDTO updateReadyForApprovalStatusForPlanHeader(UpdateReadyForApprovalStatusRequestDTO request) throws Throwable {
