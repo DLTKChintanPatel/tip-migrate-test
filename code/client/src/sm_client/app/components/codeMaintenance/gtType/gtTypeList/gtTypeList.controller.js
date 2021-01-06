@@ -40,7 +40,7 @@ class gtTypeListController extends gtTypeController {
     getGTTypeList(refresh) {
         //Clear domain data
         this.gttypelistGridConfig = this.getGtTypeListGridConfigs();
-        if (!this.domain.gttypelistGridData || this.domain.gttypelistGridData.length == 0 || !this.$state.previousState.name.includes("app.gttype.gttypeactivation") || refresh) {
+        if (!this.domain.gttypelistGridData || this.domain.gttypelistGridData.length == 0 || !this.$state.previousState.name.includes("app.gttype") || refresh) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
             };
