@@ -1,4 +1,4 @@
-// LINT_TAG FEB99CB4946C6D995E8C8488B84DE50DBD2042622118F1EB2D9357E318B02B2E
+// LINT_TAG A4A829014CD3DCDBFB6B71E284ED4C57FB37628F20921B015FF4694D5FB5871D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10374,8 +10374,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.currentLowerRecord.traceByInventoryItemNumber == 'T') { // TODO: what will happen for multiple traceable record with trace by inventory = checked and unchecked
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
-            } else if (!this.isNullOrEmpty(this.currentLowerRecord.lotCode) && this.currentLowerRecord.traceByLotCode == 'T') {
-                this.selectedLotCode = this.currentLowerRecord.lotCode;
+            } else if (this.currentLowerRecord.traceByLotCode == 'T') {
                 this.openTransactMaterialLotCodePrompt();
             } else {
                 this.appliedThroughInventoryItemNumber = false;
@@ -10960,7 +10959,14 @@ class ShopFloorExecutionController extends ComponentController {
 
     openTransactMaterialLotCodePrompt () {
         this.hasSelectedLotCode = true;
-        this.selectInput("selectedTransactMaterialLotCode");
+
+        if (!this.isNullOrEmpty(this.currentLowerRecord.lotCode)) {
+            this.selectedLotCode = this.currentLowerRecord.lotCode;
+            this.selectInput("selectedTransactMaterialLotCode");
+        } else {
+            this.setFocusToBarcodeInput("selectedTransactMaterialLotCode");
+        }
+
         angular.element('#transactMaterialLotCodePrompt').modal('show');
     }
 
