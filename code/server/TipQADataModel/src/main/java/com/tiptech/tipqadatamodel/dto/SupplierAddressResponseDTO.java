@@ -1,14 +1,16 @@
-// LINT_TAG DE2679C27C0601939BF8AE3A1437887C3419B7714B44BBD27A6C09F6C71644A2
+// LINT_TAG 363BC605E019A07E4E9D7FFE78C738690B5EC401FCA48BF7AD75D47EAB431685
 package com.tiptech.tipqadatamodel.dto;
 
-public class SupplierAddressResponseDTO extends BaseDTO {
-    private SupplierAddressDTO supplierAddress;
+import java.util.List;
 
-    public void setSupplierAddress(SupplierAddressDTO supplierAddress) {
-        this.supplierAddress = supplierAddress;
+public class SupplierAddressResponseDTO extends BaseDTO {
+    private List<SupplierAddressDTO> supplierAddressList;
+
+    public void setSupplierAddressList(List<SupplierAddressDTO> supplierAddressList){
+        this.supplierAddressList = supplierAddressList;
     }
 
-    public SupplierAddressDTO getSupplierAddress(){
-        return this.supplierAddress;
+    public List<SupplierAddressDTO> getSupplierAddressList(){
+        return this.supplierAddressList;
     }
 }

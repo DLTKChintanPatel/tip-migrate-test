@@ -1,4 +1,4 @@
-// LINT_TAG 2B10BF45716BAC3A0FE12AADD0513F33FE19D547032CCFBEA98DA1AE79CD8CA7
+// LINT_TAG 8E4441F1AEE164B96196ACE35F8382C314356CE05C395B6BC5CAE2D5B6821724
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,6 @@ import com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceCaDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformancePoDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReportDAO;
-import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
@@ -67,8 +66,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
@@ -573,7 +570,6 @@ public class SupplierPerformanceReportService {
             reportDtoList.get(i).setSiteCode(vendorList.get(i).getSiteCode());
         }
 
-        Map<String, SrSetup> srCategoryByBu = new HashMap<>();
         List<String> businessUnitMBUList = businessUnitService.getBusinessUnitList(businessUnit);
 
         List<SrSetup> srSetupList = srSetupDAO.getActiveCategories(businessUnitMBUList);
@@ -693,12 +689,33 @@ public class SupplierPerformanceReportService {
         return response;
     }
 
-    public SupplierAddressResponseDTO getSupplierAddressForReport(SupplierSearchDTO request){
+    public SupplierAddressResponseDTO getSupplierAddressForReport(SupplierLetterDistributionRequestDTO request){
         SupplierAddressResponseDTO supplierAddressResponseDTO = new SupplierAddressResponseDTO();
-        SupplierAddressDTO supplierAddressDTO = supplierPerformanceReportDAO.getSupplierAddressForReport(request);
 
-        if(supplierAddressDTO != null){
-            supplierAddressResponseDTO.setSupplierAddress(supplierAddressDTO);
+        String defaultSiteCode = "";
+        if(request.isFromInterface()) {
+            defaultSiteCode = request.getDefaultSiteCode();
+        } else {
+            defaultSiteCode = userInfo.getDefaultSiteCode();
+        }
+
+        boolean bySiteCode = "supplier".equals(request.getReportOption())? false : true;
+
+        List<SupplierSearchDTO> vendorList = supplierPerformanceReportDAO.getSupplierSiteList(request);
+
+        List<SupplierAddressDTO> supplierAddressList = new ArrayList<>();
+
+        for(SupplierSearchDTO vendorOrSite : vendorList){
+            if(!(bySiteCode && defaultSiteCode.equals(vendorOrSite.getSiteCode()))){
+                SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorOrSite);
+                if(supplierAddress != null){
+                    supplierAddressList.add(supplierAddress);
+                }
+            }
+        }
+
+        if (supplierAddressList.size() > 0){
+            supplierAddressResponseDTO.setSupplierAddressList(supplierAddressList);
         }
 
         return supplierAddressResponseDTO;

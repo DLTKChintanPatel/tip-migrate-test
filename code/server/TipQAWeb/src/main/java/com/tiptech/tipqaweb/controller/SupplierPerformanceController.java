@@ -1,4 +1,4 @@
-// LINT_TAG 7EC27957EC8CA0B12B5678D927E46EBEB0723EDF5812907FAEB319185D13065
+// LINT_TAG C1F5353A5F085D5D33A2250B600D1A5C37205AA9C4774EF70E28EF9347308F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,6 @@ import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierSearchDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateCommodityRequestDTO;
@@ -352,7 +351,7 @@ public class SupplierPerformanceController {
 
     @RequestMapping(value = "/SupplierPerformance/getSupplierAddressForReport", method = RequestMethod.PUT)
     public @ResponseBody
-    SupplierAddressResponseDTO getSupplierAddressForReport(@RequestBody SupplierSearchDTO req) {
+    SupplierAddressResponseDTO getSupplierAddressForReport(@RequestBody SupplierLetterDistributionRequestDTO req) {
         SupplierAddressResponseDTO response = null;
         try {
             response = supplierPerformanceReportService.getSupplierAddressForReport(req);
