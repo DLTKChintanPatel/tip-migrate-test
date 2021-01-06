@@ -1,4 +1,4 @@
-// LINT_TAG 53AA1F967831D2740D8DC1EB0E24004400B825A4AE5157F596E8BEA046B175B8
+// LINT_TAG D4D764E598D5811E1109BE16B066736E3DEC8D39D156648EF7A44955503F14A0
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -501,6 +501,15 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.workInstructions.opListGridData = data.data.woOperationStepsList;
+                    this.domain.current.gridResults[this.domain.current.recordIndex] = data.data.workOrder;
+                    let manufacturingPlanRequired = angular.copy(this.domain.workInstructions.selectedWo.manufacturingPlanRequired);
+                    this.domain.workInstructions.selectedWo = data.data.workOrder;
+                    this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
+                    this.convertDates(this.domain.workInstructions.selectedWo);
+
+                    if (data.data.workOrder && data.data.workOrder.planApprovalStatus) {
+                        this.setWorkOrderApprovalStatus(data.data.workOrder.planApprovalStatus);
+                    }
                 }
             });
     }
@@ -526,6 +535,27 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             newElem.hostLastImportDate = this.dateToFrmtDate(newElem.hostLastImportDate);
         }
         return newElem;
+    }
+
+    convertDates( elem ) {
+        if ( elem.adddate ) {
+            elem.adddate = new Date(elem.adddate);
+        }
+        if ( elem.jobdate ) {
+            elem.jobdate = new Date(elem.jobdate);
+        }
+        if ( elem.schCompleteDate ) {
+            elem.schCompleteDate = new Date(elem.schCompleteDate);
+        }
+        if ( elem.configEffDate ) {
+            elem.configEffDate = new Date(elem.configEffDate);
+        }
+        if ( elem.dateModifiedRouting ) {
+            elem.dateModifiedRouting = new Date(elem.dateModifiedRouting);
+        }
+        if ( elem.hostLastImportDate ) {
+            elem.hostLastImportDate = new Date(elem.hostLastImportDate);
+        }
     }
 }
 

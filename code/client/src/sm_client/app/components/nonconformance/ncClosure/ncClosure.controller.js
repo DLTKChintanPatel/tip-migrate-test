@@ -1068,7 +1068,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     getDefaultContacts () {
-        if ( this.ncRecord ) {
+        if ( this.ncRecord && this.ncRecord.ncSupplier ) {
             let params = {
                 "supplier":     this.ncRecord.ncSupplier,
                 "siteCode":     this.isNullOrEmpty( this.ncRecord.siteCode ) ? 'N/A' : this.ncRecord.siteCode,

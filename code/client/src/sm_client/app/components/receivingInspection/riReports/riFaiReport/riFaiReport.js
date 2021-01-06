@@ -6,30 +6,30 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 
-import RiFaiComponent from './riFai.component';
-import RiFaiService from './riFai.svc';
-import RiFaiDomain from './riFai.domain';
+import RiFaiReportComponent from './riFaiReport.component';
+import RiFaiReportService from './riFaiReport.svc';
+import RiFaiReportDomain from './riFaiReport.domain';
 
 import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import ManufacturerFindForm from '../../../common/manufacturerFindForm/manufacturerFindForm';
 import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm';
 import messageDialogboxService from '../../../../components/messageDialogBox/messageDialogBox';
 
-let riFai = angular.module('app.rifai', [
+let riFaiReport = angular.module('app.rifaireport', [
     'ui.router', 'ngSanitize', 'app.common', 'partnumberfindform', 'manufacturerfindform', 'supplierfindform', messageDialogboxService.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.rifai', {
+            .state('app.rifaireport', {
                 "abstract": false,
-                "url":      '/rifai',
-                "template": '<rifai></rifai>'
+                "url":      '/rifaireport',
+                "template": '<rifaireport></rifaireport>'
             });
     })
-    .directive('rifai', RiFaiComponent)
-    .factory('riFaiService', RiFaiService.factory)
-    .factory('riFaiDomain', RiFaiDomain.factory);
+    .directive('rifaireport', RiFaiReportComponent)
+    .factory('riFaiReportService', RiFaiReportService.factory)
+    .factory('riFaiReportDomain', RiFaiReportDomain.factory);
 
-export default riFai;
+export default riFaiReport;

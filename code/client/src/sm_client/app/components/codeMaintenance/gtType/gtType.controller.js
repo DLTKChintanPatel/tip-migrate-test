@@ -193,7 +193,7 @@ class GTTypeController extends ComponentController {
                 this.preventWarningMessageClickOk = null;
             } else {
                 if ( this.domain.gttypelistGridData && this.domain.gttypelistGridData.length > 0 ) {
-                    let rowIndex = this.domain.gttypelistGridData.indexOf( this.domain.currentSelectedRecord.gtype );
+                    let rowIndex = this.domain.gttypelistGridData.indexOf( this.domain.currentSelectedRecord );
                     if ( rowIndex > -1 ) {
                         this.domain.gttypelistGridData.splice( rowIndex, 1 );
                     }

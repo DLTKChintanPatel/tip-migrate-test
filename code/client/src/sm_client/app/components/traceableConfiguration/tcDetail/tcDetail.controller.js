@@ -1,4 +1,4 @@
-// LINT_TAG 99A90BA562825A38C2181D357709A31A9779D8E6A5D0356A34DB8B054EAF2225
+// LINT_TAG E0EE042EFF0F7CD0A5730B531CE0BB5181495F5BC0A1BB361737F85A5E181BDD
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2714,48 +2714,50 @@ class TcDetailController extends TraceableConfigurationController {
             if ( self.domain.snSetup.invokeTraceControl == "M" || self.domain.snSetup.invokeTraceControl == "P" ) {
                 var traceByList = [];
                 list.forEach( function ( element ) {
-                    if ( element.llSupplyType == 'Bulk' ) {
-                        return;
-                    }
-                    if ( element.traceBySerialNumber == "T" && element.llSerialNumber == null ) {
-                        let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SERIAL_NUMBER;
-                        traceByList.push( traceby );
-                    }
-                    if ( element.traceByLotCode == "T" && element.lotCode == null ) {
-                        let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_LOT_CODE;
-                        traceByList.push( traceby );
-                    }
-                    if ( element.traceByDateCode == "T" && element.dateCode == null ) {
-                        let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_DATE_CODE;
-                        traceByList.push( traceby );
-                    }
-                    if ( element.traceByReceiverNumber == "T" && element.receiverNumber == null ) {
-                        let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_RECEIVER_NUMBER;
-                        traceByList.push( traceby );
-                    }
-                    if ( element.traceByHeatCode == "T" && element.heatCode == null ) {
-                        let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_HEAT_CODE;
-                        traceByList.push( traceby );
-                    }
-                    if ( element.traceByTraceCode == "T" && element.traceCode == null ) {
-                        let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_TRACE_CODE;
-                        traceByList.push( traceby );
-                    }
-                    if ( element.traceByWorkOrder == "T" && element.workOrder == null ) {
-                        let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_WORK_ORDER;
-                        traceByList.push( traceby );
-                    }
-                    // if(self.snSetup.ignoreTraceByUid == "F" && element.traceByUid == "T" && element. == null){
-                    //     let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_UID;
-                    //     traceByList.push(traceby);
-                    // }
-                    if ( element.traceByShelfLife == "T" && element.lifeCycleDuration == null ) {
-                        let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SHELF_LIFE;
-                        traceByList.push( traceby );
-                    }
-                    if ( element.traceByInventoryItemNumber == "T" && element.inventoryItemNumber == null ) {
-                        let traceby = element.llPartNumber + ": " + self.vari[0].INVENTORY_ITEM_NUMBER;
-                        traceByList.push( traceby );
+                    if (!element.alterOperation) {
+                        if ( element.llSupplyType == 'Bulk' ) {
+                            return;
+                        }
+                        if ( element.traceBySerialNumber == "T" && element.llSerialNumber == null ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SERIAL_NUMBER;
+                            traceByList.push( traceby );
+                        }
+                        if ( element.traceByLotCode == "T" && element.lotCode == null ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_LOT_CODE;
+                            traceByList.push( traceby );
+                        }
+                        if ( element.traceByDateCode == "T" && element.dateCode == null ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_DATE_CODE;
+                            traceByList.push( traceby );
+                        }
+                        if ( element.traceByReceiverNumber == "T" && element.receiverNumber == null ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_RECEIVER_NUMBER;
+                            traceByList.push( traceby );
+                        }
+                        if ( element.traceByHeatCode == "T" && element.heatCode == null ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_HEAT_CODE;
+                            traceByList.push( traceby );
+                        }
+                        if ( element.traceByTraceCode == "T" && element.traceCode == null ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_TRACE_CODE;
+                            traceByList.push( traceby );
+                        }
+                        if ( element.traceByWorkOrder == "T" && element.workOrder == null ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_WORK_ORDER;
+                            traceByList.push( traceby );
+                        }
+                        // if(self.snSetup.ignoreTraceByUid == "F" && element.traceByUid == "T" && element. == null){
+                        //     let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_UID;
+                        //     traceByList.push(traceby);
+                        // }
+                        if ( element.traceByShelfLife == "T" && element.lifeCycleDuration == null ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SHELF_LIFE;
+                            traceByList.push( traceby );
+                        }
+                        if ( element.traceByInventoryItemNumber == "T" && element.inventoryItemNumber == null ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].INVENTORY_ITEM_NUMBER;
+                            traceByList.push( traceby );
+                        }
                     }
                 } );
 

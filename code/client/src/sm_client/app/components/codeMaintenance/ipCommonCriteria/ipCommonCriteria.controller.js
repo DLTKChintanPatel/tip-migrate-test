@@ -1,4 +1,4 @@
-// LINT_TAG 7B8514BCF2D75E4C0634AF9D8EB26621D6B1DE18EADA218AB2B102026FD4C071
+// LINT_TAG 475D4D43F833B1657A29A4F28771504D0C1BD2050EC45A6938B6F07F9BD62FCC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -50,9 +50,9 @@ class IpCommonCriteriaController extends ComponentController {
         this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
         this.domain.recordCreationInProcess = false;
-        this.domain.deleteDisable = false;
-        this.domain.createNewDisable = false;
-        //this.domain.createNewDisable = false;
+        this.domain.deleteDisable = this.domain.accessType != "E" || record.businessUnit != this.userData.businessUnit;
+        this.domain.createNewDisable = this.domain.accessType != "E";
+
         this.updateButtons();
         this.updateHeaderInfo( record );
         this.updateTextRevision();

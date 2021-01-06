@@ -764,7 +764,7 @@ class ChEvaluationController extends ComplaintHandlingController {
     }
 
     getDefaultContacts () {
-        if ( this.chRecord ) {
+        if ( this.chRecord && this.chRecord.chSupplier) {
             let params = {
                 "supplier":     this.chRecord.chSupplier,
                 "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? 'N/A' : this.chRecord.siteCode,

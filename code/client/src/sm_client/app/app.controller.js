@@ -2575,8 +2575,8 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible":  this.userCanViewPage('RIfrmRiFirstArticleRpt36'),
                                     "name":       lang.FIRST_ARTICLE_INSPECTION,
-                                    "url":        "app.rifai",
-                                    "parentName": "app.rifai",
+                                    "url":        "app.rifaireport",
+                                    "parentName": "app.rifaireport",
                                     "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiFirstArticleRpt36 ? this.userData.menuAccessMap.RIfrmRiFirstArticleRpt36.accessType : "N"
                                 },
                                 {

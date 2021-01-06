@@ -1,4 +1,4 @@
-// LINT_TAG F5BEBCCE06DC025380C96C542399728376B75B4F1B2124D334C862A007D9E0CA
+// LINT_TAG C85A719F3F21710B22C994585D7A18EC158A62FDB3948063AD3D916E9C8C3253
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -33,7 +33,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.ipcommoncriteriadomain.deleteDisable = true;
         } else {
             this.ipcommoncriteriadomain.createNewDisable = false;
-            this.ipcommoncriteriadomain.deleteDisable = false;
+            if (!this.objectIsEmpty(this.ipcommoncriteriadomain.selectedListRow)) {
+                this.ipcommoncriteriadomain.deleteDisable = false;
+            }
         }
         this.ipcommoncriteriadomain.saveDataDisable = true;
         this.updateButtons();

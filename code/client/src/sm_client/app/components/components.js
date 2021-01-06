@@ -38,7 +38,6 @@ import './cavoid/cavoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditprocess/auditprocess';
-// import './auditscheduling/auditscheduling';
 import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
 import './codeMaintenance/operationCode/operationCode';
@@ -53,7 +52,6 @@ import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
 import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
-// import './deviceApproval/deviceApproval'
 import './dashboard/dataManager/dataManager';
 import './dashboard/chartWizard/chartWizard';
 import './ipInspect/ipInspect';
@@ -96,7 +94,6 @@ import './codeMaintenance/dmEscalation/dmEscalation';
 import './codeMaintenance/dmVoidDocument/dmVoidDocument';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
-//import './dmType/dmTypeList/dmTypeList';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
@@ -179,7 +176,7 @@ import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/is
 // import './fracas/fracas';
 import './accessControl/acAdministration/acGeneral/motd/motd';
 import './ipInspect/ipReport/ipFai/ipFai';
-import './receivingInspection/riReports/riFai/riFai';
+import './receivingInspection/riReports/riFaiReport/riFaiReport';
 
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
@@ -278,7 +275,7 @@ export default angular.module('app.components', [
     'app.ampassfailcode',
     'app.amescalation',
     'app.riparameters',
-    'app.rifai',
+    //'app.rifai.rifaiquery',
     'app.ricommoncriteria',
     'app.ridefaultcriteria',
     'app.rispecificcriteria',
@@ -377,6 +374,8 @@ export default angular.module('app.components', [
     "app.motd",
     "app.ipfai",
     "app.rifai",
+   // "rifaireport",
+    "app.rifaireport",
     testInspection.name,
     'app.advproductquality',
     apqNotificationTemplate.name,

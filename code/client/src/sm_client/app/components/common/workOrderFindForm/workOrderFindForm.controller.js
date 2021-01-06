@@ -1,4 +1,4 @@
-// LINT_TAG 1DA28007DC7BC723C3DD4298E9FCB052B49DCCA6769CA27BFF08B57E9C057E73
+// LINT_TAG E31969D2D855C704597F79778A97B194CD3C8C27AA9C456D3A4A0BB8311467C9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -105,36 +105,44 @@ class WorkOrderFindFormController extends ComponentController {
             this.dataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
         }
         let params = {
-            "workOrder":               this.findForm.workOrder,
-            "partNumber":              this.findForm.partNumber,
-            "serialnum":               this.findForm.serialnum,
-            "partRevision":            this.findForm.partRevision,
-            "adddate":                 [ this.dateToFrmtDate( this.findForm.adddate ), this.dateToFrmtDate( this.findForm.adddate2 ) ],
-            "jobdate":                 [ this.dateToFrmtDate( this.findForm.jobdate ), this.dateToFrmtDate( this.findForm.jobdate2 ) ],
-            "project":                 this.findForm.project,
-            "contract":                this.findForm.contract,
-            "priority":                this.findForm.priority,
-            "schCompleteDate":         [ this.dateToFrmtDate( this.findForm.schCompleteDate ), this.dateToFrmtDate( this.findForm.schCompleteDate2 ) ],
-            "workOrderType":           this.findForm.workOrderType,
-            "acctClassCode":           this.findForm.acctClassCode,
-            "orderQty":                this.findForm.orderQty,
-            "routeReleased":           this.findForm.routeReleased == true ? 'T' : (this.findForm.routeReleased == false ? 'F' : this.findForm.routeReleased),
-            "workOrderStatus":         this.findForm.workOrderStatus ? this.findForm.workOrderStatus : [],
-            "planner":                 this.findForm.planner,
-            "subjobNum":               this.findForm.subjobNum,
-            "customerId":              this.findForm.customerId,
-            "woPriority":              this.findForm.woPriority,
-            "woOffset":                this.findForm.woOffset,
-            "workSupervisor":          this.findForm.workSupervisor,
-            "templateRouteCodeUsed":   this.findForm.templateRouteCodeUsed,
-            "templateRouteRevUsed":    this.findForm.templateRouteRevUsed,
-            "routeType":               this.findForm.routeType,
-            "traceMethod":             this.traceMethod,
-            "planNumber":              this.findForm.planNumber,
-            "planRevision":            this.findForm.planRevision,
-            "alternate":               this.findForm.alternate,
-            "excludeWorkOrderOpSteps": this.excludeWorkOrderOpSteps,
-            "lotCode":                 this.findForm.lotCode
+            "workOrder":                 this.findForm.workOrder,
+            "partNumber":                this.findForm.partNumber,
+            "serialnum":                 this.findForm.serialnum,
+            "partRevision":              this.findForm.partRevision,
+            "adddate":                   [ this.dateToFrmtDate( this.findForm.adddate ), this.dateToFrmtDate( this.findForm.adddate2 ) ],
+            "jobdate":                   [ this.dateToFrmtDate( this.findForm.jobdate ), this.dateToFrmtDate( this.findForm.jobdate2 ) ],
+            "project":                   this.findForm.project,
+            "contract":                  this.findForm.contract,
+            "priority":                  this.findForm.priority,
+            "schCompleteDate":           [ this.dateToFrmtDate( this.findForm.schCompleteDate ), this.dateToFrmtDate( this.findForm.schCompleteDate2 ) ],
+            "workOrderType":             this.findForm.workOrderType,
+            "acctClassCode":             this.findForm.acctClassCode,
+            "orderQty":                  this.findForm.orderQty,
+            "routeReleased":             this.findForm.routeReleased == true ? 'T' : (this.findForm.routeReleased == false ? 'F' : this.findForm.routeReleased),
+            "workOrderStatus":           this.findForm.workOrderStatus ? this.findForm.workOrderStatus : [],
+            "planner":                   this.findForm.planner,
+            "subjobNum":                 this.findForm.subjobNum,
+            "customerId":                this.findForm.customerId,
+            "woPriority":                this.findForm.woPriority,
+            "woOffset":                  this.findForm.woOffset,
+            "workSupervisor":            this.findForm.workSupervisor,
+            "templateRouteCodeUsed":     this.findForm.templateRouteCodeUsed,
+            "templateRouteRevUsed":      this.findForm.templateRouteRevUsed,
+            "routeType":                 this.findForm.routeType,
+            "traceMethod":               this.traceMethod,
+            "planNumber":                this.findForm.planNumber,
+            "planRevision":              this.findForm.planRevision,
+            "alternate":                 this.findForm.alternate,
+            "excludeWorkOrderOpSteps":   this.excludeWorkOrderOpSteps,
+            "lotCode":                   this.findForm.lotCode,
+            "excludingWorkOrders":       this.findForm.excludingWorkOrders,
+            "checkAlternate":            this.findForm.checkAlternate,
+            "projectId":                 this.findForm.projectId,
+            "taskId":                    this.findForm.taskId,
+            "planningGroup":             this.findForm.planningGroup,
+            "warehouse":                 this.findForm.warehouse,
+            "hostOrganization":          this.findForm.hostOrganization,
+            "parametersNeedToBeChecked": this.findForm.parametersNeedToBeChecked ? this.findForm.parametersNeedToBeChecked : []
         };
         this.dataService.findWorkOrderList( params ).then( data => {
             if ( data.data.message ) {
@@ -388,7 +396,7 @@ class WorkOrderFindFormController extends ComponentController {
         } else if (woff.context === 'child') {
             parentScope.selectChildWorkOrderFind( workOrderFindResult );
         } else {
-            parentScope.selectWorkOrderFind(workOrderFindResult);
+            parentScope.selectWorkOrderFind(workOrderFindResult, woff.context);
         }
     }
 

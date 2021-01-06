@@ -99,7 +99,7 @@
                                 <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.findForm.workOrderStatus">
                                     <option value="REL">{{vm.vari[0].NC_STATUS_REL}}</option>
                                     <option value="WIP">{{vm.vari[0].WIP}}</option>
-                                    <option value="CLS">{{vm.vari[0].NC_STATUS_CLS}}</option>
+                                    <option value="CLS" ng-disabled="vm.findForm.excludeClsWorkOrders">{{vm.vari[0].NC_STATUS_CLS}}</option>
                                 </select>
                             </div>
                         </div>
@@ -152,7 +152,7 @@
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].ALTERNATE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.alternate" ng-disabled = "vm.findForm.alternate"/>
+                                <input type="text" class="form-control" ng-model="vm.findForm.alternate" ng-disabled = "vm.OriginalFindForm.alternate || vm.findForm.disableAlternate"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

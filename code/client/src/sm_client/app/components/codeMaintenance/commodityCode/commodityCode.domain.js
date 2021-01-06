@@ -1,4 +1,4 @@
-// LINT_TAG ADF31B5C4FA9336506DCC61573770ED7B430039BD198815CDFC4E68F7B24A869
+// LINT_TAG C896FF61CE6E1E765F0DE3C3B937C0965E9F35F1D859D6A8EDCBD2DDE537475
 'use strict';
 import $log from 'hlog';
 
@@ -15,20 +15,25 @@ class CommodityCodeDomain {
         this.originalGridData = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
+        this.saveDataDisable = true;
+    }
+
+    relationIsEdited() {
+        this.recordEdited = true;
         this.saveDataDisable = true;
     }
 

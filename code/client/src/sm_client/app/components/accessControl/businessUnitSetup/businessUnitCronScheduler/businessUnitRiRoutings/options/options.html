@@ -56,7 +56,7 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].PROFILE_NAME}}">{{vm.vari[0].PROFILE_NAME}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.HostProfileName"
+                        <input type="input" class="form-control" maxlength="20" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.HostProfileName"
                         ng-focus="vm.helpModalListener(vm.vari[0].PROFILE_NAME, 'PROFILE_NAME', 'f7719cf923e7e7b1b6d3f246cfe114580afa9d8d60b83329e549b1145df5f636:1')"/>
                     </div>
                 </div>

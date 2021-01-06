@@ -1,4 +1,4 @@
-// LINT_TAG 4F3252ADFD3CF2C8E5C602A734D0FCC0553969E93E7F70F3CE2EBDFED813B8BF
+// LINT_TAG D7A2DA0D4746342E98F072511402376DB63F35F4D358304B633D855E17379406
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -150,13 +150,10 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     }
 
     downloadFile(newWindow) {
-        let params = {
-            "supplier":     this.record.supplier,
-            "businessUnit": this.userData.businessUnit
-        };
+        let params = this.prepParamsForReport();
 
         this.dataService.getSupplierAddressForReport( params ).then( result =>{
-            if (result && result.data && result.data.supplierAddress) {
+            if (result && result.data && result.data.supplierAddressList) {
                 if (this.validateRequestData()) {
                     let form = this.constructDownloadForm();
                     form.submit();

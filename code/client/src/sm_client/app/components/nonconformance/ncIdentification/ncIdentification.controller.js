@@ -982,25 +982,27 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     getDefaultContacts() {
-        let params = {
-            "supplier":     this.ncRecord.ncSupplier,
-            "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
-            "businessUnit": this.ncRecord.businessUnit
-        };
+        if(this.ncRecord && this.ncRecord.ncSupplier) {
+            let params = {
+                "supplier":     this.ncRecord.ncSupplier,
+                "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
+                "businessUnit": this.ncRecord.businessUnit
+            };
 
-        this.dataService.getSupplierDefaultContacts(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                angular.element('#warningMessNcIdent').modal('show');
-            } else {
-                if (data.data.contactList.length > 0) {
-                    this.defaultContacts[0] = data.data.contactList[0];
-                    if (data.data.contactList[1]) {
-                        this.defaultContacts[1] = data.data.contactList[1];
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    angular.element('#warningMessNcIdent').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.defaultContacts[1] = data.data.contactList[1];
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
     }
 
     /**Set screen in view only mode */
@@ -3131,6 +3133,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              true,
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncDateCreat",
+            "max":                     "9999-12-31",
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -3148,6 +3151,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              this.isDueDateReadOnly(),
             "dataSourceName":          "ncRecord",
             "bindValue":               "dueDate",
+            "max":                     "9999-12-31",
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -4003,6 +4007,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "lotNumber",
             "ngChangeEventName": "dataModified",
+            "maxlength":          50,
             "helpdoc_key": "LOT_CODE"
         },
         {
