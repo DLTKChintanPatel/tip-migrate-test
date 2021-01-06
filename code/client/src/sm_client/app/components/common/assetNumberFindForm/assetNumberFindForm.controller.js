@@ -1,5 +1,5 @@
 
-// LINT_TAG 7A4616B367DE0D3651EB927C746B345185CC7D19D235B7D7E435C2A65AE1097F
+// LINT_TAG B9A9E749430A13810D2905F4228C8387A3040D4EF380DF822D1D81FC31464D4F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -193,6 +193,8 @@ class AssetNumberFindFormController {
                         let item = this.assetNumberListGridData[i];
                         item.gtype = item.inToolType;
                         item.stockRoom = item.inStockRoom;
+                        item.keyId = i + 1;
+                        item.parentIdExpr = 0;
                     }
                 }
                 getTreeListInstance(this.assetNumberListGridContainer).refresh();
