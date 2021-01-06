@@ -6936,102 +6936,30 @@ public class ReceivingInspectionService {
             }
         } else {
             //Handle LOT, SERIAL, etc... 
-            if("T".equals(bu.getSendOnlyCompletedReceiver()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
-                // 1 record in G_HOST_TRAN for each RI_TRANSACT
-                for (RiTransact riTransact : transactList) {
-                    BigDecimal qtySn = !isNull(riTransact.getQtySn()) ? riTransact.getQtySn() : BigDecimal.ZERO;
-                    switch (riTransact.getAction()) {
+            boolean shouldCorrectPreviousTransaction = !("T".equals(bu.getSendOnlyCompletedReceiver()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType()));
+            Map< String, Map<String, BigDecimal> > hostOrderNumberToQtyMap = mergeRiTransactQuantityByHostOrderNumber(transactList, olRiTransactList, riTransToUpdate, shouldCorrectPreviousTransaction);
+            for(String hostOrderNumber: hostOrderNumberToQtyMap.keySet()) {
+                Map<String, BigDecimal> dispositionToQtyMap = hostOrderNumberToQtyMap.get(hostOrderNumber);
+                for(String disposition : dispositionToQtyMap.keySet()) {
+                    BigDecimal qty = dispositionToQtyMap.get(disposition);
+                    switch (disposition) {
                         case "A":
-                            saveGHostTables(qtySn, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                            riTransToUpdate.add(riTransact.getRiTransactPk());
+                            saveGHostTables(qty, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
                             break;
                         case "R":
-                            saveGHostTables(BigDecimal.ZERO, qtySn, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                            riTransToUpdate.add(riTransact.getRiTransactPk());
+                            saveGHostTables(BigDecimal.ZERO, qty, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
                             break;
                         case "N":
-                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qtySn, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                            riTransToUpdate.add(riTransact.getRiTransactPk());
+                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qty, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
                             break;
                         case "S":
-                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qtySn, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                            riTransToUpdate.add(riTransact.getRiTransactPk());
+                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qty, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
                             break;
                         case "D":
-                            processDestroyedQTYForReceiver(qtySn, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                            riTransToUpdate.add(riTransact.getRiTransactPk());
+                            processDestroyedQTYForReceiver(qty, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
                             break;
                         default:
                             break;
-                    }
-                }
-            } else {
-                 Map<Long, RiTransactDTO> olRiTransactByPk = olRiTransactList.stream().collect(toMap(RiTransactDTO::getRiTransactPk, Function.identity()));
-                 for (RiTransact riTransact : transactList) {
-                    BigDecimal qtySn = !isNull(riTransact.getQtySn()) ? riTransact.getQtySn() : BigDecimal.ZERO;
-                    String newDisposition = !isNullorEmpty(riTransact.getAction()) ? riTransact.getAction() : "";
-
-                    String oldDisposition = null;
-                    if(olRiTransactByPk.get(riTransact.getRiTransactPk()) != null) {
-                        oldDisposition = olRiTransactByPk.get(riTransact.getRiTransactPk()).getAction();
-                        oldDisposition = !isNullorEmpty(oldDisposition) ? oldDisposition : "";
-                    }
-
-                    //If changing disposition from A/R/N/S/D to O (Open or any other disposition) then do then insert CORRECTION
-                     if((!isNullorEmpty(newDisposition) && !isNullorEmpty(oldDisposition) && !newDisposition.equals(oldDisposition))) {
-                        BigDecimal qtyToDecrement = qtySn.negate();
-                        switch (oldDisposition) {
-                            case "A":
-                                saveGHostTables(qtyToDecrement, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                                riTransToUpdate.add(riTransact.getRiTransactPk());
-                                break;
-                            case "R":
-                                saveGHostTables(BigDecimal.ZERO, qtyToDecrement, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                                riTransToUpdate.add(riTransact.getRiTransactPk());
-                                break;
-                            case "N":
-                                saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qtyToDecrement, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                                riTransToUpdate.add(riTransact.getRiTransactPk());
-                                break;
-                            case "S":
-                                saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qtyToDecrement, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                                riTransToUpdate.add(riTransact.getRiTransactPk());
-                                break;
-                            case "D":
-                                processDestroyedQTYForReceiver(qtyToDecrement, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                                riTransToUpdate.add(riTransact.getRiTransactPk());
-                                break;
-                            default:
-                                break;
-                        }
-                    }
-                     //Actual disposition after the CORRECTION
-                     //Insert into G_HOST_TRANS_DISP only if disposition changed O to A/R/N/S/D.
-                     if(!isNullorEmpty(newDisposition) && !newDisposition.equals(oldDisposition)) {
-                        switch (riTransact.getAction()) {
-                            case "A":
-                                saveGHostTables(qtySn, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                                riTransToUpdate.add(riTransact.getRiTransactPk());
-                                break;
-                            case "R":
-                                saveGHostTables(BigDecimal.ZERO, qtySn, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                                riTransToUpdate.add(riTransact.getRiTransactPk());
-                                break;
-                            case "N":
-                                saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qtySn, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                                riTransToUpdate.add(riTransact.getRiTransactPk());
-                                break;
-                            case "S":
-                                saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qtySn, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                                riTransToUpdate.add(riTransact.getRiTransactPk());
-                                break;
-                            case "D":
-                                processDestroyedQTYForReceiver(qtySn, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
-                                riTransToUpdate.add(riTransact.getRiTransactPk());
-                                break;
-                            default:
-                                break;
-                        }
                     }
                 }
             }
@@ -7156,6 +7084,48 @@ public class ReceivingInspectionService {
             }
 
         //}
+    }
+
+    private Map< String, Map<String, BigDecimal>> mergeRiTransactQuantityByHostOrderNumber(List<RiTransact> transactList, List<RiTransactDTO> olRiTransactList, List<Long> riTransToUpdate, boolean shouldCorrectPreviousTransaction) {
+        Map<String, Map<String, BigDecimal>> hostOrderNumberToDispositionMap = new HashMap<>();
+        Map<Long, RiTransactDTO> olRiTransactByPk = olRiTransactList.stream().collect(toMap(RiTransactDTO::getRiTransactPk, Function.identity()));
+        for (RiTransact riTransact : transactList) {
+            BigDecimal qtySn = !isNull(riTransact.getQtySn()) ? riTransact.getQtySn() : BigDecimal.ZERO;
+            if(shouldCorrectPreviousTransaction) {
+                String newDisposition = !isNullorEmpty(riTransact.getAction()) ? riTransact.getAction() : "";
+                String oldDisposition = null;
+                if (olRiTransactByPk.get(riTransact.getRiTransactPk()) != null) {
+                    oldDisposition = olRiTransactByPk.get(riTransact.getRiTransactPk()).getAction();
+                    oldDisposition = !isNullorEmpty(oldDisposition) ? oldDisposition : "";
+                }
+
+                if ((!isNullorEmpty(newDisposition) && !isNullorEmpty(oldDisposition) && !newDisposition.equals(oldDisposition))) {
+                    BigDecimal qtyToDecrement = qtySn.negate();
+                    addToQtyMap(hostOrderNumberToDispositionMap, oldDisposition, qtyToDecrement, riTransact.getHostOrderNumber());
+                    addToQtyMap(hostOrderNumberToDispositionMap, riTransact.getAction(), qtySn, riTransact.getHostOrderNumber());
+                    riTransToUpdate.add(riTransact.getRiTransactPk());
+                }
+            } else {
+                addToQtyMap(hostOrderNumberToDispositionMap, riTransact.getAction(), qtySn, riTransact.getHostOrderNumber());
+                riTransToUpdate.add(riTransact.getRiTransactPk());
+            }
+
+        }
+        return hostOrderNumberToDispositionMap;
+    }
+
+    private void addToQtyMap(Map<String, Map<String, BigDecimal>> riTransactQtyMap, String action, BigDecimal qty, String hostOrderNumber) {
+        if(!riTransactQtyMap.containsKey(hostOrderNumber)) {
+            Map<String, BigDecimal> dispositionToQty = new HashMap<>();
+            riTransactQtyMap.put(hostOrderNumber, dispositionToQty);
+        }
+        Map<String, BigDecimal> dispositionToQty = riTransactQtyMap.get(hostOrderNumber);
+        BigDecimal existingQuantity = BigDecimal.ZERO;
+        if(dispositionToQty.containsKey(action)) {
+            existingQuantity = dispositionToQty.get(action);
+        }
+        qty = existingQuantity.add(qty);
+        dispositionToQty.put(action, qty);
     }
 
     public void saveGHostTables (BigDecimal riRecordQtyAccepted, BigDecimal riRecordQtyRejected, BigDecimal riRecordQtyMrb, BigDecimal riRecordQtyScrap, BigDecimal riRecordQtyDestroyed, RiRecord riRecord, List<RiTransact> transactList, RiRecord oldRecord, List<InterfaceProfileToBuDTO> webInterfaceProfiles, GBusinessUnit bu, String hostOrderNumber) throws IllegalAccessException, InvocationTargetException, Exception {

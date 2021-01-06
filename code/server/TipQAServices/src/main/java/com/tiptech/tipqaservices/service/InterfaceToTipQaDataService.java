@@ -1,4 +1,4 @@
-// LINT_TAG E71849AA8AA44185F1467578D7E92EFC477FE6360BA530CFF0C1135E317CC06F
+// LINT_TAG 9829500C7EBC8F7D91E7D2AC37AC2DC0AF9225D6C5D48B9CEB384045FB54BBE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6849,6 +6849,7 @@ public class InterfaceToTipQaDataService {
                 riTransact.setCustom1(stgSerialNum.getCustom1());
                 riTransact.setCustom2(stgSerialNum.getCustom2());
                 riTransact.setCustom3(stgSerialNum.getCustom3());
+                riTransact.setHostOrderNumber(stgSerialNum.getHostOrderNumber());
 
                 if("T".equals(riSetup.getAllowAutoGenTraceCode())) {
                     if ("L".equals(riSetup.getTraceCodeMethod())) {
