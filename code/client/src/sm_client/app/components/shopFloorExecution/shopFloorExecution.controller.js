@@ -1,4 +1,4 @@
-// LINT_TAG A4A829014CD3DCDBFB6B71E284ED4C57FB37628F20921B015FF4694D5FB5871D
+// LINT_TAG 15E724460191147A71E90124F13FCF3E924BB70EC4CC615EBDBD9D2484923636
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -392,6 +392,9 @@ class ShopFloorExecutionController extends ComponentController {
                             this.domain.selectedWorkOrderData.planApprovalStatus = 'APPROVED';
                         } else {
                             this.domain.selectedWorkOrderData.planApprovalStatus = 'NEW';
+                        }
+                        if (data.changeEventNum) {
+                            this.domain.selectedWorkOrderData.changeEventNum = data.changeEventNum;
                         }
 
                         this.refreshCurrentData(true);
