@@ -68,7 +68,7 @@
         <div class="col-md-2">
             <div class="row no-gutters has-feedback">
                 <label>{{vm.vari[0].WORKING_QUANTITY}}</label>
-                <input id="workingQty" type="text" validate-number min="0" ng-disabled="vm.domain.currentUpperSelectedRecord.serialized" ng-model="vm.workingQty" ng-blur="vm.validateWorkingQty()" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].WORKING_QUANTITY, 'Working_Quantity')"/>
+                <input id="workingQty" type="text" validate-number min="0" ng-disab led="vm.domain.currentUpperSelectedRecord.serialized" ng-model="vm.workingQty" ng-blur="vm.validateWorkingQty()" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].WORKING_QUANTITY, 'Working_Quantity')"/>
             </div>
         </div>
     </div>
@@ -132,7 +132,7 @@
                     capitalize = "true"
                     class="form-control"
                     ng-keydown="vm.keypressOnInvItemNumber($event)" ng-blur="vm.loadPn()" name="invItemNumberMaterialAllocation" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number')">
+                    ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number')"/>
                 <span
                     ng-hide="vm.domain.isScreenReadOnly"
                     ng-click="vm.openInventoryItemNumberFindForm()" 

@@ -16,11 +16,11 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
                             {{vm.vari[0].FROM}}
-                            <input type="date" class="form-control" ng-model="vm.queryData.fromDate" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'From')" />
+                            <input type="date" class="form-control" ng-model="vm.queryData.fromDate" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'From', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:0')" />
                         </div>
                         <div class="col-md-6 col-sm-6">
                                 {{vm.vari[0].TO}}
-                    <input type="date" class="form-control" ng-model="vm.queryData.toDate" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'To')" />
+                    <input type="date" class="form-control" ng-model="vm.queryData.toDate" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'To', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:1')" />
                             </div>
                         </div>
                 
@@ -33,7 +33,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
                 <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.loginId"
-                                   name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID')" ><span ng-click="vm.lookupAssignedTo()"
+                                   name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:2')" ><span ng-click="vm.lookupAssignedTo()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -46,7 +46,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TRANSACTION_TYPE}}">{{vm.vari[0].TRANSACTION_TYPE
                     }}</label>
-                <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.userType" ng-focus="vm.helpModalListener(vm.vari[0].TRANSACTION_TYPE, 'Transaction_Type', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:1')" >
+                <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.userType" ng-focus="vm.helpModalListener(vm.vari[0].TRANSACTION_TYPE, 'Transaction_Type', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:3')" >
                     <option ng-repeat="select in vm.transactionType" value="{{select}}">{{select}}</option>
                 </select>
             </div>
