@@ -1,4 +1,4 @@
-// LINT_TAG D3696206CCD3E2264B1220F8FD83EFA3BB0D4C9FAC6AD8FCFD7883D3F9E54E22
+// LINT_TAG 8657F13B0F115A3884DF4A6DD5C6B1E2E6C1C26D6BF34C248E4CC484596E42FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5556,10 +5556,11 @@ public class ShopFloorService {
             //fetch associated serialized test and inspect records
             List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getMasterBusinessUnit(), req.getSerials());
             if(testInspectList != null && testInspectList.size() > 0) {
-                if(testInspectList.size() == 1 && testInspectList.get(0).getDateCodeQuantity().equals(0L)) {
-                    return false;
+                //Filtering out 0 qty transactions as they were not inserted by any inspection
+                testInspectList = testInspectList.stream().filter(record -> !record.getDateCodeQuantity().equals(0L)).collect(Collectors.toList());
+                if(testInspectList != null && testInspectList.size() > 0) {
+                    return true;
                 }
-                return true;
             }
 
             return false;
@@ -5571,7 +5572,7 @@ public class ShopFloorService {
     public ReverseOpStatusResponseDTO reverseWorkOrderOperation(UpdateWorkOrderOperationStepsRequestDTO req) throws Exception {
         ReverseOpStatusResponseDTO response = new ReverseOpStatusResponseDTO();
 
-        //Delete associated data segment batches
+        //Delete associated data segment batches and transactions
         findAndDeleteAllAssocaitedBatchRecordsAndTransactionsForAStep(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit());
 
 
