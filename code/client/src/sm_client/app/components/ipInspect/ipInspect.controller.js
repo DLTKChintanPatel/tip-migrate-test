@@ -3002,6 +3002,7 @@ class IpInspectController extends ComponentController {
         } else {
             gridConfig.columns = this.getNonSerialColumns( lang );
         }
+        gridConfig.editable = false;
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell',
