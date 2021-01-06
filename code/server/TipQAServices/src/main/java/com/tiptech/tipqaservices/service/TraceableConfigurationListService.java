@@ -1,4 +1,4 @@
-// LINT_TAG 66C6915F99DB3CB49B100B2C087160959B7DD47F6B452B8CD514EC8EB28E6A22
+// LINT_TAG 9E6F9C8020305276208EDAA9EEA9E31DB2DE0E6372A1877E7D32D89FFA782078
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -3979,8 +3979,8 @@ public class TraceableConfigurationListService {
         List<GWorkOrderOperationSteps> opStepListFromWO = workOrderDAO.getGWorkOrderOperationSteps(workOrder, businessUnit);
         for(LowerLevelResponseDTO lowerLevel : lowerLevelConfiguration) {
             for(GWorkOrderOperationSteps opStep : opStepListFromWO) {
-                if(lowerLevel.getStepOrder() != null && lowerLevel.getStepOrderSub() != null
-                        && opStep.getStepOrder()==lowerLevel.getStepOrder() && opStep.getStepOrderSub() == lowerLevel.getStepOrderSub()){
+                if(lowerLevel.getStepOrder() != null && opStep.getStepOrder()==lowerLevel.getStepOrder()
+                        && (lowerLevel.getStepOrderSub() == null || opStep.getStepOrderSub() == lowerLevel.getStepOrderSub())){
                     lowerLevel.setAlterOperation(isAlterOperation(opStep));
                 }
             }

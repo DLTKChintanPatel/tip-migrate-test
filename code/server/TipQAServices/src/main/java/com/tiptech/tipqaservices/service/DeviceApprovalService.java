@@ -1,4 +1,4 @@
-// LINT_TAG 27CF2CA5605D25652B4ACC51DD4E6C85FA76403A4947C6EBB4313C1E0C776E0F
+// LINT_TAG 73AB0F3401F88CDED816A30DC0B79A9DFC3A8F059CD9E465950062EE14960B8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
@@ -383,8 +383,8 @@ public class DeviceApprovalService {
         }
         List<GWorkOrderOperationSteps> opStepListFromWO = workOrderDAO.getGWorkOrderOperationSteps(workOrder, businessUnit);
         for(GWorkOrderOperationSteps opStep : opStepListFromWO) {
-            if(lowerLevel.getStepOrder() != null && lowerLevel.getStepOrderSub() != null
-                    && opStep.getStepOrder()==lowerLevel.getStepOrder() && opStep.getStepOrderSub() == lowerLevel.getStepOrderSub()){
+            if(lowerLevel.getStepOrder() != null && opStep.getStepOrder()==lowerLevel.getStepOrder() &&
+                    (lowerLevel.getStepOrderSub() == null || opStep.getStepOrderSub() == lowerLevel.getStepOrderSub())){
                 return !isAlterOperation(opStep);
             }
         }
