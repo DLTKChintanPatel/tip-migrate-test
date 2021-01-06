@@ -14,7 +14,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                    <input type="text" ng-disabled = "vm.screenIsViewOnly || vm.domain.tmPwadmin.personnelAccess == 0" class="form-control" name="none" autocomplete="off" ng-model="vm.record.loginId" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_Id')" >
+                    <input type="text" ng-disabled = "vm.screenIsViewOnly || vm.domain.tmPwadmin.personnelAccess == 0" class="form-control" name="none" autocomplete="off" ng-model="vm.record.loginId" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_Id')" />
                     <span ng-if="vm.domain.tmPwadmin.personnelAccess != 0" ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -23,7 +23,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PERSONNEL_ID}}">{{vm.vari[0].PERSONNEL_ID}}</label>
-                    <input type="text" ng-disabled = "vm.screenIsViewOnly" class="form-control" name="none" autocomplete="off" ng-model="vm.record.personnelId" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_ID, 'Personnel_Id')" >
+                    <input type="text" ng-disabled = "vm.screenIsViewOnly" class="form-control" name="none" autocomplete="off" ng-model="vm.record.personnelId" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_ID, 'Personnel_Id')" />
                     <span ng-click="vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -32,26 +32,26 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
-                    <input type="text"  ng-disabled = "vm.screenIsViewOnly" class="form-control"  ng-model="vm.record.firstName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FIRST_NAME, 'First_Name')" >
+                    <input type="text"  ng-disabled = "vm.screenIsViewOnly" class="form-control"  ng-model="vm.record.firstName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FIRST_NAME, 'First_Name')" />
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
-                    <input type="text"  ng-disabled = "vm.screenIsViewOnly" class="form-control"  ng-model="vm.record.lastName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LAST_NAME, 'Last_Name')" >
+                    <input type="text"  ng-disabled = "vm.screenIsViewOnly" class="form-control"  ng-model="vm.record.lastName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LAST_NAME, 'Last_Name')" />
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
                     <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly || vm.domain.tmPwadmin.personnelAccess == 1"
-                           ng-model="vm.record.departmentNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number')" >
+                           ng-model="vm.record.departmentNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number')" />
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPERVISOR}}">{{vm.vari[0].SUPERVISOR}}</label>
-                    <input type="text" class="form-control"  ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.supervisor" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR, 'Supervisor')" >
+                    <input type="text" class="form-control"  ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.supervisor" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR, 'Supervisor')" />
                     <span ng-click="vm.openSupervisorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -60,7 +60,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
-                    <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.skillLevel" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level')" >
+                    <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.skillLevel" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level')" />
                     <span ng-click="vm.openSkillFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
