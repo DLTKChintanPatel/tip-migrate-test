@@ -1,4 +1,4 @@
-// LINT_TAG A45A90A35D5E6BC4B915D8D4021A4CEE1EBA957D6ECBB9A0897F1CFB97D7FFFF
+// LINT_TAG 479A4FE2C289915550D2247AAD1A9497AC5D142760BC7ACD83934F5DB2D3AEEA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1753,6 +1753,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
     }
 
     public List<SnSpecInstructions> getSpecificInstructionsForMfgPlan(String operationCode,
+                                                                      Long stepOrder,
+                                                                      Long stepOrderSub,
                                                                       long planNumber,
                                                                       long planRevision,
                                                                       String partNumber,
@@ -1786,6 +1788,14 @@ public class ManufacturingPlanDAO extends BaseDAO{
             sql.append("        AND A.ALTERNATE = :alternate");
         }
 
+        if (stepOrder != null) {
+            sql.append("        AND A.STEP_ORDER = :stepOrder");
+        }
+
+        if (stepOrderSub != null) {
+            sql.append("        AND A.STEP_ORDER_SUB = :stepOrderSub");
+        }
+
         sql.append("        AND A.R_STATUS = 'A'");
 
 
@@ -1804,6 +1814,14 @@ public class ManufacturingPlanDAO extends BaseDAO{
 
         if (!isNullorEmpty(alternate)) {
             query.setParameter("alternate", alternate);
+        }
+
+        if (stepOrder != null) {
+            query.setParameter("stepOrder", stepOrder);
+        }
+
+        if (stepOrderSub != null) {
+            query.setParameter("stepOrderSub", stepOrderSub);
         }
 
         List<SnSpecInstructions> specificInstructions = query.list();
