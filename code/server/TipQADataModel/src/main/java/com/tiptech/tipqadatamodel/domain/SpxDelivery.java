@@ -79,7 +79,7 @@ public class SpxDelivery extends SpDelivery implements Cloneable{
         BigDecimal result = SpxDelivery.calculateOutstanding(qtyOrdered, qtyTotal);
         try {
             if ((result.compareTo(BigDecimal.ZERO) > 0) && (qtyOrdered.compareTo(BigDecimal.ZERO) > 0) ) {
-                resultInPercent = (result.divide(qtyOrdered, 2, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
+                resultInPercent = (result.divide(qtyOrdered, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
             }
         }
         catch (ArithmeticException e) {
