@@ -1,4 +1,4 @@
-// LINT_TAG 7ED8D2A0368E04212635105CDDD6B6CAB508AB0F033E6B589B1E137AD2BDBC24
+// LINT_TAG A52165EE52F74E46AAD6A5A808CC9DA27B2D0F60BC1AE2FE18EAE6393575DBDD
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -234,7 +234,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
             this.commodityCodeLoginIdRelationListData.push(entry);
             this.selectedRelationKey = entry;
             this.newRelation = true;
-            this.domain.recordIsEdited();
+            this.domain.relationIsEdited();
         }
     }
 
@@ -367,7 +367,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
     cancelRelationData () {
         this.commodityCodeLoginIdRelationListData = angular.copy(this.originalLoginIdRelationData);
         this.domain.recordEdited = false;
-        this.domain.saveDataDisable = true;
+        this.domain.newRecord = false;
         this.selectedRelationKey = null;
         this.newRelation = false;
         let dataGrid = getGridInstance( this.commodityCodeLoginIdRelationListGridContainer );

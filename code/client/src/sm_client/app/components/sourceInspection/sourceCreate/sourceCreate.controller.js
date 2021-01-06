@@ -169,23 +169,26 @@ class SourceCreateController extends ComponentController {
 
     getDefaultContacts() {
         this.invalidSiteCode = false;
-        let params = {
-            "supplier":     this.supplier,
-            "siteCode":     this.siteCode,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getSupplierDefaultContacts(params).then(data => {
-            if (data.data.message) {
-                //
-            } else {
-                if (data.data.contactList.length > 0) {
-                    this.defaultContacts[0] = data.data.contactList[0];
-                    if (data.data.contactList[1]) {
-                        this.defaultContacts[1] = data.data.contactList[1];
+        if ( this.supplier ) {
+            let params = {
+                "supplier":     this.supplier,
+                "siteCode":     this.isNullOrEmpty(this.siteCode) ? 'N/A' : this.siteCode,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    angular.element('#warnMess').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.defaultContacts[1] = data.data.contactList[1];
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
     }
 
     populateFields() {

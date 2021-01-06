@@ -1119,7 +1119,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     }
 
     getDefaultContacts () {
-        if ( this.chRecord ) {
+        if ( this.chRecord && this.chRecord.chSupplier) {
             let self = this;
             let params = {
                 "supplier":     this.chRecord.chSupplier,

@@ -1,4 +1,4 @@
-// LINT_TAG 66C89661B54EF2E553927E80A6F21038EF24C43898FD579C3CA284127F82781E
+// LINT_TAG A35D97ACB72EE47BC98B3BC5D4703C533FDF0E4EEBA04AFDB0DB6497F1AA05C9
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -224,11 +224,11 @@ class GTMasterTestStationController extends GTMasterController {
         };
         data.push(param);
         if (!this.multiSelectProgramFindForm) {
-            this.saveUpdateTestStation(data, true);
+            this.saveUpdateTestStation(data);
         }
     }
 
-    saveUpdateTestStation(data, manualInsertUpdate) {
+    saveUpdateTestStation(data) {
         let params = {
             "gtTstStationRequestList": [],
             "toolNum":                 this.domain.currentSelectedRecord.toolNum,
@@ -246,18 +246,20 @@ class GTMasterTestStationController extends GTMasterController {
                 for (var j = 0; j < this.gtMasterTestStationListGridData.length; j++) {
                     exists = false;
 
-                    if (!this.multiSelectProgramFindForm && this.gridDataCopyBeforeInserting[j].subToolNum && (this.gridDataCopyBeforeInserting[j].subToolNum == data[i].subToolNum)) {
+                    if (!this.multiSelectProgramFindForm && data[i].isNew && this.gridDataCopyBeforeInserting[j].subToolNum && (this.gridDataCopyBeforeInserting[j].subToolNum == data[i].subToolNum)) {
                         exists = true;
+                        break;
+                    } else if (!this.multiSelectProgramFindForm && !data[i].isNew && this.gtMasterTestStationListGridData[j].subToolNum && (this.gtMasterTestStationListGridData[j].subToolNum == data[i].subToolNum)) {
                         duplicateCnt++;
                     } else if (this.multiSelectProgramFindForm && this.gtMasterTestStationListGridData[j].subToolNum == data[i].subToolNum) {
                         exists = true;
-                        duplicateCnt++;
+                        break;
                     }
                 }
-                if (manualInsertUpdate && duplicateCnt > 1) {
-                    manualInsertUpdate = false;
+                if (duplicateCnt > 1) {
+                    exists = true;
                 }
-                if (!exists || manualInsertUpdate) {
+                if (!exists) {
                     var gtTstStationRequest = {
                         "gtMasterPk":     data[i].gtMasterPk ? data[i].gtMasterPk : 0,
                         "toolNumDesc":    data[i].toolNumDesc,
@@ -285,13 +287,12 @@ class GTMasterTestStationController extends GTMasterController {
                 }
             } else {
                 exists = true;
-                manualInsertUpdate = false;
                 this.warningMessage = this.vari[0].ENTER_VALID_SUB_TOOL_NUMBER;
                 angular.element('#gtMastertestStationWarningModal').modal('show');
                 //this.setParamOnError();
             }
         }
-        if (!exists || manualInsertUpdate) {
+        if (!exists) {
             this.dataService.saveAndUpdateGtTstStation(params).then(result => {
                 if (result.data.message) {
                     // if (result.data.message == "ENTER_VALID_PROGRAM_CODE") {

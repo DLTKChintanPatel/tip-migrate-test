@@ -1,4 +1,4 @@
-// LINT_TAG FEA7B8634B0C44D5769B55F15F396C2097AD8446D2D7162647E68069B4471542
+// LINT_TAG 15E724460191147A71E90124F13FCF3E924BB70EC4CC615EBDBD9D2484923636
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -392,6 +392,9 @@ class ShopFloorExecutionController extends ComponentController {
                             this.domain.selectedWorkOrderData.planApprovalStatus = 'APPROVED';
                         } else {
                             this.domain.selectedWorkOrderData.planApprovalStatus = 'NEW';
+                        }
+                        if (data.changeEventNum) {
+                            this.domain.selectedWorkOrderData.changeEventNum = data.changeEventNum;
                         }
 
                         this.refreshCurrentData(true);
@@ -10374,8 +10377,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.currentLowerRecord.traceByInventoryItemNumber == 'T') { // TODO: what will happen for multiple traceable record with trace by inventory = checked and unchecked
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
-            } else if (!this.isNullOrEmpty(this.currentLowerRecord.lotCode) && this.currentLowerRecord.traceByLotCode == 'T') {
-                this.selectedLotCode = this.currentLowerRecord.lotCode;
+            } else if (this.currentLowerRecord.traceByLotCode == 'T') {
                 this.openTransactMaterialLotCodePrompt();
             } else {
                 this.appliedThroughInventoryItemNumber = false;
@@ -10960,7 +10962,14 @@ class ShopFloorExecutionController extends ComponentController {
 
     openTransactMaterialLotCodePrompt () {
         this.hasSelectedLotCode = true;
-        this.selectInput("selectedTransactMaterialLotCode");
+
+        if (!this.isNullOrEmpty(this.currentLowerRecord.lotCode)) {
+            this.selectedLotCode = this.currentLowerRecord.lotCode;
+            this.selectInput("selectedTransactMaterialLotCode");
+        } else {
+            this.setFocusToBarcodeInput("selectedTransactMaterialLotCode");
+        }
+
         angular.element('#transactMaterialLotCodePrompt').modal('show');
     }
 
@@ -15793,6 +15802,9 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.domain.disableReverseFunction = true;
                         this.domain.currentOperationInfo.woOperationStepRecord.operationStatus = data.reversedOperationStatus;
+                        if (this.domain.fromSfeInstruction) {
+                            this.scope.$broadcast('OPERATION_CHANGED');
+                        }
                     }
                 });
             }
