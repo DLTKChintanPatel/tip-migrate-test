@@ -1,4 +1,4 @@
-// LINT_TAG FEA7B8634B0C44D5769B55F15F396C2097AD8446D2D7162647E68069B4471542
+// LINT_TAG FEB99CB4946C6D995E8C8488B84DE50DBD2042622118F1EB2D9357E318B02B2E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15793,6 +15793,9 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.domain.disableReverseFunction = true;
                         this.domain.currentOperationInfo.woOperationStepRecord.operationStatus = data.reversedOperationStatus;
+                        if (this.domain.fromSfeInstruction) {
+                            this.scope.$broadcast('OPERATION_CHANGED');
+                        }
                     }
                 });
             }
