@@ -14,7 +14,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel">{{vm.vari[0].MOTD_EXPIRE_DATE}}</label>
-                <input type="date" class="form-control" ng-disabled="vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly" ng-model="vm.record.expireDate" ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MOTD_EXPIRE_DATE, 'Date_MOTD_Expires', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:1')">
+                <input type="date" class="form-control" ng-disabled="vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly" max="9999-12-31" ng-model="vm.record.expireDate" ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MOTD_EXPIRE_DATE, 'Date_MOTD_Expires', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:1')">
             </div>
         </div>
     </div>

@@ -1,5 +1,6 @@
 <div class=" white-bk" style="padding:20px">
     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COURSE_ID}}" >{{vm.vari[0].COURSE_ID}}</label>
+    <span class="required">*</span>
     <div class="row">
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
@@ -57,7 +58,8 @@
                     </div>
                     <div class="col-md-8">
                         <label >{{vm.vari[0].TRAINING_METHOD}}</label>
-                        <select class="form-control" ng-model="vm.domain.currentSelectedRecord.trainingMethod" 
+                        <span ng-show="vm.domain.tmSetup.trainingMethodValidate == 'V'" class="required">*</span>
+                        <select id="trainingMethod" class="form-control" ng-model="vm.domain.currentSelectedRecord.trainingMethod" 
                             ng-change="vm.dataChanged()"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" 
                             ng-options="x for x in vm.domain.trainingMethodList" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_METHOD, 'Training_Method', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:5')">
                             <option value=""></option>
@@ -76,7 +78,8 @@
                     </div>
                     <div class="col-md-8">
                         <label >{{vm.vari[0].ROOM_SETUP}}</label>
-                        <select class="form-control" ng-model="vm.domain.currentSelectedRecord.roomSetup" 
+                        <span ng-show="vm.domain.tmSetup.roomSetupValidate == 'V'" class="required">*</span>
+                        <select id="roomSetup" class="form-control" ng-model="vm.domain.currentSelectedRecord.roomSetup" 
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" 
                             ng-options="x for x in vm.domain.roomSetupList" ng-focus="vm.helpModalListener(vm.vari[0].ROOM_SETUP, 'Room_Setup', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:7')">
@@ -161,7 +164,8 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <label >{{vm.vari[0].FOLLOW_UP_FREQUENCY}}</label>
-                                    <select class="form-control" 
+                                    <span ng-show="vm.domain.tmSetup.surveyFreqValidate == 'V'" class="required">*</span>
+                                    <select id="surveyFreq" class="form-control" 
                                         ng-model="vm.domain.currentSelectedRecord.surveyFreq" 
                                         ng-change="vm.dataChanged()"
                                         ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" 

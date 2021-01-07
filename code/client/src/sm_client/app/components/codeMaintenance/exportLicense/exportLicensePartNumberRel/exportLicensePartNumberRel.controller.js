@@ -1,4 +1,4 @@
-// LINT_TAG 4C4C1E167B3B4DAC46BD14248FE4AFF02E07375A3644A441DF404945C2B207A4
+// LINT_TAG C88FD98B8E249968FBE7B421A5791DB3AB5EEA6331FA1B4A30343129A246285F
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -393,6 +393,8 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
                     this.gridDataKey.partNumber = selectedRowData[0].partNumber;
                     this.gridDataKey.partDesc = selectedRowData[0].partDesc;
                     this.gridDataKey.isUpdated = "T";
+                    this.gridDataKey.partType = "A";
+                    this.curretntlyWorkedOnUpperPartRow = this.gridDataKey;
                     this.selectMultiple = false;
                     this.dataChangedInGrid();
                     if (!this.isFromLower) {
@@ -420,7 +422,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
                         "revision":                0,
                         "recordType":              (this.isFromLower ? "P" : "U"),
                         "partNumber":              selectedRowData[i].partNumber,
-                        "partType":                null,
+                        "partType":                "A",
                         "loginid":                 "",
                         "permission":              "T",
                         "countryCode":             "",
@@ -532,6 +534,13 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         } );
     }
 
+    cancelPartRevSelectOrLowerLevelAdd() {
+        this.curretntlyWorkedOnUpperPartRow.partType = "D";
+        if (this.selectMultiple) {
+            this.checkForUpperPartRevForEachPn();
+        }
+    }
+
     getAllLowerLevelPartList() {
         if (this.BOMPartRevRowSelectedData && this.BOMPartRevRowSelectedData.ulPartNumber) {
             let record = this.BOMPartRevRowSelectedData;
@@ -553,6 +562,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
                         this.lowerPnAddMessage = this.vari[0].ADD_LOWER_LEVEL_IDENTURE_BOM;
                         angular.element( '#lowerPartAddWarningModal' ).modal( 'show' );
                     } else {
+                        this.curretntlyWorkedOnUpperPartRow.partType = "D";
                         if (this.selectMultiple) {
                             this.checkForUpperPartRevForEachPn();
                         }
@@ -916,6 +926,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         }
         for (let i = 0;i < this.newlyAddedPnArray.length;i++) {
             this.mutliplePnCurrentRec = this.newlyAddedPnArray[i];
+            this.curretntlyWorkedOnUpperPartRow = this.partNumberRelationList.find(rec => rec.partNumber == this.mutliplePnCurrentRec.partNumber);
             this.getUpperLevelPartRevListInfo(this.newlyAddedPnArray[i], true);
             return;
         }

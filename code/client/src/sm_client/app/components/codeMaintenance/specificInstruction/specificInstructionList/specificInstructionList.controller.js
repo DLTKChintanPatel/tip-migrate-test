@@ -1,4 +1,4 @@
-// LINT_TAG C90562C5D6EFE95180840506DF1FD63416F8006919E0718AFF32AA4F51C6DF51
+// LINT_TAG 3AF3FF79DB9141A15ECBEFE91C66305A74C1396B8AD51415B670A318B85B4563
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -319,9 +319,8 @@ class SpecificInstructionListController extends SpecificInstructionController {
     filterSpecInstGrid(firstLoad) {
         if (this.domain.showCurrentOperationSelected && !this.objectIsEmpty(this.domain.selectedStep)) {
             this.specificInstructionGridData = this.domain.specificInstructionGridData.filter(record =>
-                (record.operationCode == this.domain.selectedStep.operationCode || record.operationCode == null)
-                && (record.stepOrder == this.domain.selectedStep.stepOrder || record.stepOrder == null)
-                && (record.stepOrderSub == this.domain.selectedStep.stepOrderSub || record.stepOrderSub == null));
+                (record.operationCode == this.domain.selectedStep.operationCode || record.operationCode == null) &&
+                (this.domain.selectedStep.commonOperation == 'T' ? (record.stepOrder == this.domain.selectedStep.stepOrder && record.stepOrderSub == this.domain.selectedStep.stepOrderSub) : true));
             this.domain.currentSelectedSpecificInstructionRecord = {};
             if (firstLoad) {
                 this.domain.firstLoad = true;

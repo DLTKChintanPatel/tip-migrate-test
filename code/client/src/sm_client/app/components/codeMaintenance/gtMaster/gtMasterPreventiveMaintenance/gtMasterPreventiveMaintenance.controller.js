@@ -41,6 +41,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         });
         $scope.$on('DELETE_DATA', function () {
             self.updateGridRow();
+            self.getMasterPreventiveMaintenance();
         });
     }
 

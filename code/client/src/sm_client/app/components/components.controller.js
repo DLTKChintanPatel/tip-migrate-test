@@ -1,4 +1,4 @@
-// LINT_TAG 36024D4876E065A63BCDB298D3C09E1A0F166180EE4B259A068B4426617EE9E9
+// LINT_TAG 86233B3BA619B16C8EEB771CB55BAFA6AE9538DB00DCAB7BA144539D33286CD2
 /**
  * Base controller class
  */
@@ -1422,7 +1422,7 @@ class ComponentController {
     }
 
     isNullOrEmptyString(field) {
-        return (!!field || field === '');
+        return field == null || field == "";
     }
 
     objectIsEmpty(obj) {
