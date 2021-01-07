@@ -1,4 +1,4 @@
-// LINT_TAG 3D127B4174C634ABE9A38C81CE080C3B5237BE353109C6A000CE30026A541CC4
+// LINT_TAG B3FC2856255C0374CB5299FE4F1EE1FF0A924DC3443E952F81C0571699A61BF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1803,7 +1803,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         if(!scheduleData.isEmpty()) {
             riRecord = scheduleData.get(0);
         }
-        
+
         List<ReceivingInspectionPurchasingDetailReportDTO> pusData = new ArrayList<>();
         List<ReceivingInspectionPurchasingDetailReportDTO> pusData1 = new ArrayList<>();
         List<RiReportFullPODetailsDTO> poDetailList = new ArrayList<>();
@@ -1938,7 +1938,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             if(isTraceable && riRecord.getAttachmentGrp() != null) {
                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
                 atReq.setAttachmentGrp(riRecord.getAttachmentGrp().longValue());
-                atReq.setModuleType("G");
+                atReq.setModuleType("RI");
                 attachmentList.add(atReq);
             }
         }

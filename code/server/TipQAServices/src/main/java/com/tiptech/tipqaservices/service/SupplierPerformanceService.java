@@ -810,9 +810,18 @@ public class SupplierPerformanceService {
      */    
     public BigDecimal getEarlyLateDays(BaseDelivery delivery, List<SrBaseScale> srBaseScales, 
             Date dateDeadline, Date dateTarget, String businessUnit, String srCategory,
-            String rateMethod, Long earlyShipDays, Long lateShipDays) {
+            String rateMethod, Long earlyShipDays, Long lateShipDays, String useWorkDays) {
         
-        long daysDiff = gWorkDaysDAO.getNoOfWorkDays(dateDeadline, dateTarget, businessUnit);
+        long daysDiff = 0;
+
+        if(useWorkDays.equals("T")) {
+            daysDiff = gWorkDaysDAO.getNoOfWorkDays(dateDeadline, dateTarget, businessUnit);
+        } else {
+            Date sDate = DateUtils.truncate(dateDeadline);
+            Date eDate = DateUtils.truncate(dateTarget);
+            daysDiff = DateUtils.businessDaysBetweenDates(sDate, eDate);
+        }
+
         //long daysDiff = DateUtils.differenceInDays(dateDeadline, dateRec);
         long deviation;
 
@@ -834,10 +843,11 @@ public class SupplierPerformanceService {
                 }
             }
             if (("scale").equalsIgnoreCase(rateMethod)) {
+                long finalDaysDiff1 = daysDiff;
                 SrBaseScale srScale = srBaseScales.stream().filter(scale ->
                                         (scale.getSrCategory().equals(srCategory)) 
                                           && (scale.getDaysEarlyLate() > 0)
-                                          && (scale.getDaysEarlyLate() <= daysDiff)
+                                          && (scale.getDaysEarlyLate() <= finalDaysDiff1)
                                           && (scale.getBusinessUnit().equals(businessUnit)))
                                        .sorted(Comparator.comparing(SrBaseScale::getDaysEarlyLate).reversed())
                                        .findFirst()//.get();
@@ -859,10 +869,11 @@ public class SupplierPerformanceService {
             }
             
             if (("scale").equalsIgnoreCase(rateMethod)) {
+                long finalDaysDiff = daysDiff;
                 SrBaseScale srScale = srBaseScales.stream().filter(scale ->
                                         (scale.getSrCategory().equals(srCategory)) 
                                           && (scale.getDaysEarlyLate() < 0)
-                                          && (scale.getDaysEarlyLate() >= daysDiff)
+                                          && (scale.getDaysEarlyLate() >= finalDaysDiff)
                                           && (scale.getBusinessUnit().equals(businessUnit)))
                                        .sorted(Comparator.comparing(SrBaseScale::getDaysEarlyLate))
                                        .findFirst()//.get();

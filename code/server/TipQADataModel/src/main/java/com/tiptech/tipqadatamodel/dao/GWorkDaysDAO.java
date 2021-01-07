@@ -1,4 +1,4 @@
-// LINT_TAG 4F7BAAA6F6FF294CD8511B25180288A1B3494A19D6C75E9647FB8030D9B81351
+// LINT_TAG 2F2C61C183FD153B9322ADACD67CEB88A073335360F14A3A23CAF2145B902E4E
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -10,7 +10,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GWorkDays;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -222,25 +221,10 @@ public class GWorkDaysDAO extends BaseDAO{
         query.addEntity(GWorkDays.class);
         query.setParameter("busUnit", busUnit);
         if(from != null) {
-            Calendar c = Calendar.getInstance(); // locale-specific
-            c.setTime(from);
-            c.set(Calendar.HOUR_OF_DAY, 0);
-            c.set(Calendar.MINUTE, 0);
-            c.set(Calendar.SECOND, 0);
-            c.set(Calendar.MILLISECOND, 0);
-            Date sdate = c.getTime();
-            query.setParameter("from", sdate);
+            query.setParameter("from", from);
         }
         if(to != null) {
-            Calendar c = Calendar.getInstance();
-            c.setTime(to); // Now use today date.
-            c.set(Calendar.HOUR_OF_DAY, 0);
-            c.set(Calendar.MINUTE, 0);
-            c.set(Calendar.SECOND, 0);
-            c.set(Calendar.MILLISECOND, 0);
-            c.add(Calendar.DATE, 1);
-            Date edate = c.getTime();
-            query.setParameter("to", edate);
+            query.setParameter("to", dateUtils.addDay(to, 1));
         }
 
         List<GWorkDays> result = query.list();

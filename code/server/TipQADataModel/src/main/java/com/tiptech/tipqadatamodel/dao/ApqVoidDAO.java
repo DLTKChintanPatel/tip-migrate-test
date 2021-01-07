@@ -1,4 +1,4 @@
-// LINT_TAG CB7811A09CCE0E158746571C742D56056EE653554968DA58AD556382F383A357
+// LINT_TAG 6202EC9421CB034E90FCC5D203617E67E7417FACE0F49E89F0011252A08F2673
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,13 +13,14 @@ import com.tiptech.tipqadatamodel.dto.ApqVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import static org.springframework.beans.BeanUtils.copyProperties;
+import java.util.stream.Collectors;
 
 @Repository(value = "ApqVoidDAO")
 @Transactional
@@ -27,32 +28,62 @@ public class ApqVoidDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(ApqVoidDAO.class);
 
     public List<ApqVoidDTO> getApqVoidDataList(List<String> businessUnitList, ApqVoidDataRequestDTO req) {
-        List<ApqVoidDTO> apqVoidDTOList = new ArrayList<>();
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.IN, "apqStatus", req.getApqStatus()));
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT \n");
+        sql.append(" 	arc.APQSN, \n");
+        sql.append(" 	arc.APQNUMBER, \n");
+        sql.append(" 	arc.APQ_TYPE, \n");
+        sql.append(" 	arc.APQ_STATUS, \n");
+        sql.append(" 	arc.APQ_PN, \n");
+        sql.append(" 	arc.APQ_PO, \n");
+        sql.append(" 	arc.APQ_SUMMARY, \n");
+        sql.append(" 	arc.APQ_WHO_RESP, \n");
+        sql.append(" 	arc.WHO_MODIFIED, \n");
+        sql.append(" 	arc.BUSINESS_UNIT, \n");
+        sql.append("    arc.DATE_MODIFIED \n");
+        sql.append(" FROM \n");
+        sql.append(" 	APQ_RECORD arc \n");
+        sql.append(" LEFT JOIN APQ_TYPE_HIST ath ON \n");
+        sql.append(" 	ath.TYPE = arc.APQ_TYPE \n");
+        sql.append(" 	AND ath.TYPE_REV = arc.TYPE_REV \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	arc.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append(" 	AND arc.APQ_STATUS IN :statusList \n");
 
-        if(!StringHelper.isNullorEmpty(req.getApqNumber())){
-            if(req.getApqNumber().contains("%") || req.getApqNumber().contains("_")){
-                conditions.add(new QueryCondition(ConditionType.LIKE, "apqnumber", req.getApqNumber()));
-            } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "apqnumber", req.getApqNumber()));
-            }
+        if (!StringHelper.isNullorEmpty(req.getApqNumber())) {
+            sql.append(" 	AND arc.APQNUMBER LIKE :apqNumber \n");
         }
-        if(!StringHelper.isNullorEmpty(req.getApqPo())){
-            conditions.add(new QueryCondition(ConditionType.EQ, "apqPo", req.getApqPo()));
+        if (!StringHelper.isNullorEmpty(req.getApqPo())) {
+            sql.append(" 	AND arc.APQ_PO = :apqPo \n");
         }
-        if(!StringHelper.isNullorEmpty(req.getApqLn())){
-            conditions.add(new QueryCondition(ConditionType.EQ, "apqLn", req.getApqLn()));
+        if (req.getApqLn() != null) {
+            sql.append(" 	AND arc.APQ_LN = :apqLn \n");
         }
 
-        List<ApqRecord> apqDataList = queryList(ApqRecord.class, conditions);
+        sql.append(" 	AND ((arc.APQ_STATUS = 'NEW' AND ath.ALW_VD_FROM_NEW = 'T') \n");
+        sql.append(" 	OR (arc.APQ_STATUS   = 'WP'  AND ath.ALW_VD_FROM_WP  = 'T') \n");
+        sql.append(" 	OR (arc.APQ_STATUS   = 'WA'  AND ath.ALW_VD_FROM_WA  = 'T') \n");
+        sql.append(" 	OR (arc.APQ_STATUS   = 'WCL' AND ath.ALW_VD_FROM_WCL = 'T') \n");
+        sql.append(" 	OR (arc.APQ_STATUS   = 'CLS' AND ath.ALW_VD_FROM_CLS = 'T')) \n");
 
-        for(ApqRecord  apq: apqDataList){
-            ApqVoidDTO temp = new ApqVoidDTO();
-            copyProperties(apq, temp);
-            apqVoidDTOList.add(temp);
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameterList("statusList", req.getApqStatus());
+
+        if (!StringHelper.isNullorEmpty(req.getApqNumber())) {
+            query.setParameter("apqNumber", req.getApqNumber());
         }
+        if (!StringHelper.isNullorEmpty(req.getApqPo())) {
+            query.setParameter("apqPo", req.getApqPo());
+        }
+        if (req.getApqLn() != null) {
+            query.setParameter("apqLn", req.getApqLn());
+        }
+
+        List<Object[]> apqDataList = query.list();
+        List<ApqVoidDTO> apqVoidDTOList = apqDataList.stream().map(x -> new ApqVoidDTO(x)).collect(Collectors.toList());
 
         return apqVoidDTOList;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 5A38602058DF3731FDBF5C0D5A7A9B2008907C440031357B3ECD998C4E0DBACF
+// LINT_TAG 9829500C7EBC8F7D91E7D2AC37AC2DC0AF9225D6C5D48B9CEB384045FB54BBE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -282,7 +282,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -3590,6 +3589,34 @@ public class InterfaceToTipQaDataService {
                 businessUnit, true);
         Map<BigDecimal, Boolean> lowerConfigProcessedCnt = new HashMap<>();
 
+        Map<String, List<String> > serialNumberCountMap = new HashMap<>();
+        Map<String, List<String> > lotCodeCountMap = new HashMap<>();
+
+        for(GWorkOrdersPickList pickList : gWoPickListsResult) {
+            String bomConfigId = pickList.getLlComponentBomConfigId();
+            if (!isNullorEmpty(pickList.getSerialNumber())) {
+                List<String> serialNumberCountList = serialNumberCountMap.get(bomConfigId);
+                if(serialNumberCountList == null) {
+                    serialNumberCountList = new ArrayList<>();
+                }
+                if(!serialNumberCountList.contains(pickList.getSerialNumber())) {
+                    serialNumberCountList.add(pickList.getSerialNumber());
+                }
+                serialNumberCountMap.put(bomConfigId, serialNumberCountList);
+            }
+
+            if (!isNullorEmpty(pickList.getBatchLotCode())) {
+                List<String> lotCodeCountList = lotCodeCountMap.get(bomConfigId);
+                if(lotCodeCountList == null) {
+                    lotCodeCountList = new ArrayList<>();
+                }
+                if(!lotCodeCountList.contains(pickList.getBatchLotCode())) {
+                    lotCodeCountList.add(pickList.getBatchLotCode());
+                }
+                lotCodeCountMap.put(bomConfigId, lotCodeCountList);
+            }
+        }
+
 
         for (GWorkOrdersPickList pickList : gWoPickListsResult) {
             BigDecimal totalQtyIssued = stgWoPickListDAO.getTotalQty(pickList.getSerialNumber(),
@@ -3611,6 +3638,15 @@ public class InterfaceToTipQaDataService {
                     continue;
                 }
             }
+
+            if(serialNumberCountMap.get(pickList.getLlComponentBomConfigId()) != null &&  serialNumberCountMap.get(pickList.getLlComponentBomConfigId()).size() > 1) {
+                pickList.setSerialNumber(null);
+            }
+
+            if(lotCodeCountMap.get(pickList.getLlComponentBomConfigId()) != null &&  lotCodeCountMap.get(pickList.getLlComponentBomConfigId()).size() > 1) {
+                pickList.setBatchLotCode(null);
+            }
+
             BigDecimal qtyAllocated = BigDecimal.ZERO;
             for (int i = 0; i < filteredList.size(); i++) {
                 if (qtyAllocated.compareTo(BigDecimal.ZERO) != 0 && !equalBigDecimal(totalQtyIssued, qtyPerLine)) {
@@ -4441,6 +4477,9 @@ public class InterfaceToTipQaDataService {
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                         }
                     }
+                    if("A".equals(transTmp.getRStatus())) {
+                        changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, true);
+                    }
                 }
             }
             if (!isNull(snSetup) && !isNull(stgWorkOrder)) {
@@ -4556,7 +4595,7 @@ public class InterfaceToTipQaDataService {
                 if (!isSuccess) {
                     intSnTransTmp.setRStatus("E");
                 } else {
-                    intSnTransTmp.setRStatus("D");
+                    intSnTransTmp.setRStatus("C");
                 }
                 response = stgWorkOrderDAO.saveIntSnTransTmp(intSnTransTmp, false, logId, agentInfo);
             }
@@ -4707,9 +4746,8 @@ public class InterfaceToTipQaDataService {
                             } catch (Exception ex) {
                                 errorMessage = ex.getMessage();
                                 logger.error(ex);
-                                String stackTrace = AgentUtil.getStackTraceMessage(ex);
-                                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                        "InterfaceToTipQaDAO.processAgentVendor Exception: " + ex.getMessage(), stackTrace);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        "Unable to process the record: " +  stgVendor.getVNumber(), logs);
                                 logger.error(ex);
                             }
 
@@ -4734,12 +4772,8 @@ public class InterfaceToTipQaDataService {
                                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgVendor);
                                 stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
                             } catch (Exception ex) {
-                                errorMessage = ex.getMessage();
-                                String stackTrace = AgentUtil.getStackTraceMessage(ex);
-                                agentLog.addAgentLogDetails(agentInfo, logId,
-                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                        "InterfaceToTipQaDAO.processAgentOperation Exception: " + ex.getMessage(), logs,
-                                        stackTrace);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        "Unable to process the record: " +  stgVendor.getVNumber(), logs);
                                 logger.error(ex);
                             }
                     }
@@ -6577,7 +6611,7 @@ public class InterfaceToTipQaDataService {
                         riRecord.setDateCompleted(dateUtils.getDateTime());
                     }
                 }
-                riRecord.setInspOrigin(StringHelper.isNullorEmpty(stgReceiver.getInspOrigin()) ? "R" : stgReceiver.getInspOrigin());
+                riRecord.setInspOrigin(isNullorEmpty(stgReceiver.getInspOrigin()) ? "R" : stgReceiver.getInspOrigin());
                 riRecord.setInspRequired(stgReceiver.getInspRequired());
                 riRecord.setWdsProject(stgReceiver.getProject());
                 if (newRecord && riRecord.getInspPriority() == null) {
@@ -6815,6 +6849,7 @@ public class InterfaceToTipQaDataService {
                 riTransact.setCustom1(stgSerialNum.getCustom1());
                 riTransact.setCustom2(stgSerialNum.getCustom2());
                 riTransact.setCustom3(stgSerialNum.getCustom3());
+                riTransact.setHostOrderNumber(stgSerialNum.getHostOrderNumber());
 
                 if("T".equals(riSetup.getAllowAutoGenTraceCode())) {
                     if ("L".equals(riSetup.getTraceCodeMethod())) {

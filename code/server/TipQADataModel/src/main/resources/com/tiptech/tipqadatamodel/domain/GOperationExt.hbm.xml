@@ -69,6 +69,15 @@
         <property name="appliesToMfg" type="string">
             <column length="1" name="APPLIES_TO_MFG" not-null="true" default="'T'"/>
         </property>
+        <property name="cloneAssociatedSpecInst" type="string">
+            <column length="1" name="CLONE_ASSOCIATED_SPEC_INST" not-null="true" default="'T'"/>
+        </property>
+        <property name="approvalGroup" type="string">
+            <column length="8" name="APPROVAL_GROUP">
+                <comment>Approval Group: A user-defined alpha numeric ID that denotes the Group or Groups that would approve NC and/or CA actions. Individual people can be
+                    assigned to one or many approval Groups.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

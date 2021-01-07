@@ -1,4 +1,4 @@
-// LINT_TAG 8AF19FF2A361EED8825019B564481C75B88E4919637591404EC521922B491ED7
+// LINT_TAG C541D50226E4C4113F4B652E446F7ADA2B2A20DD9964F516D7F8E35E2763082B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,6 +75,7 @@ import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprovalForReportHeaderDTO;
+import com.tiptech.tipqadatamodel.dto.DmAttachmentToRiLinkRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentDTO;
@@ -1233,9 +1234,11 @@ public class DMDocumentService {
                     0L, "F", req.getDocRev(), "F", "F", "F", "F", "F", "T", 1L, "F", "F", "F", "WE", req.getDmType(),
                     req.getDocumentRevision(), userInfo.getLoginId(), temp.getOwner(), temp.getDocAuthor(),
                     userInfo.getLoginId());
-            if(dmType.getAutoFillTitle().equals("T")){
+            if("T".equals(dmType.getAutoFillTitle()) || "T".equals(temp.getAutoFillTitle())){
                 saveDocument.setDocTitle(temp.getFilename());
             }
+            PropertyHelper.copyProperties(req.getDmDocument(), saveDocument, PropertyHelper.getNullPropertyNames(req.getDmDocument()));
+            saveDocument.setFilename(temp.getFilename());
             saveDocument.setDateModified(dateUtils.getCurrentDBDate());
             saveDocument.setDateCreate(dateUtils.getCurrentDBDate());
             saveDocument.setNextEscDate(setDmEscDate("WE",dmType.getDmTypeCode(),temp.getBusinessUnit()));
@@ -3309,4 +3312,36 @@ public class DMDocumentService {
         response.setDmTypeList(dmTypeList);
         return response;
     }
+
+
+    public BaseDTO linkDmAttachmentToRi(MultipartFile attachmentFile , DmAttachmentToRiLinkRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        RiRecord riRecord = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
+        AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = getDefaultAttachmentRequestDTOForRi(request.getBusinessUnit());
+        attachmentUpdateRequestDTO.setAttachmentGrp(riRecord.getAttachmentGrp());
+        attachmentUpdateRequestDTO.setAttachment(attachmentFile.getBytes());
+        attachmentUpdateRequestDTO.setFilename(attachmentFile.getOriginalFilename());
+        AttachmentResponseDTO attachmentResponse = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
+        riRecord.setAttachmentGrp(attachmentResponse.getAttachmentGrp());
+        receivingDAO.saveRiRecord(riRecord);
+        return response;
+    }
+
+    public AttachmentUpdateRequestDTO getDefaultAttachmentRequestDTOForRi(String businessUnit) {
+        AttachmentUpdateRequestDTO request = new AttachmentUpdateRequestDTO();
+        request.setModuleType("RI");
+        request.setUpdateKind(UpdateKind.Insert);
+        request.setAtRev(0);
+        request.setAtSn(0);
+        request.setStoreFile("T");
+        request.setBusinessUnit(businessUnit);
+        request.setStoreDoc("F");
+        request.setDmsn(0L);
+        request.setProprietary("F");
+        request.setDocViewed("F");
+        request.setReuseAttachGrp(false);
+        request.setLoginId(userInfo.getLoginId());
+        return request;
+    }
+
 }

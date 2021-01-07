@@ -226,17 +226,27 @@ public class InterfaceDAO {
 //    }
     
     public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrp(EnumTypes.MRP_TYPE mrpType) {
+        return getInterfaceProfilesByMrpAndBU(mrpType, null);
+    }
+
+    public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrpAndBU(EnumTypes.MRP_TYPE mrpType, List<String> businessUnits) {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
 
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select PB.BUSINESS_UNIT, P.* ");
-		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
-		sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
-		sql.append("  and P.MRP_TYPE = :mrpType");
+        sql.append("select PB.BUSINESS_UNIT, P.* ");
+        sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
+        sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
+        sql.append("  and P.MRP_TYPE = :mrpType");
+        if(businessUnits != null && !businessUnits.isEmpty()) {
+            sql.append("  and PB.BUSINESS_UNIT IN :businessUnits");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("mrpType", mrpType.getValue());
+        if(businessUnits != null && !businessUnits.isEmpty()) {
+            query.setParameter("businessUnits", businessUnits);
+        }
 
         List<Object[]> profiles = query.list();
         for (Object[] queryResult : profiles) {

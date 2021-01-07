@@ -349,7 +349,7 @@ public class SupplierPerformancePoService {
                 BigDecimal scaleFactor = supplierPerformanceService.getEarlyLateDays(poDelivery, 
                         srBaseScales, dateDeadline, dateTarget, srSetup.getBusinessUnit(), 
                             srSetup.getSrCategory(), srSetup.getPoRateMethod(), srSetup.getPoEarlyShipDays(), 
-                            srSetup.getPoLateShipDays());
+                            srSetup.getPoLateShipDays(), srSetup.getUseWorkDays());
 
                 /* if daysEarlyLate = 0 then no late or early */
                 if (poDelivery.getDaysLate().compareTo(BigDecimal.ZERO) > 0) {

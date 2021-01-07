@@ -35,9 +35,12 @@ public class SupplierPerformanceReportDTO {
     private String showNcSummary;
     private String showDeliveryDetail;
     private String showPoDelivery;
+    private String showDeliveryDtl;
     private String showMonthDetail;
     private String showDelvryChart;
     private String showQualityChart;
+    private String receiverDueDateLabel;
+    private String poDueDateLabel;
 
     public byte[] getCompanyLogo() {
         return companyLogo;
@@ -261,5 +264,29 @@ public class SupplierPerformanceReportDTO {
 
     public void setShowQualityChart(String showQualityChart) {
         this.showQualityChart = showQualityChart;
+    }
+
+    public String getReceiverDueDateLabel() {
+        return receiverDueDateLabel;
+    }
+
+    public void setReceiverDueDateLabel(String receiverDueDateLabel) {
+        this.receiverDueDateLabel = receiverDueDateLabel;
+    }
+
+    public String getPoDueDateLabel() {
+        return poDueDateLabel;
+    }
+
+    public void setPoDueDateLabel(String poDueDateLabel) {
+        this.poDueDateLabel = poDueDateLabel;
+    }
+
+    public String getShowDeliveryDtl() {
+        return showDeliveryDtl;
+    }
+
+    public void setShowDeliveryDtl(String showDeliveryDtl) {
+        this.showDeliveryDtl = showDeliveryDtl;
     }
 }

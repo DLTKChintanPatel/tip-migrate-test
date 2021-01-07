@@ -1,5 +1,5 @@
 // LINT_TAG D60225F6EF859CCB2F95C960CC78CBEABABAB672E1E9BA039C924D815BA1F626
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
@@ -15,6 +15,10 @@ public class TcGetLowerRequestDTO {
     private String workOrder;
     private String inventoryItemNumber;
     private String lotCode;
+    private String heatCode;
+    private String dateCode;
+    private String traceCode;
+    private String receiverNumber;
 
     public long getUlsn() {
         return ulsn;
@@ -88,8 +92,40 @@ public class TcGetLowerRequestDTO {
         this.ulRev = ulRev;
     }
 
+    public String getHeatCode() {
+        return heatCode;
+    }
+
+    public void setHeatCode(String heatCode) {
+        this.heatCode = heatCode;
+    }
+
+    public String getDateCode() {
+        return dateCode;
+    }
+
+    public void setDateCode(String dateCode) {
+        this.dateCode = dateCode;
+    }
+
+    public String getTraceCode() {
+        return traceCode;
+    }
+
+    public void setTraceCode(String traceCode) {
+        this.traceCode = traceCode;
+    }
+
+    public String getReceiverNumber() {
+        return receiverNumber;
+    }
+
+    public void setReceiverNumber(String receiverNumber) {
+        this.receiverNumber = receiverNumber;
+    }
+
     public boolean validate() throws Exception {
-        boolean result=false;
+        boolean result = false;
 
         if(businessUnit == null || (this.getUlsn() == 0 && this.traceBySerialNumber == null && this.serialNumber == null && this.inventoryItemNumber == null && this.workOrder == null && this.lotCode == null && this.partNumber == null)
                 || ("T".equals(this.traceBySerialNumber) && (this.serialNumber != null || this.partNumber != null || this.partNumber.trim().length() > 0 || this.serialNumber.trim().length() > 0))) {

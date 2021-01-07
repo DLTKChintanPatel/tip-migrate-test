@@ -1,4 +1,4 @@
-// LINT_TAG BC3EF7979A5D3FBA63B0436CCB33E4CFEC521253C575C6788FE4BF5D6A896CA0
+// LINT_TAG 5AD8405E51BC610406B1D53CA1E802A853A3073FB827875FEED051069B839BD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -635,11 +635,11 @@ public class ExportLicenseService {
                         isNew = true;
                     }
                     if(isNew) {
-                        relation.setWhoModified(request.getLoginId());
-                        relation.setDateModified(now); 
                         relation.setElsn(exportLicense.getElsn());
                         relation.setPermission(relation.getPermission() == null? "T" : relation.getPermission());
                     }
+                    relation.setWhoModified(request.getLoginId());
+                    relation.setDateModified(now);
                     relation.setRevision(exportLicense.getRevision());
                     exportLicenseDAO.saveExportLicenseDetail(relation, session);
                     updatedRelationRecords.add(relation);

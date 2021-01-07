@@ -803,6 +803,8 @@ public class DashboardService {
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> chTypesToView = allowDenyMap.get("CHTypesView");
         List<String> dmTypesToView = allowDenyMap.get("DMTypesView");
+        List<String> amTypesToView = allowDenyMap.get("AMTypesView");
+        List<String> apqTypesToView = allowDenyMap.get("APQTypesView");
 
         Session session = sessionFactory.getCurrentSession();
 
@@ -909,7 +911,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardDAO.getAmCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), true);
+                mapMap = gDashboardDAO.getAmCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), amTypesToView, true);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         // ...
@@ -997,7 +999,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardDAO.getApqCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), true);
+                mapMap = gDashboardDAO.getApqCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), apqTypesToView, true);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
@@ -1050,6 +1052,8 @@ public class DashboardService {
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> chTypesToView = allowDenyMap.get("CHTypesView");
         List<String> dmTypesToView = allowDenyMap.get("DMTypesView");
+        List<String> amTypesToView = allowDenyMap.get("AMTypesView");
+        List<String> apqTypesToView = allowDenyMap.get("APQTypesView");
 
         Session session = sessionFactory.getCurrentSession();
         
@@ -1167,7 +1171,7 @@ public class DashboardService {
                 }
             }
             
-            mapMap = gDashboardDAO.getAmCounts(session, logins);
+            mapMap = gDashboardDAO.getAmCounts(session, logins, amTypesToView);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     // ...
@@ -1239,7 +1243,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardDAO.getApqCounts(session, logins);
+            mapMap = gDashboardDAO.getApqCounts(session, logins, apqTypesToView);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);

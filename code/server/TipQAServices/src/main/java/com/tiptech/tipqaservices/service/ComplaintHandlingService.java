@@ -1,4 +1,4 @@
-// LINT_TAG 2C2246182C31FF97F5E5E4375A4AE02DBA75F0C134CFEA9CE3C181051BC730A4
+// LINT_TAG 2231BD348A8AD1104A7AA9DE5B394EF47BD3D11DD5B883A898294AC2B206A915
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3424,7 +3424,7 @@ public class ComplaintHandlingService {
         boolean isClosed = true;
         List<ChProduct> chLineList = complaintHandlingDAO.getChProducts(chRecord.getChsn(), chRecord.getBusinessUnit());
         for(ChProduct chProdcut: chLineList){
-            if(chProdcut.getCasn() != 0){
+            if(chProdcut.getCasn() != null && chProdcut.getCasn() != 0){
                 Correct caRecord = correctiveActionDAO.getCaRecords(chRecord.getBusinessUnit(), chProdcut.getCasn());
                 if(caRecord.getCaStatus().equals("CLS") || caRecord.getCaStatus().equals("VD")){
                     //Closed

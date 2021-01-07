@@ -1,4 +1,4 @@
-// LINT_TAG 1DE8B784ABAEE2C6B50CD80EE73B829FE2605F505C5CDC726C0AF076D098EEA1
+// LINT_TAG 9E6F9C8020305276208EDAA9EEA9E31DB2DE0E6372A1877E7D32D89FFA782078
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -6,6 +6,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -43,6 +45,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
@@ -65,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedTreeView;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -88,7 +92,7 @@ import com.tiptech.tipqaservices.dto.TcFilterItemResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
 import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
-import com.tiptech.tipqaservices.dto.TcGetLowerRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TcInventoryUpdateRequestDTO;
@@ -285,6 +289,9 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private InterfaceDAO interfaceDAO;
 
     @Transactional
     public BaseDTO updateDrillDownOperations(UpdateDrillDownOperationsRequestDTO req) throws Exception {
@@ -1061,7 +1068,6 @@ public class TraceableConfigurationListService {
         newSnUpperLevel.setDateConfirmed(now);
         newSnUpperLevel.setDateModified(now);  //JPC 7/24/16 ID#33126
         newSnUpperLevel.setSnUpperLevelPk(0);  //For insert of new row.                    
-        itemDAO.saveSnUpperLevel(newSnUpperLevel);
         List<Long> newLlSnList = requestDTO.getLowerConfigurationList()
                 .stream()
                 .map(LowerConfigurationDTO::getLlsn)
@@ -1081,14 +1087,32 @@ public class TraceableConfigurationListService {
                     inventoryItemList, requestDTO.getBusinessUnit())
                     .stream().map(item -> item.getSnLowerLevelPk())
                     .collect(Collectors.toList());
-
+            boolean isOracleInterfaceConfiguredForBU = false;
+            List<InterfaceProfileToBuDTO> oracleInterfaceProfileList = interfaceDAO.getInterfaceProfilesByMrpAndBU(EnumTypes.MRP_TYPE.ORACLE, businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit()));
+            if(oracleInterfaceProfileList != null && !oracleInterfaceProfileList.isEmpty()) {
+                isOracleInterfaceConfiguredForBU = true;
+            }
             for(LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {
                 LowerConfigurationDTO responseConfig = new LowerConfigurationDTO();
                 lowerConfigurationDTO.setUlRev(UlRev);
                 lowerConfigurationDTO.setIsModified(true);
+
                 if(isNull(lowerConfigurationDTO.isIsDeleted()) || isNull(lowerConfigurationDTO.isIsInserted()) || isNull(lowerConfigurationDTO.isIsModified())) {
                     throw new IllegalArgumentException(objToString(lowerConfigurationDTO, LowerConfigurationDTO.class));
                 }
+
+                if(isOracleInterfaceConfiguredForBU && !lowerConfigurationDTO.isIsDeleted() && lowerConfigurationDTO.getStepOrder() == null) {
+                    GWorkOrders workOrder = workOrderDAO.getGWorkOrder(newSnUpperLevel.getWorkOrder(), requestDTO.getBusinessUnit());
+                    if(workOrder != null && EnumTypes.MRP_TYPE.ORACLE.getValue().equals(workOrder.getHostMrpType())) {
+                        //We now have a problem where the Oracle outbound records will crash, if there are no Step Order values. Hence throw an error.
+                        //TWJ-2239
+                        response.setSuccess("F");
+                        response.setErrorMessage("PLEASE_ENTER_AN_STEP_ORDER_VALUE_BEFORE_CONTINUING");
+                        response.setMessage(response.getErrorMessage());
+                        return response;
+                    }
+                }
+
                 if(lowerConfigurationDTO.isIsDeleted()) {
                     memosDAO.deleteMemo("SN", requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn());
                 } else if(lowerConfigurationDTO.isIsInserted()) {
@@ -1197,13 +1221,15 @@ public class TraceableConfigurationListService {
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(oldSnLowerLevel);
                 }
             }
+            itemDAO.saveSnUpperLevel(newSnUpperLevel);
             response.setSuccess("T");
             response.setUlRev(UlRev);
             response.setLowerConfigurationList(responseConfigList);
             if(snSetup.getEnableLowerTraceConfEmail().equals("T") && (addedLowerLevelConfigurations.size() > 0 || deletedLowerLevelConfigurations.size() > 0)) {
                 try{
-                    notificationTemplateService.sendEmailWhileAddedOrRemovedLowerLevelData(oldSnUpperLevel, deletedLowerLevelConfigurations, addedLowerLevelConfigurations, businessUnits , 
-        snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit()));
+                    notificationTemplateService.sendEmailWhileAddedOrRemovedLowerLevelData(
+                            oldSnUpperLevel, deletedLowerLevelConfigurations, addedLowerLevelConfigurations,
+                            businessUnits, snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit()));
                 }
                 catch(Exception e){
                     logger.error("Email sending failed due to " + e.getCause().getMessage());
@@ -1454,7 +1480,7 @@ public class TraceableConfigurationListService {
                             ncChildChart.setNcsn(nc.getNcsn());
                             ncChildChart.setNcStatus(nc.getNcStatus());
                             ncChildChart.setNcWhoResp(nc.getNcWhoResp());
-                            ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, null, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp(), false, false, false));
+                            ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, null, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp(), false, false, false, null));
                             lastChildren.add(ncChildChart);
                         }
                     }
@@ -1490,7 +1516,7 @@ public class TraceableConfigurationListService {
                 tempChart.setTiCount(0);
             }
 
-            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, lowerList1.getLotCode(), lowerList1.getDateCode(), lowerList1.getHeatCode(), lowerList1.getTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen));
+            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, lowerList1.getLotCode(), lowerList1.getDateCode(), lowerList1.getHeatCode(), lowerList1.getTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen, lowerList1.getInventoryItemNumber()));
             tempChart.setTraceableItem(isTraceableItem(lowerList1));
             boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
@@ -1549,7 +1575,7 @@ public class TraceableConfigurationListService {
                         ncChildChart.setNcsn(nc.getNcsn());
                         ncChildChart.setNcStatus(nc.getNcStatus());
                         ncChildChart.setNcWhoResp(nc.getNcWhoResp());
-                        ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, null, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp(), false, false, false));
+                        ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, null, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp(), false, false, false, null));
                         chartChildren.add(ncChildChart);
                     }
                 }
@@ -1590,7 +1616,7 @@ public class TraceableConfigurationListService {
             responseChart.setTiCount(0);
         }
 
-        responseChart.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(), req.getUlPartNumber(), null, req.getUlOperation(), responseChart.getNcCount(), responseChart.getIpCount(), responseChart.getRiCount(), responseChart.getTiCount(), req.getWorkOrder(), req.getUlLotCode(), req.getUlDateCode(), req.getUlHeatCode(), req.getUlTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen));
+        responseChart.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(), req.getUlPartNumber(), null, req.getUlOperation(), responseChart.getNcCount(), responseChart.getIpCount(), responseChart.getRiCount(), responseChart.getTiCount(), req.getWorkOrder(), req.getUlLotCode(), req.getUlDateCode(), req.getUlHeatCode(), req.getUlTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen, null));
         responseChart.setChildren(chartChildren);
 
         response.setTraceableIndenturedTreeView(responseTree);
@@ -1600,7 +1626,7 @@ public class TraceableConfigurationListService {
         return response;
     }
 
-    public String traceableConfigurationChartStgGen(String sn, String pn, String partDesc, String op, int nc, int ip, int ri, int ti, String wo, String lotCode, String dateCode, String heatCode, String traceCode, String ncnumber, String ncStatus, String ncWhoResp, boolean isNcOpen, boolean isRiOpen, boolean isIpOpen) {
+    public String traceableConfigurationChartStgGen(String sn, String pn, String partDesc, String op, int nc, int ip, int ri, int ti, String wo, String lotCode, String dateCode, String heatCode, String traceCode, String ncnumber, String ncStatus, String ncWhoResp, boolean isNcOpen, boolean isRiOpen, boolean isIpOpen, String inventoryItemNumber) {
         String response = "";
         if(!isNullorEmpty(sn)) {
             response += ("S/N: " + sn + "</br>");
@@ -1619,6 +1645,9 @@ public class TraceableConfigurationListService {
         }
         if(!isNullorEmpty(traceCode)) {
             response += ("T/C: " + traceCode + "</br>");
+        }
+        if(!isNullorEmpty(inventoryItemNumber)) {
+            response += ("IIN: " + inventoryItemNumber + "</br>");
         }
         if(!isNullorEmpty(partDesc)) {
             response += (partDesc + "</br>");
@@ -2045,7 +2074,12 @@ public class TraceableConfigurationListService {
                 requestDTO.getUlTraceCode(),
                 requestDTO.getUlPartNumber(),
                 businessUnits);
-
+        if(snUpperLevelDtos != null && requestDTO.isExcludeCompletedConfigurations()) {
+            snUpperLevelDtos = snUpperLevelDtos
+                    .stream()
+                    .filter(upperLevel -> !"T".equals(upperLevel.getIsConfigComplete()))
+                    .collect(Collectors.toList());
+        }
         for(SnUpperLevelDTO snUpperLevelDto : snUpperLevelDtos) {
             if(snUpperLevelDto.getUlConfigMtsn() == null) {
                 snUpperLevelDto.setUlConfigMtsn(0L);
@@ -3927,10 +3961,55 @@ public class TraceableConfigurationListService {
                 snUpperLevelDto.setUlConfigMtsn(0L);
             }
             List<LowerLevelResponseDTO> lowerLevelConfiguration = getLowerLevelConfiguration(snUpperLevelDto, businessUnits, gbu);
+            if(!isNullorEmpty(snUpperLevelDto.getWorkOrder()) && lowerLevelConfiguration.size() > 0) {
+                setAlterOperationFlag(lowerLevelConfiguration, snUpperLevelDto.getWorkOrder(), snUpperLevelDto.getBusinessUnit());
+            }
             response.setSnUpperLevel(snUpperLevelDto);
             response.setLowerConfigurationList(lowerLevelConfiguration);
         }
 
         return response;
     }
+
+    private  boolean isAlterOperation(GWorkOrderOperationSteps opStep){
+        return ("A".equals(opStep.getOperationStatus()) && ("Y".equals(opStep.getAltOperation())));
+    }
+
+    private void setAlterOperationFlag(List<LowerLevelResponseDTO> lowerLevelConfiguration, String workOrder, String businessUnit) throws Exception {
+        List<GWorkOrderOperationSteps> opStepListFromWO = workOrderDAO.getGWorkOrderOperationSteps(workOrder, businessUnit);
+        for(LowerLevelResponseDTO lowerLevel : lowerLevelConfiguration) {
+            for(GWorkOrderOperationSteps opStep : opStepListFromWO) {
+                if(lowerLevel.getStepOrder() != null && opStep.getStepOrder()==lowerLevel.getStepOrder()
+                        && (lowerLevel.getStepOrderSub() == null || opStep.getStepOrderSub() == lowerLevel.getStepOrderSub())){
+                    lowerLevel.setAlterOperation(isAlterOperation(opStep));
+                }
+            }
+        }
+    }
+
+    public TcGetResponseDTO getTcDrillDownData(TcGetLowerRequestDTO request) throws Exception {
+        TcGetResponseDTO response = new TcGetResponseDTO();
+        String busUnit = request.getBusinessUnit();
+        if(StringUtils.isEmpty(busUnit)) {
+            busUnit = userInfo.getBusinessUnit();
+        }
+        List<String> businessUnits = null;
+        businessUnits = businessUnitService.getBusinessUnitList(busUnit);
+        GBusinessUnit gbu = businessUnitDAO.getGBusinessUnit(busUnit);
+        SnUpperLevelDTO snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByTraceability(request, businessUnits);
+        if(snUpperLevelDto == null) {
+            response.setMessage("INVALID_UPPER_LEVEL_CONFIG");
+        } else {
+            if(snUpperLevelDto.getUlConfigMtsn() == null) {
+                snUpperLevelDto.setUlConfigMtsn(0L);
+            }
+            List<LowerLevelResponseDTO> lowerLevelConfiguration = getLowerLevelConfiguration(snUpperLevelDto, businessUnits, gbu);
+            response.setSnUpperLevel(snUpperLevelDto);
+            response.setLowerConfigurationList(lowerLevelConfiguration);
+        }
+
+        return response;
+    }
+
+
 }

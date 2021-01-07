@@ -1,4 +1,4 @@
-// LINT_TAG 15F0A4FAC6943B83903BB720BBC2004DDBF9C28ECAE5D81D4095C58FA719318A
+// LINT_TAG 754F423A28F57BD415CBFF55E722E12CC22EDB537CF71A84A511D81BEF70CB8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -646,6 +646,14 @@ public class WorkOrderController {
         try {
             if (req != null && req.validate()) {
                 response = workOrderService.workInstChangeEvent(req);
+                WorkOrderUpdateNotificationDTO payload =
+                        new WorkOrderUpdateNotificationDTO();
+                payload.setWorkOrder(req.getQryResult().getWorkOrder());
+                payload.setForApprStatus(false); // i.e approval status has been changed to NEW
+                payload.setFromChangeEvent(true);
+                payload.setAuthorInfo(userInfo);
+                payload.setBusinessUnit(req.getBusinessUnit());
+                pushNotificationService.publish(req.getBusinessUnit(), payload);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

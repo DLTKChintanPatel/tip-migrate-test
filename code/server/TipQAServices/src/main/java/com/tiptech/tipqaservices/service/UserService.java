@@ -1,4 +1,4 @@
-// LINT_TAG BC56DFFC60712707E669D011E03CE6A445D11757B68F5EFA2A10AEF78757F115
+// LINT_TAG A087B4F11F82D71EBCC5126DDA831499278C1F08DD5B87B3C198C40FEC5C5DFE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -159,6 +159,9 @@ public class UserService {
 
     @Autowired
     private InterfaceService interfaceService;
+
+    @Autowired
+    private ShopFloorService shopFloorService;
 
     private final AtomicLong loginSession = new AtomicLong(0);
 
@@ -1149,7 +1152,7 @@ public class UserService {
         return response;
     }
 
-    public ValidateUserSkillsResponseDTO ifUserHasSkills(TestInspectListRequestDTO req) throws SQLException {
+    public ValidateUserSkillsResponseDTO ifUserHasSkills(TestInspectListRequestDTO req) throws Throwable {
         ValidateUserSkillsResponseDTO response = new ValidateUserSkillsResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         boolean hasSkill = true;
@@ -1175,6 +1178,9 @@ public class UserService {
         response.setOperationRecord(operationRecord);
         response.setHasSkills(hasSkill);
         response.setClockOn(clockOn);
+
+        //Decision on disabling Reverse button on shop floor header
+        response.setDisableReverseButton(shopFloorService.decideDisableLogicForReverseFunction(req));
         return response;
     }
 

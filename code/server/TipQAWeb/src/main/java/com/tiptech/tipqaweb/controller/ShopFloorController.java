@@ -1,4 +1,4 @@
-// LINT_TAG BC517BE8615B1792E64AD7499EA3DB8DB688C210199C3F45A14FADD1CD408E91
+// LINT_TAG D437159402900F3749EA8A0EA7BA53AE0DBBCD109B362E100D07613C79DCD71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReverseOpStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
@@ -755,6 +756,20 @@ public class ShopFloorController {
         return response;
     }
 
+    @RequestMapping(value = "sf/getOpWitnessTransListWithLoginIdDetails", method = RequestMethod.PUT)
+    public SFEWitnessTransResponseDTO getActiveWitnessTransListWithLoginIdDetails(@RequestBody SFEWitnessTransRequestDTO req) {
+        SFEWitnessTransResponseDTO response = null;
+        try {
+            response = shopFloorService.getWitnessOpTransListForWitnessWithLoginIdDetails(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            response = new SFEWitnessTransResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "sf/getOpWitnessTransList", method = RequestMethod.PUT)
     public SFEWitnessTransResponseDTO getActiveWitnessTransList(@RequestBody SFEWitnessTransRequestDTO req) {
         SFEWitnessTransResponseDTO response = null;
@@ -1368,6 +1383,22 @@ public class ShopFloorController {
             }
         } catch (Exception e) {
             response = new GetAllOpenGroupsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/reverseWorkOrderOperation", method = RequestMethod.PUT)
+    public @ResponseBody
+    ReverseOpStatusResponseDTO reverseWorkOrderOperation(@RequestBody UpdateWorkOrderOperationStepsRequestDTO req) {
+        ReverseOpStatusResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = shopFloorService.reverseWorkOrderOperation(req);
+            }
+        } catch (Exception e) {
+            response = new ReverseOpStatusResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

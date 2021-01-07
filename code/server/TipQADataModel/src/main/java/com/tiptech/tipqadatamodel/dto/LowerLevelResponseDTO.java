@@ -1,4 +1,4 @@
-// LINT_TAG EF42954FE89E8B2ACE17E64C10063134BE37357CE05A0D87E175060FD57797AB
+// LINT_TAG BAD9F9D9FB2670A9634AC36CE8AF0D937E6A26F9B9DEDA9B05B487862BC89DCE
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -140,6 +140,9 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String tcmOverConsumptionValid;
     private String temperatureControlledItem;
     private String suppressMatAllocToHost;
+
+    //From WO Operation Step
+    private boolean alterOperation;
 
     public LowerLevelResponseDTO ( Object[] queryResult ) {
         this.llUlsn = queryResult[0] != null ? ( (BigDecimal) queryResult[0] ).longValue() : 0L;
@@ -1030,5 +1033,13 @@ public class LowerLevelResponseDTO extends BaseDTO {
 
     public void setLlSupplyType(String llSupplyType) {
         this.llSupplyType = llSupplyType;
+    }
+
+    public boolean isAlterOperation() {
+        return alterOperation;
+    }
+
+    public void setAlterOperation(boolean alterOperation) {
+        this.alterOperation = alterOperation;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A861A1E5C4F371F6CF248642182EEEF6BD2FF791F352FC62E28FB00B34BA7A5A
+// LINT_TAG B378445DC199A8B210C6ECEBD9D9784DA8FD4B0E8AAE52070E00F752B1D09EEA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -204,7 +204,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.LOT_CODE, \n" );
         sb.append(" G_PROJECT.PRIORITY_RATING, \n ");
         sb.append(" SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE ,\n ");
-        sb.append(" G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY \n ");
+        sb.append(" G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY, \n ");
+        sb.append(" G_WORK_ORDERS.CHANGE_EVENT_NUM \n ");
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
@@ -359,6 +360,9 @@ public class ShopFloorDAO extends BaseDAO {
             }
             if(item[68] != null) {
                 dto.setHostWorkOrderPriority(((BigDecimal)item[68]).longValue());
+            }
+            if(item[69] != null) {
+                dto.setChangeEventNum(((BigDecimal) item[69]).longValue());
             }
             response.add( dto );
         }
@@ -1224,7 +1228,11 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.PART_FAMILY,  \n" );
         sb.append( "G_PROJECT.PRIORITY_RATING, \n" );
         sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP, \n" );
-        sb.append( " G_WORK_ORDERS.LOT_CODE ");
+        sb.append( " G_WORK_ORDERS.LOT_CODE, ");
+        sb.append( " G_WORK_ORDERS.PROJECT_ID, ");
+        sb.append( " G_WORK_ORDERS.TASK_ID, ");
+        sb.append( " G_WORK_ORDERS.PLANNING_GROUP, ");
+        sb.append( " G_WORK_ORDERS.HOST_ORGANIZATION ");
         sb.append( "FROM G_WORK_ORDERS \n" );
         for ( String join : joins ) {
             sb.append( join );
@@ -1318,6 +1326,14 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPriorityRating( (String) item[37] );
             dto.setAttachmentGrp(( (BigDecimal) item[38] ).longValue() );
             dto.setLotCode((String) item[39]);
+            if(item[40] != null) {
+                dto.setProjectId(( (BigDecimal) item[40] ).longValue() );
+            }
+            if(item[41] != null) {
+                dto.setTaskId(( (BigDecimal) item[41] ).longValue() );
+            }
+            dto.setPlanningGroup((String) item[42]);
+            dto.setHostOrganization((String) item[43]);
             response.add( dto );
         }
 
@@ -1776,6 +1792,67 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add( Restrictions.eq( "RStatus", "A" ) );
         List<SfeWitnessTrans> sfeWitnessTransList = cr.list();
         return sfeWitnessTransList;
+    }
+
+    public List<SfeWitnessTrans> getWitnessOpStepTransListWithLoginIdDetails ( String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT\n"
+                + "     SWT.WORK_ORDER,\n"
+                + "     SWT.BUSINESS_UNIT,\n"
+                + "     SWT.OPERATION_CODE,\n"
+                + "     SWT.STEP_ORDER,\n"
+                + "     SWT.STEP_ORDER_SUB,\n"
+                + "     SWT.SERIALNUM,\n"
+                + "     SWT.QUANTITY,\n"
+                + "     SWT.WHO_WITNESSED,\n"
+                + "     SWT.DATE_WITNESSED, \n"
+                + "     SWT.WITNESS_COMMENT_MTSN, \n"
+                + "     SWT.R_STATUS, \n"
+                + "     SWT.ATTTACHMENT_GRP, \n"
+                + "     AID.FIRSTNAME, \n"
+                + "     AID.LASTNAME \n"
+                + " FROM SFE_WITNESS_TRANS SWT\n"
+                + " JOIN AC_IDS AID"
+                + " ON SWT.WHO_WITNESSED = AID.LOGINID"
+                + " WHERE  \n"
+                + "         SWT.WORK_ORDER = :workOrder\n"
+                + "     AND SWT.BUSINESS_UNIT = :businessUnit\n"
+                + "     AND SWT.OPERATION_CODE = :operationCode\n"
+                + "     AND SWT.STEP_ORDER = :stepOrder\n"
+                + "     AND SWT.STEP_ORDER_SUB = :stepOrderSub\n"
+                + "     AND SWT.R_STATUS = 'A'");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
+
+        List<Object[]> objects = query.list();
+        List<SfeWitnessTrans> results = new ArrayList<>();
+
+        for(Object[] object : objects) {
+            SfeWitnessTrans sfeWitnessTrans = new SfeWitnessTrans();
+            int resultIndex = 0;
+            sfeWitnessTrans.setWorkOrder((String)object[resultIndex++]);
+            sfeWitnessTrans.setBusinessUnit((String)object[resultIndex++]);
+            sfeWitnessTrans.setOperationCode((String)object[resultIndex++]);
+            sfeWitnessTrans.setStepOrder(((BigDecimal)object[resultIndex++]).longValue());
+            sfeWitnessTrans.setStepOrderSub(((BigDecimal)object[resultIndex++]).longValue());
+            sfeWitnessTrans.setSerialNum((String)object[resultIndex++]);
+            sfeWitnessTrans.setQuantity((BigDecimal) object[resultIndex++]);
+            sfeWitnessTrans.setWhoWitnessed((String) object[resultIndex++]);
+            sfeWitnessTrans.setDateWitnessed((Date) object[resultIndex++]);
+            sfeWitnessTrans.setWitnessCommentMtsn(((BigDecimal)object[resultIndex++]).longValue());
+            sfeWitnessTrans.setRStatus((String) object[resultIndex++]);
+            sfeWitnessTrans.setAttachmentGrp(((BigDecimal)object[resultIndex++]).longValue());
+            sfeWitnessTrans.setFirstName((String) object[resultIndex++]);
+            sfeWitnessTrans.setLastName((String) object[resultIndex++]);
+            results.add(sfeWitnessTrans);
+        }
+        return results;
     }
 
     public List<String> getWitnessedSNForOperation ( String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {
@@ -2773,5 +2850,23 @@ public class ShopFloorDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "sfeWorkOrderGroupsPk", sfeWorkOrderGroupsPk));
         return queryList(SfeWorkOrderGroupsHist.class, conditions);
+    }
+
+    public List<SnTransHist> getSnTransHistListForAOpStep(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operation", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        return queryList(SnTransHist.class, conditions);
+    }
+
+    public List<SnCustomData> getCustomDataListBySnsn(long snsn, String businessUnit) {
+        List<QueryCondition>  conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(SnCustomData.class, conditions);
     }
 }
