@@ -1,4 +1,4 @@
-// LINT_TAG F418AE9929EF25DE680DF911AE588BEDD2D2439870EDC03B93BF71DE93B68AEE
+// LINT_TAG 76E587EAD5ADD3F7DB6D8C0B3E7EDCC33C3EC90B4C3ABA7092AD51318BBE1DB4
 
 'use strict';
 import $log from 'hlog';
@@ -93,8 +93,9 @@ class TmCourseTemplateController extends ComponentController {
 
     saveData() {
         const tmCourseTemplate = this.domain.currentSelectedRecord;
-
-        if ( tmCourseTemplate.followupSurveyReq === 'T' && !tmCourseTemplate.surveyFreq) {
+        if (this.isNullOrEmptyString(tmCourseTemplate.courseId)) {
+            this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_COURSE_ID, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if ( tmCourseTemplate.followupSurveyReq === 'T' && !tmCourseTemplate.surveyFreq) {
             this.messageDialogBoxService.show(this.vari[0].FOLLOW_UP_FREQ_VAL_REQUIRED_IF_FOLLOW_UP_IS_CHECKED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if ( tmCourseTemplate.courseDuration && !tmCourseTemplate.courseDurationType) {
             this.messageDialogBoxService.show(this.vari[0].DURATION_TYPE_REQUIRED_IF_COURSE_DURATION_POPULATED, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -108,7 +109,11 @@ class TmCourseTemplateController extends ComponentController {
 
             return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).then(data => {
                 if ( data.message ) {
-                    this.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (data.tmSetupValidationFailed) {
+                        this.handleTmSetupValidationFailures(data.message);
+                    } else {
+                        this.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 } else {
                     this.domain.currentSelectedRecord = data.tmCourseTemplate;
                     if ( this.domain.newRecord == true ) {
@@ -125,6 +130,28 @@ class TmCourseTemplateController extends ComponentController {
                 }
             });
         }
+    }
+
+    handleTmSetupValidationFailures(failureMessage) {
+        let failMap = JSON.parse(failureMessage);
+        let failsThatRequiresPrevention = Object.keys(failMap)
+            .map(field => ({ field, "validation": failMap[field] }))
+            .filter(fail => fail.validation == 'V');
+        if (failsThatRequiresPrevention.length) {
+            let labelForFields = {
+                "surveyFreq":     "FOLLOW_UP_FREQUENCY",
+                "roomSetup":      "ROOM_SETUP",
+                "trainingMethod": "TRAINING_METHOD"
+            };
+            this.showTmSetupValidationPreventWarning(failsThatRequiresPrevention[0].field, labelForFields[failsThatRequiresPrevention[0].field]);
+        }
+    }
+
+    showTmSetupValidationPreventWarning(field, label) {
+        let message = this.getVariMessage("ENTER_VALID_VARIABLE");
+        message = message.replace("%1%", this.getVariMessage(label));
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+            .then(() => $("#" + field).trigger('focus'));
     }
 
     deleteData() {

@@ -1,4 +1,4 @@
-// LINT_TAG 5CB3AC235FF09DCDD788BC4793837B6C8BCCD471318AD29B4511A6F1DDDB201D
+// LINT_TAG CE8E6BF8D47F847CAA56D365B76EEEC1C6332C25DB973C3BB17BCED70B21D593
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,7 @@ class TmCourseTemplateDomain {
         this.tmCourseTemplateListData = [];
         this.query = {};
         this.durationTypeList = [ 'H', 'D', 'W', 'M', 'Y' ];
+        this.tmSetup = {};
     }
 
     clearFlags() {

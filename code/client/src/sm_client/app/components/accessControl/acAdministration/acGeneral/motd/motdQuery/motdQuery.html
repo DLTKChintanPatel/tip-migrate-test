@@ -22,13 +22,13 @@
                 <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
             </div>
             <div class="col-sm-5">
-                <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateFrom" ng-blur="vm.dateChanged('expireDateFrom')" ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'Date_MOTD_Expires', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:1')">
+                <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateFrom" max="9999-12-31" ng-blur="vm.dateChanged('expireDateFrom')" ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'Date_MOTD_Expires', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:1')">
             </div>
             <div class="col-sm-1">
                 <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
             </div>
             <div class="col-sm-5" style="padding-left: 0 !important;">
-                <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateTo" ng-blur="vm.dateChanged('expireDateTo')" ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'Date_MOTD_Expires', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:2')" >
+                <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateTo" max="9999-12-31" ng-blur="vm.dateChanged('expireDateTo')" ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'Date_MOTD_Expires', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:2')" >
             </div>
         </div>
     </fieldset>

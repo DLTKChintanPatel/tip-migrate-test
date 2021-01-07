@@ -1,4 +1,4 @@
-// LINT_TAG E91EF48045F4FA86B70CE2210F5404F53738C9554ADD4F300D53B78922AADD1C
+// LINT_TAG 660E6919F7E8CF34729D418CD2D120F2AB4FE688641581DF3E0DBA2A879224F6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -30,18 +30,19 @@ class GtResultsController extends GtProcessController {
         let gtTypeObj = this.domain.gtType;
         if (this.domain.gtSelectRow && (this.domain.gtSelectRow.inspStatus == "S" || this.domain.gtSelectRow.inspStatus == "C")) {
             if (gtTypeObj) {
-                lookUpUIElementById["startDate"].isReadOnly = gtTypeObj.lockCalStartdate == "T";
                 lookUpUIElementById["locationCode"].isRequiredIconVisible = gtTypeObj.issuedToValidate == 'V';
                 lookUpUIElementById["supplier"].isRequiredIconVisible = gtTypeObj.supValidate == "V" && gtMasterRec.calIntOrExt == "E";
                 lookUpUIElementById["siteCode"].isRequiredIconVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && gtTypeObj.supValidate == "V" && gtMasterRec.calIntOrExt == "E";
 
                 if (recordType == "C") {
                     //40820 - Removed condition to check for Completed By and Completed Date regardless of internal or external
+                    lookUpUIElementById["startDate"].isReadOnly = gtTypeObj.lockCalStartdate == "T";
                     lookUpUIElementById["endLogin"].isReadOnly = gtTypeObj.editCalEmployee == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T');
                     lookUpUIElementById["completeDate"].isReadOnly = gtTypeObj.editCompleteDate == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T');
                     lookUpUIElementById["calDueDate"].isReadOnly = gtTypeObj.lockCalDueRslt == 'T' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'F');
                     lookUpUIElementById["nextCalDate"].isReadOnly = gtTypeObj.lockNextCalDate == 'T' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'F');
                 } else {
+                    lookUpUIElementById["startDate"].isReadOnly = gtTypeObj.lockCalStartdate == "T" || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.allowEditClosedPm != 'T');
                     lookUpUIElementById["completeDate"].isReadOnly = gtTypeObj.editCompleteDate == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.allowEditClosedPm != 'T');
                     lookUpUIElementById["endLogin"].isReadOnly = gtTypeObj.editCalEmployee == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.allowEditClosedPm != 'T');
                 }

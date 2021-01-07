@@ -1,4 +1,4 @@
-// LINT_TAG 8ED05C433BFB3D2A69D07C583D3941A1260FDAE0D2602381D6B9D0E29EE34988
+// LINT_TAG 44AD51688FD491F6F97DA30B5D43C3B0DE4ED6BB6DAF4B2488B78F1A52A7794D
 
 'use strict';
 import $log from 'hlog';
@@ -23,6 +23,7 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
         this.getTrainingMethodList();
         this.getRoomSetupList();
         this.getFollowupFrequencyList();
+        this.getTmParameters();
 
         let self = this;
 
@@ -91,6 +92,19 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
                 this.memoTextEdited = false;
             }
         }
+    }
+
+    getTmParameters() {
+        this.dataService
+            .getTmParameters({ "businessUnit": this.userData.businessUnit })
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.tmSetup = data.setup;
+                }
+            });
     }
 
     getTrainingMethodList() {

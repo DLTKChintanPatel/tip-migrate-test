@@ -1,4 +1,4 @@
-// LINT_TAG 15E724460191147A71E90124F13FCF3E924BB70EC4CC615EBDBD9D2484923636
+// LINT_TAG 6CBE24A1CAD5D358D21566DB96213A61E4F4C188C6901EE9A7EAD0BE0C458F5F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -175,6 +175,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.readonlyOpSteps = false;
         this.hasSelectedLotCode = false;
         this.selectedLotCode = null;
+        this.domain.opQuickGridDoNotSelectRow = false;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -3108,8 +3109,12 @@ class ShopFloorExecutionController extends ComponentController {
             let dataGrid = e.component;
             let selectedRow;
             if (self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord) {
-                selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
-                dataGrid.selectRows(selectedRow, false);
+                if (!this.domain.opQuickGridDoNotSelectRow) {
+                    selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
+                    dataGrid.selectRows(selectedRow, false);
+                } else {
+                    this.domain.opQuickGridDoNotSelectRow = false;
+                }
             }
             if (self.domain.originalOperationGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -15802,6 +15807,9 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.domain.disableReverseFunction = true;
                         this.domain.currentOperationInfo.woOperationStepRecord.operationStatus = data.reversedOperationStatus;
+                        let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
+                        dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
+                        this.domain.opQuickGridDoNotSelectRow = true;
                         if (this.domain.fromSfeInstruction) {
                             this.scope.$broadcast('OPERATION_CHANGED');
                         }

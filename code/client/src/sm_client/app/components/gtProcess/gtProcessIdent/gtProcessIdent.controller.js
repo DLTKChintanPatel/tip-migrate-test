@@ -1,4 +1,4 @@
-// LINT_TAG FE7BB4D63EEDF39909D2C6BD67D8F753EB491C6C24BF328567BE5E2E4F8DC771
+// LINT_TAG EFC8B422AAD72E83DB24C3B864E2FBFD586E75D1EBA09B02C8C4E04EA76891CB
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -68,7 +68,9 @@ class GtProcessIdentController extends GtProcessController {
             self.domain.gtProcessIdent.category = self.domain.gtSelectRow.category;
             self.domain.gtProcessIdent.location = self.domain.gtSelectRow.location;
             self.domain.gtProcessIdent.toolNumDesc = self.domain.gtSelectRow.toolNumDesc;
-            if (self.domain.gtProcessIdent.gtsn) {
+            if (self.domain.gtProcessIdent.gtsn
+                && (self.domain.gtSelectRow.inspStatus != 'C'
+                || (self.domain.gtSelectRow.inspStatus == 'C' && self.userData.gtData.gtPwadmin.allowEditClosedPm == 'T'))) {
                 this.sro = false;
             }
         }
