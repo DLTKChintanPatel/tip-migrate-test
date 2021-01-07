@@ -476,17 +476,17 @@ class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    841,
+                                            "columnValue":    1006,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    497,
+                                            "columnValue":    424,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    497,
+                                            "columnValue":    424,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
                                         }
@@ -971,17 +971,17 @@ class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    841,
+                                            "columnValue":    1006,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    497,
+                                            "columnValue":    424,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    497,
+                                            "columnValue":    424,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
                                         }
