@@ -1,4 +1,4 @@
-// LINT_TAG F2671DB9403D63B93CE982F421A185CA3A041C85EAAFC64F84A7F63441784555
+// LINT_TAG 22D2B8115FF7BC8077E508C211707CEFFD1C465F33FE133405AAF253656DAD83
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -212,7 +212,7 @@ class DashboardController extends ComponentController {
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( e.data ) {
+            if (e.rowType === "data" && e.data ) {
                 self.currentSelectedActionCountGridRow = e.data;
                 self.changeLabelOfuserSupervisedBy(self.currentSelectedActionCountGridRow.loginid);
                 self.loadApprovalGroupGirdData(self.currentSelectedActionCountGridRow);
