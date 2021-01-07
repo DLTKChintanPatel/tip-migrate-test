@@ -98,7 +98,7 @@ public class TipQALicense {
     public boolean spr;
 
     @JsonProperty("SR")
-    public boolean sr;
+    public boolean sm;
 
     @JsonProperty("TI")
     public boolean ti;
@@ -132,12 +132,6 @@ public class TipQALicense {
     
     @JsonProperty("SFS")
     public boolean sFS;
-    
-    @JsonProperty("SQM")
-    public boolean sQM;
-    
-    @JsonProperty("SQMSeats")
-    public long sQMSeats;
 
     @JsonProperty("SQMInternal")
     public long sQMInternal;

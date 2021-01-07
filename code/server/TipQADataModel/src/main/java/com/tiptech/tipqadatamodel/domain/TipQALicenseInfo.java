@@ -181,11 +181,6 @@ public class TipQALicenseInfo {
     public void setUserAlreadyLoggedIn(boolean userAlreadyLoggedIn) {
         this.userAlreadyLoggedIn = userAlreadyLoggedIn;
     }
-    
-    @JsonIgnore
-    public boolean hasSqmLicense() {
-        return this.qaLicense.sQM;
-    }
 
     @JsonIgnore
     public boolean hasSfsLicense() {
@@ -273,8 +268,8 @@ public class TipQALicenseInfo {
     }
     
     @JsonIgnore
-    public boolean hasSRLicense() {
-        return this.qaLicense.sr;
+    public boolean hasSMLicense() {
+        return this.qaLicense.sm;
     }
     
     @JsonIgnore
@@ -355,11 +350,6 @@ public class TipQALicenseInfo {
     public boolean hasSupplierSeatsLicense() {
         return (this.qaLicense.supplierseats > 0);
     }
-
-    @JsonIgnore
-    public boolean hasSQMSeatsLicense() {
-        return (this.qaLicense.sQMSeats > 0);
-    }  
     
     @JsonIgnore
     public int getUserCount() {
