@@ -302,11 +302,11 @@ public class DashboardController {
     }
 
     @RequestMapping(value = "dashboard/getActionCountsForApprovalGroup", method = RequestMethod.PUT)
-    public @ResponseBody DashboardCountResponseDTO getActionCountsForApporvalGroup(@RequestBody DashboardCountRequestDTO req) {
+    public @ResponseBody DashboardCountResponseDTO getActionCountsForApprovalGroup(@RequestBody DashboardCountRequestDTO req) {
         DashboardCountResponseDTO response = null;
         try{
             if (req != null && req.validate()) {
-                response = dashboardService.getActionCountsForApporvalGroup(req);
+                response = dashboardService.getActionCountsForApprovalGroup(req);
                 return response;
             } else if (req == null) {
                 response = new DashboardCountResponseDTO();
