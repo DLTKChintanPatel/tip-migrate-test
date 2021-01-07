@@ -254,7 +254,7 @@ public class TipQALicenseInfo {
     
     @JsonIgnore
     public boolean hasTCMLicense() {
-        return this.qaLicense.sfe;
+        return this.qaLicense.tcm;
     }
     
     @JsonIgnore
@@ -289,7 +289,7 @@ public class TipQALicenseInfo {
     
     @JsonIgnore
     public boolean hasAPQLicense() {
-        return true; //this.qaLicense.apq;
+        return this.qaLicense.apq;
     }
     @JsonIgnore
     public boolean hasFMELicense() {
@@ -558,7 +558,7 @@ public class TipQALicenseInfo {
 
     @JsonIgnore
     public boolean hasRSKLicense() {
-        return this.qaLicense.RSK;
+        return this.qaLicense.rsk;
     }
     @JsonIgnore
     public boolean hasPSRLicense() {

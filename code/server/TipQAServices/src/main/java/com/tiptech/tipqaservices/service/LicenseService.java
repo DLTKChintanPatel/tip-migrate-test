@@ -40,7 +40,7 @@ import java.util.Objects;
 public class LicenseService {
     
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
-    public static final String TARGET_TIPQA_VERSION = "7.10.3";
+    public static final String TARGET_TIPQA_VERSION = "10.0.0.15";
     
     final static Logger logger = LogManager.getLogger(LicenseService.class);    
     
@@ -61,7 +61,7 @@ public class LicenseService {
         boolean isLogout = licenseRequestDTO.getIsLogout();
 
         Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);;
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
+        TipQALicenseInfo licenseInfo = licenseDAO.getLicense1(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
 
         String resp;
 

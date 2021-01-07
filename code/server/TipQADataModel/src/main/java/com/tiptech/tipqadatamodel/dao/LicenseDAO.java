@@ -88,21 +88,6 @@ public class LicenseDAO extends BaseDAO {
             mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
             // mapper.configure(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES, false);
 
-            //mapper.setPropertyNamingStrategy(PropertyNamingStrategy.PASCAL_CASE_TO_CAMEL_CASE);
-            //Also using @JsonProperty annotation in TipQALicenseInfo and TipQALicense classes to matchup the JSON coming from Delphi with mixed-case.
-            //Alternatively, we can modify in Delphi to matchup with java-style JSON as well.
-            /*mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.UpperCamelCaseStrategy() {
-                @Override
-                public String nameForGetterMethod(final MapperConfig<?> config, final AnnotatedMethod method, final String defaultName) {
-                    final JsonProperty annotation = method.getAnnotation(JsonProperty.class);
-                    if (annotation != null) {
-                        return annotation.value();
-                    }
-                    return super.nameForGetterMethod(config, method, defaultName);
-                }
-            });*/
-            //  String lic1 = "{\"TQALicense\":{\"RegistrationID\":\"452\",\"RegistrationID\":\"452\",\"Registration Description\":\"Internal Testing\",\" instanceID\":\"TIP_TEST\",\"Number of Users\":\"100\",\"Location\":\"Pewaukee\",\"expiration\":\"2021-03-14\",\"AC\":true,\"AM\":true,\"CA\":true,\"GT\":true,\"IP\":true,\"NC\":true,\"RI\":true,\"SN\":true,\"SPC\":true,\"SR\":true,\"CH\":true,\"TM\":true,\"DM\":true,\"APQ\":true,\"FME\":true,\"TCM\":false,\"RSK\":false,\"SPR\":true,\"IManu\":true,\"IGeneric\":true,\"IOracle\":true,\"IDeltek\":true,\"ISAP\":true,\"SFE\":true,\"SFESeats\":\"100\",\"ViewOnly\":false,\"ViewOnlySeats\":\"\",\"Supplier\":false,\"SuppplierSeats\":\"\",\"Customer\":false,\"CustomerSeats\":\"\"}}";
-            //  String lic2 = "{\"TQALicense\":{\"RegistrationID\":\"452\",\"Registration Description\":\"Internal Testing\",\"instanceID\":\"TIP_TEST\",\"licenseType\":\"sTEST\",\"version\":\"10.0.0.15\",\"siteName\":\"Test Field\",\"modSeats\":\"100\",\"location\":\"Pewaukee\",\"expiration\":\"2021-03-14\",\"AC\":true,\"AM\":true,\"CA\":true,\"GT\":true,\"IP\":true,\"NC\":true,\"RI\":true,\"SN\":true,\"SPC\":true,\"SR\":true,\"CH\":true,\"TM\":true,\"DM\":true,\"APQ\":true,\"FME\":true,\"TCM\":false,\"RSK\":false,\"SPR\":true,\"IManu\":true,\"IGeneric\":true,\"IOracle\":true,\"IDeltek\":true,\"ISAP\":true,\"SFE\":true,\"SFESeats\":\"100\",\"ViewOnly\":true,\"viewonlyseats\":\"100\",\"Supplier\":true,\"suppplierseats\":\"150\",\"Customer\":true,\"customerseats\":\"100\"}}";
             licenseInfo = mapper.readValue(lic, TipQALicenseInfo.class);
             logger.debug(licenseInfo.qaLicense.version);
             licenseInfo.setCompanyId(gSetup.getCompanyId());

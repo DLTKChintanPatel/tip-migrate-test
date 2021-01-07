@@ -18,32 +18,29 @@ import java.util.Date;
 //The name of this subclass is important to mathup with incoming json
 public class TipQALicense {
 
-    @JsonProperty("Version")
+    @JsonProperty("version")
     public String version; //
 
     //@JsonFormat(shape=JsonFormat.Shape.STRING, pattern="yyyy-MM-dd HH:mm a z")
-    @JsonProperty("Expiration")
+    @JsonProperty("expiration")
     public Date expiration;
-    @JsonProperty("InstanceID")
+    @JsonProperty("instanceID")
     public String instanceID;
-    @JsonProperty("SiteName")
+    @JsonProperty("siteName")
     public String siteName;
-    @JsonProperty("Location")
+    @JsonProperty("location")
     public String location;
-    @JsonIgnore
-    public boolean RSK;
 
-    public boolean SPR;
-    @JsonProperty("ModSeats")
+    @JsonProperty("modSeats")
     public long modSeats;
 
-    @JsonProperty("LicenseType")
+    @JsonProperty("licenseType")
     public String licenseType;
 
-    @JsonIgnoreProperties("RegistrationID")
+    @JsonIgnoreProperties("registrationID")
     private int RegistrationID;
 
-    @JsonProperty("PSSeats")
+    @JsonProperty("psSeats")
     public long psSeats;
 
     @JsonProperty("SFESeats")
@@ -148,24 +145,19 @@ public class TipQALicense {
     @JsonProperty("SFSSeats")
     public long sFSSeats;
 
-   // @JsonProperty("FME")
-   @JsonIgnore
+    @JsonProperty("FME")
     public boolean fme;
 
-   // @JsonProperty("RSK")
-   @JsonIgnore
+    @JsonProperty("RSK")
     public boolean rsk;
 
-    //@JsonProperty("ViewOnly")
-    @JsonIgnore
+    @JsonProperty("ViewOnly")
     public boolean viewonlylicense;
 
-    //@JsonProperty("Customer")
-    @JsonIgnore
+    @JsonProperty("Customer")
     public boolean customerlicense;
 
-    //@JsonProperty("Supplier")
-    @JsonIgnore
+    @JsonProperty("Supplier")
     public boolean supplierlicense;
     
     //Additional 7.7 properties and constructor:
@@ -184,17 +176,14 @@ public class TipQALicense {
     @JsonIgnore
     public String licenseString5;
 
-    //@JsonProperty("customerseats")
-    @JsonIgnore
-    public int customerseats;
+    @JsonProperty("customerseats")
+    public long customerseats;
 
-    //@JsonProperty("supplierseats")
-    @JsonIgnore
-    public int supplierseats;
+    @JsonProperty("supplierseats")
+    public long supplierseats;
 
-   // @JsonProperty("viewonlyseats")
-   @JsonIgnore
-    public int viewonlyseats;
+    @JsonProperty("viewonlyseats")
+    public long viewonlyseats;
 
     public TipQALicense() {
     }
