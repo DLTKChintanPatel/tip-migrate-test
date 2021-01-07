@@ -6749,7 +6749,7 @@ public class InspectionService {
             throw new IllegalStateException("AS9102_NOT_FOUND_FOR_SEARCH");
         }
 
-        GSetup gSetup = gSetupDAO.getGSetup("TIP");
+        GSetup gSetup = gSetupDAO.getGSetup("WEB");
 
         String tempName = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
                 "as9102RevB";
