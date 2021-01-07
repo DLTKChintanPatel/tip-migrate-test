@@ -270,10 +270,8 @@ public class NonconformanceClosureService {
             response.setErrorMessage("TaskPlan is not complete");
             return response;
         }
-        //Future functionality for email updateRelation:
-        if ("T".equals(notifyAuthorWhenCls)){
-            tipquaNotificationsDAO.recordSubscriptionEmailInfo();//Stub for future implementation.
-        }
+        
+
         //Should never be null, malformed input if null.
         if (ncWhoResp == null){
             response.setSuccess("F");
@@ -307,6 +305,10 @@ public class NonconformanceClosureService {
                             nonconformToUpdate.getNcWhoResp(), nonconformToUpdate.getNcDeptResp(), nonconformToUpdate.getNcRev(),
                             null, loginId, nonconformToUpdate.getBusinessUnit());
 
+        if ("T".equals(ncTypeHistObj.getNotifyAuthorWhenCls())) {
+                    notificationTemplateService.writeEmailRecordForNc(nonconformRes, ncTypeHistObj.getNotiTempltAssigned(), null, false, nonconformRes.getOwner(), "", false, true, false);
+        }
+        
         response.setSuccess("T");
         return response;
     }

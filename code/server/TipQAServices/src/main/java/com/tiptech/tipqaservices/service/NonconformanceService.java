@@ -4316,6 +4316,9 @@ public class NonconformanceService {
                 doMrbUploadClose(nonconformRes);
                 req.setUserAcceptedAllWarnings(false); // Should always be false so validations always happen for the first time. Then it will always perform validation on line 3782 and will never reach here
                 this.performClosingRitualsForLinkedRecords(req, nonconformRes, response, businessUnitList);
+                if ("T".equals(ncTypeHistObj.getNotifyAuthorWhenCls())) {
+                    notificationTemplateService.writeEmailRecordForNc(nonconformRes, ncTypeHistObj.getNotiTempltAssigned(), null, false, nonconformRes.getOwner(), "", false, true, false);
+                }
             }
 
             // NC Type - Send Email when NC Approved
