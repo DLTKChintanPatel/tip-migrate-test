@@ -353,27 +353,27 @@ class TransferController extends ComponentController {
             this.$state.go('app.receivinginspection.receivinginspectionlist');
             return;
         }
-        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
+        if ( this.userData.licenseInfo.sm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
             this.$state.go('app.suppliermaster.supplierquery');
             return;
         }
-        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
+        if ( this.userData.licenseInfo.sm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
             this.$state.go('app.suppliermanagement.letterdistribution');
             return;
         }
-        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.SRfrmCalcRating3)) {
+        if ( this.userData.licenseInfo.sm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.SRfrmCalcRating3)) {
             this.$state.go('app.processmonthlyresults.receivingdelivery');
             return;
         }
-        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3) {
+        if ( this.userData.licenseInfo.sm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3) {
             this.$state.go('app.suppliermanagement.purchasingdetail.gridview');
             return;
         }
-        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3) {
+        if ( this.userData.licenseInfo.sm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3) {
             this.$state.go('app.suppliermanagement.supplierrecovery');
             return;
         }
-        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3) {
+        if ( this.userData.licenseInfo.sm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3) {
             this.$state.go('app.suppliermanagement.viewmonthlyresults.suppliergridview');
             return;
         }
