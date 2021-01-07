@@ -27,11 +27,11 @@ Begin
 	-- ----------------------------------------------------------------------
         
     select @cnt = count(1) from Q_FIELD where ID = 1006;
-		if @cnt < 1
-		BEGIN
-			INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) 
-      values (1006, 'TASK_ASSIGNED_TO', 'DM_INFO_GROUP', 'text', 'G_TASK_PLAN.ASSIGN_TO', 'F');
-		END;
+	if @cnt < 1
+	BEGIN
+		INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) 
+		values (1006, 'TASK_ASSIGNED_TO', 'DM_INFO_GROUP', 'text', 'G_TASK_PLAN.ASSIGN_TO', 'F');
+	END;
         
     select @cnt = count(1) from q_type_fields where Q_FIELD_ID = 1006 and q_type = 'DM';
     if @cnt < 1
