@@ -22,7 +22,7 @@ public class LicenseResponseDTO extends BaseDTO {
     private long modSeats;
     private long psSeats;
     private long sfeSeats;
-    private long sqmSeats;
+    private long smSeats;
     private String siteName;
     private String location;
     private String instanceID;
@@ -45,11 +45,10 @@ public class LicenseResponseDTO extends BaseDTO {
     private boolean sn;
     private boolean spc;
     private boolean spr;
-    private boolean sr;
     private boolean ti;
     private boolean tm;
     private boolean apq;
-    public boolean sqm;
+    public boolean sm;
     private boolean iDeltek;
     private boolean iGeneric;
     private boolean iInfor;
@@ -324,12 +323,12 @@ public class LicenseResponseDTO extends BaseDTO {
         this.spr = spr;
     }
 
-    public boolean isSr() {
-        return sr;
+    public boolean isSm() {
+        return sm;
     }
 
-    public void setSr(boolean sr) {
-        this.sr = sr;
+    public void setSm(boolean sm) {
+        this.sm = sm;
     }
 
     public boolean isTi() {
@@ -444,20 +443,12 @@ public class LicenseResponseDTO extends BaseDTO {
         this.overageDelayInSeconds = overageDelayInSeconds;
     }
 
-    public boolean isSqm() {
-        return sqm;
+    public long getSmSeats() {
+        return smSeats;
     }
 
-    public void setSqm(boolean sqm) {
-        this.sqm = sqm;
-    }
-
-    public long getSqmSeats() {
-        return sqmSeats;
-    }
-
-    public void setSqmSeats(long sqmSeats) {
-        this.sqmSeats = sqmSeats;
+    public void setSmSeats(long smSeats) {
+        this.smSeats = smSeats;
     }
 
     public boolean isApq() {

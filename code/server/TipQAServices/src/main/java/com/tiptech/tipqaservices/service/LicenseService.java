@@ -274,13 +274,9 @@ public class LicenseService {
                         isAccessAllowed = false;
                     }
                     break;
-                case "SR" :
-                    if(licenseInfo.hasSRLicense()){
-                        isAccessAllowed = true;
-                    }
-                    break;
+                case "SM" :
                 case "SQM" :
-                    if(licenseInfo.hasSqmLicense()){
+                    if(licenseInfo.hasSMLicense()){
                         isAccessAllowed = true;
                     }
                     break;
@@ -367,7 +363,7 @@ public class LicenseService {
                     }
                     break;
                 case "SQMSeats" :
-                    if(licenseInfo.hasSQMSeatsLicense()){
+                    if(licenseInfo.hasSupplierSeatsLicense()){
                         isAccessAllowed = true;
                     }
                     break;
@@ -481,11 +477,10 @@ public class LicenseService {
         licenseResponseDTO.setSn(licenseInfo.hasSNLicense());
         licenseResponseDTO.setSpc(licenseInfo.hasSPCLicense());
         licenseResponseDTO.setSpr(licenseInfo.hasSPRLicense());
-        licenseResponseDTO.setSr(licenseInfo.hasSRLicense());
+        licenseResponseDTO.setSm(licenseInfo.hasSMLicense());
         licenseResponseDTO.setTi(licenseInfo.hasTILicense());
         licenseResponseDTO.setTm(licenseInfo.hasTMLicense());
         licenseResponseDTO.setApq(licenseInfo.hasAPQLicense());
-        licenseResponseDTO.setSqm(licenseInfo.hasSqmLicense());
         licenseResponseDTO.setMes(licenseInfo.hasMESLicense());
         licenseResponseDTO.setFme(licenseInfo.hasFMELicense());
         licenseResponseDTO.setRsk(licenseInfo.hasRSKLicense());
@@ -507,7 +502,6 @@ public class LicenseService {
         licenseResponseDTO.setViewonlyseats(licenseInfo.getQaLicense().viewonlyseats);
         licenseResponseDTO.setSupplierseats(licenseInfo.getQaLicense().supplierseats);
         licenseResponseDTO.setCustomerseats(licenseInfo.getQaLicense().customerseats);
-        licenseResponseDTO.setSqmSeats(licenseInfo.getQaLicense().sQMSeats);
         licenseResponseDTO.setExpiration(licenseInfo.getQaLicense().expiration);
         licenseResponseDTO.setInstanceID(licenseInfo.qaLicense.instanceID);
 
