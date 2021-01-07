@@ -64,6 +64,7 @@ class GTMasterIdentificationController extends GTMasterController {
         });
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
+            self.$state.go(self.stateName, {}, { "reload": self.stateName });
         } );
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
