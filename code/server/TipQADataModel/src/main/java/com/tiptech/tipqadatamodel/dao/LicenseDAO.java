@@ -100,7 +100,7 @@ public class LicenseDAO extends BaseDAO {
         public TipQALicenseInfo getLicense(String businessUnit, String qaVersion, Boolean isVersionAbove77, String absoluteContextPath) throws Exception {
         String licenseInString = "";
         TipQALicenseInfo licenseInfo;
-        GSetup gSetup = gSetupDAO.getGSetup("TIP");
+        GSetup gSetup = gSetupDAO.getGSetup("WEB");
         if (gSetup.getSerialNum() != null) {  //For Global license
             licenseInString = gSetup.getSerialNum();
         } 
