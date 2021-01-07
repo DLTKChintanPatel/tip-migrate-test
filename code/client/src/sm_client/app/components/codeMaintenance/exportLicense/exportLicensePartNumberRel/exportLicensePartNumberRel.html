@@ -125,7 +125,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.cancelPartRevSelect()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelPartRevSelectOrLowerLevelAdd()">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.getAllLowerLevelPartList()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
@@ -140,8 +140,8 @@
                 {{vm.lowerPnAddMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-mousedown="vm.cancelLowerPnAdd()"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-mousedown="vm.cancelLowerPnAdd()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-mousedown="vm.cancelPartRevSelectOrLowerLevelAdd()"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-mousedown="vm.cancelPartRevSelectOrLowerLevelAdd()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.addLowerPn()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
             </div>
         </div>
