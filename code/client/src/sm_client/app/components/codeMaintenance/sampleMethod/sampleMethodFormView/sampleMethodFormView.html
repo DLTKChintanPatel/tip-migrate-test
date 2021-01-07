@@ -31,13 +31,13 @@
     <div class="row">
         <div class="col-md-12">
             <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].APPLIES_TO_RI}'
-                ng-change="vm.valueChanged()" ng-model="vm.record.samplForRiTrace" class="dx-check-box-font-fix" ng-attr-title="{{vm.vari[0].APPLIES_TO_RECEIVING_INSPECTION}}" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_RI, 'Applies_To')" ></div>
+                ng-change="vm.valueChanged()" ng-model="vm.record.samplForRiTrace" class="dx-check-box-font-fix" ng-attr-title="{{vm.vari[0].APPLIES_TO_RECEIVING_INSPECTION}}" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_RI, 'Applies_To', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:3')" ></div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-12">
             <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].APPLIES_TO_IP}'
-                ng-change="vm.valueChanged()" ng-model="vm.record.samplForIpTrace" class="dx-check-box-font-fix" ng-attr-title="{{vm.vari[0].APPLIES_TO_INPROCESS_INSPECTION}}" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_IP, 'Applies_To')" ></div>
+                ng-change="vm.valueChanged()" ng-model="vm.record.samplForIpTrace" class="dx-check-box-font-fix" ng-attr-title="{{vm.vari[0].APPLIES_TO_INPROCESS_INSPECTION}}" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_IP, 'Applies_To', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:4')" ></div>
         </div>
     </div>
     <div class="row">
@@ -45,7 +45,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:3')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:5')" />
             </div>
         </div>
     </div>
@@ -54,7 +54,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.revisedBy" ng-disabled='true' name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:4')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:6')" />
             </div>
         </div>
     </div>
@@ -63,7 +63,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.dateRevised" ng-disabled='true' name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:5')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:7')" />
             </div>
         </div>
     </div>

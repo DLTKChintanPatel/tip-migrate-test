@@ -31,14 +31,14 @@
     <div class="row">
         <div class="col-md-12">
             <div dx-check-box='{bindingOptions: {disabled: "vm.isReadOnly()"}, value: null, text: vm.vari[0].AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS}'
-                ng-change="vm.valueChanged()" ng-model="vm.record.reqBaanAutomation" class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATE_INSPECTION__FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS, 'Automate_Inspection')" ></div>
+                ng-change="vm.valueChanged()" ng-model="vm.record.reqBaanAutomation" class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATE_INSPECTION__FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS, 'Automate_Inspection', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:3')" ></div>
         </div>
     </div>
     <br />
     <div class="row">
         <div class="col-md-12">
             <div dx-check-box='{bindingOptions: {disabled: "vm.isReadOnly()"}, value: null, text: vm.vari[0].AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ACCOCIATED_WITH_THIS_WAREHOUSE}'
-                ng-change="vm.valueChanged()" ng-model="vm.record.autoCompleteReceiver" class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ASSOCIATED_WITH_THIS_WAREHOUSE, 'Automatically_Complete_All_Receivers')" ></div>
+                ng-change="vm.valueChanged()" ng-model="vm.record.autoCompleteReceiver" class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ASSOCIATED_WITH_THIS_WAREHOUSE, 'Automatically_Complete_All_Receivers', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:4')" ></div>
         </div>
     </div>
     <br />
@@ -47,7 +47,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.valueChanged()" capitalize="true"
-                    maxlength='3'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:3')" />
+                    maxlength='3'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:5')" />
             </div>
         </div>
     </div>
@@ -58,14 +58,14 @@
             <div class="row equal-margin">
                 <div class="col-md-6">
                     <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                        <label class="wrap-label equal-margin" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:4')" >{{vm.vari[0].LOCATION_CODE}}</label>
+                        <label class="wrap-label equal-margin" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:6')" >{{vm.vari[0].LOCATION_CODE}}</label>
                         <div class="row">
                             <div class="col-md-6 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].ACCEPT_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control" ng-model="vm.record.locationAccept" capitalize="true"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].ACCEPT_LOCATION_CODE, 'Location_Code_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:5')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].ACCEPT_LOCATION_CODE, 'Location_Code_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:7')" />
                                     <span ng-click="vm.openLocationFindForm('locationAccept')" ng-hide="vm.isReadOnly()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
