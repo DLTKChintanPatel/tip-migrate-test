@@ -286,7 +286,7 @@ class DashboardController extends ComponentController {
         let self = this;
         this.dashboardService.getActionCountData(params).then(data => {
             self.totalDashboardAssingedRecord = [];
-            self.actionCountGridData = data.records;
+            self.actionCountGridData = data.dashboardAssignedToCountList;
             self.totalDashboardAssingedRecord = self.getAssingedRecordsCount(self.actionCountGridData, null);
         });
     }
@@ -1328,7 +1328,7 @@ class DashboardController extends ComponentController {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMess').modal('show');
             } else {
-                this.approvalGroupAssginedGridData = data.records;
+                this.approvalGroupAssginedGridData = data.dashboardApprGroupCountList;
             }
             this.totalDashboardAssingedRecord = this.getAssingedRecordsCount(this.actionCountGridData, this.approvalGroupAssginedGridData);
         });

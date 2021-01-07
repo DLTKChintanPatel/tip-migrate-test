@@ -458,24 +458,48 @@ class DashboardService {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'ipCriteriaCount',
-                "caption":   lang.IP_CRITERIA
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ipCommCritCount',
-                "caption":   lang.IP_COMM_CRIT
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'riCriteriaCount',
-                "caption":   lang.RI_CRITERIA
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'riCommCritCount',
-                "caption":   lang.RI_COMM_CRIT
+                "alignment":    'center',
+                "dataField":    'dmTaskCount',
+                "caption":      lang.DM_TASKS,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.dmTaskCount);
+                    if (options.data.dmTaskCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "DM"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1006,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    424,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    424,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
+                                params.menuAccessMap = 'DMfrmDmProcess646';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
             },
             {
                 "alignment":    'center',
@@ -916,6 +940,50 @@ class DashboardService {
                                         {
                                             "columnValue":    425,
                                             "operationValue": "5"
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
+                                params.menuAccessMap = 'DMfrmDmProcess646';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dmTaskCount',
+                "caption":      lang.DM_TASKS,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.dmTaskCount);
+                    if (options.data.dmTaskCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "DM"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1006,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    424,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    424,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
                                         }
                                     ]
                                 };

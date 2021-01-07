@@ -30,6 +30,9 @@ class GTMasterToolUsageController extends GTMasterController {
         $scope.$on('RECORD_CHANGED', function () {
             self.getMasterToolUsageData();
         });
+        $scope.$on( 'DELETE_DATA', function ( ) {
+            self.getMasterToolUsageData();
+        } );
     }
 
     getgtMasterToolUsage(req) {
