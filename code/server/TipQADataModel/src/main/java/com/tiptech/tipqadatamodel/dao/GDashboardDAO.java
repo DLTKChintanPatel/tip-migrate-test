@@ -1,4 +1,4 @@
-// LINT_TAG 5BCD1D4C466123767AB4F14690F5F4BF25DFDF413764DA0BA96E7F45F5186FC4
+// LINT_TAG 356A0E15D3A499A8CAAEF6CA6EDFC641E1E9496A341F0B54FE4ABC95897448FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -274,7 +274,7 @@ public class GDashboardDAO {
                 sql.append("AND (BUSINESS_UNIT = (:bu)) \n");
             }
             sql.append("AND (R_STATUS = 'A') \n");
-            sql.append(" AND AM_TYPE IN ( :typeList ) \n");
+            sql.append(" AND AUDIT_TYPE IN ( :typeList ) \n");
             sql.append("AND (AUDIT_STATUS <> 'C') \n");
             sql.append("GROUP BY BUSINESS_UNIT, ASSIGNED_TO ");
 

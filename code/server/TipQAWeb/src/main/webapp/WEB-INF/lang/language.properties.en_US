@@ -10139,3 +10139,4 @@ DATE_WITNESSED = Date Witnessed
 REVERSING_THIS_OPERATION_WILL_DELETE_ANY_RECORDED_DATA_SEGMENT_INFORMATION = Reversing this Operation will delete any recorded Data Segment information. Do you wish to continue?
 MULTIPLE_WORK_ORDER = Multiple Work Order
 NO_MATCHING_OPEN_TRACEABLE_CONFIGURATION_RECORD_FOUND= No matching open Traceable Configuration record found
+FOLLOW_UP_FREQUENCY=Follow-up Frequency

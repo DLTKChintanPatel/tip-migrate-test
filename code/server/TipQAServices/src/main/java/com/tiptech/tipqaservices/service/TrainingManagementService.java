@@ -1,4 +1,4 @@
-// LINT_TAG C09076B317B9093884C837E079BEFDA9D06D99A85073D037AE8AC8DCF6CB5797
+// LINT_TAG 21FC34B65FBE8A2E951A8FAB19ACB3862ADBF095AC68CAF56CB2EFB26E0DB232
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
 import com.habarisoft.scroogexhtml.converter.DocumentType;
@@ -125,6 +126,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.logging.Level;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
@@ -1399,15 +1401,39 @@ public class TrainingManagementService {
         return response;
     }
 
+    private String checkValidationParametersForCourseTemplate(TmCourseTemplates courseTemplate, String businessUnit) throws JsonProcessingException {
+        TmSetup tmSetup = trainingManagementDAO.getTmSetup(businessUnit);
+        Map<String, String> fails = new HashMap<>();
+        if("V".equals(tmSetup.getTrainingMethodValidate()) && isNullorEmpty(courseTemplate.getTrainingMethod())) {
+            fails.put("trainingMethod", "V");
+        }
+        if("V".equals(tmSetup.getRoomSetupValidate()) && isNullorEmpty(courseTemplate.getRoomSetup())) {
+            fails.put("roomSetup", "V");
+        }
+        if("V".equals(tmSetup.getSurveyFreqValidate()) && isNullorEmpty(courseTemplate.getSurveyFreq())) {
+            fails.put("surveyFreq", "V");
+        }
+        return fails.size() > 0 ? new ObjectMapper().writeValueAsString(fails).trim(): null;
+    }
+
     public TmCourseTemplateSaveUpdateResponseDTO saveUpdateTmCourseTemplate(TmCourseTemplateSaveUpdateRequestDTO request) throws Exception {
         TmCourseTemplateSaveUpdateResponseDTO response = new TmCourseTemplateSaveUpdateResponseDTO();
-
+        if(isNullorEmpty(request.getTmCourseTemplate().getCourseId())){
+            response.setMessage("ENTER_VALID_COURSE_ID");
+            return response;
+        }
         TmCourseTemplates tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(request.getTmCourseTemplate().getCourseId(), request.getBusinessUnit());
         if(tmCourseTemplate != null && !(request.getTmCourseTemplate().getTmCourseTemplatesPk() > 0)){
             response.setMessage("DUPLICATE_COURSE_ID");
             return response;
         }
-        
+
+        boolean rstatusChanged = false;
+
+        if(tmCourseTemplate != null) {
+            rstatusChanged = !tmCourseTemplate.getRStatus().equals(request.getTmCourseTemplate().getRStatus());
+        }
+
         tmCourseTemplate = request.getTmCourseTemplate();
         tmCourseTemplate.setBusinessUnit(request.getBusinessUnit());
         tmCourseTemplate.setWhoModified(userInfo.getLoginId());
@@ -1417,6 +1443,14 @@ public class TrainingManagementService {
 
         if(skillLevel == null) {
             throw new Exception("THE_SKILL_LEVEL_ENTERED_IS_NOT_VALID");
+        }
+        if(!rstatusChanged) { // when deleting a record, not checking validation
+            String tmSetupValidationMsg = checkValidationParametersForCourseTemplate(tmCourseTemplate, request.getBusinessUnit());
+            if(!isNullorEmpty(tmSetupValidationMsg)) {
+                response.setMessage(tmSetupValidationMsg);
+                response.setTmSetupValidationFailed(true);
+                return response;
+            }
         }
 
         if (!isNull(request.isMemoTextEdited()) && request.isMemoTextEdited()) {
