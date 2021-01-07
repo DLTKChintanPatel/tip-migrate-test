@@ -1,4 +1,4 @@
-// LINT_TAG 25BA1FC95A5A24DD4F3128D1F5F581A7062AD1F51CF666373B2B09EDCDBA44F3
+// LINT_TAG 30A5B52C57AEEB6B209648DE1712E469B7DA82802A85F3A58BABE200BC14C9B2
 'use strict';
 import $log from 'hlog';
 import AcWorkDayController from '../acWorkDay.controller';
@@ -16,9 +16,9 @@ class AcWorkDayListController extends AcWorkDayController {
         this.acwdGridConfig = this.getListGridConfig(this);
 
         this.domain.mapSource = new DevExpress.data.DataSource({
-            store: this.acwdGridData,
-            paginate: false
-        });  
+            "store":    this.acwdGridData,
+            "paginate": false
+        });
 
         var self = this;
         $scope.$on('tip:logout', () => {
@@ -59,7 +59,7 @@ class AcWorkDayListController extends AcWorkDayController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.paging = {
             "enabled": false
@@ -69,7 +69,7 @@ class AcWorkDayListController extends AcWorkDayController {
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -88,7 +88,7 @@ class AcWorkDayListController extends AcWorkDayController {
                     e.component.selectRowsByIndexes(0);
                     self.wdRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.wdRowData) {
-                        self.domain.currentSelectedRecord = self.wdRowData
+                        self.domain.currentSelectedRecord = self.wdRowData;
                     }
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow(self);
@@ -120,16 +120,16 @@ class AcWorkDayListController extends AcWorkDayController {
                 }
             }
         };
-        
+
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
                 self.$state.go('app.accesscontrol.acworkday.acworkdayform');
             } else {
-                self.domain.currentSelectedRecord = e.data
+                self.domain.currentSelectedRecord = e.data;
                 self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
                 self.changeSelectedRow(self);
             }
-        }
+        };
 
         return gridConfig;
     }
@@ -137,14 +137,13 @@ class AcWorkDayListController extends AcWorkDayController {
     changeSelectedRow(self) {
         let dataGrid = getGridInstance(self.acwdGridContainer);
         dataGrid.selectRows(self.domain.currentSelectedRecord, false);
-        
     }
 
     gridScrollToRow ( dataGrid, rowIndex ) {
         if (rowIndex >= 0) {
             let scrollable = dataGrid.getScrollable();
             let selectedRowElements = dataGrid.getCellElement(rowIndex, 0);
-            if(selectedRowElements) {
+            if (selectedRowElements) {
                 setTimeout(() => {
                     scrollable.scrollToElement(selectedRowElements.parent());
                 }, 0);
@@ -156,16 +155,15 @@ class AcWorkDayListController extends AcWorkDayController {
         let params = {};
         params.businessUnit = this.userData.businessUnit;
         if (this.dateStart) {
-            params.rangeStart = this.dateStart;
+            params.rangeStart = this.dateToFrmtDate(this.dateStart);
         }
         if (this.dateEnd) {
-            params.rangeEnd = this.dateEnd;
+            params.rangeEnd = this.dateToFrmtDate(this.dateEnd);
         }
-        params.endDate = this.dateEnd;
         var self = this;
         this.service.getAcWorkDays(params).then( data => {
             $log.info("getWorkDays: ", data);
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
