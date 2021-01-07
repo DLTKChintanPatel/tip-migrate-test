@@ -1,4 +1,4 @@
-// LINT_TAG C545B4B6209F6BCD796AA9BB1D1071D0114CF5FD0F3A86026F2226FD9E9C5ED0
+// LINT_TAG FE03DD0AABA13672AB7AD8382BF30264B74D8648979EF8B13F3EF047BFEE6CE8
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -18,6 +18,10 @@ class tcDetailService {
 
     getTraceableConfig ( params ) {
         return this.dataService.getTraceableConfig( params ).then( result => result.data );
+    }
+
+    getTraceableDrillDownData( params ) {
+        return this.dataService.getTraceableDrillDownData( params ).then( result => result.data );
     }
 
     getDrillUpTraceableConfig ( params ) {
@@ -1633,10 +1637,16 @@ class tcDetailService {
         return columns;
     }
 
-    updateTcDetailData ( resultList, thisScope ) {
-        while ( thisScope.tcLowerLevelList.length > 0 ) {
-            thisScope.tcLowerLevelList.pop();
+    updateTcDetailData ( resultList, thisScope, associatedWorkOrder, doNotClearTcLowerLevelList ) {
+        if (!associatedWorkOrder) {
+            associatedWorkOrder = thisScope.domain.selectedWorkOrderData;
         }
+        if (!doNotClearTcLowerLevelList) {
+            while ( thisScope.tcLowerLevelList.length > 0 ) {
+                thisScope.tcLowerLevelList.pop();
+            }
+        }
+        let tcLowerLevelListForResultList = [];
         for ( let item of resultList ) {
             if ( item.snUpperLevel.rstatus !== 'A' ) {
                 console.log( `HAS NON A R STATUS: ${JSON.stringify( item.snUpperLevel )}` );
@@ -1649,33 +1659,35 @@ class tcDetailService {
                     "partDescription":       item.snUpperLevel.partDescription,
                     "ulQuantity":            item.snUpperLevel.ulQuantity,
                     "isConfigComplete":      item.snUpperLevel.isConfigComplete,
-                    "ulInventoryItemNumber": item.snUpperLevel.inventoryItemNumber
+                    "ulInventoryItemNumber": item.snUpperLevel.inventoryItemNumber,
+                    "ulWorkOrder":           item.snUpperLevel.workOrder
                 };
                 for ( let key in snLowerLevel ) {
                     entry[key] = snLowerLevel[key];
                 }
-                thisScope.tcLowerLevelList.push( entry );
+                tcLowerLevelListForResultList.push( entry );
                 if (!thisScope.isOperationalizedBom && snLowerLevel.stepOrder && snLowerLevel.stepOrder != 0) {
                     thisScope.isOperationalizedBom = true;
                 }
             }
         }
-        this.nextId = 0;
-        thisScope.tcLowerLevelList.forEach( function ( element ) {
+        this.nextId = thisScope.tcLowerLevelList.length;
+        tcLowerLevelListForResultList.forEach( function ( element ) {
             element.id = this.nextId++;
-            if (!element.llSerialNumber && thisScope.domain.selectedWorkOrderData && thisScope.domain.selectedWorkOrderData.orderQty > 0 && element.llQtyType === 'I') {
-                element.totalRequiredQuantity = thisScope.domain.selectedWorkOrderData.orderQty * element.llQuantity;
-            } else if (thisScope.domain.selectedWorkOrderData && thisScope.domain.selectedWorkOrderData.orderQty > 0 && element.llQtyType === 'I') {
-                element.totalRequiredQuantity = thisScope.domain.selectedWorkOrderData.orderQty;
+            if (!element.llSerialNumber && associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'I') {
+                element.totalRequiredQuantity = associatedWorkOrder.orderQty * element.llQuantity;
+            } else if (associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'I') {
+                element.totalRequiredQuantity = associatedWorkOrder.orderQty;
             } else {
                 element.totalRequiredQuantity = element.llQuantity;
             }
         }, this );
-        for ( let row of thisScope.tcLowerLevelList ) {
+        for ( let row of tcLowerLevelListForResultList ) {
             if ( row.isConfigComplete !== 'T' ) {
                 thisScope.tcModifiedLowerLevelList.push( this.convertRow( row, false, false, false ) );
             }
         }
+        thisScope.tcLowerLevelList.push(...tcLowerLevelListForResultList);
         thisScope.mapSource = new DevExpress.data.DataSource( {
             "store":    thisScope.tcLowerLevelList,
             "paginate": false
@@ -1773,7 +1785,8 @@ class tcDetailService {
             'issuedQuantity',
             'cureStepOrder',
             'cureSubStepOrder',
-            'llSupplyType'
+            'llSupplyType',
+            'ulWorkOrder'
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;

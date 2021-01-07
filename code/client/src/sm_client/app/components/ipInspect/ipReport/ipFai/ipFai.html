@@ -19,7 +19,7 @@
                 <label class="pull-right">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" step="1" min="1" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}" ng-model="vm.params.ipsn">
+                <input type="text" class="form-control" step="1" min="1" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}" ng-model="vm.params.ipsn" ng-focus="vm.helpModalListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number')" />
             </div>
         </div>
         <div class="row">
@@ -27,7 +27,7 @@
                 <label class="pull-right">{{vm.vari[0].PART_NUMBER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-model="vm.params.partNumber">
+                <input type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-model="vm.params.partNumber" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number')" />
                 <span ng-click="vm.partNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -36,7 +36,7 @@
                 <label class="pull-right">{{vm.vari[0].PART_REVISION}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-model="vm.params.partRevision">
+                <input type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-model="vm.params.partRevision" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision')"  />
             </div>
         </div>
         <div class="row">
@@ -44,7 +44,7 @@
                 <label class="pull-right">{{vm.vari[0].DATE_FAI}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="date" max="9999-12-31"  ng-attr-title="{{vm.vari[0].DATE_FAI}}" ng-model="vm.firstDateFrom">
+                <input type="date" max="9999-12-31"  ng-attr-title="{{vm.vari[0].DATE_FAI}}" ng-model="vm.firstDateFrom" >
                 <label>{{vm.vari[0].TO}}</label>
                 <input type="date" max="9999-12-31"  ng-attr-title="{{vm.vari[0].DATE_FAI}}" ng-model="vm.firstDateTo">
             </div>
@@ -54,7 +54,7 @@
                 <label class="pull-right">{{vm.vari[0].SERIAL_NUMBER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}" ng-model="vm.params.serialNum">
+                <input type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}" ng-model="vm.params.serialNum" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number')" /> 
             </div>
         </div>
         <div class="row">
@@ -62,7 +62,7 @@
                 <label class="pull-right">{{vm.vari[0].REVIEWED_BY}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" ng-attr-title="{{vm.vari[0].REVIEWED_BY}}" ng-model="vm.params.reviewedBy">
+                <input type="text" class="form-control" ng-attr-title="{{vm.vari[0].REVIEWED_BY}}" ng-model="vm.params.reviewedBy" ng-focus="vm.helpModalListener(vm.vari[0].REVIEWED_BY, 'Revised_By_Or_Reviewewd_By')" />
             </div>
         </div>
         <div class="row">
@@ -70,7 +70,7 @@
                 <label class="pull-right">{{vm.vari[0].MANUFACTURER_PROCESS_REF}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" ng-attr-title="{{vm.vari[0].MANUFACTURER_PROCESS_REF}}" ng-model="vm.params.mfgProcessRef">
+                <input type="text" class="form-control" ng-attr-title="{{vm.vari[0].MANUFACTURER_PROCESS_REF}}" ng-model="vm.params.mfgProcessRef" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER_PROCESS_REF, 'Manufacturing_Process_Ref')" />
             </div>
         </div>
         <div class="row">
@@ -78,7 +78,7 @@
                 <label class="pull-right">{{vm.vari[0].WORK_ORDER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-model="vm.params.workOrder">
+                <input type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-model="vm.params.workOrder" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order')" />
                 <span ng-click="vm.workOrderFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>

@@ -605,7 +605,7 @@ class TmSkillLevelController extends ComponentController {
         let appChangingState = false;
         let goingToState = super.getGoingToState();
         if ((!goingToState.includes("app.trainingmanagement.tmskilllevel.tmskillleveltraining"))
-        || (!goingToState.includes("app.trainingmanagement.tmskilllevel.tmskillleveldetail"))) {
+            && (!goingToState.includes("app.trainingmanagement.tmskilllevel.tmskillleveldetail"))) {
             appChangingState = true;
         }
         return appChangingState;

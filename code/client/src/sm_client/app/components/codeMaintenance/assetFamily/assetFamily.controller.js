@@ -1,4 +1,4 @@
-// LINT_TAG 6E6D90A700180EF419C402CEC80368FAB11E240E326875A47C19333707ED6C5
+// LINT_TAG 73D59E7B4ACA8C188031D36F82DFABCC358CC9CAFDC52BD0E24D4B5A62E3B518
 'use strict';
 
 import $log from 'hlog';
@@ -43,7 +43,12 @@ class AssetFamilyController extends ComponentController {
         if (!this.$state.previousState.name.includes("app.codemaintenance.assetfamily")) {
             this.domain.clear();
         }
-        this.readOnly = this.userData.menuAccessMap.GTfrmGtToolFamily475.accessType == 'E' ? false : true;
+
+        if (this.userData.gtData.gtAccessMap && this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType == 'E') {
+            this.domain.readOnly = false;
+        } else {
+            this.domain.readOnly = true;
+        }
     }
 
     changeMovementFlags() {

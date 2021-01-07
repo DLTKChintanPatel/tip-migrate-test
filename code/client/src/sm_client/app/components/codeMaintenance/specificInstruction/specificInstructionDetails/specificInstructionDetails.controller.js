@@ -1,4 +1,4 @@
-// LINT_TAG B865735CBC42118368FB4F5C5BD5D82F05A709724A75B8DB94453CAA517ACD4F
+// LINT_TAG B72FA047F88C95093CA79641F21FCAB3DF5198EE70E34E4837AF5E6CFDAC3CB6
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -405,6 +405,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             || manufacturingPlansPlanNumber != specificInstructionsPlanNumber
             || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
             this.screenIsViewOnly |= condition;
+
+            if (this.domain.selectedStep && this.domain.selectedStep.operationCode &&
+                this.domain.selectedStep.commonOperation == 'T' && this.domain.selectedStep.cloneAssociatedSpecInst == 'F') {
+                this.screenIsViewOnly = true;
+            }
         }
         this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly;
         this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly;
@@ -1594,6 +1599,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             "operationCode":             this.specificInstructionRecord.operationCode
                         });
                     }
+
+                    if (dataSegments.length > 1) {
+                        //TWJ-3121: Last time lapse row should have the current operation code
+                        let selectedOperationRecord = data.find(opRecord => opRecord.operationCode == this.specificInstructionRecord.operationCode);
+                        if (selectedOperationRecord) {
+                            dataSegments[dataSegments.length - 1].operationCodeCollectionPk = selectedOperationRecord.operationCodeCollectionPk;
+                        }
+                    }
+
                     timeLapseEvent.attributes = dataSegments;
 
                     if ( isNew ) {

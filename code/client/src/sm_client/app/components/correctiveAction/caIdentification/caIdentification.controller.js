@@ -2571,24 +2571,26 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     getDefaultContacts() {
-        let params = {
-            "supplier":     this.caRecord.caSupplier,
-            "siteCode":     this.caRecord.siteCode,
-            "businessUnit": this.caRecord.businessUnit
-        };
-        this.dataService.getSupplierDefaultContacts(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#warningMessCaIdent').modal('show');
-            } else {
-                if (data.data.contactList.length > 0) {
-                    this.defaultContacts[0] = data.data.contactList[0];
-                    if (data.data.contactList[1]) {
-                        this.defaultContacts[1] = data.data.contactList[1];
+        if ( this.caRecord && this.caRecord.caSupplier ) {
+            let params = {
+                "supplier":     this.caRecord.caSupplier,
+                "siteCode":     this.isNullOrEmpty( this.caRecord.siteCode ) ? 'N/A' : this.caRecord.siteCode,
+                "businessUnit": this.caRecord.businessUnit
+            };
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessCaIdent').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.defaultContacts[1] = data.data.contactList[1];
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
     }
 
     changeState() {

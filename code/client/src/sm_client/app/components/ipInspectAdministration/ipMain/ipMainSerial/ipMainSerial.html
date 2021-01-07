@@ -2,15 +2,15 @@
     <div class="row">
         <div class="col-md-2">
             <label>{{vm.vari[0].SERIALIZED_RECEIPT}}</label>
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled="vm.domain.inspectDetails.ipRec.serializedFrmHst == 'T' || vm.domain.inspectDetails.serialList.length> 0 || vm.isReadOnly()" ng-model="vm.domain.inspectDetails.ipRec.isSerialized" ng-focus="vm.helpModalListener(vm.vari[0].SERIALIZED_RECEIPT_INSPECTION, 'Serialized_Receipt_Inspection')"/>
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled="vm.domain.inspectDetails.ipRec.serializedFrmHst == 'T' || vm.domain.inspectDetails.serialList.length> 0 || vm.isReadOnly() || vm.domain.readOnly" ng-model="vm.domain.inspectDetails.ipRec.isSerialized" ng-focus="vm.helpModalListener(vm.vari[0].SERIALIZED_RECEIPT, 'Serialized_Receipt_Inspection')" />
         </div>
         <div class="col-md-3">
             <label>{{vm.vari[0].SERIAL_NUMBERS_FROM_HOST}}</label>
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.inspectDetails.ipRec.isSerialized != 'T'" ng-change="vm.valChanged()" ng-model="vm.domain.inspectDetails.ipRec.serializedFrmHst" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER_FROM_HOST, 'Serial_Number_From_Host')"/>
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.inspectDetails.ipRec.isSerialized != 'T' || vm.domain.readOnly" ng-change="vm.valChanged()" ng-model="vm.domain.inspectDetails.ipRec.serializedFrmHst" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBERS_FROM_HOST, 'Serial_Number_From_Host')" />
         </div>
         <div class="col-md-7">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="vm.isReadOnly()" ng-click="vm.addRemoveSerialNum()">{{vm.vari[0].ADD_REMOVE_SERIAL}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="vm.isReadOnly() || vm.domain.readOnly" ng-click="vm.addRemoveSerialNum()">{{vm.vari[0].ADD_REMOVE_SERIAL}}</button>
             </div>
         </div>
     </div>

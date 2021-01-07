@@ -5,15 +5,15 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].POP_UP_USED}}">{{vm.vari[0].POP_UP_USED}}</legend>
                 <div class="row">
                     <div class="col-md-4">
-                        <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="N" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].POP_UP_USED, 'None')"/>
+                        <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="N" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].NONE, 'Pop_Up_Used')" />
                         <label>{{vm.vari[0].NONE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="A" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].POP_UP_USED, 'Audit_Cost')"/>
+                        <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="A" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_COST, 'Pop_Up_Used')" />
                         <label>{{vm.vari[0].AUDIT_COST}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="M" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].POP_UP_USED, 'Marine_Industry_Location')"/>
+                        <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="M" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MARINE_INDUSTRY_LOCATION, 'Pop_Up_Used')" />
                         <label>{{vm.vari[0].MARINE_INDUSTRY_LOCATION}}</label>
                     </div>
                 </div>

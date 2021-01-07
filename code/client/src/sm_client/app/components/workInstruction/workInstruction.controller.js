@@ -1,4 +1,4 @@
-// LINT_TAG F84F2B3EC77376A53602ECF3F89EC75FED731C10EF70E9727272EB7C7E34A0C
+// LINT_TAG 1B0CEDB3D697CDDD709C47471EA3079BA31A2E6743A00A4B79037CAFA2A4DA4F
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -242,18 +242,19 @@ class WorkInstructionController extends ComponentController {
         this.clearSpecificInstructionDomain();
         let selectedRecord = this.domain.workInstructions.header;
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "operationCode": selectedOpStep.operationCode,
-            "partNumber":    selectedRecord ? selectedRecord.partNumber : null,
-            "partRevision":  selectedRecord ? selectedRecord.partRevision : null,
-            "workOrder":     selectedRecord ? selectedRecord.workOrder : null,
-            "stepOrder":     selectedOpStep.stepOrder,
-            "stepOrderSub":  selectedOpStep.stepOrderSub,
-            "routeCode":     selectedRecord.routeCode,
-            "routeNumber":   selectedRecord.routingNumber,
-            'planNumber':    selectedRecord ? selectedRecord.planNumber : null,
-            'planRevision':  selectedRecord ? selectedRecord.planRevision : null,
-            'manageByRoute': this.domain.workInstructions.queryType == 'routing' ? true : false
+            "businessUnit":   this.userData.businessUnit,
+            "operationCode":  selectedOpStep.operationCode,
+            "partNumber":     selectedRecord ? selectedRecord.partNumber : null,
+            "partRevision":   selectedRecord ? selectedRecord.partRevision : null,
+            "workOrder":      selectedRecord ? selectedRecord.workOrder : null,
+            "stepOrder":      selectedOpStep.stepOrder,
+            "stepOrderSub":   selectedOpStep.stepOrderSub,
+            "routeCode":      selectedRecord.routeCode,
+            "routeNumber":    selectedRecord.routingNumber,
+            'planNumber':     selectedRecord ? selectedRecord.planNumber : null,
+            'planRevision':   selectedRecord ? selectedRecord.planRevision : null,
+            'manageByRoute':  this.domain.workInstructions.queryType == 'routing' ? true : false,
+            'opcodeRevision': selectedOpStep.opcodeRevision
 
         };
         this.dataService.getWorkInstructionList( params )

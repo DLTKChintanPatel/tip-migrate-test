@@ -1,4 +1,4 @@
-// LINT_TAG 29D2A343F9963E442C5CCBEED3391982D708C3F1B37A5AD8552AF375225E2B17
+// LINT_TAG 2E002C6680DED67DD4CD39AF64946A774AFD2134102CBE9E6ED0C8A0C12DFE2F
 'use strict';
 
 class tcManageIndentureService {
@@ -488,6 +488,11 @@ class tcManageIndentureService {
                 "alignment": 'center',
                 "dataField": 'inventoryItemNumber',
                 "caption":   lang.UPPER_LEVEL_INVENTORY_ITEM_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llInventoryItemNumber',
+                "caption":   lang.LOWER_LEVEL_INVENTORY_ITEM_NUMBER
             },
         ];
         return columns;

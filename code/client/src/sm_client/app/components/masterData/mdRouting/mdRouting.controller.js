@@ -1,4 +1,4 @@
-// LINT_TAG C3B614A54726BAF3A7E4617D3A1985B6BA9BF1BC38313320700D50808D9F2C33
+// LINT_TAG CF6EB46182970EE256E15072A14AEE94F0CE505260009201E035F4039EB66282
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -6,7 +6,7 @@ import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controll
 import $log from 'hlog';
 
 class mdRoutingController extends masterDataController {
-    constructor ( dataService, mdroutingdomain, mdroutingservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
+    constructor ( dataService, mdroutingdomain, mdroutingservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
         super( 'mdRouting', dataService, mdroutingdomain, mdroutingservice, $state, $stateParams, $q, $scope, $timeout );
         this.domain = mdroutingdomain;
         this.Scope = $scope;
@@ -15,6 +15,7 @@ class mdRoutingController extends masterDataController {
         this.userData = this.dataService.getUser().getUserData();
         this.mdRoutingService = mdroutingservice;
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
 
         this.continueModelGen = [];
 

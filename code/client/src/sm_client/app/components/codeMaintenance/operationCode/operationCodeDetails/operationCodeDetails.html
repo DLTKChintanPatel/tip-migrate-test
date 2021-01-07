@@ -74,15 +74,31 @@
                     <label> {{vm.vari[0].OSP}}</label>
                 </div>
                 <div>
-                    <div>
-                        <label>{{vm.vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
-                    </div>
-                    <div>
-                        <select class="form-control"ng-model="vm.operationRecord.reqSfeWitness" ng-disabled="vm.operationRecord.launchExternalType != 'N' || vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.allowGroupOpCompletion === 'T' || vm.userData.businessUnitObj.activateOpWitness === 'F'" ng-change="vm.dataModified()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SFE_OP_WITNESS_REQUIRED, 'SFE_OP_WITNESS_REQUIRED', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:11')" >
-                            <option ng-repeat="witnessReqSelect in vm.reqSfeWitnessList"value="{{witnessReqSelect}}">{{witnessReqSelect}}</option>
-                        </select>
-                    </div>
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPERATION_WITNESS}}">{{vm.vari[0].OPERATION_WITNESS}}</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div>
+                                        <label>{{vm.vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
+                                    </div>
+                                    <div>
+                                        <select class="form-control"ng-model="vm.operationRecord.reqSfeWitness" ng-disabled="vm.disableSfeOpWitnessRequired()" ng-change="vm.dataModified()">
+                                            <option ng-repeat="witnessReqSelect in vm.reqSfeWitnessList"value="{{witnessReqSelect}}">{{witnessReqSelect}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label>{{vm.vari[0].APPROVAL_GROUP }}</label>
+                                    <input type="text" id="approvalGroupField" maxlength="8" ng-model="vm.operationRecord.approvalGroup" class="form-control" name="approvalGroupField"
+                                    ng-disabled="vm.disableSfeOpWitnessRequired() || vm.operationRecord.reqSfeWitness === 'N'" capitalize="true" ng-change="vm.dataModified()"/>
+                                    <span ng-disabled="vm.disableSfeOpWitnessRequired() || vm.operationRecord.reqSfeWitness === 'N'" ng-click="vm.openApprovalGroupFindForm()" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" class="form-control-feedback">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                    </fieldset>
                 </div>
             </div>
         </div>
@@ -161,10 +177,26 @@
             </div>
             <div>
                 <!-- <input type="checkbox" ng-model="vm.operationRecord.commonOperation" ng-disabled="vm.disableCommonOperation()" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].COMMON_OPERATION}}</label> -->
-                <div dx-check-box="{bindingOptions: {disabled: 'vm.disableCommonOperation()'}, value: false}" 
-                ng-change="vm.dataModified()" 
-                ng-model="vm.operationRecord.commonOperation"
-                ng-focus="vm.helpModalListener(vm.vari[0].COMMON_OPERATION, 'COMMON_OPERATION', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:22')" ></div><label>{{vm.vari[0].COMMON_OPERATION}}</label>
+
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].MANUFACTURING_PLAN}}">
+                        {{vm.vari[0].MANUFACTURING_PLAN}}</legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.disableCommonOperation()'}, value: false}"
+                                ng-change="vm.dataModified()" ng-model="vm.operationRecord.commonOperation"
+                                ng-focus="vm.helpModalListener(vm.vari[0].COMMON_OPERATION, 'COMMON_OPERATION', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:22')">
+                            </div>
+                            <label>{{vm.vari[0].COMMON_OPERATION}}</label>
+                        </div>
+                        <div class="col-md-12">
+                            <div dx-check-box="{bindingOptions: {disabled: '!vm.operationRecord.commonOperation'}, value: true}"
+                                ng-change="vm.dataModified()" ng-model="vm.operationRecord.cloneAssociatedSpecInst">
+                            </div>
+                            <label>{{vm.vari[0].CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS}}</label>
+                        </div>
+                    </div>
+                </fieldset>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -355,5 +387,8 @@
 <tiproutecodefindform lang='vm.vari[0]' pagescope='vm'></tiproutecodefindform>
 <tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
 <tipassetfamilyfindform lang='vm.vari[0]' pagescope='vm'></tipassetfamilyfindform>
+
+<!-- Approval Group find form -->
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 
     

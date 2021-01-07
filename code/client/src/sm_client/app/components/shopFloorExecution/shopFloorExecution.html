@@ -24,7 +24,7 @@
             <div ng-if="vm.woIsActive">
                 <div class="col-sm-2">
                     <label ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:1')" >{{vm.vari[0].WORK_ORDER}} :</label>
-                    <span ng-class="vm.domain.selectedWorkOrderData.planApprovalStatus == 'NEW' ? 'sfe-change-event-wo' : ''">{{vm.woNumber}}</span>
+                    <span ng-class="vm.hasWOEventChanged() ? 'sfe-change-event-wo' : ''">{{vm.woNumber}}</span>
                 </div>
             </div>
 
@@ -252,15 +252,16 @@
         <button class="btn btn-md btn-sm btn-default" ng-hide="vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-disabled="!vm.allowPrevOp() || vm.domain.customElementsUpdated" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn btn-md btn-sm btn-default" ng-hide="vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-disabled="!vm.allowNextOp() || vm.domain.customElementsUpdated" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
         <button class="btn btn-md btn-sm btn-default" ng-hide="vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-disabled="!vm.allowNextOp() || vm.domain.customElementsUpdated" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button id="completeAllButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.completionDisabled || vm.domain.customElementsUpdated" ng-click="vm.completions(true)" ng-hide="!vm.completionsVisible || vm.domain.sfeViewOnly"> {{ vm.vari[0].COMPLETE_ALL }}</button>
-        <button id="completeParialButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.completionDisabled || vm.domain.customElementsUpdated" ng-click="vm.completions(false)" ng-hide="!vm.completionsVisible || vm.domain.sfeViewOnly"> {{ vm.vari[0].COMPLETE_PARTIAL }}</button>
-        <button id="shopDataButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
-        <button id="assetUsageButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.shopDataDisabled || vm.domain.currentOperationInfo.operation.launchExternalType !== 'N'" ng-click="vm.assetUsage()"> {{vm.getVariMessage('ASSET_USAGE')}}</button>
-        <button id="traceabilityButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.shopDataDisabled" ng-click="vm.checkTraceability()"> {{vm.getVariMessage('TRACEABILITY')}}</button>
-        <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
+        <button id="completeAllButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.domain.readonlyOpSteps || vm.completionDisabled || vm.domain.customElementsUpdated" ng-click="vm.completions(true)" ng-hide="!vm.completionsVisible || vm.domain.sfeViewOnly"> {{ vm.vari[0].COMPLETE_ALL }}</button>
+        <button id="completeParialButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.domain.readonlyOpSteps || vm.completionDisabled || vm.domain.customElementsUpdated" ng-click="vm.completions(false)" ng-hide="!vm.completionsVisible || vm.domain.sfeViewOnly"> {{ vm.vari[0].COMPLETE_PARTIAL }}</button>
+        <button id="shopDataButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.domain.readonlyOpSteps || vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
+        <button id="assetUsageButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.domain.readonlyOpSteps || vm.shopDataDisabled || vm.domain.currentOperationInfo.operation.launchExternalType !== 'N'" ng-click="vm.assetUsage()"> {{vm.getVariMessage('ASSET_USAGE')}}</button>
+        <button id="traceabilityButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.domain.readonlyOpSteps || vm.shopDataDisabled" ng-click="vm.checkTraceability()"> {{vm.getVariMessage('TRACEABILITY')}}</button>
+        <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled || vm.domain.readonlyOpSteps" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         <!-- for witness, remove operationStatus== 'S' if not needed-->
-        <button id="witnessButton" class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.domain.selectedWorkOrderData || !vm.domain.selectedWorkOrderData.workOrder || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-hide="vm.userData.businessUnitObj.activateOpWitness != 'T'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
-        <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableGroupManagement()"  ng-click="vm.groupManagementClicked()" ng-hide="vm.userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ vm.vari[0].GROUP_MANAGEMENT }}</button>
+        <button id="witnessButton" class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.domain.selectedWorkOrderData || vm.domain.readonlyOpSteps || !vm.domain.selectedWorkOrderData.workOrder || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-hide="vm.userData.businessUnitObj.activateOpWitness != 'T'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
+        <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableGroupManagement() || vm.domain.readonlyOpSteps"  ng-click="vm.groupManagementClicked()" ng-hide="vm.userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ vm.vari[0].GROUP_MANAGEMENT }}</button>
+	    <button id="reverseButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableReverseFunction()"  ng-click="vm.reverseOperationStatusFromStarted()"> {{ vm.vari[0].REVERSE }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
             <button id="multiTimeClockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || vm.userData.businessUnitObj.allowMultiTime != 'T'"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performMultiClock()"> <span class="glyphicon glyphicon-time"></button>
             <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
@@ -1122,57 +1123,101 @@
                 </div> 
             </div>
             <div class="modal-body">
-                <div class="tipitem margin-betn-divs">
-                    <div style="padding-bottom:10px;" ng-hide="vm.witnessAuthenticated">
-                        <div class="row margin-btn-rows">
-                            <div class="col-sm-2">
-                                <label >{{ vm.vari[0].LOGIN_ID }}</label>
-                            </div>
-                            <div class="col-sm-4">
-                                <input type="text" id="witnessLoginId" class="form-control" ng-model="vm.witnessLoginId" ng-blur="vm.checkWitnessLogin()"  name="witnessLoginId" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:20')">
-                            </div>
-                            <div class="col-sm-2">
-                                <label >{{ vm.vari[0].PASSWORD }}</label>
-                            </div>
-                            <div class="col-sm-4">
-                                <input type="password" ng-model="vm.witnessPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:21')">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="witnessAuthenticateTab" role="presentation" class="tablinks active" ng-click="vm.witnessModalTabChange($event, 'witnessAuthenticate')">
+                        <a id="witnessAuth" ng-attr-title="{{vm.lang.WITNESS}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].WITNESS}}
+                        </a>
+                    </li>
+                    <li id="witnessHistoryTab" role="presentation" class="tablinks" ng-click="vm.witnessModalTabChange($event, 'witnessHistory')">
+                        <a id="witnessHis" ng-attr-title="{{vm.lang.HISTORY}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].HISTORY}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="witnessAuthenticate" class="tabcontent white-bk" style="display: block;">
+                    <div class="tipitem margin-betn-divs">
+                        <div style="padding-bottom:10px;" ng-hide="vm.witnessAuthenticated">
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-2">
+                                    <label >{{ vm.vari[0].LOGIN_ID }}</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <input type="text" id="witnessLoginId" class="form-control" ng-model="vm.witnessLoginId" ng-blur="vm.checkWitnessLogin()"  name="witnessLoginId" autocomplete="off">
+                                </div>
+                                <div class="col-sm-2">
+                                    <label >{{ vm.vari[0].PASSWORD }}</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <input type="password" ng-model="vm.witnessPassword" class="form-control">
+                                </div>
                             </div>
                         </div>
+                        <div ng-if="vm.hasWitnessIframe" ng-hide="vm.witnessAuthenticated">
+                            <iframe><p>remove this line for the real iframe</p>
+                                <!-- THIS IS AN IFRAME PLACEHOLDER..-->
+                                <p>Your browser does not support iframes.</p>
+                            </iframe>
+                        </div>
+                        <label ng-hide="!vm.witnessAuthenticated">{{vm.vari[0].AUTHENTICATION_SUCCESSFUL}}</label>
                     </div>
-                    <div ng-if="vm.hasWitnessIframe" ng-hide="vm.witnessAuthenticated">
-                        <iframe><p>remove this line for the real iframe</p>
-                            <!-- THIS IS AN IFRAME PLACEHOLDER..-->
-                            <p>Your browser does not support iframes.</p>
-                        </iframe>
-                    </div>
-                    <label ng-hide="!vm.witnessAuthenticated">{{vm.vari[0].AUTHENTICATION_SUCCESSFUL}}</label>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class=" col-sm-offset-9 col-sm-2">
-                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.authWitnessLogin()">{{vm.vari[0].AUTHENTICATE }}</button>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="slimAttachmentBar col-md-12 col-sm-12" id="witnessCommentsArea" >
-                        <span>
-                        <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].WITNESS_COMMENTS}}" >{{vm.vari[0].WITNESS_COMMENTS}}</label>
-                            <label ng-disabled="!vm.witnessAuthenticated" ng-click="vm.openZoomMemoFindForm(vm.witnessCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
-                        </span><span class="required">*</span>
-                        <textarea class="form-control form-control-static" rows="3" ng-model="vm.witnessComments" ng-disabled="!vm.witnessAuthenticated" ng-focus="vm.helpModalListener(vm.vari[0].WITNESS_COMMENTS, 'Comments_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:22')"></textarea>
-                        <attachmentbar class="dropdown" settings="vm.witnessCommentAttachSettings" ng-disabled="!vm.witnessAuthenticated" save-parent="vm.saveWitnessCommentAttachments(attachmentGrp)" ng-focus="vm.helpModalListener(vm.vari[0].WITNESS_COMMENTS, 'Comments_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:23')"></attachmentbar>
-                    </div>
-                </div>
                     <div class="row margin-btn-rows">
-                      <div class="col-sm-4">
-                        <label class="ng-binding">{{vm.vari[0].WITNESS_QUANTITY}}</label>
-                        <input type="text" validate-number id="witnessQuantity" ng-readonly="vm.domain.selectedWorkOrderData.woSerialCount != 0 || !vm.witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.witnessQuantity" ng-change="vm.checkWitnessQuantity()">
-                      </div>
-                      <div class="col-sm-4" style="padding-top:25px">
-                        <button type="button" class="btn btn-sm btn-primary" ng-disabled = "vm.domain.selectedWorkOrderData.woSerialCount == 0 || !vm.witnessAuthenticated" ng-click="vm.loadWitnessSNForm()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
-                      </div>
-                      <div class="col-sm-4" style="padding-top:25px">
-                        <button type="button" class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.witnessAuthenticated || vm.witnessQuantity <=0" ng-click="vm.validateAndCompleteAddWitness()">{{vm.vari[0].OK}}</button>
-                        <button type="button" class="btn btn-sm btn-primary pull-right" style="margin-right:10px" data-dismiss="modal" ng-mousedown="vm.cancelAddWitness()">{{vm.vari[0].CANCEL}}</button>
+                        <div class="col-sm-6">
+                            <label>{{vm.vari[0].AUTHORIZED_APPROVAL_GROUP}}</label>
+                            <input type="text" id="approvalGrp" class="form-control" ng-readonly="true" ng-model="vm.domain.currentOperationInfo.operation.approvalGroup"  name="approvalGrp" autocomplete="off">
+                        </div>
+                        <div class="col-sm-offset-3 col-sm-2" style="padding-top:25px">
+                            <button type="button" class="btn btn-sm btn-primary" ng-click="vm.authWitnessLogin()">{{vm.vari[0].AUTHENTICATE }}</button>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="slimAttachmentBar col-md-12 col-sm-12" id="witnessCommentsArea" >
+                            <span>
+                            <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].WITNESS_COMMENTS}}" >{{vm.vari[0].WITNESS_COMMENTS}}</label>
+                                <label ng-disabled="!vm.witnessAuthenticated" ng-click="vm.openZoomMemoFindForm(vm.witnessCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                            </span><span class="required">*</span>
+                            <textarea class="form-control form-control-static" rows="3" ng-model="vm.witnessComments" ng-disabled="!vm.witnessAuthenticated"></textarea>
+                            <attachmentbar class="dropdown" settings="vm.witnessCommentAttachSettings" save-parent="vm.saveWitnessCommentAttachments(attachmentGrp)"></attachmentbar>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-4">
+                            <label class="ng-binding">{{vm.vari[0].WITNESS_QUANTITY}}</label>
+                            <input type="text" validate-number id="witnessQuantity" ng-readonly="vm.domain.selectedWorkOrderData.woSerialCount != 0 || !vm.witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.witnessQuantity" ng-change="vm.checkWitnessQuantity()">
+                        </div>
+                        <div class="col-sm-4" style="padding-top:25px">
+                            <button type="button" class="btn btn-sm btn-primary" ng-disabled = "vm.domain.selectedWorkOrderData.woSerialCount == 0 || !vm.witnessAuthenticated" ng-click="vm.loadWitnessSNForm()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                        </div>
+                        <div class="col-sm-4" style="padding-top:25px">
+                            <button type="button" class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.witnessAuthenticated || vm.witnessQuantity <=0" ng-click="vm.validateAndCompleteAddWitness()">{{vm.vari[0].OK}}</button>
+                            <button type="button" class="btn btn-sm btn-primary pull-right" style="margin-right:10px" data-dismiss="modal" ng-mousedown="vm.cancelAddWitness()">{{vm.vari[0].CANCEL}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="witnessHistory" class="tabcontent white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="pull-right">             
+                            <button type="button" class="btn btn-primary"  ng-click="vm.witnessHistClickOk($event)" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid 
+                                gridcontainer="vm.witnessHistContainer" 
+                                gridconfig="vm.witnessHistConfig" 
+                                results="vm.witnessHistGridData">
+                            </tipgrid>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="slimAttachmentBar col-md-12 col-sm-12" id="witnessHistCommentsArea" >
+                            <span>
+                            <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].WITNESS_COMMENTS}}" >{{vm.vari[0].WITNESS_COMMENTS}}</label>
+                                <label ng-disabled="true" ng-click="vm.openZoomMemoFindForm(vm.witnessHistCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                            </span><span class="required">*</span>
+                            <textarea class="form-control form-control-static" rows="3" ng-model="vm.witnessHistComments" ng-disabled="true"></textarea>
+                            <attachmentbar class="dropdown" settings="vm.witnessHistCommentAttachSettings" ng-disabled="true"></attachmentbar>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2437,6 +2482,10 @@
                     </div>
                     <div class="col-md-4" style="display: inline-block;">
                         <div class="pull-right">
+                            <button type="button" class="btn btn-sm btn-primary btn-inline" 
+                                ng-disabled="vm.domain.sfeViewOnly" 
+                                ng-click="vm.traceabilityMultipleWorkOrderClicked()">{{vm.vari[0].MULTIPLE_WORK_ORDER}}
+                            </button>
                             <button type="button" class="btn btn-sm btn-primary btn-inline" 
                                 ng-disabled="vm.domain.sfeViewOnly || !vm.valueSelected || !vm.traceableItemSelected" 
                                 ng-click="vm.applyValue()">{{vm.vari[0].APPLY_VALUE}}

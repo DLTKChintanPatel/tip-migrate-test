@@ -2,7 +2,7 @@
 'use strict';
 
 const AP = new WeakMap();
-class RiFaiDomain {
+class RiFaiReportDomain {
     constructor() {
         AP.set(this, {});
         this.mapSource = [];
@@ -14,8 +14,8 @@ class RiFaiDomain {
     }
 
     static factory() {
-        return new RiFaiDomain();
+        return new RiFaiReportDomain();
     }
 }
 
-export default RiFaiDomain;
+export default RiFaiReportDomain;

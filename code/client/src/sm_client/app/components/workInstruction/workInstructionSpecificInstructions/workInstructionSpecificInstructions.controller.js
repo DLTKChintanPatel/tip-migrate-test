@@ -1,4 +1,4 @@
-// LINT_TAG E9C459A975AD0483637224D8BCBA6C4025945A0AB8C3FD37A397E39068267DC0
+// LINT_TAG D4D764E598D5811E1109BE16B066736E3DEC8D39D156648EF7A44955503F14A0
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -242,7 +242,8 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         && (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'W' && this.domain.canEditCurrentOperationStep)
         && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         ) && (this.domain.workInstructions.queryType != 'routing' || !this.domain.workInstructions.selectedRouting ||
-        this.domain.workInstructions.selectedRouting.planNumber === 0);
+        this.domain.workInstructions.selectedRouting.planNumber === 0)
+        && (this.domain.workInstructions.selectedOperationStep.commonOperation == 'F' || this.domain.workInstructions.selectedOperationStep.cloneAssociatedSpecInst == 'T');
     }
 
     concatenateAllSpecificInstructions() {
@@ -500,6 +501,15 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.workInstructions.opListGridData = data.data.woOperationStepsList;
+                    this.domain.current.gridResults[this.domain.current.recordIndex] = data.data.workOrder;
+                    let manufacturingPlanRequired = angular.copy(this.domain.workInstructions.selectedWo.manufacturingPlanRequired);
+                    this.domain.workInstructions.selectedWo = data.data.workOrder;
+                    this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
+                    this.convertDates(this.domain.workInstructions.selectedWo);
+
+                    if (data.data.workOrder && data.data.workOrder.planApprovalStatus) {
+                        this.setWorkOrderApprovalStatus(data.data.workOrder.planApprovalStatus);
+                    }
                 }
             });
     }
@@ -525,6 +535,27 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             newElem.hostLastImportDate = this.dateToFrmtDate(newElem.hostLastImportDate);
         }
         return newElem;
+    }
+
+    convertDates( elem ) {
+        if ( elem.adddate ) {
+            elem.adddate = new Date(elem.adddate);
+        }
+        if ( elem.jobdate ) {
+            elem.jobdate = new Date(elem.jobdate);
+        }
+        if ( elem.schCompleteDate ) {
+            elem.schCompleteDate = new Date(elem.schCompleteDate);
+        }
+        if ( elem.configEffDate ) {
+            elem.configEffDate = new Date(elem.configEffDate);
+        }
+        if ( elem.dateModifiedRouting ) {
+            elem.dateModifiedRouting = new Date(elem.dateModifiedRouting);
+        }
+        if ( elem.hostLastImportDate ) {
+            elem.hostLastImportDate = new Date(elem.hostLastImportDate);
+        }
     }
 }
 

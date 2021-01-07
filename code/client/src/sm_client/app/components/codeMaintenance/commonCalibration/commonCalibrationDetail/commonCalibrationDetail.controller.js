@@ -696,6 +696,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
     instAttachmentSaveEvent(attachmentGrp) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     updateDomainCritObjectOnTabChange() {

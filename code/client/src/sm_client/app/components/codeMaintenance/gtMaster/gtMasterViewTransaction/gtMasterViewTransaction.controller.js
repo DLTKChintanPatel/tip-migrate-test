@@ -24,7 +24,9 @@ class GtMasterViewTransactionController extends GTMasterController {
         $scope.$on('RECORD_CHANGED', () => {
             this.updateViewTransaction();
         });
-
+        $scope.$on( 'DELETE_DATA', function ( ) {
+            self.updateViewTransaction();
+        } );
         this.updateViewTransaction();
     }
 

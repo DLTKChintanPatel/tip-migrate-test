@@ -1,4 +1,4 @@
-// LINT_TAG 4F3252ADFD3CF2C8E5C602A734D0FCC0553969E93E7F70F3CE2EBDFED813B8BF
+// LINT_TAG D7A2DA0D4746342E98F072511402376DB63F35F4D358304B633D855E17379406
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -150,13 +150,10 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     }
 
     downloadFile(newWindow) {
-        let params = {
-            "supplier":     this.record.supplier,
-            "businessUnit": this.userData.businessUnit
-        };
+        let params = this.prepParamsForReport();
 
         this.dataService.getSupplierAddressForReport( params ).then( result =>{
-            if (result && result.data && result.data.supplierAddress) {
+            if (result && result.data && result.data.supplierAddressList) {
                 if (this.validateRequestData()) {
                     let form = this.constructDownloadForm();
                     form.submit();
@@ -272,11 +269,11 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         params.qualThreeMonth = isNaN(parseInt(this.record.qualThreeMonth)) ? this.record.qualThreeMonth : '=' + this.record.qualThreeMonth;
         params.delThreeMonth = isNaN(parseInt(this.record.delThreeMonth)) ? this.record.delThreeMonth : '=' + this.record.delThreeMonth;
         params.overallThreeMonth = isNaN(parseInt(this.record.overallThreeMonth)) ? this.record.overallThreeMonth : '=' + this.record.overallThreeMonth;
-        params.qualSixMonth = isNaN(parseInt(this.record.qualSixMonth)) ? this.record.qualSixMonth : '=' + this.record.record.qualSixMonth;
-        params.delSixMonth = isNaN(parseInt(this.record.delSixMonth)) ? this.record.delSixMonth : '=' + this.record.record.delSixMonth;
+        params.qualSixMonth = isNaN(parseInt(this.record.qualSixMonth)) ? this.record.qualSixMonth : '=' + this.record.qualSixMonth;
+        params.delSixMonth = isNaN(parseInt(this.record.delSixMonth)) ? this.record.delSixMonth : '=' + this.record.delSixMonth;
         params.overallSixMonth = isNaN(parseInt(this.record.overallSixMonth)) ? this.record.overallSixMonth : '=' + this.record.overallSixMonth;
-        params.qualTwelveMonth = isNaN(parseInt(this.record.qualTwelveMonth)) ? this.record.qualTwelveMonth : '=' + this.record.record.qualTwelveMonth;
-        params.delTwelveMonth = isNaN(parseInt(this.record.delTwelveMonth)) ? this.record.delTwelveMonth : '=' + this.record.record.delTwelveMonth;
+        params.qualTwelveMonth = isNaN(parseInt(this.record.qualTwelveMonth)) ? this.record.qualTwelveMonth : '=' + this.record.qualTwelveMonth;
+        params.delTwelveMonth = isNaN(parseInt(this.record.delTwelveMonth)) ? this.record.delTwelveMonth : '=' + this.record.delTwelveMonth;
         params.overallTwelveMonth = isNaN(parseInt(this.record.overallTwelveMonth)) ? this.record.overallTwelveMonth : '=' + this.record.overallTwelveMonth;
 
         return params;

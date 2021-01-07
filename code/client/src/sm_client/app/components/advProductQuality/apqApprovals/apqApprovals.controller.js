@@ -47,7 +47,7 @@ class ApqApprovalsController extends AdvProductQualityController {
         this.addApprovalGrp = false;
         this.apqApprovalsGridData = [];
         this.apqType = this.apqData ? this.apqData.apqType : null;
-        this.isStatusViewOnly = false;
+        this.isStatusViewOnly = !this.domain.userHasEditAccess ? !this.domain.userHasEditAccess : false;
         this.apqApprovalsGridConfig = this.getApprovalsGridConfig();
 
         if (this.apqRecord) {

@@ -1,4 +1,4 @@
-// LINT_TAG 49212A4F6A09A023F0224D2B139F66EC7B328E93D2DB5F2B23523AC7A74FD324
+// LINT_TAG DB61A152B93ED76DEDBF09FF36E95CEED7634CFE749BA06474636614BE778EF7
 'use strict';
 import $log from 'hlog';
 
@@ -268,6 +268,21 @@ class OperationCodeListService {
                     let cellvalue = (data.allowProcessPreReleaseTcm == 'T' || data.allowProcessPreReleaseTcm == true) ? true : false;
                     return cellvalue;
                 },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'cloneAssociatedSpecInst',
+                "caption":            lang.CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.cloneAssociatedSpecInst == 'T' || data.cloneAssociatedSpecInst == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.WITNESS_APPROVAL_GROUP
             }
         ];
         return columns;

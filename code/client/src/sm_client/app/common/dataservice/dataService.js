@@ -1,5 +1,5 @@
 
-// LINT_TAG 2A25A89AE044AB1C4BCB01748B41A97E10122278BBC1A45CB375566E7B9BD546
+// LINT_TAG AFFD50F2C3FE5CE6DF6EDC039C60AF534D9B34659839E94FE475D20C66A84B58
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4534,6 +4534,10 @@ class DataService {
         return this.doPut('tc/get', params);
     }
 
+    getTraceableDrillDownData(params) {
+        return this.doPut('tc/getTcDrillDownData', params);
+    }
+
     filterTraceableConfiguration(params) {
         return this.doPut('tc/filter', params);
     }
@@ -4948,6 +4952,10 @@ class DataService {
 
     getOpWitnessTransList(params) {
         return this.doPut('sf/getOpWitnessTransList', params);
+    }
+
+    getOpWitnessTransListWithLoginIdDetails(params) {
+        return this.doPut('sf/getOpWitnessTransListWithLoginIdDetails', params);
     }
 
     getTcManageIndentureList(params) {
@@ -9566,6 +9574,10 @@ class DataService {
 
     getSupplierAddressForReport(params) {
         return this.doPut('SupplierPerformance/getSupplierAddressForReport', params);
+    }
+
+    reverseOperationStatusFromStarted(params) {
+        return this.doPut('sf/reverseWorkOrderOperation', params);
     }
 
     static factory($q, $http, restService) {

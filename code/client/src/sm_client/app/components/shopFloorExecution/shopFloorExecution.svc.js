@@ -1,4 +1,4 @@
-// LINT_TAG 2DC45172B755D6FB997C38D8FC2A959BE71FED872344C17C684ED3183DFF5F81
+// LINT_TAG 995C1944DEE64CE814159287C3FFDD2846529DBF13983AF6E42E9D5D89AB4F45
 'use strict';
 import $log from 'hlog';
 
@@ -51,6 +51,10 @@ class ShopFloorExecutionService {
         return this.dataService.getOpWitnessTransList(params).then(result => result.data);
     }
 
+    getOpWitnessTransListWithLoginIdDetails(params) {
+        return this.dataService.getOpWitnessTransListWithLoginIdDetails(params).then(result => result.data);
+    }
+
     getOperationNotes(request) {
         return this.dataService.getOperationNotes(request).then(result => result.data);
     }
@@ -83,6 +87,10 @@ class ShopFloorExecutionService {
         return this.dataService.startWorkOrderOperation(request).then(result => result.data);
     }
 
+    reverseOperationStatusFromStarted(params) {
+        return this.dataService.reverseOperationStatusFromStarted(params).then(result => result.data);
+    }
+
     getLoginIdQueryResult(params) {
         return this.dataService.getLoginIdQueryResult(params).then(result => result.data);
     }
@@ -93,6 +101,42 @@ class ShopFloorExecutionService {
 
     getTraceableConfigList ( params ) {
         return this.dataService.getTraceableConfigList( params ).then( result => result.data );
+    }
+
+    getWitnessHistListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'whoWitnessed',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateWitnessed',
+                "caption":   lang.DATE_WITNESSED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'serialNum',
+                "caption":   lang.SERIAL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption":   lang.WITNESS_QUANTITY
+            },
+        ];
+        return columns;
     }
 
     getOpListGridColumns(lang) {
@@ -299,6 +343,11 @@ class ShopFloorExecutionService {
                 "dataField": 'reqSfeWitness',
                 "width":     140,
                 "caption":   lang.SFE_OP_WITNESS_REQUIRED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alternateGrp',
+                "caption":   lang.ALTERNATE_GROUP
             }
         ];
         return columns;
@@ -333,6 +382,13 @@ class ShopFloorExecutionService {
                 "visible":      true,
                 "caption":      lang.SUB_STEP_ORDER,
                 "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ulWorkOrder',
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "caption":      lang.UPPER_LEVEL_WORK_ORDER
             },
             {
                 "alignment":    'center',

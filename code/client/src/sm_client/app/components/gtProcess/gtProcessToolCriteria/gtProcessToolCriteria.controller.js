@@ -1,4 +1,4 @@
-// LINT_TAG D24ACE9569C3F0C4BEC5ACA6942D1FA80CB056E2804ACAA1C43E50D487719CEB
+// LINT_TAG 643054A4683411CED01F266E7407775E8637BE7449C4A95BA2D64EE09412D277
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -171,6 +171,10 @@ class GtProcessToolCriteriaController extends GtProcessController {
         }
         if (!this.screenViewOnly) {
             this.screenViewOnly = this.domain.viewOnlyUser;
+        }
+
+        if (this.resultRemarksAttachSettings) {
+            this.resultRemarksAttachSettings.isViewOnly = this.screenViewOnly;
         }
         $('#resultRemarks').attr('contenteditable', !this.screenViewOnly);
         this.gtToolCriteriaGridConfig = this.getGridConfig(this.vari[0]);

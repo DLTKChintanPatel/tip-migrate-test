@@ -8,12 +8,12 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 
-class RiFaiController extends ComponentController {
-    constructor(dataService, riFaiService, riFaiDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('rifai', dataService, $state, $q, $scope, riFaiDomain);
+class RiFaiReportController extends ComponentController {
+    constructor(dataService, riFaiReportService, riFaiReportDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('rifaireport', dataService, $state, $q, $scope, riFaiReportDomain);
 
         this.dataService = dataService;
-        this.riFaiService = riFaiService;
+        this.riFaiReportService = riFaiReportService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.$timeout = $timeout;
 
@@ -115,7 +115,7 @@ class RiFaiController extends ComponentController {
         this.findFormLoaded.supplier = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#supplierQuery').modal('show');
-            openSupplierFindForm(this, null, false, true);
+            openSupplierFindForm(this, null, false, false);
         }, 0);
     }
 
@@ -134,4 +134,4 @@ class RiFaiController extends ComponentController {
     }
 }
 
-export default RiFaiController;
+export default RiFaiReportController;

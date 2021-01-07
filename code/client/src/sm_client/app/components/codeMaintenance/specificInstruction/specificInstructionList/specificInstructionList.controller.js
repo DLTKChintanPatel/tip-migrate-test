@@ -1,4 +1,4 @@
-// LINT_TAG 4955F7175D14B7842C16A92EA6FC5295CB670807976CE7F9F09B75D49C1D0AE8
+// LINT_TAG 3AF3FF79DB9141A15ECBEFE91C66305A74C1396B8AD51415B670A318B85B4563
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -319,9 +319,8 @@ class SpecificInstructionListController extends SpecificInstructionController {
     filterSpecInstGrid(firstLoad) {
         if (this.domain.showCurrentOperationSelected && !this.objectIsEmpty(this.domain.selectedStep)) {
             this.specificInstructionGridData = this.domain.specificInstructionGridData.filter(record =>
-                (record.operationCode == this.domain.selectedStep.operationCode || record.operationCode == null)
-                && (record.stepOrder == this.domain.selectedStep.stepOrder || record.stepOrder == null)
-                && (record.stepOrderSub == this.domain.selectedStep.stepOrderSub || record.stepOrderSub == null));
+                (record.operationCode == this.domain.selectedStep.operationCode || record.operationCode == null) &&
+                (this.domain.selectedStep.commonOperation == 'T' ? (record.stepOrder == this.domain.selectedStep.stepOrder && record.stepOrderSub == this.domain.selectedStep.stepOrderSub) : true));
             this.domain.currentSelectedSpecificInstructionRecord = {};
             if (firstLoad) {
                 this.domain.firstLoad = true;
@@ -342,9 +341,39 @@ class SpecificInstructionListController extends SpecificInstructionController {
         } else {
             this.specificInstructionGridData = angular.copy(this.domain.specificInstructionGridData);
         }
+        if (this.isInMfgPlanSpecificInstruction() && this.domain.selectedStep && this.domain.selectedStep.operationCode &&
+            this.domain.selectedStep.commonOperation == 'T' && this.domain.selectedStep.cloneAssociatedSpecInst == 'F') {
+            this.getSpectInstForPlanZero();
+        }
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.specificInstructionGridData.slice(),
             "paginate": false
+        });
+    }
+
+    getSpectInstForPlanZero() {
+        if (this.isNullOrUndefined(this.specificInstructionGridData)) {
+            this.specificInstructionGridData = [];
+        }
+
+        let params = {
+            "operationCode": this.domain.selectedStep.operationCode,
+            "businessUnit":  this.userData.businessUnit,
+            "rStatus":       "A"
+        };
+
+        this.specificInstructionListService.getSpecificInstructionQueryResult(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.specificInstructionList && data.specificInstructionList.length > 0) {
+                    data.specificInstructionList.forEach(specInst => {
+                        if (specInst.planNumber === 0) {
+                            this.specificInstructionGridData.push(specInst);
+                        }
+                    });
+                }
+            }
         });
     }
 

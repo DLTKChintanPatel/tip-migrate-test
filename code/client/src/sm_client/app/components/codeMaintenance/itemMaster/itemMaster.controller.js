@@ -1,4 +1,4 @@
-// LINT_TAG 65325FF4568DDFC04CA3100B5C0498CAF9C9E323E3647C00B3E0B14196A4705E
+// LINT_TAG 188F58667A83074E1DAB89D1102AF9B319B367F0CE0179CA3339FC421A146A21
 
 'use strict';
 import $log from 'hlog';
@@ -37,7 +37,9 @@ class ItemMasterController extends ComponentController {
         this.disableItemControlFields = true;
         this.isDataModified = false;
         this.currentHoldRecord = {};
-        this.validateUnAuthorizedAccess("MDfrmItemMaster953", "NOT_AUTHORIZED");
+        if (!this.$state.current.name.includes('uiconfig')) {
+            this.validateUnAuthorizedAccess("MDfrmItemMaster953", "NOT_AUTHORIZED");
+        }
         this.domain.accessType = this.userData.menuAccessMap.MDfrmItemMaster953 ? this.userData.menuAccessMap.MDfrmItemMaster953.accessType : 'V';
 
         // set default manufacturingPlanRequired

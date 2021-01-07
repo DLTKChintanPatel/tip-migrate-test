@@ -90,8 +90,7 @@
                             <select class="form-control" ng-model="vm.domain.currentSelectedRecord.custDueDateValidate" 
                                 ng-change="vm.dataModified()"
                                 ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:block"
-                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_CUSTOMER_DUE_DATE, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:2')" >
-                            </select>
+                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_CUSTOMER_DUE_DATE, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:2')" ></select>
                         </div>
                     </div>
                 </div>
@@ -102,8 +101,7 @@
                             <select class="form-control" ng-model="vm.domain.currentSelectedRecord.dateSubmitToCustValidate" 
                                 ng-change="vm.dataModified()"
                                 ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:block"
-                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_DATE_SUBMITTED_TO_CUSTOMER, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:2')" >
-                            </select>
+                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_DATE_SUBMITTED_TO_CUSTOMER, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:2')" ></select>
                         </div>
                     </div>
                 </div>
@@ -112,7 +110,7 @@
                         <div class="pull-right">
                             <label>{{vm.vari[0].REQUIRE_APPROVAL_REJECTION_REASON}}</label>
                             <select class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.reqApprRejectReason" ng-change="vm.dataModified()"
-                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_APPROVAL_REJECTION_REASON, 'Requirement_Verification')" ></select>
                         </div>
                     </div>
                 </div>
@@ -121,7 +119,7 @@
                         <div class="pull-right">
                             <label>{{vm.vari[0].REQUIRE_APPROVAL_REJECTION_COMMENT}}</label>
                             <select class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.reqApprRejectComment" ng-change="vm.dataModified()"
-                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_APPROVAL_REJECTION_COMMENT, 'Requirement_Verification')" ></select>
                         </div>
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 1670A625D0E0B7CCFE82E0E02FA19DF28480A4A56BC8E556A202B1EFFD0B1588
+// LINT_TAG E27B42B6616321FF41809C9CB33DBA450B2683BFC515CF38A515DDBFD2482C98
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -235,11 +235,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 //$( "#instructionsMemo" ).html( this.critRecord.instText );
             }
             this.updateHeaderInfo( this.critRecord );
+            this.getRequiredToolsGridList(this.critRecord);
         } else {
             this.ipcommoncriteriadomain.deleteDisable = true;
             this.updateHeaderInfo();
         }
-        this.getRequiredToolsGridList(this.critRecord);
         this.manageScreenAccess();
         setTimeout( function () {
             self.dataLoading = false;
@@ -250,7 +250,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
         this.ipcommoncriteriadomain.saveDataDisable = this.ipcommoncriteriadomain.modifiedCritRecord || this.isDataModified ? false : true;
-        if ( this.ipcommoncriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( this.ipcommoncriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) || this.objectIsEmpty(this.ipcommoncriteriadomain.selectedListRow)) {
             this.isScreenReadOnly = true;
             this.ipcommoncriteriadomain.deleteDisable = true;
             if ( this.ipcommoncriteriadomain.accessType != "E" ) {

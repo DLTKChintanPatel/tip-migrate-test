@@ -1267,7 +1267,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     getDefaultContacts () {
-        if ( this.ncRecord ) {
+        if ( this.ncRecord && this.ncRecord.ncSupplier ) {
             let self = this;
             let params = {
                 "supplier":     this.ncRecord.ncSupplier,

@@ -1,4 +1,4 @@
-// LINT_TAG EE81D4A8921D600FEFFBB55635E5EBB9A1CD045694B524BA02EF5CA0C01555C0
+// LINT_TAG EF9279104590CF72E6330CDB0F8334843FFC7EFA67EE422FFE9ECBE99A9323F6
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -6,6 +6,7 @@ import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../../grid/grid.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class OperationCodeQueryController extends OperationCodeController {
     constructor(operationCodeQueryService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice, mdManufacturingPlanDomain, messageDialogBoxService ) {
@@ -75,6 +76,8 @@ class OperationCodeQueryController extends OperationCodeController {
         this.reqSfeWitness = "";
         this.planNumber = undefined;
         this.commonOperation = undefined;
+        this.cloneAssociatedSpecInst = undefined;
+        this.approvalGroup = "";
     }
 
     performQuery() {
@@ -103,7 +106,9 @@ class OperationCodeQueryController extends OperationCodeController {
             "reqSfeWitness":             this.reqSfeWitness,
             "planNumber":                this.planNumber,
             "commonOperation":           this.commonOperation === true ? 'T' : (this.commonOperation === false ? 'F' : this.commonOperation),
-            "allowProcessPreReleaseTcm": this.allowProcessPreReleaseTcm === true ? 'T' : (this.allowProcessPreReleaseTcm === false ? 'F' : this.allowProcessPreReleaseTcm)
+            "cloneAssociatedSpecInst":   this.cloneAssociatedSpecInst === true ? 'T' : (this.cloneAssociatedSpecInst === false ? 'F' : this.cloneAssociatedSpecInst),
+            "allowProcessPreReleaseTcm": this.allowProcessPreReleaseTcm === true ? 'T' : (this.allowProcessPreReleaseTcm === false ? 'F' : this.allowProcessPreReleaseTcm),
+            "approvalGroup":             this.approvalGroup
         };
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data =>{
             if (data.message) {
@@ -164,6 +169,14 @@ class OperationCodeQueryController extends OperationCodeController {
         if (selectRow && selectRow.length > 0) {
             this.operationCode = selectRow[0].operationCode;
         }
+    }
+
+    openApprovalGroupFindForm() {
+        openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
+    }
+
+    approvalGroupClickOk(data) {
+        this.approvalGroup = data.apprGrp;
     }
 }
 
