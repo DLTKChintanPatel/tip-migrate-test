@@ -1,4 +1,4 @@
-// LINT_TAG B72FA047F88C95093CA79641F21FCAB3DF5198EE70E34E4837AF5E6CFDAC3CB6
+// LINT_TAG F359753FB35569A6AD62A9CA7BE1999537AD292B0BE87ADD9199F11AAECF5251
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -2000,13 +2000,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     isDuplicateDataSegment(selectedElement) {
-        return this.customDataCaptureView.find(x => {
-            if (x.elementId === selectedElement.elementId) {
-                return true;
-            } else {
-                return false;
-            }
-        });
+        let elemIdStr = '<span id="' + selectedElement.elementId + '"';
+        return this.specificInstructionRecord.specificInstruction.includes(elemIdStr);
     }
 
     updateAssetValueInGrid(value) {
