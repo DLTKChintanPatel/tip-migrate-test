@@ -1,4 +1,4 @@
-// LINT_TAG 754F423A28F57BD415CBFF55E722E12CC22EDB537CF71A84A511D81BEF70CB8A
+// LINT_TAG 2B3614B6610C963A649117D80ED05395F69B39B1BD422A189E7082F8C4ED974E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -255,6 +255,7 @@ public class WorkOrderController {
                             = new WorkOrderUpdateNotificationDTO();
                     payload.setWorkOrderInfo(r);
                     payload.setAuthorInfo(userInfo);
+                    payload.setWorkOrderRevision(r.getWorkOrderRevision());
                     pushNotificationService.publish(businessUnit, payload);
                 }
                 
@@ -653,6 +654,7 @@ public class WorkOrderController {
                 payload.setFromChangeEvent(true);
                 payload.setAuthorInfo(userInfo);
                 payload.setBusinessUnit(req.getBusinessUnit());
+                payload.setWorkOrderRevision(req.getQryResult().getWorkOrderRevision());
                 pushNotificationService.publish(req.getBusinessUnit(), payload);
             }
         } catch (Exception e) {

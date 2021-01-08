@@ -1,4 +1,4 @@
-// LINT_TAG 28DFE303BAD80DE64AA1F8135242B091B9CF0CF5984724D2B295AF04CEA47550
+// LINT_TAG 4152D778FC845DAE323FF890141886A564BA5D3E98AB57F0F02E49DC10B07D9D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3386,6 +3386,11 @@ public class ManufacturingPlanService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         GWorkOrders workOrder = req.getWorkOrder();
+        //Sending workOrderRevision = -1 from Work Instruction screen so that
+        //Work order can be update by latest revision
+        if(workOrder.getWorkOrderRevision() < 0) {
+            workOrder.setWorkOrderRevision(workOrderDAO.getMaxWorkOrderRevision(workOrder.getWorkOrder(), workOrder.getBusinessUnit()));
+        }
 
         List<GWorkOrderOperationSteps> oldWoSteps = workOrderDAO.getGWorkOrderOperationStepsWithoutAlternateCheck(
                 workOrder.getWorkOrder(),

@@ -1,4 +1,4 @@
-// LINT_TAG 8999068FB688E218B1977508D367F72A32AD068A917CF9B596061291FD61C9CD
+// LINT_TAG BECDFB9E24C01BA2ED2BFE5684BB04A0E1FA1B07A4705F41B46C0FB2AA39C531
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -89,6 +89,20 @@ public class WorkOrderDAO extends BaseDAO {
     public List<GWorkOrdersAudit> getGWorkOrderAuditChangeList(String workOrder, String businessUnit, long changeEventNum) {
         Session session = sessionFactory.getCurrentSession();
         return getGWorkOrderAuditChangeList(session, workOrder, businessUnit, changeEventNum);
+    }
+
+    public long getMaxWorkOrderRevision(String workOrder, String businessUnit) {
+        StringBuilder sb = new StringBuilder(512);
+        sb.append("SELECT MAX(WORK_ORDER_REVISION) FROM G_WORK_ORDERS_AUDIT");
+        sb.append(" gwo WHERE gwo.WORK_ORDER = :workOrder");
+        sb.append(" AND gwo.BUSINESS_UNIT = :businessUnit");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        Number result = (Number) query.uniqueResult();
+        result = (result == null) ? 0L : result;
+        return result.longValue();
     }
 
     public List<GWorkOrdersAudit> getGWorkOrderAuditChangeList(Session session, String workOrder, String businessUnit, long changeEventNum) {
@@ -1105,7 +1119,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND A.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
         sb.append("          AND A.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT) MIN_STEP_SN, \n"); //56
         sb.append("          G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION, \n" );
-        sb.append("          G_WORK_ORDER_OPERATION_STEPS.ALTERNATE_GRP \n");
+        sb.append("          G_WORK_ORDER_OPERATION_STEPS.ALTERNATE_GRP, \n");
+        sb.append("          G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM \n");        //59
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append(" LEFT JOIN G_WORK_ORDERS WO ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = WO.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = WO.BUSINESS_UNIT ");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE \n");

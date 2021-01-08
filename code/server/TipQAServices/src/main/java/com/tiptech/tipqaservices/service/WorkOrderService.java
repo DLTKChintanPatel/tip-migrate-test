@@ -1,4 +1,4 @@
-// LINT_TAG 154EFE5AE21B34EFD53F32B98E38301AA86370BFA93A3958C193B4921004A53C
+// LINT_TAG 2FE125B87C7A7E537BBA213FD1DF10305C4206914D5ACECE75FE5DE4F5C532A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -564,6 +564,12 @@ public class WorkOrderService {
     public SaveWorkOrderResponseDTO saveOrUpdateWorkOrderData(SaveWorkOrderDataRequestDTO request) throws Exception {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
         GWorkOrders workOrderNew = request.getWorkOrderRecord();
+
+        //Sending workOrderRevision = -1 from Work Instruction screen so that
+        //Work order can be update by latest revision
+        if(workOrderNew.getWorkOrderRevision() < 0) {
+            workOrderNew.setWorkOrderRevision(workOrderDAO.getMaxWorkOrderRevision(workOrderNew.getWorkOrder(), workOrderNew.getBusinessUnit()));
+        }
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         if(request.isSpecificRoutingInit()) {
             GItemMaster gItemMaster = itemDAO.getItemMaster(workOrderNew.getPartNumber(), businessUnits);
