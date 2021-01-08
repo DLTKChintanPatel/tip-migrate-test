@@ -177,18 +177,19 @@ class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    229,
+                                            "columnValue":    119,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.loginid ]
                                         },
                                         {
                                             "columnValue":    132,
-                                            "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    133,
-                                            "operationValue": "35"
+                                            "columnValue":    132,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -264,18 +265,19 @@ class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    77,
+                                            "columnValue":    144,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    81,
-                                            "operationValue": "172",
-                                            "criteriaValue":  [ "WA" ]
+                                            "columnValue":    497,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    297,
-                                            "operationValue": "5"
+                                            "columnValue":    497,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -351,18 +353,19 @@ class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    958,
+                                            "columnValue":    652,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.loginid ]
                                         },
                                         {
                                             "columnValue":    440,
-                                            "operationValue": "264",
-                                            "criteriaValue":  [ "WA" ]
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    508,
-                                            "operationValue": "5"
+                                            "columnValue":    440,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -433,18 +436,14 @@ class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    422,
+                                            "columnValue":    393,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.loginid ]
                                         },
                                         {
                                             "columnValue":    424,
                                             "operationValue": "262",
-                                            "criteriaValue":  [ "WA" ]
-                                        },
-                                        {
-                                            "columnValue":    425,
-                                            "operationValue": "5"
+                                            "criteriaValue":  [ "WE", "WA", "WR"  ]
                                         }
                                     ]
                                 };
