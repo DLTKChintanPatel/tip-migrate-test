@@ -1,4 +1,4 @@
-// LINT_TAG D1306F68B7A128930AA948083AE8AA654F77EAE48EE77D631E05DA17D9D27579
+// LINT_TAG 426B7E75979298147950649328D1A132022F76289E58E4609A25FBC0C705678
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -378,9 +378,9 @@ class ShopFloorExecutionController extends ComponentController {
                 && this.domain.selectedWorkOrderData.businessUnit == data.businessUnit
                 && this.$state.current.name.includes("app.shopfloorexecution")) {
                 let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
-
-                if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit]) {
-                    this.domain.woNotificationSet[data.workOrder + data.businessUnit] = true;
+                let rev = this.isNull(data.workOrderRevision) ? "" : data.workOrderRevision;
+                if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev]) {
+                    this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] = true;
 
                     message = message.replace('%wo%', data.workOrder);
                     message = message.replace('%loginid%', data.loginId);
