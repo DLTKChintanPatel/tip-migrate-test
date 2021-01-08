@@ -31,7 +31,7 @@ class ShipmentsController extends PurchasingDetailController{
             self.vari = self.dataService.returnLanguage();
         });    
         $scope.$on('PO_RECORD_CHANGED', (event, arg) => {
-            this.timeout(() => {
+            $timeout(() => {
                 this.shipmentsList = this.shipmentsService.currentPOLine.shipments;
             }, 0);
         });                         
