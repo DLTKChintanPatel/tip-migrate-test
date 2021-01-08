@@ -1,4 +1,4 @@
-// LINT_TAG F359753FB35569A6AD62A9CA7BE1999537AD292B0BE87ADD9199F11AAECF5251
+// LINT_TAG 51CC664BDAC8F9D5349732696F8EEB5C2CE7F623B612A8F38C132856A3472E3D
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -660,7 +660,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     saveData () {
-        $('#summernote').summernote('insertText', '');
         if ( this.specificInstructionRecord && this.specificInstructionRecord.operationCode ) {
             if ( this.domain.isDataModified ) {
                 let elementSpecs = this.updateRecordsToElementsRelation();
