@@ -1,4 +1,4 @@
-// LINT_TAG C48302139F64C4DE24447A966CD08B338889D2C989933C13D4A79DA083D146D9
+// LINT_TAG C3CD66CAE70FDD00D9103C7CD515511904E07736872C954BBFD0CAD464A481BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +16,6 @@ import com.tiptech.tipqadatamodel.dao.GDashboardApprovalGroupUsersDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardAssignedUsersDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
-import com.tiptech.tipqadatamodel.dao.GDashboardDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -230,8 +229,10 @@ public class DashboardService {
     }
 
     public List<DashboardResponseDTO> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
+        List<GDashboardConfigWeb> queries = gDashboardConfigWebDAO.getQueries();
         return gDashboardChartDAO.getCharts(true)
                 .stream()
+                .filter(chart -> queries.stream().anyMatch(query -> (chart.getQueryId() != null && query.getItemId() == chart.getQueryId())))
                 .map(chart -> generateResponseDTO(chart)).collect(Collectors.toList());
     }
 
