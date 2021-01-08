@@ -35,12 +35,12 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                <input type="date" class="form-control" ng-model="vm.domain.query.dateRecFrom"
+                                <input type="date" class="form-control" max="9999-12-31" ng-model="vm.domain.query.dateRecFrom"
                                 ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Received', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:2')" >
                             </div>
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                <input type="date" class="form-control" ng-model="vm.domain.query.dateRecTo"
+                                <input type="date" class="form-control" max="9999-12-31" ng-model="vm.domain.query.dateRecTo"
                                 ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Received', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:3')" >
                             </div>
                         </div>
