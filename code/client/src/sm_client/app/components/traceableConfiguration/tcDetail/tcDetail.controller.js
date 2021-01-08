@@ -1,4 +1,4 @@
-// LINT_TAG E0EE042EFF0F7CD0A5730B531CE0BB5181495F5BC0A1BB361737F85A5E181BDD
+// LINT_TAG 82A94D82A586017608793767D75492D3B4D547EAE1B1159C43EE8F534C59EB65
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2800,6 +2800,9 @@ class TcDetailController extends TraceableConfigurationController {
             var lowerQaConfList = [];
             if ( self.domain.snSetup.enableLowerQaConfirm == "T" ) {
                 list.forEach( function ( element ) {
+                    if (element.alterOperation) {
+                        return;
+                    }
                     if ( element.llSupplyType == 'Bulk' ) {
                         return;
                     }
@@ -2830,6 +2833,9 @@ class TcDetailController extends TraceableConfigurationController {
             if ( self.domain.snSetup.activateRevDiffCheck == "T" ) {
                 let elementList = [];
                 list.forEach( function ( element ) {
+                    if (element.alterOperation) {
+                        return;
+                    }
                     if ( element.llSupplyType == 'Bulk' ) {
                         return;
                     }
@@ -2979,6 +2985,9 @@ class TcDetailController extends TraceableConfigurationController {
         return self.$q( function ( resolve, reject ) {
             var softwareList = [];
             self.tcLowerLevelList.forEach( function ( element ) {
+                if (element.alterOperation) {
+                    return;
+                }
                 if ( element.llSupplyType == 'Bulk' ) {
                     return;
                 }
