@@ -1,4 +1,4 @@
-// LINT_TAG 6A520442FD6A7C8A920E56D6AE93B0A2209E8D6299D6BC3C645DE515051B1745
+// LINT_TAG C97C177AEBB3FE172CE2EE729D56860FFDAF5C4C4E16C9D4312B2F5AC2C28209
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class WorkOrderUpdateNotificationDTO {
     private boolean forApprStatus;
     private Long changeEventNum;
     private boolean fromChangeEvent;
+    private Long workOrderRevision;
 
     public boolean isForApprStatus() {
         return forApprStatus;
@@ -109,6 +110,14 @@ public class WorkOrderUpdateNotificationDTO {
 
     public void setChangeEventNum(Long changeEventNum) {
         this.changeEventNum = changeEventNum;
+    }
+
+    public Long getWorkOrderRevision() {
+        return workOrderRevision;
+    }
+
+    public void setWorkOrderRevision(Long workOrderRevision) {
+        this.workOrderRevision = workOrderRevision;
     }
 
     public void setWorkOrderInfo(GWorkOrders workOrder) {
