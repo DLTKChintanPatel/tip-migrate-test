@@ -1,4 +1,4 @@
-// LINT_TAG 8999068FB688E218B1977508D367F72A32AD068A917CF9B596061291FD61C9CD
+// LINT_TAG 627A2F4AF33008EA7B38B26044D1F720D5FEC79A52C1199543266081730344CA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -89,6 +89,20 @@ public class WorkOrderDAO extends BaseDAO {
     public List<GWorkOrdersAudit> getGWorkOrderAuditChangeList(String workOrder, String businessUnit, long changeEventNum) {
         Session session = sessionFactory.getCurrentSession();
         return getGWorkOrderAuditChangeList(session, workOrder, businessUnit, changeEventNum);
+    }
+
+    public long getMaxWorkOrderRevision(String workOrder, String businessUnit) {
+        StringBuilder sb = new StringBuilder(512);
+        sb.append("SELECT MAX(WORK_ORDER_REVISION) FROM G_WORK_ORDERS_AUDIT");
+        sb.append(" gwo WHERE gwo.WORK_ORDER = :workOrder");
+        sb.append(" AND gwo.BUSINESS_UNIT = :businessUnit");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        Number result = (Number) query.uniqueResult();
+        result = (result == null) ? 0L : result;
+        return result.longValue();
     }
 
     public List<GWorkOrdersAudit> getGWorkOrderAuditChangeList(Session session, String workOrder, String businessUnit, long changeEventNum) {
