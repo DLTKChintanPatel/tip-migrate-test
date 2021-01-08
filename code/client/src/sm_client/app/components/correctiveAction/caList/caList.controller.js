@@ -142,11 +142,13 @@ class CaListController extends CorrectiveActionController {
         let datagrid = getGridInstance( this.caListGridContainer );
         datagrid.beginUpdate();
         let detailedColumns = this.caListService.getDetailedPartListGridColumns( vari[0] );
-        for (let column of this.caListGridConfig.columns) {
-            for (let detailedColumn of detailedColumns) {
-                if (column.dataField == detailedColumn.dataField) {
-                    datagrid.columnOption(column.dataField, 'visible', this.domain.showDetailed);
-                    break;
+        if (this.caListGridConfig && this.caListGridConfig.columns) {
+            for (let column of this.caListGridConfig.columns) {
+                for (let detailedColumn of detailedColumns) {
+                    if (column.dataField == detailedColumn.dataField) {
+                        datagrid.columnOption(column.dataField, 'visible', this.domain.showDetailed);
+                        break;
+                    }
                 }
             }
         }
