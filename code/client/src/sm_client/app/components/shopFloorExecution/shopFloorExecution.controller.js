@@ -1,4 +1,4 @@
-// LINT_TAG 171643B348F00268B5582DAFA9F66ECAD5C8CF86AC0EEDD7B37FE9FD6F70EDB4
+// LINT_TAG D1306F68B7A128930AA948083AE8AA654F77EAE48EE77D631E05DA17D9D27579
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1352,10 +1352,10 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.prevWo = selectedWorkOrderData.workOrder;
                     }
 
+                    this.populateStepsToColor(data.data.operationListModifiedNotApproved, data.data.workOrderOperationsList);
+
                     // edge case that user is refreshing screen waiting for wo to be approved if this is the case keep rows highlighted so they know what was changed
                     if (workOrderRefreshed && self.domain.operationListModifiedNotApproved && self.domain.operationListModifiedNotApproved.length > 0 && (!data.data.operationListModifiedNotApproved || data.data.operationListModifiedNotApproved.length == 0)) {
-                        //steps were approved since last refresh
-                        self.domain.stepsToColor = self.domain.operationListModifiedNotApproved.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
                         if (fromNotification) {
                             let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
                             dataGrid.refresh();
@@ -1384,9 +1384,6 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         self.domain.operationListModifiedNotApproved = data.data.operationListModifiedNotApproved;
                         if ((data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) || selectedWorkOrderData.planApprovalStatus != 'APPROVED') {
-                            if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
-                                self.domain.stepsToColor = data.data.operationListModifiedNotApproved.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
-                            }
                             if (fromNotification) {
                                 let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
                                 if (dataGrid) {
@@ -1430,6 +1427,24 @@ class ShopFloorExecutionController extends ComponentController {
             deferred.resolve();
         }
         return deferred.promise;
+    }
+
+    populateStepsToColor(operationListModifiedNotApproved, workOrderOperationsList) {
+        this.domain.stepsToColor = [];
+
+        if (operationListModifiedNotApproved && operationListModifiedNotApproved.length > 0) {
+            let mappedOpListModifiedNotApproved = operationListModifiedNotApproved.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
+            this.domain.stepsToColor.push(...mappedOpListModifiedNotApproved);
+        }
+
+        let operationListModifiedAndApproved = workOrderOperationsList.filter(row => {
+            return row.changeEventNum > 0;
+        });
+
+        if (operationListModifiedAndApproved && operationListModifiedAndApproved.length > 0) {
+            let mappedOpListModifiedAndApproved = operationListModifiedAndApproved.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub }));
+            this.domain.stepsToColor.push(...mappedOpListModifiedAndApproved);
+        }
     }
 
     openWarningModel() {
