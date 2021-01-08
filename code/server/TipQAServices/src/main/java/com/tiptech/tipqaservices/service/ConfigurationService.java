@@ -44,6 +44,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 @Service(value = "ConfigurationService")
 @Scope("singleton")
@@ -510,7 +511,8 @@ public class ConfigurationService {
             srQICCodes.setBusinessUnit(request.getBusinessUnit());
             srQICCodes.setrStatus("A");
             srQICCodes.setQicCode(request.getCode());
-            srQICCodes.setQicDesc(request.getDescription());
+            // TWJ- 3353 - If description null then copy code to desc.
+            srQICCodes.setQicDesc(!isNullorEmpty(request.getDescription()) ? request.getDescription() : request.getCode());
         } else {//check if quality Indicator is in use
             boolean isQIndicatorUsed = false;
             boolean wasBusinessQIndicatorCreated = false;
