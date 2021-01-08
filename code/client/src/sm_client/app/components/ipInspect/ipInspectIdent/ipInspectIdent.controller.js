@@ -1254,7 +1254,7 @@ class IpInspectIdentController extends IpInspectController {
 
             //
             if ( self.domain.IPAccess !== 'E' || !self.domain.inspectDetails.ipRec || self.domain.inspectDetails.ipRec.inspStatus === 'W' || (self.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T')
-                    || this.domain.ncHoldStatusWorkflow) {
+                    || self.domain.ncHoldStatusWorkflow || self.isFromIpUiConfig) {
                 self.setScreenViewOnly();
             }
         }

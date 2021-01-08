@@ -153,6 +153,9 @@ class IpInspectCreateUiController extends IpInspectController {
                     self.initUISortingOptions();
                     let combinedArrayOfAllSection = [ self.criticalView, self.adminDrawerView ];
                     self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+                    if (self.isFromIpUiConfig) {
+                        self.setScreenViewOnly();
+                    }
                     //self.enableDisableShowHideFields( self );
                     self.assignViewDataSources( self.criticalView, self.adminDrawerView );
                     // if (this.isFromIpUiConfig && this.userData.isWebAdmin) {
@@ -176,6 +179,11 @@ class IpInspectCreateUiController extends IpInspectController {
     assignViewDataSources ( criticalView, adminDrawerView ) {
         this.assignUILayoutDataSources( criticalView );
         this.assignUILayoutDataSources( adminDrawerView );
+    }
+
+    setScreenViewOnly () {
+        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
     defaultUiFields () {
