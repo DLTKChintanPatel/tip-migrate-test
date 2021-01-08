@@ -1,4 +1,4 @@
-// LINT_TAG AB5CA777BA03B4D895CDA84A5BA57990BFAEDD072FC20D2809EC738104017C4
+// LINT_TAG 80410D365A59606C7B59BD780CA6024349C0C8B62C6B05C9968C0CB6DE7D34F8
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -599,6 +599,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 //skip adding a template
                 "skipSpecificRouting":  true,
             };
+            params.workOrderRecord.workOrderRevision = -1;
             this.dataService.saveOrUpdateWorkOrderData(params)
                 .then(data => {
                     $log.info('operationList: ', data);
@@ -1450,6 +1451,7 @@ class WOOpStepRelController extends WorkInstructionController {
             "workOrder":        this.convertDatesForServer(this.domain.workInstructions.selectedWo),
             "routeStepsToCopy": routeSteps,
         };
+        params.workOrder.workOrderRevision = -1;
         this.dataService.copyRouteStepsToWorkOrder(params).then(result => result.data).then(data => {
             if (data.message) {
                 self.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

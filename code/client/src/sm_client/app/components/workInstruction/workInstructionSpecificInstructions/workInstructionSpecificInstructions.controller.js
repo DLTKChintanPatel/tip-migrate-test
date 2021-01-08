@@ -1,4 +1,4 @@
-// LINT_TAG D4D764E598D5811E1109BE16B066736E3DEC8D39D156648EF7A44955503F14A0
+// LINT_TAG E52BF6DDD2A9392705FA08993447EE66A868A6E263CACF758F1C6D7E076EA77B
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -495,6 +495,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             "woOperationStepsList": this.updatedOpSteps,
             "skipSpecificRouting":  true,
         };
+        params.workOrderRecord.workOrderRevision = -1;
         this.dataService.saveOrUpdateWorkOrderData(params)
             .then(data => {
                 if (data.data.message) {
