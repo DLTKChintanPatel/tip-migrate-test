@@ -845,7 +845,7 @@ class CorrectiveActionController extends ComponentController {
 
     canCreateCorrectiveAction () {
         return (  this.domain.getCaPwadmin() && this.domain.userHasEditAccess && !this.isEditingRecord() && ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' )
-            && (this.userData.menuAccessMap.CAtsDiscrepancy336 && this.userData.menuAccessMap.CAtsDiscrepancy336.accessType != 'N') && (this.userData.menuAccessMap.CAfrmCaProcess1 && this.userData.menuAccessMap.CAfrmCaProcess1.accessType == 'E'));
+            && (this.userData.menuAccessMap.CAtsDiscrepancy336 && this.userData.menuAccessMap.CAtsDiscrepancy336.accessType != 'N'));
     }
 
     //no CA delete functionality
