@@ -1,4 +1,4 @@
-// LINT_TAG F89940948BC215220C5A4AACD3D956A209A192BFBAD512489F57719CC10E1C95
+// LINT_TAG CA545D55FC1C004FBD3FC16995A7ECFA61D762EC0F0CC006661D8F52E10BF052
 'use strict';
 import $log from 'hlog';
 
@@ -347,7 +347,7 @@ class ipInspectInspectService {
         ];
     }
 
-    getIpInspectInspectionColumns(lang, ipType, ipRec, $scope, $compile) {
+    getIpInspectInspectionColumns(lang, ipType, ipRec, ipPwadmin, $scope, $compile) {
         return [
             {
                 "alignment":    "center",
@@ -426,7 +426,8 @@ class ipInspectInspectService {
                 "cssClass":           '',
                 "calculateCellValue": function (rdata) {
                     if ((ipType.defPassCritFaiComplete === 'T' && rdata.attribute == 'PASS') ||
-                        (ipType.prevFailCritFaiComplete === 'T' && (rdata.attribute == 'FAIL' || !rdata.attribute))) {
+                        (ipType.prevFailCritFaiComplete === 'T' && (rdata.attribute == 'FAIL' || !rdata.attribute))
+                        || ipPwadmin.allowCheckFaiRecComplete == 'F') {
                         this.allowEditing = false;
                         this.cssClass = 'readonly';
                         if (rdata.attribute == 'PASS') {

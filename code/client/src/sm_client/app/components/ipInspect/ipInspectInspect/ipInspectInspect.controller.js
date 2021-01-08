@@ -1,4 +1,4 @@
-// LINT_TAG 88804574F0FC1A73DF7EDEC747284EA3EE8DD62C89192DE85215DCA8539F60FC
+// LINT_TAG C321E997B6568C9197ECABF1F0EE2AC09074D9E37038A245ABC57EAE9EC3639F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -153,7 +153,9 @@ class IpInspectInspectController extends IpInspectController {
             "handle": 'img',
         } );
 
-        this.ipInspectInspectiongridCanEdit = this.canEditIP() && this.domain.inspectDetails && (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F');
+        this.restrictCriteriaOpForNotWaitingInsp = this.domain.inspectDetails.ipRec.inspStatus != 'W' && this.domain.inspectDetails.ipPwadmin.insertCriteria == 'F';
+
+        this.ipInspectInspectiongridCanEdit = this.canEditIP() && this.domain.inspectDetails && (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') && !this.restrictCriteriaOpForNotWaitingInsp;
         this.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
         // $('#resultRemarks').attr('contenteditable', this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'));
         this.ipFaiDetailGridData = [];
@@ -294,11 +296,11 @@ class IpInspectInspectController extends IpInspectController {
     getGridConfig ( lang ) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectService.getIpInspectInspectionColumns( lang, this.ipType, this.inspectionData.ipRec, this.$scope, this.$compile );
+        gridConfig.columns = this.ipInspectService.getIpInspectInspectionColumns( lang, this.ipType, this.inspectionData.ipRec, this.domain.inspectDetails.ipPwadmin, this.$scope, this.$compile);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
-            "mode": 'cell',
-            // "allowUpdating": this.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F',
+            "mode":          'cell',
+            "allowUpdating": this.ipInspectInspectiongridCanEdit,
         };
         gridConfig.paging = {
             "pageSize": 10
@@ -307,8 +309,8 @@ class IpInspectInspectController extends IpInspectController {
             "mode": 'none'
         };
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            "editing.allowUpdating": 'vm.gridcanedit'
+            "dataSource": 'vm.results',
+            // "editing.allowUpdating": 'vm.gridcanedit'
         };
         gridConfig.headerFilter = {
             "visible":     false,
