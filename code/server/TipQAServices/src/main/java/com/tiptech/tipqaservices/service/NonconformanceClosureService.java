@@ -305,9 +305,9 @@ public class NonconformanceClosureService {
                             nonconformToUpdate.getNcWhoResp(), nonconformToUpdate.getNcDeptResp(), nonconformToUpdate.getNcRev(),
                             null, loginId, nonconformToUpdate.getBusinessUnit());
 
-        if ("T".equals(ncTypeHistObj.getNotifyAuthorWhenCls())) {
-                    notificationTemplateService.writeEmailRecordForNc(nonconformRes, ncTypeHistObj.getNotiTempltAssigned(), null, false, nonconformRes.getOwner(), "", false, true, false);
-        }
+//        if ("T".equals(ncTypeHistObj.getNotifyAuthorWhenCls())) {
+//                    notificationTemplateServie.writeEmailRecordForNc(nonconformRes, ncTypeHistObj.getNotiTempltAssigned(), null, false, nonconformRes.getOwner(), "", false, true, false);
+//        }
         
         response.setSuccess("T");
         return response;
