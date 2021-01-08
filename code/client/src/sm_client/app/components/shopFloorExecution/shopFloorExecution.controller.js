@@ -1,4 +1,4 @@
-// LINT_TAG 1D66C7BF58417249A5CDE0272BC583B9D9596AC72F8CB3FE08FF7CF65523F470
+// LINT_TAG 171643B348F00268B5582DAFA9F66ECAD5C8CF86AC0EEDD7B37FE9FD6F70EDB4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15799,10 +15799,6 @@ class ShopFloorExecutionController extends ComponentController {
             }
         };
         return gridConfig;
-    }
-
-    hasWOEventChanged() {
-        return this.domain.selectedWorkOrderData.planApprovalStatus == 'NEW' || this.domain.selectedWorkOrderData.changeEventNum > 0;
     }
 
     reverseOperationStatusFromStarted() {
