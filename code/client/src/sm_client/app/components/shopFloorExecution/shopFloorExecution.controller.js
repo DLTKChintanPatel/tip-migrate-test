@@ -1,4 +1,4 @@
-// LINT_TAG 6CBE24A1CAD5D358D21566DB96213A61E4F4C188C6901EE9A7EAD0BE0C458F5F
+// LINT_TAG 1D66C7BF58417249A5CDE0272BC583B9D9596AC72F8CB3FE08FF7CF65523F470
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10951,10 +10951,18 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     openInventoryItemNumberPrompt () {
-        this.selectedInventoryItemNumber = null;
-        this.clearInventoryItemNumberdata();
-        this.setFocusToBarcodeInput("selectedInventoryItemNumber");
-        angular.element('#inventoryItemNumberPrompt').modal('show');
+        if (!this.isNullOrEmpty(this.currentLowerRecord.inventoryItemNumber)) {
+            this.selectedInventoryItemNumber = this.currentLowerRecord.inventoryItemNumber;
+            angular.element('#inventoryItemNumberPrompt').modal('show');
+            this.timeout(() => {
+                this.prepareTempInventoryItemDataOnBlur();
+            }, 100);
+        } else {
+            this.selectedInventoryItemNumber = null;
+            this.clearInventoryItemNumberdata();
+            this.setFocusToBarcodeInput("selectedInventoryItemNumber");
+            angular.element('#inventoryItemNumberPrompt').modal('show');
+        }
     }
 
     clearInventoryItemNumberdata() {
