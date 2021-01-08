@@ -1,4 +1,4 @@
-// LINT_TAG 9E6F9C8020305276208EDAA9EEA9E31DB2DE0E6372A1877E7D32D89FFA782078
+// LINT_TAG E50516AFB64CC941AAA1F93DE8EC91EC19AE4E69CDA366CD95BC0AF584C9C3BE
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2161,7 +2161,7 @@ public class TraceableConfigurationListService {
         return lowerLevelConfiguration;
     }
 
-    public TcCheckUlValidationResponseDTO checkUlValidation(TcCheckUlValidationRequestDTO req) {
+    public TcCheckUlValidationResponseDTO checkUlValidation(TcCheckUlValidationRequestDTO req) throws Exception{
         TcCheckUlValidationResponseDTO response = new TcCheckUlValidationResponseDTO();
         List<String> records = new ArrayList<>();
         Boolean lowerLevelCompleted = true;
@@ -2172,10 +2172,13 @@ public class TraceableConfigurationListService {
         }
         SnUpperLevel upperRec = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn());
         List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(upperRec.getBusinessUnit(), upperRec.getUlsn(), upperRec.getUlRev(), businessUnits, null);
-
+        setAlterOperationFlag(lowerList, upperRec.getWorkOrder(), upperRec.getBusinessUnit());
         //checking lower level upperlevel and if config is complete 
         for(LowerLevelResponseDTO lowerList1 : lowerList) {
             if("Bulk".equals(lowerList1.getLlSupplyType())) {
+                continue;
+            }
+            if(lowerList1.isAlterOperation()){
                 continue;
             }
             boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
