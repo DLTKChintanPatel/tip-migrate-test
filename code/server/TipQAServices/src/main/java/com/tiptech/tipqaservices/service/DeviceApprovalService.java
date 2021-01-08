@@ -1,4 +1,4 @@
-// LINT_TAG 73AB0F3401F88CDED816A30DC0B79A9DFC3A8F059CD9E465950062EE14960B8
+// LINT_TAG FB9680446F255D1B28388862B3125E30A24AD19CD5C74D6D0DEC3C8A5DB37D21
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
@@ -410,7 +410,7 @@ public class DeviceApprovalService {
             resultList.add(getLineMessage(snUpperLevel));
         }
         List<SnLowerLevel> snLowerLevelList = deviceApprovalDAO.getSnLowerLevel(snUpperLevel);
-        resultList.addAll(checkLowerLevelConfirmed(snLowerLevelList));
+        resultList.addAll(checkLowerLevelConfirmed(snLowerLevelList, snUpperLevel.getWorkOrder(), snUpperLevel.getBusinessUnit()));
 
         // Keep here, not in checkUlExceptions. We only want this check if it's
         //  really a UL, but we call checkUlExceptions with a mocked up UL from
@@ -425,8 +425,9 @@ public class DeviceApprovalService {
         }
         if(snLowerLevel != null) {
             logger.log(Level.DEBUG, "Checking Lower Level Exceptions");
-            boolean traceabilityCheck = traceableValidationCheck(snLowerLevel, snUpperLevel.getWorkOrder(), snUpperLevel.getBusinessUnit());
-            resultList.addAll(checkLlExceptions(snLowerLevel, traceabilityCheck));
+            if(traceableValidationCheck(snLowerLevel, snUpperLevel.getWorkOrder(), snUpperLevel.getBusinessUnit())) {
+                resultList.addAll(checkLlExceptions(snLowerLevel));
+            }
         }
         logger.log(Level.DEBUG, "Checking Upper Level Exceptions");
         resultList.addAll(checkUlExceptions(snUpperLevel, aRequest.getMasterBusinessUnit(), aRequest));
@@ -465,8 +466,9 @@ public class DeviceApprovalService {
                     resultList.add(getLineMessage(lowerUpperLevel));
                 }
                 logger.log(Level.DEBUG, "Processing Lower Level records - checking Lower Level Exceptions");
-                boolean traceabilityCheck = traceableValidationCheck(newSnLowerLevel, snUpperLevel.getWorkOrder(), snUpperLevel.getBusinessUnit());
-                resultList.addAll(checkLlExceptions(newSnLowerLevel, traceabilityCheck));
+                if(traceableValidationCheck(newSnLowerLevel, snUpperLevel.getWorkOrder(), snUpperLevel.getBusinessUnit())) {
+                    resultList.addAll(checkLlExceptions(newSnLowerLevel));
+                }
                 logger.log(Level.DEBUG, "Processing Lower Level records - checking Upper Level Exceptions");
                 resultList.addAll(checkUlExceptions(lowerUpperLevel, aRequest.getMasterBusinessUnit(), aRequest));
             } else {
@@ -481,7 +483,7 @@ public class DeviceApprovalService {
         return resultList;
     }
 
-    private List<String> checkLowerLevelConfirmed(List<SnLowerLevel> snLowerLevelList) throws SQLException {
+    private List<String> checkLowerLevelConfirmed(List<SnLowerLevel> snLowerLevelList, String workOrder, String businessUnit) throws SQLException {
 //        StringBuilder sbMsg = new StringBuilder(200);
         if(isNull(snLowerLevelList)) {
             throw new IllegalArgumentException(objToString(snLowerLevelList, List.class));
@@ -490,7 +492,11 @@ public class DeviceApprovalService {
         if(snSetup.getEnableLowerQaConfirm().equalsIgnoreCase("T")) {
             search:
             {
+
                 for(SnLowerLevel snLowerLevel : snLowerLevelList) {
+                    if(!traceableValidationCheck(snLowerLevel, workOrder, businessUnit)) {
+                        continue;
+                    }
                     if(isNull(snLowerLevel.getQaConfirmed())) {
                         throw new IllegalArgumentException(snLowerLevel.toString());
                     }
@@ -957,16 +963,14 @@ public class DeviceApprovalService {
         return resultList;
     }
 
-    private List<String> checkLlExceptions(SnLowerLevel snLowerLevel, boolean checkTraceabilityValidation) throws SQLException {
+    private List<String> checkLlExceptions(SnLowerLevel snLowerLevel) throws SQLException {
         if(isNull(snLowerLevel.getAllowRevDifference())) {
             throw new IllegalArgumentException(objToString(snLowerLevel, SnLowerLevel.class));
         }
 
         List<String> resultList = new ArrayList();
-        String trace = "";
-        if(checkTraceabilityValidation) {
-            trace = checkTraceability(snLowerLevel);
-        }
+        String trace = checkTraceability(snLowerLevel);
+
         if(!trace.isEmpty()) {
             resultList.add(trace);
         }
