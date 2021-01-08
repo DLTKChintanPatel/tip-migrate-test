@@ -1177,7 +1177,7 @@
                                 <label ng-disabled="!vm.witnessAuthenticated" ng-click="vm.openZoomMemoFindForm(vm.witnessCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span><span class="required">*</span>
                             <textarea class="form-control form-control-static" rows="3" ng-model="vm.witnessComments" ng-disabled="!vm.witnessAuthenticated"></textarea>
-                            <attachmentbar class="dropdown" settings="vm.witnessCommentAttachSettings" save-parent="vm.saveWitnessCommentAttachments(attachmentGrp)"></attachmentbar>
+                            <attachmentbar class="dropup" settings="vm.witnessCommentAttachSettings" save-parent="vm.saveWitnessCommentAttachments(attachmentGrp)"></attachmentbar>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -1216,7 +1216,7 @@
                                 <label ng-disabled="true" ng-click="vm.openZoomMemoFindForm(vm.witnessHistCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span><span class="required">*</span>
                             <textarea class="form-control form-control-static" rows="3" ng-model="vm.witnessHistComments" ng-disabled="true"></textarea>
-                            <attachmentbar class="dropdown" settings="vm.witnessHistCommentAttachSettings" ng-disabled="true"></attachmentbar>
+                            <attachmentbar class="dropup" settings="vm.witnessHistCommentAttachSettings" ng-disabled="true"></attachmentbar>
                         </div>
                     </div>
                 </div>
