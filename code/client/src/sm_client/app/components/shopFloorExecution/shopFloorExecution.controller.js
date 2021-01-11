@@ -1,4 +1,4 @@
-// LINT_TAG CE86E1BC325FAE25E692B86438B0ABA0D78090DA804EF634834678A8CCB18552
+// LINT_TAG FC7B37E989D777E66257E3C5D2181E0F71F403F528E5B85A5930B786173759CE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8093,7 +8093,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    clickApplyChanges() {
+    clickApplyChanges(fromTransactMaterial) {
         for (let row of this.tcLowerLevelList) {
             row.validateSerialNumber = row.traceBySerialNumber == 'T';
         }
@@ -8108,7 +8108,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.tcModifiedLowerLevelList.push(this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted));
                     }
                 }
-                this.updateRows();
+                this.updateRows(fromTransactMaterial);
                 this.traceabilityEdited = false;
                 this.recordTraceabilityIsApplyClicked = false;
                 this.domain.tcLowerLevelDataChanged = true;
@@ -8121,7 +8121,7 @@ class ShopFloorExecutionController extends ComponentController {
         // }
     }
 
-    updateRows() {
+    updateRows(fromTransactMaterial) {
         let rows = [];
         for (let row of this.tcModifiedLowerLevelList) {
             if (row.isConfigComplete !== 'T') {
@@ -8139,6 +8139,7 @@ class ShopFloorExecutionController extends ComponentController {
         let upperLevels = [];
         for (let row of rows) {
             let upperLevel = this.tcDetailService.findUpperLevel(upperLevels, this.userData.businessUnit, row.llUlsn, row.ulRev);
+            upperLevel.fromTransactMaterial = fromTransactMaterial;
             upperLevel.lowerConfigurationList.push(row);
         }
         let filteredUpperLevels = [];
@@ -10576,7 +10577,7 @@ class ShopFloorExecutionController extends ComponentController {
     getTotalIssuedQuantity (lowerRecord) {
         let qty = 0;
         for (let row of this.tcLowerLevelList) {
-            if (row.llUlsn == lowerRecord.llUlsn && row.llPartNumber == lowerRecord.llPartNumber) {
+            if (row.llUlsn == lowerRecord.llUlsn && row.llPartNumber == lowerRecord.llPartNumber && row.componentId == lowerRecord.componentId) {
                 qty = qty + (row.issuedQuantity ? row.issuedQuantity : 0);
             }
         }
@@ -10620,7 +10621,8 @@ class ShopFloorExecutionController extends ComponentController {
                 row.llPartNumber == lowerRecord.llPartNumber && // removed part revision filter since now part revision will also be set from transact material
                 row.llRefDesignator == lowerRecord.llRefDesignator &&
                 row.llQuantity == lowerRecord.llQuantity &&
-                row.businessUnit == lowerRecord.businessUnit;
+                row.businessUnit == lowerRecord.businessUnit &&
+                row.componentId == lowerRecord.componentId;
         });
     }
 
@@ -10821,6 +10823,7 @@ class ShopFloorExecutionController extends ComponentController {
             && x.workOrder == lowerRecord.workOrder
             && x.llUlsn == lowerRecord.llUlsn
             && x.snLowerLevelPk != lowerRecord.snLowerLevelPk
+            && row.componentId == lowerRecord.componentId
             && (x.lotCode == null || x.lotCode == '')
             && (x.llSerialNumber == null || x.llSerialNumber == ''));
 
@@ -10876,7 +10879,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (!forIssuedQuantity) {
                 this.updateTransaction(lowerRecord, false);
                 if (applyRowChanges) {
-                    this.clickApplyChanges();
+                    this.clickApplyChanges(true);
                 }
                 if (!this.suppressingMatAllocForInventory) {
                     this.createTransactOutBoundRecord(lowerRecord);
@@ -10968,7 +10971,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
                 this.updateTransaction(lowerRecord);
                 if (applyRowChanges) {
-                    this.clickApplyChanges();
+                    this.clickApplyChanges(true);
                 }
                 if (!this.suppressingMatAllocForInventory) {
                     this.createTransactOutBoundRecord(lowerRecord);
