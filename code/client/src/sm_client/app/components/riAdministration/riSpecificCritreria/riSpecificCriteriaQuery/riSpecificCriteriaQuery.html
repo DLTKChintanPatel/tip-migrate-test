@@ -72,12 +72,12 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED_FROM}}">{{vm.vari[0].DATE_REVISED_FROM }}</label>
-                <input type="date" ng-model="vm.domain.queryObject.dateRevisedFrom" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
+                <input type="date" max="9999-12-31" ng-model="vm.domain.queryObject.dateRevisedFrom" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
                 ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED_FROM, 'Date_Revised_or_Date_Reviewed', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:10')" />
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED_TO}}">{{vm.vari[0].DATE_REVISED_TO }}</label>
-                <input type="date" ng-model="vm.domain.queryObject.dateRevisedTo" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
+                <input type="date" max="9999-12-31" ng-model="vm.domain.queryObject.dateRevisedTo" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
                 ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED_TO, 'Date_Revised_or_Date_Reviewed', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:11')" />
             </div>
             <div class="equal-margin">
