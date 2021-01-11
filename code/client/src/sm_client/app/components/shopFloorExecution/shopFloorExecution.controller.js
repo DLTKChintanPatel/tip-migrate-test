@@ -4105,7 +4105,7 @@ class ShopFloorExecutionController extends ComponentController {
                                                 this.materialAllocationCureValidation(workOrderOperationStep, serialNumberList).then(() => {
                                                     if (this.failedMatAllocs != null && this.failedMatAllocs.length > 0) {
                                                         let warningMessage = this.getVariMessage("ONE_OR_MAT_ALLOC_HAS_NOT_BEEN_CURED");
-                                                        if (!this.objectIsEmpty(groupMangementInfo)) {
+                                                        if (groupMangementInfo && !this.objectIsEmpty(groupMangementInfo)) {
                                                             this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", warningMessage, false);
                                                         } else {
                                                             this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
