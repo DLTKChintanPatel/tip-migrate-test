@@ -469,7 +469,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-yellow-background apq-schedule-status';
                 break;
             case 'Red':
-                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-red-background apq-schedule-status';
+                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-red-background-dropdown apq-schedule-status';
                 break;
             default:
                 this.lookUpUIElementById['scheduleStatus'].cssClass = 'apq-schedule-status';

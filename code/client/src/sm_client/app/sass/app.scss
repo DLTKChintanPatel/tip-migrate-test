@@ -3873,6 +3873,13 @@ div[dx-chart] {
   color: $tipweb-normal-clr !important;
 }
 
+.tip-red-background-dropdown{
+  background-color: $tipweb-red-clr !important;
+  border-bottom: 1px solid $tipweb-red-clr !important;
+  border-top: 1px solid $tipweb-red-clr !important;
+  color: black !important;
+}
+
 .tip-green-background{
   background-color: $tipweb-green-clr !important;
   border-bottom: 1px solid $tipweb-green-clr !important;
