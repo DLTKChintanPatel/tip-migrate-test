@@ -1,4 +1,4 @@
-// LINT_TAG C87BF05F80FAC3F008F9A368EBCD851BE714DC077EA1B57E23B19BE9FC52B5AC
+// LINT_TAG 79F2A77347CEC227800E0602079D9238AEE8D2234B197402D437D00F9CCCE23B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2553,8 +2553,13 @@ public class AuditDAO extends BaseDAO{
                 " AM_RESULT.CRIT_GROUP_ORDER, AM_RESULT.CA_NUMBER \n" +
                 " FROM  AM_RECORD \n" +
                 " LEFT JOIN AM_RESULT ON  (AM_RECORD.AMSN=AM_RESULT.AMSN)  AND  (AM_RECORD.BUSINESS_UNIT=AM_RESULT.BUSINESS_UNIT) \n" +
-                " LEFT JOIN AM_PF_CODES ON  (AM_RESULT.PF_CODE=AM_PF_CODES.PF_CODE)  AND  (AM_RESULT.BUSINESS_UNIT=AM_PF_CODES.BUSINESS_UNIT) \n" +
-                " WHERE 1=1 \n" +
+                " LEFT JOIN AM_PF_CODES ON  (AM_RESULT.PF_CODE=AM_PF_CODES.PF_CODE)  AND  (AM_RESULT.BUSINESS_UNIT=AM_PF_CODES.BUSINESS_UNIT) \n" );
+
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+            sql.append(" LEFT JOIN AM_AUDIT_TO_PN ON AM_RECORD.AMSN = AM_AUDIT_TO_PN.AMSN AND AM_RECORD.BUSINESS_UNIT = AM_AUDIT_TO_PN.BUSINESS_UNIT \n");
+        }
+
+        sql.append(" WHERE 1=1 \n" +
                 " AND AM_RECORD.BUSINESS_UNIT in :businessUnitList \n" +
                 " AND AM_RECORD.AUDIT_TYPE in :auditType \n" );
         
@@ -2670,11 +2675,15 @@ public class AuditDAO extends BaseDAO{
         sql.append(" SELECT DISTINCT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE \n" +
                 " FROM  AM_RECORD \n" +
                 " LEFT JOIN AM_RESULT ON  (AM_RECORD.AMSN=AM_RESULT.AMSN)  AND  (AM_RECORD.BUSINESS_UNIT=AM_RESULT.BUSINESS_UNIT) \n" +
-                " LEFT JOIN AM_PF_CODES ON  (AM_RESULT.PF_CODE=AM_PF_CODES.PF_CODE)  AND  (AM_RESULT.BUSINESS_UNIT=AM_PF_CODES.BUSINESS_UNIT) \n" +
-                " WHERE 1=1 \n" +
+                " LEFT JOIN AM_PF_CODES ON  (AM_RESULT.PF_CODE=AM_PF_CODES.PF_CODE)  AND  (AM_RESULT.BUSINESS_UNIT=AM_PF_CODES.BUSINESS_UNIT) \n");
+
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+            sql.append(" LEFT JOIN AM_AUDIT_TO_PN ON AM_RECORD.AMSN = AM_AUDIT_TO_PN.AMSN AND AM_RECORD.BUSINESS_UNIT = AM_AUDIT_TO_PN.BUSINESS_UNIT \n");
+        }
+
+        sql.append(" WHERE 1=1 \n" +
                 " AND AM_RECORD.BUSINESS_UNIT in :businessUnitList \n" +
                 " AND AM_RECORD.AUDIT_TYPE in :auditType \n");
-                
         //add in query parameters     
         sql.append(setAmCompletionQuery(req));
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
@@ -2922,10 +2931,10 @@ public class AuditDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
            if(req.getPartNumber().contains("_") || req.getPartNumber().contains("%"))
            {
-               sql.append("and ca.CA_PN LIKE '" + req.getPartNumber() + "' \n");
+               sql.append("and AM_AUDIT_TO_PN.PART_NUMBER LIKE '" + req.getPartNumber() + "' \n");
            }
            else{
-               sql.append("and ca.CA_PN = '" + req.getPartNumber() + "' \n");
+               sql.append("and AM_AUDIT_TO_PN.PART_NUMBER = '" + req.getPartNumber() + "' \n");
            }
         }
         
