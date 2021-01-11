@@ -1,4 +1,4 @@
-// LINT_TAG C3CD66CAE70FDD00D9103C7CD515511904E07736872C954BBFD0CAD464A481BD
+// LINT_TAG 8CCB1B3F14B758E541512327FA36084743A662052DB1DB6C07974F4616058F2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,6 +82,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.NonUniqueResultException;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -1295,10 +1296,14 @@ public class DashboardService {
     @Transactional
     public TestQueryResponseDTO testFreeFormQuery(TestQueryRequestDTO request){
         TestQueryResponseDTO response = new TestQueryResponseDTO();
-        Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
         try {
+            tx = session.beginTransaction();
             NativeQuery query = session.createNativeQuery(request.getQuerySQL());
-            response.setQueryResult((int)query.uniqueResult());
+            int queryResult = (int)query.uniqueResult();
+            tx.commit();
+            response.setQueryResult(queryResult);
         }catch(NonUniqueResultException e){
             response.setMessage(PropertyUtil.getString("MULTIPLE_RESULTS_RETURNED"));
         }
@@ -1306,6 +1311,10 @@ public class DashboardService {
             response.setMessage(PropertyUtil.getString("NON_INTEGER_ERROR"));
         }catch(Exception e){
             response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s%", e.getMessage()));
+        } finally {
+            if ( tx != null ) {
+                tx.rollback();
+            }
         }
         return response;
     }
