@@ -1,4 +1,4 @@
-// LINT_TAG 1CDCFAE1CAA32AA8082E219210FAEEB04E35668D0A87EAF2A413B22966687F79
+// LINT_TAG 795D077A333675472D156A033112B2B07A09638A78783F509E4C305CF6294D4B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -125,22 +125,11 @@ class DataManagerController extends ComponentController {
                 (this.addDataSet.selectedColumns && this.addDataSet.selectedColumns.length) ? false : true;
 
             if (!isDisabled && (this.addDataSet.aggregateFunction != "count")) {
-                isDisabled =  (this.addDataSet.aggregateColumn == 0);
+                isDisabled =  !this.isAggregateColumnValid();
             }
 
             if (!isDisabled && this.addDataSet.updateFrequency === 'custom') {
-                isDisabled = !!this.addDataSet.customFrequencyType &&
-                    !!this.addDataSet.customFrequencyNumber ? false : true;
-                try {
-                    var n = parseInt(this.addDataSet.customFrequencyNumber);
-                    if (n > 0) {
-                        isDisabled = false;
-                    } else {
-                        isDisabled = true;
-                    }
-                } catch (e) {
-                    isDisabled = true;
-                }
+                isDisabled = !this.isCustomFrequencyTypeValid();
             }
         } else {
             isDisabled = !this.addDataSet.description
@@ -150,6 +139,37 @@ class DataManagerController extends ComponentController {
         }
 
         return isDisabled;
+    }
+
+    isAggregateColumnValid() {
+        let isValid = false;
+        if (this.addDataSet.aggregateColumn != 0) {
+            if (this.addDataSet.aggregateColumns.length > 0) {
+                let aggregateColumns = this.addDataSet.aggregateColumns.filter(row => row.id == this.addDataSet.aggregateColumn);
+                if (aggregateColumns.length > 0) {
+                    isValid = true;
+                }
+            } else {
+                isValid = true;
+            }
+        }
+        return isValid;
+    }
+
+    isCustomFrequencyTypeValid() {
+        let isNotValid = !!this.addDataSet.customFrequencyType &&
+                    !!this.addDataSet.customFrequencyNumber ? false : true;
+        try {
+            let n = parseInt(this.addDataSet.customFrequencyNumber);
+            if (n > 0) {
+                isNotValid = false;
+            } else {
+                isNotValid = true;
+            }
+        } catch (e) {
+            isNotValid = true;
+        }
+        return !isNotValid;
     }
 
     getDataManagerGridConfig(vari) {
@@ -1384,6 +1404,10 @@ class DataManagerController extends ComponentController {
     }
 
     testQuery() {
+        if (!this.isTestQueryParamsValid()) {
+            return;
+        }
+
         let querySQL = this.getFreeFormQuery();
         if (!querySQL.toUpperCase().startsWith("SELECT")) {
             let warningMessage = this.vari[0].QUERY_MISSING_STARTING_SELECT;
@@ -1405,6 +1429,25 @@ class DataManagerController extends ComponentController {
         });
     }
 
+    isTestQueryParamsValid() {
+        let isValid = false;
+        let warningMessage = "";
+        if (this.isDrillDown === "T" && this.isNullOrEmptyString(this.addDataSet.selectClause)) {
+            warningMessage = this.getVariMessage(this.vari[0].PROVIDE_SELECT_CLAUSE);
+        } else if (this.isDrillDown === "T" && this.isNullOrEmptyString(this.addDataSet.fromClause)) {
+            warningMessage = this.getVariMessage(this.vari[0].PROVIDE_FROM_CLAUSE);
+        } else if (this.isDrillDown === "F" && (this.isNullOrEmptyString(this.addDataSet.query) || this.addDataSet.query === "select count(*) from")) {
+            warningMessage = this.getVariMessage(this.vari[0].PROVIDE_VALID_QUERY);
+        } else {
+            isValid = true;
+        }
+
+        if (!isValid) {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        return isValid;
+    }
+
     getKeyByValue(object, value) {
         return Object.keys(object).find(key => object[key] === value);
     }
@@ -1421,6 +1464,10 @@ class DataManagerController extends ComponentController {
     }
 
     testDefinedQuery() {
+        if (!this.isTestDefinedQueryParamsValid()) {
+            return;
+        }
+
         var params = {
             "queryType":         this.addDataSet.dataSource,
             "aggregateFunction": this.addDataSet.aggregateFunction,
@@ -1442,6 +1489,31 @@ class DataManagerController extends ComponentController {
                 this.messageDialogBoxService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
+    }
+
+    isTestDefinedQueryParamsValid() {
+        let isValid = false;
+        let warningMessage = "";
+        if (!this.addDataSet.dataSource) {
+            warningMessage = this.getVariMessage(this.vari[0].SELECT_DATASOURCE);
+        } else if (!this.addDataSet.updateFrequency) {
+            warningMessage = this.getVariMessage(this.vari[0].SELECT_UPDATE_FREQUENCY);
+        } else if (this.addDataSet.updateFrequency === 'custom' && !this.isCustomFrequencyTypeValid()) {
+            warningMessage = this.getVariMessage(this.vari[0].INVALID_CUSTOM_FREQUENCY);
+        } else if (!(this.addDataSet.selectedColumns && this.addDataSet.selectedColumns.length > 0)) {
+            warningMessage = this.getVariMessage(this.vari[0].SELECT_DRILLDOWN_COLUMNS);
+        } else if (!this.addDataSet.aggregateFunction) {
+            warningMessage = this.getVariMessage(this.vari[0].SELECT_AGGREGATE_FUCTION);
+        } else if (this.addDataSet.aggregateFunction != "count" && !this.isAggregateColumnValid()) {
+            warningMessage = this.getVariMessage(this.vari[0].SELECT_AGGREGATE_COLUMN);
+        } else {
+            isValid = true;
+        }
+
+        if (!isValid) {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        return isValid;
     }
 
     openNotificationTemplateFindForm(isFromHigh) {
