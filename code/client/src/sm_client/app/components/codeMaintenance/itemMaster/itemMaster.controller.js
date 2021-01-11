@@ -178,6 +178,7 @@ class ItemMasterController extends ComponentController {
 
     deleteData (isActivate) {
         if ( this.domain.selectedListRow && this.domain.selectedListRow.gitemMasterPk > 0 ) {
+            this.domain.selectedListRow.dateModified = this.dateToFrmtDate(this.domain.selectedListRow.dateModified);
             let params = {
                 "gItemMaster":  this.domain.selectedListRow,
                 "businessUnit": this.domain.selectedListRow.businessUnit,
