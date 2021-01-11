@@ -1,4 +1,4 @@
-// LINT_TAG 51CC664BDAC8F9D5349732696F8EEB5C2CE7F623B612A8F38C132856A3472E3D
+// LINT_TAG 448AAF9FE39AB7E89CEA50D3C1259753542D695DB39A614D7F88C965951F76F4
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -704,6 +704,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.domain.isCopyHeaderDisable = true;
                         data.snSpecificInstruction.specificInstruction = angular.copy(this.specificInstructionRecord.specificInstruction);
                         this.specificInstructionRecord = data.snSpecificInstruction;
+                        if (this.currentInstOpPk) {
+                            this.specificInstructionRecord.goperationPk = this.currentInstOpPk;
+                        }
                         this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
                         this.updateSpecificInstructionGridData ();
                         this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionRecord;
@@ -1591,6 +1594,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if (dataSegments.length) {
                 this.getOperationCodes().then( data => {
                     this.operationCodeCollections = data;
+
+                    let selectedOperationRecord = this.operationCodeCollections.find(opRecord => opRecord.operationCode == this.specificInstructionRecord.operationCode);
+                    if (selectedOperationRecord) {
+                        this.currentInstOpPk = selectedOperationRecord.operationCodeCollectionPk;
+                        this.specificInstructionRecord.goperationPk = selectedOperationRecord.operationCodeCollectionPk;
+                        if (dataSegments.length > 1) {
+                            //TWJ-3121: Last time lapse row should have the current operation code
+                            dataSegments[dataSegments.length - 1].operationCodeCollectionPk = selectedOperationRecord.operationCodeCollectionPk;
+                        }
+                    }
+
                     if (this.objectIsEmpty(this.mdManufacturingPlanDomain)
                     || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
                         this.operationCodeCollections.push({
@@ -1599,17 +1613,18 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         });
                     }
 
-                    if (dataSegments.length > 1) {
-                        //TWJ-3121: Last time lapse row should have the current operation code
-                        let selectedOperationRecord = data.find(opRecord => opRecord.operationCode == this.specificInstructionRecord.operationCode);
-                        if (selectedOperationRecord) {
-                            dataSegments[dataSegments.length - 1].operationCodeCollectionPk = selectedOperationRecord.operationCodeCollectionPk;
-                        }
-                    }
-
                     timeLapseEvent.attributes = dataSegments;
+                    timeLapseEvent.id = timeLapseEvent.elementId;
 
                     if ( isNew ) {
+                        //clear custom data capture view if there is any junk data for same element id
+                        let existingSameTimeLapseElment = this.customDataCaptureView && this.customDataCaptureView.length > 0
+                            ? this.customDataCaptureView.find(elem => elem.id == timeLapseEvent.id) : null;
+                        if (existingSameTimeLapseElment) {
+                            let idx = this.customDataCaptureView.indexOf(existingSameTimeLapseElment);
+                            this.customDataCaptureView.splice(idx, 1, timeLapseEvent);
+                        }
+
                         this.prepareElementToDisplay( timeLapseEvent );
                         this.createHtml(timeLapseEvent);
                         this.isDataModified = true;
