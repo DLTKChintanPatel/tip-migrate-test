@@ -151,12 +151,12 @@ class ChTypeController extends ComponentController {
 
     removeFromGrid() {
         if (this.domain.chTypeGridData.length > 0) {
-            let index = this.domain.chTypeGridData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
+            let index = this.domain.chTypeGridData.findIndex(item => item.chType === this.domain.currentSelectedRecord.chType);
             if (index != -1) {
                 this.domain.chTypeGridData.splice(index, 1);
-                index = this.domain.chTypeGridOriginalData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
+                index = this.domain.chTypeGridOriginalData.findIndex(item => item.chType === this.domain.currentSelectedRecord.chType);
                 this.domain.chTypeGridOriginalData.splice(index, 1);
-                index = this.domain.chTypeGridResults.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
+                index = this.domain.chTypeGridResults.findIndex(item => item.chType === this.domain.currentSelectedRecord.chType);
                 this.domain.chTypeGridResults.splice(index, 1);
                 this.domain.createMapSource();
                 if (this.domain.chTypeGridResults.length > 0) {
