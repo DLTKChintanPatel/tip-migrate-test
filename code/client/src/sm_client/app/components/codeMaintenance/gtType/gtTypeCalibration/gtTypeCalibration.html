@@ -130,19 +130,19 @@
                             {{vm.vari[0].MANAGE_CALIBRATION_BASED_ON_ASSET_STATUS}}</legend>
                            <div class="row">
                                <div class="col-md-10">
-                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="N" ng-focus="vm.helpModalListener(vm.vari[0].MANAGE_CALIBRATION_BASED_ON_ASSET_STATUS, 'No_Restrictions')">
+                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="N" ng-focus="vm.helpModalListener(vm.vari[0].NO_RESTRICTIONS, Manage_Calibration_Based_On_Asset_Status', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:8')">
                                     <label>{{vm.vari[0].NO_RESTRICTION}}</label>
                                </div>
                            </div>
                            <div class="row margin-btn-rows">
                                 <div class="col-md-10">
-                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="I" ng-focus="vm.helpModalListener(vm.vari[0].MANAGE_CALIBRATION_BASED_ON_ASSET_STATUS, 'PREVENT_CALIBRATION_WHEN_ASSET_STATUS_DOES_NOT_EQUAL_IN')">
+                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="I" ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_CALIBRATION_WHEN_ASSET_STATUS_DOES_NOT_EQUAL_IN, 'Manage_Calibration_Based_On_Asset_Status', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:9')">
                                     <label>{{vm.vari[0].PREVENT_CALIBRATION_WHEN_ASSET_STATUS_DOES_NOT_EQUAL_IN}}</label>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-10">
-                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="P" ng-focus="vm.helpModalListener(vm.vari[0].MANAGE_CALIBRATION_BASED_ON_ASSET_STATUS, 'PREVENT_CALIBRATION_BASED_ON_ASSET_STATUS')">
+                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="P" ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_CALIBRATION_BASED_ON_ASSET_STATUS, 'Manage_Calibration_Based_On_Asset_Status', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:10')">
                                     <label>{{vm.vari[0].PREVENT_CALIBRATION_BASED_ON_ASSET_STATUS}}</label>
                                 </div>
                             </div>
@@ -202,22 +202,22 @@
                                     class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.gtType.chkOutIfCalFail" ng-disabled="vm.domain.screenIsViewOnly"
                                     ng-change="vm.domain.setRecordEdited()" 
-                                    ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_FAILED, 'Calibration_Failed')" /></div>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_FAILED, 'Calibration_Failed', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:11')" /></div>
                             <div class="col-md-12"><input type="checkbox" id="chkOutVIfCalFail"
                                     class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.gtType.chkOutVIfCalFail" ng-disabled="vm.domain.screenIsViewOnly"
                                     ng-change="vm.domain.setRecordEdited()" 
-                                    ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_FAILED, 'Calibration_Failed')" /></div>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_FAILED, 'Calibration_Failed', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:12')" /></div>
                             <div class="col-md-12"><input type="checkbox" id="transOutIfCalFail"
                                     class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.gtType.transOutIfCalFail" ng-disabled="vm.domain.screenIsViewOnly"
                                     ng-change="vm.domain.setRecordEdited()" 
-                                    ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_FAILED, 'Calibration_Failed')" /></div>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_FAILED, 'Calibration_Failed', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:13')" /></div>
                             <div class="col-md-12"><input type="checkbox" id="chkOutCustIfCalFail"
                                     class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.gtType.chkOutCustIfCalFail" ng-disabled="vm.domain.screenIsViewOnly"
                                     ng-change="vm.domain.setRecordEdited()" 
-                                    ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_FAILED, 'Calibration_Failed')" /></div>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_FAILED, 'Calibration_Failed', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:14')" /></div>
                         </center>
                     </div>
 
@@ -228,25 +228,25 @@
                         <div class="col-md-12">
                             <select class="form-control" ng-model="vm.domain.gtType.calDueBfCkOut" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions"
-                                ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:8')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:15')" >
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                         <div class="col-md-12">
                             <select class="form-control" ng-model="vm.domain.gtType.chkOutVCaldue" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions"
-                                ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:9')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:16')" >
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                         <div class="col-md-12">
                             <select class="form-control" ng-model="vm.domain.gtType.transOutCaldue" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions"
-                                ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:10')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:17')" >
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                         <div class="col-md-12">
                             <select class="form-control" ng-model="vm.domain.gtType.chkOutCustomerCalDue" ng-change="vm.domain.setRecordEdited()"
                                 ng-disabled="vm.domain.screenIsViewOnly" ng-options="item.id as item.name for item in vm.nmpOptions"
-                                ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:11')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_IS_DUE, 'Allow_Check_Out_Calibration_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:18')" >
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                     </div>
@@ -257,23 +257,23 @@
                             <br></div>
                         <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.pmDueBfCkOut" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions"
-                                ng-focus="vm.helpModalListener(vm.vari[0].PM_IS_DUE, 'PM_is_Due')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].PM_IS_DUE, 'PM_is_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:19')" >
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                         <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.chkOutVPmdue" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions"
-                                ng-focus="vm.helpModalListener(vm.vari[0].PM_IS_DUE, 'PM_is_Due')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].PM_IS_DUE, 'PM_is_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:20')" >
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                         <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.transOutPmdue" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions"
-                                ng-focus="vm.helpModalListener(vm.vari[0].PM_IS_DUE, 'PM_is_Due')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].PM_IS_DUE, 'PM_is_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:21')" >
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                         <div class="col-md-12"><select class="form-control"
                                 ng-model="vm.domain.gtType.chkOutCustomerPmDue" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-options="item.id as item.name for item in vm.nmpOptions"
-                                ng-focus="vm.helpModalListener(vm.vari[0].PM_IS_DUE, 'PM_is_Due')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].PM_IS_DUE, 'PM_is_Due', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:22')" >
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                     </div>
@@ -284,7 +284,7 @@
                         <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.domain.screenIsViewOnly"
                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.calDueOnRecalcStatus"
                             ng-change="vm.domain.setRecordEdited()"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED, 'Display_Advisory_Message_Calib_DD', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:12')"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED, 'Display_Advisory_Message_Calib_DD', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:23')"/>
                         {{vm.vari[0].DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED}}</label>
 
                 </div>
@@ -308,7 +308,7 @@
                         <div class="col-md-5">
                             <select class="form-control" ng-model="vm.domain.gtType.reqResultText" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions"
-                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD, 'Requirement_Verification', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:13')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD, 'Requirement_Verification', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:24')" >
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                     </div>
@@ -320,7 +320,7 @@
                         <div class="col-md-5">
                             <select class="form-control" ng-model="vm.domain.gtType.reqPassFail" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions"
-                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED, 'Requirement_Verification', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:14')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED, 'Requirement_Verification', '5d2e00ab3592684da74c1138e4bd467535dbe56a26a58646158d2cbf96d546c7:25')" >
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                     </div>

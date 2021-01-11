@@ -19,8 +19,7 @@
                     <!-- <textarea ng-change="vm.updateInstructionRemarks()" id="instructionsMemo" ng-readonly="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea> -->
                     <div id="inspRemMemoContainer" dx-html-editor="vm.getEditorConfigForInspRem()"
                     ng-focus="vm.helpModalListener(vm.vari[0].INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:0')" ></div>
-                    <attachmentbar  settings="vm.inspectorRemarksAttachSettings" save-parent="vm.saveinspectorRemarksAttachments(attachmentGrp)"
-                    ng-focus="vm.helpModalListener(vm.vari[0].INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:1')" ></attachmentbar>
+                    <attachmentbar  settings="vm.inspectorRemarksAttachSettings" save-parent="vm.saveinspectorRemarksAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
         </div>
@@ -154,9 +153,8 @@
                     <div class="col-xs-12" id="resultInstructionsContainer">
                         <!-- <textarea ng-change="vm.updateInstructionRemarks()" id="instructionsMemo" ng-readonly="!vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea> -->
                         <div id="inspRemMemoNonTraceContainer" dx-html-editor="vm.getEditorConfigForInspRem()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:2')" ></div>
-                        <attachmentbar  settings="vm.inspectorRemarksAttachSettings" save-parent="vm.saveinspectorRemarksAttachments(attachmentGrp)"
-                        ng-focus="vm.helpModalListener(vm.vari[0].INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:3')" ></attachmentbar>
+                        ng-focus="vm.helpModalListener(vm.vari[0].INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:1')" ></div>
+                        <attachmentbar  settings="vm.inspectorRemarksAttachSettings" save-parent="vm.saveinspectorRemarksAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
             </div>
