@@ -1,4 +1,4 @@
-// LINT_TAG 6D1002C92E86181261037F68FB01A57BE745BC9D6BF55D43F374DF18044EC769
+// LINT_TAG AAA7FB5A0762713C85FF21B8231028EEEB8AAAF3F552C2C963837A3ADEA438D3
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -50,7 +50,8 @@ let caIdentification = angular.module('caIdentification', [
                     "caReturnState":          null,
                     "isCreateFromOtherMod":   false,
                     "caDataInfo":             null,
-                    "fromModule":             null
+                    "fromModule":             null,
+                    "caReturnStateCasn":      null
                 },
             });
     })
