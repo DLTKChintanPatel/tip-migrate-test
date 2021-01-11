@@ -1,4 +1,4 @@
-// LINT_TAG D7A2DA0D4746342E98F072511402376DB63F35F4D358304B633D855E17379406
+// LINT_TAG A3198A692C9692CE8E7BD4F6845A08D10C6E37EF05EB507BAB92C17209C8A77D
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -482,6 +482,16 @@ class LetterDistributionFormViewController extends LetterDistributionController 
                 break;
         }
         return doLogout;
+    }
+
+    onAutomateDistributionChange() {
+        this.recordIsEdited();
+        if (this.record.automateDistribution == 'T') {
+            this.record.year = '';
+            this.record.month = '';
+            this.record.supplier = '';
+            this.record.siteCode = '';
+        }
     }
 }
 
