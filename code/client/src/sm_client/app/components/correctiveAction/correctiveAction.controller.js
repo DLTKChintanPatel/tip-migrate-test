@@ -1,4 +1,4 @@
-// LINT_TAG D9C8F2C7C28177D82C2DD0D8F0B4C03E401CF40333FA0B72AD056F244D901DF9
+// LINT_TAG F5169CEF4E8B087189635A9F519D461D4A81A2C8D2CC5FC20AD374012279003B
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1374,7 +1374,12 @@ class CorrectiveActionController extends ComponentController {
         let destination = this.domain.getCaReturnState();
         if (destination) {
             this.dataService.setCaReturning(true);
-            this.$state.go(destination);
+            if (destination == "app.correctiveaction.caidentification") {
+                this.$state.go(destination, { "casn": this.domain.caReturnStateCasn }, { "reload": destination });
+            } else {
+                this.$state.go(destination);
+            }
+            this.domain.setCaReturnState(null);
         }
     }
 

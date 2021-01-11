@@ -1,4 +1,4 @@
-// LINT_TAG BFF8B2BC3998746FACC7C7A6DECB3C276AA350DE43AAE6F8BF384F7925125DEF
+// LINT_TAG 277C5F5BD1A05D1FB608103911AF3EDEAA350DA3D805EB78D4408C0752ED45DE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -54,6 +54,9 @@ class CaIdentificationController extends CorrectiveActionController {
             }
         } else {
             this.casn = $stateParams.casn;
+            if ($stateParams && $stateParams.caReturnStateCasn) {
+                this.domain.caReturnStateCasn = $stateParams.caReturnStateCasn;
+            }
         }
         this.domain.sName = $state.current.name;
 
@@ -3850,7 +3853,7 @@ class CaIdentificationController extends CorrectiveActionController {
            row.modLinkFrom) {
             if (row.modLinkFrom == 'CA') {
                 let casn = row.modLinkSn;
-                this.$state.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.$state.current.name }, { "reload": 'app.correctiveaction.caidentification' });
+                this.$state.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.$state.current.name, "caReturnStateCasn": this.caRecord.casn }, { "reload": 'app.correctiveaction.caidentification' });
             } else if (row.modLinkFrom == 'NC') {
                 let ncsn = row.modLinkSn;
                 this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name });

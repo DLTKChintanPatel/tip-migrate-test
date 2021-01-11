@@ -17,15 +17,35 @@ class RISerialNumberController extends ReceivingInspectionController {
         let self = this;
         this.serialNumberParams = {};
         this.currentSelectedSNRecord = {};
+        this.itemMaster = {};
         this.RISerialGridContainer = this.enums.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER;
         childScope = this;
         this.loadSerialGrid();
+        this.loadItemMaster();
     }
 
     loadSerialGrid() {
         this.serialGridConfig = this.getSerialGridConfig();
         this.RISerialData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : angular.copy(this.domain.modifiedRiIdentRec.transactList);
         this.clearSerialFields();
+    }
+
+    loadItemMaster () {
+        let params = {
+            "partNumber":   this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.partNumber : this.domain.currentSelectedRI.partNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        var self = this;
+        return this.dataService.getItemMaster( params ).then( data => {
+            if ( data.message ) {
+                self.warningMessage = this.getVariMessage( data.message );
+                angular.element( '#warningMessRiSerial' ).modal( 'show' );
+            } else {
+                if ( data.data.itemMaster ) {
+                    this.itemMaster = data.data.itemMaster;
+                }
+            }
+        } );
     }
 
     clearSerialFields() {
@@ -114,6 +134,31 @@ class RISerialNumberController extends ReceivingInspectionController {
 
     generateSerialNums() {
         // TODO:
+
+        if ( this.userData.businessUnitObj.activateSnSpecialChars == "T" && !( this.itemMaster.allowSnSpecialChars == 'T' ) ) {
+            // check against forbidden characters
+            let regExp = this.regexFromCommaList( this.userData.businessUnitObj.specialCharacters );
+            if ( regExp.test( this.serialNumberParams.serialPattern ) ) {
+                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
+                angular.element( '#warningMessRiSerial' ).modal( 'show' );
+                return;
+            }
+            if ( regExp.test( this.serialNumberParams.startSerialNum ) ) {
+                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
+                angular.element( '#warningMessRiSerial' ).modal( 'show' );
+                return;
+            }
+            if ( regExp.test( this.serialNumberParams.endSerialNum ) ) {
+                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
+                angular.element( '#warningMessRiSerial' ).modal( 'show' );
+                return;
+            }
+        }
+
+
         let params = {
             "serialPattern":  this.serialNumberParams.serialPattern,
             "startingSerial": this.serialNumberParams.startSerialNum,
