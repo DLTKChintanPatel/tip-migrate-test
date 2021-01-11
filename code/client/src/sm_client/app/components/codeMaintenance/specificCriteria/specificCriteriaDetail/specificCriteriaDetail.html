@@ -128,7 +128,7 @@
             <div style="margin-top:14px">
                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()"  ng-model="vm.prvntIfPriorCritIncmp" ></div> {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label> -->
                 <label>
-                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.configurationReportable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].CONFIGURATION_REPORTABLE, 'Configuration_Reportable')" />
+                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.configurationReportable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].CONFIGURATION_REPORTABLE, 'Configuration_Reportable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:12')" />
                     {{vm.vari[0].CONFIGURATION_REPORTABLE}}
                 </label>
             </div>
@@ -144,7 +144,7 @@
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.firstarticle" ></div> {{vm.vari[0].FIRST_ARTICLE}}</label> -->
                             <label>
                                 <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.firstarticle" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].FIRST_ARTICLE, 'First_Article', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:12')" >
+                                ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].FIRST_ARTICLE, 'First_Article', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:13')" >
                                 {{vm.vari[0].FIRST_ARTICLE}}</label>
                         </div>
                     </div>
@@ -153,7 +153,7 @@
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.lotByLot" ></div> {{vm.vari[0].STANDARD_LOT}}</label> -->
                             <label>
                                 <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.lotByLot" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].STANDARD_LOT, 'Standard_Lot', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:13')" >
+                                ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].STANDARD_LOT, 'Standard_Lot', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:14')" >
                                 {{vm.vari[0].STANDARD_LOT}}
                             </label>
                         </div>
@@ -165,7 +165,7 @@
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.rework" ></div> {{vm.vari[0].REWORK}}</label> -->
                             <label>
                                 <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.rework" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].REWORK, 'Rework', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:14')" >
+                                ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].REWORK, 'Rework', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:15')" >
                                 {{vm.vari[0].REWORK}}
                             </label>
                         </div>
@@ -175,7 +175,7 @@
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.engineering" ></div> {{vm.vari[0].ENGINEERING}}</label> -->
                             <label>
                                 <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.engineering" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ENGINEERING, 'Engineering', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:15')" >
+                                ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ENGINEERING, 'Engineering', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:16')" >
                                 {{vm.vari[0].ENGINEERING}}
                             </label>
                         </div>
@@ -189,13 +189,13 @@
                     <label>{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label>
                     <span ng-show="vm.isRequired" class="required">*</span>
                     <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)"
-                    ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].DM_TEMPLATE_TOOLBAR, 'DM_Template_Toolbar', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:16')"></attachmentbar>
+                    ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].DM_TEMPLATE_TOOLBAR, 'DM_Template_Toolbar', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:17')"></attachmentbar>
                 </div>
                 <div class="col-sm-6" style="height:58px;">
                     <label>{{ vm.vari[0].VISIBLE_ATTACHMENT }}</label>
                     <span ng-show="vm.isRequired" class="required">*</span>
                     <attachmentbar id="visibleAttachment" class="dropdown" settings="vm.visibleAttachmentSettings" save-parent="vm.visibleAttachmentSaveEvent(attachmentGrp)"
-                    ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].VISIBLE_ATTACHMENT, 'Visible_Attachment', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:17')" ></attachmentbar>
+                    ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].VISIBLE_ATTACHMENT, 'Visible_Attachment', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:18')" ></attachmentbar>
                 </div>
             </div>
         </div>
@@ -212,7 +212,7 @@
                             <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                                 <select ng-change="vm.methodChanged()" ng-model="vm.critRecord.planCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
                                 ng-options="temp.value as temp.label for temp in vm.methodElementArrayList" ng-disabled="vm.isScreenReadOnly"
-                                ng-focus="vm.helpModalListener(vm.vari[0].METHOD, 'Sample_Method', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:18')">
+                                ng-focus="vm.helpModalListener(vm.vari[0].METHOD, 'Sample_Method', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:19')">
                             </select>
                             </div>
                         </div>
@@ -230,7 +230,7 @@
                         <label ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
                         <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validate-number ng-model="vm.critRecord.percentQty"
                         ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
-                        ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:19')"/>                
+                        ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:20')"/>                
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -238,7 +238,7 @@
                         <label ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL }}</label>
                         <select class="form-control" ng-model="vm.critRecord.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable"
                         ng-options="temp.aql as temp.aql for temp in vm.aqlArrayList | orderBy: 'order'"
-                        ng-focus="vm.helpModalListener(vm.vari[0].AQL, 'AQL', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:20')" ></select>
+                        ng-focus="vm.helpModalListener(vm.vari[0].AQL, 'AQL', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:21')" ></select>
                         <!-- <option ng-repeat="select in vm.aqlArrayList" >{{select}}</option> -->
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
@@ -249,7 +249,7 @@
                                 <select ng-change="vm.inspectLevelChanged()" ng-model="vm.critRecord.inspectionLevel" class="form-control"
                                 ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.levelElementArrayList"
                                 ng-disabled="vm.isScreenReadOnly || vm.inspectionLevelDisable"
-                                ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_LEVEL, 'Inspection_Level', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:21')" ></select>
+                                ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_LEVEL, 'Inspection_Level', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:22')" ></select>
                             </div>
                         </div>
                         <!-- <div class="row no-gutters">
@@ -267,12 +267,12 @@
         </div>
         <div class="col-md-6">
             <div class="tipitem margin-betn-divs">
-                <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].SPECIFICATION, 'Specification', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:22')" >{{vm.vari[0].SPECIFICATION}}</label>
+                <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].SPECIFICATION, 'Specification', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:23')" >{{vm.vari[0].SPECIFICATION}}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label ng-attr-title="{{vm.vari[0].ATTRIBUTE }}" class="fixed-length">
                             <input type="radio"  ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly  || vm.isToleranceControlCustom"
-                            ng-model="vm.critRecord.measurementType" value="A" ng-focus="vm.helpModalListener(vm.vari[0].ATTRIBUTE, 'Attribute_Variable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:23')" >
+                            ng-model="vm.critRecord.measurementType" value="A" ng-focus="vm.helpModalListener(vm.vari[0].ATTRIBUTE, 'Attribute_Variable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:24')" >
                             {{vm.vari[0].ATTRIBUTE}}
                         </label>              
                     </div>
@@ -282,7 +282,7 @@
                             <label>
                                 <input type="checkbox" ng-model="vm.critRecord.measurementReq"
                                 ng-disabled="vm.isScreenReadOnly || vm.measurementReqDisable  || vm.isToleranceControlCustom" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-change="vm.changeMeasurementReq()" ng-focus="vm.helpModalListener(vm.vari[0].MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:24')">
+                                ng-change="vm.changeMeasurementReq()" ng-focus="vm.helpModalListener(vm.vari[0].MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:25')">
                                 {{vm.vari[0].MEASUREMENT_REQUIRED_FIELD}}
                             </label>
                         </div>                 
@@ -292,7 +292,7 @@
                     <div class="col-sm-6" >
                         <label ng-attr-title="{{vm.vari[0].VARIABLE }}" class="fixed-length" >
                             <input type="radio"  ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly  || vm.isToleranceControlCustom"
-                            ng-model="vm.critRecord.measurementType" value="V" ng-focus="vm.helpModalListener(vm.vari[0].VARIABLE, 'Attribute_Variable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:25')">
+                            ng-model="vm.critRecord.measurementType" value="V" ng-focus="vm.helpModalListener(vm.vari[0].VARIABLE, 'Attribute_Variable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:26')">
                             {{vm.vari[0].VARIABLE}}
                         </label>                
                     </div>
@@ -301,7 +301,7 @@
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.allowAttributeSpecs" ></div> {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label> -->
                             <label>
                                 <input type="checkbox" ng-disabled="vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.allowAttributeSpecs" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:26')">
+                                ng-false-value="'F'" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:27')">
                                 {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}
                             </label>
                         </div>                 
@@ -312,13 +312,13 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label><input type="checkbox" ng-disabled="vm.critRecord.measurementReq != 'T' || vm.isScreenReadOnly" ng-model="vm.critRecord.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.setDfltMachineDataTestName()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].MACHINE_CAPABLE, 'MACHINE_CAPABLE', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:27')">
+                                ng-focus="vm.helpModalListener(vm.vari[0].MACHINE_CAPABLE, 'MACHINE_CAPABLE', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:28')">
                                 {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
                         </div>
                         <div class="col-sm-6">
                             <label class="wrap-lablel">{{ vm.vari[0].TEST_NAME }}</label>
                             <input type="text" ng-model="vm.critRecord.machineDataTestName" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" capitalize="true" class="form-control"
-                            ng-focus="vm.helpModalListener(vm.vari[0].TEST_NAME, 'TEST_NAME', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:28')"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].TEST_NAME, 'TEST_NAME', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:29')"/>
                         </div>
                     </div>
                     <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
@@ -326,21 +326,21 @@
                         <div class="col-sm-4" >
                             <label class="fixed-length">
                                 <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T' || vm.isScreenReadOnly " ng-model="vm.critRecord.machineDataRetrievalMethod" value="S" ng-change="vm.dataChanged()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].STATIC, 'STATIC', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:29')">
+                                ng-focus="vm.helpModalListener(vm.vari[0].STATIC, 'STATIC', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:30')">
                                 {{ vm.vari[0].STATIC }}
                             </label>                
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
                                 <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T' || vm.isScreenReadOnly" ng-model="vm.critRecord.machineDataRetrievalMethod" value="P" ng-change="vm.dataChanged()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].POLLING, 'POLLING', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:30')">
+                                ng-focus="vm.helpModalListener(vm.vari[0].POLLING, 'POLLING', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:31')">
                                 {{ vm.vari[0].POLLING }}
                             </label>                
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
                                 <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T' || vm.isScreenReadOnly" ng-model="vm.critRecord.machineDataRetrievalMethod" value="A" ng-change="vm.dataChanged()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].AUTO_ACCEPT, 'AUTO_ACCEPT', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:31')">
+                                ng-focus="vm.helpModalListener(vm.vari[0].AUTO_ACCEPT, 'AUTO_ACCEPT', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:32')">
                                 {{ vm.vari[0].AUTO_ACCEPT }}
                             </label>                
                         </div>
@@ -348,7 +348,7 @@
                     <div>
                         <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
                         <input type="text" ng-model="vm.critRecord.machineDataDeviceId" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" class="form-control"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_ID, 'DEVICE_ID', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:32')"/>
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_ID, 'DEVICE_ID', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:33')"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -369,18 +369,18 @@
     <div class="row margin-btn-rows">
         <div class="col-md-6">
             <div class="tipitem margin-betn-divs">
-                <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].PRELOAD_DATA_CAPTURE_GRID, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:33')" >{{ vm.vari[0].PRELOAD_DATA_CAPTURE_GRID }}</label>
+                <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].PRELOAD_DATA_CAPTURE_GRID, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:34')" >{{ vm.vari[0].PRELOAD_DATA_CAPTURE_GRID }}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label ng-attr-title="{{vm.vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
                             <input type="radio"  ng-change="vm.dataChanged()"  ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType" value="1"
-                            ng-focus="vm.helpModalListener(vm.vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:34')" > {{ vm.vari[0].ONE_ROW_PER_CRITERIA }}
+                            ng-focus="vm.helpModalListener(vm.vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:35')" > {{ vm.vari[0].ONE_ROW_PER_CRITERIA }}
                         </label>  
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12"> 
                         <label ng-attr-title="{{vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length">
                             <input type="radio"  ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType" value="M"
-                            ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:35')"> {{ vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}
+                            ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:36')"> {{ vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}
                         </label>                     
                     </div>
                 </div>
@@ -388,7 +388,7 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label ng-attr-title="{{vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
                             <input type="radio"  ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType" value="S"
-                            ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:36')" > {{ vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
+                            ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:37')" > {{ vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
                         </label> 
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
@@ -399,18 +399,18 @@
         </div>
         <div class="col-md-6">
             <div class="tipitem margin-betn-divs">
-                <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].TOOL_USAGE_CONTROL, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:37')" >{{vm.vari[0].TOOL_USAGE_CONTROL}}</label>
+                <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].TOOL_USAGE_CONTROL, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:38')" >{{vm.vari[0].TOOL_USAGE_CONTROL}}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
                             <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.toolNumbersRequired" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.handleRequiredToolChanged()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:38')" > {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
+                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:39')" > {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                         </div>
                         <div class="col-sm-12" >
                             <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
                             <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validate-number ng-model="vm.critRecord.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"
-                            ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:39')" />                     
+                            ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:40')" />                     
                         </div>
                     </div>
                 </div>

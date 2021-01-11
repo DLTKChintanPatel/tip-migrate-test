@@ -19,7 +19,7 @@
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CH_LETTER_TYPE}}">{{vm.vari[0].CH_LETTER_TYPE}}</label>
-            <select ng-model="vm.letterType" class="form-control" ng-options="temp as temp.chLetterType for temp in vm.letterTypes" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"  ng-focus="vm.helpModalListener(vm.vari[0].CH_LETTER_TYPE,'CH_Letter_Type')"></select>
+            <select ng-model="vm.letterType" class="form-control" ng-options="temp as temp.chLetterType for temp in vm.letterTypes" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"  ng-focus="vm.helpModalListener(vm.vari[0].CH_LETTER_TYPE, 'CH_Letter_Type')"></select>
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12">
             <input type="checkbox" ng-model="vm.includeGraphic" ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header')">
@@ -41,7 +41,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="checkbox" ng-model="vm.showName" ng-change="vm.clickShowName()"  ng-focus="vm.helpModalListener(vm.vari[0].SHOW_NAME, 'Show_Name')">>
+                        <input type="checkbox" ng-model="vm.showName" ng-change="vm.clickShowName()"  ng-focus="vm.helpModalListener(vm.vari[0].SHOW_NAME, 'Show_Name')">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SHOW_NAME}}">{{vm.vari[0].SHOW_NAME}}</label>
                     </div>
                 </div>

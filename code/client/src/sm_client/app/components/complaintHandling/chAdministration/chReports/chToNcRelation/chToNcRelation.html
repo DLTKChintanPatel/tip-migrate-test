@@ -33,7 +33,7 @@
     <div class="row">
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12">
-                <input type="checkbox" ng-model="vm.showSql" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY, 'Show_SQL_Query')" ng-change="vm.clickShowName()" ng-disabled="vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'">
+                <input type="checkbox" ng-model="vm.showSql" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query')" ng-change="vm.clickShowName()" ng-disabled="vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}">{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
             </div>
         </div>

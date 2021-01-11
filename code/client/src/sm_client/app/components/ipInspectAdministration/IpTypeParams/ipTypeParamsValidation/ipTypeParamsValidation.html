@@ -74,7 +74,7 @@
                                 <label style="float:right">{{vm.vari[0].INVOKE_TRACEABILITY_CONTROL_IP}}</label>
                             </div>
                             <div class="col-md-2 col-sm-2 col-xs-2 ">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.ipTypeExt.invokeTraceabilityControlIp" ng-disabled="!vm.domain.setScreenAccess()" ng-options="select.id as select.name for select in vm.messageTypeArray" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].INVOKE_TRACEABILITY_CONTROL_IP, 'Invoke_Traceability_Control_IP')" ></select>
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.ipTypeExt.invokeTraceabilityControlIp" ng-disabled="!vm.domain.setScreenAccess()" ng-options="select.id as select.name for select in vm.messageTypeArray" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].INVOKE_TRACEABILITY_CONTROL_IP, 'Invoke_Traceability_Control_IP, '10b219495db86f5e4b1985aa0b7960ffaf4dd1ed7d90cc19b81e3fa91d75b400:4')" ></select>
                             </div>
                         </div>
                     </div>
@@ -94,7 +94,7 @@
                             </div>
                             <div class="col-md-2 col-sm-2 col-xs-2 ">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.rnmbrValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-options="select.id as select.name for select in vm.messageTypeArray" ng-change="vm.dataChanged()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].VALIDATE_THAT_THE_OPERATION_CODE_STEP_ORDER_ENTERED_DURING_THE_INSPECTION_EXIST_ON_THE_ROUTING, 'Validate_That_The_Operation_Code_Step_Order_Entered_During_The_Inspection_Exists_On_The_Routing')">
+                                ng-focus="vm.helpModalListener(vm.vari[0].VALIDATE_THAT_THE_OPERATION_CODE_STEP_ORDER_ENTERED_DURING_THE_INSPECTION_EXIST_ON_THE_ROUTING, 'Validate_That_The_Operation_Code_Step_Order_Entered_During_The_Inspection_Exists_On_The_Routing', '10b219495db86f5e4b1985aa0b7960ffaf4dd1ed7d90cc19b81e3fa91d75b400:5')">
                                 </select>
                             </div>
                         </div>
@@ -105,7 +105,7 @@
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
                                 ng-model="vm.domain.selectedListRow.requireStepOrder"
-                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_STEP_ORDER, 'Require_Step_Order_Sub_Step_Order', '10b219495db86f5e4b1985aa0b7960ffaf4dd1ed7d90cc19b81e3fa91d75b400:4')"/>
+                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_STEP_ORDER, 'Require_Step_Order_Sub_Step_Order', '10b219495db86f5e4b1985aa0b7960ffaf4dd1ed7d90cc19b81e3fa91d75b400:6')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -115,7 +115,7 @@
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled=" !vm.domain.setScreenAccess()"
                                 ng-model="vm.domain.selectedListRow.requireStepOrderSub"
-                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_SUB_STEP_ORDER, 'Require_Step_Order_Sub_Step_Order', '10b219495db86f5e4b1985aa0b7960ffaf4dd1ed7d90cc19b81e3fa91d75b400:5')"/>
+                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_SUB_STEP_ORDER, 'Require_Step_Order_Sub_Step_Order', '10b219495db86f5e4b1985aa0b7960ffaf4dd1ed7d90cc19b81e3fa91d75b400:7')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -123,7 +123,7 @@
                                 <label style="float:right">{{vm.vari[0].FILTER_THE_OPERATION_CODE_FIND_FORM_BASED_ON_ROUTING_WHEN_CREATING_AN_INSPECTION}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled=" !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.filterOpcodeFindForm" ng-focus="vm.helpModalListener(vm.vari[0].FILTER_THE_OPERATION_CODE_FIND_FORM_BASED_ON_ROUTING_WHEN_CREATING_AN_INSPECTION, 'Filter_The_Operation_Code_Find_Form_Based_On_Routing_When_Creating_An_Inspection')"/>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled=" !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.filterOpcodeFindForm" ng-focus="vm.helpModalListener(vm.vari[0].FILTER_THE_OPERATION_CODE_FIND_FORM_BASED_ON_ROUTING_WHEN_CREATING_AN_INSPECTION, 'Filter_The_Operation_Code_Find_Form_Based_On_Routing_When_Creating_An_Inspection', '10b219495db86f5e4b1985aa0b7960ffaf4dd1ed7d90cc19b81e3fa91d75b400:8')"/>
                             </div>
                         </div>
                     </div>
@@ -141,7 +141,7 @@
                                 <label style="float:right">{{vm.vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-4 col-sm-4 col-xs-4 ">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.gageValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-options="type.id as type.name for type in vm.validateOptions" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number')" ></select>
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.gageValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-options="type.id as type.name for type in vm.validateOptions" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '10b219495db86f5e4b1985aa0b7960ffaf4dd1ed7d90cc19b81e3fa91d75b400:9')" ></select>
                             </div>
                         </div>
                     </div>

@@ -7,7 +7,7 @@
                             <label class="ng-binding">{{ vm.vari[0].INVENTORY_STATUS }}</label>
                             <input type="text"
                                 maxlength="20" class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
-                                ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatus" ng-model="vm.record.title"  capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_STATUS, 'Inventory_Status')"/>
+                                ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatus" ng-model="vm.record.title"  capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_STATUS, 'Inventory_Status', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:0')"/>
                     </div>
                 </div>
                 <div class="row">
@@ -16,19 +16,19 @@
                     <div class="col-md-12" style="border:1px solid #dddddd;">
                         <div class="col-md-3">
                             <label class="radio-inline">
-                                <input type="radio" ng-model="vm.record.status" value="IN"  ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].IN, 'Status_Type')"/>
+                                <input type="radio" ng-model="vm.record.status" value="IN"  ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].IN, 'Status_Type', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:1')"/>
                                 {{ vm.vari[0].IN }}
                             </label>
                         </div>
                         <div class="col-md-3">
                             <label class="radio-inline">
-                                <input type="radio" ng-model="vm.record.status" value="OUT" ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].OUT, 'Status_Type')"/>
+                                <input type="radio" ng-model="vm.record.status" value="OUT" ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].OUT, 'Status_Type', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:2')"/>
                                 {{ vm.vari[0].OUT }}
                             </label>
                         </div>
                         <div class="col-md-3">
                             <label class="radio-inline">
-                                <input type="radio" ng-model="vm.record.status" value="INV" ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY, 'Status_Type')"/>
+                                <input type="radio" ng-model="vm.record.status" value="INV" ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY, 'Status_Type', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:3')"/>
                                 {{ vm.vari[0].INVENTORY }}
                             </label>
                         </div>
@@ -39,49 +39,49 @@
                     <div class="col-md-10">
                         <label class="checkbox-inline">
                             <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.defaultForNew" ng-disabled="vm.disabledState.inventoryStatusDesc"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_FOR_A_NEW_ITEM, 'Default_For_New_Item')"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_FOR_A_NEW_ITEM, 'Default_For_New_Item', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:4')"/>
                             {{ vm.vari[0].DEFAULT_FOR_NEW_ITEM }}
                         </label>
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
                             <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventCheckOut" ng-disabled="vm.disabledState.inventoryStatusDesc"
-                            ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_TRANSACTION_CHECKOUT, 'Prevent_Transaction_Checkout', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:0')"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_TRANSACTION_CHECKOUT, 'Prevent_Transaction_Checkout', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:5')"/>
                             {{ vm.vari[0].PREVENT_TRANSACTION_CHECKOUT }}
                         </label>
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
                             <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventCheckIn" ng-disabled="vm.disabledState.inventoryStatusDesc"
-                            ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_TRANSACTION_CHECK_IN, 'Prevent_Transaction_Check_In')"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_TRANSACTION_CHECK_IN, 'Prevent_Transaction_Check_In', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:6')"/>
                             {{ vm.vari[0].PREVENT_TRANSACTION_CHECKIN }}
                         </label>
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
                             <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preReleaseState" ng-disabled="vm.disabledState.inventoryStatusDesc"
-                            ng-focus="vm.helpModalListener(vm.vari[0].PRE_RELEASE_STATE, 'Pre_Release_State')"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].PRE_RELEASE_STATE, 'Pre_Release_State', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:7')"/>
                             {{ vm.vari[0].PRE_RELEASE_STATE }}
                         </label>
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
                             <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.inActive" ng-disabled="vm.disabledState.inventoryStatusDesc"
-                            ng-focus="vm.helpModalListener(vm.vari[0].IN_ACTIVE, 'In_Active')"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].IN_ACTIVE, 'In_Active', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:8')"/>
                             {{ vm.vari[0].IN_ACTIVE }}
                         </label>
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
                             <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.alwTransAllocLabWorkOnly" ng-disabled="vm.disabledState.inventoryStatusDesc"
-                            ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK_ONLY, 'Allow_Transaction_Allocation_For_Work_Only')"/> 
+                            ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK_ONLY, 'Allow_Transaction_Allocation_For_Work_Only', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:9')"/> 
                             {{ vm.vari[0].ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK_ONLY }}
                         </label>
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
                             <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.dfltOpnCntnrTransVal" ng-disabled="vm.disabledState.inventoryStatusDesc"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_OPEN_CONTAINER_TRANSACTION_VALUE, 'Default_Open_Container_Transaction_Value')"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_OPEN_CONTAINER_TRANSACTION_VALUE, 'Default_Open_Container_Transaction_Value', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:11')"/>
                             {{ vm.vari[0].DEFAULT_OPEN_CONTAINER_TRANSACTION_VALUE}}
                         </label>
                 </div>
@@ -98,7 +98,7 @@
                                 maxlength="80"
                                 ng-change="vm.valueChanged()" 
                                 ng-disabled="vm.disabledState.inventoryStatusDesc" name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:1')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:12')" >
                         </div>
                     </div>
                 </div>
@@ -112,7 +112,7 @@
                                 ng-change="vm.valueChanged()" 
                                 ng-disabled="true" 
                                 readonly name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:2')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:13')" >
                         </div>
                     </div>
                 </div>
@@ -124,7 +124,7 @@
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.revisedBy"
                                 ng-disabled="true" readonly name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:3')">
+                                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:14')">
                         </div>
                     </div>
                 </div>
@@ -136,7 +136,7 @@
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.revisedAt"
                                 ng-disabled="true" readonly name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:4')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:15')" >
                         </div>
                     </div>
                 </div>
