@@ -1,4 +1,4 @@
-// LINT_TAG 426B7E75979298147950649328D1A132022F76289E58E4609A25FBC0C705678
+// LINT_TAG 109FB50BDE53F045A032D4E37B0343ECDAF98703A5D0F19CC4DE3FEFE63998A8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11100,8 +11100,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     prepareTempInventoryItemDataOnBlur() {
+        this.clearInventoryItemNumberdata();
         if (!this.isNullOrEmpty(this.selectedInventoryItemNumber)) {
-            this.clearInventoryItemNumberdata();
             let params = {
                 "inventoryItemNumber": this.selectedInventoryItemNumber
             };
