@@ -1,4 +1,4 @@
-// LINT_TAG 109FB50BDE53F045A032D4E37B0343ECDAF98703A5D0F19CC4DE3FEFE63998A8
+// LINT_TAG 27F809F75932C8E0DEFB048C7583B1931F294B1983B078A970F2F16609D2A3DF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7657,6 +7657,38 @@ class ShopFloorExecutionController extends ComponentController {
         }, 300);
     }
 
+    checkIfTraceableInformationIsSame(lowerRecordA, lowerRecordB) {
+        let proipertiesToCheck = [ "lotCode",
+            "llSerialNumber",
+            "inventoryItemNumber", ];
+        let equal = true;
+        proipertiesToCheck.forEach(key => equal = equal && this.areTwoStringEqualAfterDenull(lowerRecordA[key], lowerRecordB[key]));
+        return equal;
+    }
+
+    areTwoStringEqualAfterDenull(strA, strB) {
+        return strA == strB || (this.isNullOrEmptyString(strA) && this.isNullOrEmptyString(strB));
+    }
+
+    checkIfSelectedLowerLevelReocrdsAreAllowedToBeSelected(selectedRows, selectedRowKeys) {
+        let allowedSelectedRows = [];
+        let deniedSelectedRowsKeys = [];
+        if (!this.objectIsEmpty(selectedRows)) {
+            let firstRow = selectedRows[0];
+            selectedRows.forEach((row, index) => {
+                if (row.llPartNumber == firstRow.llPartNumber && this.checkIfTraceableInformationIsSame(row, firstRow)) {
+                    allowedSelectedRows.push(row);
+                } else {
+                    deniedSelectedRowsKeys.push(selectedRowKeys[index]);
+                }
+            });
+        }
+        return {
+            allowedSelectedRows,
+            deniedSelectedRowsKeys
+        };
+    }
+
     getLowerLevelGridConfig(userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -7681,16 +7713,9 @@ class ShopFloorExecutionController extends ComponentController {
             superOnRowScroll(e);
             if (e.selectedRowsData.length > 0) {
                 this.lowerLevelRowsSelected = true;
-                let selectedRows = e.component.getSelectedRowsData();
-                let partNumber = selectedRows[0].llPartNumber;
-                let differentRows = [];
-                for (let row of selectedRows) {
-                    if (row.llPartNumber != partNumber) {
-                        differentRows.push(row);
-                    }
-                }
-                e.component.deselectRows(differentRows);
-                let row = this.getSelectedRow();
+                const { allowedSelectedRows, deniedSelectedRowsKeys } = this.checkIfSelectedLowerLevelReocrdsAreAllowedToBeSelected(e.selectedRowsData, e.selectedRowKeys);
+                e.component.deselectRows(deniedSelectedRowsKeys);
+                let row = allowedSelectedRows[0];
                 if (row) {
                     this.loadLowerLevelCommentAttachments(row);
                     this.configurationComplete = row.isConfigComplete === 'T';
@@ -8265,11 +8290,6 @@ class ShopFloorExecutionController extends ComponentController {
                 [ "traceByWorkOrder", true ]
             ];
             comboFilter.push(tiOnlyFilter);
-        }
-
-        if (this.isTraceableGridPopulatedWithMultipleWorkOrders()) {
-            let columnsToBeEmpty = [ "llSerialNumber", "lotCode", "inventoryItemNumber" ];
-            columnsToBeEmpty.forEach(columnName => comboFilter.push(this.getNullOrEmptyCheckGridFilter(columnName)));
         }
 
         if (dataGrid && comboFilter.length > 0) {
@@ -10720,14 +10740,16 @@ class ShopFloorExecutionController extends ComponentController {
                     this.tempInventoryItemData = {};
                 }
 
-                for (let row of this.getBlankLowerRecords()) {
-                    this.actuallyCalculateTransaction(row, forIssuedQuantity);
-                }
+                let blankLowerRecords = this.getBlankLowerRecords();
+                const lastRecordIndex = blankLowerRecords.length - 1;
+                blankLowerRecords
+                    .forEach((row, index) => this.actuallyCalculateTransaction(row, forIssuedQuantity, index == lastRecordIndex)); // apply changes only once
             });
         } else {
-            for (let row of this.getBlankLowerRecords()) {
-                this.actuallyCalculateTransaction(row, forIssuedQuantity);
-            }
+            let blankLowerRecords = this.getBlankLowerRecords();
+            const lastRecordIndex = blankLowerRecords.length - 1;
+            blankLowerRecords
+                .forEach((row, index) => this.actuallyCalculateTransaction(row, forIssuedQuantity, index == lastRecordIndex)); // apply changes only once
         }
     }
 
@@ -10764,7 +10786,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    actuallyCalculateTransaction(lowerRecord, forIssuedQuantity) {
+    actuallyCalculateTransaction(lowerRecord, forIssuedQuantity, applyRowChanges) {
         let issuedQuantity = lowerRecord.issuedQuantity ? lowerRecord.issuedQuantity : 0;
 
         let findBlankRowMatchingLowerLevel = () => this.tcLowerLevelList.find(x => x.stepOrder == lowerRecord.stepOrder
@@ -10827,7 +10849,9 @@ class ShopFloorExecutionController extends ComponentController {
             }
             if (!forIssuedQuantity) {
                 this.updateTransaction(lowerRecord, false);
-                this.clickApplyChanges();
+                if (applyRowChanges) {
+                    this.clickApplyChanges();
+                }
                 if (!this.suppressingMatAllocForInventory) {
                     this.createTransactOutBoundRecord(lowerRecord);
                 }
@@ -10917,7 +10941,9 @@ class ShopFloorExecutionController extends ComponentController {
                 this.deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord);
                 this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
                 this.updateTransaction(lowerRecord);
-                this.clickApplyChanges();
+                if (applyRowChanges) {
+                    this.clickApplyChanges();
+                }
                 if (!this.suppressingMatAllocForInventory) {
                     this.createTransactOutBoundRecord(lowerRecord);
                 }
