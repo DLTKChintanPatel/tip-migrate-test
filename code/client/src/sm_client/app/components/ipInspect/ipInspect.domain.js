@@ -1,4 +1,4 @@
-// LINT_TAG C2A48426DBC376C73E2466BBF2144F1F71731484C0C52893F834838329BB4813
+// LINT_TAG E547BC2DB35513B031E9351C3CCECE269E477CED643F081334D57AE12A87EF36
 'use strict';
 import $log from 'hlog';
 
@@ -23,6 +23,7 @@ class IpInspectDomain {
         this.clearQueryCheckBoxData();
         this.allSelectedListRows = [];
         this.ncHoldStatusWorkflow = false;
+        this.validationMap = new Map();
 
         this.displayLabelID = {
             "workOrder":         'WORK_ORDER',

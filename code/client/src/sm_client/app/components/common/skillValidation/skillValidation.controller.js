@@ -1,4 +1,4 @@
-// LINT_TAG 85651ED30E716E015AA565E89FB35F9D2988A5F7EE148AEDDE925FAD6A3FC1DB
+// LINT_TAG 1BB1692657EF545CC597A5E993B61ABC4D5594A05A15636A62E7C9F0027DE313
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -42,6 +42,7 @@ class SkillValidationController {
         this.supervisorAuthenticateSuccess = false;
         this.resultsAttachSettings.isViewOnly = true;
         this.resultsAttachSettings.attachmentGrp = 0;
+        this.screenIsViewOnly = lookupParams.screenIsViewOnly;
         this.checkSkill();
     }
 

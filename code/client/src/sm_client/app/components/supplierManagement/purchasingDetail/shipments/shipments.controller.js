@@ -29,7 +29,12 @@ class ShipmentsController extends PurchasingDetailController{
         this.gridcanedit = false;
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
-        });                             
+        });    
+        $scope.$on('PO_RECORD_CHANGED', (event, arg) => {
+            $timeout(() => {
+                this.shipmentsList = this.shipmentsService.currentPOLine.shipments;
+            }, 0);
+        });                         
     }
 
     listGridConfig(){
