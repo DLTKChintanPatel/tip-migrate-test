@@ -1,4 +1,4 @@
-// LINT_TAG 8E4441F1AEE164B96196ACE35F8382C314356CE05C395B6BC5CAE2D5B6821724
+// LINT_TAG 28966DB4C6850BC5EFAFE8889D276D15F4C2169A87523B03DF759216A0933939
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierPerformanceReportDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
@@ -418,7 +419,7 @@ public class SupplierPerformanceReportService {
         List<SupplierSearchDTO> vendorList = supplierPerformanceReportDAO.getSupplierSiteList(request);
         List<SupplierPerformanceReportDTO> reportDtoList = new ArrayList<>();
         this.fillCommonReportProperties(vendorList, reportDtoList, SrVendorLetter, letterSetupQm, request);
-        this.fillUncommonReportProperties(vendorList, reportDtoList, request.getBusinessUnit());
+        this.fillUncommonReportProperties(vendorList, reportDtoList, request);
         Map<String, SupplierPerformanceReportDTO> reportDtoMap = new HashMap<>();
         for(SupplierPerformanceReportDTO reportDto : reportDtoList){
             String key = reportDto.getSupplier() + reportDto.getSiteCode();
@@ -426,6 +427,7 @@ public class SupplierPerformanceReportService {
         }
         
         List<JasperPrint> reportList = new ArrayList();
+        List<ReportRequestToWriteDTO> reportToWriteList = new ArrayList<>();
         boolean emailSent = false;
         for(SupplierSearchDTO vendorOrSite : vendorList){
             if(vendorOrSite.isUseForPrinting() && !(bySiteCode && defaultSiteCode.equals(vendorOrSite.getSiteCode()))){
@@ -433,6 +435,13 @@ public class SupplierPerformanceReportService {
                 JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, SrVendorLetter, letterSetupQm, vendorOrSite, reportDto, bySiteCode, businessUnitList);
                 if(jasperPrint != null){
                     reportList.add(jasperPrint);
+                    if("T".equals(request.getUseAllSiteCodes())){
+                        ReportResponseDTO reportResponse = new ReportResponseDTO();
+                        ReportRequestToWriteDTO reportToWrite = new ReportRequestToWriteDTO();
+                        reportService.exportToPdf(jasperPrint, reportResponse, "Supplier Performance Report with Side Code - " + vendorOrSite.getSiteCode() + ".pdf");
+                        reportToWrite.setReportResponse(reportResponse);
+                        reportToWriteList.add(reportToWrite);
+                    }
                 }
                 //When running from agent interface, vendors that have opted for receiving report by printer should not be sent email
                 if(request.isFromInterface() && "F".equals(vendorOrSite.getDestByEmail())) {
@@ -465,8 +474,17 @@ public class SupplierPerformanceReportService {
         }
             if(!doSend){
                 //Download
-                reportService.exportToPdf(reportList, response, "Supplier Performance Report.pdf");
+                if("T".equals(request.getUseAllSiteCodes()) && !reportToWriteList.isEmpty()){
+                    try {
+                        response = reportService.generateZipReport(reportToWriteList, "Supplier Performance Report", request.getBusinessUnit());
+                    } catch (Throwable e) {
+                        throw new Exception(e);
+                    }
+                } else {
+                    reportService.exportToPdf(reportList, response, "Supplier Performance Report.pdf");
+                }
             }
+
         return response;
     }
     
@@ -554,10 +572,15 @@ public class SupplierPerformanceReportService {
         }
     }
     
-    private void fillUncommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList, String businessUnit){
+    private void fillUncommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList, SupplierLetterDistributionRequestDTO request){
+        String businessUnit = request.getBusinessUnit();
+        String siteCode = "supplier".equals(request.getReportOption()) ? null : request.getSiteCode();
         //set Supplier, sitecode and Address
         for(int i=0; i<vendorList.size(); i++){
-            SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorList.get(i));
+            if("T".equals(request.getUseAllSiteCodes())){
+                siteCode = vendorList.get(i).getSiteCode();
+            }
+            SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorList.get(i), siteCode);
             if(supplierAddress == null){
                 vendorList.get(i).setUseForPrinting(false);
             }else{
@@ -701,13 +724,19 @@ public class SupplierPerformanceReportService {
 
         boolean bySiteCode = "supplier".equals(request.getReportOption())? false : true;
 
+        String siteCode = "supplier".equals(request.getReportOption()) ? null : request.getSiteCode();
+
         List<SupplierSearchDTO> vendorList = supplierPerformanceReportDAO.getSupplierSiteList(request);
 
         List<SupplierAddressDTO> supplierAddressList = new ArrayList<>();
 
         for(SupplierSearchDTO vendorOrSite : vendorList){
             if(!(bySiteCode && defaultSiteCode.equals(vendorOrSite.getSiteCode()))){
-                SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorOrSite);
+                if("T".equals(request.getUseAllSiteCodes())){
+                    siteCode = vendorOrSite.getSiteCode();
+                }
+
+                SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorOrSite, siteCode);
                 if(supplierAddress != null){
                     supplierAddressList.add(supplierAddress);
                 }
