@@ -397,15 +397,17 @@ public class DashboardService {
         response.setrStatus(chart.getrStatus());
         response.setChartName(chart.getChartName());
         response.setItemId(chart.getQueryId());
-        response.setQueryName(gDashboardConfigWeb.getDescription());
         response.setLastModified(chart.getDateModified().toString());
         response.setxAxisLabel(chart.getxLabel());
         response.setWhoModified(chart.getWhoModified());
         response.setChartPointsToPlot(chart.getPointsToPlot());
-        response.setAlarmHigh(gDashboardConfigWeb.getAlarmHigh());
-        response.setAlertHigh(gDashboardConfigWeb.getAlertHigh());
-        response.setAlarmLow(gDashboardConfigWeb.getAlarmLow());
-        response.setAlertLow(gDashboardConfigWeb.getAlertLow());
+        if(gDashboardConfigWeb != null) {
+            response.setQueryName(gDashboardConfigWeb.getDescription());
+            response.setAlarmHigh(gDashboardConfigWeb.getAlarmHigh());
+            response.setAlertHigh(gDashboardConfigWeb.getAlertHigh());
+            response.setAlarmLow(gDashboardConfigWeb.getAlarmLow());
+            response.setAlertLow(gDashboardConfigWeb.getAlertLow());
+        }
         if(gDashboardUserWebs != null && gDashboardUserWebs.size() > 0) {
             response.setChartOrder(gDashboardUserWebs.get(0).getChartOrder());
         }

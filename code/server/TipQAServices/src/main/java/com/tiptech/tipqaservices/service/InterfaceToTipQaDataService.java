@@ -1045,6 +1045,13 @@ public class InterfaceToTipQaDataService {
                     if(isWOSubAgent) {
                         copyProperties(stgBomUpper, snBomUpper, propertiesToSkip);
                         snBomUpper.setRStatus("P");
+                        if(isNullorEmpty(snBomUpper.getWorkOrder())) {
+                            String missingWorkOrder = "Work Order information is missing and is needed.";
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingWorkOrder, logs);
+                            ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingWorkOrder, stgBomUpper);
+                            setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, agentLogExceptionPrefix);
+                            continue;
+                        }
                     } else {
                         applyOverwriteSettings(logId, agentInfo, stgBomUpper, snBomUpper, newRecord,
                                 new HashMap<>(), propertiesToSkip);
@@ -9590,7 +9597,7 @@ stgSpecificCriteria.getSiteCode() : null,
                                                 BaseDAO baseDAO, AgentInfoDTO agentInfo, String logMsg) {
         String errorMessage = null;
 
-        if(base.getrStatus() == "E"){
+        if(base == null || "E".equals(base.getrStatus())) {
             return errorMessage;
         }
 

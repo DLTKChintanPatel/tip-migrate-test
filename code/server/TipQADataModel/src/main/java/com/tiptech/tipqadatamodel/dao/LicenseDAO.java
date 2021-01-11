@@ -82,7 +82,6 @@ public class LicenseDAO extends BaseDAO {
         if (gSetup != null && gSetup.getSerialNum() != null) {  //For Global license
             licenseInString = gSetup.getSerialNum();
             String lic = decryptLicKey(licenseInString, secret);
-            System.out.println("Decrypted License String is : " + lic);
 
             ObjectMapper mapper = new ObjectMapper();
             mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
