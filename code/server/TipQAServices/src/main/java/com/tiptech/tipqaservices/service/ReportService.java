@@ -1,4 +1,4 @@
-// LINT_TAG BEA387522E1E054FBF454FFC7DC3014520379991B548C4F63AC5B5E67B2E0F30
+// LINT_TAG 7B500B999B757E4B406E9ADD072E1F9E3A3680931EC0B9C08EC3B5DB748D5ADB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -899,7 +899,7 @@ public class ReportService {
         return image;
     }
 
-    public String getBlankLines(long limit){
+    public String getBlankLines(Long limit){
         String response = "";
         if(!isNull(limit)){
             for(int i=0; i< limit; i++){
