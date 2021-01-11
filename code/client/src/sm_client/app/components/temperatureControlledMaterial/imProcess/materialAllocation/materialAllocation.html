@@ -53,7 +53,7 @@
                 <label>{{vm.vari[0].ALLOCATION_STATUS}}</label>
                 <span class="required">*</span>
                 <select ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.submitData.allocationStatus" ng-options="allocationStatus.allocStatus as (allocationStatus.allocStatus | uppercase) for allocationStatus in vm.allocationStatusList | orderBy: 'allocStatus'"     
-                        class="form-control required-field" ng-focus="vm.helpModalListener(vm.vari[0].ALLOCATION_STATUS, 'Allocation_Status')">
+                        class="form-control required-field" ng-focus="vm.helpModalListener(vm.vari[0].ALLOCATION_STATUS, 'Allocation_Status', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:1')">
                 </select>
             </div>
         </div>
@@ -62,13 +62,13 @@
         <div class="col-md-2">
             <div class="row no-gutters has-feedback">
                 <label >{{vm.vari[0].WO_QTY}}</label>
-                <input type="text" validate-number ng-model="vm.domain.currentUpperSelectedRecord.orderQty" class="form-control" readonly ng-focus="vm.helpModalListener(vm.vari[0].WO_QTY, 'Work_Order_Qty', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:1')"/>
+                <input type="text" validate-number ng-model="vm.domain.currentUpperSelectedRecord.orderQty" class="form-control" readonly ng-focus="vm.helpModalListener(vm.vari[0].WO_QTY, 'Work_Order_Qty', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:2')"/>
             </div>
         </div>
         <div class="col-md-2">
             <div class="row no-gutters has-feedback">
                 <label>{{vm.vari[0].WORKING_QUANTITY}}</label>
-                <input id="workingQty" type="text" validate-number min="0" ng-disab led="vm.domain.currentUpperSelectedRecord.serialized" ng-model="vm.workingQty" ng-blur="vm.validateWorkingQty()" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].WORKING_QUANTITY, 'Working_Quantity')"/>
+                <input id="workingQty" type="text" validate-number min="0" ng-disab led="vm.domain.currentUpperSelectedRecord.serialized" ng-model="vm.workingQty" ng-blur="vm.validateWorkingQty()" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].WORKING_QUANTITY, 'Working_Quantity', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:3')"/>
             </div>
         </div>
     </div>
@@ -132,7 +132,7 @@
                     capitalize = "true"
                     class="form-control"
                     ng-keydown="vm.keypressOnInvItemNumber($event)" ng-blur="vm.loadPn()" name="invItemNumberMaterialAllocation" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number')"/>
+                    ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:4')"/>
                 <span
                     ng-hide="vm.domain.isScreenReadOnly"
                     ng-click="vm.openInventoryItemNumberFindForm()" 
@@ -163,7 +163,7 @@
 		<div class="col-md-offset-1 col-md-2">
             <label class="ng-binding">{{vm.vari[0].QTY_PER_ASSEMBLY}}</label>
             <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.snBomLower.llQuantity" class="form-control" readonly
-            ng-focus="vm.helpModalListener(vm.vari[0].QTY_PER_ASSEMBLY, 'Qty_Per_Assembly')"/>
+            ng-focus="vm.helpModalListener(vm.vari[0].QTY_PER_ASSEMBLY, 'Qty_Per_Assembly', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:5')"/>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -173,16 +173,16 @@
             <select class="form-control" id="partNumberFld"
                 ng-options="type for type in vm.pnList"
                 ng-model="vm.submitData.partNumber"
-                ng-disabled="vm.domain.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:2')">
+                ng-disabled="vm.domain.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:6')">
             </select>
         </div>
 		<div class="col-md-2">
             <label class="ng-binding">{{vm.vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
-            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.totalWoQtyRequired" class="form-control" readonly ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_WO_QTY_REQUIRED, 'Total_WO_Qty_Required')"/>
+            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.totalWoQtyRequired" class="form-control" readonly ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_WO_QTY_REQUIRED, 'Total_WO_Qty_Required', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:7')"/>
         </div>
         <div class="col-md-2">
             <label class="ng-binding">{{vm.vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
-            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.totalQtyToAllocate" class="form-control" readonly ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_QTY_TO_ALLOCATE, 'Total_Qty_To_Allocate')"/>
+            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.totalQtyToAllocate" class="form-control" readonly ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_QTY_TO_ALLOCATE, 'Total_Qty_To_Allocate', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:8')"/>
         </div>
     </div>
     <div class="row margin-btn-rows">

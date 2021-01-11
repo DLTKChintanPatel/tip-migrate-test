@@ -31,7 +31,7 @@
                             <div class="col-md-12">
                                 <label><input type="radio" ng-model="vm.currentRecord.transactionType" value="Inventory"
                                     ng-disabled="vm.transactionGridData.length"
-                                    ng-change="vm.valueChanged($event,'transactionType')" ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY, 'Inventory')"/>
+                                    ng-change="vm.valueChanged($event,'transactionType')" ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY, 'Inventory', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:0)"/>
                                 {{vm.vari[0].INVENTORY}}</label>
                             </div>
                         </div>
@@ -39,7 +39,7 @@
                             <div class="col-md-12">
                                 <label><input type="radio" ng-model="vm.currentRecord.transactionType" value="WorkOrder"
                                     ng-disabled="vm.transactionGridData.length"
-                                    ng-change="vm.valueChanged($event,'transactionType')" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order')"/>
+                                    ng-change="vm.valueChanged($event,'transactionType')" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:1')"/>
                                 {{vm.vari[0].WORK_ORDER}}</label>
                             </div>
                         </div>
@@ -58,7 +58,7 @@
                         ng-keydown="vm.keydown($event, 'inventoryItemNumber')"
 						ng-blur="vm.loadPn()"
                         ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" name="tcm-itemnumber" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number')"/>
+                        ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:2)"/>
                     <span class="input-group-btn">
                         <button ng-disabled="vm.currentRecord && vm.currentRecord.workOrder && vm.currentRecord.workOrder != ''" type="button" ng-click="vm.openInventoryItemNumberFindForm()"
                             class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly">
@@ -87,7 +87,7 @@
                 ng-options="type for type in vm.inventoryStatusList"
                 ng-model="vm.currentRecord.inventoryStatus"
                 ng-disabled="vm.screenReadOnly === true"
-                ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_STATUS, 'Inventory_Status')">
+                ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_STATUS, 'Inventory_Status', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:3')">
             </select>
         </div>
 	</div>
@@ -98,7 +98,7 @@
             <select class="form-control" id="partNumberFld"
                 ng-options="type for type in vm.pnList"
                 ng-model="vm.currentRecord.partNumber"
-                ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:0')">
+                ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:4')">
             </select>
         </div>
     </div>
@@ -109,7 +109,7 @@
                 <input type="text" class="form-control" ng-model="vm.currentRecord.locationCode"
                     ng-disabled="vm.screenReadOnly"
                     ng-change="vm.valueChanged($event,'locationCode')"  name="none" autocomplete="off"
-                    ng-class="{'required-field': vm.isValidationRequired()}" ng-blur="vm.findLocationCodeOnBlur()" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:1')"/>
+                    ng-class="{'required-field': vm.isValidationRequired()}" ng-blur="vm.findLocationCodeOnBlur()" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')"/>
             </div>
         </div>
         <div class="col-md-4">
@@ -120,7 +120,7 @@
                         class="form-control"
                         capitalize="true"
                         ng-keyup="vm.keydown($event, 'workOrder')"
-                        ng-disabled="vm.screenReadOnly" list="workOrderMRUList" name="tcm-workorder" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:2')">
+                        ng-disabled="vm.screenReadOnly" list="workOrderMRUList" name="tcm-workorder" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:6')">
                         <datalist id="workOrderMRUList" ng-disabled="vm.screenReadOnly">
                             <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                         </datalist>   
@@ -152,14 +152,14 @@
                 ng-model="vm.currentRecord.allocationStatus" ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly === true"
                 ng-options = "type for type in vm.allocationStatusList"
                 ng-disabled="vm.screenReadOnly"
-                ng-focus="vm.helpModalListener(vm.vari[0].ALLOCATION_STATUS, 'Allocation_Status')">
+                ng-focus="vm.helpModalListener(vm.vari[0].ALLOCATION_STATUS, 'Allocation_Status', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:7')">
             </select>
         </div>
     </div> 
     <div class="row" style="margin-top: 20px">
         <div class="col-md-4 col-sm--4">
             <label class="checkbox-inline">
-                <input type="checkbox" ng-model="vm.openContainerTransaction" ng-focus="vm.helpModalListener(vm.vari[0].OPEN_CONTAINER_TRANSACTION 'Open_Container_Transaction')"/>
+                <input type="checkbox" ng-model="vm.openContainerTransaction" ng-focus="vm.helpModalListener(vm.vari[0].OPEN_CONTAINER_TRANSACTION 'Open_Container_Transaction', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
                 {{ vm.vari[0].OPEN_CONTAINER_TRANSACTION}}
             </label>
         </div>
