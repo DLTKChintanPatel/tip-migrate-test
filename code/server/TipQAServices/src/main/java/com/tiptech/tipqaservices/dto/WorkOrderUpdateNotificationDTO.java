@@ -1,4 +1,4 @@
-// LINT_TAG C97C177AEBB3FE172CE2EE729D56860FFDAF5C4C4E16C9D4312B2F5AC2C28209
+// LINT_TAG 78CD9B8CFF967E6A4041B11D956A11D00D5ED68FCAB5333D699B949ADC48B1A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,15 @@ public class WorkOrderUpdateNotificationDTO {
     private Long changeEventNum;
     private boolean fromChangeEvent;
     private Long workOrderRevision;
+    private boolean stepOrderChangeNotification;
+
+    public boolean isStepOrderChangeNotification() {
+        return stepOrderChangeNotification;
+    }
+
+    public void setStepOrderChangeNotification(boolean stepOrderChangeNotification) {
+        this.stepOrderChangeNotification = stepOrderChangeNotification;
+    }
 
     public boolean isForApprStatus() {
         return forApprStatus;

@@ -1,4 +1,4 @@
-// LINT_TAG 2B3614B6610C963A649117D80ED05395F69B39B1BD422A189E7082F8C4ED974E
+// LINT_TAG 785D34C482ED0D2C238093922546AB8333BCBB2C7AEB1848B8A06DB6DCDDAD1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -256,6 +256,7 @@ public class WorkOrderController {
                     payload.setWorkOrderInfo(r);
                     payload.setAuthorInfo(userInfo);
                     payload.setWorkOrderRevision(r.getWorkOrderRevision());
+                    payload.setStepOrderChangeNotification(true);
                     pushNotificationService.publish(businessUnit, payload);
                 }
                 
