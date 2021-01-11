@@ -1427,9 +1427,7 @@ public class NotificationTemplateService {
             String ccEmails2 = sb2.toString();
 
             Date today = dateUtils.getCurrentDBDate();
-
-            //TODO: What should be the recipient code
-            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, "", rtype, primlog,
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, templateFieldsDTO.getPersonnelId(), rtype, primlog,
                     cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
 
             sendEmailAndInsertLogEmail(emailMsg, today,

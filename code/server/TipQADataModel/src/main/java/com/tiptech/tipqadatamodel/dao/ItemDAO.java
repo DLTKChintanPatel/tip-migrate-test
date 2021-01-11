@@ -1,4 +1,4 @@
-// LINT_TAG D81C7BB9DCE4C4A7FA97108A9321743C508E4AC169199AE46B844D9531F13272
+// LINT_TAG B2CADBEF9E273C5CB9205CF7E9B5E9490A68F77919FC73E11AD12BB4624CB276
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -979,6 +979,12 @@ public class ItemDAO extends BaseDAO {
         if (snLowerLevel.getLlsn() == 0) {
             ZNextId zNextIdSnUpperLevel = getNext("SN_LOWER_LEVEL", snLowerLevel.getBusinessUnit(), "LLSN");
             snLowerLevel.setLlsn(zNextIdSnUpperLevel.getNextId());
+        }
+
+        if(snLowerLevel.getComponentId() == 0) {
+            ZNextId zNextIdSnUpperLevel = getNext("SN_LOWER_LEVEL", snLowerLevel.getBusinessUnit(), "COMPONENT_ID");
+            snLowerLevel.setComponentId(zNextIdSnUpperLevel.getNextId());
+            snLowerLevel.setComponentRev(1);
         }
         
         Session session = sessionFactory.openSession();

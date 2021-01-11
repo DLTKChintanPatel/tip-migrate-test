@@ -1,4 +1,4 @@
-// LINT_TAG B2D6D2E2AF9E991E59B8B7C4F1D1629693E366E878BC164B8AC2F0000EE13AE2
+// LINT_TAG 4A5FE255AE3929D9865CE1E05EBFEEA92BA24EC39ED20703103B55F7990D70D3
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -144,6 +144,11 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     
     public void saveOrUpdateSnLowerLevel(SnLowerLevel snLowerLevel)throws Exception{
         Transaction tx = null;
+        if(snLowerLevel.getComponentId() == 0) {
+            ZNextId zNextIdSnUpperLevel = getNext("SN_LOWER_LEVEL", snLowerLevel.getBusinessUnit(), "COMPONENT_ID");
+            snLowerLevel.setComponentId(zNextIdSnUpperLevel.getNextId());
+            snLowerLevel.setComponentRev(1);
+        }
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();

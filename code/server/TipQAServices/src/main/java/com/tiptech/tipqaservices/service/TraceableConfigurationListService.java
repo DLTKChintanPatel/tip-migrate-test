@@ -1,4 +1,4 @@
-// LINT_TAG E50516AFB64CC941AAA1F93DE8EC91EC19AE4E69CDA366CD95BC0AF584C9C3BE
+// LINT_TAG 4C7C2E6D811F0398C5118890DED0319E8CE3667172C6D52CCF7E3FBFE2CEB71B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1136,7 +1136,6 @@ public class TraceableConfigurationListService {
                     newSnLowerLevel.setItemType("E");
                     newSnLowerLevel.setSoftwareType("N");
                     newSnLowerLevel.setLineReplaceableUnit("F");
-                    newSnLowerLevel.setComponentRev(1);
                     newSnLowerLevel.setQaConfirmed("F");
                     newSnLowerLevel.setCustomerReportable("F");
                     org.springframework.beans.BeanUtils.copyProperties(requestDTO, newSnLowerLevel, PropertyHelper.getNullPropertyNames(requestDTO));
@@ -1149,11 +1148,14 @@ public class TraceableConfigurationListService {
                         newSnLowerLevel.setLlCustMtsn(memosDAO.updateMemo("SN", lowerConfigurationDTO.getLlcustText(), requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn()));
                     }
                     long llsn = traceableConfigurationListDAO.getLlsn(requestDTO.getBusinessUnit());
-                    long componentId = traceableConfigurationListDAO.getComponentId(requestDTO.getBusinessUnit());
                     newSnLowerLevel.setLlsn(llsn);
                     newSnLowerLevel.setWhoModified(requestDTO.getLoginId());
                     newSnLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
-                    newSnLowerLevel.setComponentId(componentId);
+                    if(newSnLowerLevel.getComponentId() == 0 || !requestDTO.isFromTransactMaterial()) {
+                        long componentId = traceableConfigurationListDAO.getComponentId(requestDTO.getBusinessUnit());
+                        newSnLowerLevel.setComponentRev(1);
+                        newSnLowerLevel.setComponentId(componentId);
+                    }
                     newSnLowerLevel.setLlUlsn(requestDTO.getUlsn());
                     newSnLowerLevel.setSnLowerLevelPk(0);   //Force insert of new row. 
                     SnLowerLevelExt lowerLevelExt = new SnLowerLevelExt();

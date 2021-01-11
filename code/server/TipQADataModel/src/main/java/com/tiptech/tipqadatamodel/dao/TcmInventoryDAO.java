@@ -1,4 +1,4 @@
-// LINT_TAG B13FD99B745006CB388F26D37B7F3704EA7E17E18F779FE9D9EA66409846BE76
+// LINT_TAG 65FA6C43ABF562EBE7E2E14F197151D76DFB56CE5F5F0AC46B492D2BED058601
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1532,6 +1532,11 @@ public class TcmInventoryDAO extends BaseDAO{
         Transaction tx = null;
         Boolean isSuccess = false;
         Session session = sessionFactory.openSession();
+        if(record.getComponentId() == 0) {
+            ZNextId zNextIdSnUpperLevel = getNext("SN_LOWER_LEVEL", record.getBusinessUnit(), "COMPONENT_ID");
+            record.setComponentId(zNextIdSnUpperLevel.getNextId());
+            record.setComponentRev(1);
+        }
         try {
             tx = session.beginTransaction();
             if (isNew) {
