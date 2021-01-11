@@ -1,4 +1,4 @@
-// LINT_TAG 448AAF9FE39AB7E89CEA50D3C1259753542D695DB39A614D7F88C965951F76F4
+// LINT_TAG FEA51081CBC6A12A1F91A6AC7196C205757DC926D78BD6B824C1ED30AFC7BC03
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -362,7 +362,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
         this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
         this.specificInstructionAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrp;
-        this.originalRStatus = this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.RStatus : 'A';
+        this.originalRStatus = !this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) ? this.domain.currentSelectedSpecificInstructionRecord.RStatus : 'A';
         this.checkForEditable();
         this.loadSpecificInstrucion();
     }
