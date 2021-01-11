@@ -1,4 +1,4 @@
-// LINT_TAG DE955B667C0031F9C27F5A01C063F0C70FFA3ADF38AAEE15AC41B100DBE4DE5C
+// LINT_TAG F1D83633F3B793F679C2E9A551ADF5BD9C746E20AA05D40D598FDFC09186A080
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2440,8 +2440,13 @@ public class InterfaceCronsService extends InterfaceERPService {
 
         SupplierLetterDistributionRequestDTO supplierLetterDistributionRequestDTO = new SupplierLetterDistributionRequestDTO();
         try {
-            supplierLetterDistributionRequestDTO.setMonth(srLetterDistribution.getMonth());
-            supplierLetterDistributionRequestDTO.setYear(srLetterDistribution.getYear());
+
+            Date now = dateUtils.getCurrentDBDate();
+            int month = DateUtils.getMonthFromDate(now);
+            int year = DateUtils.getYearFromDate(now);
+            supplierLetterDistributionRequestDTO.setMonth(String.valueOf(month));
+            supplierLetterDistributionRequestDTO.setYear(String.valueOf(year));
+
             supplierLetterDistributionRequestDTO.setLimitRating(srLetterDistribution.getLimitRating());
             supplierLetterDistributionRequestDTO.setIncludeMonth(srLetterDistribution.getIncludeMonth());
             supplierLetterDistributionRequestDTO.setUseSupplier(srLetterDistribution.getUseSupplier());
