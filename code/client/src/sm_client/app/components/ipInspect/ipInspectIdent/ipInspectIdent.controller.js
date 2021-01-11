@@ -1,4 +1,4 @@
-// LINT_TAG 2181A1BD2E7ADC1272F1244E62F8546464829679DD98ED0257F6955D25BD154A
+// LINT_TAG 1869219592C1EA348C46C261B7CA1F35A6D9931420DEFE1A0F394D9EF3484CC2
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -42,6 +42,7 @@ class IpInspectIdentController extends IpInspectController {
 
         this.iptypeparamsdomain = iptypeparamsdomain;
         this.isFromIpUiConfig = false;
+        this.canEditIpUiConfig = this.userData.menuAccessMap.IPfrmIpType478.accessType === "E";
         this.domain.setIsStateFromIpUIConfig( false );
         if (this.$state.previousState.name.includes("app.iptypeparams")) {
             this.isFromIpUiConfig = true;
