@@ -1,4 +1,4 @@
-// LINT_TAG D6574F2CCA8A5AFC0A25A52EF3A74A6F9250AF40F43145A2B763667192B853A6
+// LINT_TAG CBDE4CEBD2CCE9FF45E843F9CC3CD487FFD5D2E6784FB0275E2DD88EA103EA3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,7 +121,6 @@ public class GetItemMasterQueryResponseObject {
     private String temperatureControlledItem;
     private Long roomLifeMinutes;
     private Long roomLifeWarningMinutes;
-    @JsonProperty("minimumWarmupDays")
     private Long minimumWarmupMinutes;
     private Long requalificationLimit;
     private String cureType;

@@ -1,4 +1,4 @@
-// LINT_TAG 9A6174CAC276CFFE562F4FCDAB9D3FBE889C609B47E54DCCAA98179561148DF7
+// LINT_TAG BC7DECFD20364FDE21068AEBF839FD5D4AB9400A5158C9293F58CC62002A1EC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,8 +60,20 @@ public class CreateOrUpdateItemMasterHoldRequestDTO extends BaseDTO{
     public void setgItemMaster(GItemMaster gItemMaster) {
         this.gItemMaster = gItemMaster;
     }
-    
-    
-    
-    
+
+    public boolean isCreating() {
+        return isCreating;
+    }
+
+    public void setCreating(boolean creating) {
+        isCreating = creating;
+    }
+
+    public boolean isUpdating() {
+        return isUpdating;
+    }
+
+    public void setUpdating(boolean updating) {
+        isUpdating = updating;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 691E6C46300ACB8E88F9206F50715E089C7D1BC2F22A555E7E74E55C929CCC7C
+// LINT_TAG D44AE05BD88D617BF4B0887B63E92A8FAAA1BAC336006AB94666A2F321C9F5DB
 /*
  */
 package com.tiptech.tipqadatamodel.dto;
@@ -121,7 +121,6 @@ public class ItemMasterDTO {
     private String temperatureControlledItem;
     private Long roomLifeMinutes;
     private Long roomLifeWarningMinutes;
-    private Long minimumWarmupDays;
     private Long requalificationLimit;
     private String cureType;
     private String planningApprovalType;
@@ -135,6 +134,7 @@ public class ItemMasterDTO {
     private Long warnDaysPastManufacture;
     private String suppressMatAllocToHost;
     private Long lifeLimitDays;
+    private Long minimumWarmupMinutes;
 
 
 
@@ -909,14 +909,6 @@ public class ItemMasterDTO {
         this.roomLifeWarningMinutes = roomLifeWarningMinutes;
     }
 
-    public Long getMinimumWarmupDays() {
-        return minimumWarmupDays;
-    }
-
-    public void setMinimumWarmupDays(Long minimumWarmupDays) {
-        this.minimumWarmupDays = minimumWarmupDays;
-    }
-
     public Long getRequalificationLimit() {
         return requalificationLimit;
     }
@@ -1051,5 +1043,13 @@ public class ItemMasterDTO {
 
     public void setLifeLimitDays(Long lifeLimitDays) {
         this.lifeLimitDays = lifeLimitDays;
+    }
+
+    public Long getMinimumWarmupMinutes() {
+        return minimumWarmupMinutes;
+    }
+
+    public void setMinimumWarmupMinutes(Long minimumWarmupMinutes) {
+        this.minimumWarmupMinutes = minimumWarmupMinutes;
     }
 }

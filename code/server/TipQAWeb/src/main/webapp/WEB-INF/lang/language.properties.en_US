@@ -10150,3 +10150,4 @@ SELECT_AGGREGATE_FUCTION = Please select an Aggregate Function
 PROVIDE_SELECT_CLAUSE = Please provide a Select clasue
 PROVIDE_FROM_CLAUSE = Please provide a From clause
 PROVIDE_VALID_QUERY = Please provide a valid Query
+FIND_DESIGN_AUTHORITY = Find Design Authority

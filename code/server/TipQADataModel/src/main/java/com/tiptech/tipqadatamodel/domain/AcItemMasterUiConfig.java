@@ -1,4 +1,4 @@
-// LINT_TAG D70EEB7FDB5A43315F8B8BFBBD58EB2BC22190D771D454693F20434D8D993825
+// LINT_TAG EB2435410E9573856722F12341CDA6ABC17D6C03DAF81B059257DAF09CBDCDA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -158,8 +158,6 @@ public class AcItemMasterUiConfig extends DomainBase {
     private String validateManufacturingPlanRequired;
     private String lockPlanningApprovalType;
     private String validatePlanningApprovalType;
-    private String lockLimitEditUserToChangeInventoryStatusOnly;
-    private String validateLimitEditUserToChangeInventoryStatusOnly;
     private String lockTimeControlledItem;
     private String validateTimeControlledItem;
     private String lockLifeCycleDuration;
@@ -1437,22 +1435,6 @@ public class AcItemMasterUiConfig extends DomainBase {
 
     public void setValidatePlanningApprovalType(String validatePlanningApprovalType) {
         this.validatePlanningApprovalType = validatePlanningApprovalType;
-    }
-
-    public String getLockLimitEditUserToChangeInventoryStatusOnly() {
-        return lockLimitEditUserToChangeInventoryStatusOnly;
-    }
-
-    public void setLockLimitEditUserToChangeInventoryStatusOnly(String lockLimitEditUserToChangeInventoryStatusOnly) {
-        this.lockLimitEditUserToChangeInventoryStatusOnly = lockLimitEditUserToChangeInventoryStatusOnly;
-    }
-
-    public String getValidateLimitEditUserToChangeInventoryStatusOnly() {
-        return validateLimitEditUserToChangeInventoryStatusOnly;
-    }
-
-    public void setValidateLimitEditUserToChangeInventoryStatusOnly(String validateLimitEditUserToChangeInventoryStatusOnly) {
-        this.validateLimitEditUserToChangeInventoryStatusOnly = validateLimitEditUserToChangeInventoryStatusOnly;
     }
 
     public String getLockTimeControlledItem() {

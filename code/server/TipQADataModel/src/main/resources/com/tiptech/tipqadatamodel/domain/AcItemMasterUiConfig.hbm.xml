@@ -88,9 +88,6 @@
         <property name="lockPlanningApprovalType" type="string">
             <column name="L_PLANNING_APPROVAL_TYPE" length="1" not-null="true"/>
         </property>
-        <property name="lockLimitEditUserToChangeInventoryStatusOnly" type="string">
-            <column name="L_LIMIT_EDIT_USER_TO_CHANGE_IN" length="1" not-null="true"/>
-        </property>
         <property name="lockTimeControlledItem" type="string">
             <column name="L_TIME_CONTROLLED_ITEM" length="1" not-null="true"/>
         </property>

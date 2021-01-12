@@ -1,4 +1,4 @@
-// LINT_TAG 2B37C86C49242E35ECB79D60F512C7890BF95ED042B1A5D40078123EAD6D1C46
+// LINT_TAG 5FC48FE079034945712A4CE53FEA04CCDCA41FDECBE46B605B55EB89ECEE1D58
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,10 +70,19 @@ public class PartCriticalityDAO extends BaseDAO {
             sql.append("FROM G_PART_CRITICALITY PART_CRITICALITY ");
             sql.append("WHERE PART_CRITICALITY.BUSINESS_UNIT = :businessUnit ");
             if(req.getPartCriticalityCode() != null) {
-                sql.append("AND PART_CRITICALITY.PART_CRITICALITY_CODE = :partCriticalityCode ");
+                if(req.getPartCriticalityCode().contains("%")) {
+                   sql.append("AND PART_CRITICALITY.PART_CRITICALITY_CODE LIKE :partCriticalityCode ");
+                } else {
+                    sql.append("AND PART_CRITICALITY.PART_CRITICALITY_CODE = :partCriticalityCode ");
+                }
             }
             if(req.getDescription() != null) {
-                sql.append("AND PART_CRITICALITY.PART_CRITICALITY_DESC = :description ");
+                if(req.getDescription().contains("%")) {
+                    sql.append("AND PART_CRITICALITY.PART_CRITICALITY_DESC LIKE :description ");
+                } else {
+                    sql.append("AND PART_CRITICALITY.PART_CRITICALITY_DESC = :description ");
+                }
+
             }
                 
             sql.append("ORDER BY PART_CRITICALITY.PART_CRITICALITY_CODE \n");
