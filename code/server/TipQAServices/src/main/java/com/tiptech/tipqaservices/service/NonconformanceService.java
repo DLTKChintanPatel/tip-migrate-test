@@ -1,4 +1,4 @@
-// LINT_TAG 9C7902A21C6F8704E18E0BF746F5B55AAD11BBEA102E43DD44AC20B5B1071B92
+// LINT_TAG 770D455F4245284B19F387AE160D333C3E8AE5C4CC32C622D06E92AB58AA7B6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -254,6 +254,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -3605,7 +3606,7 @@ public class NonconformanceService {
             }
 
             Map<Long, NcSerialMaster> ncSerialObjects = new HashMap<>();
-            List<NcSerialMaster> ncSerials = nonconformanceDAO.getNcSerialMaster(userInfo.getBusinessUnit());
+            List<NcSerialMaster> ncSerials = nonconformanceDAO.getNcSerialMaster(businessUnit);
             for (NcSerialMaster item : ncSerials) {
                 ncSerialObjects.put(item.getNcTransactSn(), item);
             }
@@ -3642,7 +3643,7 @@ public class NonconformanceService {
             // TWJ-1739
             // We are getting the zNextId here by incrementing with amount of new Serials.
             // This is being done to speed up the create process when the serial quanity is very large.
-            ZNextId transactNext = nonconformanceDAO.getNext("NC_SERIAL_MASTER", userInfo.getBusinessUnit(), "NC_TRANSACT_SN", saveList.size());
+            ZNextId transactNext = nonconformanceDAO.getNext("NC_SERIAL_MASTER", businessUnit, "NC_TRANSACT_SN", saveList.size());
             long zId = transactNext.getNextId();
             for (NcSerialMaster serial : saveList) {
                 serial.setNcTransactSn(zId);
@@ -5211,7 +5212,14 @@ public class NonconformanceService {
     private void updateGWorkOrderOperationsSteps(Nonconform ncRecord) throws SQLException, Exception{
         //Increment scrap quantity if NC dispositioned to scrap
         //Descrement the NCR qty once NC dispositioned to scrap
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(ncRecord.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        try{
+            userInfo.getLoginId();//Testing if accessing userInfo throws exception, if it does than the function was called by interface
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(ncRecord.getBusinessUnit());
+        }catch(BeanCreationException e){
+            businessUnitList = businessUnitService.getBusinessUnitList(ncRecord.getBusinessUnit());
+        }
+
         List<NcLineDataDTO> ncLines = nonconformanceLineDAO.getOrderedNCLineDispositions(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         BigDecimal scrapQty = BigDecimal.ZERO;
         BigDecimal qtyNcr = BigDecimal.ZERO;
@@ -5383,7 +5391,11 @@ public class NonconformanceService {
         nclineDObj.setIsTextRevised("F");
         nclineDObj.setLineNumber(1);
         nclineDObj.setLineQty(nclineObj.getLineQty());
+        try {
         nclineDObj.setLoginid(userInfo.getLoginId());
+        } catch (BeanCreationException e) {
+            nclineDObj.setLoginid(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        }
         nclineDObj.setNdate(dateUtils.getCurrentDBDate());
         nclineDObj.setPopupComplete("F");
         nclineDObj.setReferenceDesignator(nclineObj.getReferenceDesignator());
@@ -5573,7 +5585,11 @@ public class NonconformanceService {
         nclineClsObj.setLineNumber(nclineDObj.getLineNumber());
         nclineClsObj.setRevision(1);
         nclineClsObj.setNdate(dateUtils.getCurrentDBDate());
+        try{
         nclineClsObj.setLoginid(userInfo.getLoginId());
+        }catch(BeanCreationException e){
+            nclineClsObj.setLoginid(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        }
         if(isNullorEmpty(nclineClsObj.getPopupComplete())){
             nclineClsObj.setPopupComplete("F");
         }
