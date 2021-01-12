@@ -11,7 +11,7 @@
                         <label ng-attr-title="{{vm.vari[0].UID_CONFIRMED}}">{{vm.vari[0].UID_CONFIRMED}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.form.uidConfirmed" readonly>
+                        <input type="checkbox" ng-disabled = "vm.viewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.form.uidConfirmed" readonly>
                     </div>
                     <div class="col-sm-2 text-right">
                         <label ng-attr-title="{{vm.vari[0].UID_CONFIRMED_BY}}">{{vm.vari[0].UID_CONFIRMED_BY}}</label>
@@ -41,7 +41,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <fieldset ng-disabled="vm.form.obtainFrom != 'SUPPLIER'">
+                            <fieldset ng-disabled="vm.form.obtainFrom != 'SUPPLIER' || vm.viewOnly">
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].USE_FOR_UID_GENERATION}}">{{vm.vari[0].USE_FOR_UID_GENERATION}}</legend>
                                 <div class="col-sm-2 col-xs-4">
                                     <input type="radio" value="D" ng-change="vm.gVendorSitesChanged()" ng-model="vm.form.cageCode" ng-attr-title="{{vm.vari[0].CAGE_CODE}}">
@@ -74,7 +74,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-3">
-                                        <input type="radio" value="BUSINESS_UNIT" ng-change="vm.setColumns()" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">
+                                        <input type="radio" value="BUSINESS_UNIT" ng-disabled = "vm.viewOnly" ng-change="vm.setColumns()" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">
                                         <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                                     </div>
                                     <div class="col-sm-3">
@@ -89,7 +89,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-3">
-                                        <input type="radio" value="CUSTOMER" ng-change="vm.setColumns()" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].CUSTOMER}}">
+                                        <input type="radio" value="CUSTOMER" ng-disabled = "vm.viewOnly" ng-change="vm.setColumns()" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].CUSTOMER}}">
                                         <label>{{vm.vari[0].CUSTOMER}}</label>
                                     </div>
                                     <div class="col-sm-3 has-feedback">
@@ -104,7 +104,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-3">
-                                        <input type="radio" value="SUPPLIER" ng-change="vm.getSupplier()" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].SUPPLIER}}">
+                                        <input type="radio" value="SUPPLIER" ng-disabled = "vm.viewOnly" ng-change="vm.getSupplier()" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].SUPPLIER}}">
                                         <label>{{vm.vari[0].SUPPLIER}}</label>
                                     </div>
                                     <div class="col-sm-3 has-feedback">
@@ -124,7 +124,7 @@
                                 <label ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <select class="form-control" id="gVendorSitesSelect" ng-disabled="vm.form.obtainFrom != 'SUPPLIER' || vm.fromModule == 'RI'" ng-change="vm.gVendorSitesChanged()" ng-model="vm.form.gVendorSites" ng-options="x as x.siteCode for x in vm.gVendorSitesList"></select>
+                                <select class="form-control" id="gVendorSitesSelect" ng-disabled="vm.form.obtainFrom != 'SUPPLIER' || vm.fromModule == 'RI' || vm.viewOnly" ng-change="vm.gVendorSitesChanged()" ng-model="vm.form.gVendorSites" ng-options="x as x.siteCode for x in vm.gVendorSitesList"></select>
                             </div>
                         </div>
                         <div class="row">
@@ -143,16 +143,16 @@
                                 <button class="btn btn-primary" type="button" ng-disabled="!vm.printEnabled" ng-click="vm.clickPrint()" ng-attr-title="{{vm.vari[0].PRINT}}">
                                     {{vm.vari[0].PRINT}}
                                 </button>
-                                <button class="btn btn-primary" type="button" ng-disabled="!vm.generateEnabled" ng-click="vm.clickGenerate()" ng-attr-title="{{vm.vari[0].GENERATE}}">
+                                <button class="btn btn-primary" type="button" ng-disabled="!vm.generateEnabled || vm.viewOnly" ng-click="vm.clickGenerate()" ng-attr-title="{{vm.vari[0].GENERATE}}">
                                     {{vm.vari[0].GENERATE}}
                                 </button>
-                                <button class="btn btn-primary" type="button" ng-disabled="!vm.confirmEnabled || !vm.allowConfirm" ng-click="vm.clickConfirm()" ng-attr-title="{{vm.vari[0].CONFIRM}}">
+                                <button class="btn btn-primary" type="button" ng-disabled="!vm.confirmEnabled || !vm.allowConfirm || vm.viewOnly" ng-click="vm.clickConfirm()" ng-attr-title="{{vm.vari[0].CONFIRM}}">
                                     {{vm.vari[0].CONFIRM}}
                                 </button>
                                 <button class="btn btn-primary" type="button" ng-disabled="!vm.clearEnabled" ng-click="vm.clickClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">
                                     {{vm.vari[0].CLEAR}}
                                 </button>
-                                <button class="btn btn-primary" type="button" ng-disabled="!vm.applyEnabled" ng-click="vm.clickApply()" ng-attr-title="{{vm.vari[0].APPLY}}">
+                                <button class="btn btn-primary" type="button" ng-disabled="!vm.applyEnabled || vm.viewOnly" ng-click="vm.clickApply()" ng-attr-title="{{vm.vari[0].APPLY}}">
                                     {{vm.vari[0].APPLY}}
                                 </button>
                                 <button class="btn btn-primary" type="button" ng-disabled="!vm.cancelEnabled" ng-click="vm.clickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">

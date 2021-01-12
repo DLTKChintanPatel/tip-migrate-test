@@ -1,4 +1,4 @@
-// LINT_TAG F4B7C7CE62868377A75378872CF962AE02EF00D2032B81D7919A4768D3DDF725
+// LINT_TAG 7615E8DA0DEF204622BF7E25060A441A9D79434275DB8D89439CBDA513E3914F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -29,6 +29,7 @@ class UidFormController {
         this.gVendor = {};
         this.gVendorSitesList = [];
         this.form.gVendorSites = {};
+        this.viewOnly = false;
     }
 
     initialize (rows, allowConfirm, fromModule, riSupplier, riSiteCode) {
@@ -64,6 +65,7 @@ class UidFormController {
         this.form.whoUidConfirmed = null;
         this.form.dateUidConfirmed = null;
         this.savedRow = [];
+        this.viewOnly = (rows && rows[0] && rows[0].isViewOnly) ? true : false;
         if (this.fromModule == 'RI') {
             this.getSupplier();
         }

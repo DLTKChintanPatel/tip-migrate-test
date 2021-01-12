@@ -1,4 +1,4 @@
-// LINT_TAG D91C5C26B598AB91205F9852DC3C4E94B0198A095AAEB92DE94591294DB89CD0
+// LINT_TAG 784B3821878E8F76FDB71D7D4AB123769A92D7DD72E66E66A1B0578CE689E9E1
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignments from '../serialNumAssignments.controller';
@@ -344,8 +344,10 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
             "serialNumber":    this.domain.selectedListRow.serialnum,
             "storedUid":       this.domain.selectedListRow.storedUid,
             "rawUid":          this.domain.selectedListRow.rawUid,
-            "concatenatedUid": this.domain.selectedListRow.concatenatedUid
+            "concatenatedUid": this.domain.selectedListRow.concatenatedUid,
+            "isViewOnly":      this.isSerialNumAssignmentsViewOnly()
         } ];
+
         openUidForm(this, rows, false);
     }
 
