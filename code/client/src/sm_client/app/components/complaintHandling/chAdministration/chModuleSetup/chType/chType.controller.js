@@ -458,7 +458,7 @@ class ChTypeController extends ComponentController {
             this.domain.chTypeGridData = this.domain.savedChTypeGridData;
             this.domain.chTypeGridResults = this.domain.savedChTypeGridResults;
             this.domain.chTypeFilterValue = this.domain.savedChTypeFilterValue;
-            this.domain.isScreenReadOnly = this.savedIsScreenReadOnly;
+            this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
             this.Scope.$broadcast('CH_SHOW_HISTORY_CHANGED');
         }
     }
