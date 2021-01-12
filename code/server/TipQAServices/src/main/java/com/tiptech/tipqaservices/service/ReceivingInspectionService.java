@@ -1,4 +1,4 @@
-// LINT_TAG D5F9E23185D7C6D89C6769D36C3A566CD08FF11C32CF8EF9FE40F84D9CB4E50A
+// LINT_TAG 16256EC6737A55E9133FA09906B43BB8BB7D939BAC1CE428A9E0CEBDF7F06A48
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3699,6 +3699,11 @@ public class ReceivingInspectionService {
                 response.setMessage("ENTER_VALID_PART_NUMBER");
                 return response;
             }
+        }
+
+        if(isNullorEmpty(riRecord.getSupplier()) || "".equals(riRecord.getSupplier().trim())) {
+            response.setMessage("SUPPLIER_CAN_NOT_BE_LEFT_BLANK");
+            return response;
         }
 
         if("R".equals(riRecord.getInspOrigin())) {
