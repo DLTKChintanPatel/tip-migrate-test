@@ -1,4 +1,4 @@
-// LINT_TAG 9829500C7EBC8F7D91E7D2AC37AC2DC0AF9225D6C5D48B9CEB384045FB54BBE7
+// LINT_TAG 6F1613BE95F29D3E7B1D24BE28975A4A547F33D1AF37FA84387E249A4652B367
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7207,6 +7207,8 @@ public class InterfaceToTipQaDataService {
                     if ("D".equals(stgPersonnel.getTransType())) {
                         tmPersonnel.setRStatus("I");
                     }
+                    tmPersonnel.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    tmPersonnel.setDateModified(dateUtils.getCurrentDBDate());
                     // Overwrite settings will not affect this field
                     tmPersonnel.setFirstInitial(stgPersonnel.getMiddleInitial());
 
