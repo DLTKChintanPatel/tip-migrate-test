@@ -130,40 +130,39 @@
             </div>
         </div>
     </div>
-    <div class="row margin-btn-rows">
-        <div class="col-md-10 col-sm-12">
+    <div class="row margin-btn-rows" id="itemMasterTestInspection">
+        <div class="col-md-6 col-sm-12">
             <div class="margin-betn-divs">
                 <span style="padding:0 !important">{{vm.vari[0].TEST_AND_INSPECT_CONTROL}}</span>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-4 col-sm-12 margin-btn-rows">
-                            <label>{{vm.vari[0].CLASS_K_DEFECT_LIMIT }} </label> 
-                            <span>
-                                <select class="form-control" ng-model="vm.itemMasterRecord.classKDefectLimit" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly">
-                                    <option ng-repeat="select in vm.kDefectLimitArray" value="{{select}}">{{select}}</option>
-                                </select> 
-                            </span>                    
+                <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <label >{{vm.vari[0].CLASS_K_DEFECT_LIMIT }} </label>
                     </div>
-                    <div class="col-md-4 col-sm-12 margin-btn-rows">
-                            <label>{{vm.vari[0].EXCESSIVE_REWORK_LIMIT }} </label> 
-                            <span>
-                                <select class="form-control" ng-model="vm.itemMasterRecord.excessiveReworkLimit" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly">
-                                    <option ng-repeat="select in vm.reworkLimitArray" value="{{select}}">{{select}}</option>
-                                </select> 
-                            </span>                    
+                    <div class="col-md-6 col-sm-12">
+                        <select class="form-control" ng-model="vm.itemMasterRecord.classKDefectLimit" ng-options="value for value in vm.kDefectLimitArray"
+                                ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"></select>
                     </div>
-                    <div class="col-md-4 col-sm-12 margin-btn-rows">
-                            <label>{{vm.vari[0].EXCESSIVE_DELIDDING_LIMIT }} </label> 
-                            <span>
-                                <select class="form-control" ng-model="vm.itemMasterRecord.excessiveDeliddingLimit" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly">
-                                    <option ng-repeat="select in vm.dellidingLimitArray" value="{{select}}">{{select}}</option>
-                                </select> 
-                            </span>                    
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <label>{{vm.vari[0].EXCESSIVE_REWORK_LIMIT }} </label>
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <select class="form-control" ng-model="vm.itemMasterRecord.excessiveReworkLimit"  ng-options="value for value in vm.reworkLimitArray"
+                                ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"></select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <label>{{vm.vari[0].EXCESSIVE_DELIDDING_LIMIT }} </label>
+                    </div>
+                    <div class="col-md-6 col-sm-12" style="vertical-align: middle">
+                        <select class="form-control" ng-model="vm.itemMasterRecord.excessiveDeliddingLimit" ng-options="value for value in vm.dellidingLimitArray"
+                                ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"></select>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-12">
             <div class="margin-betn-divs">
                 <span style="padding:0 !important">{{vm.vari[0].RI_PLANNING}}</span>
@@ -172,7 +171,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemMake" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].MAKE, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:10')">
+                                       ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].MAKE, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:10')">
                                 {{vm.vari[0].MAKE}}
                             </span>
                         </label>
@@ -181,7 +180,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemBuy" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].BUY, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:11')">
+                                       ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].BUY, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:11')">
                                 {{vm.vari[0].BUY}}
                             </span>
                         </label>
@@ -190,7 +189,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemCfeGfe" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].CFE_GFE, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:12')">
+                                       ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].CFE_GFE, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:12')">
                                 {{vm.vari[0].CFE_GFE}}
                             </span>
                         </label>
@@ -199,7 +198,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.inspRequired" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_REQUIRED, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:13')">
+                                       ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_REQUIRED, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:13')">
                                 {{vm.vari[0].INSPECTION_REQUIRED}}
                             </span>
                         </label>
@@ -208,7 +207,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.riPlanningRequired"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].RI_PLANNING_REQUIRED, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:14')">
+                                       ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].RI_PLANNING_REQUIRED, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:14')">
                                 {{vm.vari[0].RI_PLANNING_REQUIRED}}
                             </span>
                         </label>

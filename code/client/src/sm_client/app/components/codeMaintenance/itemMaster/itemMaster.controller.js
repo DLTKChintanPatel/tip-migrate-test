@@ -1,4 +1,4 @@
-// LINT_TAG 188F58667A83074E1DAB89D1102AF9B319B367F0CE0179CA3339FC421A146A21
+// LINT_TAG 8ACAB92D50B1C0DC9A5117148D2816AD1779CDA6FFF9FAE570CD2348D2AFD41E
 
 'use strict';
 import $log from 'hlog';
@@ -186,6 +186,7 @@ class ItemMasterController extends ComponentController {
                 "isUpdating":   false,
                 "isActivate":   isActivate ? isActivate : false
             };
+            params.gItemMaster.dateModified = this.dateToFrmtDate(params.gItemMaster.dateModified);
             this.dataService.activateDeactivateItemMasterRecord( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
@@ -698,6 +699,7 @@ class ItemMasterController extends ComponentController {
                 "gItemMaster":     this.domain.selectedListRow,
                 "operationType":   operationType
             };
+            params.gItemMaster.dateModified = this.dateToFrmtDate(params.gItemMaster.dateModified);
             this.dataService.saveOrUpdateItemMasterHold(params).then(data =>{
                 if (data.data.message) {
                     this.warningMessage = data.data.message;

@@ -1,4 +1,4 @@
-// LINT_TAG 48A8059FA3E4C0CA059074018A5A5CF910AE9FABC312F01E94B8D605145B8513
+// LINT_TAG B7F1BC27D6B7856DA6CD42E794E50ADD3AA229BC526A2182F951E879F385188
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -193,7 +193,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
+                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridProcessCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -212,7 +212,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                                     self.dataChanged();
                                 }
                             });
-                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
+                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openGridProcessCodeFindForm(${options.rowIndex})">`;
@@ -228,7 +228,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
+                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridOperationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -247,7 +247,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                                     self.dataChanged();
                                 }
                             });
-                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
+                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openGridOperationCodeFindForm(${options.rowIndex})">`;
@@ -263,7 +263,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
+                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -279,7 +279,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                                     self.dataChanged();
                                 }
                             });
-                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
+                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openLoginIdForm(${options.rowIndex})">`;

@@ -4166,6 +4166,12 @@ ul.breadcrumb li a:hover {
   padding: 0 1px 0 10px
 }
 
+#itemMasterTestInspection label {
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+}
+
 .bold-red {
   color: $tipweb-red-clr !important;
 	font-weight: bold !important;
