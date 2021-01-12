@@ -1,4 +1,4 @@
-// LINT_TAG 72880D30E7D6F52196F5468302507F4899946A9303D9DCA6BB187870FEAB156D
+// LINT_TAG E5DDDC89095863E70A8392483C2C9CA6BDCF096206DDCD3C41C84F6EA91F9935
 'use strict';
 import LocationCodeController from '../locationCode.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -19,6 +19,10 @@ class LocationCodeFormViewController extends LocationCodeController {
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
+        }
+
+        if (this.domain.newRecord) {
+            this.domain.recordEdited = true;
         }
 
         if (this.domain.recordEdited) {
@@ -80,6 +84,7 @@ class LocationCodeFormViewController extends LocationCodeController {
                 "useLocToBinLocRel": "F",
                 "locateCode":        "",
             };
+            self.domain.recordEdited = true;
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
