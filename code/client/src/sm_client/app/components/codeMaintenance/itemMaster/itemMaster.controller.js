@@ -707,6 +707,7 @@ class ItemMasterController extends ComponentController {
                 } else {
                     //update itemmaster
                     if ((operationType == "HOLD" || operationType == "RELEASE") && data.data.gItemMaster) {
+                        data.data.gItemMaster.dateModified = new Date(data.data.gItemMaster.dateModified);
                         this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex] = data.data.gItemMaster;
                         this.domain.selectedListRow = data.data.gItemMaster;
                     }
