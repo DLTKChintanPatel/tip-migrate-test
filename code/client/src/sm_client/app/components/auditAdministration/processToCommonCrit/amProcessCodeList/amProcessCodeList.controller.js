@@ -1,4 +1,4 @@
-// LINT_TAG 5BE6A7A2141619CA8FFC159C640A7865CCA2361FB33C8492B51D8BCCB80A0551
+// LINT_TAG 237B6D59FAF5816228C8F933F0414FFD611FBCF278003067C532C1E237BBD908
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -66,16 +66,16 @@ class AmProcessCodeListController extends ProcessToCommonRelation {
             }   
             this.mapSource.filter(filter ? filter: null);
             this.mapSource.sort(sortOptions ? sortOptions:null);
-            this.domain.processList = this.mapSource.store()._array;
+            this.domain.processList = this.mapSource.store()._array.slice();
             // dataGrid.filter(filter);
             let self_ = this
             if (filter || sortOptions){
                 this.mapSource.load()
-                .done(function (items) {
-                    $log.info('My filtered datasource', items);
-                    
-                    self_.domain.processList= items;
-                });
+                    .done(function (items) {
+                        $log.info('My filtered datasource', items);
+                        self_.domain.processList = items;
+                        self_.domain.setCurrentProcessCodeData(self_.domain.currentProcessCodeData);
+                    });
             }
 
         }
@@ -116,7 +116,7 @@ class AmProcessCodeListController extends ProcessToCommonRelation {
 
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.amProcessCodeListGridContainer);
-        dataGrid.selectRows(this.domain.currentProcessCodeData, false);
+        dataGrid.selectRows(this.domain.getCurrentProcessCodeData(), false);
     }
 
     isEmpty(obj) {
