@@ -1,4 +1,4 @@
-// LINT_TAG B289C95247047C3C3616D705386FFE48A06CA3F16CE9B455FD90B54C3EFCA87D
+// LINT_TAG D689CD7A1D0E55349BB364EF1D941BECF77F5F3009A3E67D70F27236B61AE99F
 'use strict';
 import $log from 'hlog';
 
@@ -18,16 +18,16 @@ class ProcessToCommonRelationDomain {
         $log.info( 'amProcessToCommonRelationDomain', AP.get( this ) );
     }
 
-    setProcessList(data){
+    setProcessList(data) {
         this.processList = data;
     }
 
-    getProcessList(){
-        return this.processList
+    getProcessList() {
+        return this.processList;
     }
 
-    getCurrentProcessCodeData(){
-        return this.currentProcessData 
+    getCurrentProcessCodeData() {
+        return this.currentProcessData;
     }
 
     setCurrentProcessCodeData(data) {
@@ -35,20 +35,20 @@ class ProcessToCommonRelationDomain {
         this.currentProcessData = data;
     }
 
-    getProcessListForUI(){
-        return this.processListForUI
+    getProcessListForUI() {
+        return this.processListForUI;
     }
 
-    setProcessListForUI(data){
-        this.processListForUI = data
+    setProcessListForUI(data) {
+        this.processListForUI = data;
     }
 
-    clearProcessToCommCritDomain(){
-        this.processList = []
-        this.currentProcessData ={};
-        this.currentProcessRecordIndex = 0
-        this.processListForUI =[]
-        this.processGridState = {}
+    clearProcessToCommCritDomain() {
+        this.processList = [];
+        this.currentProcessData = {};
+        this.currentProcessRecordIndex = 0;
+        this.processListForUI = [];
+        this.processGridState = {};
     }
 
     static factory () {

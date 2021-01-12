@@ -1,9 +1,9 @@
-// LINT_TAG 237B6D59FAF5816228C8F933F0414FFD611FBCF278003067C532C1E237BBD908
+// LINT_TAG 75BCE8B26F425F3F8E090C098728E26550EABB4A5D55F4A6257BEE0681635162
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 
 class AmProcessCodeListController extends ProcessToCommonRelation {
     constructor(amProcessCodeListService, dataService, $state, amprocesstocommonrelationdomain, $stateParams, $q, $scope) {
@@ -18,58 +18,58 @@ class AmProcessCodeListController extends ProcessToCommonRelation {
         this.amProcessListGridData = this.domain.getProcessListForUI();
 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.amProcessListGridData,
-            paginate: false
-        });  
+            "store":    this.amProcessListGridData,
+            "paginate": false
+        });
         this.gridcanedit = false;
-        var self = this
+        var self = this;
 
-        $scope.$on('PROCESS_CHANGED',function(event,arg){
+        $scope.$on('PROCESS_CHANGED', function(event, arg) {
             self.changeSelectedRow();
-         });
+        });
     }
 
-    getGridConfig(){
+    getGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.amProcessCodeListService.getProcessListGridColumns(this.vari[0]);
         gridConfig['paging'] = {
-            pageSize: 10
-        }
-        gridConfig['height'] = 500
+            "pageSize": 10
+        };
+        gridConfig['height'] = 500;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
         gridConfig['onInitialized'] = (e) =>{
-            if(!this.isEmpty(this.domain.processGridState)){
-                if(!this.isEmpty(this.domain.currentProcessCodeData)){
-                    this.domain.processGridState.selectedRowKeys = this.domain.currentProcessCodeData
+            if (!this.isEmpty(this.domain.processGridState)) {
+                if (!this.isEmpty(this.domain.currentProcessCodeData)) {
+                    this.domain.processGridState.selectedRowKeys = this.domain.currentProcessCodeData;
                 }
                 e.component.state(this.domain.processGridState);
             }
-        }
+        };
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = getGridInstance(this.amProcessCodeListGridContainer);
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-            if(filter){
-                this.domain.currentProcessCodeData = {}
+            if (filter) {
+                this.domain.currentProcessCodeData = {};
             }
-            if(!this.isEmpty(this.domain.currentProcessCodeData)){
+            if (!this.isEmpty(this.domain.currentProcessCodeData)) {
                 this.changeSelectedRow();
-            }else{
+            } else {
                 e.component.selectRowsByIndexes(0);
-                this.domain.currentProcessCodeData = e.component.getSelectedRowsData()[0]
-                this.updateHeaderInfo(e.component.getSelectedRowsData()[0])
-            }   
-            this.mapSource.filter(filter ? filter: null);
-            this.mapSource.sort(sortOptions ? sortOptions:null);
+                this.domain.currentProcessCodeData = e.component.getSelectedRowsData()[0];
+                this.updateHeaderInfo(e.component.getSelectedRowsData()[0]);
+            }
+            this.mapSource.filter(filter ? filter : null);
+            this.mapSource.sort(sortOptions ? sortOptions : null);
             this.domain.processList = this.mapSource.store()._array.slice();
             // dataGrid.filter(filter);
-            let self_ = this
-            if (filter || sortOptions){
+            let self_ = this;
+            if (filter || sortOptions) {
                 this.mapSource.load()
                     .done(function (items) {
                         $log.info('My filtered datasource', items);
@@ -77,56 +77,49 @@ class AmProcessCodeListController extends ProcessToCommonRelation {
                         self_.domain.setCurrentProcessCodeData(self_.domain.currentProcessCodeData);
                     });
             }
-
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
+        };
+        gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.setCurrentProcessCodeData(e.selectedRowsData[0]);
             this.updateHeaderInfo(e.selectedRowsData[0]);
-            
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
                 this.changeState();
             }
-            
-        }
+        };
         gridConfig['onDisposing'] = (e) => {
-            
             this.domain.processGridState = e.component.state() ;
             $log.info('onDisposing', e);
-            
-        }
-        return gridConfig;   
+        };
+        return gridConfig;
     }
 
-    changeState(){
+    changeState() {
         this.$state.go('app.amprocesstocommonrelation.amprocesstocommoncrit');
     }
 
-    updateHeaderInfo(data){
-        if(data){
+    updateHeaderInfo(data) {
+        if (data) {
             this.domain.currentProcessRecordIndex = this.domain.processListForUI.indexOf(data);
-            $("#processCode").val(data.processCode)
-            $("#procCodeDesc").val(data.processDesc)
+            $("#processCode").val(data.processCode);
+            $("#procCodeDesc").val(data.processDesc);
         }
-
     }
 
-    changeSelectedRow(){
+    changeSelectedRow() {
         let dataGrid = getGridInstance(this.amProcessCodeListGridContainer);
         dataGrid.selectRows(this.domain.getCurrentProcessCodeData(), false);
     }
 
     isEmpty(obj) {
-        for(var key in obj) {
-            if(obj.hasOwnProperty(key))
+        for (var key in obj) {
+            if (obj.hasOwnProperty(key))
                 return false;
         }
         return true;
     }
-
 }
 
 export default AmProcessCodeListController;
