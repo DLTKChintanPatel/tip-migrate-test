@@ -228,17 +228,17 @@ rjw: Hide this for now, DPMO needs to be redesigned per Jim
                 <div class="col-sm-7">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="qual1Month" readonly ng-model="vm.domain.month1Matrix.summary.qualitySummary" name="qual1Month" name="qual1Month" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="qual1Month" readonly ng-model="vm.domain.month1Matrix.summary.qualitySummary" name="qual1Month" name="qual1Month" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].QUALITY_1_MONTH, 'Quality_Month_Average', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:13')">
                 </div>
                 <div class="col-sm-1">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="del2Month" readonly ng-model="vm.domain.month1Matrix.summary.deliverySummary" name="del2Month" name="del2Month" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="del2Month" readonly ng-model="vm.domain.month1Matrix.summary.deliverySummary" name="del2Month" name="del2Month" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DELIVERY_1_MONTH, 'Delivery_1_Month, '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:14')">
                 </div>
                 <div class="col-sm-1">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="over1Month" readonly ng-model="vm.domain.month1Matrix.summary.overallSummary" name="over1Month" name="over1Month" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="over1Month" readonly ng-model="vm.domain.month1Matrix.summary.overallSummary" name="over1Month" name="over1Month" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].QUALITY_1_MONTH, 'Quality_Month_Average', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:15')">
                 </div>
             </div>
             <!--<div class="col-sm-4">
@@ -264,15 +264,15 @@ rjw: Hide this for now, DPMO needs to be redesigned per Jim
                 </div>
                 <div class="col-sm-7"><label for="poActivity" style="float:right">{{vm.vari[0].PURCHASING_ACTIVITY}}</label></div>
                 <div class="col-sm-5">
-                    <input type="text" size="7" class="form-control input-sm" id="poActivity" readonly ng-model="vm.domain.poDelivery.activeAbbr" name="poActivity" name="poActivity" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="poActivity" readonly ng-model="vm.domain.poDelivery.activeAbbr" name="poActivity" name="poActivity" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PURCHASING_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:16')">
                 </div>
                 <div class="col-sm-7"><label for="deliveryActivity" style="float:right">{{vm.vari[0].RECEIVING_ACTIVITY}}</label></div>
                 <div class="col-sm-5">
-                    <input type="text" size="7" class="form-control input-sm" id="deliveryActivity" readonly ng-model="vm.domain.riDelivery.activeAbbr" name="deliveryActivity" name="deliveryActivity" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="deliveryActivity" readonly ng-model="vm.domain.riDelivery.activeAbbr" name="deliveryActivity" name="deliveryActivity" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVING_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:17')">
                 </div>
                 <div class="col-sm-7"><label for="ncActivity" style="float:right">{{vm.vari[0].NONCONFORMANCE_ACTIVITY}}</label></div>
                 <div class="col-sm-5">
-                    <input type="text" size="7" class="form-control input-sm" id="ncActivity" readonly ng-model="vm.domain.ncRate.activeAbbr" name="ncActivity" name="ncActivity" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="ncActivity" readonly ng-model="vm.domain.ncRate.activeAbbr" name="ncActivity" name="ncActivity" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NONCONFORMANCE_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:18')">
                 </div>
             </div>
             <div class="col-sm-12">&nbsp;</div>
