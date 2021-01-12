@@ -1,4 +1,4 @@
-// LINT_TAG 7D05031CF1199EEC2D9310CC75AEF99B7A2EDB2121486B197151BEEF5DAB5838
+// LINT_TAG 4C7337B19DA59CBF592595F21F8FC0A07B45824B65366451BA5B409E9464B20
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -187,11 +187,16 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self.domain.currentRiMaintenanceGridResults = items;
+                            const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRI);
                             // if (!self.domain.firstRILoad) {
-                            self.domain.currentRIIndex = 0;
-                            self.domain.currentSelectedRI = self.domain.currentRiMaintenanceGridResults[self.domain.currentRIIndex];
-                            super.initializeRiRecord();
-                            self.changeSelectedRow();
+                            if (newCurrentRecordIndex == -1) {
+                                self.domain.currentRIIndex = 0;
+                                self.domain.currentSelectedRI = self.domain.currentRiMaintenanceGridResults[self.domain.currentRIIndex];
+                                super.initializeRiRecord();
+                                self.changeSelectedRow();
+                            } else {
+                                self.domain.currentRIIndex = newCurrentRecordIndex;
+                            }
                             // } else {
                             self.domain.firstRILoad = false;
                             // }
