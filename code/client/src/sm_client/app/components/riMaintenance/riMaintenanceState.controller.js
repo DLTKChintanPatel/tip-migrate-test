@@ -1,4 +1,4 @@
-// LINT_TAG C2B42889EAFBEEC3514B4BFB597EF2756C996180FCBA6E14D4128FE81C97CD9A
+// LINT_TAG BE7EAAF8C6527FCCE3A2037F3A7B3EBFC071B3D59E0287EC3E9C0E551BA082CB
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -312,6 +312,10 @@ class RiMaintenanceStateController extends RiMaintenanceController {
         } else if (data.message == 'ENTER_VALID_PART_NUMBER') {
             this.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusIdentificationField('partNumber');
+            });
+        } else if (data.message == 'SUPPLIER_CAN_NOT_BE_LEFT_BLANK') {
+            this.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.focusIdentificationField('supplier');
             });
         } else if (data.message == 'PLEASE_ENTER_A_DATE_RECEIVED_BEFORE_CONTINUING') {
             this.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {

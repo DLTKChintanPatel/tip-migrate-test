@@ -1,4 +1,4 @@
-// LINT_TAG BA93DCBB7D76CF733608DE9EF552C082B99936ECD09B394FD76279595D4AC322
+// LINT_TAG 27869C8D5FA8BB1787BFDB2ACD00B980CD2C545F75A52FE6F6C89AD21231D05E
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -663,10 +663,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "displayLabelID":          "SUPPLIER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false, // this.domain.riSetup.supplierValidate == 'V',
+                "isRequired":              true, // this.domain.riSetup.supplierValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['supplier'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
+                "maxlength":               30,
                 "bindValue":               "supplier",
                 "ngChangeEventName":       "supplierEditUpdated",
                 "isLockIconVisible":       false,
@@ -688,7 +688,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec",
-                "maxlength":               255,
+                "maxlength":               80,
                 "bindValue":               "vname",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,
@@ -707,7 +707,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequired":              false, // this.domain.riSetup.supplierValidate == 'V' && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['siteCode'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
+                "maxlength":               15,
                 "bindValue":               "siteCode",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       true,
