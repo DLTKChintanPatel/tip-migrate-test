@@ -1427,7 +1427,9 @@ public class NotificationTemplateService {
             String ccEmails2 = sb2.toString();
 
             Date today = dateUtils.getCurrentDBDate();
-            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, templateFieldsDTO.getPersonnelId(), rtype, primlog,
+            // Since recipient cannot be blank or null, we are setting personnel id as recipient
+            String recipientCode = StringHelper.isNullorEmpty(templateFieldsDTO.getPersonnelId()) ? primlog: templateFieldsDTO.getPersonnelId();
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, recipientCode, rtype, primlog,
                     cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
 
             sendEmailAndInsertLogEmail(emailMsg, today,

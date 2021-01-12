@@ -1,4 +1,4 @@
-// LINT_TAG 21FC34B65FBE8A2E951A8FAB19ACB3862ADBF095AC68CAF56CB2EFB26E0DB232
+// LINT_TAG A9C608B7CBCA63B55A5D8BB2F8BA07CF2CF2D617B7D56F61E1A02BF245875763
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -902,6 +902,7 @@ public class TrainingManagementService {
                                   "training which is scheduled to begin on <Planned Start Date>.";
 
                           toIds.add(tmClassSchedule.getPersonnelId());
+                          templateFieldsDTO.setPersonnelId(tmClassSchedule.getPersonnelId());
                           templateFieldsDTO.setPersonnelFirstName(result.getFirstname());
                           templateFieldsDTO.setPersonnelLastName(result.getLastname());
                           templateFieldsDTO.setCourseDesc(tmClassScheduleDTO.getCourseDesc());
