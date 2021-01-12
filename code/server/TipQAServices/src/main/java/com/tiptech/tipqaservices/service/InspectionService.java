@@ -1,4 +1,4 @@
-// LINT_TAG 81E2609C894D9ECFD5A49A528EC3A84BEF05A7104C1DE9967A4797788D6A389A
+// LINT_TAG BD6064A0714283B392CDFF8925BE0D291F238AB8E2FF710C6C30EC39392DF899
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6455,7 +6455,7 @@ public class InspectionService {
 
     private IpSkipLot saveAndFetchIpSkipLot(IpSkipLot ipSkipLot, boolean isNew, String businessUnit) {
         ipSkipLotDAO.saveOrUpdateIpSkipLot(ipSkipLot, isNew);
-        return ipSkipLotDAO.getIpSkipLotRecord(null,
+        return ipSkipLotDAO.getIpSkipLotRecord(ipSkipLot.getPartGroup(),
                 ipSkipLot.getPartNumber(), ipSkipLot.getOperationCode(), ipSkipLot.getPartRevision(),
                 "A", businessUnit, false);
     }
