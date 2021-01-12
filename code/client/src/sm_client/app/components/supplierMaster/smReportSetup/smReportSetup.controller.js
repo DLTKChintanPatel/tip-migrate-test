@@ -605,6 +605,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "smRecord",
                 "bindValue":         "ratingAlertUser",
+                "maxlength":          8,
                 "ngChangeEventName": "dataModified",
                 "ngClickEventName":  "openloginIdFind",
                 "helpdoc_key": "RATING_ALERT_NOTIFICATION"
