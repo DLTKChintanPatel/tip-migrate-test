@@ -1,4 +1,4 @@
-// LINT_TAG BA4C4486B79801462E68DDA3795668DA9FD88F7E30E782EA5D1D6517D7EF00AC
+// LINT_TAG C9BEE35070B1567022DB4184E98315B58EDD40A15D30ADC46527B3129DF20D8C
 'use strict';
 
 import $log from 'hlog';
@@ -350,7 +350,7 @@ class IpMainIdentController extends IpMainController {
 
     workCenterFindFormGridClickOK(rowData) {
         angular.element('#workCenterQuery').modal('hide');
-        this.domain.inspectDetails.ipRec.workCenter = rowData[0].workCenter;
+        this.domain.inspectDetails.ipRec.workCenter = rowData.workCenter;
         this.valChanged();
     }
 
