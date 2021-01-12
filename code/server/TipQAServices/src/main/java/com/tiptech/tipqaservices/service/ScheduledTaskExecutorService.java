@@ -20,10 +20,13 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class ScheduledTaskExecutorService {
     
-    private static ScheduledExecutorService executor = Executors.newScheduledThreadPool(20);
-    
+    private static ScheduledExecutorService executor;
+
     public static ScheduledExecutorService getInstance(){
-        System.out.println("ScheduledExecutor Service instance returned");
+        if(executor == null) {
+            System.out.println("ScheduledExecutor Service instantiated");
+            executor = Executors.newScheduledThreadPool(25);
+        }
         return executor;
     }
     
