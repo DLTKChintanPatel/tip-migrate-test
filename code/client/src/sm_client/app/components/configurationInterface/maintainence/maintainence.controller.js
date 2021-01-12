@@ -1,4 +1,4 @@
-// LINT_TAG 45B61D1DA06DA2CF2FE3A917F33848DDB581F75B4B059979A5B1F36EC00B0F07
+// LINT_TAG 9BF999345EF33C2E6581AF6DBC7BCDD85245E3E63F92CC32325E6F510B59C776
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -427,7 +427,7 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].PO_LINE_ITEM;
-                if (!this.queryData.mrpType === "SAP") {
+                if (!(this.queryData.mrpType === "SAP")) {
                     agent = {
                         "grid": "poLineItemClause"
                     };
@@ -894,7 +894,7 @@ class maintainenceController extends configurationInterface {
                 break;
             case "POLine":
                 saveRequest.stgPoLineItemData = toBeSavedOrUpdatedRows[0];
-                if (!this.queryData.mrpType === "SAP") {
+                if (!(this.queryData.mrpType === "SAP")) {
                     saveRequest.stgPoLineItemClauseData = toBeSavedOrUpdatedRows[1];
                 }
                 break;
@@ -1382,7 +1382,7 @@ class maintainenceController extends configurationInterface {
                 if (parentGrid == 'poLineItem') {
                     this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPoLineItemData ? agentGridData.stgPoLineItemData : [];
                     return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-                } else if (parentGrid == 'poLineItemClause' && !this.queryData.mrpType === "SAP") {
+                } else if (parentGrid == 'poLineItemClause' && !(this.queryData.mrpType === "SAP")) {
                     this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPoLineItemClauseData ? agentGridData.stgPoLineItemClauseData : [];
                     return this.agentMaintenanceGrid[this.agentGrids[1].grid];
                 }
