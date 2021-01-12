@@ -1,4 +1,4 @@
-// LINT_TAG 445B794BE8BE6EE56600B09E716D136B8771A06287227FEEC26C140B1CFD156F
+// LINT_TAG 219BC7DB827A667DB8806B4F83F5D1E07CAA9DE8265699897F2AEA88240FC33D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1225,11 +1225,13 @@ public class AdvProductQualityService extends BaseDAO {
             advProductQualityDAO.saveOrUpdate(apqAppr);
             if (!apqAppr.getApprovalStatus().equals("REJ")) {
                 ApqTypeHist typeHist = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), businessUnitList);
-                populateReassignFieldsAndSendEmail(apqRecord, typeHist, request.getReassignTo(), null, null, true, false, advProductQualityDAO.getApqApprovalsList(apqRecord.getApqsn()));
-                apqRecord.setRevision(apqRecord.getRevision() + 1);
-                apqRecord.setWhoModified(userInfo.getLoginId());
-                apqRecord.setDateModified(now);
-                advProductQualityDAO.updateApqRecord(apqRecord);
+                if (!isNullorEmpty(request.getReassignTo())) {
+                    populateReassignFieldsAndSendEmail(apqRecord, typeHist, request.getReassignTo(), null, null, true, false, advProductQualityDAO.getApqApprovalsList(apqRecord.getApqsn()));
+                    apqRecord.setRevision(apqRecord.getRevision() + 1);
+                    apqRecord.setWhoModified(userInfo.getLoginId());
+                    apqRecord.setDateModified(now);
+                    advProductQualityDAO.updateApqRecord(apqRecord);
+                }
                 response.setApqRecord(apqRecord);
             }
         }
