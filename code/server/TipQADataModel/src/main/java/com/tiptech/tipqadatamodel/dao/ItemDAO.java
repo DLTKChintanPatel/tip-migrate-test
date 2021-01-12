@@ -1,4 +1,4 @@
-// LINT_TAG B2CADBEF9E273C5CB9205CF7E9B5E9490A68F77919FC73E11AD12BB4624CB276
+// LINT_TAG 9D46D5B595D288B8A615ADABA2F064EAFB2195615E1F1ABF45B0EAF58756AB59
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2319,7 +2319,7 @@ public class ItemDAO extends BaseDAO {
         //Date
         
         if(!isNullorEmpty(request.getAllowSnSpecialChars())){
-            sql.append(" AND (ALLOW_SN_SPECIAL_CHARS = :allowSnSpecialNumber) ");
+            sql.append(" AND (ALLOW_SN_SPECIAL_CHARS = :allowSnSpecialChars) ");
         }
         
         if(!isNullorEmpty(request.getTraceBySerialNumber())){
@@ -2425,7 +2425,7 @@ public class ItemDAO extends BaseDAO {
         }
         
         if(!isNullorEmpty(request.getPrvntWoCloseRoutedQty())){
-            sql.append(" AND (PRVNT_WO_CLOSE_ROUTED_QTY = :prvntWoCloseRouteQty) ");
+            sql.append(" AND (PRVNT_WO_CLOSE_ROUTED_QTY = :prvntWoCloseRoutedQty) ");
         }
         
         if(!isNullorEmpty(request.getProprietary())){
@@ -2668,7 +2668,7 @@ public class ItemDAO extends BaseDAO {
         }
         
         if(!isNullorEmpty(request.getEndUsePartModelNumberLoginId()) || !isNullorEmpty(request.getEmailReceipt())){
-             sql.append(" AND MODEL_NUMBER IN (SELECT MODEL_NUMBER FROM G_MODEL_TO_LOGIN_REL WHERE BUSINESS_UNIT IN (:businessUnitList) \n");
+             sql.append(" AND MODEL_NUMBER IN (SELECT MODEL_NUMBER FROM G_MODEL_TO_LOGINID_REL WHERE BUSINESS_UNIT IN (:businessUnitList) \n");
                 if(!isNullorEmpty(request.getEndUsePartModelNumberLoginId())){
                     if(request.getEndUsePartModelNumberLoginId().contains("%") || request.getEndUsePartModelNumberLoginId().contains("_")){
                         sql.append(" AND (LOGINID like :endUsePartModelNumberLoginId)\n");
@@ -2710,6 +2710,22 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNull(request.getRequalificationLimit())) {
             sql.append(" AND (REQUALIFICATION_LIMIT = :requalificationLimit)\n");
+        }
+
+        if(!isNull(request.getRouteNumber())) {
+            sql.append(" AND (ROUTE_NUMBER = :routeNumber)\n");
+        }
+
+        if (!isNull(request.getPartStdCost())) {
+            sql.append(" AND (PART_STD_COST = :partStdCost)\n");
+        }
+
+        if (!isNullorEmpty(request.getUnitOfMeasure())) {
+            if (request.getUnitOfMeasure().contains("_") || request.getUnitOfMeasure().contains("%")) {
+                sql.append(" AND (UNIT_OF_MEASURE like :unitOfMeasure)\n");
+            } else {
+                sql.append(" AND (UNIT_OF_MEASURE = :unitOfMeasure)\n");
+            }
         }
         
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
@@ -2760,7 +2776,7 @@ public class ItemDAO extends BaseDAO {
             query.setParameter("prodGroup", request.getProdGroup());
         }
         if(!isNullorEmpty(request.getProductSubgroup())){
-            query.setParameter("productSubgroup", request.getProductSubgroup());
+            query.setParameter("prodSubgroup", request.getProductSubgroup());
         }
         if(!isNullorEmpty(request.getRouteCodeSn())){
             query.setParameter("routeCodeSn", request.getRouteCodeSn());
@@ -2886,7 +2902,7 @@ public class ItemDAO extends BaseDAO {
             query.setParameter("manageByAssetNumber", request.getManageByAssetNumber());
         }
         if(!isNullorEmpty(request.getExternallyManaged())){
-            query.setParameter("enaternallyManaged", request.getExternallyManaged());
+            query.setParameter("externallyManaged", request.getExternallyManaged());
         }
         if(!isNull(request.getReceivingOpportunityCount())){
             query.setParameter("receivingOpportunityCount", request.getReceivingOpportunityCount());
@@ -2903,10 +2919,10 @@ public class ItemDAO extends BaseDAO {
         if(!isNullorEmpty(request.getSoftwareTypeCsc())){
             query.setParameter("softwareTypeCsc", request.getSoftwareTypeCsc());
         }
-        if(!isNullorEmpty(request.getSoftwareTypeCsc())){
+        if(!isNullorEmpty(request.getSoftwareTypeCsci())){
             query.setParameter("softwareTypeCsci", request.getSoftwareTypeCsci());
         }
-        if(!isNullorEmpty(request.getSoftwareTypeCsc())){
+        if(!isNullorEmpty(request.getSoftwareTypeNa())){
             query.setParameter("softwareTypeNa", request.getSoftwareTypeNa());
         }
         if(!isNullorEmpty(request.getItemTypeEng())){
@@ -2996,6 +3012,18 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNull(request.getRequalificationLimit())) {
             query.setParameter( "requalificationLimit",  request.getRequalificationLimit());
+        }
+
+        if(!isNull(request.getRouteNumber())) {
+            query.setParameter( "routeNumber",  request.getRouteNumber());
+        }
+
+        if (!isNull(request.getPartStdCost())) {
+            query.setParameter( "partStdCost",  request.getPartStdCost());
+        }
+
+        if (!isNullorEmpty(request.getUnitOfMeasure())) {
+            query.setParameter( "unitOfMeasure",  request.getUnitOfMeasure());
         }
 //        query.setParameter("rStatus", request.getrStatus());
         
