@@ -1,4 +1,4 @@
-// LINT_TAG F35460DCA1CBA5DB1369C9827B436A5E384C9766B74E844A8B492DB1DC7263CA
+// LINT_TAG 63A6CDD57953BF6F808A0B422FBCF7B62CCECD8639F239A20B2035F8BCA8C024
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -67,20 +67,13 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
                         //this.domain.originalGridData.push(data.assetRecord);
                         this.domain.originalGridData.push(data);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                        this.domain.currentSelectedRecord.industrialSecClass = data.industrialSecClass;
-                        this.domain.currentSelectedRecord.industrialSecClassDesc = data.industrialSecClassDesc;
-                        this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
-                        this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].industrialSecClass   = data.industrialSecClass;
                         this.domain.originalGridData[this.domain.currentRecordIndex].industrialSecClassDesc   = data.industrialSecClassDesc;
                         this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy   = data.revisedBy;
                         this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised   = data.dateRevised;
                     }
-                    this.domain.currentSelectedRecord.industrialSecClass = data.industrialSecClass;
-                    this.domain.currentSelectedRecord.industrialSecClassDesc = data.industrialSecClassDesc;
-                    this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
-                    this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
+                    this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                     //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
