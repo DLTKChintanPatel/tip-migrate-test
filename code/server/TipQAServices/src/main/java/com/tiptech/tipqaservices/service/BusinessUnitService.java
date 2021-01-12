@@ -717,7 +717,7 @@ public class BusinessUnitService {
     private void handleIpModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();
         ZNextId zNextIdForIpCrit = new ZNextId(0, "IP_CRITERIA", "CRIT_SN", 1, businessUnit);
-        IpCriteria ipCriteria = new IpCriteria(0, 1, "DFLT", "DFLT", "DFLT", "DFLT", Long.valueOf(1), "Default Criteria", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "%", "DFLT", "N", "T", "T", "T", Long.valueOf(1), Long.valueOf(100), Long.valueOf(0), "T", 0, businessUnit, "C", "A", 0, "A", "T", String.valueOf(1), 0, "F", Long.valueOf(0), "F", "F", Long.valueOf(0), "F", "F");
+        IpCriteria ipCriteria = new IpCriteria(0, 1, "DFLT", "DFLT", "DFLT", "DFLT", Long.valueOf(1), "Default Criteria", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "%", "DFLT", "N", "T", "T", "T", Long.valueOf(1), Long.valueOf(100), Long.valueOf(0), "T", 0, businessUnit, "C", "A", 0, "A", "T", String.valueOf(1), 0, "F", Long.valueOf(0), "F", "F", Long.valueOf(0), "F", "F", "F", "F");
         IpType ipType = new IpType();
         this.getDefaultIpType(ipType, businessUnit);
         IpSetup ipSetup = new IpSetup();
