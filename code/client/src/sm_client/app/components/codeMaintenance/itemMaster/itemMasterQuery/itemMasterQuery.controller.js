@@ -1,4 +1,4 @@
-// LINT_TAG FA1F6937F06282FC4A5BFC8121C9E3F18D28191FB70D1823E972597F40975DF6
+// LINT_TAG 96A540FC2DD516A87637D4545E5B60284B2E4D0195F4A3D7B678D0719AFABA0F
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -10,6 +10,7 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
 import { openCommodityFindForm } from '../../../common/commodityFindForm/commodityFindForm.controller';
+import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -313,6 +314,9 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.coolerLifeMinutes = null;
         this.itemmasterdomain.queryObj.requalificationLimit = null;
         this.itemmasterdomain.queryObj.cureType = null;
+        this.itemmasterdomain.queryObj.unitOfMeasure = null;
+        this.itemmasterdomain.queryObj.partStdCost = null;
+        this.itemmasterdomain.queryObj.routeNumber = null;
     }
 
     handleEnterKey () {
@@ -422,6 +426,8 @@ class ItemMasterQueryController extends ItemMasterController {
         queryParam.rStatus = this.itemmasterdomain.queryObj.activeDeactive ? "A" : "I";
         queryParam.suppressMatAllocToHost = (this.itemmasterdomain.queryObj.suppressMatAllocToHost == true || this.itemmasterdomain.queryObj.suppressMatAllocToHost == false) ? ((this.itemmasterdomain.queryObj.suppressMatAllocToHost == true) ? "T" : "F") : undefined;
         queryParam.temperatureControlledItem = (this.itemmasterdomain.queryObj.temperatureControlledItem == true || this.itemmasterdomain.queryObj.temperatureControlledItem == false) ? ((this.itemmasterdomain.queryObj.temperatureControlledItem == true) ? "T" : "F") : undefined;
+        queryParam.proprietary = (this.itemmasterdomain.queryObj.proprietary == true || this.itemmasterdomain.queryObj.proprietary == false) ? ((this.itemmasterdomain.queryObj.proprietary == true) ? "T" : "F") : undefined;
+        queryParam.emailReceipt = (this.itemmasterdomain.queryObj.emailReceipt == true || this.itemmasterdomain.queryObj.emailReceipt == false) ? ((this.itemmasterdomain.queryObj.emailReceipt == true) ? "T" : "F") : undefined;
     }
 
     clear() {
@@ -897,6 +903,9 @@ class ItemMasterQueryController extends ItemMasterController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
+
+                        uiLayoutObj = this.filterSavedUiViews(angular.copy(uiLayoutObj));
+
                         let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.temperatureControlView, uiLayoutObj.riPlanningView, uiLayoutObj.softwareTypeView, uiLayoutObj.itemTypeView, uiLayoutObj.prvntWoCloseView, uiLayoutObj.exportView, uiLayoutObj.snControlView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView ]);
                         if (uiLayoutObj.generalView) {
@@ -1407,7 +1416,7 @@ class ItemMasterQueryController extends ItemMasterController {
         },
         {
             "id":                      "modelNumber",
-            "elementType":             "mixedcaseinput",
+            "elementType":             "input",
             "displayLabelID":          "END_USE_PART_NUMBER",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -1531,7 +1540,7 @@ class ItemMasterQueryController extends ItemMasterController {
         {
             "id":                      "supplierPartNumber",
             "elementType":             "input",
-            "displayLabelID":          "ROUTE_CODE",
+            "displayLabelID":          "SUPPLIER_PART_NUMBER",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
@@ -1928,7 +1937,7 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             {
                 "id":                      "temperatureControlledItem",
-                "elementType":             "checkbox",
+                "elementType":             "tristatecheckbox",
                 "displayLabelID":          "TEMPERATURE_CONTROLLED_ITEM",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2352,24 +2361,6 @@ class ItemMasterQueryController extends ItemMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "LINE_REPLACEABLE_UNIT"
-            },
-            {
-                "id":                      "suppressMatAllocToHost",
-                "elementType":             "tristatecheckbox",
-                "displayLabelID":          "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSourceName":          "itemmasterdomain.queryObj",
-                "bindValue":               "suppressMatAllocToHost",
-                // "ngChangeEventName":       "dataChanged",
-                "ngEnterEventName":        "handleEnterKey",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST"
             },
             {
                 "id":                      "hazmatControlled",
@@ -3489,6 +3480,38 @@ class ItemMasterQueryController extends ItemMasterController {
             this.itemmasterdomain.queryObj.commRefNum = selectedRow[0].commRefNum;
         }
     }
+
+    openPartCriticalityForm() {
+        openPartCriticalityFindForm(this);
+    }
+
+    partCriticalityFindFormGridClickOK(selectedRow) {
+        if (selectedRow && selectedRow.partCriticalityCode) {
+            this.itemmasterdomain.queryObj.partCriticalityCode = selectedRow.partCriticalityCode;
+        }
+    }
+
+    filterSavedUiViews(savedUiLayoutObj) {
+        if (savedUiLayoutObj) {
+            for (const [ view, elements ] of Object.entries(savedUiLayoutObj)) {
+                let savedUiLayoutView = angular.copy(elements);
+                let defaultUiLayoutView = angular.copy(this[view]);
+
+                savedUiLayoutObj[view] = this.filterUiView(savedUiLayoutView, defaultUiLayoutView);
+            }
+        }
+        return savedUiLayoutObj;
+    }
+
+    filterUiView(savedUiLayoutView, defaultUiLayoutView) {
+        if (savedUiLayoutView && defaultUiLayoutView) {
+            savedUiLayoutView = savedUiLayoutView.filter((savedElement) => {
+                return defaultUiLayoutView.findIndex((defaultElement) => savedElement.id == defaultElement.id) != -1;
+            });
+        }
+        return savedUiLayoutView;
+    }
+
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;

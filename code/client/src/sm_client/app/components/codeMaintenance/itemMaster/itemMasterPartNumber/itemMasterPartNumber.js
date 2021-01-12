@@ -1,4 +1,4 @@
-// LINT_TAG AA8F8FB16ACC47770022F9AD760EA03DBBD9A61E4364DA8094A21D9FE7EC2B0B
+// LINT_TAG 9ECAC42820543AE2AEF8C02A3F2FBE256371BB545881410A272898125F2F6C76
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -16,7 +16,6 @@ import partGroupFindForm from '../../../common/partGroupFindForm/partGroupFindFo
 import routeCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindForm';
 import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import commodityFindForm from '../../../common/commodityFindForm/commodityFindForm';
-import partCriticalityFindForm from '../../../common/partCriticalityFindForm/partCriticalityFindForm';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
@@ -24,7 +23,7 @@ import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 let itemMasterPartNumber = angular.module('itemMasterPartNumber', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'operationfindform', 'processcodefindform',
     'partnumberfindform', 'customerfindform', 'productgroupfindform', 'productsubgroupfindform', 'routecodefindform',
-    'partgroupfindform', 'commodityfindform', 'partcriticalityfindform', 'infodrilldownform', 'ui.sortable' //, 'adminuidrawer', 'tipqauicomponent'
+    'partgroupfindform', 'commodityfindform', 'infodrilldownform', 'ui.sortable' //, 'adminuidrawer', 'tipqauicomponent'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

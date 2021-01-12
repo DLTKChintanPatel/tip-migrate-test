@@ -1,4 +1,4 @@
-// LINT_TAG B75BFCBE8C3545D57B392D6B9D7C7B35C71003A4AFA3E83BFD86DE9C4966DFF6
+// LINT_TAG 5AF3C2D9D4371A78B28878A2712EF41A326F1D87A4AE4F346D6E7814D9A00445
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -23,6 +23,7 @@ import processCodeFindForm from '../../common/processCodeFindForm/processCodeFin
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
 import messageDialogBox from '../../messageDialogBox/messageDialogBox';
+import partCriticalityFindForm from '../../common/partCriticalityFindForm/partCriticalityFindForm';
 
 import 'angular-ui-sortable';
 
@@ -39,7 +40,8 @@ let itemMaster = angular.module('app.itemmaster', [
     itemMasterOpportunityCount.name,
     itemMasterAlternateParts.name,
     itemMasterControl.name,
-    messageDialogBox.name
+    messageDialogBox.name,
+    partCriticalityFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
