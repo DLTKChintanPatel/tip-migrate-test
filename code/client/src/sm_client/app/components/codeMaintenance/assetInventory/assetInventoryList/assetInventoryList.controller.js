@@ -1,4 +1,4 @@
-// LINT_TAG D56F76BE307CCCBA1215C538332F180F33075CE4E7F865B5D372DDF5BDA8FE17
+// LINT_TAG 2AAECD23F5C0D97C3BBAEE8BB45F1E862D6E10D60DE1DB04B9C5A5B29C0AE9A7
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -205,7 +205,16 @@ class AssetInventoryListController extends AssetInventoryController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.domain.assetListGridData.splice(this.domain.currentRecordIndex, 1);
+                    let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
+                    let params = {
+                        "businessUnit": this.userData.businessUnit,
+                        "toolNums":     toolNums,
+                        "isDeleting":   true
+                    };
+
+                    this.dataService.deleteReactiveGtMaster(params).then(() => {
+                        this.domain.assetListGridData.splice(this.domain.currentRecordIndex, 1);
+                    });
                 }
             });
     }
