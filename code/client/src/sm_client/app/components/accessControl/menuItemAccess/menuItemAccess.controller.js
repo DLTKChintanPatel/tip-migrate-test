@@ -1,4 +1,4 @@
-// LINT_TAG 7948EE029B3011D1FA43CAAABE77A78CAC4415A58753CF0813BFA9DDF5083B72
+// LINT_TAG F63DBA3C0156D98DA49E294C7D9F397FC14D92185E94C2805A35FAA5E236C2FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -15,6 +15,7 @@ class MenuItemAccessController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;
+        this.validateUnAuthorizedAccess("ACfrmAcAccessSetup318", "NOT_AUTHORIZED");
         this.loadAllowedModules();
         if (!this.vari) {
             this.initLanguage($timeout);
