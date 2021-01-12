@@ -14,7 +14,7 @@
                 <span ng-hide="vm.isSmPartCertiViewOnly">
                 <button class="btn btn-default" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-hide="vm.isSmPartCertiViewOnly" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
                 <label>
-                    <input type="checkbox" id="multipleSelection" ng-hide="vm.isSmPartCertiViewOnly" ng-click="vm.toggleSelection()" ng-model="vm.multipleSelection">
+                    <input type="checkbox" id="multipleSelection" ng-hide="vm.isSmPartCertiViewOnly" ng-click="vm.toggleSelection()" ng-model="vm.multipleSelection" ng-focus="vm.helpModalListener(vm.vari[0].MULTIPLE_SELECTIONS, 'Multiple_Selections', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:0')">
                     {{vm.vari[0].MULTIPLE_SELECTIONS}}
                 </label>
                 </span>
@@ -67,7 +67,7 @@
                         <label for="hostOrganization" >{{vm.vari[0].HOST_ORGANIZATION}}</label><span class="required" ng-if="vm.buRecord.hostOrganizationAslEnabled == 'T'">*</span>
                     </div>
                     <div class="col-sm-8">
-                        <select class="input-sm" id="hostOrganization" ng-model="vm.selectedHostOrganization" ng-options="option.name for option in vm.hostOrganizationList" ng-focus="vm.helpModalListener(vm.vari[0].HOST_ORGANIZATION, 'Host_Organization', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:0')" ></select>
+                        <select class="input-sm" id="hostOrganization" ng-model="vm.selectedHostOrganization" ng-options="option.name for option in vm.hostOrganizationList" ng-focus="vm.helpModalListener(vm.vari[0].HOST_ORGANIZATION, 'Host_Organization', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:1')" ></select>
                     </div>
                 </div>
                 <div class="row">
@@ -75,7 +75,7 @@
                         <label for="routeCode">{{vm.vari[0].CERTIFIED}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <select class="input-sm" id="routeCode" ng-model="vm.selectedCertFlag" ng-options="option.key for option in vm.certificationFlagOptions" ng-focus="vm.helpModalListener(vm.vari[0].CERTIFIED, 'Certified', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:1')" ></select>
+                        <select class="input-sm" id="routeCode" ng-model="vm.selectedCertFlag" ng-options="option.key for option in vm.certificationFlagOptions" ng-focus="vm.helpModalListener(vm.vari[0].CERTIFIED, 'Certified', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:2')" ></select>
                     </div>
                 </div>
                 <div class="row">
@@ -83,7 +83,7 @@
                         <label for="routeCode" >{{vm.vari[0].CERT_REV_CODE}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="input-sm" ng-model="vm.certRevCode"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CERT_REV_CODE, 'Cert_Rev_Code', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:2')" />
+                        <input type="text" class="input-sm" ng-model="vm.certRevCode"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CERT_REV_CODE, 'Cert_Rev_Code', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:3')" />
                     </div>
                 </div>
                 <div class="row">
@@ -139,7 +139,7 @@
                         </div>
                         <div class="col-sm-8">
                             <input type="text" class="form-control input-sm uppercase" ng-model="vm.partNumberToFind" list="partNumberMRUList"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:3')" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:4')" />
                             <datalist id="partNumberMRUList">
                                 <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                             </datalist>
@@ -151,7 +151,7 @@
                         </div>
                         <div class="col-sm-8">
                             <input type="text" class="form-control input-sm uppercase" ng-model="vm.partGroupToFind"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:4')" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:5')" />
                         </div>
                     </div>
                     <div class="row">
@@ -160,7 +160,7 @@
                         </div>
                         <div class="col-sm-8">
                             <input type="text" class="form-control input-sm uppercase" ng-model="vm.commodityCodeToFind"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:5')" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:6')" />
                         </div>
                     </div>
                     <div class="row">
@@ -169,7 +169,7 @@
                         </div>
                         <div class="col-sm-8">
                             <input type="text" class="form-control input-sm uppercase" ng-model="vm.routeCodeToFind"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:6')" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:7')" />
                         </div>
                     </div>
                     <div class="row">

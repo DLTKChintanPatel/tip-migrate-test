@@ -567,7 +567,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "ngChangeEventName": "destinationPrinterModified",
                 "bindValue":         "destByPrinter",
-                "helpdoc_key": " DEST_BY"
+                "helpdoc_key": "PRINTER"
             },
             {
                 "id":                "destByEmail",
@@ -578,7 +578,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "ngChangeEventName": "destinationEmailModified",
                 "bindValue":         "destByEmail",
-                "helpdoc_key": " DEST_BY"
+                "helpdoc_key": "EMAIL_ADDRESS"
             },
         ];
         this.ratingAlertView = [
