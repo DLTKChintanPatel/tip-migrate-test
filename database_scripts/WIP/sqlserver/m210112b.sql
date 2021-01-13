@@ -12,7 +12,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm210112bh'
+select @filename = 'm210112br'
 DECLARE @ex int
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
@@ -39,7 +39,7 @@ Begin
 			and c.name = 'VALIDATE_ALPHANUM_VAL';
 		if @ex > 0
 		begin
-			ALTER TABLE IP_CRITERIA ADD CONSTRAINT VALIDATE_ALPHANUM_VAL_DEF DEFAULT 'F' FOR VALIDATE_ALPHANUM_VAL;
+			ALTER TABLE IP_CRITERIA ADD CONSTRAINT VALIDATE_ALPHANUM_VAL_D DEFAULT 'F' FOR VALIDATE_ALPHANUM_VAL;
 		end;
 	end;
 
@@ -54,7 +54,7 @@ Begin
 			and c.name = 'VALIDATE_ALPHANUM_VAL';
 		if @ex > 0
 		begin
-			ALTER TABLE IP_CRITERIA_HIST ADD CONSTRAINT VALIDATE_ALPHANUM_VAL_DEF DEFAULT 'F' FOR VALIDATE_ALPHANUM_VAL;
+			ALTER TABLE IP_CRITERIA_HIST ADD CONSTRAINT VALIDATE_ALPHANUM_VAL_D DEFAULT 'F' FOR VALIDATE_ALPHANUM_VAL;
 		end;
 	end;
 
@@ -69,7 +69,7 @@ Begin
 			and c.name = 'CONFIGURATION_REPORTABLE';
 		if @ex > 0
 		begin
-			ALTER TABLE IP_CRITERIA ADD CONSTRAINT CONFIGURATION_REPORTABLE_DEF DEFAULT 'F' FOR CONFIGURATION_REPORTABLE;
+			ALTER TABLE IP_CRITERIA ADD CONSTRAINT CONFIGURATION_REPORTABLE_D DEFAULT 'F' FOR CONFIGURATION_REPORTABLE;
 		end;
 	end;
 
@@ -84,7 +84,7 @@ Begin
 			and c.name = 'CONFIGURATION_REPORTABLE';
 		if @ex > 0
 		begin
-			ALTER TABLE IP_CRITERIA_HIST ADD CONSTRAINT CONFIGURATION_REPORTABLE_DEF DEFAULT 'F' FOR CONFIGURATION_REPORTABLE;
+			ALTER TABLE IP_CRITERIA_HIST ADD CONSTRAINT CONFIGURATION_REPORTABLE_D DEFAULT 'F' FOR CONFIGURATION_REPORTABLE;
 		end;
 	end;
 end
@@ -92,7 +92,7 @@ go
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm210112bh'
+select @filename = 'm210112br'
 DECLARE @ex int
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
@@ -142,12 +142,27 @@ begin
 			UPDATE IP_CRITERIA SET CONFIGURATION_REPORTABLE = 'F' WHERE CONFIGURATION_REPORTABLE IS NULL;
 		end;
 	end;
+
+    set @ex = dbo.columnExists('IP_CRITERIA_HIST', 'CONFIGURATION_REPORTABLE');
+	if @ex > 0
+	begin
+		select @ex = is_nullable
+			from sys.columns c
+			join sys.tables t
+			on t.object_id = c.object_id
+			where t.name = 'IP_CRITERIA_HIST'
+			and c.name = 'CONFIGURATION_REPORTABLE';
+		if @ex > 0
+		begin
+			UPDATE IP_CRITERIA_HIST SET CONFIGURATION_REPORTABLE = 'F' WHERE CONFIGURATION_REPORTABLE IS NULL;
+		end;
+	end;
 end
 go
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm210112bh'
+select @filename = 'm210112br'
 DECLARE @ex int
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
@@ -197,17 +212,20 @@ begin
 			ALTER TABLE IP_CRITERIA ALTER COLUMN CONFIGURATION_REPORTABLE NVARCHAR(1) NOT NULL;
 		end;
 	end;
-
-	set @ex = dbo.columnExists('IP_CRITERIA_HIST', 'ALPHA_NUMERIC_TARGET');
-	if @ex = 0
-	begin
-		ALTER TABLE IP_CRITERIA_HIST ADD ALPHA_NUMERIC_TARGET NVARCHAR(50) NULL;
-	end;
-
+	
 	set @ex = dbo.columnExists('IP_CRITERIA_HIST', 'CONFIGURATION_REPORTABLE');
-	if @ex = 0
+	if @ex > 0
 	begin
-		ALTER TABLE IP_CRITERIA_HIST ADD CONFIGURATION_REPORTABLE NVARCHAR(1) NOT NULL DEFAULT 'F';
+		select @ex = is_nullable
+			from sys.columns c
+			join sys.tables t
+			on t.object_id = c.object_id
+			where t.name = 'IP_CRITERIA_HIST'
+			and c.name = 'CONFIGURATION_REPORTABLE';
+		if @ex > 0
+		begin
+			ALTER TABLE IP_CRITERIA_HIST ALTER COLUMN CONFIGURATION_REPORTABLE NVARCHAR(1) NOT NULL;
+		end;
 	end;
 	
 	-- ----------------------------------------------------------------------
