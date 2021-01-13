@@ -1,4 +1,4 @@
-// LINT_TAG 64A9CFC7C27B30645CF3BFE86AC909840871FD4367E6A8042A501440A1984E9D
+// LINT_TAG AA28559CE5264541F4129180DE80852CFE9727825AF34CA63E1177412471D7B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -478,7 +478,9 @@ public class NonconformanceReportService {
     
     private ReportResponseDTO fillJasperReportFromUI(Session session, String compiledReportFilePath, NcReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
-        Nonconform ncRecord = nonconformanceDAO.getNonconformance(session, request.getNcsn(), request.getBusinessUnit());
+        Nonconform ncRecordFromDb = nonconformanceDAO.getNonconformance(session, request.getNcsn(), request.getBusinessUnit());
+        Nonconform ncRecord = new Nonconform();
+        BeanUtils.copyProperties(ncRecordFromDb, ncRecord);
         GItemMaster itemMaster = itemDAO.getItemMaster(ncRecord.getNcPn(), buList, session);
         if(!isNull(ncRecord.getAttachGrpAppr())  && (ncRecord.getAttachGrpAppr() > 0)){
             attachmentList.add(ncRecord.getAttachGrpAppr());
@@ -1175,7 +1177,7 @@ public class NonconformanceReportService {
                 if(subAssyInfo.getSerialNumber() == null || subAssyInfo.getSerialNumber().isEmpty()){
                    subAssyInfo.setSerialNumber(null);
                 }
-                if(ncLine.getChildDocNcsn() != null){
+                if(ncLine.getChildDocNcsn() != null && ncLine.getChildDocNcsn() > 0){
                     Nonconform childNc = nonconformanceDAO.getNonconformance(ncLine.getChildDocNcsn(),
                             ncRecord.getBusinessUnit());
                     if(childNc != null) {
@@ -1429,7 +1431,7 @@ public class NonconformanceReportService {
                 if(subAssyInfo.getSerialNumber() == null || subAssyInfo.getSerialNumber().isEmpty()){
                    subAssyInfo.setSerialNumber(null);
                 }
-                if(ncLineD.getChildDocNcsn() != null){
+                if(ncLineD.getChildDocNcsn() != null && ncLineD.getChildDocNcsn() > 0){
                     Nonconform childNc = nonconformanceDAO.getNonconformance(ncLineD.getChildDocNcsn(),
                             ncRecord.getBusinessUnit());
                     if(childNc != null) {
