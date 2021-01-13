@@ -1,4 +1,4 @@
-// LINT_TAG A7E0AA9DEB13678D0B6B05163452DE6DF71037D59F4CD7F5E7B3F3F7E9496B7D
+// LINT_TAG DF961C3F599D71C369E628F307133E431AFF062CCC2746EB5355F5EE5E115C44
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1520,7 +1520,7 @@ class ComplaintHandlingController extends ComponentController {
         };
         gridConfig.onRowUpdating = (e) => {
             if (!this.chSubscriptionModified && !this.chSubscriptionSavedRow) {
-                this.chSubscriptionSavedRow = e.oldData;
+                this.chSubscriptionSavedRow = angular.copy(e.oldData);
             }
             e.newData.subscriptionIdent = e.newData.subscriptionIdent ? e.newData.subscriptionIdent.toUpperCase() : null;
         };
@@ -1580,7 +1580,14 @@ class ComplaintHandlingController extends ComponentController {
                                         'style': "text-transform: lowercase"
                                     },
                                     "onValueChanged": (e) => {
-                                        options.setValue(e.value ? e.value.toLowerCase() : '');
+                                        let loginId = e.value ? e.value.toLowerCase() : "";
+                                        self.validateLoginId(loginId);
+                                    },
+                                    "onKeyDown": (e) => {
+                                        if (e.event.keyCode == 9 || e.event.keyCode == 13) {
+                                            let loginId = e.event.target.value ? e.event.target.value.toLowerCase() : "";
+                                            self.validateLoginId(loginId);
+                                        }
                                     }
                                 });
                             if (self.gridCanEdit) {
@@ -1608,6 +1615,23 @@ class ComplaintHandlingController extends ComponentController {
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            if (!this.chSubscriptionModified && e.selectedRowsData.length > 0) {
+                this.currentChSubIndex = this.chSubscriptionGridData.findIndex(row => row.chSubscriptionRelationPk === e.selectedRowsData[0].chSubscriptionRelationPk);
+            }
+        };
+        gridConfig.onCellClick = (e) => {
+            $log.info('onCellClick', e);
+            let idx = this.chSubscriptionGridData.findIndex(row => row.chSubscriptionRelationPk === e.data.chSubscriptionRelationPk);
+            if (!this.chSubscriptionModified) {
+                this.currentChSubIndex = idx;
+            }
+        };
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            let idx = this.chSubscriptionGridData.findIndex(row => row.chSubscriptionRelationPk === e.data.chSubscriptionRelationPk);
+            if (this.chSubscriptionModified && idx != this.currentChSubIndex) {
+                e.cancel = true;
+            }
         };
         return gridConfig;
     }
@@ -1631,7 +1655,7 @@ class ComplaintHandlingController extends ComponentController {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index > 0;
         } else {
-            return this.getFilteredChSubscriptionData().length > 0;
+            return false;
         }
     }
 
@@ -1678,7 +1702,7 @@ class ComplaintHandlingController extends ComponentController {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index < this.getFilteredChSubscriptionData().length - 1;
         } else {
-            return this.getFilteredChSubscriptionData().length > 0;
+            return false;
         }
     }
 
@@ -1726,7 +1750,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     canSaveChSubscription() {
-        return this.chSubscriptionModified && this.chSubscriptionModifiedRow.loginId;
+        return this.chSubscriptionModified && this.chSubscriptionModifiedRow && !this.isNullOrEmpty(this.chSubscriptionModifiedRow.loginId);
     }
 
     canCancelChSubscription() {
@@ -1793,6 +1817,7 @@ class ComplaintHandlingController extends ComponentController {
             this.chSubscriptionModified = true;
             this.chSubscriptionModifiedRow = chSubscription;
             this.chSubscriptionSavedRow = null;
+            this.currentChSubIndex = this.chSubscriptionGridData.length - 1;
             dataGrid.refresh();
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredChSubscriptionData().length - 1), false);
         }
@@ -3020,6 +3045,49 @@ class ComplaintHandlingController extends ComponentController {
         let setup = this.domain.getChData().chTypeObject;
         let currentLoginId = this.userData.loginId;
         return !(record && setup && currentLoginId && record.chStatus == 'WCL' && setup.restrictCls == 'T' && currentLoginId != record.chWhoResp);
+    }
+
+    validateLoginId(loginId) {
+        if (this.isNullOrEmpty(loginId)) {
+            return;
+        }
+        this.getLoginIdList().then(() => {
+            let loginIdDetail = this.loginIdList.find(item => item.loginId == loginId);
+            if (!this.chSubscriptionModifiedRow) {
+                this.chSubscriptionModified = true;
+                this.chSubscriptionModifiedRow = this.chSubscriptionGridData[this.currentChSubIndex];
+            }
+            if (!loginIdDetail) {
+                this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_LOGINID"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.chSubscriptionModifiedRow.loginId = '';
+            } else {
+                this.chSubscriptionModifiedRow.loginId = loginIdDetail.loginId;
+                this.chSubscriptionModifiedRow.email = loginIdDetail.email;
+                this.chSubscriptionModifiedRow.phone = loginIdDetail.phone;
+                this.chSubscriptionModifiedRow.phoneExtension = loginIdDetail.phoneExtension;
+                this.chSubscriptionModifiedRow.deptNum = loginIdDetail.deptNum;
+                this.chSubscriptionModifiedRow.lastName = loginIdDetail.lastName;
+                this.chSubscriptionModifiedRow.firstName = loginIdDetail.firstName;
+                this.chSubscriptionModifiedRow.personnelTitle = loginIdDetail.personnelTitle;
+                this.chSubscriptionModifiedRow.deptName = loginIdDetail.departmentName;
+            }
+        });
+    }
+
+    getLoginIdList() {
+        if (this.loginIdList && this.loginIdList.length > 0) {
+            return Promise.resolve();
+        }
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.complainthandlingservice.getLoginIdList(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.messsage), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.loginIdList = angular.copy(data.loginIdList);
+            }
+        });
     }
 }
 

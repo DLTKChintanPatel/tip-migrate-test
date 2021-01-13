@@ -1,4 +1,4 @@
-// LINT_TAG D458850F168DEBDB01DAEA38F75EC21298F7BBF59589A8514C5658E3397EDBB
+// LINT_TAG 37E0C1E8C631EE9FED8B435B1916516046DCBA467CE2EDFE7E0F79CEE9E3FD91
 'use strict';
 
 class ComplaintHandlingService {
@@ -46,6 +46,10 @@ class ComplaintHandlingService {
 
     getSubscriptionIdentifierList(params) {
         return this.dataService.getSubscriptionIdentsForCodeMaintenance(params).then(result => result.data);
+    }
+
+    getLoginIdList(params) {
+        return this.dataService.getLoginIdList(params).then(result => result.data);
     }
 
     getChTypeListGridColumns ( lang ) {

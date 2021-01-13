@@ -1,4 +1,4 @@
-// LINT_TAG 76757AB5A7645A565B37A577EC2D68F4A8333A186F07664EA5CFBAD90236772A
+// LINT_TAG D9EB6E5C95AC2896FD065ED26007E1F31ED4432BBB30238B1B5EF2C6BB4F2200
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -223,7 +223,7 @@ class LinkedNcCreationPromptController {
     }
 
     loadCustomElementsData() {
-        this.customElementsData = {};
+        this.customElementsData = [];
         let deferred = this.$q.defer();
         //No need to call if there are no custom elements in screen
         if (this.parentRecord && this.customDataDivArray && this.customDataDivArray.length > 0) {
@@ -439,7 +439,7 @@ class LinkedNcCreationPromptController {
                 "gtCommRefNum":         this.parentRecord[this.propertyMap.gtCommRefNum] ? this.parentRecord[this.propertyMap.gtCommRefNum] : '',
             },
             "serialMaster":             this.isSerialized || this.lotControlled  ? this.generateSerialList() : [],
-            "customElementsData":       this.customElementsData,
+            "customElementsData":       this.customElementsData || [],
             "fromModuleName":           this.moduleName,
             "hasFlowOverData":          true
         };
