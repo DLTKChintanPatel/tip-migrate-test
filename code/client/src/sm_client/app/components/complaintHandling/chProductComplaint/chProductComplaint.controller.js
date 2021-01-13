@@ -783,7 +783,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "ngBlurEventName":         "projectChanged",
-                "helpdoc_key":             "PROJECT"
+                "helpdoc_key":             "PROJECT_NUMBER"
             },
             {
                 "id":                      "returnAuthNumber",

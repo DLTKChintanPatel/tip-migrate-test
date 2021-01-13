@@ -2818,7 +2818,7 @@ class NcIdentificationController extends NonconformanceController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
             "isSummaryElement":        true,
-            "helpdoc_key": "NONCONFORMANCE_SUMMARY"
+            "helpdoc_key": "SUMMARY"
         },
         {
             "id":                      "workOrder",
@@ -3104,7 +3104,8 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        true,
             "dataSourceName":    "ncRecord",
             "bindValue":         "workCenterDesc",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "helpdoc_key": "WORK_CENTER"
         },
         {
             "id":                      "ncInspector",
@@ -3250,7 +3251,8 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "PART_STANDARD_COST"
         },
         {
             "id":                      "partExtendedCost",
@@ -3266,7 +3268,8 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "helpdoc_key": "EXTENDED_COST"
         }
 
         ];
@@ -3613,7 +3616,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "REFERENCE_DOCUMENT "
+            "helpdoc_key": "REFERENCE_DOCUMENT"
         },
         {
             "id":                      "manufacturer",
@@ -3670,7 +3673,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "PROJECT"
+            "helpdoc_key": "PROJECT_NUMBER"
         },
         {
             "id":                      "ncPriority",

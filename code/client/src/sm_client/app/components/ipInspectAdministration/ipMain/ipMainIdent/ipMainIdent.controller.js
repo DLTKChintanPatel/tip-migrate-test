@@ -1183,7 +1183,7 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "project",
                 "ngClickEventName":  "openProjectFind",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key":       "PROJECT"
+                "helpdoc_key":       "PROJECT_NUMBER"
             },
             {
                 "id":                "operationCode",
