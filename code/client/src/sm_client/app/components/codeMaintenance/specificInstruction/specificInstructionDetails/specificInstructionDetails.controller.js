@@ -1,4 +1,4 @@
-// LINT_TAG FEA51081CBC6A12A1F91A6AC7196C205757DC926D78BD6B824C1ED30AFC7BC03
+// LINT_TAG 6738F64DE5A98A291154E11F67F03B74C013D26C4288AC593AF445046EBB4E24
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -927,13 +927,24 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.customRecordRev = data.customRecordDetail.revision;
                     }
                     if (data.elements && data.elements.length > 0) {
-                        data.elements.forEach( function(element, index) {
+                        data.elements.forEach( (element, index) => {
                             element.embeddedHtml = true;
                             element.isVisible = true;
                             element.isReadOnly = true;
                             element.updateElement = true;
                             element.isRequired = element.isRequired == 'T' ? true : false;
                             element.id = element.elementId;
+                            element.isViewOnlyUser = this.screenIsViewOnly;
+                            element.isRequiredCheckboxDisabled = this.screenIsViewOnly;
+                            if (element.elementType === 'attachmentbarWithTextarea') {
+                                if (element.attachmentSettings && element.attachmentSettings.isViewOnly) {
+                                    element.attachmentSettings.isViewOnly |= this.screenIsViewOnly;
+                                } else {
+                                    element.attachmentSettings = {
+                                        "isViewOnly": this.screenIsViewOnly
+                                    };
+                                }
+                            }
                             // if (element.elementType === 'timeLapseEvent') {
                             //     this.prepareTimeLapseEvent(element, false, index);
                             // }
@@ -1210,6 +1221,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         elementToView.embeddedHtml = true;
         elementToView.updateElement = true;
         elementToView.isReadOnly = true;
+        elementToView.isViewOnlyUser = this.screenIsViewOnly;
+        elementToView.isRequiredCheckboxDisabled = this.screenIsViewOnly;
         // if (elementToView.elementType === 'timeControlled') {
         //     elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         // } else if (elementToView.elementType === 'timeLapseEvent') {
@@ -1282,7 +1295,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         <label > {{vm.vari[0].CUSTOM_DATA_CALCULATION}} </label>
                     </div>
                     <div class = "col-md-3">
-                        <input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="element.isRequired" />
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="element.isRequired" />
 		                <label>{{vm.vari[0].REQUIRED}}</label>
                     </div>
                     <div class='col-xs-12' >
@@ -1686,7 +1699,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     getTimeLapseEventListGridConfig(selectedRow) {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.specificInstructionDetailsService.getTimeLapseEventListColumns(this.vari[0]);
+        gridConfig['columns'] = this.specificInstructionDetailsService.getTimeLapseEventListColumns(this.vari[0], this.screenIsViewOnly);
         gridConfig['filterRow'] = {
             "visible": false
         };
@@ -1695,7 +1708,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         };
         gridConfig.editing = {
             "mode":          'cell',
-            'allowUpdating': true,
+            'allowUpdating': '!vm.screenIsViewOnly',
         };
         gridConfig.sorting = {
             "mode": "none"
