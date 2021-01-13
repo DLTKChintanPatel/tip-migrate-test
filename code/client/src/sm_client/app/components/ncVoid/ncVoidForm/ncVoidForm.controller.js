@@ -1,4 +1,4 @@
-// LINT_TAG 4E0DDAA4F0BAC4A235F3D2FD6D5AB119FD620080F9FC8A6E2291A0E59136022D
+// LINT_TAG C7FC014D2344A47A59026284D455A13C2FE5C1D0A6BE0102505D3AAC9B475DD4
 'use strict';
 import $log from 'hlog';
 import ncVoidController from '../ncVoid.controller';
@@ -8,29 +8,70 @@ class ncVoidFormController extends ncVoidController {
         super('ncVoidForm', dataService, ncvoiddomain, ncVoidFormService, $state, $stateParams, $q, $scope, $timeout);
         
         this.ncVoidFormService = ncVoidFormService;
-         
+        this.isVoidAllowed = false;
+
         this.initialize();
 
         var self = this;
         $scope.$on( 'NC_VOID_CHANGED', function () {
             self.changeSelectedRow();
         } );
-
     }
 
     initialize() {
         $log.info("initialize domain", this.domain);
         if ( this.domain ) {
             this.query = angular.copy(this.domain.currentVoidRecord);
+            this.getNcType(this.query).then((ncType)=>{
+                this.isVoidAllowed = this.isVoidAllowedForNcTypeRev(this.query, ncType);
+            });
         } else {
             this.query = {};
         }
        
         this.defaultUiFields();
-        let combinedArrayOfAllSection = [this.criticalView, this.standardView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.standardView ];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.assignUILayoutDataSources(this.criticalView);
         this.assignUILayoutDataSources(this.standardView);  
+    }
+
+    getNcType(currentVoidRecord) {
+        let params = {
+            "typeCode":     currentVoidRecord.ncType,
+            "typeRev":      currentVoidRecord.ncTypeRev,
+            "businessUnit": currentVoidRecord.businessUnit,
+        };
+
+        return this.ncVoidFormService.getNcType(params).then( data=>{
+            if ( data.message ) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#warningMessNcVoidForm').modal('show');
+                return {};
+            } else {
+                let ncType = angular.copy(data.ncType);
+                return ncType;
+            }
+        });
+    }
+
+    isVoidAllowedForNcTypeRev(ncRecord, ncType) {
+        let isVoidAllowed = false;
+        let ncStatus = ncRecord.ncStatus;
+
+        if (!(this.objectIsEmpty(ncType) || this.objectIsEmpty(ncRecord))
+                && ((ncStatus == 'NEW' && ncType.alwVdFromNew == 'T')
+                || (ncStatus == 'WPD' && ncType.alwVdFromPre == 'T')
+                || (ncStatus == 'SPR' && ncType.alwVdFromSpr == 'T')
+                || (ncStatus == 'WCA' && ncType.alwVdFromCca == 'T')
+                || (ncStatus == 'WD' && ncType.alwVdFromDis == 'T')
+                || (ncStatus == 'WA' && ncType.alwVdFromApp == 'T')
+                || (ncStatus == 'WCL' && ncType.alwVdFromWcl == 'T')
+                || (ncStatus == 'CLS' && ncType.alwVdFromCls == 'T'))) {
+            isVoidAllowed = true;
+        }
+
+        return isVoidAllowed;
     }
 
     defaultUiFields () {
@@ -357,7 +398,7 @@ class ncVoidFormController extends ncVoidController {
 
     voidCommentOK() {
         angular.element('#voidCommentModal').modal('hide');
-        this.doVoid()
+        this.doVoid();
     }
 
     removeCurrentRecord() {
