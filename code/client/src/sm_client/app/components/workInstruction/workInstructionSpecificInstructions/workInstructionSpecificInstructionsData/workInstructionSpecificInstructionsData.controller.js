@@ -1,4 +1,4 @@
-// LINT_TAG 265A6F9A6C41F9D51B2F97634A118E4DF6D54D8D2C2470B8922CAAFA0329ABCA
+// LINT_TAG E0B0624D6B93FB52EF67AE0FEB7D0D33C3AB32888AA3177AA26B1D1FF1AE0126
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -639,10 +639,12 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                         });
                     }
 
-                    if (dataSegments.length > 1) {
-                        //TWJ-3121: Last time lapse row should have the current operation code
-                        let selectedOperationRecord = data.find(opRecord => opRecord.operationCode == this.domain.workInstructions.selectedOperationStep.operationCode);
-                        if (selectedOperationRecord) {
+                    let selectedOperationRecord = data.find(opRecord => opRecord.operationCode == this.domain.workInstructions.selectedOperationStep.operationCode);
+                    if (selectedOperationRecord) {
+                        this.domain.workInstructions.selectedOperationStep.goperationPk = selectedOperationRecord.operationCodeCollectionPk;
+                        this.domain.currentSpecInstOpPk = selectedOperationRecord.operationCodeCollectionPk;
+                        if (dataSegments.length > 1) {
+                            //TWJ-3121: Last time lapse row should have the current operation code
                             dataSegments[dataSegments.length - 1].operationCodeCollectionPk = selectedOperationRecord.operationCodeCollectionPk;
                         }
                     }
