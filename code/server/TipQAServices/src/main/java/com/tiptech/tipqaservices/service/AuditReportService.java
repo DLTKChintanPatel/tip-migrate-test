@@ -382,7 +382,7 @@ public class AuditReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, scheduleDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Audit Schedule.pdf");
+        reportService.exportToPdf(jasperPrint, response, "Audit_Schedule.pdf");
         
         return response;
    
@@ -463,7 +463,7 @@ public class AuditReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, scheduleDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Audit Schedule Calendar.pdf");
+        reportService.exportToPdf(jasperPrint, response, "Audit_Schedule_Calendar.pdf");
         
         return response;
    

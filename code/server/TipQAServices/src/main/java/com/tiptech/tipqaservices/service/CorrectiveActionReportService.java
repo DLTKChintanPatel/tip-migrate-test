@@ -2333,9 +2333,9 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if (request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "CA Response Pending.pdf");
+            reportService.exportToPdf(jasperPrint, response, "CA_Response_Pending.pdf");
         } else {
-            reportService.exportToExcel(jasperPrint, response, "CA Response Pending.xls");
+            reportService.exportToExcel(jasperPrint, response, "CA_Response_Pending.xls");
         }
         return response;
     }

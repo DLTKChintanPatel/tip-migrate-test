@@ -471,7 +471,7 @@ public class NonconformanceReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
 
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "NC Process Report For All NC.pdf");
+        reportService.exportToPdf(jasperPrint, response, "NC_Process_Report_For_All_NC.pdf");
 
         return response;
     }
@@ -741,7 +741,7 @@ public class NonconformanceReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncProcessReportTypeDataSourceForReport);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC Process Report.pdf");
+        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC_Process_Report.pdf");
         
         return response;
     }
@@ -1820,9 +1820,9 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()){
-            reportService.exportToPdf(jasperPrint, response, "Work Order Specific Router.pdf");
+            reportService.exportToPdf(jasperPrint, response, "Work_Order_Specific_Router.pdf");
         }else{
-            reportService.exportToExcel(jasperPrint, response, "Work Order Specific Router.pdf");
+            reportService.exportToExcel(jasperPrint, response, "Work_Order_Specific_Router.pdf");
         }
         return response;
     }
@@ -2062,7 +2062,7 @@ public class NonconformanceReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
+        reportService.exportToPdf(jasperPrint, response, "NC_Pareto.pdf");
         
         return response;
     }
@@ -2252,7 +2252,7 @@ public class NonconformanceReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncLabelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber() + "_" + "NC Label.pdf");
+        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber() + "_" + "NC_Label.pdf");
 
         return response;
     }
@@ -2270,7 +2270,7 @@ public class NonconformanceReportService {
         nonconformanceDAO.fillNcToCaRelationDataSource(dataSource, request);
         JRBeanCollectionDataSource ncToCaRelationDataSource = new JRBeanCollectionDataSource(dataSource);
         
-        String reportName = "NC to CA Relation";
+        String reportName = "NC_to_CA_Relation";
         Map parameters = new HashMap();
         parameters.put("reportHeader", reportName);
         
@@ -2366,9 +2366,9 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "Nc Listing.pdf");
+            reportService.exportToPdf(jasperPrint, response, "NC_Listing.pdf");
         } else {
-            reportService.exportToExcel(jasperPrint, response, "Nc Listing.xls");
+            reportService.exportToExcel(jasperPrint, response, "NC_Listing.xls");
         }
         return response;
     }
