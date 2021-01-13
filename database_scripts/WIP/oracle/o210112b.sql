@@ -13,9 +13,7 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  validate_alphanum_val_n user_tab_columns.nullable%type;
-  validate_alphanum_val_hist_n user_tab_columns.nullable%type;
-  configuration_reportable_n user_tab_columns.nullable%type;
+  is_nullable user_tab_columns.nullable%type;
   column_not_exists EXCEPTION;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
@@ -38,12 +36,12 @@ BEGIN
       
 	 
 	  BEGIN
-        SELECT nullable INTO validate_alphanum_val_n
+        SELECT nullable INTO is_nullable
 	    FROM user_tab_columns
 	    WHERE table_name = 'IP_CRITERIA'
 	    AND   column_name = 'VALIDATE_ALPHANUM_VAL';
 
-	    IF validate_alphanum_val_n = 'Y' then
+	    IF is_nullable = 'Y' then
           EXECUTE IMMEDIATE 'UPDATE IP_CRITERIA SET VALIDATE_ALPHANUM_VAL = ''F'' WHERE VALIDATE_ALPHANUM_VAL IS NULL';
           COMMIT;
           EXECUTE IMMEDIATE 'ALTER TABLE IP_CRITERIA MODIFY VALIDATE_ALPHANUM_VAL VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
@@ -54,12 +52,12 @@ BEGIN
       END;
       
       BEGIN
-        SELECT nullable INTO validate_alphanum_val_hist_n
+        SELECT nullable INTO is_nullable
 	    FROM user_tab_columns
 	    WHERE table_name = 'IP_CRITERIA_HIST'
 	    AND   column_name = 'VALIDATE_ALPHANUM_VAL';
 
-	    IF validate_alphanum_val_n = 'Y' then
+	    IF is_nullable = 'Y' then
           EXECUTE IMMEDIATE 'UPDATE IP_CRITERIA_HIST SET VALIDATE_ALPHANUM_VAL = ''F'' WHERE VALIDATE_ALPHANUM_VAL IS NULL';
           COMMIT;
           EXECUTE IMMEDIATE 'ALTER TABLE IP_CRITERIA_HIST MODIFY VALIDATE_ALPHANUM_VAL VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
@@ -70,15 +68,15 @@ BEGIN
       END;
      
       BEGIN
-        SELECT nullable INTO configuration_reportable_n
+        SELECT nullable INTO is_nullable
 	    FROM user_tab_columns
 	    WHERE table_name = 'IP_CRITERIA'
 	    AND   column_name = 'CONFIGURATION_REPORTABLE';
         
-	    IF configuration_reportable_n = 'Y' then
+	    IF is_nullable = 'Y' then
           EXECUTE IMMEDIATE 'UPDATE IP_CRITERIA SET CONFIGURATION_REPORTABLE = ''F'' WHERE CONFIGURATION_REPORTABLE IS NULL';
           COMMIT;
-          EXECUTE IMMEDIATE 'ALTER TABLE IP_CRITERIA MODIFY VALIDATE_ALPHANUM_VAL VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+          EXECUTE IMMEDIATE 'ALTER TABLE IP_CRITERIA MODIFY CONFIGURATION_REPORTABLE VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
         END IF;
       EXCEPTION
         WHEN column_not_exists THEN
@@ -86,15 +84,15 @@ BEGIN
       END;
      
       BEGIN
-        SELECT nullable INTO configuration_reportable_n
+        SELECT nullable INTO is_nullable
 	    FROM user_tab_columns
 	    WHERE table_name = 'IP_CRITERIA_HIST'
 	    AND   column_name = 'CONFIGURATION_REPORTABLE';
         
-	    IF configuration_reportable_n = 'Y' then
+	    IF is_nullable = 'Y' then
           EXECUTE IMMEDIATE 'UPDATE IP_CRITERIA_HIST SET CONFIGURATION_REPORTABLE = ''F'' WHERE CONFIGURATION_REPORTABLE IS NULL';
           COMMIT;
-          EXECUTE IMMEDIATE 'ALTER TABLE IP_CRITERIA_HIST MODIFY VALIDATE_ALPHANUM_VAL VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+          EXECUTE IMMEDIATE 'ALTER TABLE IP_CRITERIA_HIST MODIFY CONFIGURATION_REPORTABLE VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
         END IF;
       EXCEPTION
         WHEN column_not_exists THEN
