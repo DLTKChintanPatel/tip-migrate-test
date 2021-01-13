@@ -1,4 +1,4 @@
-// LINT_TAG F2A7103B6B927BA451C2C33316763571D4EEBD3A3C5468BA27CC82681A8C72CB
+// LINT_TAG 7E3B487A01F47D7B5ADC3808E1185037124D190B6B8E1E55EBFD69C57FF5E50E
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -330,6 +330,7 @@ class TmSkillLevelController extends ComponentController {
         this.domain.recordCreationInProcess = false;
         this.domain.dataChanged = false;
         this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+        this.domain.currentGridResults[this.domain.currentTmSkillLevelRecordIndex] = angular.copy(this.domain.originalRecord);
         this.domain.selectedListRow.isAttachmentRevised = "F";
         this.domain.selectedListRow.isCommentTextRevised = "F";
         this.domain.selectedListRow.isTrainingTextRevised = "F";
