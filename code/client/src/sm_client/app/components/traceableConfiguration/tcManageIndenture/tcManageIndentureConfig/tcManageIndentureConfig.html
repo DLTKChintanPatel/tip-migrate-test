@@ -43,7 +43,7 @@
                             <span>
                                 <label class="wrap-lablel" style="width:95px">{{vm.vari[0].COMMENTS}}</label>
                             </span>
-                            <textarea id="" class="form-control" rows="4" ng-model="vm.memoText.text" ng-change="vm.memoTextEdited = true" ng-readonly="false"></textarea>
+                            <textarea id="" class="form-control" rows="4" ng-model="vm.memoText.text" ng-change="vm.memoTextEdited = true" ng-readonly="vm.isScreenViewOnly"></textarea>
                             <attachmentbar class="dropdown" settings="vm.serialAssignAttachSettings" save-parent="vm.serialAssignAttachments(attachmentGrp)"></attachmentbar>
                         </div>
                     </div>

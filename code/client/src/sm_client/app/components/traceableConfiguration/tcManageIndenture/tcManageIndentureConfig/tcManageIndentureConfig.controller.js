@@ -1,4 +1,4 @@
-// LINT_TAG 94EF8FE395A25A2B45B6D98BEE734A191E7A4645DE0C4AE139D2DEFEFB0C96B0
+// LINT_TAG F7E2B951D345487AD1F279381E9C38E84FDCBF404947C3A023DD3EB2679FF6AB
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -15,6 +15,15 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
         this.manageIndenturedConfig = [];
         this.manageIndenturedSelectedRow = [];
         this.memoText = [];
+
+        if ( !this.userData.menuAccessMap.SNfrmSnConfiguration5 ) {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_TC_CONFIGURATION;
+            this.$state.go( 'error', { "data": this.warningMessage } );
+        } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "E" ) {
+            this.isScreenViewOnly = false;
+        } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "V" ) {
+            this.isScreenViewOnly = true;
+        }
 
         this.initAttachmentBars();
 
@@ -98,7 +107,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
 
     initAttachmentBars () {
         this.serialAssignAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.isScreenViewOnly,
             "moduleType":          "SN",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -162,7 +171,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
                 "elementType":    "input",
                 "displayLabelID": "CUSTOMER_SERIAL_NUMBER",
                 "isVisible":      true,
-                "isReadOnly":     false,
+                "isReadOnly":     this.isScreenViewOnly,
                 "dataSourceName": "manageIndenturedConfig",
                 "bindValue":      "customerNumber",
 
@@ -182,7 +191,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
                 "elementType":    "input",
                 "displayLabelID": "SALES_ORDER_NUMBER",
                 "isVisible":      true,
-                "isReadOnly":     false,
+                "isReadOnly":     this.isScreenViewOnly,
                 "dataSourceName": "manageIndenturedConfig",
                 "bindValue":      "salesOrderNum",
 
@@ -192,7 +201,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
                 "elementType":    "input",
                 "displayLabelID": "SALES_ORDER_LINE_NUMBER",
                 "isVisible":      true,
-                "isReadOnly":     false,
+                "isReadOnly":     this.isScreenViewOnly,
                 "dataSourceName": "manageIndenturedConfig",
                 "bindValue":      "",
 
@@ -202,7 +211,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
                 "elementType":    "input",
                 "displayLabelID": "ASSET_IDENTIFIER",
                 "isVisible":      true,
-                "isReadOnly":     false,
+                "isReadOnly":     this.isScreenViewOnly,
                 "dataSourceName": "manageIndenturedConfig",
                 "bindValue":      "assetId",
 
@@ -224,7 +233,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
                 "elementType":    "input",
                 "displayLabelID": "CUSTOMER",
                 "isVisible":      true,
-                "isReadOnly":     false,
+                "isReadOnly":     this.isScreenViewOnly,
                 "dataSourceName": "manageIndenturedConfig",
                 "bindValue":      "customerNumber",
 
@@ -234,7 +243,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
                 "elementType":    "input",
                 "displayLabelID": "PROJECT",
                 "isVisible":      true,
-                "isReadOnly":     false,
+                "isReadOnly":     this.isScreenViewOnly,
                 "dataSourceName": "manageIndenturedConfig",
                 "bindValue":      "project",
 
@@ -244,7 +253,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
                 "elementType":    "input",
                 "displayLabelID": "CONTRACT",
                 "isVisible":      true,
-                "isReadOnly":     false,
+                "isReadOnly":     this.isScreenViewOnly,
                 "dataSourceName": "manageIndenturedConfig",
                 "bindValue":      "contract",
 
@@ -254,7 +263,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
                 "elementType":    "input",
                 "displayLabelID": "CONTRACT_LINE",
                 "isVisible":      true,
-                "isReadOnly":     false,
+                "isReadOnly":     this.isScreenViewOnly,
                 "dataSourceName": "manageIndenturedConfig",
                 "bindValue":      "contractLine",
 
@@ -264,7 +273,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
                 "elementType":    "input",
                 "displayLabelID": "LOCATION_CODE",
                 "isVisible":      true,
-                "isReadOnly":     false,
+                "isReadOnly":     this.isScreenViewOnly,
                 "dataSourceName": "manageIndenturedConfig",
                 "bindValue":      "locateCode",
 
