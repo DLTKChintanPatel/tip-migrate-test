@@ -438,7 +438,7 @@ public class SupplierPerformanceReportService {
                     if("T".equals(request.getUseAllSiteCodes())){
                         ReportResponseDTO reportResponse = new ReportResponseDTO();
                         ReportRequestToWriteDTO reportToWrite = new ReportRequestToWriteDTO();
-                        reportService.exportToPdf(jasperPrint, reportResponse, "Supplier Performance Report with Side Code - " + vendorOrSite.getSiteCode() + ".pdf");
+                        reportService.exportToPdf(jasperPrint, reportResponse, "Supplier_Performance_Report_with_Side_Code-" + vendorOrSite.getSiteCode() + ".pdf");
                         reportToWrite.setReportResponse(reportResponse);
                         reportToWriteList.add(reportToWrite);
                     }
@@ -481,7 +481,7 @@ public class SupplierPerformanceReportService {
                         throw new Exception(e);
                     }
                 } else {
-                    reportService.exportToPdf(reportList, response, "Supplier Performance Report.pdf");
+                    reportService.exportToPdf(reportList, response, "Supplier_Performance_Report.pdf");
                 }
             }
 
