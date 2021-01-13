@@ -2795,12 +2795,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactory.openSession();
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT * FROM G_HOST_TRANS_DELIVER WHERE TRANSTAT = 'W' ");
-            sql.append(" AND PARENT_TRANSACTION_ID = ");
-            addSqlValue(sql, gHostTrans.getHostOrderNumber(), false);
-            sql.append(" AND BUSINESS_UNIT = ");
-            addSqlValue(sql, gHostTrans.getBusinessUnit(), false);
+            sql.append(" AND PARENT_TRANSACTION_ID = :parentTransactionID");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit");
+
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            sqlQuery.setParameter("parentTransactionID", Long.parseLong(gHostTrans.getHostOrderNumber()));
+            sqlQuery.setParameter("businessUnit", gHostTrans.getBusinessUnit());
             sqlQuery.addEntity(GHostTransDeliver.class);
+
             List<GHostTransDeliver> queryResult = (List<GHostTransDeliver>) sqlQuery.list();
             if (queryResult != null && queryResult.size() > 0) {
                 response = queryResult.get(0);
