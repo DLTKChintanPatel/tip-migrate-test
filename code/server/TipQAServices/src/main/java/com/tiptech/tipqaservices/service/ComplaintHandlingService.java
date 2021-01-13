@@ -1,4 +1,4 @@
-// LINT_TAG 2231BD348A8AD1104A7AA9DE5B394EF47BD3D11DD5B883A898294AC2B206A915
+// LINT_TAG 5221897D29EA7938B4E7D627E834E71BCCCAC424B5EB1879D4AEF00ADC932B27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2821,8 +2821,7 @@ public class ComplaintHandlingService {
         ComplaintHandlingStatus result = currentStatus;
         boolean isStatusFound = false;        
         while (!isStatusFound) {
-            result.getNext();
-            if(currentStatus == result.NEW){
+            if (result == ComplaintHandlingStatus.NEW) {
                 //Skip the status WC since it's not required
                 result = result.getNext();   
             }
