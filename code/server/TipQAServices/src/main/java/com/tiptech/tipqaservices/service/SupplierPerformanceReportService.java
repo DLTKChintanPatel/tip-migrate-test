@@ -451,7 +451,7 @@ public class SupplierPerformanceReportService {
                 }
                 //Email report to vendorOrSite.destinationEmail
                 if(doSend && jasperPrint != null){
-                    reportService.exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + " Supplier Performance Report.pdf");
+                    reportService.exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + "_Supplier_Performance_Report.pdf");
                     String messageText = "Attached is your monthly supplier performance report.";
                     String siteCode = bySiteCode? vendorOrSite.getSiteCode() : null;
                     emailSent |= emailService.writeEmailRecord(null, vendorOrSite.getSupplier(), "S", "SR", messageText,
