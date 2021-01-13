@@ -1,4 +1,4 @@
-// LINT_TAG 16256EC6737A55E9133FA09906B43BB8BB7D939BAC1CE428A9E0CEBDF7F06A48
+// LINT_TAG 309CCC953B915FB6A250543832664B8FA331FE369959CF9A03A8A2EDBEA3F620
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3591,8 +3591,10 @@ public class ReceivingInspectionService {
 
         if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProgram())) {
             validationType = ValidationType.fromString(riSetup.getProgramValidate());
+            if(!(ValidationType.Lookup.equals(validationType) && isNullorEmpty(rec.getProgramCode()))){
             resultPair = validationService.validateProgram(session, rec.getProgramCode(), businessUnit, validationType, "F", null, riSetup.getUseProjectToProgram(), rec.getWdsProject());
             addThisFailure(fails, resultPair, validationType, "programCode", warningsAccepted);
+        }
         }
 
         if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProj())) {
