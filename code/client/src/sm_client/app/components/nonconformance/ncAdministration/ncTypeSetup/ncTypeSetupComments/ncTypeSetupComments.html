@@ -3,7 +3,7 @@
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                    <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                    <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfig()" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global')"></div>
                     <div class="row">
                         <div class="col-sm-12">
                             <attachmentbar class="dropdown" settings="vm.commentAttachmentSetting" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
