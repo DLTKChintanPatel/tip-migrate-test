@@ -1,10 +1,11 @@
-// LINT_TAG 65FA6C43ABF562EBE7E2E14F197151D76DFB56CE5F5F0AC46B492D2BED058601
+// LINT_TAG A15E7B1EFDA34C685BC75E9474CA3E048A0CD4E6B270A5D5B002DD1D11B3DCE8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
+import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -1599,4 +1600,23 @@ public class TcmInventoryDAO extends BaseDAO{
 
         return inventoryList.get(0);
     }
+
+
+    @Transactional
+    public TCMAllocationStatus getTcmAllocationStatus (String businessUnit, String defaultForNewAllocation) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( TCMAllocationStatus.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "active", "A" ) );
+        if (defaultForNewAllocation != null) {
+            cr.add( Restrictions.eq( "defaultForNewAllocation", defaultForNewAllocation));
+        }
+        List<TCMAllocationStatus> results = cr.list();
+        TCMAllocationStatus response = null;
+        if(results != null && !results.isEmpty()) {
+            response = results.get(0);
+        }
+        return response;
+    }
+
 }

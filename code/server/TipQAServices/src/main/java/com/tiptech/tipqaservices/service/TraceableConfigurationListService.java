@@ -1,4 +1,4 @@
-// LINT_TAG 4C7C2E6D811F0398C5118890DED0319E8CE3667172C6D52CCF7E3FBFE2CEB71B
+// LINT_TAG 88A9B5F8B14AC51DA10ADA77FE17FFDD780EE9B64B810270BBBB69FB7A181283
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
@@ -1255,18 +1256,32 @@ public class TraceableConfigurationListService {
     }
 
     private void saveMaterialAllocationForLowerLevel(List<Long> ignoreSnLowerLevelPkList, SnLowerLevel newSnLowerLevel,
-                                                     String workOrder, String allocStatus, String businessUnit, Date now) {
+                                                     String workOrder, String allocStatus, String businessUnit, Date now) throws Exception {
         ImMaterialAllocation imMaterialAllocation = new ImMaterialAllocation();
         imMaterialAllocation.setWorkOrder(workOrder);
         imMaterialAllocation.setInventoryItemNumber(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber());
         imMaterialAllocation.setSnLowerLevelPk(newSnLowerLevel.getSnLowerLevelPk());
-        imMaterialAllocation.setAllocationStatus(allocStatus);
+        imMaterialAllocation.setAllocationStatus(isNullorEmpty(allocStatus) ? getAllocationStatusForMaterialAllocation(businessUnit) : allocStatus);
+        if(isNullorEmpty(imMaterialAllocation.getAllocationStatus())) {
+            //Allocation status is a required. Its a fail-safe check to prevent database level exception
+            throw new Exception("ALLOCATION_STATUS_NOT_FOUND");
+        }
         imMaterialAllocation.setBusinessUnit(businessUnit);
         imMaterialAllocation.setWhoModified(userInfo.getLoginId());
         imMaterialAllocation.setDateModified(now);
         imMaterialAllocation.setImMaterialAllocationPk(0);
         tcmInventoryDAO.saveOrUpdate(imMaterialAllocation);
         ignoreSnLowerLevelPkList.add(newSnLowerLevel.getSnLowerLevelPk());
+    }
+
+    public String getAllocationStatusForMaterialAllocation(String businessUnit) {
+        String allocationStatus = null;
+        TCMAllocationStatus tcmAllocationStatus = tcmInventoryDAO.getTcmAllocationStatus(businessUnit, "T");
+        if(tcmAllocationStatus != null) {
+            allocationStatus = tcmAllocationStatus.getAllocStatus();
+        }
+        return allocationStatus;
+
     }
 
     private void resetSerialLotAndHeatCodeInformationOnDuplicatePartSerialRecords(String businessUnit, List<LowerConfigurationDTO> lowerConfigDTOList) {
