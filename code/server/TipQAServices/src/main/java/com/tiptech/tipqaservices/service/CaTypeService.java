@@ -1,4 +1,4 @@
-// LINT_TAG 77855490EA06F36554FA452BD4EA5A17C67374441F4833DA9738C70287D317A6
+// LINT_TAG 3779021017C8F691B7A33C04CBEC1BB8E480979BB9AADE294DFDEC260D9D8F28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -216,7 +216,7 @@ public class CaTypeService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         CaType caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getType());
         if (!isNull(caTypeRecord)) {
-            caTypeDAO.deleteCaTypeRecord(caTypeRecord.getType(), caTypeRecord.getBusinessUnit());
+            caTypeDAO.deleteCaType(caTypeRecord.getType(), caTypeRecord.getBusinessUnit());
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
         }
