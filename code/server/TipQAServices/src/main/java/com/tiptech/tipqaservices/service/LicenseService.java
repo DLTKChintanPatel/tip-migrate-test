@@ -59,9 +59,7 @@ public class LicenseService {
         String businessUnit = licenseRequestDTO.getBusinessUnit();
         String qaVersion = TARGET_TIPQA_VERSION; 
         boolean isLogout = licenseRequestDTO.getIsLogout();
-
-        Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);;
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense1(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
+        TipQALicenseInfo licenseInfo = licenseDAO.getLicense();
 
         String resp;
 
@@ -76,7 +74,7 @@ public class LicenseService {
         
         //0/2. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
         // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77, dateUtils.getCurrentDBDate());
+        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, dateUtils.getCurrentDBDate());
         if (!StringHelper.isNullorEmpty(resp)) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(resp);
@@ -161,8 +159,7 @@ public class LicenseService {
         String businessUnit = licenseRequestDTO.getBusinessUnit();
         String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
         boolean isLogout = licenseRequestDTO.getIsLogout();
-        Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);     
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense1(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
+        TipQALicenseInfo licenseInfo = licenseDAO.getLicense();
 
         String resp;
 
@@ -174,7 +171,7 @@ public class LicenseService {
         
         //Before removing GAudit, verify License Validity by checking for matching Version and CompanyId. 
         // Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, false, isVersionAbove77, dateUtils.getCurrentDBDate());
+        resp = licenseInfo.verifyLicenseValidity(qaVersion, false, dateUtils.getCurrentDBDate());
         if (!StringHelper.isNullorEmpty(resp)) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(resp);

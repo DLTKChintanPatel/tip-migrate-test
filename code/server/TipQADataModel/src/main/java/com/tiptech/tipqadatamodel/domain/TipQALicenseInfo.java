@@ -482,7 +482,7 @@ public class TipQALicenseInfo {
     }
     
     @JsonIgnore
-    public String verifyLicenseValidity(String qaVersion, boolean checkExpiration, boolean isVersionAbove77, Date currentDBDate) {
+    public String verifyLicenseValidity(String qaVersion, boolean checkExpiration, Date currentDBDate) {
         String resp = "";
         if (!qaLicense.version.equals(getNormalizedVersion(qaVersion))) {
             resp = "License version is invalid";
