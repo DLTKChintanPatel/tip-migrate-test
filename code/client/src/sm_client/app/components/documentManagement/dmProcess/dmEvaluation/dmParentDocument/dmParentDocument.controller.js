@@ -1896,7 +1896,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the chType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.projectView, this.classificationView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateDMType);
     }
     updateDMType(scope) {
