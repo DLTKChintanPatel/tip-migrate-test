@@ -1,4 +1,4 @@
-// LINT_TAG D3718FC33D933243C456A995BD5BA800C0AE252022E77C360BA3A4C137476A9
+// LINT_TAG 5CCE370BE6F53DCC1895642EC78800BCA59E36A1E0C773FEE3264A0D108650EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,8 @@ public class NcVoidDTO extends RequestDTO {
     private String voidComment;
     private List<CustomDataDTO> additionalFields;
     private Long attachmentGrp;
+    private String ncType;
+    private Long ncTypeRev;
 
     public NcVoidDTO() {
     }
@@ -270,6 +272,21 @@ public class NcVoidDTO extends RequestDTO {
         this.attachmentGrp = attachmentGrp;
     }
 
+    public String getNcType() {
+        return ncType;
+    }
+
+    public void setNcType(String ncType) {
+        this.ncType = ncType;
+    }
+
+    public Long getNcTypeRev() {
+        return ncTypeRev;
+    }
+
+    public void setNcTypeRev(Long ncTypeRev) {
+        this.ncTypeRev = ncTypeRev;
+    }
 
     @Override
     protected StringBuffer validateMsg() {

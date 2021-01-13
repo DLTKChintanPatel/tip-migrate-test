@@ -25,4 +25,7 @@ public class TPODetailOptions {
     
     @JsonProperty("NoOfDaysToPurgeLog")
     public Long noOfDaysToPurgeLog;
+
+    @JsonProperty("NoOfDaysToPurgeSuccRec")
+    public Long noOfDaysToPurgeSuccRec;
 }

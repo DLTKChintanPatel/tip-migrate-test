@@ -6,6 +6,7 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRExporterParameter;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
+import org.apache.commons.validator.EmailValidator;
 
 import javax.activation.DataHandler;
 import javax.mail.Authenticator;
@@ -28,6 +29,8 @@ import java.util.Properties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 public class InterfaceReportsMailDAO {
+
+    private static final String defaultFrom = "donotreply@tipqa.com";
 
     public static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword, boolean userAuth, boolean useTls) {
 
@@ -79,9 +82,7 @@ public class InterfaceReportsMailDAO {
                 MimeMessage msg = new MimeMessage(session);
                 msg.addHeader("format", "flowed");
                 //        msg.addHeader("Content-Transfer-Encoding", "8bit");
-                if(!isNullorEmpty(emailOptions.smtpUserName)) {
-                    msg.setFrom(new InternetAddress(emailOptions.smtpUserName));
-                }
+                msg.setFrom(getUpdatedFromEmail(!isNullorEmpty(emailOptions.smtpUserName) ? emailOptions.smtpUserName : defaultFrom));
                 msg.setSubject("Supplier Parts Without Planning", "UTF-8");
 
                 // Set the complete message parts
@@ -100,6 +101,14 @@ public class InterfaceReportsMailDAO {
         }
         
         return true;
+    }
+
+    private static String getUpdatedFromEmail(String fromEmail) {
+        EmailValidator emailValidator = EmailValidator.getInstance();
+        if(!emailValidator.isValid(fromEmail)) {
+            fromEmail = defaultFrom;
+        }
+        return fromEmail;
     }
 
     public static boolean sendMail(byte[] bytearray, String title, String emailRecipients, String ccRecipients, Date currentDate, TEmailOptions emailOptions, String bodyText, String businessUnit, String subject) throws MessagingException, JRException {
@@ -128,9 +137,7 @@ public class InterfaceReportsMailDAO {
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
             //        msg.addHeader("Content-Transfer-Encoding", "8bit");
-            if (!isNullorEmpty(emailOptions.smtpUserName)) {
-                msg.setFrom(new InternetAddress(emailOptions.smtpUserName));
-            }
+            msg.setFrom(getUpdatedFromEmail(!isNullorEmpty(emailOptions.smtpUserName) ? emailOptions.smtpUserName : defaultFrom));
             msg.setSubject(subject, "UTF-8");
 
             // Set the complete message parts

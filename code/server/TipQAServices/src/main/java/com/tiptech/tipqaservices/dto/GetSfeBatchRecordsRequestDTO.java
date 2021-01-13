@@ -1,4 +1,4 @@
-// LINT_TAG 2253304033933A9848E26DD4420F0B1ACB026AADA0B736F800A4827CD3030FBE
+// LINT_TAG 3D9FBDE92536BEF9141EE020CE6D49F79E7F854B60B7D3EB55BA7CAF4FDE080A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ public class GetSfeBatchRecordsRequestDTO extends BaseRequestDTO {
     private boolean workOrderSerializable;
     private String groupNumber;
     private String serialNumForGroup;
+    private TimeLapseOperationDataRequestDTO timeLapseElemInfo;
 
     public boolean isWorkOrderSerializable() {
         return workOrderSerializable;
@@ -55,6 +56,14 @@ public class GetSfeBatchRecordsRequestDTO extends BaseRequestDTO {
 
     public void setSerialNumForGroup(String serialNumForGroup) {
         this.serialNumForGroup = serialNumForGroup;
+    }
+
+    public TimeLapseOperationDataRequestDTO getTimeLapseElemInfo() {
+        return timeLapseElemInfo;
+    }
+
+    public void setTimeLapseElemInfo(TimeLapseOperationDataRequestDTO timeLapseElemInfo) {
+        this.timeLapseElemInfo = timeLapseElemInfo;
     }
 
 }

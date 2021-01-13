@@ -227,7 +227,7 @@ public class AdvProductQualityReportService extends BaseDAO {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
 
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "APQ Process Report For All APQ.pdf");
+        reportService.exportToPdf(jasperPrint, response, "APQ_Process_Report_For_All_APQ.pdf");
 
         return response;
     }

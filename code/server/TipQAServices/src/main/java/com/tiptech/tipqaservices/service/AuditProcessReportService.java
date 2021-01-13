@@ -195,7 +195,7 @@ public class AuditProcessReportService {
         start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         logger.info("Report filling time : "+ (System.currentTimeMillis() - start));
-        reportService.exportToPdf(jasperPrint, response, amRecord.getAmsn()+"_"+"AM Process Report.pdf");
+        reportService.exportToPdf(jasperPrint, response, amRecord.getAmsn()+"_"+"AM_Process_Report.pdf");
         return response;
     }
     

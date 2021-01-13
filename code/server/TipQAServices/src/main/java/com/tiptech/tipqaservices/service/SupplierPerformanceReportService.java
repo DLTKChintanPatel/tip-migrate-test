@@ -1,4 +1,4 @@
-// LINT_TAG 28966DB4C6850BC5EFAFE8889D276D15F4C2169A87523B03DF759216A0933939
+// LINT_TAG 3E1819F2B29ADB1DD093115367A3903D04B25500036609671E4CAB130848E686
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -438,7 +438,7 @@ public class SupplierPerformanceReportService {
                     if("T".equals(request.getUseAllSiteCodes())){
                         ReportResponseDTO reportResponse = new ReportResponseDTO();
                         ReportRequestToWriteDTO reportToWrite = new ReportRequestToWriteDTO();
-                        reportService.exportToPdf(jasperPrint, reportResponse, "Supplier Performance Report with Side Code - " + vendorOrSite.getSiteCode() + ".pdf");
+                        reportService.exportToPdf(jasperPrint, reportResponse, "Supplier_Performance_Report_with_Side_Code-" + vendorOrSite.getSiteCode() + ".pdf");
                         reportToWrite.setReportResponse(reportResponse);
                         reportToWriteList.add(reportToWrite);
                     }
@@ -451,7 +451,7 @@ public class SupplierPerformanceReportService {
                 }
                 //Email report to vendorOrSite.destinationEmail
                 if(doSend && jasperPrint != null){
-                    reportService.exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + " Supplier Performance Report.pdf");
+                    reportService.exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + "_Supplier_Performance_Report.pdf");
                     String messageText = "Attached is your monthly supplier performance report.";
                     String siteCode = bySiteCode? vendorOrSite.getSiteCode() : null;
                     emailSent |= emailService.writeEmailRecord(null, vendorOrSite.getSupplier(), "S", "SR", messageText,
@@ -476,12 +476,12 @@ public class SupplierPerformanceReportService {
                 //Download
                 if("T".equals(request.getUseAllSiteCodes()) && !reportToWriteList.isEmpty()){
                     try {
-                        response = reportService.generateZipReport(reportToWriteList, "Supplier Performance Report", request.getBusinessUnit());
+                        response = reportService.generateZipReport(reportToWriteList, "Supplier_Performance_Report", request.getBusinessUnit());
                     } catch (Throwable e) {
                         throw new Exception(e);
                     }
                 } else {
-                    reportService.exportToPdf(reportList, response, "Supplier Performance Report.pdf");
+                    reportService.exportToPdf(reportList, response, "Supplier_Performance_Report.pdf");
                 }
             }
 
