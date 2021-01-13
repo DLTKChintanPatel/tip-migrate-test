@@ -1,4 +1,4 @@
-// LINT_TAG 3828801AE55AEC5C884B712397739648756EA3F68793D9DC136AE104D10704B6
+// LINT_TAG 4466A78A8BCC0262CE155C23126946283AC88698C662F446C86C77E213A0B466
 'use strict';
 import $log from 'hlog';
 
@@ -82,7 +82,7 @@ class SpecificInstructionDetailsService {
         return columns;
     }
 
-    getTimeLapseEventListColumns(lang) {
+    getTimeLapseEventListColumns(lang, screenIsViewOnly) {
         let columns = [
             {
                 "alignment":    'center',
@@ -159,20 +159,22 @@ class SpecificInstructionDetailsService {
                 "alignment":    'center',
                 "dataField":    'operationCodeCollectionPk',
                 "dataType":     'text',
-                "allowEditing": true,
+                "allowEditing": !screenIsViewOnly,
                 "caption":      lang.OPERATION_CODE_COLLECTION,
             },
             {
-                "alignment": 'center',
-                "dataField": 'stepOrder',
-                "dataType":  'number',
-                "caption":   lang.STEP_ORDER
+                "alignment":    'center',
+                "dataField":    'stepOrder',
+                "dataType":     'number',
+                "allowEditing": !screenIsViewOnly,
+                "caption":      lang.STEP_ORDER
             },
             {
-                "alignment": 'center',
-                "dataField": 'subStepOrder',
-                "dataType":  'number',
-                "caption":   lang.SUB_STEP_ORDER
+                "alignment":    'center',
+                "dataField":    'subStepOrder',
+                "dataType":     'number',
+                "allowEditing": !screenIsViewOnly,
+                "caption":      lang.SUB_STEP_ORDER
             },
             {
                 "alignment":    'center',

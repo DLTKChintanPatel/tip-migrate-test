@@ -1,4 +1,4 @@
-// LINT_TAG 6E61645FF91BEDF9EC87638C4716B751492143DCAECD528ED8C7852D6A1A99DD
+// LINT_TAG 265A6F9A6C41F9D51B2F97634A118E4DF6D54D8D2C2470B8922CAAFA0329ABCA
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -242,7 +242,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         let record = self.domain.workInstructions.specificInstructionsHeader;
         let header = self.domain.workInstructions.header;
         let clonedRecord = self.domain.workInstructions.specificInstructions;
-        return !self.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
+        return !self.domain.screenIsViewOnly && !self.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
         || (self.domain.workInstructions.queryType == 'routing'
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
         || (self.domain.workInstructions.queryType == 'workOrder'
@@ -346,6 +346,17 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                             element.updateElement = true;
                             element.isRequired = element.isRequired == 'T' ? true : false;
                             element.id = element.elementId;
+                            element.isViewOnlyUser = !this.checkEditOrDeleteSpecificInstruction(this);
+                            element.isRequiredCheckboxDisabled = element.isViewOnlyUser;
+                            if (element.elementType === 'attachmentbarWithTextarea') {
+                                if (element.attachmentSettings && element.attachmentSettings.isViewOnly) {
+                                    element.attachmentSettings.isViewOnly |= !this.checkEditOrDeleteSpecificInstruction(this);
+                                } else {
+                                    element.attachmentSettings = {
+                                        "isViewOnly": !this.checkEditOrDeleteSpecificInstruction(this)
+                                    };
+                                }
+                            }
                             //Convert String to JSON object
                             if (element.attributes && element.elementType != 'timeLapseEvent') {
                                 let lData = JSON.parse(element.attributes);
@@ -424,7 +435,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                         <label > {{vm.vari[0].CUSTOM_DATA_CALCULATION}} </label>
                     </div>
                     <div class = "col-md-3">
-                        <input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="element.isRequired" />
+                        <input type="checkbox" ng-disabled="!vm.checkEditOrDeleteSpecificInstruction(vm)" ng-model="element.isRequired" />
 		                <label>{{vm.vari[0].REQUIRED}}</label>
                     </div>
                     <div class='col-xs-12' >
@@ -885,6 +896,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         elementToView.embeddedHtml = true;
         elementToView.isReadOnly = true;
         elementToView.updateElement = true;
+        elementToView.isViewOnlyUser = !this.checkEditOrDeleteSpecificInstruction(this);
+        elementToView.isRequiredCheckboxDisabled = elementToView.isViewOnlyUser;
         // if (elementToView.elementType === 'timeControlled') {
         //     elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         // } else if (elementToView.elementType === 'timeLapseEvent') {
@@ -1422,7 +1435,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
                 "alignment":    'center',
                 "dataField":    'assetValue',
-                "allowEditing": !this.screenIsViewOnly,
+                "allowEditing": !this.checkEditOrDeleteSpecificInstruction(this),
                 "caption":      lang.ASSET_NUMBER_TO_CAPTURE
             },
             {
@@ -1451,7 +1464,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': '!vm.screenIsViewOnly'
+            'editing.allowUpdating': '!vm.checkEditOrDeleteSpecificInstruction(vm)'
         };
         gridConfig['editing'] =  { "mode": 'cell' };
         let superOnContentReady = gridConfig.onContentReady;
@@ -1473,7 +1486,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                         } else {
                             container.append(` `);
                         }
-                        if (!self.screenIsViewOnly) {
+                        if (!self.checkEditOrDeleteSpecificInstruction(self)) {
                             if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetNumber') {
                                 container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindForm()"></i>`)(self.$scope));
                             } else if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetFamily') {
@@ -1490,7 +1503,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                                     options.setValue(e.value ? e.value : '');
                                 }
                             });
-                        if (!self.screenIsViewOnly) {
+                        if (!self.checkEditOrDeleteSpecificInstruction(self)) {
                             if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetNumber') {
                                 let template = "";
                                 template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
@@ -1625,6 +1638,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 element.updateElement = true;
                 element.isRequired = element.isRequired == 'T' ? true : false;
                 element.id = element.elementId;
+                element.isViewOnlyUser = !this.checkEditOrDeleteSpecificInstruction(this);
+                element.isRequiredCheckboxDisabled = element.isViewOnlyUser;
                 //Convert String to JSON object
                 if (element.attributes && element.elementType != 'timeLapseEvent') {
                     let lData = JSON.parse(element.attributes);
@@ -1740,20 +1755,22 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 "alignment":    'center',
                 "dataField":    'operationCodeCollectionPk',
                 "dataType":     'text',
-                "allowEditing": true,
+                "allowEditing": !this.checkEditOrDeleteSpecificInstruction(this),
                 "caption":      lang.OPERATION_CODE_COLLECTION,
             },
             {
-                "alignment": 'center',
-                "dataField": 'stepOrder',
-                "dataType":  'number',
-                "caption":   lang.STEP_ORDER
+                "alignment":    'center',
+                "dataField":    'stepOrder',
+                "dataType":     'number',
+                "allowEditing": !this.checkEditOrDeleteSpecificInstruction(this),
+                "caption":      lang.STEP_ORDER
             },
             {
-                "alignment": 'center',
-                "dataField": 'subStepOrder',
-                "dataType":  'number',
-                "caption":   lang.SUB_STEP_ORDER
+                "alignment":    'center',
+                "dataField":    'subStepOrder',
+                "dataType":     'number',
+                "allowEditing": !this.checkEditOrDeleteSpecificInstruction(this),
+                "caption":      lang.SUB_STEP_ORDER
             },
             {
                 "alignment":    'center',
