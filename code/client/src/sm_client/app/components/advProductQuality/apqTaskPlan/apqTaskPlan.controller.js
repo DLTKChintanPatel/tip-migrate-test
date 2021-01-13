@@ -1,4 +1,4 @@
-// LINT_TAG C2C23121E05143A23769582F22A5AFE05DD860992BFEDB41A93775C4C9398B36
+// LINT_TAG CCEF730F2FA7C1200B743E9501C47367421DBF37BD734704B73E62229FB15507
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -37,6 +37,14 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 self.activate();
             }
         } );
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.isModified) {
+                event.preventDefault();
+                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
 
         this.scope.$on('tip:logout', () => {
             self.removeOrAddListeners(false);
@@ -312,6 +320,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     deferred.resolve(false);
                 } else {
+                    this.isModified = false;
                     this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
                     this.resetTextRevisedFields();
                     deferred.resolve(true);
@@ -533,6 +542,11 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 }
             });
         });
+    }
+
+    cancelAndNavBack() {
+        this.isModified = false;
+        this.navBackToApqProcessing();
     }
 
     loadApqTaskCodeMemoText(e) {
