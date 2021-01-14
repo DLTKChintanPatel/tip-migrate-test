@@ -885,6 +885,9 @@ class RIResultController extends ReceivingInspectionController {
                 } else {
                     angular.element('#faiCompletionModal').modal('hide');
                     this.domain.setFlagChange(false);
+                    if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                        this.unlockRecord(this.domain.currentSelectedRI.risn);
+                    }
                     this.scope.$broadcast('RELOAD_RI_RESULT');
                 }
             });
