@@ -1,4 +1,4 @@
-// LINT_TAG CCEF730F2FA7C1200B743E9501C47367421DBF37BD734704B73E62229FB15507
+// LINT_TAG 2475413876688C8A1EACCA4B80050B0D35C843888E7D5299CE9D937DF0C27F4
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -270,12 +270,14 @@ class ApqTaskPlanController extends AdvProductQualityController {
 
     clickComplete() {
         let row = this.getSelectedRow();
-        if (row && row.isHeader == 'T') {
-            this.showMessageBox('A_RISK_ASSESSMENT_EVALUATION_REQUIRED_FOR_THIS_TASK_CODE', this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else if (row) {
-            row.taskReopening = row.taskComplete;
-            row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
-            this.saveTaskPlans();
+        if (row) {
+            if (row.isHeader == "T" && !this.isAssociatedTaskPlansOfHeaderCompleted(row)) {
+                this.showMessageBox('ONE_OR_MORE_TASKS_ASSOCIATED_TO_THIS_HEADER_TASK_ARE_NOT_COMPLETE', this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                row.taskReopening = row.taskComplete;
+                row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
+                this.saveTaskPlans();
+            }
         }
     }
 
@@ -852,6 +854,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.riskDesc = selectedRow.riskDesc;
         this.riskMitigations = selectedRow.riskMitigations;
         this.riskModalModified = false;
+        this.currentSelectedApqTaskPlanRow = selectedRow;
         dataGrid.selectRowsByIndexes(rowIndex);
         angular.element('#riskAssessmentModal').modal('show');
     }
@@ -987,6 +990,23 @@ class ApqTaskPlanController extends AdvProductQualityController {
             row.isTaskPlanTextRevised = "F";
             row.isResultTextRevised = "F";
         });
+    }
+
+    isAssociatedTaskPlansOfHeaderCompleted(headerRow) {
+        let isCompleted = true;
+        let apqTaskList = angular.copy(this.apqTaskPlanGridData);
+        apqTaskList.sort((a, b) => (a.taskSequence > b.taskSequence) ? 1 : -1);
+        let index = apqTaskList.findIndex(item => (item.taskCode == headerRow.taskCode) && (item.taskSequence == headerRow.taskSequence));
+        for (let i = index + 1; i < apqTaskList.length; i++) {
+            if (apqTaskList[i].isHeader == 'T') {
+                break;
+            }
+            if (apqTaskList[i].taskComplete != 'T') {
+                isCompleted = false;
+                break;
+            }
+        }
+        return isCompleted;
     }
 }
 
