@@ -1905,9 +1905,11 @@ class DmParentDocumentController extends dmEvaluationController {
         //self.dmType.partNumber = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
         if (self.lookUpUIElementById[19]) {
             self.dmtypedomain.dmType.contractValidate = self.lookUpUIElementById[19].validationType;
+            self.dmtypedomain.dmType.lockContractFld = self.lookUpUIElementById[19].isLocked ? "T" : "F";;
         }
         if (self.lookUpUIElementById[18]) {
             self.dmtypedomain.dmType.projectValidate = self.lookUpUIElementById[18].validationType;
+            self.dmtypedomain.dmType.lockProjectFld = self.lookUpUIElementById[18].isLocked ? "T" : "F";;
         }
         if (self.lookUpUIElementById[25]) {
             self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById[25].validationType;
