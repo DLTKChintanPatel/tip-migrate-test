@@ -10152,3 +10152,4 @@ PROVIDE_FROM_CLAUSE = Please provide a From clause
 PROVIDE_VALID_QUERY = Please provide a valid Query
 FIND_DESIGN_AUTHORITY = Find Design Authority
 ALLOCATION_STATUS_NOT_FOUND = Allocation Status not found
+ONE_OR_MORE_TASKS_ASSOCIATED_TO_THIS_HEADER_TASK_ARE_NOT_COMPLETE = Warning: One or more Tasks associated to this Header Task are not complete.
