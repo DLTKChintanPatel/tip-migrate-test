@@ -1,4 +1,4 @@
-// LINT_TAG 958C86EDCFCDC0F51FACE6866C955AF7FE25AA4183B5C250AF7C0FCA2668B5F8
+// LINT_TAG E12B18A5A8205F73C0CB977F150AFBBE228282664EF0F110571983E60C85970B
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -121,11 +121,11 @@ class inventoryController extends InventoryMasterController {
             this.record.dateOfInventory = new Date();
         } else if (this.domain.newRecord && this.domain.copyRecordWIP) {
             this.generateCopyRecord().then(()=>{
-                if (this.domain.numberOfCopies > 1) {
-                    this.getNextContainerVal().then(()=>{
+                this.getNextContainerVal().then(()=>{
+                    if (this.domain.numberOfCopies > 1) {
                         this.saveData();
-                    });
-                }
+                    }
+                });
             });
         } else {
             this.record = angular.copy(this.domain.currentSelectedIM);

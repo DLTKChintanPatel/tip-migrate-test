@@ -1,4 +1,4 @@
-// LINT_TAG DDE4D584C139C98A48D6D9FDD7791FEFCF3BDB045A28AD63F1AE9A33CE89CAF1
+// LINT_TAG BB85E9BB63ABE74E91CFAFBB6DAFD5F5B6563A83BD1CC48A3A1C59F1DE2CF091
 'use strict';
 
 class ApqTaskPlanService {
@@ -170,7 +170,7 @@ class ApqTaskPlanService {
                     if (options.data.riskAssessmentLevel) {
                         container.append(`${options.data.riskAssessmentLevel} `);
                     }
-                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
+                    if (!self.isScreenReadOnly()) {
                         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRiskAssessmentModal(${options.rowIndex})"></i>`)($scope));
                     }
                 },

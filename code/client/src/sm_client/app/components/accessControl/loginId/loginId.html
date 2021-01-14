@@ -117,7 +117,8 @@
                             </div>
                             <div class="col-sm-7">
                                 <input type="password" id="passWord" ng-hide="vm.modifyPassword.ssoUser" ng-model="vm.modifyPassword.password"
-                                ng-focus="vm.helpModalListener(vm.vari[0].ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')"/>
+                                ng-focus="vm.helpModalListener(vm.vari[0].ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')" ng-blur="vm.authenticateCurrentlyLoggedInUser()"
+                                ng-change="vm.modifyPassModalPasswordFieldChanged()"/>
                                 <input type="text" id="passWord" ng-hide="!vm.modifyPassword.ssoUser" ng-model="vm.modifyPassword.password"
                                 ng-focus="vm.helpModalListener(vm.vari[0].ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')" readonly/>
                             </div>
@@ -137,7 +138,8 @@
                             </div>
                             <div class="col-sm-7">
                                 <input type="password" id="newPassword" ng-model="vm.modifyPassword.newpassword"
-                                ng-focus="vm.helpModalListener(vm.vari[0].NEW_PASSWORD, 'NEW_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:4')"/>
+                                ng-focus="vm.helpModalListener(vm.vari[0].NEW_PASSWORD, 'NEW_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:4')"
+                                ng-disabled="!vm.currentLoggedInUserAuthenticated"/>
                             </div>
                         </div>
                         <div class="row">
@@ -146,7 +148,8 @@
                             </div>
                             <div class="col-sm-7">
                                 <input type="password" id="confirmPassword" ng-model="vm.modifyPassword.confirmpassword"
-                                ng-focus="vm.helpModalListener(vm.vari[0].RE_ENTER_PASSWORD, 'RE_ENTER_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:5')"/>
+                                ng-focus="vm.helpModalListener(vm.vari[0].RE_ENTER_PASSWORD, 'RE_ENTER_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:5')"
+                                ng-disabled="!vm.currentLoggedInUserAuthenticated"/>
                             </div>
                         </div>
                         <div class="row">

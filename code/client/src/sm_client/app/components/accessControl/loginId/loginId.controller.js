@@ -1,4 +1,4 @@
-// LINT_TAG A4A3C557864147AE2634D026734113FA15CE0854950362CD55953ED55BAF44F2
+// LINT_TAG FED3B4239ECC848453D0681CD1532A13CBC4567BEF04DC6248F13267B10F16AB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -771,6 +771,7 @@ class LoginIdController extends ComponentController {
     }
 
     modifyPasswordOpen() {
+        this.currentLoggedInUserAuthenticated = false;
         this.modifyPassword = {
             "loginId":                 this.userData.loginId,
             "password":                "",
@@ -790,7 +791,7 @@ class LoginIdController extends ComponentController {
 
     changePassword() {
         let self = this;
-        if (this.modifyPassword.password && this.modifyPassword.newpassword && this.modifyPassword.confirmpassword && this.modifyPassword.newpassword == this.modifyPassword.confirmpassword) {
+        if (!this.isNullOrEmpty(this.modifyPassword.password) && !this.isNullOrEmpty(this.modifyPassword.newpassword) && !this.isNullOrEmpty(this.modifyPassword.confirmpassword) && this.modifyPassword.newpassword == this.modifyPassword.confirmpassword) {
             this.modifyPassword.chgPwNextLogin = this.modifyPassword.chgPwNextLogin == true ? 'T' : 'F';
             if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 window.localStorage.setItem('moduleName', 'CHANGE_PASSWORD');
@@ -821,11 +822,11 @@ class LoginIdController extends ComponentController {
                 });
             }
         } else {
-            if (!this.modifyPassword.newpassword || !this.modifyPassword.confirmpassword || this.modifyPassword.newpassword != this.modifyPassword.confirmpassword) {
+            if (this.isNullOrEmpty(this.modifyPassword.newpassword) || this.isNullOrEmpty(this.modifyPassword.confirmpassword) || this.modifyPassword.newpassword != this.modifyPassword.confirmpassword) {
                 self.error = this.vari[0].PASSWORDS_DO_NOT_MATCH;
                 angular.element('#modifyPassword').modal('hide');
                 angular.element('#pwChangeFailed').modal('show');
-            } else if (!this.modifyPassword.password) {
+            } else if (this.isNullOrEmpty(this.modifyPassword.password)) {
                 self.error = this.vari[0].PLEASE_ENTER_VALID_LOGINID_PASS_COMBINATION;
                 angular.element('#modifyPassword').modal('hide');
                 angular.element('#pwChangeFailed').modal('show');
@@ -956,6 +957,29 @@ class LoginIdController extends ComponentController {
             deferred.resolve();
         }
         return deferred.promise();
+    }
+
+    modifyPassModalPasswordFieldChanged() {
+        this.modifyPassModalPassFieldChanged = true;
+    }
+
+    authenticateCurrentlyLoggedInUser() {
+        if (this.modifyPassModalPassFieldChanged) {
+            this.modifyPassModalPassFieldChanged = false;
+            let params = {
+                "loginId":  this.userData.loginId,
+                "password": this.modifyPassword.password
+            };
+            this.dataService.supervisorAuthenticate(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.currentLoggedInUserAuthenticated = false;
+                    $("#passWord").focus();
+                } else {
+                    this.currentLoggedInUserAuthenticated = true;
+                }
+            });
+        }
     }
 }
 
