@@ -376,7 +376,7 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.inspectDetails.ipRec",
                 "bindValue":      "ipsn",
-                "helpdoc_key":    "INSPECTION_SEQUENCE_NUMBER"
+                "helpdoc_key":    "SEQUENCE_NUMBER"
             },
             {
                 "id":                "inspStatus",
@@ -653,7 +653,7 @@ class IpInspectIdentController extends IpInspectController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "currentOperDesc",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key":       "CURRENT_OPERATION_DESCRIPTION"
+                "helpdoc_key":       "DESCRIPTION"
             },
             {
                 "id":                      "stepOrder",
@@ -830,7 +830,7 @@ class IpInspectIdentController extends IpInspectController {
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isValidationIconVisible": !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "helpdoc_key":             "PROJECT"
+                "helpdoc_key":             "PROJECT_NUMBER"
             },
             {
                 "id":                "fracasIdentifier",
@@ -871,7 +871,7 @@ class IpInspectIdentController extends IpInspectController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "typeCode",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key":       "IP_TYPE_USED_FOR_IP_INSP"
+                "helpdoc_key":       "INSPECTION_TYPE"
             },
             {
                 "id":                "hostOrderNumber",
@@ -944,7 +944,7 @@ class IpInspectIdentController extends IpInspectController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_INSPECTION_STARTED"
+                "helpdoc_key":             "DATE_STARTED"
             },
             {
                 "id":                      "startedBy",

@@ -394,37 +394,37 @@
                 </div>
                 <div class="col-md-4 col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UID_CONFIRMED_BY}}">{{vm.vari[0].UID_CONFIRMED_BY}}</label>
-                    <input type="text"  class="form-control" ng-model="vm.record.whoUidConfirmed" ng-disabled ="true"  name="none" autocomplete="off">
+                    <input type="text"  class="form-control" ng-model="vm.record.whoUidConfirmed" ng-disabled ="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].UID_CONFIRMED_BY, 'UID_Confirmed_By', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:49')">
                 </div>
                 <div class="col-md-4 col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_UID_CONFIRMED}}">{{vm.vari[0].DATE_UID_CONFIRMED}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.dateUidConfirmed" ng-disabled ="true"  name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.record.dateUidConfirmed" ng-disabled ="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_UID_CONFIRMED, 'Date_UID_Confirmed', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:50')">
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12 col-md-12 col-lg-12">
                     <label >{{ vm.vari[0].SPEC_INS_VISIBALE_ATTACHMENT }}</label>
-                    <attachmentbar settings="vm.visibleAttachmentSettings" ng-focus="vm.helpModalListener(vm.vari[0].SPEC_INS_VISIBALE_ATTACHMENT, 'Visible_Attachment', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:49')"></attachmentbar>
+                    <attachmentbar settings="vm.visibleAttachmentSettings" ng-focus="vm.helpModalListener(vm.vari[0].SPEC_INS_VISIBALE_ATTACHMENT, 'Visible_Attachment', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:51')"></attachmentbar>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STORED_UID}}" >{{vm.vari[0].STORED_UID}}</label>
-                    <input type="text" maxlength="90" class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.storedUid" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STORED_UID, 'Stored_UID', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:50')">
+                    <input type="text" maxlength="90" class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.storedUid" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STORED_UID, 'Stored_UID', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:52')">
                 </div>
                 <div class="col-md-4">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONCATENATED_UID}}" >{{vm.vari[0].CONCATENATED_UID}}</label>
-                    <input type="text" maxlength="90" class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.concatenatedUid" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONCATENATED_UID, 'Concatenated_UID', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:51')">
+                    <input type="text" maxlength="90" class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.concatenatedUid" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONCATENATED_UID, 'Concatenated_UID', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:53')">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OVERRIDE_BY}}">{{vm.vari[0].OVERRIDE_BY}}</label>
-                    <input type="text" class="form-control" readonly ng-model="vm.record.overrideBy" name="none" autocomplete="off">
+                    <input type="text" class="form-control" readonly ng-model="vm.record.overrideBy" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OVERRIDE_BY, 'Override_By', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:54')">
                 </div>
                 <div class="col-md-4">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OVERRIDE_COMMENTS}}">{{vm.vari[0].OVERRIDE_COMMENTS}}</label>
-                    <input type="text"class="form-control" readonly ng-model="vm.record.overrideText" name="none" autocomplete="off">
+                    <input type="text"class="form-control" readonly ng-model="vm.record.overrideText" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OVERRIDE_COMMENTS, 'Comments_Global', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:55')">
                 </div>
                 <div class="col-md-4">
                     <attachmentbar class="dropup" settings="vm.overrideAttachSettings"></attachmentbar>

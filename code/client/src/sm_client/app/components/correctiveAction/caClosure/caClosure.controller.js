@@ -240,7 +240,8 @@ class CaClosureController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "VERIFIED"
             },
             {
                 "id":                      "dateEffectivenessDue",
@@ -255,7 +256,8 @@ class CaClosureController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_DUE"
             },
             {
                 "id":                      "effectVerifiedBy",
@@ -271,7 +273,8 @@ class CaClosureController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "VERIFIED_BY"
             },
             {
                 "id":                      "dateEffectVerified",
@@ -285,7 +288,8 @@ class CaClosureController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_VERIFIED"
             },
             {
                 "id":                      "effectivenessText",
@@ -307,7 +311,8 @@ class CaClosureController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "COMMENTS_GLOBAL"
             },
 
         ];

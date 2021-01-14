@@ -459,7 +459,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DESCRIPTION"
             }
         ];
 
@@ -548,12 +549,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "COMMENTS_GLOBAL"
             },
             {
                 "id":                      "dateContainmentDue",
                 "elementType":             "date",
-                "displayLabelID":          "DATA_CONTAINMENT_DUE",
+                "displayLabelID":          "DATE_CONTAINMENT_DUE",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSourceName":          "caLineItem",
@@ -562,7 +564,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_CONTAINMENT_DUE"
             },
             {
                 "id":                      "containPerformedBy",
@@ -578,12 +581,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "PERFORMED_BY"
             },
             {
                 "id":                      "dateContainComplete",
                 "elementType":             "input",
-                "displayLabelID":          "DATA_CONTAINMENT_COMPLETE",
+                "displayLabelID":          "DATE_CONTAINMENT_COMPLETE",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "dataSourceName":          "caLineItem",
@@ -592,7 +596,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_COMPLETED"
             },
             {
                 "id":                      "containImplemented",

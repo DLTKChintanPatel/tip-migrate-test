@@ -8,6 +8,11 @@ import * as dx from 'DevExpress/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ipInspectResultService from '../../../ipInspect/ipInspectResult/ipInspectResult.svc';
 import tcDetailService from '../../../traceableConfiguration/tcDetail/tcDetail.svc';
+import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
+import MemoTextFindForm from '../../../common/memoTextFindForm/memoTextFindForm';
+import uidForm from '../../../common/uidForm/uidForm';
+import spcPastResultDetailsStandalone from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.standalone';
+
 import controller from '../../../ipInspect/ipInspectResult/ipInspectResult.controller';
 import template from '../../../ipInspect/ipInspectResult/ipInspectResult.html!text';
 
@@ -23,7 +28,7 @@ let ipInspectResultComponent = function(){
 };
 
 let ipInspectResult = angular.module('sfeipinspectresult', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'infodrilldownform', MemoTextFindForm.name, spcPastResultDetailsStandalone.name, uidForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

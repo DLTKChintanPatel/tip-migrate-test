@@ -1,4 +1,4 @@
-// LINT_TAG DF229F48BAB3183C3FF749016AEB620C847A0E03BD4AE4E72929170815890863
+// LINT_TAG 12BFFEEC0C1E87DF81C49477FBA1B61CB44CBBC7BE0C60911FC87E69677CCE29
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -164,9 +164,10 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
-                                // "onValueChanged": (e) => {
-                                //     options.setValue(e.value);
-                                // }
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    self.relationDataEdited = true;
+                                },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
                                     const currentCritCodes = this.riPartGroupToCommonCritListGridData.map(crit => crit.critCode);
@@ -174,8 +175,10 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                                         angular.element('#partGroupCritWarningModal').modal('show');
                                     } else {
-                                        options.data.critCode = value;
-                                        self.relationDataEdited = true;
+                                        if (options.data.critCode != value && (options.data.critCode != null && value != "")) {
+                                            options.data.critCode = value;
+                                            self.relationDataEdited = true;
+                                        }
                                     }
                                 }
                             });
@@ -199,6 +202,26 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.warehouse,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                },
+                                "onFocusOut": (e) => {
+                                    let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
+                                    if (options.data.warehouse != value && (options.data.warehouse != null && value != "")) {
+                                        options.data.warehouse = value;
+                                        self.relationDataEdited = true;
+                                    }
+                                }
+                            });
+
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
@@ -220,6 +243,9 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 this.oldData = angular.copy(this.currentSelectedRecord);
                 this.changeSelectedRow();
                 row.cancel = false;
+                if (row.column && row.column.dataField && (row.column.dataField != 'critCode' && row.column.dataField != 'warehouse')) {
+                    row.cancel = true;
+                }
             }
         };
         gridConfig.onEditorPreparing = (e) => {

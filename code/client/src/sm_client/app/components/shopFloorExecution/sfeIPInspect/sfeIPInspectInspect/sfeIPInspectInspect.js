@@ -7,6 +7,13 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ipInspectInspectService from '../../../ipInspect/ipInspectInspect/ipInspectInspect.svc';
+import CommonCriteriaFindForm from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm';
+import MemoTextFindForm from '../../../common/memoTextFindForm/memoTextFindForm';
+import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
+import skillValidation from "../../../common/skillValidation/skillValidation";
+import skillLevelOverride from '../../../common/skillLevelOverride/skillLevelOverride';
+import assetNumberFindForm  from '../../../common/assetNumberFindForm/assetNumberFindForm';
+import messageDialogBox from '../../../messageDialogBox/messageDialogBox';
 
 import controller from '../../../ipInspect/ipInspectInspect/ipInspectInspect.controller';
 import template from '../../../ipInspect/ipInspectInspect/ipInspectInspect.html!text';
@@ -23,7 +30,8 @@ let ipInspectInspectComponent = function(){
 };
 
 let ipInspectInspect = angular.module('sfeipinspectinspect', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'commoncriteriafindform', 'memotextfindform', 'infodrilldownform', skillValidation.name, assetNumberFindForm.name,
+    messageDialogBox.name, skillLevelOverride.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

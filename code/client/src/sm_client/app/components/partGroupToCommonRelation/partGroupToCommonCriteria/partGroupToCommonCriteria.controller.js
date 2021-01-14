@@ -1,4 +1,4 @@
-// LINT_TAG FA1C687117BCD934C44EB4994D0775812ACD6DCB8E2DC3EF0657D35659898726
+// LINT_TAG A1435E5E6637600C492CDA6DED68175BFC4C5255C42F17F5D8695D74E29BFA28
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -215,8 +215,10 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                 // }
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
-                                    options.data.operationCode = value;
-                                    self.relationDataEdited = true;
+                                    if (options.data.operationCode != value && (options.data.operationCode != null && value != "")) {
+                                        options.data.operationCode = value;
+                                        self.relationDataEdited = true;
+                                    }
                                 }
                             });
                         if (!self.screenIsViewOnly) {
@@ -252,8 +254,10 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                 },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
-                                    options.data.warehouse = value;
-                                    self.relationDataEdited = true;
+                                    if (options.data.warehouse != value && (options.data.warehouse != null && value != "")) {
+                                        options.data.warehouse = value;
+                                        self.relationDataEdited = true;
+                                    }
                                 }
                             });
 

@@ -728,7 +728,7 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.inspectDetails.ipRec",
                 "bindValue":      "ipsn",
-                "helpdoc_key":    "INSPECTION_SEQUENCE_NUMBER"
+                "helpdoc_key":    "SEQUENCE_NUMBER"
             },
             {
                 "id":                "inspStatus",
@@ -755,7 +755,7 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "iptype",
                 "ngChangeEventName": "valChanged",
                 "dropdownselection": [ 'F', 'L', 'P', 'E' ],
-                "helpdoc_key":       "IP_TYPE_USED_FOR_IP_INSP"
+                "helpdoc_key":       "INSPECTION_TYPE"
             },
             {
                 "id":                "typeCode",
@@ -877,7 +877,7 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "dateInsp",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key":       "DATE_INSPECTION_STARTED"
+                "helpdoc_key":       "DATE_STARTED"
             },
             {
                 "id":                    "lotQty",
@@ -956,7 +956,7 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "currentOperDesc",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key":       "OPERATION_DESCRIPTION"
+                "helpdoc_key":       "DESCRIPTION"
             },
             {
                 "id":                "drawingNumber",
@@ -1076,7 +1076,7 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "origLotQty",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key":       "ORIGINAL_LOT_QUANTITY"
+                "helpdoc_key":       "LOT_QUANTITY"
             },
             {
                 "id":                "location",

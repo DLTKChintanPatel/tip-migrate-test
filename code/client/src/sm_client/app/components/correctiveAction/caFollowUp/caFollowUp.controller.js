@@ -262,7 +262,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "VERIFIED"
             },
             {
                 "id":                      "caFlwDate",
@@ -276,7 +277,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_VERIFIED"
             },
             {
                 "id":                      "caFlwWho",
@@ -292,7 +294,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "VERIFIED_BY"
             },
             {
                 "id":                      "caFlwActionDue",
@@ -307,7 +310,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_ACTION_DUE"
             },
             {
                 "id":                      "flwWhoModified",
@@ -323,7 +327,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "flwDateModified",
@@ -337,7 +342,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "followupText",
@@ -357,7 +363,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "FOLLOW_UP_COMMENTS"
             },
         ];
         this.reinspectionResultView = [
@@ -374,7 +381,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "REINSPECTION_RESULTS_GB"
             },
             {
                 "id":                      "caReinAcc",
@@ -389,7 +397,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "REINSPECTION_RESULTS_GB"
             },
             {
                 "id":                      "caReinDiscr",
@@ -404,7 +413,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "REINSPECTION_RESULTS_GB"
             },
 
         ];
@@ -422,7 +432,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_EFFECTIVE_LOCAL"
             },
             {
                 "id":                      "caEffectQty",
@@ -437,7 +448,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "QUANTITY_EFFECTIVE_LOCAL"
             },
             {
                 "id":                      "caEffectUnit",
@@ -452,7 +464,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "UNIT_EFFECTIVE_LOCAL"
             },
 
         ];

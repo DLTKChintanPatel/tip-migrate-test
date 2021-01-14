@@ -1,4 +1,4 @@
-// LINT_TAG 5BA7A86D528E9B1590ADF092BB00705F63C963F800E4BDE82C45112BE6B370E1
+// LINT_TAG 74948732D2A979E45CD6754E7DA5472895923D9C8659937FD0932CC0D5FFFA08
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -197,8 +197,10 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                                 },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
-                                    options.data.warehouse = value;
-                                    self.relationDataEdited = true;
+                                    if (options.data.warehouse != value && (options.data.warehouse != null && value != "")) {
+                                        options.data.warehouse = value;
+                                        self.relationDataEdited = true;
+                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
