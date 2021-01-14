@@ -1,4 +1,4 @@
-// LINT_TAG C541D50226E4C4113F4B652E446F7ADA2B2A20DD9964F516D7F8E35E2763082B
+// LINT_TAG 915298A2F247C02C0E5C81AEA336C70BEC6A42DF11CCB7FF56B1BC29DEA73B11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2379,6 +2379,8 @@ public class DMDocumentService {
             updateAttachReqDTO.setrStatus("A");
             updateAttachReqDTO.setBusinessUnit(dmRepository.getBusinessUnit());
             updateAttachReqDTO.setDmsn(dmDocument.getDmsn());
+            updateAttachReqDTO.setDmsnBusinessUnit(dmDocument.getBusinessUnit());
+            updateAttachReqDTO.setDocRev(dmDocument.getDocRev());
             //updateAttachReqDTO.setAtRev(0);
             //updateAttachReqDTO.setAtSn(0);
 
