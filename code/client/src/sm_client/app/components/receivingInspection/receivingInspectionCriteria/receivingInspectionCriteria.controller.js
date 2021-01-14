@@ -1,4 +1,4 @@
-// LINT_TAG FB42EB6EB2CFF3DF684C8633EBA262755B443AF64647723C6BE0E86BAD4267E2
+// LINT_TAG 9EA2D33A078E9811F5DBA6A02FC93490043AF2FFFDEC882A9377F20DAFD4EA4F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -723,14 +723,18 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if (self.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
                         if (e.dataField == "serialNum") {
                             $log.info('onValueChanged', args);
-                            e.row.data.serialNum = args.value;
-                            self.dataModified();
+                            if (self.checkPieceSerialCombo(args.value, e.row.data.piece, e.row.data.critCode, e.row.data.critType)) {
+                                e.row.data.serialNum = args.value;
+                                self.dataModified();
+                            }
                         }
 
                         if (e.dataField == "piece") {
                             $log.info('onValueChanged', args);
-                            e.row.data.piece = args.value;
-                            self.dataModified();
+                            if (self.checkPieceSerialCombo(e.row.data.serialNum, args.value, e.row.data.critCode, e.row.data.critType)) {
+                                e.row.data.piece = args.value;
+                                self.dataModified();
+                            }
                         }
 
                         if (e.dataField == "faiComplete") {
@@ -936,6 +940,28 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     //     // }
 
     // }
+
+    checkPieceSerialCombo(serialNumber, piece, critCode, critType) {
+        let result = true;
+        if (this.inspectionData.riRecord.isSerialized === "T") {
+            for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
+                if (this.domain.RICriteriaListData[i].piece == piece && this.domain.RICriteriaListData[i].piece != null & this.domain.RICriteriaListData[i].piece != "" && this.domain.RICriteriaListData[i].critCode == critCode && this.domain.RICriteriaListData[i].serialNum == serialNumber && this.domain.RICriteriaListData[i].serialNum != "" && this.domain.RICriteriaListData[i].serialNum != null && this.domain.currentRICriteriaIndex != i && critType != "X" && critType != "I" && this.domain.RICriteriaListData[i].critType != "I" && this.domain.RICriteriaListData[i].critType != "X") {
+                    result = false;
+                    this.domain.RICriteriaListData[i].serialNum = "";
+                    let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    break;
+                }
+                if (this.domain.RICriteriaListData[i].piece == piece && this.domain.RICriteriaListData[i].piece != "" && this.domain.RICriteriaListData[i].piece != null && piece != "" && piece != null && this.domain.RICriteriaListData[i].serialNum != serialNumber && this.domain.RICriteriaListData[i].serialNum != "" && serialNumber != "") {
+                    result = false;
+                    let message = this.vari[0].INVALID_SN_PIECE_COMBO;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    break;
+                }
+            }
+        }
+        return result;
+    }
 
     handleSelection() {
         let dxdatagrid = getGridInstance(this.RICriteriaGridContainer);
