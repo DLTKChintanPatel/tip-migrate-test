@@ -425,7 +425,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "RELEASE_NUM"
+                "helpdoc_key": "RELEASE_NUMBER"
             },
             {
                 "id":                      "mfgPartNumber",
@@ -653,7 +653,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "INSPECTION_QUANTITIY"
+                "helpdoc_key": "INSPECTION_QUANTITY"
             },
             {
                 "id":                      "caQtyNc",
@@ -1066,7 +1066,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_EXTENDED"
+                "helpdoc_key": "DATE_EXTENSION"
             },
             {
                 "id":                      "dateIdentified",
@@ -1117,7 +1117,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "SEQUENCE_NUMBER"
             },
             {
                 "id":                      "whoModified",
@@ -1214,7 +1215,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "PROJECT"
+                "helpdoc_key": "PROJECT_NUMBER"
             },
             {
                 "id":                      "customerCanumber",

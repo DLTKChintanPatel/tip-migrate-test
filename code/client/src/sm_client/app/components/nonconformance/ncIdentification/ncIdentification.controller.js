@@ -3235,7 +3235,7 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": false,
             "numMinValue":             0,
             "ngBlurEventName":         "positiveValue",
-            "helpdoc_key": "NONCONFORMING_QTY"
+            "helpdoc_key": "QUANTITY_NONCONFORMING"
         },
         {
             "id":                      "ncPnCost",
@@ -3562,7 +3562,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "CUSTOMER_NC_NUM"
+            "helpdoc_key": "CUSTOMER_NUM"
         },
         {
             "id":                      "ncDrawNum",
@@ -3598,7 +3598,7 @@ class NcIdentificationController extends NonconformanceController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
             "maxlength":               10,
-            "helpdoc_key": "DRAWING REVISION"
+            "helpdoc_key": "DRAWING_REVISION"
         },
         {
             "id":                      "ncReferenceDoc",
@@ -3965,7 +3965,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "DM_DOCUMENT_REV"
+            "helpdoc_key": "REVISION"
         },
         {
             "id":                      "originatingWorkOrder",

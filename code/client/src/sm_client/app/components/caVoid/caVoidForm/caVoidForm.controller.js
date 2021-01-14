@@ -75,7 +75,7 @@ class caVoidFormController extends caVoidController {
                 "dataSourceName": "query",
                 "maxlength":      2,
                 "bindValue":      "caRev",
-                "helpdoc_key": "NC_NUMBER "
+                "helpdoc_key": "REVISION"
             },
             {
                 "id":             "caStatus",
