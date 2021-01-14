@@ -1,4 +1,4 @@
-// LINT_TAG 949F2DCFCF35561CC04EDA38EA6345E9A7864A27DD8E6B4F7A115FA81ED51174
+// LINT_TAG 8BF70137F31815399F99E6F2F649F2263BF78CF460EA864E1223399E18EAEEB1
 'use strict';
 import $log from 'hlog';
 
@@ -15,24 +15,24 @@ class RiClauseToCommonCritService {
                 "caption":   lang.COMMON_CRITERIA_CODE
             },
             {
-                "alignment":    'center',
-                "dataField":    'critDesc',
-                "caption":      lang.DESCRIPTION,
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'critDesc',
+                "caption":   lang.DESCRIPTION,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'critCodeOrder',
-                "caption":      lang.DISPLAY_ORDER,
-                "sortOrder":    'asc',
-                "allowEditing": false,
-                "visible":      false
+                "alignment": 'center',
+                "dataField": 'critCodeOrder',
+                "caption":   lang.DISPLAY_ORDER,
+                "sortOrder": 'asc',
+                "cssClass":  'readonly',
+                "visible":   false
             },
             {
-                "alignment":    'center',
-                "dataField":    'appliesToCertify',
-                "caption":      lang.CERTIFIED,
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'appliesToCertify',
+                "caption":   lang.CERTIFIED,
+                "cssClass":  'readonly'
             },
             {
                 "alignment": 'center',
@@ -40,30 +40,30 @@ class RiClauseToCommonCritService {
                 "caption":   lang.WAREHOUSE
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption":   lang.ORIGINATING_BUSINESS_UNIT,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateRevised',
-                "caption":      lang.DATE_REVISED,
-                "dataType":     'date',
-                "format":       'M/d/yyyy',
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang.DATE_REVISED,
+                "dataType":  'date',
+                "format":    'M/d/yyyy',
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'revisedBy',
-                "caption":      lang.REVISED_BY,
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY,
+                "cssClass":  'readonly'
             }
         ];
         return columns;

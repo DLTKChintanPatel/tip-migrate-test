@@ -1,4 +1,4 @@
-// LINT_TAG F25B0A30D526C97ADB80C51B0963D927FA248E25BE5AE04AB81E31E3E95469DC
+// LINT_TAG F21BF8C897D6546B37BF3E941D0B51370E6F34A2778A5998E6858C0CB62AA10E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -482,8 +482,8 @@ class IpInspectInspectController extends IpInspectController {
                             e.row.data.piece = args.value;
                             self.setHasChanged();
                             self.dataModified();
-                            for (let row of this.ipInspectInspectionGridData) {
-                                this.calculatePassFailQty(row);
+                            for (let row of self.ipInspectInspectionGridData) {
+                                self.calculatePassFailQty(row);
                             }
                         }
                     }
@@ -795,7 +795,7 @@ class IpInspectInspectController extends IpInspectController {
         let result = true;
         if (this.inspectionData.ipRec.isSerialized === "T") {
             for (var i = 0; i < this.ipInspectInspectionGridData.length; i++) {
-                if (this.ipInspectInspectionGridData[i].piece == piece && this.ipInspectInspectionGridData[i].piece != null & this.ipInspectInspectionGridData[i].piece != "" && this.ipInspectInspectionGridData[i].critCode == critCode && this.ipInspectInspectionGridData[i].serialNumber == serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && this.ipInspectInspectionGridData[i].serialNumber != null && this.selectedRowIndex != i && critType != "X") {
+                if (this.ipInspectInspectionGridData[i].piece == piece && this.ipInspectInspectionGridData[i].piece != null & this.ipInspectInspectionGridData[i].piece != "" && this.ipInspectInspectionGridData[i].critCode == critCode && this.ipInspectInspectionGridData[i].serialNumber == serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && this.ipInspectInspectionGridData[i].serialNumber != null && this.selectedRowIndex != i && critType != "X" && critType != "I" && this.ipInspectInspectionGridData[i].critType != "X" && this.ipInspectInspectionGridData[i].critType != "I") {
                     result = false;
                     this.ipInspectInspectionGridData[i].serialNumber = "";
                     let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;

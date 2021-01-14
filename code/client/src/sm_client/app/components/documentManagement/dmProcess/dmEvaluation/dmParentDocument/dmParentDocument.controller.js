@@ -1896,7 +1896,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the chType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.projectView, this.classificationView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateDMType);
     }
     updateDMType(scope) {
@@ -1905,9 +1905,11 @@ class DmParentDocumentController extends dmEvaluationController {
         //self.dmType.partNumber = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
         if (self.lookUpUIElementById[19]) {
             self.dmtypedomain.dmType.contractValidate = self.lookUpUIElementById[19].validationType;
+            self.dmtypedomain.dmType.lockContractFld = self.lookUpUIElementById[19].isLocked ? "T" : "F";;
         }
         if (self.lookUpUIElementById[18]) {
             self.dmtypedomain.dmType.projectValidate = self.lookUpUIElementById[18].validationType;
+            self.dmtypedomain.dmType.lockProjectFld = self.lookUpUIElementById[18].isLocked ? "T" : "F";;
         }
         if (self.lookUpUIElementById[25]) {
             self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById[25].validationType;

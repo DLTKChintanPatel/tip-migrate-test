@@ -39,8 +39,9 @@
                             <select class="form-control pull-right" ng-model="vm.domain.dmType.pnValidate" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedDMType('pnValidate', vm.domain.dmType.pnValidate);"
                             style="min-width:53px; max-width:60px;" ng-options="x for x in vm.partNumTypes" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Validation', '059e7bdcb655ca26e48b558358f5a094e1296fd12d1d241ef40aedf6f9fab960:5')" />
                         </div>
-                    </div>
-                <div class="row equal-margin">
+                </div>
+                <!-- TWJ-3361 - commented out all these fields as validation can manage in UI config tab -->
+                <!-- <div class="row equal-margin">
                     <div class="col-xs-7">
                         <label ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
                     </div>
@@ -50,7 +51,7 @@
                     </div>
                     <div class="col-xs-2" style="text-align:center">
                             <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-model="vm.domain.dmtype.lockContractFld" ng-change="vm.domain.setEditedDMType('lockContractFld', vm.domain.dmType.lockContractFld);"
+                            ng-model="vm.domain.dmType.lockContractFld" ng-change="vm.domain.setEditedDMType('lockContractFld', vm.domain.dmType.lockContractFld);"
                             ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Validation', '059e7bdcb655ca26e48b558358f5a094e1296fd12d1d241ef40aedf6f9fab960:7')"/>
                     </div>
                 </div>
@@ -64,7 +65,7 @@
                     </div>
                     <div class="col-xs-2" style="text-align:center">
                             <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-model="vm.domain.dmtype.lockProjectFld" ng-change="vm.domain.setEditedDMType('lockProjectFld', vm.domain.dmType.lockProjectFld);"
+                            ng-model="vm.domain.dmType.lockProjectFld" ng-change="vm.domain.setEditedDMType('lockProjectFld', vm.domain.dmType.lockProjectFld);"
                             ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Validation', '059e7bdcb655ca26e48b558358f5a094e1296fd12d1d241ef40aedf6f9fab960:9')"/>
                     </div>
                 </div>
@@ -78,7 +79,7 @@
                         </div>
                         <div class="col-xs-2" style="text-align:center">
                                 <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-model="vm.domain.dmtype.lockPriorityFld" ng-change="vm.domain.setEditedDMType('lockPriorityFld', vm.domain.dmType.lockPriorityFld);"
+                                ng-model="vm.domain.dmType.lockPriorityFld" ng-change="vm.domain.setEditedDMType('lockPriorityFld', vm.domain.dmType.lockPriorityFld);"
                                 ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_RATING, 'Validation', '059e7bdcb655ca26e48b558358f5a094e1296fd12d1d241ef40aedf6f9fab960:11')"/>
                         </div>
                     </div>
@@ -99,7 +100,7 @@
                             <select class="form-control pull-right" ng-model="vm.domain.dmType.factoryValidate" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedDMType('factoryValidate', vm.domain.dmType.factoryValidate);"
                             style="min-width:53px; max-width:60px;" ng-options="x for x in vm.codeTypes" ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Validation', '059e7bdcb655ca26e48b558358f5a094e1296fd12d1d241ef40aedf6f9fab960:13')" />
                         </div>
-                    </div>
+                    </div> -->
             </fieldset>
         </div>
     </div>
