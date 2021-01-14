@@ -1,4 +1,4 @@
-// LINT_TAG 4A5FE255AE3929D9865CE1E05EBFEEA92BA24EC39ED20703103B55F7990D70D3
+// LINT_TAG 3C04B2CAC83A62102B5D5B08450B8093A702EFD335BC3F96CED821021E35529E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -855,7 +855,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return response;
     }
 
-    public SnUpperLevelDTO getTraceableConfigurationByTraceability(TcGetLowerRequestDTO request, List<String> businessUnitList) throws Exception{
+    public SnUpperLevelDTO getTraceableConfigurationByTraceability(TcGetLowerRequestDTO request, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(this.getSnUpperLevelQuery());
         if(!isNullorEmpty(request.getWorkOrder())) {

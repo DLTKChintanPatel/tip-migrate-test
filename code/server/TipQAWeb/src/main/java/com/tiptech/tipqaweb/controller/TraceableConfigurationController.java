@@ -1,4 +1,4 @@
-// LINT_TAG 110AEBA77E027874E99110EF2DF4C04381B0240C6FD899CE4F8FC2937979E1D0
+// LINT_TAG A5DEEB87F83A746A02A701DD805D0EF0F5891C1656EFF535D286631D78EBEA1F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -1074,7 +1074,7 @@ public class TraceableConfigurationController {
 
 
     @RequestMapping(value = "/tc/getTcDrillDownData", method = RequestMethod.PUT)
-    public TcGetResponseDTO getTcDrillDownData(@RequestBody TcGetLowerRequestDTO request) throws Exception {
+    public TcGetResponseDTO getTcDrillDownData(@RequestBody TcGetLowerRequestDTO request) {
         TcGetResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
