@@ -23,6 +23,11 @@ import WorkCenterFindForm from '../../../common/workCenterFind/workCenterFind';
 import ContractFindForm from '../../../common/contractFindForm/contractFindForm';
 import ProjectFindForm from '../../../common/projectFindForm/projectFindForm';
 import CustomerFindForm from '../../../common/customerFindForm/customerFindForm';
+import alternatePartFindForm from '../../../common/alternatePartFindForm/alternatePartFindForm';
+import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
+import dataSegmentFindForm from '../../../common/dataSegmentFindForm/dataSegmentFindForm';
+import partCriticalityFindForm from '../../../common/partCriticalityFindForm/partCriticalityFindForm';
+import fracasIdentifierFindForm from '../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm';
 
 import controller from '../../../ipInspect/ipInspectIdent/ipInspectIdent.controller';
 import template from '../../../ipInspect/ipInspectIdent/ipInspectIdent.html!text';
@@ -42,7 +47,8 @@ let ipInspectIdent = angular.module( 'sfeipinspectident', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'programfindform', 'loginidfindform',
     'partnumberfindform', 'commodityfindform', 'partgroupfindform', 'productgroupfindform',
     'productsubgroupfindform', 'customerfindform', 'workorderfindform', WorkCenterFindForm.name,
-    'projectfindform', 'contractfindform'
+    'projectfindform', 'contractfindform', 'infodrilldownform', 'datasegmentfindform',
+    alternatePartFindForm.name, fracasIdentifierFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

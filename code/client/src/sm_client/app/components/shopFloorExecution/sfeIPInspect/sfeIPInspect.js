@@ -19,7 +19,9 @@ import ProgramFindForm from '../../common/programFindForm/programFindForm';
 import ProcessCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
 import ContractFindForm from '../../common/contractFindForm/contractFindForm';
 import WarehouseFindForm from '../../common/warehouseFindForm/warehouseFindForm';
+import StepOrderFindForm from '../../common/stepOrderFindForm/stepOrderFindForm';
 import SfeClock from '../../common/sfeClock/sfeClock';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 import sfeIpTypeList from './sfeIpTypeList/sfeIpTypeList';
 import sfeIpInspectList from './sfeIpInspectList/sfeIpInspectList';
@@ -29,6 +31,8 @@ import sfeIpInspectResult from './sfeIpInspectResult/sfeIpInspectResult';
 
 import ipInspectDomain from '../../ipInspect/ipInspect.domain';
 import ipInspectService from '../../ipInspect/ipInspect.svc';
+
+import emailReport from '../../common/emailReport/emailReport';
 
 import template from './sfeIpInspect.html!text';
 //import template from '../../ipInspect/ipInspect.html!text'
@@ -59,6 +63,8 @@ let sfeIpInspect = angular.module( 'sfeipinspect', [
     sfeIpInspectInspect.name,
     sfeIpInspectIdent.name,
     sfeIpInspectList.name,
+    messageDialogBox.name,
+    emailReport.name,
     ncWorkflowHoldStatusPromptModule.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
