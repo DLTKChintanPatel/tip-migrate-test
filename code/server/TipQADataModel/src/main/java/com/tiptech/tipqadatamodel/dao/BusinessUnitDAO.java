@@ -109,6 +109,7 @@ public class BusinessUnitDAO extends BaseDAO {
         if (rlist.isEmpty()) {
             return null;
         }
+        session.evict(rlist.get(0));
         return rlist.get(0);
     }
     
