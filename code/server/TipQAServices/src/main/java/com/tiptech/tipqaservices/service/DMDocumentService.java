@@ -2366,7 +2366,11 @@ public class DMDocumentService {
             AttachmentUpdateRequestDTO updateAttachReqDTO = new AttachmentUpdateRequestDTO();
             updateAttachReqDTO.setUpdateKind(UpdateKind.Insert);
             updateAttachReqDTO.setFilename(dmRepository.getFilename());
-            updateAttachReqDTO.setStoreFile("F");
+            String storeFileTFflag = "F";
+            if(bytes != null && bytes.length > 0) {
+                storeFileTFflag = "T";
+            }
+            updateAttachReqDTO.setStoreFile(storeFileTFflag);
             updateAttachReqDTO.setAttachment(bytes);
             updateAttachReqDTO.setStoreDoc("T");
             updateAttachReqDTO.setProprietary("F");
