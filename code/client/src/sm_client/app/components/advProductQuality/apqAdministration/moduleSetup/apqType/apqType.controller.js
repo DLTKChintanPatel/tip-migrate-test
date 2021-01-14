@@ -31,7 +31,7 @@ class ApqTypeController extends ComponentController {
     }
 
     setScreenReadOnly() {
-        if (this.userData.menuAccessMap.APQfrmApqType1080 && this.userData.menuAccessMap.APQfrmApqType1080.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.APQfrmApqType1080 && this.userData.menuAccessMap.APQfrmApqType1080.accessType == 'E') {
             this.domain.isScreenReadOnly = this.domain.showHistory;
             this.domain.savedIsScreenReadOnly = false;
         } else {
