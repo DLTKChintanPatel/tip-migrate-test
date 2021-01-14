@@ -1,4 +1,4 @@
-// LINT_TAG 9266C0FD3E433E41AFAD5976F46C9AAC27C89C3D96C181F96CAE5C12F380CF1F
+// LINT_TAG 4845201E1352110074FBA80A4847B7342E04F5D58E5AA95CAE6C40B0C861A0D5
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -166,9 +166,10 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
-                                // "onValueChanged": (e) => {
-                                //     options.setValue(e.value);
-                                // }
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    self.relationDataEdited = true;
+                                },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
                                     // const currentCritCodes = self.riCommodityToCommonCritListGridData.map(crit => crit.critCode);
@@ -177,8 +178,10 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                                     //     angular.element('#commodityCritWarningModal').modal('show');
                                     // }
                                     //  else {
-                                    options.data.critCode = value;
-                                    self.relationDataEdited = true;
+                                    if (options.data.critCode != value && (options.data.critCode != null && value != "")) {
+                                        options.data.critCode = value;
+                                        self.relationDataEdited = true;
+                                    }
                                     // }
                                 }
                             });
@@ -202,6 +205,26 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.warehouse,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                },
+                                "onFocusOut": (e) => {
+                                    let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
+                                    if (options.data.warehouse != value && (options.data.warehouse != null && value != "")) {
+                                        options.data.warehouse = value;
+                                        self.relationDataEdited = true;
+                                    }
+                                }
+                            });
+
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
@@ -223,6 +246,9 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                 this.oldData = angular.copy(this.currentSelectedRecord);
                 this.changeSelectedRow();
                 row.cancel = false;
+                if (row.column && row.column.dataField && (row.column.dataField != 'critCode' && row.column.dataField != 'warehouse')) {
+                    row.cancel = true;
+                }
             }
         };
         gridConfig.onEditorPreparing = (e) => {

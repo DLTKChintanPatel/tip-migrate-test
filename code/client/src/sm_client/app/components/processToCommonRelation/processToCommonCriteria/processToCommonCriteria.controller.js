@@ -1,4 +1,4 @@
-// LINT_TAG 3B3B1C33A8306F81ED74C4431F65D7272169C1FA902F6036FA1F0C5FA7DF0D1F
+// LINT_TAG 17E0D2B5C64E818DEB964D37B2ECC9A1ED3D02D786D722BA955B230851E6891B
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -530,8 +530,10 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                                 },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
-                                    options.data.warehouse = value;
-                                    self.relationDataEdited = true;
+                                    if (options.data.warehouse != value && (options.data.warehouse != null && value != "")) {
+                                        options.data.warehouse = value;
+                                        self.relationDataEdited = true;
+                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
