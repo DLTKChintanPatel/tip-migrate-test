@@ -1,4 +1,4 @@
-// LINT_TAG 770D455F4245284B19F387AE160D333C3E8AE5C4CC32C622D06E92AB58AA7B6
+// LINT_TAG 8943792138C4575B9D0FED0E97C3FDA345E9E312AEC987495AF707DE21408374
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1796,7 +1796,8 @@ public class NonconformanceService {
         List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = new ArrayList<>();
         if (!isNull(gWorkOrders)) {
             Long routeRev = gWorkOrders.getRouteRev();
-            gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(request.getWorkOrder(), request.getBusinessUnit(), routeRev);
+            gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationStepsWithoutFilteringAltOperation(request.getWorkOrder(),
+                    request.getBusinessUnit(), routeRev);
         }
         if (!isNull(gWorkOrderOperationStepsList) && !gWorkOrderOperationStepsList.isEmpty()){
             if (!isNullorEmpty(request.getHoldOperationCode())) {

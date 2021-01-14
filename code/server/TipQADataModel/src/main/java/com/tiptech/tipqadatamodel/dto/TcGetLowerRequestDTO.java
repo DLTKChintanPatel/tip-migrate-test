@@ -1,4 +1,4 @@
-// LINT_TAG D60225F6EF859CCB2F95C960CC78CBEABABAB672E1E9BA039C924D815BA1F626
+// LINT_TAG 2FF65F00249CB0B02A21281D2C3F76EF669F5199A895587DA6353B5CC7AF8290
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -126,12 +126,9 @@ public class TcGetLowerRequestDTO {
 
     public boolean validate() throws Exception {
         boolean result = false;
-
-        if(businessUnit == null || (this.getUlsn() == 0 && this.traceBySerialNumber == null && this.serialNumber == null && this.inventoryItemNumber == null && this.workOrder == null && this.lotCode == null && this.partNumber == null)
-                || ("T".equals(this.traceBySerialNumber) && (this.serialNumber != null || this.partNumber != null || this.partNumber.trim().length() > 0 || this.serialNumber.trim().length() > 0))) {
-
+        if(businessUnit == null) {
             StringBuilder message = new StringBuilder(500);
-            message.append("Traceable Configuration request expects a value for BU, and for ULSN or for both serial and partnumbers.")
+            message.append("Traceable Configuration request expects a value for BU")
                     .append(StringHelper.NEWLINE)
                     .append("Received the values :")
                     .append(StringHelper.NEWLINE)
@@ -147,10 +144,9 @@ public class TcGetLowerRequestDTO {
                     .append("Serial Number : ")
                     .append(this.serialNumber);
             throw new IllegalArgumentException(message.toString());
-        }else {
+        } else {
             result = true;
         }
-
         return result;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG BECDFB9E24C01BA2ED2BFE5684BB04A0E1FA1B07A4705F41B46C0FB2AA39C531
+// LINT_TAG ADB7FC5A174CAC3399DC515F92C38EF67C743D817A498B7BC28AC3869DC61DE6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -141,16 +141,22 @@ public class WorkOrderDAO extends BaseDAO {
         return result;
     }
 
-    public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(String workOrder, String businessUnit, Long routeRev) {
-        return getGWorkOrderOperationSteps(sessionFactory.getCurrentSession(), workOrder, businessUnit, routeRev);
+    public List<GWorkOrderOperationSteps> getGWorkOrderOperationStepsWithoutFilteringAltOperation(String workOrder, String businessUnit, Long routeRev) {
+        return getGWorkOrderOperationSteps(sessionFactory.getCurrentSession(), workOrder, businessUnit, routeRev, true);
     }
 
-    public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(Session session, String workOrder, String businessUnit, Long routeRev) {
+    public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(String workOrder, String businessUnit, Long routeRev) {
+        return getGWorkOrderOperationSteps(sessionFactory.getCurrentSession(), workOrder, businessUnit, routeRev, false);
+    }
+
+    public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(Session session, String workOrder, String businessUnit, Long routeRev, boolean ignoreAltOperationFilter) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select * from G_WORK_ORDER_OPERATION_STEPS op ");
         sql.append("where STEP_SN in (select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos");
         sql.append(" where (WORK_ORDER = :WORK_ORDER)");
-        sql.append(" and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', '')))");
+        if (!ignoreAltOperationFilter) {
+            sql.append(" and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', '')))");
+        }
         sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
         sql.append(" and (ROUTE_REV <= :ROUTE_REV)");
         sql.append(" group by GROUP_ID) ");

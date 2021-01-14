@@ -1,4 +1,4 @@
-// LINT_TAG 88A9B5F8B14AC51DA10ADA77FE17FFDD780EE9B64B810270BBBB69FB7A181283
+// LINT_TAG 5E1AC1059A5E3002F5463FB9386E8EBD45D365C6FC3875ABCC5C6CA8A2B77CE9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1555,6 +1555,7 @@ public class TraceableConfigurationListService {
 
                 //Dev Extreme required a keyId to keep from matching with upperlevel ulsn turn negative
                 tempTree.setKeyId((lowerList1.getLlsn() * -1));
+                tempTree.setInventoryItemNumber(null);
                 tempTree.setIndenturedData();
                 responseTree.add(tempTree);
             }
