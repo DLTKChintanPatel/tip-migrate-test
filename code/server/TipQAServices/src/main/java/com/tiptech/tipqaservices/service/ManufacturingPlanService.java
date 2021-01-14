@@ -1,4 +1,4 @@
-// LINT_TAG 4152D778FC845DAE323FF890141886A564BA5D3E98AB57F0F02E49DC10B07D9D
+// LINT_TAG 51701103B7CD735AA2602E04CF14490CEAA6ED2758F8B2C3211D2CB07543A705
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -994,6 +994,7 @@ public class ManufacturingPlanService {
         List<SnSpecInstructions> instructionList = new ArrayList<>();
         //needed for the changing specInstSn when manufacturing plan is updated.
         Map<Long, Long> instructionListRelation = new HashMap<Long, Long>(); //<old specInstSN, new specInstSN>
+        Set<String> operationsForWhichInstructionsCloned = new HashSet<>();
         
         List<List<GUiCustomRecords> > captureList = new ArrayList<>();
         for (GRouteOperationSteps step : opSteps) {
@@ -1025,24 +1026,31 @@ public class ManufacturingPlanService {
                     oldOperation.setPlanRevision(step.getPlanRevision());
                     oldOperation.setRevision(gOp.getRevision());
                     oldOperationList.add(oldOperation);
-                    
-                    List<SnSpecInstructions> instructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(step.getOperationCode(),
-                            latestPlan.getPartNumber(), latestPlan.getPartRevision(), latestPlan.getPlanNumber(), latestPlan.getPlanRevision(), businessUnitList);
-                    for(SnSpecInstructions instruction:instructions) {
-                        instruction.setOperationCode(gOp.getOperationCode());
-                        
-                        ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
-                        instructionListRelation.put(instruction.getSpecInstSn(), zNextIdStepSN.getNextId());
-                        instruction.setSpecInstSn(zNextIdStepSN.getNextId());
-                        instruction.setSnSpecInstructionsPk(0);
-                        instruction.setSpecInstRev(1);
-                        instruction.setPlanNumber(req.getPlanNumber());
-                        instruction.setPlanRevision(req.getPlanRevision());
-                        instruction.setPlanApprovalStatus("NEW");
-                        instruction.setWhoModified(userInfo.getLoginId());
-                        instruction.setDateModified(dateUtils.getCurrentDBDate());
-                        instruction.setRecordChanged("F");
-                        instructionList.add(instruction);
+                    if(!operationsForWhichInstructionsCloned.contains(step.getOperationCode())) {
+                        operationsForWhichInstructionsCloned.add(step.getOperationCode());
+                        List<SnSpecInstructions> instructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(step.getOperationCode(),
+                                latestPlan.getPartNumber(), latestPlan.getPartRevision(), latestPlan.getPlanNumber(), latestPlan.getPlanRevision(), businessUnitList);
+                        for(SnSpecInstructions instruction:instructions) {
+                            instruction.setOperationCode(gOp.getOperationCode());
+                            if(instructionListRelation.containsKey(instruction.getSpecInstSn())) {
+                                // might not come here because of the operationsForWhichInstructionsCloned check
+                                // an instruction will be cloned only once,
+                                // otherwise updateSnInstructionsDataSegments will not work properly
+                                continue;
+                            }
+                            ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
+                            instructionListRelation.put(instruction.getSpecInstSn(), zNextIdStepSN.getNextId());
+                            instruction.setSpecInstSn(zNextIdStepSN.getNextId());
+                            instruction.setSnSpecInstructionsPk(0);
+                            instruction.setSpecInstRev(1);
+                            instruction.setPlanNumber(req.getPlanNumber());
+                            instruction.setPlanRevision(req.getPlanRevision());
+                            instruction.setPlanApprovalStatus("NEW");
+                            instruction.setWhoModified(userInfo.getLoginId());
+                            instruction.setDateModified(dateUtils.getCurrentDBDate());
+                            instruction.setRecordChanged("F");
+                            instructionList.add(instruction);
+                        }
                     }
                     
                     step.setOperationCode(gOp.getOperationCode());
@@ -1059,25 +1067,30 @@ public class ManufacturingPlanService {
                     //need to bring instructions if plan specific 
 //                    List<SnSpecInstructions> instructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(step.getOperationCode(),
 //                            latestPlan.getPartNumber(), latestPlan.getPartRevision(), latestPlan.getPlanNumber(), latestPlan.getPlanRevision(), businessUnitList);
-                    GetSpecificInstructiosForPlanResponseDTO specificInstResponse = new GetSpecificInstructiosForPlanResponseDTO();
-                    List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(latestPlan.getBusinessUnit());
-                    specificInstResponse.setSpecificInstructionList(manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(latestPlan.getPlanNumber(),
-                            latestPlan.getPlanRevision(), buList));
-                    for(SnSpecInstructions instruction:specificInstResponse.getSpecificInstructionList()) {
-                        if(instruction.getOperationCode().equals(step.getOperationCode()) &&  instruction.getPlanNumber() != null && instruction.getPlanNumber() != 0) {
-                            instruction.setOperationCode(step.getOperationCode());
-                            ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
-                            instructionListRelation.put(instruction.getSpecInstSn(), zNextIdStepSN.getNextId());
-                            instruction.setSpecInstSn(zNextIdStepSN.getNextId());
-                            instruction.setSnSpecInstructionsPk(0);
-                            instruction.setSpecInstRev(1);
-                            instruction.setPlanNumber(req.getPlanNumber());
-                            instruction.setPlanRevision(req.getPlanRevision());
-                            instruction.setPlanApprovalStatus("NEW");
-                            instruction.setRecordChanged("F");
-                            instruction.setWhoModified(userInfo.getLoginId());
-                            instruction.setDateModified(dateUtils.getCurrentDBDate());
-                            instructionList.add(instruction);
+
+                    if(!operationsForWhichInstructionsCloned.contains(step.getOperationCode())) {
+                        operationsForWhichInstructionsCloned.add(step.getOperationCode());
+                        GetSpecificInstructiosForPlanResponseDTO specificInstResponse = new GetSpecificInstructiosForPlanResponseDTO();
+                        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(latestPlan.getBusinessUnit());
+                        specificInstResponse.setSpecificInstructionList(manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(latestPlan.getPlanNumber(),
+                                latestPlan.getPlanRevision(), buList));
+                        for (SnSpecInstructions instruction : specificInstResponse.getSpecificInstructionList()) {
+                            if (instruction.getOperationCode().equals(step.getOperationCode()) && instruction.getPlanNumber() != null && instruction.getPlanNumber() != 0
+                                    && !instructionListRelation.containsKey(instruction.getSpecInstSn())) {
+                                instruction.setOperationCode(step.getOperationCode());
+                                ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
+                                instructionListRelation.put(instruction.getSpecInstSn(), zNextIdStepSN.getNextId());
+                                instruction.setSpecInstSn(zNextIdStepSN.getNextId());
+                                instruction.setSnSpecInstructionsPk(0);
+                                instruction.setSpecInstRev(1);
+                                instruction.setPlanNumber(req.getPlanNumber());
+                                instruction.setPlanRevision(req.getPlanRevision());
+                                instruction.setPlanApprovalStatus("NEW");
+                                instruction.setRecordChanged("F");
+                                instruction.setWhoModified(userInfo.getLoginId());
+                                instruction.setDateModified(dateUtils.getCurrentDBDate());
+                                instructionList.add(instruction);
+                            }
                         }
                     }
                     step.setGRouteOperationStepsPk(0); // not necessary
