@@ -771,7 +771,9 @@
                                 <label >{{vm.vari[0].CONFIGURATION_COMPLETE}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T'" ng-model="vm.modifyTcRecord.isConfigComplete" ng-disabled="vm.snUpperLevel.isConfigComplete != 'T'" ng-focus="vm.helpModalListener(vm.vari[0].CONFIGURATION_COMPLETE, 'Configuration_Complete', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:35')">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.deviceApprovalStatusChange()"
+                                ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T' || vm.snUpperLevel.isConfigComplete != 'T'" 
+                                ng-model="vm.modifyTcRecord.isConfigComplete" ng-focus="vm.helpModalListener(vm.vari[0].CONFIGURATION_COMPLETE, 'Configuration_Complete', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:35')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -779,8 +781,9 @@
                                 <label>{{vm.vari[0].DEVICE_APPROVED}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T'" ng-model="vm.modifyTcRecord.deviceApproved" ng-disabled="vm.snUpperLevel.deviceApproved != 'T'"
-                                g-focus="vm.helpModalListener(vm.vari[0].DEVICE_APPROVED, 'DEVICE_APPROVED', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:36')" >
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" 
+                                ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T' || vm.snUpperLevel.deviceApproved != 'T'" 
+                                ng-model="vm.modifyTcRecord.deviceApproved" ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_APPROVED, 'DEVICE_APPROVED', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:36')" >
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

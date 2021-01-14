@@ -1,4 +1,4 @@
-// LINT_TAG 82A94D82A586017608793767D75492D3B4D547EAE1B1159C43EE8F534C59EB65
+// LINT_TAG 8090BFF9CFBC97687C82C1A925851A3BED4E35BC9383722A92B4E61314C6EB7
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1717,6 +1717,7 @@ class TcDetailController extends TraceableConfigurationController {
                         this.snUpperLevel = data.data.snUpperLevel;
                         this.upperLevelComments = data.data.upperLevelComments;
                         this.configurationComplete = data.data.snUpperLevel.isConfigComplete === 'T';
+                        this.domain.tcSelectedRow.deviceApproved = data.data.snUpperLevel.deviceApproved;
                         this.uidUpperEnabled = data.data.snUpperLevel.ulSerialNumber ? true : false;
                         //$("#saveSFETcDetailFrom").attr('disabled', 'disabled');
                         this.isTcDetailFromChange = false;
@@ -4858,6 +4859,23 @@ class TcDetailController extends TraceableConfigurationController {
             this.shelfLifeUpdateModalData.toolNum = selectedRows[0].toolNum;
         }
         angular.element('#assetNumberQuery').modal('hide');
+    }
+
+    deviceApprovalStatusChange() {
+        if (this.modifyTcRecord
+            && this.modifyTcRecord.isConfigComplete && this.modifyTcRecord.isConfigComplete === 'F'
+            && this.modifyTcRecord.deviceApproved && this.modifyTcRecord.deviceApproved === 'T'
+            && this.snUpperLevel.isConfigComplete && this.snUpperLevel.isConfigComplete === 'T'
+            && this.snUpperLevel.deviceApproved && this.snUpperLevel.deviceApproved === 'T') {
+            this.messageDialogBoxService.show(this.getVariMessage('UNCHECKING_CONFIGURATION_COMPLETE_FLAG_WARNING'), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.modifyTcRecord.deviceApproved = 'F';
+                    } else {
+                        this.modifyTcRecord.isConfigComplete = 'T';
+                    }
+                });
+        }
     }
 }
 
