@@ -312,9 +312,7 @@ public class CaTypeDAO extends BaseDAO {
 
     public Boolean deleteCaType(String type, String businessUnit) {
         deleteCaTypeRecord(type, businessUnit, "CA_TYPE", "TYPE");
-        deleteCaTypeRecord(type, businessUnit, "CA_TYPE_HIST", "TYPE");
         deleteCaTypeRecord(type, businessUnit, "CA_TYPE_EXT", "TYPE_CODE");
-        deleteCaTypeRecord(type, businessUnit, "CA_TYPE_EXT_HIST", "TYPE_CODE");
         return true;
     }
     
