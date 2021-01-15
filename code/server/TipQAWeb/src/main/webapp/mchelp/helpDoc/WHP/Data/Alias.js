@@ -4333,5 +4333,6 @@ xmlAliasData += '    <Map Name=\"TM_EXERCISE_12B___PERSONNEL_MASTER_UPDATE\" Lin
 xmlAliasData += '    <Map Name=\"TM_EXERCISE_12C___SKILL_LEVEL_MAINTENANCE\" Link=\"TIPQATrainingExercises/TM/TM_Exercise_12C_-_Skill_Level_Maintenance.htm\" ResolvedId=\"4330\" />';
 xmlAliasData += '    <Map Name=\"TM_EXERCISE_12D___CLASS_SCHEDULING\" Link=\"TIPQATrainingExercises/TM/TM_Exercise_12D_-_Class_Scheduling.htm\" ResolvedId=\"4331\" />';
 xmlAliasData += '    <Map Name=\"AS9102FAIINITIATIONANDEVALUATIONFLOW\" Link=\"TIPQATrainingHelp/GlobalProcessFlows/AS9102FAIInitiationandEvaluationFlow.htm\" ResolvedId=\"4332\" />';
+xmlAliasData += '    <Map Name=\"MODULE_LICENSE\" Link=\"TIPQADefinitions/maddefM/Module License.htm\" ResolvedId=\"4487\" />';
 xmlAliasData += '</CatapultAliasFile>';
 MadCap.Utilities.Xhr._FilePathToXmlStringMap.Add('Alias', xmlAliasData);

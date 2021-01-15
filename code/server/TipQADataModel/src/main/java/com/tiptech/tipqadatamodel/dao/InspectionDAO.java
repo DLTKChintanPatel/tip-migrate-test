@@ -1,4 +1,4 @@
-// LINT_TAG 6B77F983EA2891396F8B5A5FA1F71FD618B47B23ADFF293F314E93353A8B0D7C
+// LINT_TAG A99CB817BC4EA0D14F1B3CAC064108E5331FDB87259E4774D64199AFE9541110
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -1651,9 +1651,12 @@ public class InspectionDAO extends BaseDAO {
             case "R":
                 sb.append( " AND REWORK = 'T' " );
                 break;
+            case "F":
+                sb.append( " AND FIRSTARTICLE = 'T' " );
+                break;
             default:
                 sb.append( " AND LOT_BY_LOT = 'T' " );
-                logger.error( "InspectionType is not L, E, or R in get Specific Criteria." );
+                logger.error( "InspectionType is not L, E, F, or R in get Specific Criteria." );
                 break;
         }
 
@@ -1861,9 +1864,12 @@ public class InspectionDAO extends BaseDAO {
             case "R":
                 sb.append( " AND c.REWORK = 'T' " );
                 break;
+            case "F":
+                sb.append( " AND FIRSTARTICLE = 'T' " );
+                break;
             default:
                 sb.append( " AND c.LOT_BY_LOT = 'T' " );
-                logger.error( "InspectionType is not L, E, or R in get Common Criteria." );
+                logger.error( "InspectionType is not L, E, F, or R in get Common Criteria." );
                 break;
         }
 

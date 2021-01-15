@@ -1,4 +1,4 @@
-// LINT_TAG 2FE125B87C7A7E537BBA213FD1DF10305C4206914D5ACECE75FE5DE4F5C532A0
+// LINT_TAG 2A430E0CCCF5DDFEB427170A4D6F94E335D4DB970D5AD718BB65D949378A6BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -604,9 +604,18 @@ public class WorkOrderService {
         SfePriorityResponseDTO response = new SfePriorityResponseDTO();
         SfePriority sfePriority = sfePriorityDAO.getWorkOrderSFEPriority(request.getWorkOrder(),
                 request.getBusinessUnit());
-        SfeWorkOrderPriority sfeWorkOrderPriority = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(sfePriority.getPriority());
-        response.setSfePriority(sfePriority);
-        response.setPrioritySequence(sfeWorkOrderPriority.getPrioritySequence());
+        SfeWorkOrderPriority sfeWorkOrderPriority;
+        if(!isNull(sfePriority)) {
+            sfeWorkOrderPriority = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(sfePriority.getPriority());
+            if(!isNull(sfeWorkOrderPriority)) {
+                response.setSfePriority(sfePriority);
+                response.setPrioritySequence(sfeWorkOrderPriority.getPrioritySequence());
+            } else {
+                response.setMessage("INVALID_SFE_PRIORITY");
+            }
+        } else {
+            response.setMessage("INVALID_SFE_PRIORITY");
+        }
         return response;
     }
 
