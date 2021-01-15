@@ -226,7 +226,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CALIBRATION_DUE_DATE"
+                "helpdoc_key": "DUE_DATE"
             },
             {
                 "id":                      "commRefNum",
@@ -382,7 +382,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ASSET_CRITICALITY_CODE"
+                "helpdoc_key": "CRITICALITY_CODE"
             },
             {
                 "id":                      "priority",
@@ -424,7 +424,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMMENTS_GB"
+                "helpdoc_key": "COMMENTS_GLOBAL"
             }
         ];
     }

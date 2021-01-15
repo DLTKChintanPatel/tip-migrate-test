@@ -671,7 +671,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "NONCONFORMING_QTY"
+                "helpdoc_key": "QUANTITY_CONCONFORMING"
             }
         ];
         this.partView = [ {

@@ -503,7 +503,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "bindValue":         "completeDate",
             "ngBlurEventName":   "",
             "ngChangeEventName": "screenDataModified",
-            "helpdoc_key": "CALIBRATION_COMPLETED"
+            "helpdoc_key": "DATE_COMPLETED"
 
         },
         {
@@ -528,7 +528,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":    "currentCalibRec",
             "bindValue":         "calDueDate",
             "ngChangeEventName": "screenDataModified",
-            "helpdoc_key": "DATE_CURRENT_CALIBRATION_DUE"
+            "helpdoc_key": "DATE_DUE"
         },
         {
             "id":              "frequency",
@@ -561,7 +561,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":    "currentCalibRec",
             "bindValue":         "nextCalDate",
             "ngChangeEventName": "screenDataModified",
-            "helpdoc_key": "NEXT_CALIBRATION_DUE_DATE"
+            "helpdoc_key": "DUE_DATE"
         },
         {
             "id":                "passOrFail",

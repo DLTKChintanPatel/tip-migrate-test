@@ -157,7 +157,7 @@
                     <div class="col-md-12">
                         <div><label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoExpCritInstr"/>
+                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoExpCritInstr" ng-focus="vm.helpModalListener(vm.vari[0].AUTO_EXPAND_CRITERIA_INSTRUCTIONS, 'Auto_Expand_Criteria_Instructions', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:18')"/>
                             {{vm.vari[0].AUTO_EXPAND_CRITERIA_INSTRUCTIONS}}</label>
                         </div>
                     </div>
@@ -173,7 +173,7 @@
                             <div><label>
                                 <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                     ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqCritApproval"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS, 'Criteria_Review_Approval_GB', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:18')" />
+                                    ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS, 'Criteria_Review_Approval_GB', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:19')" />
                                 {{vm.vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS}}</label>
                             </div>
                         </div>
@@ -183,7 +183,7 @@
                             <div><label>
                                 <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.reqCritApproval == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                     ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqApprovalDiff"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT, 'Criteria_Review_Approval_GB', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:19')" />
+                                    ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT, 'Criteria_Review_Approval_GB', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:20')" />
                                 {{vm.vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT}}</label>
                             </div>
                         </div>
@@ -195,7 +195,7 @@
                                 <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.reqCritApproval == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                     class="form-control" max-length="8" ng-model="vm.domain.currentSelectedRevision.approvalGroup"
                                     ng-change="vm.valueChanged()" sname="none" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEWAPPROVE_CRITERIA, 'Approval_Group', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:20')"/>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEWAPPROVE_CRITERIA, 'Approval_Group', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:21')"/>
                                 <span ng-hide="vm.isFieldDisabled()" ng-click="vm.openPersonApprovalGroupModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>

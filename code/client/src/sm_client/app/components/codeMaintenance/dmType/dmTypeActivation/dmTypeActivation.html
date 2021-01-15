@@ -250,11 +250,10 @@
                                     <input type="text" class="form-control  has-feedback"
                                         ng-model="vm.domain.dmType.autoAssignDocOwner"
                                         ng-disabled="vm.domain.screenIsViewOnly"
-                                        ng-change="vm.domain.setEditedDMType('autoAssignDocOwner', vm.domain.dmType.autoAssignDocOwner);" name="none" autocomplete="off"><span
+                                        ng-change="vm.domain.setEditedDMType('autoAssignDocOwner', vm.domain.dmType.autoAssignDocOwner);" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].AUTO_FILL_OWNER, 'Auto_Document_Processing_GB', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:21')"><span
                                         ng-click="vm.lookupAssignedTo()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
-                                        class="form-control-feedback"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].AUTO_FILL_OWNER, 'Auto_Document_Processing_GB', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:21')" >
+                                        class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
                                 </div>

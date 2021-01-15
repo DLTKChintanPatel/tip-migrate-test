@@ -618,7 +618,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               8,
-                "helpdoc_key": "AUDIT_PERFORMED_BY"
+                "helpdoc_key": "PERFORMED_BY"
             },
             {
                 "id":                      29,
@@ -634,7 +634,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "AUDIT_PERFORMED_BY_NAME"
+                "helpdoc_key": "NAME"
             },
             {
                 "id":                      30,
@@ -650,7 +650,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMPLETED_BY_NAME"
+                "helpdoc_key": "NAME"
             },
             {
                 "id":                      31,
@@ -735,7 +735,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SCHEDULE_COMMENTS"
+                "helpdoc_key": "COMMENTS_GLOBAL"
             },
             {
                 "id":                      36,
@@ -751,7 +751,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "TYPE_REVISION"
+                "helpdoc_key": "REVISION"
             },
         ];
         this.criticalView = [
@@ -809,7 +809,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SUPPLIER_NAME"
+                "helpdoc_key": "NAME"
             },
             {
                 "id":                      4,
@@ -1027,7 +1027,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "maxlength":               50,
-                "helpdoc_key": "PROJECT"
+                "helpdoc_key": "PROJECT_NUMBER"
             },
             {
                 "id":                      16,
