@@ -1,4 +1,4 @@
-// LINT_TAG 893A04BAE65336CAE26D48821DDF940F8E8C709D267AC67467D653098966A11
+// LINT_TAG EB7BE88BDFD64396690063FAD99BF52B11EA85002F1FCD40DE5E23565F629B32
 'use strict';
 import MasterDataController from '../../masterData.controller';
 
@@ -115,7 +115,8 @@ class WoPriorityController extends  MasterDataController {
         this.dataService.updateSaveSfePriority(params)
             .then(data => {
                 if (data.data.message) {
-                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.setSfePriority(data.data);
                     this.recordEdited = false;
