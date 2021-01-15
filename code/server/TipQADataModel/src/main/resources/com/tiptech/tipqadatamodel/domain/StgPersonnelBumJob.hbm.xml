@@ -11,7 +11,7 @@
             </generator>
         </id>
         <property name="personnelId" type="string">
-          <column name="PERSONNEL_ID" length="20" not-null="true"/>
+          <column name="PERSONNEL_ID" length="50" not-null="true"/>
         </property>
         <property name="businessUnit" type="string">
           <column name="BUSINESS_UNIT" length="3" not-null="true"/>
