@@ -1,4 +1,4 @@
-// LINT_TAG B837D3CB86BD61165B9FE1A061D050905E224B70F6FF2E2F70FFCE094936925A
+// LINT_TAG 4146A311E2F014F0AA39084000F5946948621245D659E4EE050ED7D1F7B5496B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6521,6 +6521,8 @@ public class InterfaceToTipQaDataService {
                     BigDecimal lotQty = stgReceiver.getLotQty();
                     if (isCombined && lotQty != null && (!riRecord.getHostOrderNumber().equals(stgReceiver.getHostOrderNumber()))) {
                         totalLot = totalLot.add(lotQty);
+                    } else if (!isCombined) {
+                        totalLot = lotQty;
                     }
 
                     riRecord.setLotQty(totalLot);
