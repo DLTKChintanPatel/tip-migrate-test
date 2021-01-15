@@ -1,4 +1,4 @@
-// LINT_TAG C1D05C7F1E51326D543DE684A5A35FEA60DF6AAACD20D621D1A10525E764DCFA
+// LINT_TAG D14DB23BD32F8F11C00213FCB0A34A5AE0EAAB0B238C107A54EA2A77184FED9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4752,7 +4752,15 @@ public class ShopFloorService {
                 GWorkOrderOperationSteps opSteps = shopFloorDAO.getOperationSteps(session, req.getSnsn(), req.getBusinessUnit());
                 if (opSteps != null) {
                     GWorkOrders workOrder = workOrderDAO.getGWorkOrder(session, opSteps.getWorkOrder(), opSteps.getBusinessUnit());
-                    if (workOrder != null && workOrder.getOrderQty().compareTo(BigDecimal.ONE) == 0) {
+
+                    // Check for custom elements
+                    CustomElementGetResponseDTO customElementDetails = new CustomElementGetResponseDTO();
+                    if (req.getModuleFk() != null && req.getModuleRev() != null) {
+                        CustomElementGetRequestDTO custElementReq = new CustomElementGetRequestDTO(req.getModuleFk(), req.getModuleRev(), req.getModuleName(), null, 0L, req.getBusinessUnit());
+                        customElementDetails = customDataCaptureService.getElementsByCustomRecord(custElementReq);
+                    }
+
+                    if (workOrder != null && workOrder.getOrderQty().compareTo(BigDecimal.ONE) == 0 && customElementDetails.getCustomRecordDetail() != null) {
                         //For time lapse segment automatic batch creation needs to insert record in op_time_lapse_batch_rel table
                         List<OpTimeLapseBatchRel> opTimeLapseBatchRelList = new ArrayList<>();
                         if(req.getTimeLapseElemInfo() != null) {
