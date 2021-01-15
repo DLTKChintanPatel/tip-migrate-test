@@ -10155,3 +10155,4 @@ ONE_OR_MORE_TASKS_ASSOCIATED_TO_THIS_HEADER_TASK_ARE_NOT_COMPLETE = Warning: One
 UNCHECKING_CONFIGURATION_COMPLETE_FLAG_WARNING = The Device History for this Traceable Configuration has already been approved. Uncompleting this configuration will set the Device Approved flag to false. Do you wish to continue?
 SERIAL_ALREADY_ASSIGNED_TO_GROUP = The serial number entered is already assigned to a Group.
 PREVIOUS_STEPS_MUST_COMPLETE=One or more prior operation steps have not been completed. This Operation Code does not allow out of sequence work until all prior operations are complete.
+DUPLICATE_CA_TYPE_USE_HISTORY= The CA type already exists in the history record. Do you want to use the history data?

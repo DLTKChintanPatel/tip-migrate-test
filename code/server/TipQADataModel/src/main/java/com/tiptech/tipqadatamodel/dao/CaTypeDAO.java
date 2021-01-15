@@ -1,4 +1,4 @@
-// LINT_TAG 6F268AB22A4AE3F83C2D9E1C849D249506F9675C0DEC6B83A33C7E17B670A6D1
+// LINT_TAG 5D41325FF8416A265ADA620B1E75379FB181C6FAD9F066D2289C18297755AD16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -244,10 +244,10 @@ public class CaTypeDAO extends BaseDAO {
         criteria.orderBy(builder.desc(root.get("typeRev")));
         List<CaTypeHist> recordList = session.createQuery(criteria).getResultList();
 
-        if ( isNull( recordList ) ) {
-            return null;
-        } else {
+        if (!isNull(recordList) && !recordList.isEmpty()) {
             return recordList.get(0);
+        } else {
+            return null;
         }
     }
     
