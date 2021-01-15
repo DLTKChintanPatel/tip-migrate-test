@@ -1,4 +1,4 @@
-// LINT_TAG B00DF38C4CBF7E12442F150E9A092329213CD166A6150EC68C52454D6377A058
+// LINT_TAG B837D3CB86BD61165B9FE1A061D050905E224B70F6FF2E2F70FFCE094936925A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6433,6 +6433,13 @@ public class InterfaceToTipQaDataService {
         Boolean newRecord = false;
         boolean isCombined = false;
         boolean prefixReceiver = false;
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(businessUnit);
+        businessUnits.add(gBusinessUnit.getParentBu());
+        List<GItemMaster> itemMasterList = stgItemMasterDAO.getItemMasterListFromAllCBUByPn(businessUnits,
+                stgReceiver.getPartNumber());
+        Map<String, String> defaultReceiverValues = getDefaultReceiverFields(businessUnit, itemMasterList.isEmpty() ? null : itemMasterList.get(0));
         if ("ORACLE".equals(agentInfo.getMrpType())) {
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             isCombined = !isNull(agentOptions.CombineReceivers) && agentOptions.CombineReceivers;
@@ -6446,7 +6453,7 @@ public class InterfaceToTipQaDataService {
         RiRecord riRecord = null;
         if (isCombined) {
             //  get the ri record with which current stg receiver can be combined
-            riRecord = stgReceiverDAO.getCombineRecord(stgReceiver, prefixReceiver);
+            riRecord = stgReceiverDAO.getCombineRecord(stgReceiver, prefixReceiver, defaultReceiverValues);
         }
 
         if (riRecord == null) {
@@ -6469,12 +6476,6 @@ public class InterfaceToTipQaDataService {
             }
 
             if ("A".equals(riRecord.getRStatus())) {
-                GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
-                List<String> businessUnits = new ArrayList<>();
-                businessUnits.add(businessUnit);
-                businessUnits.add(gBusinessUnit.getParentBu());
-
-
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "The Receipt is " + (isCombined ? "combined" : "not combined") + " with" + " INSP_REQUIRED : " + stgReceiver.getInspRequired() + " PO_NUMBER : " + stgReceiver.getPoNumber() + " LINE_NUMBER : " + stgReceiver.getLineNumber() + " HOST_ORGANIZATION : " + stgReceiver.getHostOrganization() + " LOCATION : " + stgReceiver.getLocation() + " PART_NUMBER : " + stgReceiver.getPartNumber() + " PART_REVISION : " + stgReceiver.getPartRevision(),
                         logs);
@@ -6550,8 +6551,6 @@ public class InterfaceToTipQaDataService {
                 } else {
                     riRecord.setHostOrderNumber(stgReceiver.getHostOrderNumber());
                 }
-                List<GItemMaster> itemMasterList = stgItemMasterDAO.getItemMasterListFromAllCBUByPn(businessUnits,
-                        stgReceiver.getPartNumber());
                 int itemMasterListSize = itemMasterList.size();
                 if (isNull(stgReceiver.getPartNumber()) && itemMasterListSize > 0) {
                     riRecord.setPartNumber(itemMasterList.get(0).getPartNumber());
@@ -6658,12 +6657,8 @@ public class InterfaceToTipQaDataService {
                         riRecord.setDueDate(riPoLineShipment.getDateMrpNeeded());
                     }
                 }
-                if (newRecord) {
-                    if(itemMasterListSize > 0) {
-                        updateRiRecordDefaults(riRecord, itemMasterList.get(0));
-                    } else {
-                        updateRiRecordDefaults(riRecord, null);
-                    }
+                if (newRecord || isCombined) {
+                    updateRiRecordDefaults(riRecord, defaultReceiverValues);
                 }
                 srReceiver.setHostOrderNumber(stgReceiver.getHostOrderNumber());
                 srReceiver.setShipmentNum(stgReceiver.getShipmentNum());
@@ -6713,9 +6708,25 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
-    private void updateRiRecordDefaults(RiRecord riRecord, GItemMaster itemMaster) {
-        RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
+    private Map<String, String> getDefaultReceiverFields(String businessUnit, GItemMaster itemMaster) {
+        Map<String, String> defaultReceiverData =  new HashMap<>();
+        RiSetup riSetup = riSetupDAO.getSiConfig(businessUnit);
         String dfltKeyValue = riSetup.getDfltKeyRelVal();
+        if(!isNullorEmpty(dfltKeyValue)) {
+            defaultReceiverData.put("dfltKeyValue", dfltKeyValue);
+        }
+        if(itemMaster != null && "T".equals(riSetup.getUseItemMasterPartGroup())) {
+            defaultReceiverData.put("partGroup", itemMaster.getPartGroup());
+        }
+
+        if("T".equals(riSetup.getIgnorePartRev())) {
+            defaultReceiverData.put("partRev", riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"N/A");
+        }
+        return defaultReceiverData;
+    }
+
+    private void updateRiRecordDefaults(RiRecord riRecord, Map<String, String> defaultReceiverValues) {
+        String dfltKeyValue = defaultReceiverValues.get("dfltKeyValue");
         if(!isNullorEmpty(dfltKeyValue)) {
             if (isNullorEmpty(riRecord.getSupplier())) {
                 riRecord.setSupplier(dfltKeyValue);
@@ -6734,12 +6745,12 @@ public class InterfaceToTipQaDataService {
             }
         }
 
-        if(isNullorEmpty(riRecord.getPartGroup()) && itemMaster != null && "T".equals(riSetup.getUseItemMasterPartGroup())) {
-            riRecord.setPartGroup(itemMaster.getPartGroup());
+        if(isNullorEmpty(riRecord.getPartGroup())) {
+            riRecord.setPartGroup(defaultReceiverValues.get("partGroup"));
         }
 
-        if("T".equals(riSetup.getIgnorePartRev()) && isNullorEmpty(riRecord.getPartRevision())) {
-            riRecord.setPartRevision(riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"N/A");
+        if(isNullorEmpty(riRecord.getPartRevision())) {
+            riRecord.setPartRevision(defaultReceiverValues.get("partRev"));
         }
     }
     private void populateReceiverPriority(RiRecord riRecord, List<String> businessUnits) throws Exception {
