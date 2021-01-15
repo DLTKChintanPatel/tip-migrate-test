@@ -1,4 +1,4 @@
-// LINT_TAG BD6064A0714283B392CDFF8925BE0D291F238AB8E2FF710C6C30EC39392DF899
+// LINT_TAG C86A357697B3BBD1FC45566BD15E3DA1911C7E0B0466D66F15B0419936885DC8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -950,7 +950,8 @@ public class InspectionService {
                     prevMustComplete = "T".equals( step.getPreventIfPriorIncomplete() );
                     break;
                 }
-                prevComplete = prevComplete ? "C".equals( step.getOperationStatus() ) : false;
+                prevComplete = prevComplete && ("C".equals( step.getOperationStatus() )
+                        || ("P".equals(step.getLaunchExternalType()) &&  step.getStepOrder().equals( reqRec.getStepOrder() )));
             }
             if ( prevMustComplete && !prevComplete ) {
                 response.setMessage( "PREVIOUS_STEPS_MUST_COMPLETE" );
