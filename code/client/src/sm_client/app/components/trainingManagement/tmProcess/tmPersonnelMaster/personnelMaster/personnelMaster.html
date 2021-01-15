@@ -26,7 +26,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PERSONNEL_ID}}" >{{vm.vari[0].PERSONNEL_ID}}</label><span class="required">*</span>
                         <input type="text" class="form-control required-field" 
-                        maxlength="10" 
+                        maxlength="50" 
                         ng-model="vm.domain.currentRecord.personnelId" 
                         ng-change="vm.domain.recordIsEdited()" 
                         ng-disabled="vm.isScreenReadOnly() || (vm.domain.currentRecord.tmPersonnelPk > 0 && vm.domain.currentRecord.personnelId && !vm.domain.recordEdited)" 

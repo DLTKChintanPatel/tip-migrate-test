@@ -15,7 +15,7 @@
                     <label>{{vm.vari[0].PERSONNEL_ID}}</label>
                 </div>
                 <div class="col-md-4 has-feedback">
-                    <input type="text" maxlength="20" class="form-control" id="personnelIdFld"
+                    <input type="text" maxlength="50" class="form-control" id="personnelIdFld"
                     ng-model="vm.domain.currentSelectedLoginIdDetail.personnelId" ng-disabled="(vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || vm.domain.disablePersonnelId"
                     ng-change="vm.domain.loginIdDataModified = true;vm.dataModified()" ng-blur="!vm.domain.isScreenReadOnly && vm.personnelIdInserted()" name="personnelIdFld"
                     autocomplete="off"><span ng-click="!(vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E')  && vm.openPersonnelIdFindFormModal()"
