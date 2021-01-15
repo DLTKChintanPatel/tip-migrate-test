@@ -1,4 +1,4 @@
-// LINT_TAG 5E1AC1059A5E3002F5463FB9386E8EBD45D365C6FC3875ABCC5C6CA8A2B77CE9
+// LINT_TAG 4E4728B93398C4399C4C8A6C107B5C791EDFB9BCBD599E8FF6FCAF7604EE3AFC
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1535,8 +1535,7 @@ public class TraceableConfigurationListService {
 
             tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, lowerList1.getLotCode(), lowerList1.getDateCode(), lowerList1.getHeatCode(), lowerList1.getTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen, lowerList1.getInventoryItemNumber()));
             tempChart.setTraceableItem(isTraceableItem(lowerList1));
-            boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
-            SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
+            SnUpperLevel upperLevel = itemDAO.getSnUpperLevelTraceableConfiguration(lowerList1);
             if(upperLevel != null) {
                 TraceableIndenturedViewResponseDTO responseTemp = new TraceableIndenturedViewResponseDTO();
 
