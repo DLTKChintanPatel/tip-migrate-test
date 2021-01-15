@@ -1,4 +1,4 @@
-// LINT_TAG BD26C227C77301CE3F47623F9C7EBA1A7BED5D5F3F1F248ECF94CCF6D0A14275
+// LINT_TAG 18EDD9E9B0C3D95FAB8E88B6259118BC4C894504A8E5F41FEFD37A0E6C6DADA5
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -224,8 +224,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.customRecordDetail = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customRecordDetail : null;
 
             // Set ModuleFk and ModuleRev
-            if (this.customeRecordDetail) {
-                this.setHasCustomElementData(this.customRecordDetail.moduleFk, this.customRecordDetail.moduleRev, this.customeRecordDetail.moduleName);
+            if (this.customRecordDetail) {
+                this.setHasCustomElementData(this.customRecordDetail.moduleFk, this.customRecordDetail.moduleRev, this.customRecordDetail.moduleName);
             } else {
                 this.setHasCustomElementData(0, 0, "SN"); // No custom Element
             }
