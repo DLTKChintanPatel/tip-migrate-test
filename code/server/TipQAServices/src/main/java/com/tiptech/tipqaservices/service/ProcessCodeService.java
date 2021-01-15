@@ -1,4 +1,4 @@
-// LINT_TAG 9DE63F82ED05AD14686D2383512D9903099F56368279EDEE352E08F9CC4BF008
+// LINT_TAG 8CC7F41D678A0E8AC4C5C6150D3FEA3AD673C9EECCEAD9713D4C322B2735BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,8 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -88,11 +90,15 @@ public class ProcessCodeService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<IpProcessToCrit> existingCriteria = criteriaDAO.getIpProcessToCritList(request.getProcessCode(), request.getCriteriaCode(), request.getWarehouse(), businessUnitList);
+        IpProcessToCritExt existingCriteriaExt = null;
         if((request.isIsNew() && existingCriteria.size() > 0 )
                 || existingCriteria.size() > 0 && !StringHelper.isNullorEmpty(existingCriteria.get(0).getWarehouse())
                 || existingCriteria.size() > 1 ){
-            response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
-            return response;
+            existingCriteriaExt = criteriaDAO.getIpProcessToCritExt(existingCriteria.get(0).getIpProcessToCritPk());
+            if(isNull(existingCriteriaExt) || StringHelper.isNullorEmpty(existingCriteriaExt.getRStatus()) || "A".equals(existingCriteriaExt.getRStatus())) {
+                response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+                return response;
+            }
         }
         if(request.isIsNew()){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
@@ -107,7 +113,7 @@ public class ProcessCodeService {
         ipProcessToCrit.setCritCode(request.getCriteriaCode());
 
         long ipProcessToCritPk = 0L;
-        if(!request.isIsNew()){
+        if(!request.isIsNew() || !isNull(existingCriteriaExt)){
             ipProcessToCritPk = existingCriteria.get(0).getIpProcessToCritPk();
             ipProcessToCrit.setIpProcessToCritPk(ipProcessToCritPk);
         }
