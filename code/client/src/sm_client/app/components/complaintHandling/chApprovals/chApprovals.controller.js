@@ -913,7 +913,7 @@ class ChApprovalsController extends ComplaintHandlingController {
     }
 
     drilldownApprovedBy(index) {
-        let datagrid = getGridInstance(this.chActionHistoryGridContainer);
+        let datagrid = getGridInstance(this.chApprovalsGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
