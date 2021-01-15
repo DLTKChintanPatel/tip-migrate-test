@@ -1,4 +1,4 @@
-// LINT_TAG 18EDD9E9B0C3D95FAB8E88B6259118BC4C894504A8E5F41FEFD37A0E6C6DADA5
+// LINT_TAG AA11A003E81B936BB14373BF4AF073D699C30532BC3A110F41E2ACBDB58B96F3
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1028,11 +1028,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     } else {
                         //this.startOperationIfNotStarted();
                         // this.initSaveMaterialAllocationCustomData(dataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation));
-                        let promise1 = this.loadCustomElements();
-                        Promise.all([ promise1 ]).then(data1 => {
-                            this.setSpecificInstructions();
-                            this.getSavedElementsInstData();
-                        });
+                        this.setSpecificInstructions();
+                        this.getSavedElementsInstData();
                         this.isCustomElementEdited = false;
                         this.customCalcNeedToBeSaved = false;
                         this.domain.isBatchRecordEdited = false;
