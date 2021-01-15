@@ -1274,7 +1274,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             session = sessionFactoryDeltek.openSession();
             
             SQLQuery query = session.createSQLQuery(sql.toString());
-            
+
             String[] poLineTypes = agentOptions.pOLineTypes.split(";");
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
@@ -1485,7 +1485,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                 "OPDATETIME, " +
                 "OPERATOR, " +
                 "DEFECTNUM, " +
-                "COMPONENT, " +
+                "COMPONENT, " + //10
                 "DESIGNATE, " +
                 "COMPVEND, " +
                 "TRANS_TMP_MTSN, " +
@@ -1495,7 +1495,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                 "DEFECT_QTY, " +
                 "NCSN, " +
                 "CHAMBER, " +
-                "TEST_SET, " +
+                "TEST_SET, " +  //20
                 "SYSTEM, " +
                 "STATION, " +
                 "CHANNEL, " +
@@ -1505,7 +1505,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                 "VIB, " +
                 "NOTES_MTSN, " +
                 "FAILURE_SN, " +
-                "FAILURE_GROUPING, " +
+                "FAILURE_GROUPING, " +  //30
                 "FAILURE_PARENT, " +
                 "ESS_SESSION_SN, " +
                 "ESS_TESTDATE, " +
@@ -1515,7 +1515,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                 "TEST_CYCLE, " +
                 "TEST_TIME, " +
                 "ETI, " +
-                "FAIL_DEP_ON_ENV, " +
+                "FAIL_DEP_ON_ENV, " +   //40
                 "AMBIENT, " +
                 "BURNIN_TEMP, " +
                 "BURNIN_TEMP_DESC, " +
@@ -1525,17 +1525,17 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                 "BIT, " +
                 "FUNCTIONAL, " +
                 "ATP, " +
-                "ATE, " +
+                "ATE, " +       //50
                 "VISUAL, " +
                 "PHOTOMETRICS, " +
                 "OTHER_DETECT, " +
                 "OTHER_DETECT_DESC, " +
                 "SPEC_INST_SN, " +
                 "SPEC_INST_REV, " +
-                "PART_REV, " +
+                "PART_REV, " +      //57
                 "PREV_WORK_ORDER, " +
                 "NCNUMBER, " +
-                "NC_LETTER, " +
+                "NC_LETTER, " +     //60
                 "LINE_QTY, " +
                 "GENERIC_INST_SN, " +
                 "GENERIC_INST_REV, " +

@@ -4751,8 +4751,8 @@ public class InterfaceToTipQaDataService {
 
                             saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor);
                         } catch (Exception ex) {
+                            ex.printStackTrace();
                             errorMessage = ex.getMessage();
-                            logger.error(ex);
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "Unable to process the record: " + stgVendor.getVNumber(), logs);
                             logger.error(ex);
