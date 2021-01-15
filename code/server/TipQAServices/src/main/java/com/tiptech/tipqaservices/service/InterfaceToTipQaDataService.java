@@ -4321,7 +4321,7 @@ public class InterfaceToTipQaDataService {
             }
             for (IntSnTransTmp intSn : intSnList) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Started Serial/Lot assignments: " + intSn.getLotCode(), logs);
+                        "Started Serial/Lot assignments: " + intSn.getLoggableString(), logs);
                 SnProcRequestDTO snReqDto = getSnProcRequestDtoFromIntSn(intSn, snSetup);
                 Boolean isOutbound = false;
                 GOperation gOperation = gOperationDAO.getOperation(intSn.getOperation(), buList);
@@ -4341,7 +4341,7 @@ public class InterfaceToTipQaDataService {
                     logger.error(e);
                 }
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Completed Serial/Lot assignments: " + intSn.getLotCode(), logs);
+                        "Completed Serial/Lot assignments: " + intSn.getLoggableString(), logs);
             }
 
             // create configuration
