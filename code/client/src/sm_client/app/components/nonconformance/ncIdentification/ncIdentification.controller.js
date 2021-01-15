@@ -1989,6 +1989,12 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
+    clearTraceBySerialFields () {
+        this.serialPattern = null;
+        this.startSerialNum = null;
+        this.endSerialNum = null;
+    }
+    
     validateTraceBySerial() {
         if (this.traceBySerialGridData.length == 0) {
             if (this.domain.ncTypeObject.invokeTraceControl == 'M') {

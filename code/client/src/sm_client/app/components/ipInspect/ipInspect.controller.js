@@ -22,7 +22,7 @@ import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFind
 import { openEmailReport } from '../common/emailReport/emailReport.controller';
 import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
-import { getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
+import { getGridInstance, gridGetRowIndexByKey, gridDeleteRow, gridSaveEditData } from '../grid/grid.controller';
 import { openNcWorkflowHoldStatusPrompt } from '../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 
@@ -4187,7 +4187,7 @@ class IpInspectController extends ComponentController {
                     gridSaveEditData(this.traceBySerialGridContainer);
                     this.selectedRowIndex = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);
                 }
-                this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNumber;
+                this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNum;
             }
             if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
                 e.component.selectRowsByIndexes(this.selectedRowIndex);

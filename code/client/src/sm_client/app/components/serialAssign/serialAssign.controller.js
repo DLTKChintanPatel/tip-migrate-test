@@ -1591,7 +1591,9 @@ class SerialAssignController extends ComponentController {
     }
 
     serialRangeClear () {
-        this.rangePattern = null;
+        if(!this.currentSerialPattern) {
+            this.rangePattern = null;
+        }
         this.rangeStart = null;
         this.rangeEnd = null;
     }
