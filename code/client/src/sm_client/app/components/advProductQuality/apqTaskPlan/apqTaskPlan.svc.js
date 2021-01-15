@@ -141,7 +141,12 @@ class ApqTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'percentComplete',
                 "caption":      lang.PERCENT_COMPLETE,
-                "allowEditing": true
+                "allowEditing": true,
+                "dataType": "number",
+                "editorOptions": {
+                    min: 0,
+                    max: 100
+                }
             },
             {
                 "alignment":        'center',
@@ -210,6 +215,7 @@ class ApqTaskPlanService {
                         .appendTo(cellElement)
                         .dxTextBox({
                             "value":          options.data.assignTo,
+                            "maxLength": 8,
                             "onValueChanged": (e) => {
                                 options.setValue(e.value);
                             }
