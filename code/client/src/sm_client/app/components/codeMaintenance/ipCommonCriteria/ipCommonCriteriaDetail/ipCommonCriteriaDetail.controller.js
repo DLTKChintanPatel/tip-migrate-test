@@ -639,7 +639,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     dependentListPopulateDefault () {
         // dependent on planCode and classification
         let cls = this.critRecord.classification;
-        let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
+        let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
         let pcode = this.critRecord.planCode;
         let tarr;
         switch ( pcode ) {
@@ -649,8 +649,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
 
-                if (!tarr.map(item => item.inspectionLevel).includes(this.critRecord.inspectionLevel)) {
-                switch ( level ) {
+                // if (!tarr.map(item => item.inspectionLevel).includes(this.critRecord.inspectionLevel)) {
+                switch (level) {
                     case 'Minor':
                         this.critRecord.inspectionLevel = this.ipcommoncriteriadomain.ipSetup.initMinorSampLvl1916;
                         break;
@@ -658,18 +658,18 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                         this.critRecord.inspectionLevel = this.ipcommoncriteriadomain.ipSetup.initMajorSampLvl1916;
                         break;
                     case 'Critical':
-                        tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                        this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
+                        tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
+                        this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
                         this.critRecord.inspectionLevel = "1916-VII";
                         break;
                     default:
                         break;
                 }
-                } else if (level == 'Critical') {
-                    tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
-                    this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
-                    this.critRecord.inspectionLevel = "1916-VII";
-                }
+                // } else if (level == 'Critical') {
+                //     tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
+                //     this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
+                //     this.critRecord.inspectionLevel = "1916-VII";
+                // }
 
                 // this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
                 break;

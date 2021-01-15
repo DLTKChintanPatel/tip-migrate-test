@@ -1,4 +1,4 @@
-// LINT_TAG 17E0D2B5C64E818DEB964D37B2ECC9A1ED3D02D786D722BA955B230851E6891B
+// LINT_TAG 2D8AC5AB53C39661B557DB23DD45D146F055CA6A175535CABFB4E58FC2BE1118
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -354,6 +354,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
             "criteriaCode": row.criteriaCode,
             "businessUnit": row.businessUnit,
+            "warehouse":    row.warehouse,
             "loginId":      this.userData.loginId
         };
         this.processToCommonCriteriaService.deleteProcessToCommonCriteria( params ).then( data =>{
@@ -526,6 +527,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                                 "value":          options.data.warehouse,
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.warehouse = e.value ? e.value.toUpperCase() : '';
                                     self.domain.relationDataEdited = true;
                                 },
                                 "onFocusOut": (e) => {

@@ -105,7 +105,7 @@
                     <div class="row">
                         <div class="col-md-6 col-sm-8 has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTRUCTOR_ID}}" >{{vm.vari[0].INSTRUCTOR_ID}}</label>
-                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.instructorId"
+                            <input type="text" maxlength="50" class="form-control" ng-model="vm.record.instructorId"
                                 ng-change="vm.valChanged()" capitalize="true" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTOR_ID, 'Instructor', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:7')">
                                 <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" ng-click="vm.drilldownInstructorId()">
                                     <i class="glyphicon glyphicon-info-sign"></i></span>

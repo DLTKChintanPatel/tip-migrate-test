@@ -274,7 +274,7 @@ class LoginIdController extends ComponentController {
     }
 
     saveData() {
-        if ((!this.domain.securityGroupGridData || !this.domain.securityGroupGridData.length) && (this.domain.currentBusinessUnitDetail.allowBuAccessValue == true)) {
+        if ((!this.domain.securityGroupGridData || !this.domain.securityGroupGridData.length) && (this.domain.currentBusinessUnitDetail && this.domain.currentBusinessUnitDetail.allowBuAccessValue == true)) {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_VALID_SECURITY_GROUP_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }

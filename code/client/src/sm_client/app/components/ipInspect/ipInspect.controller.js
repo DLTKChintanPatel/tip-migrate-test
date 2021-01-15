@@ -1,4 +1,4 @@
-// LINT_TAG B22B401917D1930B4AB95FCFD2E81EEC7D54B4C37D0EA5016045331B85A4E73B
+// LINT_TAG 1152FB7C2CDE1C751E0C2022826E2FDBEDCA1805127563DBE6F889A7818DFA61
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22,7 +22,7 @@ import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFind
 import { openEmailReport } from '../common/emailReport/emailReport.controller';
 import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
-import { getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
+import { getGridInstance, gridGetRowIndexByKey, gridDeleteRow, gridSaveEditData } from '../grid/grid.controller';
 import { openNcWorkflowHoldStatusPrompt } from '../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 
@@ -2256,7 +2256,9 @@ class IpInspectController extends ComponentController {
         if ( row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" ) {
             let selectedRowIndex = gridData.indexOf( row );
             for ( let i = 0;i < selectedRowIndex;i++ ) {
-                if ( gridData[i].operationStatus != "C" ) {
+                if ( gridData[i].operationStatus != "C"
+                && (gridData[i].launchExternalType != "P"
+                || (gridData[i].launchExternalType == "P"  && gridData[i].stepOrder != row.stepOrder)) ) {
                     response = gridData[i].operationCode;
                     this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
                     // break;
@@ -4185,7 +4187,7 @@ class IpInspectController extends ComponentController {
                     gridSaveEditData(this.traceBySerialGridContainer);
                     this.selectedRowIndex = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);
                 }
-                this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNumber;
+                this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNum;
             }
             if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
                 e.component.selectRowsByIndexes(this.selectedRowIndex);

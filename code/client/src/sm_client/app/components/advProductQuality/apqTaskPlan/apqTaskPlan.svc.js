@@ -1,4 +1,4 @@
-// LINT_TAG BB85E9BB63ABE74E91CFAFBB6DAFD5F5B6563A83BD1CC48A3A1C59F1DE2CF091
+// LINT_TAG C6EF74BC5588D107AE7E9AE2BAB7D03898A75FA25814831BF4E3306BB809F6DE
 'use strict';
 
 class ApqTaskPlanService {
@@ -138,10 +138,15 @@ class ApqTaskPlanService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'percentComplete',
-                "caption":      lang.PERCENT_COMPLETE,
-                "allowEditing": true
+                "alignment":     'center',
+                "dataField":     'percentComplete',
+                "caption":       lang.PERCENT_COMPLETE,
+                "allowEditing":  true,
+                "dataType":      "number",
+                "editorOptions": {
+                    "min": 0,
+                    "max": 100
+                }
             },
             {
                 "alignment":        'center',
@@ -210,6 +215,7 @@ class ApqTaskPlanService {
                         .appendTo(cellElement)
                         .dxTextBox({
                             "value":          options.data.assignTo,
+                            "maxLength":      8,
                             "onValueChanged": (e) => {
                                 options.setValue(e.value);
                             }

@@ -1,4 +1,4 @@
-// LINT_TAG 1742F17CAC4A35E7AD6416AA0F7D50091943D6F7A13D990E859EDBC2F209318F
+// LINT_TAG 5E95D07A89ED6DD6D37A862E60A4CBCD13BEDBC952F8B5E827CD83BDF0DC663A
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -109,6 +109,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.domain.fromSfeInstruction = true;
         this.domain.isTimeLapseElementInStep = false;
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
+        this.domain.currentSelectedBatchIndex = 0;
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
         if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord) {
             this.domain.currentOperationInfo.isOperationReadOnly = this.domain.currentOperationInfo.isOperationReadOnly || (this.domain.currentOperationInfo.woOperationStepRecord.commonOperation == 'T' && this.domain.currentOperationInfo.woOperationStepRecord.cloneAssociatedSpecInst == 'F');
@@ -222,6 +223,14 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             let timeLapseElement = this.customDataCaptureInstView.find(element => element.elementType === 'timeLapseEvent');
             this.setTimeLapseRowsInfo(timeLapseElement, "specificInstructions", this.customDataCaptureInstView.indexOf(timeLapseElement));
             this.customRecordDetail = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customRecordDetail : null;
+
+            // Set ModuleFk and ModuleRev
+            if (this.customRecordDetail) {
+                this.setHasCustomElementData(this.customRecordDetail.moduleFk, this.customRecordDetail.moduleRev, this.customRecordDetail.moduleName);
+            } else {
+                this.setHasCustomElementData(0, 0, "SN"); // No custom Element
+            }
+
             this.domain.sfeInstEnableCustomDataCapture = this.customDataCaptureInstView.length > 0;
             //this.buildCustomDataElements();
         } else {
@@ -1020,11 +1029,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     } else {
                         //this.startOperationIfNotStarted();
                         // this.initSaveMaterialAllocationCustomData(dataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation));
-                        let promise1 = this.loadCustomElements();
-                        Promise.all([ promise1 ]).then(data1 => {
-                            this.setSpecificInstructions();
-                            this.getSavedElementsInstData();
-                        });
+                        this.setSpecificInstructions();
+                        this.getSavedElementsInstData();
                         this.isCustomElementEdited = false;
                         this.customCalcNeedToBeSaved = false;
                         this.domain.isBatchRecordEdited = false;
