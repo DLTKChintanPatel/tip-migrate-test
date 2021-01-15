@@ -1,4 +1,4 @@
-// LINT_TAG B22B401917D1930B4AB95FCFD2E81EEC7D54B4C37D0EA5016045331B85A4E73B
+// LINT_TAG 1152FB7C2CDE1C751E0C2022826E2FDBEDCA1805127563DBE6F889A7818DFA61
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2256,7 +2256,9 @@ class IpInspectController extends ComponentController {
         if ( row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" ) {
             let selectedRowIndex = gridData.indexOf( row );
             for ( let i = 0;i < selectedRowIndex;i++ ) {
-                if ( gridData[i].operationStatus != "C" ) {
+                if ( gridData[i].operationStatus != "C"
+                && (gridData[i].launchExternalType != "P"
+                || (gridData[i].launchExternalType == "P"  && gridData[i].stepOrder != row.stepOrder)) ) {
                     response = gridData[i].operationCode;
                     this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
                     // break;
