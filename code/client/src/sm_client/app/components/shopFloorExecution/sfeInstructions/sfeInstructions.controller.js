@@ -1,4 +1,4 @@
-// LINT_TAG 1742F17CAC4A35E7AD6416AA0F7D50091943D6F7A13D990E859EDBC2F209318F
+// LINT_TAG BD26C227C77301CE3F47623F9C7EBA1A7BED5D5F3F1F248ECF94CCF6D0A14275
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -222,6 +222,14 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             let timeLapseElement = this.customDataCaptureInstView.find(element => element.elementType === 'timeLapseEvent');
             this.setTimeLapseRowsInfo(timeLapseElement, "specificInstructions", this.customDataCaptureInstView.indexOf(timeLapseElement));
             this.customRecordDetail = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customRecordDetail : null;
+
+            // Set ModuleFk and ModuleRev
+            if (this.customeRecordDetail) {
+                this.setHasCustomElementData(this.customRecordDetail.moduleFk, this.customRecordDetail.moduleRev, this.customeRecordDetail.moduleName);
+            } else {
+                this.setHasCustomElementData(0, 0, "SN"); // No custom Element
+            }
+
             this.domain.sfeInstEnableCustomDataCapture = this.customDataCaptureInstView.length > 0;
             //this.buildCustomDataElements();
         } else {

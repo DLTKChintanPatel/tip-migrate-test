@@ -1,4 +1,4 @@
-// LINT_TAG B489D1173A21A7CD8AF2A29C2CC9B4922BCEA3C0ED447C4A14B882693FD91E3F
+// LINT_TAG 6BA9784087EFDCA71717B2D891532CDD7A85B941530A95F9C4107016026CE8A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5164,6 +5164,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "moduleName": "SN",
                 "screenName": "shopData"
             };
+            this.setHasCustomElementData(params.moduleFk, params.moduleRev, params.moduleName);
             if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                 return this.shopFloorExecutionService.getAllCustomElements(params).then(data => {
                     this.assignCustomElements(data);
@@ -11729,6 +11730,12 @@ class ShopFloorExecutionController extends ComponentController {
                     "serialNumForGroup":     !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.serialNum : null,
                     "timeLapseElemInfo":     this.domain.timeLapseGridFetchInfo
                 };
+                if (this.domain.hasCustomElement && this.domain.hasCustomElement.moduleFk && this.domain.hasCustomElement.moduleFk != 0) {
+                    batchParams = {
+                        ...batchParams,
+                        ...this.domain.hasCustomElement
+                    };
+                }
                 return this.shopFloorExecutionService.getSfeBatchRecords(batchParams).then(data => {
                     if (data.message) {
                         this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -15467,7 +15474,7 @@ class ShopFloorExecutionController extends ComponentController {
                 .map(gSerial => gSerial.serialnum);
             availableSerials = stepSpecificCandidate.gSerialUnassigned.filter(serialNum => !assignedSerialsInBatch.includes(serialNum));
             if (!availableSerials || availableSerials.length == 0) {
-                this.showValidationMsgForSerialNumberField(failureMessage);
+                this.showValidationMsgForSerialNumberField(this.getVariMessage("SERIAL_ALREADY_ASSIGNED_TO_GROUP"));
                 deferred.resolve(errorObj);
                 return deferred.promise;
             }
@@ -16074,6 +16081,14 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         });
+    }
+
+    setHasCustomElementData(moduleFk, moduleRev, moduleName) {
+        this.domain.hasCustomElement = {
+            "moduleFk":   moduleFk,
+            "moduleRev":  moduleRev,
+            "moduleName": moduleName
+        };
     }
 }
 
