@@ -1,4 +1,4 @@
-// LINT_TAG 12BFFEEC0C1E87DF81C49477FBA1B61CB44CBBC7BE0C60911FC87E69677CCE29
+// LINT_TAG 2C74A1A5D6694C7B7E402CEEAC5825C75C8BFFE84893ABA0FC85E789ABA9B6C7
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -211,6 +211,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.warehouse = e.value ? e.value.toUpperCase() : '';
                                     self.relationDataEdited = true;
                                 },
                                 "onFocusOut": (e) => {

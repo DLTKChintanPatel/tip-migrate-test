@@ -1,4 +1,4 @@
-// LINT_TAG 74948732D2A979E45CD6754E7DA5472895923D9C8659937FD0932CC0D5FFFA08
+// LINT_TAG 5350025F1D225F8A0BED2DC9FC3B890BC3279505DB7259B46B90D057B3D6AFFC
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -193,6 +193,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.warehouse = e.value ? e.value.toUpperCase() : '';
                                     self.relationDataEdited = true;
                                 },
                                 "onFocusOut": (e) => {
