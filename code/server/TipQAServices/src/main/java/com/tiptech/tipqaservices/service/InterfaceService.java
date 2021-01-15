@@ -1552,6 +1552,7 @@ public class InterfaceService {
                     {
                         add("id");
                         add("transactionType");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                         
@@ -1563,6 +1564,7 @@ public class InterfaceService {
                     {
                         add("id");
                         add("transactionType");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1587,6 +1589,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("commCodeId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1596,6 +1599,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("projectId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1605,6 +1609,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("customerId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1614,6 +1619,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("departmentId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1623,6 +1629,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("customerSitesId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1632,6 +1639,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("customerSiteContactsId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1641,6 +1649,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("itemMasterId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1651,6 +1660,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("stgPersonnelId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                         add("personnelId");
@@ -1661,6 +1671,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("personnelBumId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                         add("personnelId");
@@ -1671,6 +1682,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("personnelBumJobId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                         add("personnelId");
@@ -1681,6 +1693,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("poLineItemId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1690,6 +1703,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("poLineItemClauseId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");        
                     }
@@ -1699,6 +1713,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("receiverId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1708,6 +1723,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("stgReceiverStockId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1717,6 +1733,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("stgSnConfigId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1726,6 +1743,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("serialNumId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1735,6 +1753,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("stgReceiverDatesId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1744,6 +1763,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("repairOrderId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1753,6 +1773,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("operationId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1762,6 +1783,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("routeCodeId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1779,6 +1801,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("vendorId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1788,6 +1811,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("vendorSitesId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1797,6 +1821,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("workCenterId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1806,6 +1831,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("workOrderId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1815,6 +1841,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("workOrderOperationStepsId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1824,6 +1851,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("woPickListId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                         add("picklistSeqNo");
@@ -1836,6 +1864,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("bomUpperId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1912,6 +1941,7 @@ public class InterfaceService {
                         add("hostLastModifiedDate");
                         add("businessUnit");
                         add("rStatus");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1921,6 +1951,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("stgSpecificCriteriaId");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1933,6 +1964,7 @@ public class InterfaceService {
                         add("hostLastModifiedDate");
                         add("businessUnit");
                         add("rStatus");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                         add("transType");
@@ -1945,6 +1977,7 @@ public class InterfaceService {
                         add("moduleCode");
                         add("transtat");
                         add("businessUnit");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1977,6 +2010,7 @@ public class InterfaceService {
                         add("stgGtCalRecordPk");
                         add("errorCode");
                         add("errorMsg");
+                        add("agentStat");
                         add("fileAttachment");
                         add("fileAttachmentBlob");
                     }
@@ -1986,6 +2020,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("stgGtCalResultPk");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -1995,6 +2030,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("stgGtCalStdUsedPk");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -2027,6 +2063,7 @@ public class InterfaceService {
                 nonEditableColumns = new ArrayList() {
                     {
                         add("stgGageMasterPk");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -2057,6 +2094,7 @@ public class InterfaceService {
                     {
                         add("clauseCodeId");
                         add("businessUnit");
+                        add("agentStat");
                         add("errorCode");
                         add("errorMsg");
                     }
@@ -2067,6 +2105,7 @@ public class InterfaceService {
                 {
                     add("stgAltItemId");
                     add("transactionType");
+                    add("agentStat");
                     add("errorCode");
                     add("errorMsg");
                 }
