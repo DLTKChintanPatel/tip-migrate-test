@@ -1,4 +1,4 @@
-// LINT_TAG 6B77F983EA2891396F8B5A5FA1F71FD618B47B23ADFF293F314E93353A8B0D7C
+// LINT_TAG A4AF2D80BE989C85B189A0FE61FFBF129FF7877BDF8F0FF9F74F554C004A06B8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -1650,6 +1650,9 @@ public class InspectionDAO extends BaseDAO {
                 break;
             case "R":
                 sb.append( " AND REWORK = 'T' " );
+                break;
+            case "F":
+                sb.append( " AND FIRSTARTICLE = 'T' " );
                 break;
             default:
                 sb.append( " AND LOT_BY_LOT = 'T' " );
