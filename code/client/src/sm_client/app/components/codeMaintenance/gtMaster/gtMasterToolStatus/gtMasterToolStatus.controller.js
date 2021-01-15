@@ -591,7 +591,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
                 "drilldownClickEventName": "statusCodeLoginDrillDownOpen",
-                "helpdoc_key": "STATUS_REVISED_BY"
+                "helpdoc_key": "REVISED_BY"
             },
             {
                 "id":                      "statusCodeDate",
@@ -627,7 +627,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "20",
-                "helpdoc_key": "TOOL_CRITICALITY_CODE"
+                "helpdoc_key": "CRITICALITY_CODE"
             },
             {
                 "id":                      "toolLimitationCode",
@@ -721,7 +721,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isSummaryElement":        true,
-                "helpdoc_key": "DISPLAY_FOLLOWING_MESSAGE_ON_CHECK_TRANSFER_OUT"
+                "helpdoc_key": "COMMENTS_GLOBAL"
             }
         ];
 
@@ -759,7 +759,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "RECALCULATE_CALIBRATION_STATUS_DATE"
+                "helpdoc_key": "RECALCULATE_CALDUEDATE"
             }
         ];
 
@@ -784,7 +784,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "TOOL_LIMITATION_COMMENTS"
+                "helpdoc_key": "COMMENTS_GLOBAL"
             },
         ];
     }
