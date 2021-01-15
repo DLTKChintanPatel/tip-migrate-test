@@ -2400,8 +2400,9 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("workSupervisor", this.ncType.lockWorkSupervisorFld, this.ncType.workSupervisorValidate, "F");
         this.lookUpUIElementById.ncRecNum.isAddButtonEnable = this.ncType.allowMultipleReceivers == "T" ? true : false;
         if (this.lookUpUIElementById.ncRecNum.isAddButtonEnable) {
+            this.lookUpUIElementById.ncRecNum.isAssociatedAddDeleteEnable = true;
             if (!this.ncRecord || (this.ncRecord && (this.ncTypeCcaToCls == "T" || this.ncRecord.ncStatus == "CLS" || this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))) {
-                this.lookUpUIElementById.ncRecNum.isAddButtonEnable = false;
+                this.lookUpUIElementById.ncRecNum.isAssociatedAddDeleteEnable = false;
             }
         }
 
@@ -2420,10 +2421,11 @@ class NcIdentificationController extends NonconformanceController {
         }
         this.lookUpUIElementById.workOrder.isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating && !this.getIsStatusViewOnly() ? true : false;
         if (this.lookUpUIElementById.workOrder.isAddButtonEnable) {
+            this.lookUpUIElementById.workOrder.isAssociatedAddDeleteEnable = true;
             if (!this.ncRecord || (this.ncRecord && (
                 (this.ncType.moveCcaToCls == "T" && this.ncRecord.ncStatus == "WCA") ||
                 this.ncRecord.ncStatus == "CLS" || this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))) {
-                this.lookUpUIElementById.ncRecNum.isAddButtonEnable = false;
+                this.lookUpUIElementById.workOrder.isAssociatedAddDeleteEnable = false;
             }
         }
         //  Per discussion w/Jim on clarifying the requirements for Site Code:
