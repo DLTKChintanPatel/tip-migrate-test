@@ -1,4 +1,4 @@
-// LINT_TAG F043AEDFDC216BA3CDC9C07454D06E5456E211A68CC5F17F4CB43E3BAD2B7824
+// LINT_TAG B918480E7EFF30BB116BAB96B61452A9C40C727B3628F197533C881965F85AA8
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -257,6 +257,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.warehouse = e.value ? e.value.toUpperCase() : '';
                                     self.relationDataEdited = true;
                                 },
                                 "onFocusOut": (e) => {

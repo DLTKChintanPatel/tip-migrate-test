@@ -867,7 +867,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isSummaryElement":        true,
-                "helpdoc_key": "APQ_SUMMARY"
+                "helpdoc_key": "SUMMARY"
             },
             {
                 "id":                      "apqPo",
@@ -1001,7 +1001,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_CREATED"
+                "helpdoc_key": "DATE_AWARE"
             },
             {
                 "id":                      "mfgPartNumber",
@@ -1248,7 +1248,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "PROJECT"
+                "helpdoc_key": "PROJECT_NUMBER"
             },
             {
                 "id":                      "apqPriority",

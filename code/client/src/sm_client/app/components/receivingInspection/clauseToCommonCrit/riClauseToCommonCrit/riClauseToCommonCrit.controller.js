@@ -1,4 +1,4 @@
-// LINT_TAG FD08A49A063927B0DAFC8A8DBC1CDC7B4940C034F4D743AAEFB81F8C8ADCA44C
+// LINT_TAG 9E54E771A4CF78F5D2A631836CE65E685D98AA0FFEE7183C520CC757AD8FD59D
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -227,6 +227,7 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.warehouse = e.value ? e.value.toUpperCase() : '';
                                     self.relationDataEdited = true;
                                 },
                                 "onFocusOut": (e) => {

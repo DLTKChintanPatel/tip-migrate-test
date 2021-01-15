@@ -1,4 +1,4 @@
-// LINT_TAG A1435E5E6637600C492CDA6DED68175BFC4C5255C42F17F5D8695D74E29BFA28
+// LINT_TAG B5DE5DF6BB742808067B673A87C41D327980C900A07D95ACF0C9BAE5C749BD31
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -250,6 +250,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.warehouse = e.value ? e.value.toUpperCase() : '';
                                     self.relationDataEdited = true;
                                 },
                                 "onFocusOut": (e) => {

@@ -641,8 +641,11 @@ class NonconformanceController extends ComponentController {
         };
         if (this.processReport.reportOption == "selectedCurNc") {
             params.ncsnList = [];
-            if (this.domain.selectedListRow && this.domain.selectedListRow.ncsn) {
-                params.ncsnList.push(this.domain.selectedListRow.ncsn);
+            // if (this.domain.selectedListRow && this.domain.selectedListRow.ncsn) {
+            //     params.ncsnList.push(this.domain.selectedListRow.ncsn);
+            // }
+            if (this.ncsn) {
+                params.ncsnList.push(this.ncsn);
             }
         } else if (this.processReport.reportOption == "selectedNc") {
             let selectedRows = this.domain.allSelectedListRows;

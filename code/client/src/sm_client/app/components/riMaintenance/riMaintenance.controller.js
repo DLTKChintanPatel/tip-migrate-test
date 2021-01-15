@@ -329,7 +329,7 @@ class RiMaintenanceController extends ComponentController {
     }
 
     initializeRiRecord() {
-        this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI));
+        this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || (this.objectIsEmpty(this.domain.riIdentRec) && this.objectIsEmpty(this.domain.riIdentRec.riRecord)));
         this.domain.recordNew = false;
         let params = {};
         params.risn = this.domain.currentSelectedRI.risn;

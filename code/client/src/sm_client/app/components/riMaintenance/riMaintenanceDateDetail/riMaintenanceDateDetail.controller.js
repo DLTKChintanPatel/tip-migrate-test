@@ -126,7 +126,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
 
     activate() {
         this.riMaintenanceDateDetailListGridConfig = this.listGetDeliveryDateDetailGridConfig(this);
-        if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
+        if (!this.objectIsEmpty(this.domain.riIdentRec && this.domain.riIdentRec.riRecord)) {
             this.initializeRiDateDetailFields();
         }
     }
@@ -139,7 +139,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         this.editedDateDetail = null;
         this.domain.subrecordIsEdited = false;
         this.origDateDetail = null;
-        this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI);
+        this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || (this.objectIsEmpty(this.domain.riIdentRec) && this.objectIsEmpty(this.domain.riIdentRec.riRecord));
         if (!this.domain.modifiedRiIdentRec.deliveryDateDetail) {
             this.domain.modifiedRiIdentRec.deliveryDateDetail = [];
         }
@@ -687,7 +687,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "helpdoc_key": "DATE_INSPECTION_STARTED"
+                "helpdoc_key": "DATE_STARTED"
             },
             {
                 "id":                      "dueDate",
@@ -725,7 +725,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "helpdoc_key": "DATE_INSPECTION_COMPLETED"
+                "helpdoc_key": "DATE_COMPLETED"
             },
             {
                 "id":                      "srcDateInserted",
@@ -744,7 +744,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "helpdoc_key": "DATE_SOURCE_INSERTED"
+                "helpdoc_key": "DATE_INSERTED"
             },
             {
                 "id":                      "dateSourceInspDue",
@@ -763,7 +763,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "helpdoc_key": "DATE_SOURCE_INSPECTION_DUE"
+                "helpdoc_key": "DATE_DUE"
             },
         ];
     }

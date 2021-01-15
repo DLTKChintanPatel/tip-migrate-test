@@ -55,7 +55,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         }
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
-        this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.domain.currentSelectedRI.inspStatus != 'W' || !this.editAccessBasedOnModuleSetup);
+        this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.riIdentRec.riRecord) || this.domain.riIdentRec.riRecord.inspStatus != 'W' || !this.editAccessBasedOnModuleSetup);
 
         let self = this;
 
@@ -696,7 +696,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SUPPLIER_NAME"
+                "helpdoc_key":             "NAME"
             },
             {
                 "id":                      "siteCode",
@@ -852,7 +852,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PART_CRITICALITY_DESCRIPTION"
+                "helpdoc_key":             "DESCRIPTION"
             },
 
             {
@@ -1051,7 +1051,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REMAINING_QUANTITY_ACCEPTED"
+                "helpdoc_key":             "QUANTITY_ACCEPTED"
             },
             {
                 "id":                      "stepOrder",
@@ -1089,7 +1089,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "STEP_ORDER_DESCRIPTION"
+                "helpdoc_key":             "DESCRIPTION"
             },
             {
                 "id":                      "commRefNum",
@@ -1131,7 +1131,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "ngClickEventName":        "openProjectFindForm",
-                "helpdoc_key":             "PROJECT"
+                "helpdoc_key":             "PROJECT_NUMBER"
             },
             {
                 "id":                      "autoReceiver",
@@ -1550,7 +1550,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CURRENT_OPERATION_DESCRIPTION"
+                "helpdoc_key":             "DESCRIPTION"
             },
             {
                 "id":                      "factoryCode",
@@ -1727,7 +1727,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PO_CONTRACT_HEADER"
+                "helpdoc_key":             "CONTRACT_HEADER"
             },
             {
                 "id":                      "contractLineItem",
@@ -1746,7 +1746,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PO_CONTRACT_LINE_ITEM"
+                "helpdoc_key":             "CONTRACT_LINE_NUMBER"
             },
             {
                 "id":                      "drawingNumber",
@@ -1823,7 +1823,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PO_PRIORITY_NUMBER"
+                "helpdoc_key":             "PRIORITY_RATING"
             },
             {
                 "id":                      "manufacturer",
@@ -1902,7 +1902,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "MANUFACTURER_PROCESS_REF"
+                "helpdoc_key":             "MANUFACTURING_PROCESS_REF"
             },
             {
                 "id":                      "mfgPartNumber",

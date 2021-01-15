@@ -1,4 +1,4 @@
-// LINT_TAG AA11A003E81B936BB14373BF4AF073D699C30532BC3A110F41E2ACBDB58B96F3
+// LINT_TAG 5E95D07A89ED6DD6D37A862E60A4CBCD13BEDBC952F8B5E827CD83BDF0DC663A
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -109,6 +109,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.domain.fromSfeInstruction = true;
         this.domain.isTimeLapseElementInStep = false;
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
+        this.domain.currentSelectedBatchIndex = 0;
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
         if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord) {
             this.domain.currentOperationInfo.isOperationReadOnly = this.domain.currentOperationInfo.isOperationReadOnly || (this.domain.currentOperationInfo.woOperationStepRecord.commonOperation == 'T' && this.domain.currentOperationInfo.woOperationStepRecord.cloneAssociatedSpecInst == 'F');
