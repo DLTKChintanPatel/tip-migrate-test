@@ -137,7 +137,7 @@
       <column length="1" name="PASSWORD_CHGED"/>
     </property>
     <property name="personnelId" type="string">
-      <column length="20" name="PERSONNEL_ID">
+      <column length="50" name="PERSONNEL_ID">
         <comment>Personnel Identification: Personnel ID is a unique identification assigned by a System Administrator for the person(s) requiring access to the traning
                 system.</comment>
       </column>
