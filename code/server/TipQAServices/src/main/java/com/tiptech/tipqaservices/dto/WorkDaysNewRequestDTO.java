@@ -1,8 +1,13 @@
-// LINT_TAG 70B31F834D3A78D385C9631328B6665476B4D2AA661AB295979F681B80C9C6CA
+// LINT_TAG C9FB6E99CD769D02097D2AA8197251ECF3F0942B84CFD75F2AD057AB53A63273
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
 import java.util.Date;
+
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import org.apache.commons.lang3.StringUtils;
 
 /**
@@ -12,7 +17,11 @@ import org.apache.commons.lang3.StringUtils;
 public class WorkDaysNewRequestDTO extends RequestDTO {
 
     private String businessUnit;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date rangeStart;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date rangeEnd;
     private boolean sun;
     private boolean mon;
