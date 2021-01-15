@@ -1,4 +1,4 @@
-// LINT_TAG 2475413876688C8A1EACCA4B80050B0D35C843888E7D5299CE9D937DF0C27F4
+// LINT_TAG 5AB4D4A3220D468470E660C7E5D2D89616DCA9A8052B68CC24C04209BD0ED3F9
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -129,7 +129,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0) {
                 self.selectedApqTaskPlanRowIndex = self.selectedApqTaskPlanRowIndex ? self.selectedApqTaskPlanRowIndex : 0;
-                console.log("selecting from contentReady", self.selectedApqTaskPlanRowIndex)
+                console.log("selecting from contentReady", self.selectedApqTaskPlanRowIndex);
                 e.component.selectRowsByIndexes(self.selectedApqTaskPlanRowIndex);
                 self.updateViews();
             }
@@ -140,13 +140,13 @@ class ApqTaskPlanController extends AdvProductQualityController {
             let currentRow = gridGetRowIndexByKey( self.apqTaskPlanGridContainer, e.key );
             console.log("onEditingStart: ", currentRow, self.selectedApqTaskPlanRowIndex);
             if ( self.selectedApqTaskPlanRowIndex !== currentRow ) {
-                if(self.isModified && self.isTaskPlanGridCellUpdating) {
+                if (self.isModified && self.isTaskPlanGridCellUpdating) {
                     // if a record modified and we select an editing cell then selection event was triggering before update completed
                     // as a result, grid is not being saved properly and populating with the previous data
                     // so we will select the row after update is successful
-                    self.indexNeedsToBeSelectedAfterUpdate = currentRow
+                    self.indexNeedsToBeSelectedAfterUpdate = currentRow;
                 } else {
-                    console.log("selecting from Editing Start", currentRow)
+                    console.log("selecting from Editing Start", currentRow);
                     e.component.selectRowsByIndexes(currentRow, false);
                 }
             }
@@ -155,7 +155,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 if ((e.column.dataField == 'daysRequired' && e.data.dateActionDue)
                     || (e.column.dataField == 'dateActionDue' && e.data.daysRequired && e.data.daysRequired > 0)
                     || (e.column.dataField == 'dateExtended' && !e.data.dateActionDue)) {
-                    console.log("cancel edit ", e.data)
+                    console.log("cancel edit ", e.data);
                     e.cancel = true;
                 }
             }
@@ -172,7 +172,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                         self.isModified = false;
                         gridSaveEditData(self.apqTaskPlanGridContainer).then( () => {
                             self.saveTaskPlans().then( () => {
-                                console.log("selecting from selectionChanged", self.selectedApqTaskPlanRowIndex)
+                                console.log("selecting from selectionChanged", self.selectedApqTaskPlanRowIndex);
                                 e.component.selectRowsByIndexes(currentRow);
                                 self.updateViews();
                             });
@@ -201,12 +201,12 @@ class ApqTaskPlanController extends AdvProductQualityController {
 
         gridConfig.onRowUpdated = ( e ) =>{
             $log.info( 'onRowUpdated', e );
-            let rowNeedsToBeUpdate = this.apqTaskPlanGridData.find(taskPlan => this.checkIfTaskPlansAreSame(taskPlan, e.data))
-            if(rowNeedsToBeUpdate) {
+            let rowNeedsToBeUpdate = this.apqTaskPlanGridData.find(taskPlan => this.checkIfTaskPlansAreSame(taskPlan, e.data));
+            if (rowNeedsToBeUpdate) {
                 lodash.merge(rowNeedsToBeUpdate, e.data);
             }
-            if(this.indexNeedsToBeSelectedAfterUpdate != -1) {
-                console.log("selecting from Row Updated", self.selectedApqTaskPlanRowIndex)
+            if (this.indexNeedsToBeSelectedAfterUpdate != -1) {
+                console.log("selecting from Row Updated", self.selectedApqTaskPlanRowIndex);
                 e.component.selectRowsByIndexes(this.indexNeedsToBeSelectedAfterUpdate);
             }
             this.indexNeedsToBeSelectedAfterUpdate = -1;
@@ -252,7 +252,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
     // APQ Task Plan Grid Section
 
     checkIfTaskPlansAreSame(taskPlanA, taskPlanB) {
-        return taskPlanA.taskCode == taskPlanB.taskCode && taskPlanA.taskSequence == taskPlanB.taskSequence
+        return taskPlanA.taskCode == taskPlanB.taskCode && taskPlanA.taskSequence == taskPlanB.taskSequence;
     }
 
     clickDelete() {
