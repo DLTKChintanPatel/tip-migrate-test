@@ -505,7 +505,7 @@ class SerialAssignController extends ComponentController {
                 "drawRedBorder":  false,
                 "dataSourceName": "headerData",
                 "bindValue":      "operator",
-                "helpdoc_key": "OPERATOR"
+                "helpdoc_key":    "OPERATOR"
             },
             {
                 "id":               "workOrder",
@@ -519,7 +519,7 @@ class SerialAssignController extends ComponentController {
                 "bindValue":        "workOrder",
                 "ngClickEventName": "openWorkOrderFind",
                 "ngBlurEventName":  "woChanged",
-                "helpdoc_key": "WORK_ORDER"
+                "helpdoc_key":      "WORK_ORDER"
             },
             {
                 "id":             "orderQty",
@@ -531,7 +531,7 @@ class SerialAssignController extends ComponentController {
                 "drawRedBorder":  false,
                 "dataSourceName": "workOrderData",
                 "bindValue":      "orderQty",
-                "helpdoc_key": "Work_Order_QTY"
+                "helpdoc_key":    "Work_Order_QTY"
             },
             {
                 "id":             "totAssign",
@@ -543,7 +543,7 @@ class SerialAssignController extends ComponentController {
                 "drawRedBorder":  false,
                 "dataSourceName": "headerData",
                 "bindValue":      "totAssign",
-                "helpdoc_key": "TOTAL_SNS_ASSIGNED"
+                "helpdoc_key":    "TOTAL_SNS_ASSIGNED"
             },
             {
                 "id":               "partNumber",
@@ -557,7 +557,7 @@ class SerialAssignController extends ComponentController {
                 "bindValue":        "partNumber",
                 "ngClickEventName": "openPartFind",
                 "ngBlurEventName":  "partNumberChanged",
-                "helpdoc_key": "PART_NUMBER"
+                "helpdoc_key":      "PART_NUMBER"
             },
             {
                 "id":              "partRevision",
@@ -571,7 +571,7 @@ class SerialAssignController extends ComponentController {
                 "bindValue":       "partRevision",
                 "maxlength":       20,
                 "ngBlurEventName": "partRevChanged",
-                "helpdoc_key": "PART_REVISION"
+                "helpdoc_key":     "PART_REVISION"
             },
             {
                 "id":             "phantomQty",
@@ -632,7 +632,7 @@ class SerialAssignController extends ComponentController {
                 "drawRedBorder":  false,
                 "dataSourceName": "userData.businessUnitObj",
                 "bindValue":      "issuingAgencyCode",
-                "helpdoc_key": "ISSUING_AGENCY_CODE"
+                "helpdoc_key":    "ISSUING_AGENCY_CODE"
             }
 
         ];
@@ -1591,7 +1591,7 @@ class SerialAssignController extends ComponentController {
     }
 
     serialRangeClear () {
-        if(!this.currentSerialPattern) {
+        if (!this.currentSerialPattern) {
             this.rangePattern = null;
         }
         this.rangeStart = null;
@@ -1646,12 +1646,33 @@ class SerialAssignController extends ComponentController {
                                 }
                         }
                     } else {
-                        for (let serial of data.data.serialNumbers) {
-                            this.snRangeGridData.push({
-                                "serialNumber": serial
-                            });
+                        // for (let serial of data.data.serialNumbers) {
+                        //     this.snRangeGridData.push({
+                        //         "serialNumber": serial
+                        //     });
+                        // }
+                        // this.totalSerialAssign = this.snRangeGridData.length;
+                        //user sn setup validations
+                        this.serialNumbersToAdd = data.data.serialNumbers;
+
+                        if ( this.assignableSerialLotQty < ( this.serialNumbersToAdd.length + this.snRangeGridData.length ) ) {
+                            switch ( this.snGtrThanWoQty ) {
+                                case "N": // no message
+                                    this.addSerialRangeToGrid();
+                                    break;
+                                case "M": // warning message
+                                    this.serialQtyExceeded = true;
+                                    this.warningMessage = this.vari[0].SERIAL_QTY_EXCEEDS_YES_NO;
+                                    angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+                                    break;
+                                case "P": // prevent
+                                    this.warningMessage = this.vari[0].SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY;
+                                    angular.element( '#snAssignWarnModel' ).modal( 'show' );
+                                    break;
+                            }
+                        } else {
+                            this.addSerialRangeToGrid();
                         }
-                        this.totalSerialAssign = this.snRangeGridData.length;
                     }
                 });
             }
