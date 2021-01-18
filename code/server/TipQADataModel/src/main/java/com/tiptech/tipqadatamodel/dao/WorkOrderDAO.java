@@ -1,4 +1,4 @@
-// LINT_TAG C5F2355314916FC9978D44C79E49DC5BD3F9F8ED8EF2A8322C6A70CEF185BE97
+// LINT_TAG A81A083E82ED92061906363E62A2BCFB0C570EDC051F4AFADA2B1F9A4C8BBDFB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1210,7 +1210,8 @@ public class WorkOrderDAO extends BaseDAO {
     public List<WorkOrderOperationStepDTO> getWorkOrderOperationsList(String workOrder, long routeRev, List<String> buList ) {
         StringBuffer sb = new StringBuffer(2048);
         sb.append("SELECT GWOOS.OPERATION_CODE, GWOOS.STEP_ORDER, GWOOS.STEP_ORDER_SUB, \n");
-        sb.append("    GWOOS.OPERATION_STATUS, GOP.PREVENT_IF_PRIOR_INCOMPLETE, GWOOS.LAUNCH_EXTERNAL_TYPE  \n");
+        sb.append("    GWOOS.OPERATION_STATUS, GOP.PREVENT_IF_PRIOR_INCOMPLETE, GWOOS.LAUNCH_EXTERNAL_TYPE,  \n");
+        sb.append("    GWOOS.ALT_OPERATION \n");
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS GWOOS \n");
         sb.append(" LEFT JOIN G_WORK_ORDERS ");
         sb.append(" ON G_WORK_ORDERS.WORK_ORDER = GWOOS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = GWOOS.BUSINESS_UNIT ");
@@ -1256,6 +1257,7 @@ public class WorkOrderDAO extends BaseDAO {
             dto.setOperationStatus( (String) element[3] );
             dto.setPreventIfPriorIncomplete( (String) element[4] );
             dto.setLaunchExternalType((String) element[5]);
+            dto.setAltOperation((String) element[6]);
 
             response.add(dto);
         }
