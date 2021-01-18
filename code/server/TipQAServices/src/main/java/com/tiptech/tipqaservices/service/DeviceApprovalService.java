@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRiRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderStepRoutingDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -158,6 +159,11 @@ public class DeviceApprovalService {
             newSnUpperLevel.setDateModified(dateUtils.getCurrentDBDate());
             newSnUpperLevel.setSnUpperLevelPk(0);
             itemDAO.saveSnUpperLevel(newSnUpperLevel);
+
+            SnUpperLevelDTO snUpperLevelDto = new SnUpperLevelDTO();
+            BeanUtils.copyProperties(snUpperLevelDto, newSnUpperLevel);
+            responseDTO.setSnUpperLevel(snUpperLevelDto);
+
 
             //Update ULRev to newULRev on all lower rows and write audit trail.
             List<SnLowerLevel> snLowerLevelList = deviceApprovalDAO.getSnLowerLevel(oldSnUpperLevel);
