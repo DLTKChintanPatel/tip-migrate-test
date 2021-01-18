@@ -1,4 +1,4 @@
-// LINT_TAG CB58E4DBD93FE735E0EB0D79EEEBDD0360574896D6130E129754A20E8553C848
+// LINT_TAG B68B92D969DD6DFE2F70FC68AC77D963346E41DD6EB7799FCEE3C19CB57A423E
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -183,6 +183,8 @@ public class TestInspectValidateService {
         if(isSuccessful && "F".equals(snSetup.getDisableCompDetails())) {
             TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList, !requestDTO.isIsPass(), requestDTO.getSkipPartValidation(), requestDTO.getSkipSupplierValidation());
             if(!validateDTO.getIsSuccessful()) {
+                response.setFailedField(validateDTO.getFailedField());
+                response.setValidationTypeOfFailure(validateDTO.getValidationTypeOfFailure());
                 message.append(validateDTO.getMessage());
                 isSuccessful = false;
             }
@@ -583,6 +585,8 @@ public class TestInspectValidateService {
                 ValidationType validation = ValidationType.fromString(snSetup.getComponentValidate());
                 ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
                 if(!isSkipPartNumber && !resultPair.isSuccessful) {
+                    responseDTO.setFailedField("PART_NUMBER");
+                    responseDTO.setValidationTypeOfFailure(validation.getText());
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
                 }
@@ -591,6 +595,8 @@ public class TestInspectValidateService {
                 validation = ValidationType.fromString(snSetup.getSupplierValidate());
                 resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
                 if(!isSkipSupplier && !resultPair.isSuccessful) {
+                    responseDTO.setFailedField("SUPPLIER_OR_SITE_CODE");
+                    responseDTO.setValidationTypeOfFailure(validation.getText());
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
                 }
@@ -602,12 +608,16 @@ public class TestInspectValidateService {
                 ValidationType validation = ValidationType.fromString(snSetup.getComponentValidate());
                 ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
                 if(!isSkipPartNumber && !resultPair.isSuccessful) {
+                    responseDTO.setFailedField("PART_NUMBER");
+                    responseDTO.setValidationTypeOfFailure(validation.getText());
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
                 }
                 validation = ValidationType.fromString(snSetup.getSupplierValidate());
                 resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
                 if(!isSkipSupplier && !resultPair.isSuccessful) {
+                    responseDTO.setFailedField("SUPPLIER_SITE_COMBINATION");
+                    responseDTO.setValidationTypeOfFailure(validation.getText());
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
                 }
