@@ -330,7 +330,7 @@ class chClosureController extends ComplaintHandlingController {
                 "bindValue":         "shipDate",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "SHIP_DATE"
+                "helpdoc_key": "DATE_SHIPPED"
             },
             {
                 "id":                "trackingNumber",

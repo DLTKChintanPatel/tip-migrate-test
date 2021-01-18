@@ -479,7 +479,7 @@ class NonTraceableResultController extends RIResultController {
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
             "bindValue":         "dateInsp",
             "ngChangeEventName": "valueChanged",
-            "helpdoc_key": "DATE_INSPECTION_STARTED"
+            "helpdoc_key": "DATE_STARTED"
         }, {
             "id":                "dateCompleted",
             "elementType":       "input",
@@ -489,7 +489,7 @@ class NonTraceableResultController extends RIResultController {
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
             "bindValue":         "dateCompleted",
             "ngChangeEventName": "valueChanged",
-            "helpdoc_key": "DATE_INSPECTION_COMPLETED"
+            "helpdoc_key": "DATE_COMPLETED"
         }, {
             "id":                      "inspBy",
             "elementType":             "input",

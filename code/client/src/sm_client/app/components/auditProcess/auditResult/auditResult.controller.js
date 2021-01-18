@@ -628,7 +628,7 @@ class AuditResultController extends AuditProcessController {
                 "attachmentSaveEventName": "saveAuditorRemarksAttachments",
                 "ngChangeEventName":       "recChanged",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "helpdoc_key":             "AUDITORS_REMARKS"
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             }, {
                 "id":                6,
                 "elementType":       "dropdown",

@@ -675,7 +675,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isDrilldown":             true,
                 "drilldownClickEventName": "supplierDrillDownOpen",
                 "maxlength":               "30",
-                "helpdoc_key": "CALIBRATION_SUPPLIER"
+                "helpdoc_key": "SUPPLIER"
             },
             {
                 "id":                      "siteCode",

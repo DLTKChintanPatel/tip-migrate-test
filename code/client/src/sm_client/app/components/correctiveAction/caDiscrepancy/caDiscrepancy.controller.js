@@ -613,7 +613,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CONTAINMENT_IMPLEMENTED"
             },
         ];
 
@@ -635,7 +636,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "COMMENTS_GLOBAL"
             },
             {
                 "id":                      "riskCompletedBy",
@@ -651,7 +653,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "COMPLETED_BY"
             },
             {
                 "id":                      "riskAssessmentLevel",
@@ -669,7 +672,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "RISK_ASSESSMENT_LEVEL"
             },
             {
                 "id":                      "dateRiskCompleted",
@@ -683,7 +687,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "COMPLETED"
             },
             {
                 "id":                      "riskCompleted",
@@ -699,7 +704,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_COMPLETED"
             },
         ];
     }
