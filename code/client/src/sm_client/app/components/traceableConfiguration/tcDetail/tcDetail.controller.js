@@ -1,4 +1,4 @@
-// LINT_TAG 8090BFF9CFBC97687C82C1A925851A3BED4E35BC9383722A92B4E61314C6EB7
+// LINT_TAG 822FC57D84D1DCC274246CFB43E5B452A8589FD5FD30BE7815F0882F4CD1EF86
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1589,7 +1589,7 @@ class TcDetailController extends TraceableConfigurationController {
                 dataGrid.refresh();
                 dataGrid.repaint();
             }
-
+            self.domain.tcSelectedRow = self.domain.snUpperLevel;
             // wait to apply filter so all is prepped before we do
             self.$timeout( self.filterChange, 1000, true, self );
             if (self.snUpperLevel && self.snUpperLevel.ulsn > 0) {

@@ -1,8 +1,9 @@
-// LINT_TAG 5E95D07A89ED6DD6D37A862E60A4CBCD13BEDBC952F8B5E827CD83BDF0DC663A
+// LINT_TAG 853B78375711519FF266B344A1F6DD9826A8573D0EA6209F945ACAA9201121BC
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsDataAll, gridRefresh, initGridStateStoring } from '../../grid/grid.controller';
+import lodash from 'lodash';
 
 class SfeInstructionsController extends ShopFloorExecutionController {
     constructor ( sfeInstructionsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, notificationService, $compile ) {
@@ -60,8 +61,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
         $scope.$on( 'BATCH_NUMBER_UPDATE', function ( event, arg ) {
             $log.info( "Batch number changed" );
-            self.buildCustomDataElements();
             self.customElementInstData = {};
+            self.buildCustomDataElements();
             self.updateInstView(self.customInstElementsDataFromDb, null, self.domain.currentSelectedBatch);
         } );
 
@@ -1233,8 +1234,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             this.domain.recordAssetSavedData = data.assetCustomData;
                         }
                         this.domain.customElementsInstDataFromDb = data.customElementsData;
-                        this.buildCustomDataElements();
                         this.customElementInstData = {};
+                        this.buildCustomDataElements();
                         this.updateInstView(data.customElementsData, snTransHistSn, this.domain.currentSelectedBatch);
                         //this.updateInstView(this.instructionData.instructionData[this.currentIndex].customElementsData);
                     }
@@ -2268,6 +2269,35 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             $log.info('onRowClick', e);
             e.component.selectRows(e.key, false);
         };
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'variable') {
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.variable,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value : null);
+                                },
+                                "onKeyDown": (e) => {
+                                    if (e.event.keyCode == 9 ) {
+                                        let variable = lodash.get(e, 'event.target.value');
+                                        options.setValue(variable ? variable : null);
+                                    }
+                                }
+                            });
+                    };
+                }
+            });
+        };
+
         gridConfig.onRowUpdating = (e) => {
             e.newData.whoModified = this.userData.loginId;
             e.newData.dateModified = this.getCurrentDate();
