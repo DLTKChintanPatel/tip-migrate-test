@@ -220,7 +220,7 @@
 		<div class="row" style="margin-top: 10px; margin-bottom: 10px;">
 			<div class="col-sm-6">
 				<div class="equal-margin">
-					<button class="btn btn-primary" ng-attr-title="{{vm.lang.INITIATE_DATA_ENTRY}}" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.startSessionEvent(vm.element)">{{vm.lang.INITIATE_DATA_ENTRY}}</button>
+					<button class="btn btn-primary" ng-attr-title="{{vm.lang.INITIATE_DATA_ENTRY}}" ng-disabled="vm.element.isReadOnly || vm.element.showSpcDataEntryGrid" ng-click="vm.element.startSessionEvent(vm.element)">{{vm.lang.INITIATE_DATA_ENTRY}}</button>
 				</div>
 			</div>
 			<div class="col-sm-6">
@@ -1208,7 +1208,7 @@
 	<span style="margin-bottom: 10px; display: block;">
 		<span>
 			<span>
-				<button class="btn btn-primary" ng-attr-title="{{vm.lang.INITIATE_DATA_ENTRY}}" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.startSessionEvent(vm.element)">{{vm.lang.INITIATE_DATA_ENTRY}}</button>
+				<button class="btn btn-primary" ng-attr-title="{{vm.lang.INITIATE_DATA_ENTRY}}" ng-disabled="vm.element.isReadOnly || vm.element.showSpcDataEntryGrid" ng-click="vm.element.startSessionEvent(vm.element)">{{vm.lang.INITIATE_DATA_ENTRY}}</button>
 			</span>
 		</span>
 		<span>
