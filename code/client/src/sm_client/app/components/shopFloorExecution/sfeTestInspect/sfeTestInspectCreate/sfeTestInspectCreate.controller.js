@@ -1312,7 +1312,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     let operationList = data.data.workOrderOperationsList;
                     for (let i = 0; i < operationList.length; i++) {
                         if (operationList[i].stepSn == this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
-                            let index = this.domain.originalOperationGridData.indexOf(this.domain.currentOperationInfo.woOperationStepRecord);
+                            let index = this.domain.originalOperationGridData.findIndex(step => step.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
+                                && step.stepOrderSub == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub);
                             if (index > -1) {
                                 this.domain.originalOperationGridData[index] = operationList[i];
                                 this.domain.currentOperationInfo.woOperationStepRecord =  this.domain.originalOperationGridData[index];
