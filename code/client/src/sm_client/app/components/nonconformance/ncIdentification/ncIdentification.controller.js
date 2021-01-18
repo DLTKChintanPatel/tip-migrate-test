@@ -6171,9 +6171,7 @@ class NcIdentificationController extends NonconformanceController {
                     this.warningMessage = data.data.message;
                     angular.element('#warningMessNcIdent').modal('show');
                 } else {
-                    var statusArr = [ 'NEW', 'SPR', 'WPD', 'WD', 'WCA' ];
                     this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
-                    this.assocWoReadOnly = (!statusArr.includes(this.ncRecord.ncStatus));
                     this.addingAssociatedWO = true;
                     this.associatedWoListGridData = data.data.workOrderList ? data.data.workOrderList : [];
                     this.assocWoCount = this.associatedWoListGridData.length;
@@ -6327,7 +6325,6 @@ class NcIdentificationController extends NonconformanceController {
         this.assocWoIndex = -1;
         this.assocWoCount = 0;
         this.currentAssocWo = [];
-        this.assocWoReadOnly = true;
     }
 
     changeDatesToDbCompatibleFormat(ncRecord) {
