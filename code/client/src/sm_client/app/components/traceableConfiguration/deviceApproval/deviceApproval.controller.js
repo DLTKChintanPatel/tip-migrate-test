@@ -1,4 +1,4 @@
-// LINT_TAG CDC130445AB1D8D9DDADBBAEC394BD63365B4E51E06A909391F37524B14F6AF5
+// LINT_TAG 9D934F15D28BEBECA7776FD3698E1DAC7FACB33A7549378C15E1AF1425914BC0
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -16,7 +16,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
         this.$scope = $scope;
 
         if (!this.domain.upperLevelsToApprove) {
-            this.selectedUpperLevel = this.traceableconfigurationdomain.snUpperLevel;
+            this.selectedUpperLevel = this.traceableconfigurationdomain.tcSelectedRow;
         } else {
             this.selectedUpperLevel = this.domain.upperLevelsToApprove[0];
         }
