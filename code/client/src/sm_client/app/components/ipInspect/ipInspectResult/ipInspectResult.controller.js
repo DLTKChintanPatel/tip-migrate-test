@@ -1,4 +1,4 @@
-// LINT_TAG A9BEF0AF877A71E321C232B914DB66D303B5918CF926B71DC83C86D5BE1A7F8C
+// LINT_TAG 44FEBAD8677D164B9065B6B505CF41EF0ADC036749F633B5B3D45AC3DB78412D
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2322,7 +2322,7 @@ class IpInspectResultController extends IpInspectController {
     }
 
     onclickCreateNC () {
-        if ( this.ncTypeListGridData.length > 1 ) {
+        if ( this.ncTypeListGridData.length > 0 ) {
             let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
             this.selectedNcType = ncTypes[0];
         }
@@ -2371,7 +2371,7 @@ class IpInspectResultController extends IpInspectController {
     }
 
     generateNC () {
-        if ( this.ncTypeListGridData.length > 1 ) {
+        if ( this.ncTypeListGridData.length > 0 ) {
             let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
             this.selectedNcType = ncTypes[0];
         }

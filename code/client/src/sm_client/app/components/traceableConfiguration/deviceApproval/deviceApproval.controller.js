@@ -1,4 +1,4 @@
-// LINT_TAG 107FBB1D2EDCE4D5686D3676CFF12D700C96C8B55FDBE9EBC63E1F1EF5DF5438
+// LINT_TAG 9D934F15D28BEBECA7776FD3698E1DAC7FACB33A7549378C15E1AF1425914BC0
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -16,7 +16,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
         this.$scope = $scope;
 
         if (!this.domain.upperLevelsToApprove) {
-            this.selectedUpperLevel = this.traceableconfigurationdomain.snUpperLevel;
+            this.selectedUpperLevel = this.traceableconfigurationdomain.tcSelectedRow;
         } else {
             this.selectedUpperLevel = this.domain.upperLevelsToApprove[0];
         }
@@ -58,6 +58,9 @@ class DeviceApprovalController extends TraceableConfigurationController {
             this.selectedUpperLevel = this.domain.upperLevelsToApprove[this.upperLevelIndex];
             this.exceptionTxt = null;
         } else {
+            if (!this.domain.upperLevelsToApprove) {
+                this.domain.tcSelectedRow.deviceApproved = this.deviceApproved ? "T" : "F";
+            }
             this.domain.finishedDeviceApproval = this.domain.deviceApprovalForCompletion;
             if (this.$state.current.name.includes("sfetraceableconfiguration")) {
                 this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );

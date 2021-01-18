@@ -1,4 +1,4 @@
-// LINT_TAG E12B18A5A8205F73C0CB977F150AFBBE228282664EF0F110571983E60C85970B
+// LINT_TAG F32B6BAB02F5CC2979044CF56ADDC3C7DA14549EC5AB835A0F991F546DC891AB
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -62,10 +62,7 @@ class inventoryController extends InventoryMasterController {
             self.getMemoText();
 
             self.updateQRImage(this.domain.currentSelectedIM);
-
-            if (!self.record.workOrder && !self.record.receiverNumber && !self.record.poNumber && self.record.partNumber) {
-                self.partNumberOnly = true;
-            }
+            self.partNumberOnly = self.isPartNumberOnly(self);
         }
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
@@ -93,6 +90,13 @@ class inventoryController extends InventoryMasterController {
         this.loadSideData();
     }
 
+    isPartNumberOnly(self) {
+        if (!self.record.workOrder && !self.record.receiverNumber && !self.record.poNumber && self.record.partNumber) {
+            return true;
+        }
+        return false;
+    }
+
     loadSideData() {
         this.getPartNumberInfo();
         if (this.record) {
@@ -103,8 +107,8 @@ class inventoryController extends InventoryMasterController {
     handleInventoryRecordChange(event) {
         this.setAttachmentConfig();
         this.poNumChanged = false;
-        this.partNumberOnly = false;
         if (this.domain.newRecord && !this.domain.copyRecordWIP) {
+            this.partNumberOnly = false;
             this.record = {};
             this.record.containerOpened = 'F';
             this.memoText = '';
@@ -136,6 +140,7 @@ class inventoryController extends InventoryMasterController {
             }
             this.loadSideData();
             this.updateQRImage(this.domain.currentSelectedIM);
+            this.partNumberOnly = this.isPartNumberOnly(this);
         }
     }
 
@@ -455,6 +460,7 @@ class inventoryController extends InventoryMasterController {
                             angular.element('#containerInput').focus();
                         } else if (data.data.inventory) {
                             self.handleLastSavedInventory(self, data.data);
+                            this.partNumberOnly = this.isPartNumberOnly(this);
                         } else if (data.data.inventoryList && data.data.inventoryList.length > 1) {
                             self.inventoryList = angular.copy(data.data.inventoryList);
                             if (self.domain.addCol.showLine.val) {
@@ -464,6 +470,7 @@ class inventoryController extends InventoryMasterController {
                             data.data.inventory = self.inventoryList.slice(-1)[0];
                             this.domain.numberOfCopies = 1;
                             self.handleLastSavedInventory(self, data.data);
+                            this.partNumberOnly = this.isPartNumberOnly(this);
                         }
                     });
                 } else {
