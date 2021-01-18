@@ -591,7 +591,7 @@ public class DeviceApprovalService {
         String result;
 
         // Similar to where we call:  TSnReports.FillNcSerialData
-        List<DeviceApprovalNonconformDTO> nonconformList = deviceApprovalDAO.getNonconforms(snUpperLevel, snUniquePartSerial, showAllNcViewConfig, snSetup, isFromException);
+        List<DeviceApprovalNonconformDTO> nonconformList = deviceApprovalDAO.getNonconforms(snUpperLevel, showAllNcViewConfig, snSetup, isFromException);
         for(DeviceApprovalNonconformDTO nonconform : nonconformList) {
             logger.debug("Processing Non conformance : " + nonconform);
 
@@ -711,7 +711,7 @@ public class DeviceApprovalService {
         String status;
         Boolean foundException;
 
-        List<DeviceApprovalRiRecordDTO> receiverList = deviceApprovalDAO.getReceiverInfo(snUpperLevel, snUniquePartSerial, snSetup);
+        List<DeviceApprovalRiRecordDTO> receiverList = deviceApprovalDAO.getReceiverInfo(snUpperLevel, snSetup);
         for(DeviceApprovalRiRecordDTO receiver : receiverList) {
             sbMsg.setLength(0);
             foundException = false;
@@ -777,7 +777,7 @@ public class DeviceApprovalService {
         StringBuilder sbMsg = new StringBuilder(200);
         Boolean foundException;
 
-        List<DeviceApprovalIpRecordDTO> inspectionList = deviceApprovalDAO.getInspectionInfo(snUpperLevel, snUniquePartSerial, useDeviceHistoryOnly, snSetup);
+        List<DeviceApprovalIpRecordDTO> inspectionList = deviceApprovalDAO.getInspectionInfo(snUpperLevel, useDeviceHistoryOnly, snSetup);
         for(DeviceApprovalIpRecordDTO inspection : inspectionList) {
             sbMsg.setLength(0);
             foundException = false;
@@ -856,7 +856,7 @@ public class DeviceApprovalService {
         }
 
         List<SnTransHist> snTransHistList = deviceApprovalDAO.getSnTransHists(snUpperLevel,
-                snUniquePartSerial, useDeviceHistoryOnly, removeFailChainChildRecs);
+                 useDeviceHistoryOnly, removeFailChainChildRecs);
 
         for(SnTransHist snTransHist : snTransHistList) {
             sbMsg.setLength(0);

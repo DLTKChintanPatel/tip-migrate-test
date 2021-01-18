@@ -1,4 +1,4 @@
-// LINT_TAG 4E4728B93398C4399C4C8A6C107B5C791EDFB9BCBD599E8FF6FCAF7604EE3AFC
+// LINT_TAG 9B0838AE289B6837D38C3FAF5790298B2203CA0A4976BFBD8591927777790F0F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -200,9 +200,6 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private DateUtils dateUtils;
-
-    @Autowired
-    private DeviceApprovalService deviceApprovalService;
 
     @Autowired
     private ExportLicenseService exportLicenseSvc;
@@ -1373,11 +1370,12 @@ public class TraceableConfigurationListService {
         return duplicateLowerLevelRecordsCheckModelMap;
     }
 
-    public List<String> getCheckNonconform(ValidateLowerLevelRequestDTO requestDTO, LowerConfigurationDTO lowerRec) throws Exception {
-        SnUpperLevel snUpperLevel = convertLowerConfigToSnUpper(requestDTO, lowerRec);
-        List<String> resultList = deviceApprovalService.checkNonconforms(snUpperLevel, false, null);
-        return resultList;
-    }
+//    this function is not being used anymore. So commenting out
+//    public List<String> getCheckNonconform(ValidateLowerLevelRequestDTO requestDTO, LowerConfigurationDTO lowerRec) throws Exception {
+//        SnUpperLevel snUpperLevel = convertLowerConfigToSnUpper(requestDTO, lowerRec);
+//        List<String> resultList = deviceApprovalService.checkNonconforms(snUpperLevel, false, null);
+//        return resultList;
+//    }
 
     public SnUpperLevel convertLowerConfigToSnUpper(ValidateLowerLevelRequestDTO requestDTO, LowerConfigurationDTO lowerRec) {
         if(isNull(lowerRec)) {
