@@ -642,6 +642,7 @@ class CaApprovalsController extends CorrectiveActionController {
                             window.localStorage.setItem('moduleName', 'CA');
                             window.localStorage.setItem('userChanged', true);
 
+                            super.unlockCa( this.caRecord.casn );
                             window.open("../saml/login", '_blank');
                             $('#newuserDetectMessage').modal('show');
                         } else {

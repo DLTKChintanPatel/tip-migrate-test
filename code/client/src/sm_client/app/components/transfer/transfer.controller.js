@@ -504,22 +504,23 @@ class TransferController extends ComponentController {
                     this.ncApprovalsDataCount = data.approvalsResponseDTO;
                      this.getCurruntRevision( this.ncApprovalsDataCount );
                     //  this.changeSelection(this.ncApprovalsDataCount);
+
+                    for ( let i = 0; i < this.ncApprovalsDataCount.length; i++ ) {
+                        if (this.ncApprovalsDataCount[i].revision == localStorage.getItem('revision')) {
+                            approvedList.push( this.ncApprovalsDataCount[i].datetimeAppr );
+                        }
+                    }
+                    let count = 0;
+                    for ( let j = 0; j < approvedList.length; j++ ) {
+                        if ( approvedList[j] == null ) {
+                            count = count + 1;
+                        }
+                    }
+                    if ( count == 0 ) {
+                        this.processToNextNcStatus();
+                    }
                 }
             } );
-            for ( let i = 0; i < this.ncApprovalsDataCount.length; i++ ) {
-                if (this.ncApprovalsDataCount[i].revision == localStorage.getItem('revision')) {
-                    approvedList.push( this.ncApprovalsDataCount[i].datetimeAppr );
-                }
-            }
-            let count = 0;
-            for ( let j = 0; j < approvedList.length; j++ ) {
-                if ( approvedList[j] == null ) {
-                    count = count + 1;
-                }
-            }
-            if ( count == 0 ) {
-                this.processToNextNcStatus();
-            }
         }
     }   
 
@@ -708,12 +709,13 @@ class TransferController extends ComponentController {
     }
 
     caProcess (reassignTo, canAutoProcess) {
+        let approvedList = [];
         if (canAutoProcess) {
             let param = {
                 "casn":         localStorage.getItem('moduleSn'),
                 "businessUnit": localStorage.getItem('businessUnit'),
             };
-            this.caApprovalsDataCount = this.dataService.getCAApprovals( param )
+            this.dataService.getCAApprovals( param )
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
@@ -721,23 +723,22 @@ class TransferController extends ComponentController {
                     } else {
                         this.caApprovalsDataCount = data.approvalsResponseDTO;
                         this.getCurruntRevision( this.caApprovalsDataCount );
+                        for ( let i = 0; i < this.caApprovalsDataCount.length; i++ ) {
+                            if (this.caApprovalsDataCount[i].revision == localStorage.getItem('revision') ) {
+                                approvedList.push( this.caApprovalsDataCount[i].datetimeAppr );
+                            }
+                        }
+                        let count = 0;
+                        for ( let j = 0; j < approvedList.length; j++ ) {
+                            if ( approvedList[j] == null ) {
+                                count = count + 1;
+                            }
+                        }
+                        if ( count == 0 ) {
+                            this.processToWFL(reassignTo);
+                        }
                     }
-                } );
-            let approvedList = [];
-            for ( let i = 0; i < this.caApprovalsDataCount.length; i++ ) {
-                if (this.caApprovalsDataCount[i].revision == localStorage.getItem('revision') ) {
-                    approvedList.push( this.caApprovalsDataCount[i].datetimeAppr );
-                }
-            }
-            let count = 0;
-            for ( let j = 0; j < approvedList.length; j++ ) {
-                if ( approvedList[j] == null ) {
-                    count = count + 1;
-                }
-            }
-            if ( count == 0 ) {
-                this.processToWFL(reassignTo);
-            }
+                } ); 
         }
     }
 
@@ -745,7 +746,7 @@ class TransferController extends ComponentController {
         let params = {
             "nextState":                  'WFL',
             "currentState":               'WA',
-            "casn":                       localStorage.removeItem('moduleSn'),
+            "casn":                       localStorage.getItem('moduleSn'),
             "caType":                     localStorage.getItem('caType'),
             "enableApprovalByLocateCode": false,
             "locateCode":                 "",
