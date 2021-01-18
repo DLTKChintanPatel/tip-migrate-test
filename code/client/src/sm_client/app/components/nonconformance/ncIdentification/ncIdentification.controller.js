@@ -2407,7 +2407,9 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUpUIElementById.ncRecNum.isAddButtonEnable = this.ncType.allowMultipleReceivers == "T" ? true : false;
         if (this.lookUpUIElementById.ncRecNum.isAddButtonEnable) {
             this.lookUpUIElementById.ncRecNum.isAssociatedAddDeleteEnable = true;
-            if (!this.ncRecord || (this.ncRecord && (this.ncTypeCcaToCls == "T" || this.ncRecord.ncStatus == "CLS" || this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))) {
+            if (!this.ncRecord || (this.ncRecord && (
+                (this.ncType.moveCcaToCls == "T" && this.ncRecord.ncStatus == "WCA") ||
+                this.ncRecord.ncStatus == "CLS" || this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))) {
                 this.lookUpUIElementById.ncRecNum.isAssociatedAddDeleteEnable = false;
             }
         }
