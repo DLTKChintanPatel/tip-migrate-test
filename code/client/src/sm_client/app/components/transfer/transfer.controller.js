@@ -725,7 +725,7 @@ class TransferController extends ComponentController {
                 } );
             let approvedList = [];
             for ( let i = 0; i < this.caApprovalsDataCount.length; i++ ) {
-                if (this.caApprovalsDataCount[i].revision == this.curruntRevision ) {
+                if (this.caApprovalsDataCount[i].revision == localStorage.getItem('revision') ) {
                     approvedList.push( this.caApprovalsDataCount[i].datetimeAppr );
                 }
             }
@@ -741,8 +741,7 @@ class TransferController extends ComponentController {
         }
     }
 
-    processToWFL (canAutoProcess) {
-        if(canAutoProcess) {
+    processToWFL (reassignTo) {
         let params = {
             "nextState":                  'WFL',
             "currentState":               'WA',
@@ -754,7 +753,7 @@ class TransferController extends ComponentController {
             "loginId":                    localStorage.getItem('loginId'),
             "isCreateApprovalGroup":      false,
             "isInternalUser":             true,
-            "reassignTo":                 null,
+            "reassignTo":                 reassignTo,
         };
         this.dataService.processCa( params ).then( data => {
             data = data.data;
@@ -775,7 +774,6 @@ class TransferController extends ComponentController {
             }            
            
         } );
-      }
     }
    
     chUpdateAppr() {
