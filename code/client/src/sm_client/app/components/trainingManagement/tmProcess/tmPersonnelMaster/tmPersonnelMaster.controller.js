@@ -9,7 +9,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class TmPersonnelMasterController extends ComponentController {
     constructor ( name, dataService, tmpersonnelmasterdomain, tmpersonnelmasterservice, $state, $stateParams, $q, $scope, $compile, $timeout, $location, messageDialogBoxService ) {
-        super( name, dataService, $state, $q, $scope, $compile );
+        super( name, dataService, $state, $q, $scope, tmpersonnelmasterdomain );
         this.domain = tmpersonnelmasterdomain;
         if (!this.domain.startMs) {
             this.domain.startMs = dataService.getStartMs();
