@@ -1,4 +1,4 @@
-// LINT_TAG 4C7337B19DA59CBF592595F21F8FC0A07B45824B65366451BA5B409E9464B20
+// LINT_TAG 62EF647952C6CC6B2C619EFFFD7E02CB0DCBCD0FC0F43B01EAC6C1A1934478F2
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -68,7 +68,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
 
     handleQuery(params) {
         if (params) {
-            params.skippable = "F";
+            //params.skippable = "F";
             if (this.domain && this.domain.queryCheckBoxData) {
                 params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
                 params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
