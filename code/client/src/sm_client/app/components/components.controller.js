@@ -1,4 +1,4 @@
-// LINT_TAG 86233B3BA619B16C8EEB771CB55BAFA6AE9538DB00DCAB7BA144539D33286CD2
+// LINT_TAG 9EBAA5A46E93F3B6CAE5E65DAF5CDEF56F83AE127C4822FC8CFA1A62FBEA0E86
 /**
  * Base controller class
  */
@@ -447,6 +447,9 @@ class ComponentController {
         if (dologout) {
             this.dataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit(), true);
             this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
+            if (this && this.userData && this.userData.samlUser) {
+                this.samlUserLogout();
+            }
         }
         this.springlogout();
     }

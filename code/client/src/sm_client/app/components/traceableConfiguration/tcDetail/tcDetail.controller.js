@@ -2044,6 +2044,7 @@ class TcDetailController extends TraceableConfigurationController {
                                                     selectedUpperLevel.deviceApproved = "T";
                                                     this.domain.tcSelectedRow.deviceApproved = "T";
                                                     this.showWarningMessage("THE_TRACEABLE_CONFIGURATION_IS_APPROVED");
+                                                    this.snUpperLevel = angular.merge(this.snUpperLevel, response.snUpperLevel);
                                                     // this.clickSave(this.domain.tcSelectedRow);
                                                 }
                                             });
