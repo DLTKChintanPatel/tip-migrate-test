@@ -5641,7 +5641,7 @@ public class ReceivingInspectionService {
             riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
         }
 
-        if (MRP_TYPE.DELTEK.getValue().equals(req.getRiRecord().getHostMrpType())) {
+        if (MRP_TYPE.DELTEK.getValue().equals(req.getRiRecord().getHostMrpType()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
             saveGHostTransDeltek(req.getRiRecord(), req.getTransactList(), existRecord);
         } else {
             saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord);
@@ -5972,7 +5972,7 @@ public class ReceivingInspectionService {
             riRecord.setWhoModified(userInfo.getLoginId());
             receivingDAO.saveRiRecord(session, riRecord);
             GBusinessUnit bu = businessUnitDao.getGBusinessUnit(riRecord.getBusinessUnit());
-            if (MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType())) {
+            if (MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
                 saveGHostTransDeltek(riRecord, riTransactList, origRiRecord);
             } else {
                 saveGHostTrans(riRecord, riTransactList, new ArrayList<>(), origRiRecord);
@@ -6690,17 +6690,17 @@ public class ReceivingInspectionService {
                 gHostTrans.setReasonCdReject(warehouse.getReasonCdReject() == null ? null: warehouse.getReasonCdReject().toUpperCase());
                 gHostTrans.setReasonCdScrap(warehouse.getReasonCdScrap() == null ? null: warehouse.getReasonCdScrap().toUpperCase());
                 gHostTrans.setReceiptLine(riRecord.getReceiptLine());
-
-//                if(!"T".equals(bu.getUseCauseCodePaymentDisp()) || transactList.isEmpty()) {
-                    logger.log( Level.DEBUG, "save gHostTrans data" );
-                    gHostTrans.setPaymentDisp(bu.getCostpointDisposition());
-                    gHostTrans.setPaymentDispDit(bu.getCostpointDitPaymentDisp());
-                    gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
-//                } else {
-//                    saveGHostTransPerNcline(gHostTrans, riRecord); // will create only one GHostTrans record for this time
-//                }
             }
         }
+
+//      if(!"T".equals(bu.getUseCauseCodePaymentDisp()) || transactList.isEmpty()) {
+            logger.log( Level.DEBUG, "save gHostTrans data" );
+            gHostTrans.setPaymentDisp(bu.getCostpointDisposition());
+            gHostTrans.setPaymentDispDit(bu.getCostpointDitPaymentDisp());
+            gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
+//      } else {
+//          saveGHostTransPerNcline(gHostTrans, riRecord); // will create only one GHostTrans record for this time
+//      }
 
         GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
         boolean isDeltekInterface = MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType());
@@ -6822,7 +6822,7 @@ public class ReceivingInspectionService {
         List<Long> riTransToUpdate = new ArrayList<>();
         //Non-serialized
         if(transactList == null || transactList.isEmpty()) {
-            if("F".equals(bu.getSendOnlyCompletedReceiver()) && !MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
+            if("F".equals(bu.getSendOnlyCompletedReceiver())) {
                 //send the difference only
                 if(!isNull(oldRecord.getQtyAccepted())) {
                     riRecordQtyAccepted = riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted());
@@ -6943,7 +6943,7 @@ public class ReceivingInspectionService {
             }
         } else {
             //Handle LOT, SERIAL, etc... 
-            boolean shouldCorrectPreviousTransaction = !("T".equals(bu.getSendOnlyCompletedReceiver()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType()));
+            boolean shouldCorrectPreviousTransaction = !("T".equals(bu.getSendOnlyCompletedReceiver()));
             Map< String, Map<String, BigDecimal> > hostOrderNumberToQtyMap = mergeRiTransactQuantityByHostOrderNumber(transactList, olRiTransactList, riTransToUpdate, shouldCorrectPreviousTransaction);
             for(String hostOrderNumber: hostOrderNumberToQtyMap.keySet()) {
                 Map<String, BigDecimal> dispositionToQtyMap = hostOrderNumberToQtyMap.get(hostOrderNumber);
@@ -6973,7 +6973,7 @@ public class ReceivingInspectionService {
         }
 
         //If we are not inserting record in G_HOST_TRANS then do not need to insert in G_HOST_TRANS_DISP (SendOnlyCompletedReceiver is only applicable for oracle)
-        if (MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType()) && !"C".equals(riRecord.getInspStatus()) && ("T".equals(bu.getSendOnlyCompletedReceiver()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType()))) {
+        if (MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType()) && !"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
             return;
         }
 
@@ -7270,7 +7270,7 @@ public class ReceivingInspectionService {
             logger.log( Level.DEBUG, "save gHostTrans data" );
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
         */} else {
-            if(!"C".equals(riRecord.getInspStatus()) && ("T".equals(bu.getSendOnlyCompletedReceiver()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType()))) {
+            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
                 return;
             } else {
                 logger.log(Level.DEBUG, "save gHostTrans data");
