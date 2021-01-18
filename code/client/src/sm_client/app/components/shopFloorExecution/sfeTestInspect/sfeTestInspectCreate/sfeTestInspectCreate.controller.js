@@ -1,4 +1,4 @@
-// LINT_TAG B6C0AE1B54DFBCCC6490F45BAD26632F52309ECED325E6A5FC2C79AAE9A248DB
+// LINT_TAG C758D6F3B6BE8607886339539677322096D268D42CB06BB88DA3F2D7FA05C293
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -974,6 +974,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 this.warningMessage = validRtn.data.message + "\rDo you wish to continue?";
                 this.modalYesEvent = this.pre2DoTestInspectComplete;
                 angular.element('#warningMessYesNo').modal('show');
+            } else if (validRtn.data.failedField) {
+                this.handleComponentDetailsValidation(validRtn);
             } else if (!validRtn.data.validated) {
                 this.warningMessage = validRtn.data.message.includes("YES_NO") ? this.vari[0][validRtn.data.message] : validRtn.data.message;
                 if (this.warningMessage.includes("?")) {
@@ -990,6 +992,41 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             }
         });
     }
+
+    handleComponentDetailsValidation(validRtn) {
+        this.warningMessage = this.getVariMessage(validRtn.data.message);
+        let failedField = validRtn.data.failedField;
+        this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage(failedField));
+        if (validRtn.data.validationTypeOfFailure == "L") {
+            this.messageDialogBoxService
+                .show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(clickedButton => {
+                    if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        if (failedField == "PART_NUMBER") {
+                            this.skipPartValidation = true;
+                        } else if (failedField == "SUPPLIER_SITE_COMBINATION") {
+                            this.skipSupplierValidation = true;
+                        }
+                        this.preDoTestInspectComplete();
+                    } else {
+                        this.focusFailedField(failedField);
+                    }
+                });
+        } else {
+            this.messageDialogBoxService
+                .show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => this.focusFailedField(failedField));
+        }
+    }
+
+    focusFailedField(failedField) {
+        if (failedField == "PART_NUMBER") {
+            $("#partNumber").trigger("focus");
+        } else if (failedField == "SUPPLIER_SITE_COMBINATION") {
+            $("#supplier").trigger("focus");
+        }
+    }
+
     pre2DoTestInspectComplete() {
         if ((this.validRtn.data.createNc || this.getDefectsForceNC()) && !this.ncCreationDone) {
             if (this.validRtn.data.message && !this.validRtn.data.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
