@@ -217,7 +217,7 @@ class RiMaintenanceController extends ComponentController {
             };
             this.riMaintenanceService.saveRITransactList(params).then(data => {
                 if (data.message) {
-                    return this.handleTransactListValidation(data.message).then(res => {
+                    return this.handleTransactListValidation(data.message, serialOnly).then(res => {
                         res.yes = true;
                         resolve(res);
                     }).catch(err => reject(err));
