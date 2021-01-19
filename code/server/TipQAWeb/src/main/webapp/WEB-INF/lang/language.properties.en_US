@@ -5850,7 +5850,7 @@ PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUI
 PART_RELATION_TAB=Part Relation Tab
 PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST=Part Requires A Configuration and None exist
 PART_REVISION = Part Revision
-ART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION=Part Revision does not match current Revision.
+PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION=Part Revision does not match current Revision.
 PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE=Part Revision does not match current Revision. Do you wish to continue?
 PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE_RI_COMPLETE=Part Revision does not match current Revision. Do you wish to continue to Close Receiver Inspection?
 PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_RI_COMPLETE=Part Revision does not match current Revision. Receiver Inspection can not be closed.
