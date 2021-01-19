@@ -35,8 +35,8 @@ public class TipSqlServerDialect extends SQLServer2012Dialect {
         registerColumnType(Types.BOOLEAN, "numeric($p,$s)");
         registerColumnType(Types.REAL, "numeric($p,$s)");
         registerColumnType(Types.CHAR, "nvarchar($l)");
-        registerColumnType(Types.LONGNVARCHAR, "nvarchar($l)");
-        registerColumnType(Types.LONGVARCHAR, "nvarchar($l)");
+        registerColumnType(Types.LONGNVARCHAR, "ntext");
+        registerColumnType(Types.LONGVARCHAR, "ntext");
         registerColumnType(Types.NCHAR, "nvarchar($l)");
         registerColumnType(Types.NVARCHAR, "nvarchar(MAX)");
         registerColumnType(Types.NVARCHAR, NVARCHAR_MAX_LENGTH, "nvarchar($l)");
