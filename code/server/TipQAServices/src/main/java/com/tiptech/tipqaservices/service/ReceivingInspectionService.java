@@ -2531,6 +2531,12 @@ public class ReceivingInspectionService {
                         }
                     }
                 }
+
+                String criteriaValidationMessage = validateIfCriteriaExistsForReceiver(session, riRecord, riSetup, req.getFaiIncomplete(), buList);
+                if(!isNullorEmpty(criteriaValidationMessage)) {
+                    response.setMessage(criteriaValidationMessage);
+                    return response;
+                }
             }
 
             if(!isNull(itemMaster)) {
@@ -2787,6 +2793,37 @@ public class ReceivingInspectionService {
 
         return response;
     }
+
+    private String validateIfCriteriaExistsForReceiver(Session session,
+                                                       RiRecord riRecord,
+                                                       RiSetup riSetup,
+                                                       String faiIncomplete,
+                                                       List<String> buList
+                                                       ) throws Exception {
+        String message = "";
+        List<InspectionPlanDTO> res = getCriteriaList(session, buList, riSetup, riRecord, "T".equals(faiIncomplete));
+        if((res == null || res.isEmpty()) && !"T".equals(riSetup.getUseDefIfnoCrit())){
+            StringBuilder sb = new StringBuilder(184);
+            if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt1())) {
+                sb.append(riSetup.getNoCritCmnt1());
+            }
+            if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt2())) {
+                if(sb.length() > 0) {
+                    sb.append("\n");
+                }
+                sb.append(riSetup.getNoCritCmnt2());
+            }
+            if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt3())) {
+                if(sb.length() > 0) {
+                    sb.append("\n");
+                }
+                sb.append(riSetup.getNoCritCmnt3());
+            }
+            message = sb.toString();
+        }
+        return message;
+    }
+
 
     private Date calculateShelfLifeExpirationDate(Date dateRec, GItemMaster itemMaster) {
         Date shelfLifeExpirationDate = null;
