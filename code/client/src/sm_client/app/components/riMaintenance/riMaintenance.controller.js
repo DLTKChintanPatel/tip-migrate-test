@@ -217,7 +217,7 @@ class RiMaintenanceController extends ComponentController {
             };
             this.riMaintenanceService.saveRITransactList(params).then(data => {
                 if (data.message) {
-                    return this.handleTransactListValidation(data.message).then(res => {
+                    return this.handleTransactListValidation(data.message, serialOnly).then(res => {
                         res.yes = true;
                         resolve(res);
                     }).catch(err => reject(err));
@@ -288,7 +288,7 @@ class RiMaintenanceController extends ComponentController {
                     });
                 } else {
                     // If there are Warnings, user must accept them to continue
-                    if (this.domain.savedDataConfirmMsgs != []) {
+                    if (serialOnly && this.domain.savedDataConfirmMsgs != []) {
                         this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
                     } else {
                         resolve();
