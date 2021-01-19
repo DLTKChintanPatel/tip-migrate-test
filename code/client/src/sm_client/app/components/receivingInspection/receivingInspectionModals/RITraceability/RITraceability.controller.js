@@ -40,8 +40,7 @@ class RITraceabilityController extends ReceivingInspectionController {
                         "tempKey":         this.RiTraceCount++,
                         "isNew":           true,
                         "qtySn":           shipment.lotQty,
-                        "hostOrderNumber": ((this.domain.modifiedRiIdentRec.riRecord &&
-                            this.domain.modifiedRiIdentRec.riRecord.traceFromHost) ? shipment.hostOrderNumber : null)
+                        "hostOrderNumber": shipment.hostOrderNumber
                     };
                     this.riTraceGridData.push(newTrace);
                     if (newTrace.tempKey == 0) {
@@ -364,7 +363,8 @@ class RITraceabilityController extends ReceivingInspectionController {
         gridConfig.onEditingStart = (row) => {
             this.currentSelectedTrace = row.data;
             this.changeSelectedRow();
-            if ((row.data.action && row.data.action != 'O') || (row.data.hostOrderNumber && row.column && row.column.dataField == 'qtySn')) {
+            if ((row.data.action && row.data.action != 'O') || (
+                this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.traceFromHost && row.column && row.column.dataField == 'qtySn')) {
                 row.cancel = true;
             }
         };
