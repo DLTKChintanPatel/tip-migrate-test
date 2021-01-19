@@ -1,4 +1,4 @@
-// LINT_TAG C64CC5004F7B348EA3B957B45A1FDD9E2D3F9D63FD62923643ADC8BD9B72311C
+// LINT_TAG 564165F325C42C6BD55D87157E7C45B483AC2EC903A14B51D806199882A66836
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -2439,7 +2439,7 @@ public class CriteriaDAO extends BaseDAO{
         return response.get(0);
     }
 
-    public List<IpProcessToCrit> getIpProcessToCritList(String processCode, String critCode, String warehouse, List<String> businessUnits){
+    public List<IpProcessToCrit> getIpProcessToCritList(String processCode, String critCode, String warehouse, List<String> businessUnits, Long ipProcessToCritPk, boolean exists){
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<IpProcessToCrit> criteria = builder.createQuery(IpProcessToCrit.class);
@@ -2448,16 +2448,24 @@ public class CriteriaDAO extends BaseDAO{
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
         predicates.add(builder.equal(root.get("processCode"), processCode));
         predicates.add(builder.equal(root.get("critCode"), critCode));
+        if(ipProcessToCritPk != null && ipProcessToCritPk != 0 && exists) {
+            predicates.add(builder.equal(root.get("ipProcessToCritPk"), ipProcessToCritPk));
+        } else if(ipProcessToCritPk != null && ipProcessToCritPk != 0 && !exists){
+            predicates.add(builder.notEqual(root.get("ipProcessToCritPk"), ipProcessToCritPk));
+        }
 
-        if(!isNullorEmpty(warehouse)){
-//            Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
-//            Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
-//            Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
-//
-//            predicates.add(warehousePredicate);
-            predicates.add(builder.equal(root.get("warehouse"), warehouse));
-        } else {
-            predicates.add(builder.isNull(root.get("warehouse")));
+        if(!exists || ipProcessToCritPk == null || ipProcessToCritPk == 0) {
+            //check warehouse if no pk
+            if (!isNullorEmpty(warehouse)) {
+                //            Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
+                //            Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
+                //            Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
+                //
+                //            predicates.add(warehousePredicate);
+                predicates.add(builder.equal(root.get("warehouse"), warehouse));
+            } else {
+                predicates.add(builder.isNull(root.get("warehouse")));
+            }
         }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
