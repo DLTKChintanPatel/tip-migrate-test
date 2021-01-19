@@ -1,4 +1,4 @@
-// LINT_TAG D14DB23BD32F8F11C00213FCB0A34A5AE0EAAB0B238C107A54EA2A77184FED9D
+// LINT_TAG 4E026EB490CF5B28564BDA819CE7E481CF16E37F48221AAA8D035E4B4FDD3F70
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -108,6 +108,8 @@ import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestD
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GLotTransactMaterialGridDataDTO;
+import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
@@ -215,6 +217,8 @@ import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.RecordAssetNumberValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
+import com.tiptech.tipqaservices.dto.RoutingOpRequestDTO;
+import com.tiptech.tipqaservices.dto.RoutingOpResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEClockAPIResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
@@ -495,6 +499,9 @@ public class ShopFloorService {
 
     @Autowired
     private TestInspectListDAO testInspectListDAO;
+
+    @Autowired
+    private OperationCodeService operationCodeService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -1092,7 +1099,7 @@ public class ShopFloorService {
                 specificInstructionResponse.setPlanApprovalStatus(specificInstructionToSave.getPlanApprovalStatus());
                 specificInstructionResponse.setPlanningApprovalType(specificInstructionToSave.getPlanningApprovalType());
                 specificInstructionResponse.setRecordChanged(specificInstructionToSave.getRecordChanged());
-                GOperation op = operationDAO.getOperation(specificInstructionResponse.getOperationCode(), businessUnits);
+                GOperation op = operationCodeService.getPlanSpecificOperation(specificInstructionResponse.getOperationCode(), specificInstructionResponse.getPlanNumber(), specificInstructionResponse.getPlanRevision(), businessUnits);
                 if(op != null){
                     specificInstructionResponse.setGoperationPk(op.getGOperationPk());
                 }
@@ -5693,6 +5700,23 @@ public class ShopFloorService {
             }
         }
         return null;
+    }
+
+    public GetSpecInstOperationInfoResponseDTO getSpecInstOperationInfo(GetSpecInstOperationInfoRequestDTO req) {
+        GetSpecInstOperationInfoResponseDTO response = new GetSpecInstOperationInfoResponseDTO();
+        RoutingOpRequestDTO routingOpReq = new RoutingOpRequestDTO();
+        BeanUtils.copyProperties(req, routingOpReq);
+        RoutingOpResponseDTO routingOpRes = routingCodeService.getRoutingOpCodes(routingOpReq);
+        response.setRoutingOpList(routingOpRes.getOperationList());
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(req.getBusinessUnit());
+        GOperation specInstOperation = null;
+        if(req.getOperationCode() != null) {
+            specInstOperation = operationCodeService.getPlanSpecificOperation(req.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+        }
+        response.setSpecInstOperation(specInstOperation);
+
+        return response;
     }
 }
 

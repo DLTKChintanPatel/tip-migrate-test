@@ -1,4 +1,4 @@
-// LINT_TAG EE5CE3F9D57927FD3DB8E6E2F3417C77DE6694ADB8E1CA4E1CC905C19599DA67
+// LINT_TAG 94EAE91AD159A0E1D656F8EB1D365616590BB042AD1A2651C65F73312D65427A
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -819,6 +819,18 @@ public class OperationCodeService {
             }
         }
         return associatedRecords;
+    }
+
+    public GOperation getPlanSpecificOperation(String operationCode, Long planNumber, Long planRevision, List<String> businessUnitList) {
+        GOperation operationRecord = null;
+        if(operationCode != null && businessUnitList != null) {
+            operationRecord = operationDAO.getOperation(operationCode, planNumber, planRevision, businessUnitList);
+            //If no plan specific instance is found, try to find operation instance with no plan details
+            if(operationRecord == null) {
+                operationRecord = operationDAO.getOperation(operationCode, 0L, 0L, businessUnitList);
+            }
+        }
+        return operationRecord;
     }
 
 }

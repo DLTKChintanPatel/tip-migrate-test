@@ -1,4 +1,4 @@
-// LINT_TAG B378445DC199A8B210C6ECEBD9D9784DA8FD4B0E8AAE52070E00F752B1D09EEA
+// LINT_TAG 690D7CA01A94E2E4254CEA3A6CC4241CDE7A5FEDE8E227791ED5F04484114012
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -640,7 +640,11 @@ public class ShopFloorDAO extends BaseDAO {
                     break;
                 }
             }
-            GOperation op = operationDAO.getOperation(item.getOperationCode(), businessUnits);
+            GOperation op = operationDAO.getOperation(item.getOperationCode(),  item.getPlanNumber(), item.getPlanRevision(), businessUnits);
+            //If no plan specific instance is found, try to find operation instance with no plan details
+            if(op == null) {
+                op = operationDAO.getOperation(item.getOperationCode(), 0L,0L, businessUnits);
+            }
             if(op != null) {
                 item.setGoperationPk(op.getGOperationPk());
             }
