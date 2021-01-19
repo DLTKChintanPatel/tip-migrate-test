@@ -288,7 +288,7 @@ class RiMaintenanceController extends ComponentController {
                     });
                 } else {
                     // If there are Warnings, user must accept them to continue
-                    if (serialOnly && this.domain.savedDataConfirmMsgs != []) {
+                    if (this.domain.savedDataConfirmMsgs != []) {
                         this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
                     } else {
                         resolve();
