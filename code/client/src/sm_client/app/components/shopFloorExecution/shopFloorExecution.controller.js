@@ -1,4 +1,4 @@
-// LINT_TAG B5EB3CCC9C572DD639E124B29E2DF15ED3DF691AB67486B4F2B06C420140514F
+// LINT_TAG 3D581D52EBE6B70E3FDB9E6FE9304986B5D028075DB6D85403C98787A1DA2951
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10822,6 +10822,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     actuallyCalculateTransaction(lowerRecord, forIssuedQuantity, applyRowChanges) {
+        if (forIssuedQuantity) {
+            lowerRecord.issuedQuantity = this.oldIssuedQuantity;
+        }
         let issuedQuantity = lowerRecord.issuedQuantity ? lowerRecord.issuedQuantity : 0;
 
         let findBlankRowMatchingLowerLevel = () => this.tcLowerLevelList.find(x => x.stepOrder == lowerRecord.stepOrder
@@ -10944,24 +10947,6 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.container = "";
                 // deleteBlankRowIfExists();
                 this.unconfirmLowerLevel(newRecord);
-                this.tcLowerLevelList.push(newRecord);
-            } else if (this.getTotalIssuedQuantityForLl(lowerRecord) >= lowerRecord.llQuantity) {
-                let newRecord = angular.copy(lowerRecord);
-                newRecord.isModified = false;
-                newRecord.isInserted = true;
-                newRecord.snLowerLevelPk = 0;
-                // newRecord.llSerialNumber = null;
-                // newRecord.issuedQuantity = null;
-                // newRecord.inventoryItemNumber = "";
-                // newRecord.shelfLifeExpiration = null;
-                // newRecord.shelfLifeWipExpiration = null;
-                // newRecord.lotCode = "";
-                // newRecord.dateCode = "";
-                // newRecord.heatCode = "";
-                // newRecord.traceCode = "";
-                // newRecord.container = "";
-                newRecord.issuedQuantity = this.transactMaterialPartQuantity;
-                this.updateLowerRecordTransactionRelatedField(newRecord, false);
                 this.tcLowerLevelList.push(newRecord);
             } else {
                 this.updateLowerRecordTransactionRelatedField(lowerRecord, true);
