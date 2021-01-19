@@ -44,6 +44,9 @@ class NcIdentificationController extends NonconformanceController {
         //if redirected from an nc-link
         let url = new URL(window.location.href);
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : $stateParams.stateToReturn;
+        if (this.stateParams.parentncsn != null) {
+            this.domain.parentncsn = this.stateParams.parentncsn;
+        }
         if (url && url.searchParams && url.searchParams.get("ncsn"))  {
             let ncsn = url.searchParams.get("ncsn");
             if (ncsn && !this.domain.ignoreUrl) {

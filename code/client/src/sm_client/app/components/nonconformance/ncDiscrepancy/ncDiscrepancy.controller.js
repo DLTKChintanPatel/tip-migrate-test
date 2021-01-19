@@ -4890,7 +4890,7 @@ class ncDiscrepancyController extends NonconformanceController {
         let ncsn = this.getSnFromNumber(row.ncnumber);
         if (ncsn && ncsn != this.ncRecord.ncsn) {
             angular.element('#NcTraceableHistory').modal('hide');
-            this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name });
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name, "parentncsn": this.ncRecord.ncsn });
         }
     }
 

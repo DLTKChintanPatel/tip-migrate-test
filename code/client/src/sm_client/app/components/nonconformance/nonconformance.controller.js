@@ -2079,7 +2079,7 @@ class NonconformanceController extends ComponentController {
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
             this.domain.previousState = null;
-        } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
+        } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
             let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
             let stateToGo = this.domain.stateToReturn;
             this.$state.go(stateToGo, params);
@@ -2104,8 +2104,38 @@ class NonconformanceController extends ComponentController {
                 let params = { 'chsn': this.domain.getNcData().ncRecord.modLinkSn };
                 let stateToGo = 'app.complainthandling.chidentification';
                 this.$state.go(stateToGo, params);
+            } else if (this.domain.parentncsn != null){
+                this.navigateToParentNc(this.domain.parentncsn);
             }
         }
+    }
+
+    navigateToParentNc(ncsn) {
+        let request = {
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "ncsn":           ncsn,
+            "isNcViewOnly":   false,
+            "securityGroups": this.userData.securityGroups,
+        };
+        this.nonconformanceservice.getNcRecord(request)
+            .then(data => {
+                if (!data.message || data.messageType === 'INFO') {
+                    this.domain.setNcData(data);
+                    this.domain.setNcType(this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType());
+                    this.domain.ncTypeObject = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
+                    this.setHeaderInfo( this.domain.getNcData().ncRecord, this );
+                    this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
+                    let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
+                    //let stateToGo = 'app.nonconformance.ncidentification';
+                    // let stateToGo = 'app.nonconformance.ncdisposition';
+                    let stateToGo = this.domain.stateToReturn;
+                    this.$state.go(stateToGo, params, { "reload": stateToGo });
+                    this.domain.stateToReturn = null;
+                    this.domain.previousState = null;
+                    this.domain.siState = null;
+                }
+            });
     }
 
     firstNcSubscription() {
