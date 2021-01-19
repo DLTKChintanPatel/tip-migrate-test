@@ -1,4 +1,4 @@
-// LINT_TAG 95E3F82DF0887C6A43DA48E8BFBE804D3D26F1D56F45AB913D7F15F004B3BDD9
+// LINT_TAG 66C53031C8C739D8FE39DA76BC96006A1F51074B10A492620907078DB9102067
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -108,11 +108,9 @@ class ncDiscrepancyController extends NonconformanceController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -768,7 +766,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isRequired":     false,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "splitToNcnumber",
-                "helpdoc_key": "SPLIT_FROM_NC_NUMBER"
+                "helpdoc_key":    "SPLIT_FROM_NC_NUMBER"
             },
         ];
     }

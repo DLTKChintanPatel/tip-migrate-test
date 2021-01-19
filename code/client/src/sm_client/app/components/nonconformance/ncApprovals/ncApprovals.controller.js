@@ -1,4 +1,4 @@
-// LINT_TAG 5A2C94C86B65DB4147C218DC366E13CFC4F21A836FBD0D0ACF8246BD85689DB3
+// LINT_TAG 57E81FDA7BE9EE74C843510AE831D1CEE5F1680E67FCFD1D715CDFF0AD254A00
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -52,11 +52,9 @@ class NcApprovalsController extends NonconformanceController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") 
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -797,8 +795,8 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('userChanged', true);
                                 window.localStorage.setItem('moduleName', 'NC');
                                 window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
-                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);                          
-                                
+                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
+
                                 window.open("../saml/login", '_blank');
                                 $('#newuserDetectMessage').modal('show');
                             } else {
@@ -1008,7 +1006,7 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('userChanged', true);
                                 window.localStorage.setItem('moduleName', 'NC');
                                 window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
-                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);                         
+                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
                                 window.open("../saml/login", '_blank');
                                 $('#newuserDetectMessage').modal('show');
                             } else {
