@@ -1,5 +1,5 @@
 
-// LINT_TAG AFFD50F2C3FE5CE6DF6EDC039C60AF534D9B34659839E94FE475D20C66A84B58
+// LINT_TAG 8343D8D232B3EEB22FA0055776D90DDCB659CAD0DA1C6D0094F103F723C60192
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9578,6 +9578,10 @@ class DataService {
 
     reverseOperationStatusFromStarted(params) {
         return this.doPut('sf/reverseWorkOrderOperation', params);
+    }
+
+    getSpecInstOperationInfo(params) {
+        return this.doPut('getSpecInstOperationInfo', params);
     }
 
     static factory($q, $http, restService) {
