@@ -1,4 +1,4 @@
-// LINT_TAG B7F1BC27D6B7856DA6CD42E794E50ADD3AA229BC526A2182F951E879F385188
+// LINT_TAG 9E6C6DA81DAD7CFFF2C1929E30F4D9E58B058A2A63E90498B0CDD6F96039F8C9
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -208,7 +208,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    e.row.data.isModified = true;
+                                    options.row.data.isModified = true;
                                     self.dataChanged();
                                 }
                             });
@@ -243,7 +243,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    e.row.data.isModified = true;
+                                    options.row.data.isModified = true;
                                     self.dataChanged();
                                 }
                             });
@@ -274,8 +274,8 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                                 "value":          options.data.emailTo,
                                 "maxLength":      8,
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    e.row.data.isModified = true;
+                                    options.setValue(e.value);
+                                    options.row.data.isModified = true;
                                     self.dataChanged();
                                 }
                             });
