@@ -70,6 +70,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
 
     activate(self) {
         super.activate();
+        this.ApprUserName = this.userData.loginId;
         if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
             this.planItem  = "PLAN HEADER";
             this.planNumber  = this.domain.currentSelectedRecord.planNumber;
