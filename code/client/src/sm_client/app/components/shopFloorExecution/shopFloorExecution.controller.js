@@ -1,4 +1,4 @@
-// LINT_TAG CEFA1763967050A0C3B8680C05999CDDC85F449BDE4BA6297F741D918944AC8B
+// LINT_TAG B5EB3CCC9C572DD639E124B29E2DF15ED3DF691AB67486B4F2B06C420140514F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13360,7 +13360,8 @@ class ShopFloorExecutionController extends ComponentController {
                                             "businessUnit":         this.userData.businessUnit,
                                             'planNumber':           record.planNumber ? record.planNumber : null,
                                             'planRevision':         record.planRevision ? record.planRevision : null,
-                                            'isFromSFEInstruction': true
+                                            'isFromSFEInstruction': true,
+                                            "opcodeRevision":       record.opcodeRevision
                                         };
                                         requestDtoList.push(params);
                                     } else {
