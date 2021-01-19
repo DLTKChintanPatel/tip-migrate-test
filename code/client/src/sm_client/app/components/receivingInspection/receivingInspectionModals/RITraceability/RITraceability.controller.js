@@ -415,7 +415,6 @@ class RITraceabilityController extends ReceivingInspectionController {
             && (this.riTraceGridData[idx] && !this.riTraceGridData[idx].hostOrderNumber)
             && !this.riTraceGridData[idx].beginningSn) {
             this.riTraceGridData.splice(idx, 1);
-            this.traceabilityUpdated = true;
             dataGrid.refresh();
         }
     }
