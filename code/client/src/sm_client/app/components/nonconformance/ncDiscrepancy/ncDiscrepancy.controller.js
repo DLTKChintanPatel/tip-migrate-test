@@ -1,6 +1,7 @@
-// LINT_TAG B60896C71230D02ED733CF17799C58D034146FBB6FD2BCA9C94CB166D93E6DF
+// LINT_TAG 95E3F82DF0887C6A43DA48E8BFBE804D3D26F1D56F45AB913D7F15F004B3BDD9
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import NonconformanceController from '../nonconformance.controller';
 import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -86,6 +87,8 @@ class ncDiscrepancyController extends NonconformanceController {
             this.domain.selectedListRow.isNcViewOnly = false;
         } else if ( this.$state.previousState.name == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" || this.$state.previousState.name == "app.ipinspect.ipinspectresult") {
             this.domain.setNcData( this.$stateParams.ncData );
+            let ncType = lodash.get(this.$stateParams, 'ncData.ncTypeObject', this.domain.getNcType());
+            this.domain.setNcType(ncType);
             this.domain.setSelectedListRow( this.domain.getNcData().ncRecord );
             if (this.domain.selectedListRow) {
                 this.domain.selectedListRow.isNcViewOnly = false;

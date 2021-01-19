@@ -1,4 +1,4 @@
-// LINT_TAG E009A24DDC7423DC38903CE1EBC87E823B6814C5C5A5E827008C594F53023F0E
+// LINT_TAG 5A2C94C86B65DB4147C218DC366E13CFC4F21A836FBD0D0ACF8246BD85689DB3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -592,6 +592,9 @@ class NcApprovalsController extends NonconformanceController {
         } else if ( this.ncRecord.ncStatus == 'WCA' ) {
             super.navigateToPage( 'nccausecorrectiveaction' );
             // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        }
+        if (this.domain.isShopFloorNc) {
+            this.scope.$emit('UPDATE_STEP_NC_STATUS');
         }
     }
 
