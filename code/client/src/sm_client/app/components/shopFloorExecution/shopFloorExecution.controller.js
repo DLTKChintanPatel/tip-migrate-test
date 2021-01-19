@@ -1,4 +1,4 @@
-// LINT_TAG CEFA1763967050A0C3B8680C05999CDDC85F449BDE4BA6297F741D918944AC8B
+// LINT_TAG 2FA7E3BAF2890B0D91C26DB7733D8239DFC6E4DFDBABA4EE0FD06F200CF8FDF1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7776,6 +7776,9 @@ class ShopFloorExecutionController extends ComponentController {
             } else if (e.column && e.column.dataField === "issuedQuantity" && e.data.suppressMatAllocToHost === "F") {
                 e.cancel = true;
             }
+            if (self.traceabilityEdited == true && !angular.equals(e.data, this.currentLowerRecord)) {
+                e.cancel = true;
+            }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
@@ -8003,6 +8006,16 @@ class ShopFloorExecutionController extends ComponentController {
             $log.info('onRowClick', e);
             this.tcDetailService.onRowClick(e);
         };
+
+        gridConfig.onCellClick = (e) => {
+            if (self.traceabilityEdited == false && !e.component.hasEditData()) {
+                let index = self.tcLowerLevelList.indexOf(e.data);
+                e.component.selectRowsByIndexes(index, false);
+            } else {
+                e.cancel = true;
+            }
+        };
+
         gridConfig.stateStoring = initGridStateStoring(this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.gridConfigList, this.vari[0]);
@@ -10822,6 +10835,10 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     actuallyCalculateTransaction(lowerRecord, forIssuedQuantity, applyRowChanges) {
+        let indexToSelect = this.tcLowerLevelList.indexOf(lowerRecord);
+        if (forIssuedQuantity) {
+            lowerRecord.issuedQuantity = this.oldIssuedQuantity;
+        }
         let issuedQuantity = lowerRecord.issuedQuantity ? lowerRecord.issuedQuantity : 0;
 
         let findBlankRowMatchingLowerLevel = () => this.tcLowerLevelList.find(x => x.stepOrder == lowerRecord.stepOrder
@@ -10942,26 +10959,9 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.heatCode = "";
                 newRecord.traceCode = "";
                 newRecord.container = "";
+                newRecord.id = this.tcLowerLevelList.length;
                 // deleteBlankRowIfExists();
                 this.unconfirmLowerLevel(newRecord);
-                this.tcLowerLevelList.push(newRecord);
-            } else if (this.getTotalIssuedQuantityForLl(lowerRecord) >= lowerRecord.llQuantity) {
-                let newRecord = angular.copy(lowerRecord);
-                newRecord.isModified = false;
-                newRecord.isInserted = true;
-                newRecord.snLowerLevelPk = 0;
-                // newRecord.llSerialNumber = null;
-                // newRecord.issuedQuantity = null;
-                // newRecord.inventoryItemNumber = "";
-                // newRecord.shelfLifeExpiration = null;
-                // newRecord.shelfLifeWipExpiration = null;
-                // newRecord.lotCode = "";
-                // newRecord.dateCode = "";
-                // newRecord.heatCode = "";
-                // newRecord.traceCode = "";
-                // newRecord.container = "";
-                newRecord.issuedQuantity = this.transactMaterialPartQuantity;
-                this.updateLowerRecordTransactionRelatedField(newRecord, false);
                 this.tcLowerLevelList.push(newRecord);
             } else {
                 this.updateLowerRecordTransactionRelatedField(lowerRecord, true);
@@ -10985,7 +10985,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             } else {
                 let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
-                dataGrid.selectRows(lowerRecord, false);
+                dataGrid.selectRowsByIndexes(indexToSelect, false);
             }
         }
         this.updateTotalIssuedQuantities();
@@ -13360,7 +13360,8 @@ class ShopFloorExecutionController extends ComponentController {
                                             "businessUnit":         this.userData.businessUnit,
                                             'planNumber':           record.planNumber ? record.planNumber : null,
                                             'planRevision':         record.planRevision ? record.planRevision : null,
-                                            'isFromSFEInstruction': true
+                                            'isFromSFEInstruction': true,
+                                            "opcodeRevision":       record.opcodeRevision
                                         };
                                         requestDtoList.push(params);
                                     } else {

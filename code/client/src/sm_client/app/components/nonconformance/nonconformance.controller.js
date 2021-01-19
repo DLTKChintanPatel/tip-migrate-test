@@ -1,4 +1,4 @@
-// LINT_TAG 78CF50798DBE3E44CA5B6EDE77533F74D340311708DFE19449EAED30469EC699
+// LINT_TAG F0E0B35B2A7D420ECFE617E06329763D8611FAFE8DAAEB75B611D8D491D6819
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -82,6 +82,7 @@ class NonconformanceController extends ComponentController {
 
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
+        this.ncWorkflowUpdated = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess(this);
 
@@ -3709,9 +3710,17 @@ class NonconformanceController extends ComponentController {
                         this.handleValidationErrors(message);
                     } else {
                         this.domain.isNcUpdating = false;
+                        if (this.ncWorkflowUpdated) {
+                            this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
+                        }
                     }
                 });
         });
+    }
+
+    loadWoOperationsListIfWorkFlowUpdatedFromSFE() {
+        this.ncWorkflowUpdated = false;
+        this.scope.$emit("UPDATE_STEP_NC_STATUS");
     }
 
     workFlowActive() {
@@ -3779,6 +3788,8 @@ class NonconformanceController extends ComponentController {
                 if (this.ncRecord.operationCode != this.currentWorkflow.operationCode ||
                     this.ncRecord.stepOrder != this.currentWorkflow.stepOrder ||
                     this.ncRecord.holdOperationCode != this.currentWorkflow.holdOperationCode ||
+                    this.ncRecord.holdStepOrder != this.currentWorkflow.holdStepOrder ||
+                    this.ncRecord.holdStepOrderSub != this.currentWorkflow.holdStepOrderSub ||
                     this.ncRecord.reworkOperationCode != this.currentWorkflow.reworkOperationCode ||
                     this.ncRecord.reworkStepOrder != this.currentWorkflow.reworkStepOrder ||
                     this.ncRecord.reworkStepOrderSub != this.currentWorkflow.reworkStepOrderSub) {
@@ -3791,6 +3802,9 @@ class NonconformanceController extends ComponentController {
                     this.ncRecord.reworkStepOrder = this.currentWorkflow.reworkStepOrder;
                     this.ncRecord.reworkStepOrderSub = this.currentWorkflow.reworkStepOrderSub;
                     this.domain.isNcUpdating = true;
+                    if (this.domain.isShopFloorNc) {
+                        this.ncWorkflowUpdated = true;
+                    }
                     this.saveNcData(this.ncRecord);
                 }
             }

@@ -18,6 +18,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.caApprovalsService = caApprovalsService;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.userData = this.dataService.getUser().getUserData();
         this.caApprovalsGridContainer = 'caApprovalsGridContainer';
         this.setIsStatusViewOnly( true );
         this.forceLoginIdApprAction = null;

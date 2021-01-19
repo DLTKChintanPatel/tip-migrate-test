@@ -1,6 +1,7 @@
-// LINT_TAG B60896C71230D02ED733CF17799C58D034146FBB6FD2BCA9C94CB166D93E6DF
+// LINT_TAG 66C53031C8C739D8FE39DA76BC96006A1F51074B10A492620907078DB9102067
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import NonconformanceController from '../nonconformance.controller';
 import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -86,6 +87,8 @@ class ncDiscrepancyController extends NonconformanceController {
             this.domain.selectedListRow.isNcViewOnly = false;
         } else if ( this.$state.previousState.name == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" || this.$state.previousState.name == "app.ipinspect.ipinspectresult") {
             this.domain.setNcData( this.$stateParams.ncData );
+            let ncType = lodash.get(this.$stateParams, 'ncData.ncTypeObject', this.domain.getNcType());
+            this.domain.setNcType(ncType);
             this.domain.setSelectedListRow( this.domain.getNcData().ncRecord );
             if (this.domain.selectedListRow) {
                 this.domain.selectedListRow.isNcViewOnly = false;
@@ -105,11 +108,9 @@ class ncDiscrepancyController extends NonconformanceController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -765,7 +766,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isRequired":     false,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "splitToNcnumber",
-                "helpdoc_key": "SPLIT_FROM_NC_NUMBER"
+                "helpdoc_key":    "SPLIT_FROM_NC_NUMBER"
             },
         ];
     }

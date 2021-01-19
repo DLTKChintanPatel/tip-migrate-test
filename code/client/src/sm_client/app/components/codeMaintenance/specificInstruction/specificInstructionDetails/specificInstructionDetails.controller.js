@@ -1,4 +1,4 @@
-// LINT_TAG 6738F64DE5A98A291154E11F67F03B74C013D26C4288AC593AF445046EBB4E24
+// LINT_TAG A9C1CA849DDA495B6C79B96F2F91A90FAEA7B5530A0392AF0ADEF678DE4B6365
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1546,7 +1546,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     getOperationCodes() {
         let params = {
-            "businessUnit": this.userData.businessUnit
+            "businessUnit":  this.userData.businessUnit,
+            "operationCode": this.specificInstructionRecord.operationCode
         };
 
         // get plan related op codes
@@ -1556,18 +1557,23 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
         }
 
-        return this.dataService.getRoutingOpCodes(params).then(data => {
+        return this.dataService.getSpecInstOperationInfo(params).then(data => {
             $log.info('routingList: ', data);
             let temp = [];
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element('#specificInstructionDetailsWarningModal').modal('show');
             } else {
-                temp = data.data.operationList.map(item => {
+                temp = data.data.routingOpList.map(item => {
                     item.operationCodeCollectionPk = item.goperationPk;
                     delete item.goperationPk;
                     return item;
                 });
+                if (data.data.specInstOperation) {
+                    this.currentInstOperation = data.data.specInstOperation;
+                } else {
+                    this.currentInstOperation = null;
+                }
             }
             return temp;
         });
@@ -1608,22 +1614,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.getOperationCodes().then( data => {
                     this.operationCodeCollections = data;
 
-                    let selectedOperationRecord = this.operationCodeCollections.find(opRecord => opRecord.operationCode == this.specificInstructionRecord.operationCode);
-                    if (selectedOperationRecord) {
-                        this.currentInstOpPk = selectedOperationRecord.operationCodeCollectionPk;
-                        this.specificInstructionRecord.goperationPk = selectedOperationRecord.operationCodeCollectionPk;
-                        if (dataSegments.length > 1) {
-                            //TWJ-3121: Last time lapse row should have the current operation code
-                            dataSegments[dataSegments.length - 1].operationCodeCollectionPk = selectedOperationRecord.operationCodeCollectionPk;
-                        }
+                    if (this.currentInstOperation) {
+                        this.specificInstructionRecord.goperationPk = this.currentInstOperation.goperationPk;
                     }
 
-                    if (this.objectIsEmpty(this.mdManufacturingPlanDomain)
-                    || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
-                        this.operationCodeCollections.push({
-                            "operationCodeCollectionPk": this.specificInstructionRecord.goperationPk,
-                            "operationCode":             this.specificInstructionRecord.operationCode
-                        });
+                    if (dataSegments.length > 1) {
+                        //TWJ-3121: Last time lapse row should have the current operation code
+                        dataSegments[dataSegments.length - 1].operationCodeCollectionPk = this.specificInstructionRecord.goperationPk;
                     }
 
                     timeLapseEvent.attributes = dataSegments;

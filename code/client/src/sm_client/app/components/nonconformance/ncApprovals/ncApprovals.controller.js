@@ -1,4 +1,4 @@
-// LINT_TAG E009A24DDC7423DC38903CE1EBC87E823B6814C5C5A5E827008C594F53023F0E
+// LINT_TAG 57E81FDA7BE9EE74C843510AE831D1CEE5F1680E67FCFD1D715CDFF0AD254A00
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -52,11 +52,9 @@ class NcApprovalsController extends NonconformanceController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") 
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -593,6 +591,9 @@ class NcApprovalsController extends NonconformanceController {
             super.navigateToPage( 'nccausecorrectiveaction' );
             // this.$state.go('app.nonconformance.nccausecorrectiveaction');
         }
+        if (this.domain.isShopFloorNc) {
+            this.scope.$emit('UPDATE_STEP_NC_STATUS');
+        }
     }
 
     createNCApprovalGroup ( newWhoResp,  approvalGroup) {
@@ -794,8 +795,8 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('userChanged', true);
                                 window.localStorage.setItem('moduleName', 'NC');
                                 window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
-                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);                          
-                                
+                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
+
                                 window.open("../saml/login", '_blank');
                                 $('#newuserDetectMessage').modal('show');
                             } else {
@@ -1005,7 +1006,7 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('userChanged', true);
                                 window.localStorage.setItem('moduleName', 'NC');
                                 window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
-                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);                         
+                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
                                 window.open("../saml/login", '_blank');
                                 $('#newuserDetectMessage').modal('show');
                             } else {

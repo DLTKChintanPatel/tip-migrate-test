@@ -1,4 +1,4 @@
-// LINT_TAG 9D18B2CD57DA22CB88896C7D2288E589D1B50C7531C783EE5CA2C382E6CCB7C2
+// LINT_TAG 6EDA4323D90C036D04ED19F112F4A4B39A0F2821F5B4B5389F8B1EC93EB6B849
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3673,6 +3673,7 @@ class IpInspectController extends ComponentController {
         let params = { "ncData": ncData };
         if (this.$state.current.name.includes("shopfloorexecution")) {
             this.$state.go( 'app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', params );
+            this.scope.$emit('UPDATE_STEP_NC_STATUS');
         } else {
             params.stateToReturn = this.$state.current.name;
             this.$state.go('app.nonconformance.ncdiscrepancy', params);
