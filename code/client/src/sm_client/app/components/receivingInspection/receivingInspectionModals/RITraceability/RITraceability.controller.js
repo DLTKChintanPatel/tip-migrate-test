@@ -172,16 +172,14 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     clickOK() {
-        if (this.traceabilityUpdated) {
-            let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
-            dataGrid.saveEditData().then(() => {
-                if (this.validateQty()) {
-                    this.parentscope[this.saveevent](angular.copy(this.riTraceGridData), true);
-                }
-            });
-        } else {
-            angular.element('#riTraceabilityModal').modal('hide');
-        }
+
+        let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+        dataGrid.saveEditData().then(() => {
+            if (this.validateQty()) {
+                this.parentscope[this.saveevent](angular.copy(this.riTraceGridData), true);
+            }
+        });
+
     }
 
     clickCancel() {
@@ -190,7 +188,6 @@ class RITraceabilityController extends ReceivingInspectionController {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         dataGrid.refresh();
         angular.element('#riTraceabilityModal').modal('hide');
-        this.traceabilityUpdated = false;
         if (this.parentscope.cancelTraceableModal) {
             this.parentscope.cancelTraceableModal();
         }
@@ -215,7 +212,6 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     defaultTraceable() {
         if (this.riTraceGridData) {
-            this.traceabilityUpdated = true;
             let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
             let rows = dataGrid.getSelectedRowsData();
             for (let i = 0; i < rows.length; i++) {
@@ -341,10 +337,6 @@ class RITraceabilityController extends ReceivingInspectionController {
             }
         };
 
-        gridConfig.onRowUpdated = ( e ) => {
-            self.traceabilityUpdated = true;
-        };
-
         gridConfig.onRowInserting = ( e ) => {
             if ( e.data.lotCode ) {
                 e.data.lotCode = e.data.lotCode ? e.data.lotCode.toUpperCase() : null;
@@ -448,7 +440,6 @@ class RITraceabilityController extends ReceivingInspectionController {
 
 export function openRITraceabilityModal(childModal) {
     ritc.riTraceGridData = [];
-    ritc.traceabilityUpdated = false;
     if (childModal) {
         angular.element('#riTraceabilityModal').modal( { "backdrop": false } );
     }
