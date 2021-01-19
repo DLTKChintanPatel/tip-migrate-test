@@ -729,6 +729,9 @@ class GTMasterIdentificationController extends GTMasterController {
 
     enableDisableFields() {
         let gtType = {};
+        let gtPwadmin =  this.userData.gtData.gtPwadmin || {};
+        let isContractFieldsReadonly = gtPwadmin.editContractFields == 'T' ? 'F' : 'T';
+        let isInventoryFieldsReadonly = gtPwadmin.editInventoryFields == 'T' ? 'F' : 'T';
         if (this.gttypedomain && this.$state.current.name.includes('gttypeuiconfig')) {
             gtType = this.gttypedomain.gtType;
         } else {
@@ -751,6 +754,19 @@ class GTMasterIdentificationController extends GTMasterController {
         this.setElementState("poNumber", "F", gtType.poValidate, "F");
         this.setElementState("lineNumber", "F", gtType.poValidate, "F");
         this.setElementState("partNumber", "F", gtType.pnValidate, "F");
+
+        this.setElementState("owningDepartment", isContractFieldsReadonly, "O", "F");
+        this.setElementState("contractAuthDoc", isContractFieldsReadonly, "O", "F");
+        this.setElementState("owningOrganization", isContractFieldsReadonly, "O", "F");
+        this.setElementState("contractPostDate", isContractFieldsReadonly, "O", "F");
+        this.setElementState("contractAuthDate", isContractFieldsReadonly, "O", "F");
+        this.setElementState("owningContract", (isContractFieldsReadonly == 'T' || gtType.editContract == 'F') ? 'T' : 'F', gtType.contractValidate, "F");
+        this.setElementState("invDate", isInventoryFieldsReadonly, "O", "F");
+        this.setElementState("invPostDate", isInventoryFieldsReadonly, "O", "F");
+        this.setElementState("invRefDoc", isInventoryFieldsReadonly, "O", "F");
+        this.setElementState("invRefDocDate", isInventoryFieldsReadonly, "O", "F");
+        // this.setElementState("invLastAccounted", isContractFieldsReadonly, "O", "F");
+        this.setElementState("invLastAccounted", gtPwadmin.allowEditInvLastAccounted == 'T' ? 'F' : 'T', "O", "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
@@ -2433,7 +2449,7 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     dateOfInventoryFieldClicked() {
-        if (this.domain.gtMaster.invDate == null || this.domain.gtMaster.invDate == undefined) {
+        if ((this.domain.gtMaster.invDate == null || this.domain.gtMaster.invDate == undefined) && this.userData.gtData.gtPwadmin.editInventoryFields == 'T') {
             this.domain.gtMaster.invDate = moment().milliseconds(0).seconds(0).toDate();
             this.dataModified();
         }
