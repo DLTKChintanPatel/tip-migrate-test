@@ -1,4 +1,4 @@
-// LINT_TAG FCF91DB33C715E761055BD55AA7F989CFE161C86BF996592590B0C29256566ED
+// LINT_TAG 8ED62326A2CBF9E65DA975C82D888F91FAD584497E42B8C30ACDEBD0BABC49D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -97,6 +99,21 @@ public class SpecificInstructionController {
             response = new SuccessDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getSpecInstOperationInfo", method = RequestMethod.PUT)
+    public GetSpecInstOperationInfoResponseDTO getSpecInstOperationInfo (@RequestBody GetSpecInstOperationInfoRequestDTO req) {
+        GetSpecInstOperationInfoResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = shopFloorService.getSpecInstOperationInfo(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetSpecInstOperationInfoResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

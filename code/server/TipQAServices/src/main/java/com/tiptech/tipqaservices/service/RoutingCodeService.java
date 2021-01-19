@@ -1,4 +1,4 @@
-// LINT_TAG 3BB93A9C4D5A4E6D145C6E70F991CB8A1BF6CB3DF4B739392DAA44BA16934015
+// LINT_TAG 3184A9F801E6D9CE6D0CA932BB506571E2949763FB89A4D7668C934CB9056302
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,6 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -34,7 +33,6 @@ import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -305,10 +303,21 @@ public class RoutingCodeService {
            List<GOperation> newOperationList = operationList.stream().filter(item ->
                    (req.getPlanNumber().equals(item.getPlanNumber()) &&
                            req.getPlanRevision().equals(item.getPlanRevision()))).collect(Collectors.toList());
+           List<GOperation> operationListWithNoPlanDetails = operationList.stream().filter(item ->
+                   (item.getPlanNumber() == 0 &&
+                           item.getPlanRevision() == 0)).collect(Collectors.toList());
            List<String> sList = new ArrayList<>();
            newOperationList.forEach(operation -> {
                sList.add(operation.getOperationCode());
            });
+
+           operationListWithNoPlanDetails.forEach(operation -> {
+               if(!sList.contains(operation.getOperationCode())) {
+                   newOperationList.add(operation);
+                   sList.add(operation.getOperationCode());
+               }
+           });
+
            operationList.forEach(operation -> {
                if(!sList.contains(operation.getOperationCode())) {
                    newOperationList.add(operation);

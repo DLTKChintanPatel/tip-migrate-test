@@ -1,4 +1,4 @@
-// LINT_TAG 67555EF38638E7B7E8EFF9EABA7C4B551CC02540095E0970BC727A411B335374
+// LINT_TAG 42F328A9009BCB902D2F9F35ACA9BB3D78BB64155ECB5795631594BA335D04C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -4146,48 +4146,30 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         if(!isNullorEmpty(request.getWorkOrder()) ) {
             cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("workOrder", ""), Restrictions.isNull("workOrder")));
         }
         if(!isNullorEmpty(request.getInventoryItemNumber())) {
             cr.add(Restrictions.eq("inventoryItemNumber", request.getInventoryItemNumber()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("inventoryItemNumber", ""), Restrictions.isNull("inventoryItemNumber")));
         }
         if(!isNullorEmpty(request.getLotCode())) {
             cr.add(Restrictions.eq("ulLotCode", request.getLotCode()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("ulLotCode", ""), Restrictions.isNull("ulLotCode")));
         }
         if(!isNullorEmpty(request.getDateCode())) {
             cr.add(Restrictions.eq("ulDateCode", request.getDateCode()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("ulDateCode", ""), Restrictions.isNull("ulDateCode")));
         }
         if(!isNullorEmpty(request.getTraceCode())) {
             cr.add(Restrictions.eq("ulTraceCode", request.getTraceCode()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("ulTraceCode", ""), Restrictions.isNull("ulTraceCode")));
         }
         if(!isNullorEmpty(request.getHeatCode())) {
             cr.add(Restrictions.eq("ulHeatCode", request.getHeatCode()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("ulHeatCode", ""), Restrictions.isNull("ulHeatCode")));
         }
         if(!isNullorEmpty(request.getLlSerialNumber())) {
             cr.add(Restrictions.eq("ulSerialNumber", request.getLlSerialNumber()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("ulSerialNumber", ""), Restrictions.isNull("ulSerialNumber")));
         }
         if(!isNullorEmpty(request.getLlPartNumber())) {
             cr.add(Restrictions.eq("ulPartNumber", request.getLlPartNumber()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("ulPartNumber", ""), Restrictions.isNull("ulPartNumber")));
         }
         if(!isNullorEmpty(request.getReceiverNumber())) {
             cr.add(Restrictions.eq("ulReceiverNumber", request.getReceiverNumber()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("ulReceiverNumber", ""), Restrictions.isNull("ulReceiverNumber")));
         }
 
         cr.addOrder(Order.asc("ulPartNumber"));

@@ -256,14 +256,27 @@ public class SupplierMasterDAO {
         sql.append("SR_STAT.NEW_STATUS, \n");           // 50
         sql.append("G_VENDOR_SITES.ENTID_D_CAGE_CODE, \n");    //51
         sql.append("G_VENDOR_SITES.ENTID_LD_DO_DAAC, \n");     //52
-        sql.append("G_VENDOR_SITES.ENTID_UN_DUNS \n");         //53
+        sql.append("G_VENDOR_SITES.ENTID_UN_DUNS, \n");         //53
 
+        //For ratings
+        sql.append("       vr.overall, \n");
+        sql.append("       vr.o_3_month,  \n");
+        sql.append("       vr.o_6_month,  \n");
+        sql.append("       vr.o_12_month,  \n");
+        sql.append("       vr.q_overall,  \n");
+        sql.append("       vr.q_3_month,  \n");
+        sql.append("       vr.q_6_month,  \n");
+        sql.append("       vr.q_12_month,  \n");
+        sql.append("       vrqm.delivery_1_month,  \n");
+        sql.append("       vrqm.delivery_3_month,  \n");
+        sql.append("       vrqm.delivery_6_month,  \n");
+        sql.append("       vrqm.delivery_12_month  \n");
 
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
             sql.append(", G_VENDOR_SITES.CONTACT1, \n");      // 54
             sql.append("G_VENDOR_SITES.CONTACT1_PHONE, \n");// 55
             sql.append("G_VENDOR_SITES.CONTACT1_EMAIL, \n");// 56
-            sql.append("G_VENDOR_SITES.SITE_CODE");      // 57
+            sql.append("G_VENDOR_SITES.SITE_CODE ");      // 57
         }
 
         sql.append(", G_VENDOR_SURVEY.SURVEY_LAST \n");
@@ -282,6 +295,15 @@ public class SupplierMasterDAO {
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE <> 'N/A') \n");
+
+        sql.append(" LEFT JOIN sr_vendor_rate vr  \n");
+        sql.append(" ON vr.v_number = G_VENDOR.V_NUMBER  \n");
+        sql.append(" and vr.business_unit = G_VENDOR.BUSINESS_UNIT  \n");
+        if ( "T".equals(buInfo.getActivateSupplierBySiteCode()) ) {
+            sql.append("and vr.site_code = G_VENDOR_SITES.SITE_CODE \n");
+        }
+        sql.append(" LEFT JOIN SR_VENDOR_RATE_QM vrqm on vrqm.RATE_FK = vr.SR_VENDOR_RATE_PK  \n");
+
         sql.append(" LEFT JOIN G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR.V_NUMBER AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
             sql.append(" AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
@@ -428,18 +450,31 @@ public class SupplierMasterDAO {
             supplier.setEntidLdDoDaac((String)item[52]);
             supplier.setEntidUnDuns((String)item[53]);
             int startIndexForAdditionalFields = 54;
+
+            //getRatingInfo(supplier, buInfo);
+            supplier.setOverall1Month((item[54] != null)?((BigDecimal)item[54]) : null);
+            supplier.setOverall3Month((item[55] != null)?((BigDecimal)item[55]) : null);
+            supplier.setOverall6Month((item[56] != null)?((BigDecimal)item[56]) : null);
+            supplier.setOverall12Month((item[57] != null)?((BigDecimal)item[57]) : null);
+            supplier.setQuality1Month((item[58] != null)?((BigDecimal)item[58]) : null);
+            supplier.setQuality3Month((item[59] != null)?((BigDecimal)item[59]) : null);
+            supplier.setQuality6Month((item[60] != null)?((BigDecimal)item[60]) : null);
+            supplier.setQuality12Month((item[61] != null)?((BigDecimal)item[61]) : null);
+            supplier.setDelivery1Month((item[62] != null)?((BigDecimal)item[62]) : null);
+            supplier.setDelivery3Month((item[63] != null)?((BigDecimal)item[63]) : null);
+            supplier.setDelivery6Month((item[64] != null)?((BigDecimal)item[64]) : null);
+            supplier.setDelivery12Month((item[65] != null)?((BigDecimal)item[65]) : null);
+
             if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
-                supplier.setQualityContact((String) item[54]);
-                supplier.setQualityContactPhone((String) item[55]);
-                supplier.setQualityContactEmail((String) item[56]);
-                supplier.setSiteCode((String)item[57]);
-                startIndexForAdditionalFields = 58;
+                supplier.setQualityContact((String) item[66]);
+                supplier.setQualityContactPhone((String) item[67]);
+                supplier.setQualityContactEmail((String) item[68]);
+                supplier.setSiteCode((String)item[69]);
+                startIndexForAdditionalFields = 70;
             }
 
             supplier.setDateLastSurveyed((item[startIndexForAdditionalFields] != null) ? (Date) item[startIndexForAdditionalFields] : null);
             startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
-            
-            getRatingInfo(supplier, buInfo);
             
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
