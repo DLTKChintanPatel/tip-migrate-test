@@ -1,4 +1,4 @@
-// LINT_TAG 96719CB72D440BFA96D9F83BDB1E1863413F6565CD13558B6FA14D75DD1267A7
+// LINT_TAG D2E9D36B3D6712002079F9BD2C4CD748450DFE748A2CA883D4D6A1A8C5C84929
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7655,6 +7655,11 @@ public class ReceivingInspectionService {
             if ( !isNullorEmpty(riRecord.getSupplier())) {
                 supplier = riRecord.getSupplier();
             }
+            //When adding specific criteria to the system, if Ignore Part Revision is active, the part revision
+            //on the criteria is set to the default specified in the setup parameters.  If the default is blank
+            //the part revision is set to N/A.  We need to use the same logic here when retrieving the criteria.
+            //Even if the RI Record has a part revision, if the system is setup to ignore part revision, we need
+            //to use the default specified in the setup parameters.  If the default is blank we need to use N/A.
             if ( !isNullorEmpty(riRecord.getPartRevision()) && "F".equals(riSetup.getIgnorePartRev())) {
                 partRevision = riRecord.getPartRevision();
             } else {

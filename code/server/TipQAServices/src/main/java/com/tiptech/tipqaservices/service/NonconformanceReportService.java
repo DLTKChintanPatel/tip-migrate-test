@@ -72,6 +72,7 @@ import com.tiptech.tipqadatamodel.dto.NcHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcListingReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcListingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
@@ -476,7 +477,7 @@ public class NonconformanceReportService {
         return response;
     }
     
-    private ReportResponseDTO fillJasperReportFromUI(Session session, String compiledReportFilePath, NcReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    private ReportResponseDTO fillJasperReportFromUI(Session session, String compiledReportFilePath, NcReportRequestDTO request, List<Long> attachmentList) throws Exception {
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         Nonconform ncRecordFromDb = nonconformanceDAO.getNonconformance(session, request.getNcsn(), request.getBusinessUnit());
         Nonconform ncRecord = new Nonconform();
@@ -557,6 +558,11 @@ public class NonconformanceReportService {
         multipleWo.add(ncRecord.getWorkOrder());
         multipleWo = multipleWo.stream().distinct().collect(Collectors.toList());
         ncRecord.setWorkOrder(multipleWo.size() > 0 ? String.join(", ", multipleWo) : null);
+
+        List<String> multipleReceiver = nonconformanceDAO.getNcMultipleAssociatedReceivers(ncRecord.getNcsn(), ncRecord.getBusinessUnit()).stream().map(x -> x.getReceiverNum()).collect(Collectors.toList());;
+        multipleReceiver.add(ncRecord.getNcRecNum());
+        multipleReceiver = multipleReceiver.stream().distinct().collect(Collectors.toList());
+        ncRecord.setNcRecNum(multipleReceiver.size() > 0 ? String.join(", ", multipleReceiver) : null);
 
         ncIdentificationData.add(ncRecord);
 

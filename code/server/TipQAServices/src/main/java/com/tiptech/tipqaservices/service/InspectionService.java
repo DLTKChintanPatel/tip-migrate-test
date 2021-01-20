@@ -1,4 +1,4 @@
-// LINT_TAG ED3688D14F4CDEF9B0BE4FABE88CC31FE5879BA0D9156DA8BA68E3EEB821F78E
+// LINT_TAG F35888CA4DB99454AB2A2B4A4EDA3B5FABD7EBF0668DB80A1A964596F232F0D8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5754,6 +5754,9 @@ public class InspectionService {
             } else {
                 critRequest.setPartNumber(ipSetup.getDfltKeyValue());
             }
+            //When adding specific criteria to the system, if Ignore Part Revision is active, the part revision
+            //is not populated on the criteria. We need to use the same logic when searching for the criteria.
+            //If Ignore Part Revision is active we need to ignore the part revision when searching for the criteria.
             if ( !isNullorEmpty(ipRecord.getPartRevision()) && "F".equals(ipSetup.getIgnorePartRev())) {
                 critRequest.setPartRevision(ipRecord.getPartRevision());
             }
