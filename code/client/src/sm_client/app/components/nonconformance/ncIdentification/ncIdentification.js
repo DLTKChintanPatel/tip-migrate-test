@@ -30,7 +30,8 @@ let ncIdentification = angular.module('ncIdentification', [
                     "reverse":              false,
                     "isCreateFromOtherMod": false,
                     "ncDataInfo":           null,
-                    "fromModule":           null
+                    "fromModule":           null,
+                    "parentncsn":           null
                 },
             });
     })

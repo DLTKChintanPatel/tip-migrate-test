@@ -40,8 +40,7 @@ class RITraceabilityController extends ReceivingInspectionController {
                         "tempKey":         this.RiTraceCount++,
                         "isNew":           true,
                         "qtySn":           shipment.lotQty,
-                        "hostOrderNumber": ((this.domain.modifiedRiIdentRec.riRecord &&
-                            this.domain.modifiedRiIdentRec.riRecord.traceFromHost) ? shipment.hostOrderNumber : null)
+                        "hostOrderNumber": shipment.hostOrderNumber
                     };
                     this.riTraceGridData.push(newTrace);
                     if (newTrace.tempKey == 0) {
@@ -173,16 +172,14 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     clickOK() {
-        if (this.traceabilityUpdated) {
-            let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
-            dataGrid.saveEditData().then(() => {
-                if (this.validateQty()) {
-                    this.parentscope[this.saveevent](angular.copy(this.riTraceGridData), true);
-                }
-            });
-        } else {
-            angular.element('#riTraceabilityModal').modal('hide');
-        }
+
+        let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+        dataGrid.saveEditData().then(() => {
+            if (this.validateQty()) {
+                this.parentscope[this.saveevent](angular.copy(this.riTraceGridData), true);
+            }
+        });
+
     }
 
     clickCancel() {
@@ -191,7 +188,6 @@ class RITraceabilityController extends ReceivingInspectionController {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         dataGrid.refresh();
         angular.element('#riTraceabilityModal').modal('hide');
-        this.traceabilityUpdated = false;
         if (this.parentscope.cancelTraceableModal) {
             this.parentscope.cancelTraceableModal();
         }
@@ -216,7 +212,6 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     defaultTraceable() {
         if (this.riTraceGridData) {
-            this.traceabilityUpdated = true;
             let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
             let rows = dataGrid.getSelectedRowsData();
             for (let i = 0; i < rows.length; i++) {
@@ -342,10 +337,6 @@ class RITraceabilityController extends ReceivingInspectionController {
             }
         };
 
-        gridConfig.onRowUpdated = ( e ) => {
-            self.traceabilityUpdated = true;
-        };
-
         gridConfig.onRowInserting = ( e ) => {
             if ( e.data.lotCode ) {
                 e.data.lotCode = e.data.lotCode ? e.data.lotCode.toUpperCase() : null;
@@ -364,7 +355,8 @@ class RITraceabilityController extends ReceivingInspectionController {
         gridConfig.onEditingStart = (row) => {
             this.currentSelectedTrace = row.data;
             this.changeSelectedRow();
-            if ((row.data.action && row.data.action != 'O') || (row.data.hostOrderNumber && row.column && row.column.dataField == 'qtySn')) {
+            if ((row.data.action && row.data.action != 'O') || (
+                this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.traceFromHost && row.column && row.column.dataField == 'qtySn')) {
                 row.cancel = true;
             }
         };
@@ -423,7 +415,6 @@ class RITraceabilityController extends ReceivingInspectionController {
             && (this.riTraceGridData[idx] && !this.riTraceGridData[idx].hostOrderNumber)
             && !this.riTraceGridData[idx].beginningSn) {
             this.riTraceGridData.splice(idx, 1);
-            this.traceabilityUpdated = true;
             dataGrid.refresh();
         }
     }
@@ -448,7 +439,6 @@ class RITraceabilityController extends ReceivingInspectionController {
 
 export function openRITraceabilityModal(childModal) {
     ritc.riTraceGridData = [];
-    ritc.traceabilityUpdated = false;
     if (childModal) {
         angular.element('#riTraceabilityModal').modal( { "backdrop": false } );
     }
