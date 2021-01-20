@@ -1,4 +1,4 @@
-// LINT_TAG 90D9370C5AC789842620A802C9A68281429CB33E9BD8222DF468D48E35814174
+// LINT_TAG 90E44BBBC8C104387DB1DDFDAE2CB9B93F73F4474FCED88B0E5B9C29F1351438
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5121,7 +5121,8 @@ class ShopFloorExecutionController extends ComponentController {
                 "businessUnit":         this.userData.businessUnit,
                 'planNumber':           currentGridRecordObj.planNumber ? currentGridRecordObj.planNumber : null,
                 'planRevision':         currentGridRecordObj.planRevision ? currentGridRecordObj.planRevision : null,
-                'isFromSFEInstruction': true
+                'isFromSFEInstruction': true,
+                'opcodeRevision':       operationStepObj.opcodeRevision
             };
 
             return this.shopFloorExecutionService.getSFEInstructionData( request )
@@ -7249,6 +7250,8 @@ class ShopFloorExecutionController extends ComponentController {
         return this.$q((resolve, reject) => {
             this.getSpcSetup().then(success => {
                 let spcDataEntries = this.customDataCaptureView.filter(element => element.elementType == 'spcDataEntry');
+                //add spc data entries from instruction view
+                spcDataEntries = spcDataEntries.concat(this.customDataCaptureInstView.filter(element => element.elementType == 'spcDataEntry'));
                 if (success) {
                     for (let element of spcDataEntries) {
                         for (let row of element.spcDataEntryList) {
