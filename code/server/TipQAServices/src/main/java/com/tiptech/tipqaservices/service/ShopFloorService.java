@@ -1020,6 +1020,7 @@ public class ShopFloorService {
                 requestSpecificInstructionExistInDb.setRouteNumber(specificInstructionToSave.getRouteNumber());
                 requestSpecificInstructionExistInDb.setMrpRouteRev(specificInstructionToSave.getMrpRouteRev());
                 requestSpecificInstructionExistInDb.setAlternate(specificInstructionToSave.getAlternate());
+                requestSpecificInstructionExistInDb.setrStatus("A");
                 List<SnSpecInstructions> fetchedSpecificInstruction = shopFloorDAO.getSpecificInstructionQueryResult(requestSpecificInstructionExistInDb, businessUnits).getSpecificInstructionList();
                 List<SnSpecInstructions> filteredSpecificInstruction = new ArrayList<>();
                 for(SnSpecInstructions ins: fetchedSpecificInstruction) {
@@ -1033,13 +1034,14 @@ public class ShopFloorService {
                             && (Objects.equals(ins.getRouteNumber(), specificInstructionToSave.getRouteNumber()))
                             && (Objects.equals(ins.getPlanNumber(), specificInstructionToSave.getPlanNumber()))
                             && (Objects.equals(ins.getPlanRevision(), specificInstructionToSave.getPlanRevision()))
+                            && "A".equals(ins.getRStatus())
                             ) {
                         filteredSpecificInstruction.add(ins);
                     }
                 }
                 boolean specificInstructionExist = !isNull(filteredSpecificInstruction) && !filteredSpecificInstruction.isEmpty();
                 if(specificInstructionExist) {
-                    response.setMessage("DUPLICATE_SPECIFIC_INSTRUCTION");
+                    response.setMessage("DUPLICATE_ACTIVE_SPECIFIC_INSTRUCTION");
                     return response;
                 }
             }

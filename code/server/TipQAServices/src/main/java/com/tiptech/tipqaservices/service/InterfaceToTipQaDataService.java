@@ -1,4 +1,4 @@
-// LINT_TAG 4146A311E2F014F0AA39084000F5946948621245D659E4EE050ED7D1F7B5496B
+// LINT_TAG C614AE8AB253DE6646E857DE689DEA76B0E957D25F30F69244420CDB252E35BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7957,6 +7957,8 @@ public class InterfaceToTipQaDataService {
                 // Setting default values for new record which is populate when we create new record from UI
                 ipCriteria.setPreloadQtyType("1");
                 ipCriteria.setIsReviewTextRevised("F");
+                ipCriteria.setValidateAlphanumVal("F");
+                ipCriteria.setConfigurationReportable("F");
                 riCriteria.setPreloadQtyType("1");
 
                 if (stgSpecificCriteria.getAppliesToIp().equals("T")) {

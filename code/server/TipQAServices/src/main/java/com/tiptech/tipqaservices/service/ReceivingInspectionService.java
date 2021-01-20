@@ -1,4 +1,4 @@
-// LINT_TAG 309CCC953B915FB6A250543832664B8FA331FE369959CF9A03A8A2EDBEA3F620
+// LINT_TAG 96719CB72D440BFA96D9F83BDB1E1863413F6565CD13558B6FA14D75DD1267A7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6008,7 +6008,6 @@ public class ReceivingInspectionService {
             riRecord.setInspStatus("S");
             riRecord.setWhoModified(userInfo.getLoginId());
             receivingDAO.saveRiRecord(session, riRecord);
-            GBusinessUnit bu = businessUnitDao.getGBusinessUnit(riRecord.getBusinessUnit());
             if (MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
                 saveGHostTransDeltek(riRecord, riTransactList, origRiRecord);
             } else {
@@ -7656,8 +7655,14 @@ public class ReceivingInspectionService {
             if ( !isNullorEmpty(riRecord.getSupplier())) {
                 supplier = riRecord.getSupplier();
             }
-            if ( !isNullorEmpty(riRecord.getPartRevision())) {
+            if ( !isNullorEmpty(riRecord.getPartRevision()) && "F".equals(riSetup.getIgnorePartRev())) {
                 partRevision = riRecord.getPartRevision();
+            } else {
+                if ( !isNullorEmpty(riSetup.getSubstPartRev())) {
+                    partRevision = riSetup.getSubstPartRev();
+                } else {
+                    partRevision = "N/A";
+                }
             }
             if ( !isNullorEmpty(riRecord.getCustomerNumber())) {
                 customerNumber = riRecord.getCustomerNumber();
@@ -7869,7 +7874,7 @@ public class ReceivingInspectionService {
         return response;
     }
 
-    private boolean isInterfaceBeingUsed(MRP_TYPE mrpType, List<InterfaceProfileToBuDTO> webInterfaceProfiles, GBusinessUnit businessUnit) {
+    /* private boolean isInterfaceBeingUsed(MRP_TYPE mrpType, List<InterfaceProfileToBuDTO> webInterfaceProfiles, GBusinessUnit businessUnit) {
         boolean result = false;
         String mrpTypeValue = mrpType.getValue();
         for(InterfaceProfileToBuDTO webInterfaceProfile : webInterfaceProfiles) {
@@ -7882,7 +7887,7 @@ public class ReceivingInspectionService {
             result = (mrpTypeValue.equals(businessUnit.getInterfaceType()) || mrpTypeValue.equals(businessUnit.getSecInterfaceType()));
         }
         return result;
-    }
+    } */
 
     private void peformOpearionsToSkipRI(RiRecord riRecord, String businessUnit, RiRecord oldRiRecord) throws Exception{
         List<RiTransact> riTransList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), businessUnit);
