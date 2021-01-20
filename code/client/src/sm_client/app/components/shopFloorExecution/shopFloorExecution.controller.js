@@ -1,4 +1,4 @@
-// LINT_TAG 3A863075393C1B52980271316BF962E946A3B33A2E84172E0A25FF646933AFDA
+// LINT_TAG 90D9370C5AC789842620A802C9A68281429CB33E9BD8222DF468D48E35814174
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1514,6 +1514,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo.operation = {};
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
         self.domain.setSfeInstructionData(null);
+        self.domain.opChngEventBroadcastedFromOpSelChange = false;
         self.performValidationForSelectedRow(selectedRow, self).then(hasSkill => {
             //Per new requirment we need to check for prior operation completion by serial number
             // if(hasSkill) {
@@ -1552,8 +1553,9 @@ class ShopFloorExecutionController extends ComponentController {
         dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
         this.setFocusToBarcodeInput("barCodeInput");
 
-        if (this.domain.fromSfeInstruction) {
+        if (this.domain.fromSfeInstruction && !this.domain.opChngEventBroadcastedFromOpSelChange) {
             this.scope.$broadcast('OPERATION_CHANGED');
+            this.domain.opChngEventBroadcastedFromOpSelChange = true;
         }
     }
 
@@ -1617,7 +1619,10 @@ class ShopFloorExecutionController extends ComponentController {
                     self.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, self);
                     self.domain.currentOperationInfo.isOperationEditable = (selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" && self.domain.selectedWorkOrderData.workOrderStatus != 'CLS');
                     self.domain.currentOperationInfo.isOperationReadOnly = (selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I" || self.domain.selectedWorkOrderData.workOrderStatus == 'CLS');
-                    self1.scope.$broadcast('OPERATION_CHANGED');
+                    if (!self.domain.opChngEventBroadcastedFromOpSelChange) {
+                        self1.scope.$broadcast('OPERATION_CHANGED');
+                        self.domain.opChngEventBroadcastedFromOpSelChange = true;
+                    }
                     $log.info("setCurrentOperation exit");
                     return true;
                 } else {
@@ -1628,7 +1633,10 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.userHasSkill = false;
                     self.openSkillLevelModal(data, self, 'USER', fromSfeList);
                     self.disableSubMenu(self);
-                    self1.scope.$broadcast('OPERATION_CHANGED');
+                    if (!self.domain.opChngEventBroadcastedFromOpSelChange) {
+                        self1.scope.$broadcast('OPERATION_CHANGED');
+                        self.domain.opChngEventBroadcastedFromOpSelChange = true;
+                    }
                     $log.info("setCurrentOperation exit");
                     return false;
                 }
@@ -5736,7 +5744,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let j = 0; j < this.customDataCaptureView.length; j++) {
-                    this.updateElementAssign(dataFromDb[i], this.customDataCaptureView[j], batchNumber, groupManagementInfo);
+                    this.updateElementAssign(dataFromDb[i], this.customDataCaptureView[j], batchNumber, groupManagementInfo, frmValidation);
                     // if (dataFromDb[i].elementId == this.customDataCaptureView[j].elementId && this.customDataCaptureView[j].dataCaptureLevel == 'O' && dataFromDb[i].batchNumber == batchNumber) { //Do this only for operation level elements
                     //     if (this.customDataCaptureView[j].defaultSelectedOption) {
                     //         this.customElementData[this.customDataCaptureView[j].bindValue] = this.customDataCaptureView[j].defaultSelectedOption;
@@ -5825,7 +5833,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.customDataCaptureInstView) {
                 for (let i = 0; i < dataFromDb.length; i++) {
                     for (let j = 0; j < this.customDataCaptureInstView.length; j++) {
-                        this.updateElementAssign(dataFromDb[i], this.customDataCaptureInstView[j], batchNumber, groupManagementInfo);
+                        this.updateElementAssign(dataFromDb[i], this.customDataCaptureInstView[j], batchNumber, groupManagementInfo, frmValidation);
                     }
                 }
             }
@@ -5836,7 +5844,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    updateElementAssign(dataFromDb, customElement, batchNumber, groupManagementInfo) {
+    updateElementAssign(dataFromDb, customElement, batchNumber, groupManagementInfo, frmValidation) {
         if (dataFromDb.elementId == customElement.elementId && customElement.dataCaptureLevel == 'O' && dataFromDb.batchNumber == batchNumber) { //Do this only for operation level elements
             if (customElement.defaultSelectedOption) {
                 this.customElementData[customElement.bindValue] = customElement.defaultSelectedOption;
@@ -5904,7 +5912,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.customElementData[dataFromDb.elementId] = endDate;
                     if (!frmValidation) {
                         if (customElement.dateTimeRow && customElement.dateTimeRow.completionDate) {
-                            this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[dataFromDb.elementId], endDate, customElemen.dateTimeRow.completionDate);
+                            this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[dataFromDb.elementId], endDate, customElement.dateTimeRow.completionDate);
                         }
                     }
                     break;
@@ -9384,7 +9392,10 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getTimeLapseDuration (endTime, completionDate) {
-        return Math.round((endTime - completionDate) / (1000 * 60));
+        if (endTime != null && completionDate != null) {
+            return Math.round((endTime - completionDate) / (1000 * 60));
+        }
+        return null;
     }
 
     setTimeLapseGridDuration(gridData, endTime, completionDate) {
@@ -12104,7 +12115,7 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#timeLapseSerializedBatchSelectPrompt').modal('show');
     }
 
-    updateTimeLapseView() {
+    updateTimeLapseView(customElements, saveDataFromDb, elementToSaveDataObject) {
         let tempTimeLapseBatchData = null;
         if (this.domain.currentSelectedBatch && this.domain.currentSelectedBatch.batchNumber) {
             tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData.timeLapseOperationDataList.find(x => x.batchNumber === this.domain.currentSelectedBatch.batchNumber);
@@ -12112,18 +12123,27 @@ class ShopFloorExecutionController extends ComponentController {
         if (!tempTimeLapseBatchData) {
             tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData.timeLapseOperationDataList[0];
         }
-        this.customDataCaptureView[this.domain.timeLapseElementIndex].dateTimeRow = tempTimeLapseBatchData.dateTimeRow;
+        customElements[this.domain.timeLapseElementIndex].dateTimeRow = tempTimeLapseBatchData.dateTimeRow;
         if (tempTimeLapseBatchData.completionDate) {
-            this.customDataCaptureView[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = this.frmtDateToDate(tempTimeLapseBatchData.completionDate);
+            customElements[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = this.frmtDateToDate(tempTimeLapseBatchData.completionDate);
         }
         if (this.domain.currentSelectedTimeLapseBatchRecord) {
-            this.customDataCaptureView[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber = this.domain.currentSelectedTimeLapseBatchRecord.batchNumber;
-            this.customDataCaptureView[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = this.frmtDateToDate(this.domain.currentSelectedTimeLapseBatchRecord.startDateTime);
+            customElements[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber = this.domain.currentSelectedTimeLapseBatchRecord.batchNumber;
+            customElements[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = this.frmtDateToDate(this.domain.currentSelectedTimeLapseBatchRecord.startDateTime);
             this.domain.currentSelectedBatch.quantity = this.domain.currentSelectedTimeLapseBatchRecord.quantity;
             this.domain.currentSelectedTimeLapseBatchRecord = null;
         }
         this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData.attribute);
-        this.timeLapseInfoGridDataCollection[this.customDataCaptureView[this.domain.timeLapseElementIndex].elementId] = tempTimeLapseBatchData.gridRows || [];
+        this.timeLapseInfoGridDataCollection[customElements[this.domain.timeLapseElementIndex].elementId] = tempTimeLapseBatchData.gridRows || [];
+
+        //After rendering time lapse element, need to populate fields with already saved data value
+        if (saveDataFromDb && this.domain.currentSelectedBatch
+            && this.domain.currentSelectedBatch.batchNumber && elementToSaveDataObject) {
+            let timeLapseDataSavedValue = saveDataFromDb.find(item => item.elementId == customElements[this.domain.timeLapseElementIndex].elementId && item.batchNumber == this.domain.currentSelectedBatch.batchNumber);
+            if (timeLapseDataSavedValue) {
+                this.populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue, customElements[this.domain.timeLapseElementIndex], elementToSaveDataObject);
+            }
+        }
     }
 
     batchRecordChanged() {
@@ -13445,6 +13465,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.customDataCaptureInstView = [];
         this.domain.currentSelectedBatch = {};
         this.recordIsViewOnly = this.domain.sfeViewOnly;
+        this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
         //Load custom data capture elements
         let instructionData = this.domain.instructionDataList[this.domain.groupManagementWoTabListingSelectedIdx];
         if (instructionData && instructionData.instructionData && instructionData.instructionData.length > 1) {
@@ -14528,7 +14549,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     this.domain.timeLapseElementIndex = this.customDataCaptureInstView.indexOf(element);
                                     this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
                                     this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
-                                    this.updateTimeLapseView();
+                                    this.updateTimeLapseView(this.customDataCaptureInstView, this.customInstElementsDataFromDb, this.customElementData);
                                 }
                             }
                         });
@@ -16109,7 +16130,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.domain.timeLapseElementIndex = timeLapseElemIdx;
                     this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
                     this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
-                    this.updateTimeLapseView();
+                    this.updateTimeLapseView(this.customDataCaptureView, this.customElementsDataFromDb, this.customElementData);
                 }
             }
         });
@@ -16121,6 +16142,14 @@ class ShopFloorExecutionController extends ComponentController {
             "moduleRev":  moduleRev,
             "moduleName": moduleName
         };
+    }
+
+    populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue, timeLapseElement, savedDataObject) {
+        var endDate = this.frmtDateToDate(timeLapseDataSavedValue.dateValue);
+        savedDataObject[timeLapseDataSavedValue.elementId] = endDate;
+        if (timeLapseElement.dateTimeRow && timeLapseElement.dateTimeRow.completionDate) {
+            this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[timeLapseDataSavedValue.elementId], endDate, timeLapseElement.dateTimeRow.completionDate);
+        }
     }
 }
 

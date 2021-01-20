@@ -1,4 +1,4 @@
-// LINT_TAG 853B78375711519FF266B344A1F6DD9826A8573D0EA6209F945ACAA9201121BC
+// LINT_TAG B7D385993465CE251D00874260949E7D25EC6BF1407F01683AA0961E0E13EB72
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -552,6 +552,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         }
         this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData.attribute);
         this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId] = tempTimeLapseBatchData.gridRows || [];
+
+        //After rendering time lapse element, need to populate fields with already saved data value
+        if (this.domain.customElementsInstDataFromDb && this.domain.currentSelectedBatch
+            && this.domain.currentSelectedBatch.batchNumber && this.customElementInstData) {
+            let timeLapseDataSavedValue = this.domain.customElementsInstDataFromDb.find(item => item.elementId == this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId && item.batchNumber == this.domain.currentSelectedBatch.batchNumber);
+            if (timeLapseDataSavedValue) {
+                this.populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue, this.customDataCaptureInstView[this.domain.timeLapseElementIndex], this.customElementInstData);
+            }
+        }
     }
 
     timeLapseSerializedBatchSelectPromptClickOk() {
@@ -1312,11 +1321,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                 break;
                             }
                             case 'timeLapseEvent': {
-                                var endDate = this.frmtDateToDate(dataFromDb[i].dateValue);
-                                this.customElementInstData[dataFromDb[i].elementId] = endDate;
-                                if (this.customDataCaptureInstView[i].dateTimeRow && this.customDataCaptureInstView[i].dateTimeRow.completionDate) {
-                                    this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[dataFromDb[i].elementId], endDate, this.customDataCaptureInstView[i].dateTimeRow.completionDate);
-                                }
+                                this.populateTimeLapseSegmentFieldsWithSavedValue(dataFromDb[i], this.customDataCaptureInstView[j], this.customElementInstData);
                                 break;
                             }
                             case 'customDataCalculation': {
@@ -2346,6 +2351,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly
         || this.domain.currentSelectedBatch.status == 'C' || this.domain.sfeViewOnly;
         this.customElementInstData = {};
+        this.buildCustomDataElements();
         this.updateInstView(this.domain.customElementsInstDataFromDb, null, this.domain.currentSelectedBatch);
     }
     doFocus() {
