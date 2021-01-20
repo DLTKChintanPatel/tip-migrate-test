@@ -1,4 +1,4 @@
-// LINT_TAG EAFCA86C5E700C972B5320175CA4B84E2486F73A80B936EBFB24834FE4401335
+// LINT_TAG ED3688D14F4CDEF9B0BE4FABE88CC31FE5879BA0D9156DA8BA68E3EEB821F78E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5754,7 +5754,7 @@ public class InspectionService {
             } else {
                 critRequest.setPartNumber(ipSetup.getDfltKeyValue());
             }
-            if ( !isNullorEmpty(ipRecord.getPartRevision())) {
+            if ( !isNullorEmpty(ipRecord.getPartRevision()) && "F".equals(ipSetup.getIgnorePartRev())) {
                 critRequest.setPartRevision(ipRecord.getPartRevision());
             }
             if ( !isNullorEmpty(ipRecord.getCustomerNumber())) {
@@ -5800,6 +5800,7 @@ public class InspectionService {
             if (ipResult != null) {
                 BeanUtils.copyProperties(ipCriteriaData, ipResult);
                 ipCriteriaData.setCritSN(ipResult.getCritSn());
+                ipCriteriaData.setPk(ipResult.getIpResultPk());
             } else {
                 //we need to add the criteria to the inspection
                 specificCriteriaData = specificCriteriaDataMap.get(measurementData.getCritCode());
@@ -5828,9 +5829,9 @@ public class InspectionService {
                 ipCriteriaData.setRevision(1L);
                 
                 insertCriteriaRequest.setIpCrit(ipCriteriaData);
-                
-                this.insertCommonCriteria(insertCriteriaRequest);
-                                
+
+                InsertCommonCriteriaResponseDTO insertedCriteria = this.insertCommonCriteria(insertCriteriaRequest);
+                ipCriteriaData.setPk(insertedCriteria.getIpCrit().get(0).getPk());
             } 
             
             if (specificCriteriaDataMap.containsKey(measurementData.getCritCode())){
@@ -5895,7 +5896,7 @@ public class InspectionService {
         inspectionData.setIpCrit(inspectionCriteriaList);
 
         inspectionData.setIsCriteriaRowSaving(true);
-        
+
         this.saveInspectionRow(inspectionData);
 
         return response;
