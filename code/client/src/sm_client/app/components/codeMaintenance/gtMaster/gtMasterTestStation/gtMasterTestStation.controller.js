@@ -1,4 +1,4 @@
-// LINT_TAG A35D97ACB72EE47BC98B3BC5D4703C533FDF0E4EEBA04AFDB0DB6497F1AA05C9
+// LINT_TAG F6F3D16223EC29FEFC2E4009EAEE7360B859CA9B4643FA10BE8A420D3E35B16F
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -277,7 +277,13 @@ class GTMasterTestStationController extends GTMasterController {
                     params.oldRecordKey = this.oldRecord.gtMasterPk ? this.oldRecord.gtMasterPk : 0;
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_SUB_TOOL_NUM_EXIST;
-                    angular.element('#gtMastertestStationWarningModal').modal('show');
+                    let duplicateRecord = data[i];
+                    let isMultiSelected = this.multiSelectProgramFindForm;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                        if (!isMultiSelected && duplicateRecord.isNew) {
+                            this.rowCancelChanges();
+                        }
+                    });
                     if (data[i].gtMasterPk == 0) {
                         //this.setParamOnError();
 

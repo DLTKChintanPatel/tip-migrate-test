@@ -591,7 +591,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
                 "drilldownClickEventName": "statusCodeLoginDrillDownOpen",
-                "helpdoc_key": "REVISED_BY"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "statusCodeDate",

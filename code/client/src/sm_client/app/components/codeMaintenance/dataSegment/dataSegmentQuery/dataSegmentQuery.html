@@ -77,19 +77,19 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATA_CAPTURE_LEVEL}}">{{vm.vari[0].DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" ng-model="vm.dataCaptureLevel" value="O" ng-focus="vm.helpModalListener(OPERATION, 'Data_Capture_Level')" />
+                        <input type="radio" ng-model="vm.dataCaptureLevel" value="O" ng-focus="vm.helpModalListener(OPERATION, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:9')" />
                         <label>{{vm.vari[0].OPERATION}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" ng-model="vm.dataCaptureLevel" value="P" ng-focus="vm.helpModalListener(PIECE, 'Data_Capture_Level')" />
+                        <input type="radio" ng-model="vm.dataCaptureLevel" value="P" ng-focus="vm.helpModalListener(PIECE, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')" />
                         <label>{{vm.vari[0].PIECE}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" ng-model="vm.dataCaptureLevel" value="" ng-focus="vm.helpModalListener(IGNORE, 'Data_Capture_Level')" />
+                        <input type="radio" ng-model="vm.dataCaptureLevel" value="" ng-focus="vm.helpModalListener(IGNORE, 'Data_Capture_Level',  '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:11')" />
                         <label>{{vm.vari[0].IGNORE}}</label>
                     </div>
                 </div>
@@ -98,7 +98,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <div dx-check-box="{value: true}" ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:9')" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:12')" ></div>
                 <label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>

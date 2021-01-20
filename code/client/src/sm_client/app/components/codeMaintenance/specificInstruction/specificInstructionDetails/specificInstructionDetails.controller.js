@@ -683,7 +683,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     };
                 }
                 this.specificInstructionDetailsService.saveOrUpdateSpecificInstructionData( params ).then( data =>{
-                    if ( data.message == "DUPLICATE_SPECIFIC_INSTRUCTION" ) {
+                    if ( data.message == "DUPLICATE_ACTIVE_SPECIFIC_INSTRUCTION" ) {
                         this.warningMessage = this.vari[0][data.message];
                         angular.element( "#specificInstructionDetailsWarningModal" ).modal( "show" );
                     } else if ( data.message == "NO_DATA_CHANGES" ) {
