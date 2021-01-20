@@ -226,7 +226,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DUE_DATE"
+                "helpdoc_key": "DATE_DUE"
             },
             {
                 "id":                      "commRefNum",

@@ -197,13 +197,13 @@
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="planningGroup">{{vm.vari[0].PLANNING_GROUP}}</label>
                 <input type="text" maxlength="30" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.dataObject.planningGroup"
-                ng-focus="vm.helpModalListener(vm.vari[0].PLANNING_GROUP, 'PLANNING_GROUP', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:23')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].PLANNING_GROUP, 'GROUP_By', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:23')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="priority">{{vm.vari[0].SFE_PRIORITY}}</label>
                 <select ng-model="vm.dataObject.priority" class="form-control input-sm"
                     ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"
-                    ng-focus="vm.helpModalListener(vm.vari[0].SFE_PRIORITY, 'Sfe_Priority', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:24')" ></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].SFE_PRIORITY, 'Priority', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:24')" ></select>
             </div>
         </div>
         <div class="row">
@@ -315,7 +315,7 @@
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="groupNumber">{{vm.vari[0].GROUP_NUMBER}}</label>
                 <input type="text" class="form-control input-sm" ng-model="vm.dataObject.groupNumber"
-                ng-focus="vm.helpModalListener(vm.vari[0].GROUP_NUMBER, 'GROUP_NUMBER', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:41')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].GROUP_NUMBER, 'GROUP_CODE', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:41')" >
             </div>
         </div>
         
