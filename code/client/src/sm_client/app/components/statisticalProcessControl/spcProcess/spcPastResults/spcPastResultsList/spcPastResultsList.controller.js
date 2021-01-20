@@ -1,4 +1,4 @@
-// LINT_TAG 72DAFB99EE5D6968980B5F46495EEDC4A26E34C44E1C47A50852D9F9AD11430C
+// LINT_TAG 40291AC287FB885B4803D0839B594CA07EA633FC991E46D565CF7F4D689F385
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller';
@@ -59,6 +59,28 @@ class SpcPastResultsListController extends SpcPastResultsController {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
+                //Override coloring based on refined sortOptions
+                //as sortOptions are getting additional garbage item even when no sorting is applied
+                sortOptions = sortOptions.filter(option => typeof (option.selector) === 'string');
+                sortOptions = sortOptions.length > 0 ? sortOptions : null;
+
+                var filteredIcons = e.element.find('.dx-header-row .dx-header-filter:not(.dx-header-filter-empty)');
+                $.each(filteredIcons, function(ind, item) {
+                    //$(item).closest('td').addClass('.filterApplied');
+                    $(item).closest('td').css('background-color', '#FAD6D3');   //Change to same color as filter-row
+                    $(item).closest('td').css('color', '#000000');  //tipweb-hex-dark-clr
+                });
+                var notFilteredIcons = e.element.find('.dx-header-row .dx-header-filter.dx-header-filter-empty');
+                $.each(notFilteredIcons, function(ind, item) {
+                    //$(item).closest('td').removeClass('.filterApplied');
+                    if ((filteredIcons && filteredIcons.length > 0) || sortOptions || filter) {
+                        $(item).closest('td').css('background-color', '#FAD6D3');   //Change to same color as filter-row
+                        $(item).closest('td').css('color', '#000000');  //tipweb-hex-dark-clr
+                    } else {
+                        $(item).closest('td').css('background-color', '#FFFFFF');   //tipweb-normal-clr
+                        $(item).closest('td').css('color', '#3178B9');
+                    }
+                });
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -83,7 +105,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self.domain.gridDataResults = items;
-                            self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(this.domain.currentSelectedRecord);
+                            self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(self.domain.currentSelectedRecord);
                         });
                 }
             }
