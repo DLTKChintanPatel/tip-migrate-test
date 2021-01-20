@@ -1,4 +1,4 @@
-// LINT_TAG 42F328A9009BCB902D2F9F35ACA9BB3D78BB64155ECB5795631594BA335D04C
+// LINT_TAG B38B691DD221C9ED79EE9C8040ED7F0EA172FD9A52A1210ECE8465BEE98CBC96
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -4146,30 +4146,48 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         if(!isNullorEmpty(request.getWorkOrder()) ) {
             cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
+        }else{
+            cr.add(Restrictions.or(Restrictions.eq("workOrder", ""), Restrictions.isNull("workOrder")));
         }
         if(!isNullorEmpty(request.getInventoryItemNumber())) {
             cr.add(Restrictions.eq("inventoryItemNumber", request.getInventoryItemNumber()));
+        }else{
+            cr.add(Restrictions.or(Restrictions.eq("inventoryItemNumber", ""), Restrictions.isNull("inventoryItemNumber")));
         }
         if(!isNullorEmpty(request.getLotCode())) {
             cr.add(Restrictions.eq("ulLotCode", request.getLotCode()));
+        }else{
+            cr.add(Restrictions.or(Restrictions.eq("ulLotCode", ""), Restrictions.isNull("ulLotCode")));
         }
         if(!isNullorEmpty(request.getDateCode())) {
             cr.add(Restrictions.eq("ulDateCode", request.getDateCode()));
+        }else{
+            cr.add(Restrictions.or(Restrictions.eq("ulDateCode", ""), Restrictions.isNull("ulDateCode")));
         }
         if(!isNullorEmpty(request.getTraceCode())) {
             cr.add(Restrictions.eq("ulTraceCode", request.getTraceCode()));
+        }else{
+            cr.add(Restrictions.or(Restrictions.eq("ulTraceCode", ""), Restrictions.isNull("ulTraceCode")));
         }
         if(!isNullorEmpty(request.getHeatCode())) {
             cr.add(Restrictions.eq("ulHeatCode", request.getHeatCode()));
+        }else{
+            cr.add(Restrictions.or(Restrictions.eq("ulHeatCode", ""), Restrictions.isNull("ulHeatCode")));
         }
         if(!isNullorEmpty(request.getLlSerialNumber())) {
             cr.add(Restrictions.eq("ulSerialNumber", request.getLlSerialNumber()));
+        }else{
+            cr.add(Restrictions.or(Restrictions.eq("ulSerialNumber", ""), Restrictions.isNull("ulSerialNumber")));
         }
         if(!isNullorEmpty(request.getLlPartNumber())) {
             cr.add(Restrictions.eq("ulPartNumber", request.getLlPartNumber()));
+        }else{
+            cr.add(Restrictions.or(Restrictions.eq("ulPartNumber", ""), Restrictions.isNull("ulPartNumber")));
         }
         if(!isNullorEmpty(request.getReceiverNumber())) {
             cr.add(Restrictions.eq("ulReceiverNumber", request.getReceiverNumber()));
+        }else{
+            cr.add(Restrictions.or(Restrictions.eq("ulReceiverNumber", ""), Restrictions.isNull("ulReceiverNumber")));
         }
 
         cr.addOrder(Order.asc("ulPartNumber"));
@@ -4183,6 +4201,112 @@ public class ItemDAO extends BaseDAO {
         } else {
             logger.debug("getSnUpperLevel found no matching upper level SN records.");
         }
+
         return snUpperLevel;
+    }
+
+
+    @Transactional
+    public LowerLevelResponseDTO getLowerLevelRecord(SnUpperLevel request, List<String> businessUnits) {
+        StringBuilder sql = getLowerLevelResponseSelect();
+
+        sql.append(" WHERE SN_LOWER_LEVEL.BUSINESS_UNIT = :BUSINESS_UNIT ");
+
+        if(!isNullorEmpty(request.getWorkOrder())) {
+            sql.append(" AND SN_LOWER_LEVEL.WORK_ORDER = :workOrder ");
+        }else {
+            sql.append(" AND (SN_LOWER_LEVEL.WORK_ORDER IS NULL OR SN_LOWER_LEVEL.WORK_ORDER = '') ");
+        }
+        if(!isNullorEmpty(request.getInventoryItemNumber())) {
+            sql.append(" AND SN_LOWER_LEVEL_EXT.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+        }else {
+            sql.append(" AND (SN_LOWER_LEVEL_EXT.INVENTORY_ITEM_NUMBER IS NULL OR SN_LOWER_LEVEL_EXT.INVENTORY_ITEM_NUMBER = '') ");
+        }
+        if(!isNullorEmpty(request.getUlLotCode())) {
+            sql.append(" AND SN_LOWER_LEVEL.LOT_CODE = :lotCode ");
+        }else {
+            sql.append(" AND (SN_LOWER_LEVEL.LOT_CODE IS NULL OR SN_LOWER_LEVEL.LOT_CODE = '') ");
+        }
+        if(!isNullorEmpty(request.getUlDateCode())) {
+            sql.append(" AND SN_LOWER_LEVEL.DATE_CODE = :dateCode ");
+        }else {
+            sql.append(" AND (SN_LOWER_LEVEL.DATE_CODE IS NULL OR SN_LOWER_LEVEL.DATE_CODE = '') ");
+        }
+        if(!isNullorEmpty(request.getUlTraceCode())) {
+            sql.append(" AND SN_LOWER_LEVEL.TRACE_CODE = :traceCode ");
+        }else {
+            sql.append(" AND (SN_LOWER_LEVEL.TRACE_CODE IS NULL OR SN_LOWER_LEVEL.TRACE_CODE = '') ");
+        }
+        if(!isNullorEmpty(request.getUlHeatCode())) {
+            sql.append(" AND SN_LOWER_LEVEL.HEAT_CODE = :heatCode ");
+        }else {
+            sql.append(" AND (SN_LOWER_LEVEL.HEAT_CODE IS NULL OR SN_LOWER_LEVEL.HEAT_CODE = '') ");
+        }
+        if(!isNullorEmpty(request.getUlSerialNumber())) {
+            sql.append(" AND SN_LOWER_LEVEL.LL_SERIAL_NUMBER = :serialNumber ");
+        }else {
+            sql.append(" AND (SN_LOWER_LEVEL.LL_SERIAL_NUMBER IS NULL OR SN_LOWER_LEVEL.LL_SERIAL_NUMBER = '') ");
+        }
+        if(!isNullorEmpty(request.getUlPartNumber())) {
+            sql.append(" AND SN_LOWER_LEVEL.LL_PART_NUMBER = :partNumber ");
+        }else {
+            sql.append(" AND (SN_LOWER_LEVEL.LL_PART_NUMBER IS NULL OR SN_LOWER_LEVEL.LL_PART_NUMBER = '') ");
+        }
+        if(!isNullorEmpty(request.getUlReceiverNumber())) {
+            sql.append(" AND SN_LOWER_LEVEL.RECEIVER_NUMBER = :receiverNumber ");
+        }else {
+            sql.append(" AND (SN_LOWER_LEVEL.RECEIVER_NUMBER IS NULL OR SN_LOWER_LEVEL.RECEIVER_NUMBER = '') ");
+        }
+
+        sql.append(" ORDER BY SN_LOWER_LEVEL.LL_PART_NUMBER ASC ");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
+        query.setParameterList("BUSINESS_UNIT_LIST", businessUnits);
+
+        if(!isNullorEmpty(request.getWorkOrder())) {
+            query.setParameter("workOrder", request.getWorkOrder());
+        }
+        if(!isNullorEmpty(request.getInventoryItemNumber())) {
+            query.setParameter("inventoryItemNumber", request.getInventoryItemNumber());
+        }
+        if(!isNullorEmpty(request.getUlLotCode())) {
+            query.setParameter("lotCode", request.getUlLotCode());
+        }
+        if(!isNullorEmpty(request.getUlDateCode())) {
+            query.setParameter("dateCode", request.getUlDateCode());
+        }
+        if(!isNullorEmpty(request.getUlTraceCode())) {
+            query.setParameter("traceCode", request.getUlTraceCode());
+        }
+        if(!isNullorEmpty(request.getUlHeatCode())) {
+            query.setParameter("heatCode", request.getUlHeatCode());
+        }
+        if(!isNullorEmpty(request.getUlSerialNumber())) {
+            query.setParameter("serialNumber", request.getUlSerialNumber());
+        }
+        if(!isNullorEmpty(request.getUlPartNumber())) {
+            query.setParameter("partNumber", request.getUlPartNumber());
+        }
+        if(!isNullorEmpty(request.getUlReceiverNumber())) {
+            query.setParameter("receiverNumber", request.getUlReceiverNumber());
+        }
+
+        List<Object[]> queryResponseList = query.list();
+
+        LowerLevelResponseDTO lowerLevelResponse = null;
+        if (queryResponseList != null && !queryResponseList.isEmpty()) {
+            lowerLevelResponse = new  LowerLevelResponseDTO(queryResponseList.get(0)); //Return first record in list.
+            if (queryResponseList.size() > 1) {
+                logger.debug("Drill up found " + queryResponseList.size() + " lower level records.");
+            }
+        } else {
+            logger.debug("Drill up found no matching lower level SN records.");
+        }
+
+        return lowerLevelResponse;
     }
 }

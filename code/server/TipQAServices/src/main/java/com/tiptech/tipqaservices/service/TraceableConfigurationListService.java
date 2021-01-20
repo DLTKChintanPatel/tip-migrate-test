@@ -1,4 +1,4 @@
-// LINT_TAG 9B0838AE289B6837D38C3FAF5790298B2203CA0A4976BFBD8591927777790F0F
+// LINT_TAG DB22E4DFDA9AF91A17AC2AD6E8A37B12D8EBD0C22C1DC28E6900E039D32F6FF5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -793,8 +793,18 @@ public class TraceableConfigurationListService {
         businessUnits = businessUnitService.getBusinessUnitList(busUnit);
         GBusinessUnit gbu = businessUnitDAO.getGBusinessUnit(busUnit);
         SnUpperLevelDTO snUpperLevelDto = null;
+        LowerLevelResponseDTO lowerLevelRecord = null;
+        SnUpperLevel snUpperLevel = null;
 
-        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getUlsn(), requestDTO.getUlRev());
+        SnUpperLevel snUpperLevelRecord = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getUlsn(), requestDTO.getUlRev());
+
+        if(snUpperLevelRecord != null){
+            lowerLevelRecord = itemDAO.getLowerLevelRecord(snUpperLevelRecord, businessUnits);
+        }
+
+        if(lowerLevelRecord != null){
+            snUpperLevel = itemDAO.getSnUpperLevel(lowerLevelRecord.getBusinessUnit(), lowerLevelRecord.getLlUlsn(), lowerLevelRecord.getUlRev());
+        }
 
         if(snUpperLevel != null) {
             if(snUpperLevel.getUlConfigMtsn() == null) {
