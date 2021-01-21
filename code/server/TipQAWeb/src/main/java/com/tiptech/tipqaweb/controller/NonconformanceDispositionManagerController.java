@@ -8,10 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.DispositionManagerRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.NcDispositionManagerSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceDispositionManagerDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
-import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.service.NonconformanceDispositionManagerService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
@@ -102,25 +99,25 @@ public class NonconformanceDispositionManagerController {
 
     @RequestMapping(value = "/saveDispositionManagerData", method = RequestMethod.PUT)
     public @ResponseBody
-    List<NonconformanceDispositionManagerDTO> saveDispositionManagerData(@RequestBody DispositionManagerRequestDTO aRequest) {
-        List<NonconformanceDispositionManagerDTO> response = null;
+    DispositionManagerResponseDTO saveDispositionManagerData(@RequestBody DispositionManagerRequestDTO aRequest) {
+        DispositionManagerResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
                 return nonconformanceDispositionManagerService.saveDispositionManagerData(aRequest);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new ArrayList();
-            response.add(new NonconformanceDispositionManagerDTO());
-            response.get(0).setMessage(e.getMessage());
+            response = new DispositionManagerResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
 
     @RequestMapping(value = "/saveDispositionManagerData/cleanup", method = RequestMethod.PUT)
     public @ResponseBody
-    List<NonconformanceDispositionManagerDTO> cleanup(@RequestBody DispositionManagerRequestDTO aRequest, HttpServletRequest request) {
-        List<NonconformanceDispositionManagerDTO> response = null;
+    DispositionManagerResponseDTO cleanup(@RequestBody DispositionManagerRequestDTO aRequest, HttpServletRequest request) {
+        DispositionManagerResponseDTO response = null;
         //if (aRequest.getActionCompletedBy() != null) {
         try {
             if (aRequest != null && aRequest.validate() && aRequest.getActionCompletedBy() != null) {
@@ -128,9 +125,9 @@ public class NonconformanceDispositionManagerController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new ArrayList();
-            response.add(new NonconformanceDispositionManagerDTO());
-            response.get(0).setMessage(e.getMessage());
+            response = new DispositionManagerResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         //}
         try {
@@ -142,10 +139,9 @@ public class NonconformanceDispositionManagerController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new ArrayList();
-            response.add(new NonconformanceDispositionManagerDTO());
-            response.get(0).setMessage(e.getMessage());
-            response.get(0).setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response = new DispositionManagerResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         try {
             if (aRequest != null && aRequest.validate()) {
@@ -153,10 +149,9 @@ public class NonconformanceDispositionManagerController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new ArrayList();
-            response.add(new NonconformanceDispositionManagerDTO());
-            response.get(0).setMessage(e.getMessage());
-            response.get(0).setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response = new DispositionManagerResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
