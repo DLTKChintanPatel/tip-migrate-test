@@ -1,4 +1,4 @@
-// LINT_TAG D689CD7A1D0E55349BB364EF1D941BECF77F5F3009A3E67D70F27236B61AE99F
+// LINT_TAG 68EFAF6B8C3559FA3262C0A24B6FAA10683C4E7B6D0D3553B9CC4CECE89983CE
 'use strict';
 import $log from 'hlog';
 
@@ -27,12 +27,12 @@ class ProcessToCommonRelationDomain {
     }
 
     getCurrentProcessCodeData() {
-        return this.currentProcessData;
+        return this.currentProcessCodeData;
     }
 
     setCurrentProcessCodeData(data) {
         this.currentRecordIndex = this.processList.findIndex(audit => audit.processCode === data.processCode);
-        this.currentProcessData = data;
+        this.currentProcessCodeData = data;
     }
 
     getProcessListForUI() {
@@ -45,7 +45,7 @@ class ProcessToCommonRelationDomain {
 
     clearProcessToCommCritDomain() {
         this.processList = [];
-        this.currentProcessData = {};
+        this.currentProcessCodeData = {};
         this.currentProcessRecordIndex = 0;
         this.processListForUI = [];
         this.processGridState = {};
