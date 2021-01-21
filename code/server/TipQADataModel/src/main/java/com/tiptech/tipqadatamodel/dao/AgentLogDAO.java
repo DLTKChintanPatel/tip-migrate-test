@@ -122,7 +122,7 @@ public class AgentLogDAO {
         return response;
     }
     
-    public long pushAgentLog(AgentLogDTO agentLogDTO, boolean insertOnlyDetail) throws SQLException {
+    public synchronized long pushAgentLog(AgentLogDTO agentLogDTO, boolean insertOnlyDetail) throws SQLException {
         long response = 0L; 
         if (!Objects.isNull(agentLogDTO)) {
             Transaction tx = null;
@@ -150,7 +150,7 @@ public class AgentLogDAO {
         return response;
     }
 
-    public long pushAgentLog(List<AgentLogDTO> agentLogDTOs, boolean insertOnlyDetail) throws SQLException {
+    public synchronized long pushAgentLog(List<AgentLogDTO> agentLogDTOs, boolean insertOnlyDetail) throws SQLException {
         long response = 0L;
         if (agentLogDTOs != null && !agentLogDTOs.isEmpty()) {
 

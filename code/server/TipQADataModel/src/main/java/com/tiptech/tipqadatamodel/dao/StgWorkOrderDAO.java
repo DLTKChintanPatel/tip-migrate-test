@@ -1,4 +1,4 @@
-// LINT_TAG FB8BEE25F1A5D8241F6B492F2CBFA1E9A897C16143183E6A3510B8017A442B39
+// LINT_TAG 3E7071934C94BF842F57C1C737B99A014FCD06A339DD36674A009A9B44BFDF54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -131,7 +131,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         Criteria cr = session.createCriteria(IntSnTransTmp.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("rStatus", "A"));
         List<IntSnTransTmp> response = (List<IntSnTransTmp>) cr.list();
         return response;
     }
@@ -140,7 +140,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IntSnTransTmp.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", rStatus));
+        cr.add(Restrictions.eq("rStatus", rStatus));
         if(workOrder != null) {
             cr.add(Restrictions.eq("workOrder", workOrder));
         }

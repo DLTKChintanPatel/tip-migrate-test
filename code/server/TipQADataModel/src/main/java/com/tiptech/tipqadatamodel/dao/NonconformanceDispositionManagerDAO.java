@@ -1,4 +1,4 @@
-// LINT_TAG CE5AB4A51F10980F7063466F1A97BE7C8D3FFB98D699E596CC19E406DB9C0074
+// LINT_TAG B12C7204DD39E3610FD89B524BBFE11CC171E4A3276A24460365F4ADB2BD2EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -481,5 +481,19 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
             response = qlist.get( 0 );
         }
         return response;
+    }
+
+    public NcDispManager getDispositionManagerRecord(DispositionManagerRequestDTO aRequest) throws Exception{
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcDispManager.class);
+
+        cr.add(Restrictions.eq("businessUnit", aRequest.getBusinessUnit()));
+        cr.add(Restrictions.eq("ncsn", aRequest.getNcsn()));
+        cr.add(Restrictions.eq("ncLetter", aRequest.getNcLetter()));
+        cr.add(Restrictions.eq("lineNumber", aRequest.getLineNumber()));
+
+        NcDispManager dispManager = (NcDispManager) cr.uniqueResult();
+
+        return dispManager;
     }
 }

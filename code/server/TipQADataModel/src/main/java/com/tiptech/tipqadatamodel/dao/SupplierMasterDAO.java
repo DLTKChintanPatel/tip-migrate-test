@@ -259,24 +259,24 @@ public class SupplierMasterDAO {
         sql.append("G_VENDOR_SITES.ENTID_UN_DUNS, \n");         //53
 
         //For ratings
-        sql.append("       vr.overall, \n");
-        sql.append("       vr.o_3_month,  \n");
-        sql.append("       vr.o_6_month,  \n");
-        sql.append("       vr.o_12_month,  \n");
-        sql.append("       vr.q_overall,  \n");
-        sql.append("       vr.q_3_month,  \n");
-        sql.append("       vr.q_6_month,  \n");
-        sql.append("       vr.q_12_month,  \n");
-        sql.append("       vrqm.delivery_1_month,  \n");
-        sql.append("       vrqm.delivery_3_month,  \n");
-        sql.append("       vrqm.delivery_6_month,  \n");
-        sql.append("       vrqm.delivery_12_month  \n");
+        sql.append("       vr.overall, \n");    //54
+        sql.append("       vr.o_3_month,  \n");    //55
+        sql.append("       vr.o_6_month,  \n");    //56
+        sql.append("       vr.o_12_month,  \n");    //57
+        sql.append("       vr.q_overall,  \n");    //58
+        sql.append("       vr.q_3_month,  \n");    //59
+        sql.append("       vr.q_6_month,  \n");    //60
+        sql.append("       vr.q_12_month,  \n");    //61
+        sql.append("       vrqm.delivery_1_month,  \n");    //62
+        sql.append("       vrqm.delivery_3_month,  \n");    //63
+        sql.append("       vrqm.delivery_6_month,  \n");    //64
+        sql.append("       vrqm.delivery_12_month  \n");    //65
 
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
-            sql.append(", G_VENDOR_SITES.CONTACT1, \n");      // 54
-            sql.append("G_VENDOR_SITES.CONTACT1_PHONE, \n");// 55
-            sql.append("G_VENDOR_SITES.CONTACT1_EMAIL, \n");// 56
-            sql.append("G_VENDOR_SITES.SITE_CODE ");      // 57
+            sql.append(", G_VENDOR_SITES.CONTACT1, \n");      //66
+            sql.append("G_VENDOR_SITES.CONTACT1_PHONE, \n");// 67
+            sql.append("G_VENDOR_SITES.CONTACT1_EMAIL, \n");// 68
+            sql.append("G_VENDOR_SITES.SITE_CODE ");      // 69
         }
 
         sql.append(", G_VENDOR_SURVEY.SURVEY_LAST \n");
@@ -449,7 +449,6 @@ public class SupplierMasterDAO {
             supplier.setEntidDCageCode((String)item[51]);
             supplier.setEntidLdDoDaac((String)item[52]);
             supplier.setEntidUnDuns((String)item[53]);
-            int startIndexForAdditionalFields = 54;
 
             //getRatingInfo(supplier, buInfo);
             supplier.setOverall1Month((item[54] != null)?((BigDecimal)item[54]) : null);
@@ -464,6 +463,7 @@ public class SupplierMasterDAO {
             supplier.setDelivery3Month((item[63] != null)?((BigDecimal)item[63]) : null);
             supplier.setDelivery6Month((item[64] != null)?((BigDecimal)item[64]) : null);
             supplier.setDelivery12Month((item[65] != null)?((BigDecimal)item[65]) : null);
+            int startIndexForAdditionalFields = 66;
 
             if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
                 supplier.setQualityContact((String) item[66]);
