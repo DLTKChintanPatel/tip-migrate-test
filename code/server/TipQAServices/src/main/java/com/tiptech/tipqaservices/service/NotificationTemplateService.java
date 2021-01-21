@@ -1,4 +1,4 @@
-// LINT_TAG A83304644049542CBAC9135071E8866E25083E8167AFBB1D4D18D5D06DDF5EF3
+// LINT_TAG B6C62F875D8418DC7C9A1134571E2801463882A7F87F2AEF956C5A98B0D97493
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2191,7 +2191,7 @@ public class NotificationTemplateService {
     public Boolean writeEmailRecordForCh(org.hibernate.Session session, ChIdentification chRecord,
                                          String templateDescription, String comments, boolean escalation, String toId,
                                          AcIds acIds, String ccLoginId, boolean forApprovalRow, boolean isProcessing) throws Exception {
-        Boolean response = false;
+        Boolean response = true;
         if (chRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
                 templateDescription = escalation ? "Default CH Escalation Template" : "Default CH Notification " +
