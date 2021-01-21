@@ -1,4 +1,4 @@
-// LINT_TAG C614AE8AB253DE6646E857DE689DEA76B0E957D25F30F69244420CDB252E35BF
+// LINT_TAG 481FCFB1A0C9B2864FE06F07D98D41BF27D4E6A8488C828F9E6E261886599B88
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3663,8 +3663,13 @@ public class InterfaceToTipQaDataService {
                 if(!processLowerConfigForBomExplosion(lowerConfigProcessedCnt,llsn , filteredList.size())){
                     continue;
                 }
-                BigDecimal llQuantity = filteredList.get(i)[1] == null ? null : BigDecimal.valueOf(
-                        (Double) filteredList.get(i)[1]);
+                BigDecimal llQuantity = null;
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                    llQuantity = filteredList.get(i)[1] == null ? null : (BigDecimal) filteredList.get(i)[1];
+                }else{
+                    llQuantity = filteredList.get(i)[1] == null ? null : BigDecimal.valueOf(
+                            (Double) filteredList.get(i)[1]);
+                }
                 if (llQuantity != null && llQuantity.compareTo(qtyPerLine) < 0) {
                     qtyAllocated = qtyAllocated.add(llQuantity);
                 } else {
@@ -3779,9 +3784,17 @@ public class InterfaceToTipQaDataService {
 
         SnLowerLevel snLowerLevel = stgWoPickListDAO.getSnLowerLevel(llsn.longValue(), businessUnit);
         snLowerLevel.setLlComponentBomConfigId((String) lowerObject[0]);
-        snLowerLevel.setLlQuantity(lowerObject[1] == null ? null : BigDecimal.valueOf((Double) lowerObject[1]));
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            snLowerLevel.setLlQuantity(lowerObject[1] == null ? null : (BigDecimal) lowerObject[1]);
+        }else{
+            snLowerLevel.setLlQuantity(lowerObject[1] == null ? null : BigDecimal.valueOf((Double) lowerObject[1]));
+        }
         snLowerLevel.setLlRefDesignator((String) lowerObject[2]);
-        snLowerLevel.setTotalQuantity(lowerObject[4] == null ? null : BigDecimal.valueOf((Double) lowerObject[4]));
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            snLowerLevel.setTotalQuantity(lowerObject[4] == null ? null : (BigDecimal) lowerObject[4]);
+        }else{
+            snLowerLevel.setTotalQuantity(lowerObject[4] == null ? null : BigDecimal.valueOf((Double) lowerObject[4]));
+        }
         snLowerLevel.setLlPartNumber((String) lowerObject[5]);
         snLowerLevel.setLlSerialNumber((String) lowerObject[6]);
         snLowerLevel.setLotCode((String) lowerObject[7]);
