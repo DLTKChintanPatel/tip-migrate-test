@@ -1,4 +1,4 @@
-// LINT_TAG DE8AA927B4CC9804EDDF79666C8DCAFE0A5DD1119CC568289A46BCF66F7BF5AF
+// LINT_TAG 525AE6250DE6331E80E176778D7438F3AB327638BA141399980E0E49CBB95FEC
 package com.tiptech.tipqadatamodel.dao;
 
 /**
@@ -237,7 +237,7 @@ public class SerialDAO extends BaseDAO {
         result.setPrevWorkOrder( (String) item[86] );
         result.setProject( (String) item[87] );
 //        result.setQueTimeHrs( (String) item[88] );
-        result.setRStatus( (String) item[89] );
+        result.setrStatus( (String) item[89] );
         result.setRawUid( (String) item[90] );
         result.setRetestInsp( (String) item[91] );
         result.setSerialnum( (String) item[92] );

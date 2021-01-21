@@ -1,4 +1,4 @@
-// LINT_TAG 4094618EEAA89FAD79EA2DA0748E566015F9340C63096655FEBF7877DC49F9D
+// LINT_TAG 977294FFE6DDD3FFF555D61C887B37054327F9288D00056315D3D45895D2EF51
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -121,7 +121,7 @@ public class IntSnTransTmp  extends DomainBase {
      private String traceCode;
      private Long partModSn;
      private String componentSn;
-     private String RStatus;
+     private String rStatus;
      private Long nextOperationStepOrder;
      private String factoryCode;
      private Long stepOrderSub;
@@ -892,12 +892,12 @@ public class IntSnTransTmp  extends DomainBase {
     public void setComponentSn(String componentSn) {
         this.componentSn = componentSn;
     }
-    public String getRStatus() {
-        return this.RStatus;
+    public String getrStatus() {
+        return this.rStatus;
     }
     
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
     public Long getNextOperationStepOrder() {
         return this.nextOperationStepOrder;

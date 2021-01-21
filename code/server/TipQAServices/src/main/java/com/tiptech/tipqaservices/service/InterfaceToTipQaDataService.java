@@ -1,4 +1,4 @@
-// LINT_TAG 481FCFB1A0C9B2864FE06F07D98D41BF27D4E6A8488C828F9E6E261886599B88
+// LINT_TAG 22D7E46CC82D700DB9CFE37C9744738C2267B76890905E87A27AD79DA55996F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4497,7 +4497,7 @@ public class InterfaceToTipQaDataService {
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                         }
                     }
-                    if("A".equals(transTmp.getRStatus())) {
+                    if("A".equals(transTmp.getrStatus())) {
                         changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, true);
                     }
                 }
@@ -4613,9 +4613,9 @@ public class InterfaceToTipQaDataService {
         try {
             if (intSnTransTmp != null) {
                 if (!isSuccess) {
-                    intSnTransTmp.setRStatus("E");
+                    intSnTransTmp.setrStatus("E");
                 } else {
-                    intSnTransTmp.setRStatus("C");
+                    intSnTransTmp.setrStatus("C");
                 }
                 response = stgWorkOrderDAO.saveIntSnTransTmp(intSnTransTmp, false, logId, agentInfo);
             }
@@ -4645,7 +4645,7 @@ public class InterfaceToTipQaDataService {
             traceableReqDto.setLotCode(lotCode);
         }
         traceableReqDto.setInventoryItemNumber(inventoryItemNumber);
-        traceableReqDto.setIsLotCode("P".equals(intSn.getRStatus()) ? true : false);
+        traceableReqDto.setIsLotCode("P".equals(intSn.getrStatus()) ? true : false);
         if(!isNullorEmpty(workOrder)) {
             traceableReqDto.setWorkOrder(workOrder);
         }

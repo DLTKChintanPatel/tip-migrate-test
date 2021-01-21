@@ -1,4 +1,4 @@
-// LINT_TAG CFD2FFCAF58939EAC93C545591CBE7D466737F532F230AFFC2B2E9CFF356A696
+// LINT_TAG 2279935A97E477BCE0B61D82A3CE94A0CA19DD654E050B9BABE6D8E53DC142B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
@@ -1159,9 +1158,6 @@ public class InterfaceDAO {
                                                             CriteriaBuilder builder, Root<T> root) {
         List<Predicate> predicates = new ArrayList<>();
         String rStatusField = "rStatus";
-        if(agentMaintenanceGridDataQueryDTO.getDomain() == IntSnTransTmp.class) {
-            rStatusField = "RStatus";
-        }
         String businessUnitField = "businessUnit";
         if(agentMaintenanceGridDataQueryDTO.getDomain() == StgPersonnel.class) {
             businessUnitField = "dfltBusinessUnit";

@@ -1,4 +1,4 @@
-// LINT_TAG 20288FE098FE4DDFA3582EF172F80095BF9EE80E6D81D4BDC09762D52F578791
+// LINT_TAG DF8CF2331985E228A9A08DE9CE7B62972C484F52C5A10DC4352D1531D568FDC3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -907,7 +907,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         intSnTransTmp.setOperator(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         intSnTransTmp.setFromHost("T");
         intSnTransTmp.setBusinessUnit(agentInfo.getBusinessUnit());
-        intSnTransTmp.setRStatus("A");
+        intSnTransTmp.setrStatus("A");
     }
 
     public Boolean processSubAgentWoSNAssign(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder,
@@ -1162,7 +1162,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             newSn.setComponent(itemMasterForGeneration.getPartNumber());
             newSn.setPartRev(workOrder.getPartRevision());
             newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
-            newSn.setRStatus("A");
+            newSn.setrStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
@@ -1443,7 +1443,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         intSnTransTmp.setPartRev(workOrder.getPartRevision());
         intSnTransTmp.setLotCode(workOrder.getWorkOrder());
         intSnTransTmp.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
-        intSnTransTmp.setRStatus("P");
+        intSnTransTmp.setrStatus("P");
         intSnTransTmp.setSerialnum(null);
         intSnTransTmp.setOpdatetime(dateUtils.getDateTime());
         intSnTransTmp.setOperator("system");
