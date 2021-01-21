@@ -289,7 +289,7 @@ class RiMaintenanceController extends ComponentController {
                 } else {
                     // If there are Warnings, user must accept them to continue
                     if (this.domain.savedDataConfirmMsgs != []) {
-                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
                     } else {
                         resolve();
                     }
@@ -314,11 +314,11 @@ class RiMaintenanceController extends ComponentController {
                         reject(response);
                     } else {
                         this.userAcceptedWarnings.push(this.domain.focusId);
-                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
                     }
                 });
             } else {
-                this.saveFunction(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+                this.saveFunction(serialOnly).then(res => resolve(res)).catch(err => reject(err));
             }
         });
     }
