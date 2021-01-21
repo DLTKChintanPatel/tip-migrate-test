@@ -1025,7 +1025,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                 params.releaseNum = self.smDocumentsSubmittal.poReleaseNum;
                 params.receiverNum = self.smDocumentsSubmittal.receiverNum;
                 params.supplier = self.domain.currentSupplierNumber;
-                params.siteCode = self.domain.currentSiteCode;
+                params.siteCode = self.domain.currentSiteCode ? self.domain.currentSiteCode : (self.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? self.userData.businessUnitObj.defaultSiteCode : "");
                 self.dataService.addDmDocument( params )
                     .then( data => {
                         $log.info( 'attachmentDocs: ', data );
