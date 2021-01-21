@@ -1,4 +1,4 @@
-// LINT_TAG 56EA2E2044E559C09E3B6BD8EA5621323C4D3A2E312ABB09ADE099091AF85A49
+// LINT_TAG FE029CE2BF1F52C56C4D0617307869119035DB39D276DA29FEAB9C6D436C28ED
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -4144,15 +4144,16 @@ public class ItemDAO extends BaseDAO {
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
         cr.add(Restrictions.eq("RStatus", "A"));
-        if(!isNullorEmpty(request.getWorkOrder()) ) {
-            cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("workOrder", ""), Restrictions.isNull("workOrder")));
-        }
         if(!isNullorEmpty(request.getInventoryItemNumber())) {
             cr.add(Restrictions.eq("inventoryItemNumber", request.getInventoryItemNumber()));
         }else{
             cr.add(Restrictions.or(Restrictions.eq("inventoryItemNumber", ""), Restrictions.isNull("inventoryItemNumber")));
+
+            if(!isNullorEmpty(request.getWorkOrder()) ) {
+                cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
+            }else{
+                cr.add(Restrictions.or(Restrictions.eq("workOrder", ""), Restrictions.isNull("workOrder")));
+            }
         }
         if(!isNullorEmpty(request.getLotCode())) {
             cr.add(Restrictions.eq("ulLotCode", request.getLotCode()));
