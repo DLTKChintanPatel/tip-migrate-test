@@ -1,4 +1,4 @@
-// LINT_TAG B7D385993465CE251D00874260949E7D25EC6BF1407F01683AA0961E0E13EB72
+// LINT_TAG 89A23860C7390517EF5DCCABD7A0555CC93DA1DFF15A1B194DD63EC247612260
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1450,7 +1450,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 });
             } else {
                 //Un-Stamp
-                this.customElementInstData[element.id] = "";
+                this.customElementInstData[element.id] = null;
+                this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[element.elementId], this.customElementInstData[element.id], element.dateTimeRow.completionDate);
             }
         } else if ((!element.dataSource[element.bindValue2] && element.elementType == "timeControlled") || (!element.dataSource[element.bindValue] && element.elementType == "datetime")) {
             //Stemp
