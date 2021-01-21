@@ -24,7 +24,6 @@ import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GSnTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
@@ -76,9 +75,9 @@ import com.tiptech.tipqadatamodel.dao.StgGtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.StgGtCalResultDAO;
 import com.tiptech.tipqadatamodel.dao.StgGtCalStdUsedDAO;
 import com.tiptech.tipqadatamodel.dao.StgGtTstStationDAO;
+import com.tiptech.tipqadatamodel.dao.StgInventoryTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
 import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
-import com.tiptech.tipqadatamodel.dao.StgLotTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.StgNonconformDAO;
 import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
 import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
@@ -92,7 +91,6 @@ import com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
 import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
 import com.tiptech.tipqadatamodel.dao.StgSnConfigDAO;
-import com.tiptech.tipqadatamodel.dao.StgSnTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.StgSpecificCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoCustomerDAO;
@@ -218,6 +216,7 @@ import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
 import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
 import com.tiptech.tipqadatamodel.domain.StgGtTstStation;
+import com.tiptech.tipqadatamodel.domain.StgInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
@@ -587,13 +586,18 @@ public class InterfaceToTipQaDataService {
     private StgPersonnelBumDAO stgPersonnelBumDAO;
 
     @Autowired
+    private StgInventoryTransactionsDAO stgInventoryTransactionsDAO;
+
+    /*@Autowired
     private StgSnTransactionsDAO stgSnTransactionsDAO;
 
     @Autowired
     private StgLotTransactionsDAO stgLotTransactionsDAO;
 
+
     @Autowired
     private GSnTransactionsDAO gSnTransactionsDAO;
+    */
 
     @Autowired
     private GLotTransactionsDAO gLotTransactionsDAO;
@@ -7506,11 +7510,74 @@ public class InterfaceToTipQaDataService {
     }
 
     public Boolean processAgentInventory(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
-        Boolean response = processSnTransaction(businessUnit, agentInfo, logId);
-        response = processLotTransaction(businessUnit, agentInfo, logId) && response;
-        return response;
+        /*Boolean response = processSnTransaction(businessUnit, agentInfo, logId);
+        response = processLotTransaction(businessUnit, agentInfo, logId) && response;*/
+        return processInventoryTransactions(businessUnit, agentInfo, logId);
     }
 
+    private Boolean processInventoryTransactions(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
+        try {
+
+            agentLog.pushAgentLogDetail(logId, agentInfo,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Processing Inventory Transactions");
+            List<StgInventoryTransaction> stgInventoryTransactionsList = stgInventoryTransactionsDAO.getSTGInventoryTransactions(businessUnit);
+            agentRecordProcessCount = stgInventoryTransactionsList.size();
+            for (StgInventoryTransaction stgInvTransaction : stgInventoryTransactionsList) {
+                String errorMessage = null;
+                String logMessage = String.format(
+                        "Inventory Transaction Record Part Number: %s, Quantity: %s, " + "Lot Code: %s, Lot Expiration Date:" +
+                                " %s, Warehouse: %s, " + "Subinventory: %s",
+                        stgInvTransaction.getPartNumber(), stgInvTransaction.getTransactionQuantity(),
+                        stgInvTransaction.getLotNumber(), String.valueOf(stgInvTransaction.getExpirationDate()),
+                        stgInvTransaction.getWarehouse(), stgInvTransaction.getSubinventory());
+
+
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage,
+                        logs);
+                GLotTransactions gInventoryTransaction = gLotTransactionsDAO.getGInvTransactionFromStg(stgInvTransaction);
+                Boolean newRecord = !(gInventoryTransaction.getgLotTransactionsPk() > 0L);
+
+                if ("D".equals(stgInvTransaction.getTransType()) && !newRecord) {
+                    gInventoryTransaction.setrStatus("I");  //Inactivate the commodity in main table
+                }
+                gInventoryTransaction.setHostLastImportDate(stgInvTransaction.getHostLastImportDate());
+                gInventoryTransaction.setHostMrpType(stgInvTransaction.getHostMrpType());
+                gInventoryTransaction.setHostOrganization(stgInvTransaction.getHostOrganization());
+                String[] propertiesToSkip = {"rStatus"};
+                applyOverwriteSettings(logId, agentInfo, stgInvTransaction, gInventoryTransaction, newRecord,
+                        new HashMap<>(), propertiesToSkip);
+                Boolean saveResult = false;
+                try {
+                    saveResult = gLotTransactionsDAO.saveGLotTransaction(gInventoryTransaction, newRecord);
+                } catch (Exception ex) {
+                    saveResult = false;
+                    errorMessage = ex.getMessage();
+                    logger.error(ex);
+                }
+                stgInvTransaction.setrStatus(saveResult ? "C" : "E");
+                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgInvTransaction);
+                stgInventoryTransactionsDAO.saveInventoryTransaction(stgInvTransaction, false, logId, agentInfo, logs);
+
+            }
+            response = true;
+        } catch (Exception e) {
+            String stackTrace = AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processInventoryTransactions Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error(e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Completed Processing Inventory Transactions");
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentRecordProcessCount + " Records have been processed by the LotTransactions Agent");
+        }
+        return response;
+    }
+/*
     private Boolean processSnTransaction(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -7627,7 +7694,7 @@ public class InterfaceToTipQaDataService {
                     agentRecordProcessCount + " Records have been processed by the LotTransactions Agent");
         }
         return response;
-    }
+    }*/
 
     int updateUlRevForExistingLowerLevelBom(Map<String, Boolean> processedLowerBomRecordMap, SnBomUpper snBomUpper,
                                             BigDecimal previousUlRev) {
