@@ -4702,63 +4702,67 @@ class ncDispositionController extends NonconformanceController {
     insertNcSerialDisp ( moveData ) {
         let ncSerailDispList = [];
         let self = this;
-        for ( var i = 0; i < moveData.length; i++ ) {
-            let element = {
-                "ncsn":         moveData[i].ncsn,
-                "ncLetter":     moveData[i].ncLetter,
-                "businessUnit": moveData[i].businessUnit,
-                "ncTransactSn": moveData[i].ncTransactSn,
-                "quantity":     moveData[i].quantity,
-                "lineNumber":   this.ncLineItem.lineNumber
+        if(moveData) {
+            for ( var i = 0; i < moveData.length; i++ ) {
+                let element = {
+                    "ncsn":         moveData[i].ncsn,
+                    "ncLetter":     moveData[i].ncLetter,
+                    "businessUnit": moveData[i].businessUnit,
+                    "ncTransactSn": moveData[i].ncTransactSn,
+                    "quantity":     moveData[i].quantity,
+                    "lineNumber":   this.ncLineItem.lineNumber
+                };
+                ncSerailDispList.push( element );
+            }
+            let params = {
+                "ncSerialDispList": ncSerailDispList
             };
-            ncSerailDispList.push( element );
+            this.ncDispositionService.saveNcSerialDispPerLetterPerTracebility( params )
+                .then( data => {
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                        this.displayErrorMessage(this.warningMessage);
+                    } else {
+                        self.getAllocatedBasedOnLetter(  );
+                        self.moveData = [];
+                        // if (this.autoAssignSerial) {
+                        //     this.closeAllocateDeallocate ();
+                        // }
+                    }
+            });
         }
-        let params = {
-            "ncSerialDispList": ncSerailDispList
-        };
-        this.ncDispositionService.saveNcSerialDispPerLetterPerTracebility( params )
-            .then( data => {
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    //angular.element( '#warningMessNcDisp' ).modal( 'show' );
-                    this.displayErrorMessage(this.warningMessage);
-                } else {
-                    self.getAllocatedBasedOnLetter(  );
-                    self.moveData = [];
-                    // if (this.autoAssignSerial) {
-                    //     this.closeAllocateDeallocate ();
-                    // }
-                }
-            } );
     }
 
     deleteNcSerialDisp ( moveData ) {
         let ncSerailDispList = [];
         let self = this;
-        for ( var i = 0; i < moveData.length; i++ ) {
-            let element = {
-                "ncsn":         moveData[i].ncsn,
-                "ncLetter":     moveData[i].ncLetter,
-                "businessUnit": moveData[i].businessUnit,
-                "ncTransactSn": moveData[i].ncTransactSn,
-                "quantity":     moveData[i].quantity,
+        if(moveData) {
+            for ( var i = 0; i < moveData.length; i++ ) {
+                let element = {
+                    "ncsn":         moveData[i].ncsn,
+                    "ncLetter":     moveData[i].ncLetter,
+                    "businessUnit": moveData[i].businessUnit,
+                    "ncTransactSn": moveData[i].ncTransactSn,
+                    "quantity":     moveData[i].quantity,
+                };
+                ncSerailDispList.push( element );
+            }
+            let params = {
+                "ncSerialDispList": ncSerailDispList
             };
-            ncSerailDispList.push( element );
+            this.ncDispositionService.deleteNcSerialDisp( params )
+                .then( data => {
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                        this.displayErrorMessage(this.warningMessage);
+                    } else {
+                        self.getAllocatedBasedOnLetter( true );
+                        self.moveData = [];
+                    }
+            });
         }
-        let params = {
-            "ncSerialDispList": ncSerailDispList
-        };
-        this.ncDispositionService.deleteNcSerialDisp( params )
-            .then( data => {
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    //angular.element( '#warningMessNcDisp' ).modal( 'show' );
-                    this.displayErrorMessage(this.warningMessage);
-                } else {
-                    self.getAllocatedBasedOnLetter( true );
-                    self.moveData = [];
-                }
-            } );
     }
 
     updateQuantityBasedOnGrid () {
