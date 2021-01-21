@@ -1,4 +1,4 @@
-// LINT_TAG A3393CE554A48DCFDB6B9BCC7C5FF0E448BDAFDACC550C817D7DA031BEAFB51B
+// LINT_TAG AC4103F9741927867D00AA6A6ECDE0E39E08D3FD36D1834577F123B65A343F41
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -739,6 +739,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             } else {
                 this.warningMessage = message;
             }
+            this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
             angular.element('#riinspwarningmodal').modal('show');
         } else {
             this.domain.focusId = "";

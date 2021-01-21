@@ -1,4 +1,4 @@
-// LINT_TAG 9BF999345EF33C2E6581AF6DBC7BCDD85245E3E63F92CC32325E6F510B59C776
+// LINT_TAG 248DA72C0BB819FEE748B8D4A147CCF592A7324BE30B4F934CFD7D08631CC442
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -1278,11 +1278,7 @@ class maintainenceController extends configurationInterface {
             filteredStatuses.push('E');
         }
         if (this.showSentRecords) {
-            if (this.queryData.agentType === "SNAssign") {
-                filteredStatuses.push('D');
-            } else {
-                filteredStatuses.push('C');
-            }
+            filteredStatuses.push('C');
         }
         let params = {
             ...paginateParams,

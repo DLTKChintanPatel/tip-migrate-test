@@ -1,4 +1,4 @@
-// LINT_TAG 822FC57D84D1DCC274246CFB43E5B452A8589FD5FD30BE7815F0882F4CD1EF86
+// LINT_TAG A252156098ECC8D574468D8008295126ED47788A764BFB3188CBAD126B558C3
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1492,6 +1492,7 @@ class TcDetailController extends TraceableConfigurationController {
                     self.domain.partList.push({
                         "partNo":   self.snUpperLevel.ulPartNumber,
                         "ulsn":     self.snUpperLevel.ulsn,
+                        "ulRev":    self.snUpperLevel.ulRev,
                         "partDesc": self.snUpperLevel.partDescription
                     });
                 }
@@ -1500,10 +1501,13 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     getDrillUpData () {
-        if ( this.snUpperLevel ) {
+        let drillUpLevel = 2; // to move up one level
+        if (this.domain.partList && this.domain.partList.length >= drillUpLevel) {
+            let upperLevelData = this.domain.partList[this.domain.partList.length - drillUpLevel];
+
             let params = {
-                "ulsn":         this.snUpperLevel.ulsn,
-                "ulRev":        this.snUpperLevel.ulRev,
+                "ulsn":         upperLevelData.ulsn,
+                "ulRev":        upperLevelData.ulRev,
                 "businessUnit": this.userData.businessUnit
             };
             let self = this;
@@ -3860,6 +3864,7 @@ class TcDetailController extends TraceableConfigurationController {
                     this.domain.partList.push({
                         "partNo":   data.snUpperLevelList[0].ulPartNumber,
                         "ulsn":     data.snUpperLevelList[0].ulsn,
+                        "ulRev":    data.snUpperLevelList[0].ulRev,
                         "partDesc": data.snUpperLevelList[0].partDescription
                     });
                     this.$timeout(() => {

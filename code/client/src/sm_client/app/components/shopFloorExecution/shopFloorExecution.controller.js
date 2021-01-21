@@ -1,4 +1,4 @@
-// LINT_TAG 9F1FA466750693B3EA2E4ACD330E795FD8A0D90FE10B171AF55A668F2FEFCEE8
+// LINT_TAG FEFDCC4DB988A6110D8E1FC1168D1B31BE3761FF5243258FC59F5B49C0D37126
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6735,7 +6735,8 @@ class ShopFloorExecutionController extends ComponentController {
                 });
             } else if (!fromCalendarTool) {
                 //Un-Stamp
-                this.customElementData[element.id] = "";
+                this.customElementData[element.id] = null;
+                this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[element.elementId], this.customElementData[element.id], element.dateTimeRow.completionDate);
             }
         } else if ((!element.dataSource[element.bindValue2] && element.elementType == "timeControlled") || (!element.dataSource[element.bindValue] && element.elementType == "datetime")) {
             //Stemp

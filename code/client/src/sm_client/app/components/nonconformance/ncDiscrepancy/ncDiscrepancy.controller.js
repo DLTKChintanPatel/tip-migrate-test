@@ -1,4 +1,4 @@
-// LINT_TAG 66C53031C8C739D8FE39DA76BC96006A1F51074B10A492620907078DB9102067
+// LINT_TAG F720400682BA61646A0D8218F26C538B88502F8A357FE93EF9D6DBB392B68899
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -111,7 +111,7 @@ class ncDiscrepancyController extends NonconformanceController {
             if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
             } else if (doLogout) {
-                this.logout(true);
+                this.logout( true );
             } else {
                 this.springlogout();
             }
@@ -578,10 +578,10 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dropdownselection":       "ncDefectLocations",
                 "drawRedBorder":           false,
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
+                "isRequiredIconVisible":   this.ncType.activateDispositionManager === 'F',
+                "isLookupIconVisible":     this.ncType.activateDispositionManager === 'F',
+                "isNullIconVisible":       this.ncType.activateDispositionManager === 'F',
+                "isValidationIconVisible": this.ncType.activateDispositionManager === 'F',
                 "helpdoc_key":             "DEFECT_LOCATION"
             },
             {
@@ -709,7 +709,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "cssClass":              'uppercase',
                 "bindValue":             "referenceDesignator",
                 "ngChangeEventName":     "dataModified",
-                "isRequiredIconVisible": true,
+                "isRequiredIconVisible": this.ncType.activateDispositionManager === 'F',
                 "helpdoc_key":           "REFERENCE_DESIGNATOR"
             },
         ];
