@@ -1,4 +1,4 @@
-// LINT_TAG 8943792138C4575B9D0FED0E97C3FDA345E9E312AEC987495AF707DE21408374
+// LINT_TAG CC0D2685327D3C58DB28DDB60BAA8EDC68DBBCC404DA30FA4CC8FD163C55B01
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2222,6 +2222,29 @@ public class NonconformanceService {
             NcTypeHistDTO ncTypehist = ncTypeDAO.getLatestNcTypeHistForBu(session, request.getNcType().getTypeCode(), request.getNcType().getBusinessUnit());
             copyProperties(ncTypehist, request.getNcType(), getNullPropertyNames(ncTypehist));
         }
+
+        if ("T".equals(request.getNcType().getActivateDispositionManager())) {
+            String dispositionCode = request.getNcType().getDfltDispMngDispCode();
+            if (isNullorEmpty(dispositionCode)) {
+                response.setMessage("PLEASE_ENTER_VALID_DISPOSITION");
+            } else {
+                List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getNcType().getBusinessUnit());
+                GBusinessUnit bu = businessUnitDAO.getGBusinessUnit(request.getNcType().getBusinessUnit());
+                List<String> securityGroups = userInfo.getSecurityGroups();
+                List<GDispCodes> validDispositionCodes = dispositionCodesDAO.getAllDispositionCodesForNc(businessUnits, bu.getBusinessUnit(), request.getNcType().getTypeCode(), request.getNcType().getUseDisToTypRel(), securityGroups);
+                boolean isDispCodeValid = false;
+                for (GDispCodes dispCode : validDispositionCodes) {
+                    if (dispositionCode.equals(dispCode.getDisCode())) {
+                        isDispCodeValid = true;
+                        break;
+                    }
+                }
+                if (!isDispCodeValid) {
+                    response.setMessage("PLEASE_ENTER_VALID_DISPOSITION");
+                }
+            }
+        }
+
         if(isNullorEmpty(response.getMessage())){
             if("T".equals(request.getNcType().getIsCommentRevised())){
                 long newMtsn = memosDAO.updateMemo(session, "NC", request.getNcType().getCommentText(), request.getNcType().getBusinessUnit(), 0L);

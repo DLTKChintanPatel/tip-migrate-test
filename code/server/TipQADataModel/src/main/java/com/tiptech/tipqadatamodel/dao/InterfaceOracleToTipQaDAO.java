@@ -1,4 +1,4 @@
-// LINT_TAG 8ED0A01A45AA92A02771B8E6F2BAFBE51F03B0E17704F2515F65C3F080B7B2F0
+// LINT_TAG DDD56B9125AB7BD24BB10CF1B1F7D0206D86EB979DE50B7EA256B2BEB147EF78
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1564,7 +1564,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 newSn.setWorkOrder((String) element[2]);
                 newSn.setHostOrganization(element[1] == null ? "" : element[1].toString());
                 newSn.setComponent((String) element[6]);
-                newSn.setRStatus("A");
+                newSn.setrStatus("A");
                 newSn.setOperation(snSetup.getDefaultOpcodeConfig() != null ? snSetup.getDefaultOpcodeConfig(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
                 newSn.setOpdatetime(dateUtils.getCurrentDBDate());
                 newSn.setOperator("system");
@@ -1636,7 +1636,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setWorkOrder((String) element[7]);
             newSn.setHostOrganization(element[5] == null ? "" : element[5].toString());
             newSn.setComponent((String) element[3]);
-            newSn.setRStatus("A");
+            newSn.setrStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig() != null ? snSetup.getDefaultOpcodeConfig(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
@@ -1763,7 +1763,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setComponent(itemFamily.getPartNumber());
             newSn.setPartRev(workOrder.getPartRevision());
             newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
-            newSn.setRStatus("A");
+            newSn.setrStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setLabelPrinted("F");
@@ -1845,7 +1845,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setComponent(itemFamily.getPartNumber());
             newSn.setPartRev(workOrder.getPartRevision());
             newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
-            newSn.setRStatus("A");
+            newSn.setrStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setLabelPrinted("F");
@@ -2213,7 +2213,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             intSnTransTmp.setComponent(workOrder.getPartNumber());
             intSnTransTmp.setPartRev(workOrder.getPartRevision());
             intSnTransTmp.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode()); 
-            intSnTransTmp.setRStatus("P");
+            intSnTransTmp.setrStatus("P");
             intSnTransTmp.setSerialnum(null);
             intSnTransTmp.setOpdatetime(dateUtils.getDateTime());
             intSnTransTmp.setOperator("system");
