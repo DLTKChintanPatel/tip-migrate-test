@@ -695,7 +695,7 @@ public class NonconformanceDAO extends BaseDAO {
     
     public List<NclineD> getNclinesD(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        return getNclinesD(session, ncsn, businessUnit);
+        return getNclinesD(session, ncsn, businessUnit, null);
     }
 
     public List<NclineD> getNclineDReportable(long ncsn, String businessUnit, String ncLetter, String customerReportable) {
@@ -752,10 +752,16 @@ public class NonconformanceDAO extends BaseDAO {
         return count > 0 ? true : false;
     }
 
-    public List<NclineD> getNclinesD(Session session, long ncsn, String businessUnit) {
+    public List<NclineD> getNclinesD(Session session, long ncsn, String businessUnit, String ncLetter) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(NclineD.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if(!StringHelper.isNullorEmpty(ncLetter)) {
+            cr.add(Restrictions.eq("ncLetter", ncLetter));
+        }
         cr.addOrder(Order.asc("ncLetter"));
         cr.addOrder(Order.asc("lineNumber"));
         List<NclineD> nclineDRecords = cr.list();
@@ -3295,6 +3301,33 @@ public class NonconformanceDAO extends BaseDAO {
                     ncLine.setLoginid(loginId);
                     ncLine.setNdate(dateUtils.getCurrentDBDate());
                     session.update(ncLine);
+
+                    /** Addressing NC Serial Disp Updates **/
+                    List<NclineD> ncLinesD = getNclinesD(session, ncsn, businessUnit, ncLetter);
+                    if(ncLinesD != null && ncLinesD.size() > 0) {
+                        for(NclineD ncLineD : ncLinesD) {
+                            if(("T".equals(ncLineD.getIsLetterDeleted()))|| (ncLineD.getLineQty().compareTo(BigDecimal.ZERO) <= 0)) {
+                                continue;
+                            }
+                            lineQtyToAdd = BigDecimal.ZERO;
+                            for(NcSerialMaster element : serialMasterList) {
+                                NcSerialDisp ncSerialDisp = new NcSerialDisp();
+                                ncSerialDisp.setBusinessUnit(ncLineD.getBusinessUnit());
+                                ncSerialDisp.setNcLetter(ncLineD.getNcLetter());
+                                ncSerialDisp.setLineNumber(ncLineD.getLineNumber());
+                                ncSerialDisp.setNcTransactSn(element.getNcTransactSn());
+                                ncSerialDisp.setNcsn(ncsn);
+                                ncSerialDisp.setQuantity(element.getQuantity());
+                                session.save(ncSerialDisp);
+                                lineQtyToAdd = lineQtyToAdd.add(ncSerialDisp.getQuantity());
+                            }
+                            ncLineD.setLineQty(ncLineD.getLineQty().add(lineQtyToAdd));
+                            ncLineD.setRevision(ncLineD.getRevision() + 1);
+                            ncLineD.setLoginid(loginId);
+                            ncLineD.setNdate(dateUtils.getCurrentDBDate());
+                            session.update(ncLineD);
+                        }
+                    }
                 }
             }
 

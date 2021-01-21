@@ -516,7 +516,7 @@ public class NonconformSplitService {
         // get NCLINE records for current nonconform
         List<Ncline> curLines = nonconformanceDAO.getNclines(session, req.getNcsn(), busUnit);
         List<NclineC> curCLines = nonconformanceDAO.getNclinesCaCo(session, req.getNcsn(), busUnit);
-        List<NclineD> curDLines = nonconformanceDAO.getNclinesD(session, req.getNcsn(), busUnit);
+        List<NclineD> curDLines = nonconformanceDAO.getNclinesD(session, req.getNcsn(), busUnit, null);
 
         String[] lexclude = {"ncLetter", "nclinePk", "ncsn", "revision", "lineQty", "defectQty"};
         String[] lcexclude = {"ncLetter", "nclineCPk", "ncsn", "revision"};
@@ -934,7 +934,7 @@ public class NonconformSplitService {
         // get NCLINE records for current nonconform
         List<Ncline> curLines = nonconformanceDAO.getNclines(session, req.getNcsn(), busUnit);
         List<NclineC> curCLines = nonconformanceDAO.getNclinesCaCo(session, req.getNcsn(), busUnit);
-        List<NclineD> curDLines = nonconformanceDAO.getNclinesD(session, req.getNcsn(), busUnit);
+        List<NclineD> curDLines = nonconformanceDAO.getNclinesD(session, req.getNcsn(), busUnit, null);
 
         String[] lexclude = {"ncLetter", "nclinePk", "ncsn", "revision"};
         String[] lcexclude = {"ncLetter", "nclineCPk", "ncsn", "revision"};
