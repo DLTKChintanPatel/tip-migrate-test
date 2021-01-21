@@ -1,4 +1,4 @@
-// LINT_TAG B38B691DD221C9ED79EE9C8040ED7F0EA172FD9A52A1210ECE8465BEE98CBC96
+// LINT_TAG FE029CE2BF1F52C56C4D0617307869119035DB39D276DA29FEAB9C6D436C28ED
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -4144,15 +4144,16 @@ public class ItemDAO extends BaseDAO {
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
         cr.add(Restrictions.eq("RStatus", "A"));
-        if(!isNullorEmpty(request.getWorkOrder()) ) {
-            cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("workOrder", ""), Restrictions.isNull("workOrder")));
-        }
         if(!isNullorEmpty(request.getInventoryItemNumber())) {
             cr.add(Restrictions.eq("inventoryItemNumber", request.getInventoryItemNumber()));
         }else{
             cr.add(Restrictions.or(Restrictions.eq("inventoryItemNumber", ""), Restrictions.isNull("inventoryItemNumber")));
+
+            if(!isNullorEmpty(request.getWorkOrder()) ) {
+                cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
+            }else{
+                cr.add(Restrictions.or(Restrictions.eq("workOrder", ""), Restrictions.isNull("workOrder")));
+            }
         }
         if(!isNullorEmpty(request.getLotCode())) {
             cr.add(Restrictions.eq("ulLotCode", request.getLotCode()));
@@ -4203,110 +4204,5 @@ public class ItemDAO extends BaseDAO {
         }
 
         return snUpperLevel;
-    }
-
-
-    @Transactional
-    public LowerLevelResponseDTO getLowerLevelRecord(SnUpperLevel request, List<String> businessUnits) {
-        StringBuilder sql = getLowerLevelResponseSelect();
-
-        sql.append(" WHERE SN_LOWER_LEVEL.BUSINESS_UNIT = :BUSINESS_UNIT ");
-
-        if(!isNullorEmpty(request.getWorkOrder())) {
-            sql.append(" AND SN_LOWER_LEVEL.WORK_ORDER = :workOrder ");
-        }else {
-            sql.append(" AND (SN_LOWER_LEVEL.WORK_ORDER IS NULL OR SN_LOWER_LEVEL.WORK_ORDER = '') ");
-        }
-        if(!isNullorEmpty(request.getInventoryItemNumber())) {
-            sql.append(" AND SN_LOWER_LEVEL_EXT.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
-        }else {
-            sql.append(" AND (SN_LOWER_LEVEL_EXT.INVENTORY_ITEM_NUMBER IS NULL OR SN_LOWER_LEVEL_EXT.INVENTORY_ITEM_NUMBER = '') ");
-        }
-        if(!isNullorEmpty(request.getUlLotCode())) {
-            sql.append(" AND SN_LOWER_LEVEL.LOT_CODE = :lotCode ");
-        }else {
-            sql.append(" AND (SN_LOWER_LEVEL.LOT_CODE IS NULL OR SN_LOWER_LEVEL.LOT_CODE = '') ");
-        }
-        if(!isNullorEmpty(request.getUlDateCode())) {
-            sql.append(" AND SN_LOWER_LEVEL.DATE_CODE = :dateCode ");
-        }else {
-            sql.append(" AND (SN_LOWER_LEVEL.DATE_CODE IS NULL OR SN_LOWER_LEVEL.DATE_CODE = '') ");
-        }
-        if(!isNullorEmpty(request.getUlTraceCode())) {
-            sql.append(" AND SN_LOWER_LEVEL.TRACE_CODE = :traceCode ");
-        }else {
-            sql.append(" AND (SN_LOWER_LEVEL.TRACE_CODE IS NULL OR SN_LOWER_LEVEL.TRACE_CODE = '') ");
-        }
-        if(!isNullorEmpty(request.getUlHeatCode())) {
-            sql.append(" AND SN_LOWER_LEVEL.HEAT_CODE = :heatCode ");
-        }else {
-            sql.append(" AND (SN_LOWER_LEVEL.HEAT_CODE IS NULL OR SN_LOWER_LEVEL.HEAT_CODE = '') ");
-        }
-        if(!isNullorEmpty(request.getUlSerialNumber())) {
-            sql.append(" AND SN_LOWER_LEVEL.LL_SERIAL_NUMBER = :serialNumber ");
-        }else {
-            sql.append(" AND (SN_LOWER_LEVEL.LL_SERIAL_NUMBER IS NULL OR SN_LOWER_LEVEL.LL_SERIAL_NUMBER = '') ");
-        }
-        if(!isNullorEmpty(request.getUlPartNumber())) {
-            sql.append(" AND SN_LOWER_LEVEL.LL_PART_NUMBER = :partNumber ");
-        }else {
-            sql.append(" AND (SN_LOWER_LEVEL.LL_PART_NUMBER IS NULL OR SN_LOWER_LEVEL.LL_PART_NUMBER = '') ");
-        }
-        if(!isNullorEmpty(request.getUlReceiverNumber())) {
-            sql.append(" AND SN_LOWER_LEVEL.RECEIVER_NUMBER = :receiverNumber ");
-        }else {
-            sql.append(" AND (SN_LOWER_LEVEL.RECEIVER_NUMBER IS NULL OR SN_LOWER_LEVEL.RECEIVER_NUMBER = '') ");
-        }
-
-        sql.append(" ORDER BY SN_LOWER_LEVEL.LL_PART_NUMBER ASC ");
-
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-
-        query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
-        query.setParameterList("BUSINESS_UNIT_LIST", businessUnits);
-
-        if(!isNullorEmpty(request.getWorkOrder())) {
-            query.setParameter("workOrder", request.getWorkOrder());
-        }
-        if(!isNullorEmpty(request.getInventoryItemNumber())) {
-            query.setParameter("inventoryItemNumber", request.getInventoryItemNumber());
-        }
-        if(!isNullorEmpty(request.getUlLotCode())) {
-            query.setParameter("lotCode", request.getUlLotCode());
-        }
-        if(!isNullorEmpty(request.getUlDateCode())) {
-            query.setParameter("dateCode", request.getUlDateCode());
-        }
-        if(!isNullorEmpty(request.getUlTraceCode())) {
-            query.setParameter("traceCode", request.getUlTraceCode());
-        }
-        if(!isNullorEmpty(request.getUlHeatCode())) {
-            query.setParameter("heatCode", request.getUlHeatCode());
-        }
-        if(!isNullorEmpty(request.getUlSerialNumber())) {
-            query.setParameter("serialNumber", request.getUlSerialNumber());
-        }
-        if(!isNullorEmpty(request.getUlPartNumber())) {
-            query.setParameter("partNumber", request.getUlPartNumber());
-        }
-        if(!isNullorEmpty(request.getUlReceiverNumber())) {
-            query.setParameter("receiverNumber", request.getUlReceiverNumber());
-        }
-
-        List<Object[]> queryResponseList = query.list();
-
-        LowerLevelResponseDTO lowerLevelResponse = null;
-        if (queryResponseList != null && !queryResponseList.isEmpty()) {
-            lowerLevelResponse = new  LowerLevelResponseDTO(queryResponseList.get(0)); //Return first record in list.
-            if (queryResponseList.size() > 1) {
-                logger.debug("Drill up found " + queryResponseList.size() + " lower level records.");
-            }
-        } else {
-            logger.debug("Drill up found no matching lower level SN records.");
-        }
-
-        return lowerLevelResponse;
     }
 }
