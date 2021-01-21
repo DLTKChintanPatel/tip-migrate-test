@@ -1,4 +1,4 @@
-// LINT_TAG F0E0B35B2A7D420ECFE617E06329763D8611FAFE8DAAEB75B611D8D491D6819
+// LINT_TAG B50D92841538A772AB34D00C35378858DFA9B2D4D5B7973B06EF12D154052D93
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -778,6 +778,7 @@ class NonconformanceController extends ComponentController {
             this.domain.isNcUpdating = false;
             this.domain.isNcCreating = false;
             this.domain.isNcCreateInit = false;
+            this.domain.dispositionManagerDispostionChanged = false;
             this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
             if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
                 this.unlockNc(this.domain.ncData.ncsn);
@@ -2778,7 +2779,7 @@ class NonconformanceController extends ComponentController {
                 elementToView.canFlowOver = false;
                 elementToView.isRequired = false;
                 elementToView.maxlength = 50;
-            }
+        }
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = false;
@@ -3742,7 +3743,7 @@ class NonconformanceController extends ComponentController {
                         this.domain.isNcUpdating = false;
                         if (this.ncWorkflowUpdated) {
                             this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
-                        }
+                    }
                     }
                 });
         });

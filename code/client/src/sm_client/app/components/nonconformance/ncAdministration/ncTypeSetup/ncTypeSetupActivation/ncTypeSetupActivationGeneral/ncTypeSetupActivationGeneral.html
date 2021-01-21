@@ -162,7 +162,7 @@
             </div>
             <div>
                 <input type="checkbox" id="activateDispositionManager" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.ncType.activateDispositionManager" ng-change="vm.domain.setEditedNcType('activateDispositionManager', vm.domain.ncType.activateDispositionManager);"
+                ng-model="vm.domain.ncType.activateDispositionManager" ng-change="vm.activateDispositionManagerEdit(vm.domain.ncType.activateDispositionManager)"
                 ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_DISPOSITION_MANAGER, 'Activate_Disposition_Manager', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:25')" />
                 <label>{{vm.vari[0].NCTYPE_ACTIVATE_DISPOSITION_MANAGER}}</label>
             </div>
@@ -280,7 +280,7 @@
             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TASK_PLANNING}}">{{vm.vari[0].TASK_PLANNING}}</legend>        
             <div>
                 <input type="checkbox" id="activateTaskPlanningDis" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.ncType.activateTaskPlanningDis" ng-change="vm.domain.setEditedNcType('activateTaskPlanningDis', vm.domain.ncType.activateTaskPlanningDis);"
+                ng-model="vm.domain.ncType.activateTaskPlanningDis" ng-change="vm.activateTaskPlanningDisEdit(vm.domain.ncType.activateTaskPlanningDis)"
                 ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_TASK_PLANNING_DIS, 'Detail_Task_Planning_Required', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:39')" />
                 <label>{{vm.vari[0].NCTYPE_ACTIVATE_TASK_PLANNING_DIS}}</label>
             </div>

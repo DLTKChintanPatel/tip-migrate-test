@@ -1,4 +1,4 @@
-// LINT_TAG ADB1662B0F2D585BDB85B105B1D00301BBFE4D6BDA74352F9690748E9C9C2D29
+// LINT_TAG 4010564CD17DD33950294A0343B4557E63CD7D0F5CAC974AE051CD78E618FD46
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -121,6 +121,12 @@ class NcTypeSetupController extends ComponentController {
                 this.domain.ncType.typeRev = this.typeHist.typeRev;
                 this.clickWarningYes = this.setHistoryToData;
                 this.clickWarningNo = this.saveData;
+            } else if (data.data.message == "PLEASE_ENTER_VALID_DISPOSITION") {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
+                angular.element("#parentWarningMess").modal("show");
+                this.preventWarningMessageClickOk = function() {
+                    this.$state.go('app.nctypesetup.nctypesetupcodeusage.general');
+                };
             } else if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element("#parentWarningMess").modal("show");

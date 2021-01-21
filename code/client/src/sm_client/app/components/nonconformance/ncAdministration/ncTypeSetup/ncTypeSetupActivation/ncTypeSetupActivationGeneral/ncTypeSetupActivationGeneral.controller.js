@@ -1,4 +1,4 @@
-// LINT_TAG 49BD677FEA9149B2541F41A6DB23FEB843569D77E7021D8CEB99EA026A31D6D7
+// LINT_TAG 8E22C1D402827CC002EF68C70E7DC7FBD7173CE6EFA4FC9ECF39D536DE46C71
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -197,6 +197,29 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         } else { //set receiver checkboxes to 'F'
             this.domain.setNcTypeAndEditedType('adjustNcQtyToRiQty', 'F');
             this.domain.setNcTypeAndEditedType('autoAllocateRiSnTrace', 'F');
+        }
+    }
+    
+    activateDispositionManagerEdit(val) {
+        this.domain.setEditedNcType('activateDispositionManager', val);
+        if (val == 'T') { 
+            this.domain.setNcTypeAndEditedType('activateTaskPlanningDis', 'F');
+            this.domain.setNcTypeAndEditedType('fillCcWd', 'F');
+            this.domain.setNcTypeAndEditedType('defLocValidate', 'O');
+            this.domain.setNcTypeAndEditedType('processValidate', 'O');
+            this.domain.setNcTypeAndEditedType('forceReferenceDesig', 'F');
+            this.domain.setNcTypeAndEditedType('mustEnterInvestigation', 'N');
+            this.domain.setNcTypeAndEditedType('forceCostOfQuality', 'F');
+            this.domain.setNcTypeAndEditedType('typeDisPopup', 0);
+            this.domain.setNcTypeAndEditedType('frcCmpltDisPop', 'F');
+            this.domain.setNcTypeAndEditedType('frcDsplyDisPop', 'F');
+        }
+    }
+
+    activateTaskPlanningDisEdit(val) {
+        this.domain.setEditedNcType('activateTaskPlanningDis', val);
+        if (val == 'T') { 
+            this.domain.setNcTypeAndEditedType('activateDispositionManager', 'F');
         }
     }
 
