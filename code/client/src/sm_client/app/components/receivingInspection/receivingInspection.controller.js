@@ -978,7 +978,7 @@ class ReceivingInspectionController extends ComponentController {
                 } else {
                     // If there are Warnings, user must accept them to continue
                     if (this.domain.savedDataConfirmMsgs != []) {
-                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
                     } else {
                         resolve();
                     }
@@ -1019,7 +1019,7 @@ class ReceivingInspectionController extends ComponentController {
                     } else {
                         this.userAcceptedWarnings.push(this.domain.focusId);
                         this.domain.savedDataConfirmMsgs.splice(0, 1);
-                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
                     }
                 });
             } else {
