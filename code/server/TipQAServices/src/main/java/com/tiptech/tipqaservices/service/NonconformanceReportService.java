@@ -555,12 +555,16 @@ public class NonconformanceReportService {
         // Retrieving multiple associated work order and printing them together to save space
         List<String> multipleWo = nonconformanceDAO.getAssociatedWorkOrders(ncRecord.getNcsn(), ncRecord.getBusinessUnit(),
                 userService.getParentBusinessUnit(ncRecord.getBusinessUnit())).stream().map(x -> x.getWorkOrder()).collect(Collectors.toList());
-        multipleWo.add(ncRecord.getWorkOrder());
+        if (!isNullorEmpty(ncRecord.getWorkOrder())) {
+            multipleWo.add(ncRecord.getWorkOrder());
+        }
         multipleWo = multipleWo.stream().distinct().collect(Collectors.toList());
         ncRecord.setWorkOrder(multipleWo.size() > 0 ? String.join(", ", multipleWo) : null);
 
         List<String> multipleReceiver = nonconformanceDAO.getNcMultipleAssociatedReceivers(ncRecord.getNcsn(), ncRecord.getBusinessUnit()).stream().map(x -> x.getReceiverNum()).collect(Collectors.toList());;
-        multipleReceiver.add(ncRecord.getNcRecNum());
+        if (!isNullorEmpty(ncRecord.getNcRecNum())) {
+            multipleReceiver.add(ncRecord.getNcRecNum());
+        }
         multipleReceiver = multipleReceiver.stream().distinct().collect(Collectors.toList());
         ncRecord.setNcRecNum(multipleReceiver.size() > 0 ? String.join(", ", multipleReceiver) : null);
 
