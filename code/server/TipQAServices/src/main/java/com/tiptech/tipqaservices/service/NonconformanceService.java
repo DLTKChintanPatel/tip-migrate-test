@@ -7784,7 +7784,8 @@ public class NonconformanceService {
         for(NcTraceableHistObj trace : traceList) {
             Nonconform nc = nonconformanceDAO.getNonconformance(trace.getNcsn(), req.getBusinessUnit());
             if(!isNull(nc)){
-                copyProperties(nc, trace);
+                String[] excludeProperties = { "heatCode" };
+                copyProperties(nc, trace, excludeProperties);
             }
         }
         response.setTraceList(traceList);
