@@ -1,4 +1,4 @@
-// LINT_TAG E9783CEC561CDD108FC996D8D5573A71118A0461107587EE3918DAA0EF08AB5A
+// LINT_TAG 188A86AA9A63B22AF011A26EF1FE71E46AF240A1C0DB2EFDB56F4302FCB20CF0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -780,7 +780,7 @@ class TcmTransactionInController extends ComponentController {
                 "inventoryItemNumber":   this.tempInventoryGridData[0].inventoryItemNumber
             };
             let flag = true;
-            for (item of this.materialExpirSupOverrides) {
+            for (let item of this.materialExpirSupOverrides) {
                 if (item.inventoryItemNumber === params.inventoryItemNumber) {
                     item = params;
                     flag = false;
