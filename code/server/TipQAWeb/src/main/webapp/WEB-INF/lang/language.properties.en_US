@@ -10158,3 +10158,4 @@ PREVIOUS_STEPS_MUST_COMPLETE=One or more prior operation steps have not been com
 DUPLICATE_CA_TYPE_USE_HISTORY= The CA type already exists in the history record. Do you want to use the history data?
 INVALID_SFE_PRIORITY = Invalid SFE Priority
 DUPLICATE_ACTIVE_SPECIFIC_INSTRUCTION=A duplicate active Specific Instruction record with a matching header already exists in the database.
+RI_LOT_QTY_GREATER_THAN_ZERO = Lot Quantity must be greater than 0 (zero).

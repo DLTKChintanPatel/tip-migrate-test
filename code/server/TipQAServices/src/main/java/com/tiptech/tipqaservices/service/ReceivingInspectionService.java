@@ -1,4 +1,4 @@
-// LINT_TAG D2E9D36B3D6712002079F9BD2C4CD748450DFE748A2CA883D4D6A1A8C5C84929
+// LINT_TAG EFD0FBDCB394F6503FB37A0291158F97FBE1C592DF770798B02ACFABE9983848
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3753,6 +3753,11 @@ public class ReceivingInspectionService {
                 response.setMessage("PLEASE_ENTER_A_DATE_MRP_NEEDED_BEFORE_CONTINUING");
                 return response;
             }
+        }
+
+        if (riRecord.getLotQty().equals(BigDecimal.ZERO)) {
+            response.setMessage("RI_LOT_QTY_GREATER_THAN_ZERO");
+            return response;
         }
 
         String message = "";
