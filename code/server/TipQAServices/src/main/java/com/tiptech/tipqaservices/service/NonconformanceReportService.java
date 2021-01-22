@@ -1489,6 +1489,7 @@ public class NonconformanceReportService {
     }
     
     private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List<Long> attachmentList, long ncTypePk, boolean customerReportable) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+        List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
                 new CustomElementGetRequestDTO(ncTypePk, ncRecord.getNcTypeRev(), "NC",
@@ -1508,7 +1509,12 @@ public class NonconformanceReportService {
             String closureLetter = nclineCls.getNcLetter() + Long.toString(nclineCls.getLineNumber());
             letter.setLetter(closureLetter);
             letter.setPhyQuantity(nclineCls.getPhysicalQty());
-            letter.setQuantity(nclineCls.getLineQty());
+             if (nclinesD != null && nclinesCls != null && !nclinesCls.isEmpty() && !nclinesD.isEmpty() && (nclinesCls.size() == nclinesD.size())) {
+                 for (int i = 0; i < nclinesD.size(); i++) {
+                     nclinesCls.get(i).setLineQty(nclinesD.get(i).getLineQty());
+                 }
+             }
+             letter.setQuantity(nclineCls.getLineQty());
             letter.setDateRev(nclineCls.getNdate());
             letter.setRevision(nclineCls.getRevision());
             letter.setRevisedBy(nclineCls.getLoginid() + "  "+getLoginIdFullName(nclineCls.getLoginid()));
