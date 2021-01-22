@@ -72,14 +72,14 @@
 				<text><![CDATA[Po/LineNumber]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="64" y="3" width="71" height="20" uuid="33148dbd-bbc1-40b4-9799-b91374eb51da"/>
+				<reportElement x="64" y="0" width="71" height="20" uuid="33148dbd-bbc1-40b4-9799-b91374eb51da"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Receiver Number]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="142" y="3" width="432" height="20" uuid="dad4c4fa-6368-4fcb-bfa4-cf83116b80bd"/>
+				<reportElement x="142" y="1" width="432" height="20" uuid="dad4c4fa-6368-4fcb-bfa4-cf83116b80bd"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
