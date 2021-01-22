@@ -1,4 +1,4 @@
-// LINT_TAG 6EFC3859EAA37E61128E7A978BBF85A76E063D5D0122BD402AA872C6439DD923
+// LINT_TAG 171ED7998DBB2B81AC430A07B172FCDF4CC30C798F1BD3C18FC4D6FFD5465670
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,11 +15,13 @@ import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
+import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnBomLowerDAO;
+import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
@@ -46,6 +48,7 @@ import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
@@ -65,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
@@ -247,6 +251,12 @@ public class TCMInventoryMasterService {
 
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private SrReceiverDAO srReceiverDAO;
+
+    @Autowired
+    private ReceivingDAO receivingDAO;
 
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
@@ -676,6 +686,7 @@ public class TCMInventoryMasterService {
         riTransact.setDateTransact(dateUtils.getCurrentDBDate());
         riTransact.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
         riTransact.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
+        riTransact.setHostOrderNumber(getHostOrderNumberForRiTransact(riRecord));
         riTransact = riTransactDAO.saveRiTransactRec(riTransact);
         riRecord.setIsLotSerial("T");
         riRecord.setWhoModified(userInfo.getLoginId());
@@ -683,6 +694,27 @@ public class TCMInventoryMasterService {
         riRecord.setRevision(riRecord.getRevision() + 1);
         riRecordDAO.UpdateSIRecord(session, riRecord);
         this.updateTcmInventoryRecDis(session, tcmInventory, riTransact);
+    }
+
+    private String getHostOrderNumberForRiTransact(RiRecord riRecord)  {
+        String hostOrderNumber = null;
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(riRecord.getBusinessUnit());
+        List<SrReceiver> srReceiverList = srReceiverDAO.getSrReceiverListOrderByLotQty(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
+        List<RiTransactDTO> riTransactList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getLotNumber(), businessUnitList);
+        BigDecimal totalConsumedQty = BigDecimal.ZERO;
+        for(RiTransactDTO riTransactDTO : riTransactList) {
+            totalConsumedQty = totalConsumedQty.add(riTransactDTO.getQtySn());
+        }
+        for (SrReceiver srReceiver : srReceiverList) {
+            if(totalConsumedQty.compareTo(srReceiver.getLotQty()) >= 0) {
+                totalConsumedQty = totalConsumedQty.subtract(srReceiver.getLotQty());
+            } else {
+                hostOrderNumber = srReceiver.getHostOrderNumber();
+                break;
+            }
+        }
+        return hostOrderNumber;
     }
     
     private void updateTcmInventoryRecDis(Session session, TcmInventory tcmInventory, RiTransact riTransact) throws Throwable{
