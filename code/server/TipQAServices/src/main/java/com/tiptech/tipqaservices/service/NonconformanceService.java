@@ -7306,6 +7306,16 @@ public class NonconformanceService {
         return response;
     }
 
+    private boolean checkIfNcSerialMatchWithIpTransact(NcSerialDataDTO ncSerial, SerialDTO ipSerial) {
+        return (ncSerial.getSn() != null && ncSerial.getSn().equals(ipSerial.getSerialNum())) ||
+                (ncSerial.getSn() == null
+                        && (ncSerial.getLotCode() != null || ncSerial.getDateCode() != null || ncSerial.getHeatCode() != null)
+                        && (ncSerial.getLotCode() == null || ncSerial.getLotCode().equals(ipSerial.getLotCode()))
+                        && (ncSerial.getDateCode() == null || ncSerial.getDateCode().equals(ipSerial.getDateCode()))
+                        && (ncSerial.getHeatCode() == null || ncSerial.getHeatCode().equals(ipSerial.getHeatCode()))
+                );
+    }
+
     private String doIpModLinkClose(Nonconform nonconformRec) throws Exception{
         String response = new String();
         IPInspectDetailRequestDTO ipRequest = new IPInspectDetailRequestDTO(false, nonconformRec.getBusinessUnit(), nonconformRec.getModLinkSn());
@@ -7321,12 +7331,9 @@ public class NonconformanceService {
         List<NcSerialDataDTO> ncSerialClsList = nonconformanceLineDAO.getOrderedNCSerialClosures(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
         for(NcSerialDataDTO serial: ncSerialClsList){
             NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serial.getNcLetter(), serial.getLineNumber(), serial.getBusinessUnit());
-            SerialNumberSaveDTO temp = new SerialNumberSaveDTO(serial.getSn(), lineD.getMrpDisCode());
             for(SerialDTO ipSerial: ipResponse.getSerialList()){
-                if((serial.getSn() != null && serial.getSn().equals(ipSerial.getSerialNum())) ||
-                        (((serial.getLotCode() != null && serial.getLotCode().equals(ipSerial.getLotCode()) || serial.getLotCode() == null))
-                        && ((serial.getDateCode() != null && serial.getDateCode().equals(ipSerial.getDateCode())) || serial.getDateCode() == null)
-                        && ((serial.getHeatCode() != null && serial.getHeatCode().equals(ipSerial.getHeatCode())) || serial.getHeatCode() == null))) {
+                if(checkIfNcSerialMatchWithIpTransact(serial, ipSerial)) {
+                    SerialNumberSaveDTO temp = new SerialNumberSaveDTO(serial.getSn(), lineD.getMrpDisCode());
                     temp.setLotCode(serial.getLotCode());
                     temp.setDateCode(serial.getDateCode());
                     temp.setHeatCode(serial.getHeatCode());
