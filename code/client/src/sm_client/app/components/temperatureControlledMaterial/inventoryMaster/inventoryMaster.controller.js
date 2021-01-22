@@ -1,4 +1,4 @@
-// LINT_TAG 9CC69A2F458D4EB2BF59CABE45392124CBC81A57AEF952581ABD094FDF664607
+// LINT_TAG 806D701B75FE5506640A2F39F17F6DEB1CC1266A1622EA754A88329C7DECFE71
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -324,7 +324,7 @@ class InventoryMasterController extends ComponentController {
         }
 
         if (typeof params.inventory.dateReceiverCompleted === 'object') {
-            params.inventory.dateReceiverCompleted = self.dateToFrmtDate(params.inventory.dateReceiverCompleted);
+            params.inventory.dateReceiverCompleted = self.dateToFrmtDateDetailed(params.inventory.dateReceiverCompleted);
         }
 
         if (typeof params.inventory.manufactureDate === 'object') {
