@@ -4658,12 +4658,12 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dataType":  'string',
                 "caption":   lang.FRACAS_IDENTIFIER
             },
-            {
-                "alignment": 'center',
-                "dataField": 'lotCode',
-                "dataType":  'string',
-                "caption":   lang.LOT_CODE
-            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'lotCode',
+            //     "dataType":  'string',
+            //     "caption":   lang.LOT_CODE
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'productGroup',

@@ -6079,12 +6079,12 @@ class ncDispositionController extends NonconformanceController {
                 "dataType":  'string',
                 "caption":   lang.SERIAL_NUMBER
             },
-            {
-                "alignment": 'center',
-                "dataField": 'lotCode',
-                "dataType":  'string',
-                "caption":   lang.LOT_CODE
-            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'lotCode',
+            //     "dataType":  'string',
+            //     "caption":   lang.LOT_CODE
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
