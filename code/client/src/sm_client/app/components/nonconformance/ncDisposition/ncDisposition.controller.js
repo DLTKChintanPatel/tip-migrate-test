@@ -1461,7 +1461,7 @@ class ncDispositionController extends NonconformanceController {
                 return;
             }
 
-            if ((this.ncType.allowZeroSplit == 'F' && this.isNullOrEmpty(this.ncData.nclinesD[index].lineQty)) || (this.ncType.allowZeroSplit == 'T' && this.isMutipleReceiverAttachedWithNC)) {
+            if ((this.ncType.allowZeroSplit == 'F' && this.isNullOrEmpty(this.ncData.nclinesD[index].lineQty))) {
                 this.lookUpUIElementById.lineQty.drawRedBorder = true;
                 this.warningMessage = this.vari[0].LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": " + this.ncData.nclinesD[index].letterAndLine;
                 //angular.element( '#warningMessNcDisp' ).modal( 'show' );
