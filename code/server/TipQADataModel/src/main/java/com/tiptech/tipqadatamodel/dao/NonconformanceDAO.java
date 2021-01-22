@@ -1459,9 +1459,11 @@ public class NonconformanceDAO extends BaseDAO {
             cr1.add(Restrictions.eq("businessUnit", ncSerialDisp.getBusinessUnit()));
             cr1.add(Restrictions.eq("ncTransactSn", ncSerialDisp.getNcTransactSn()));
             NcSerialMaster ncSerialMaster = (NcSerialMaster)cr1.uniqueResult();
-            session.detach(ncSerialMaster);
+            if (ncSerialMaster != null) {
+                session.detach(ncSerialMaster);
+                response.add(ncSerialMaster);
+            }
             ncDispMap.put(ncSerialDisp.getNcTransactSn(), ncSerialDisp);
-            response.add(ncSerialMaster);
         }
         if(forAssigned && !StringHelper.isNullorEmpty(aLetter) && !isNull(response) && !response.isEmpty()){
             List<NcSerialCls>  ncSerialClsList = getNcSerialClsListByLetterLine(ncsn, aLetter, lineNumber, businessUnit);
@@ -3193,7 +3195,7 @@ public class NonconformanceDAO extends BaseDAO {
                         serialCreate.add(Restrictions.eq("businessUnit", businessUnit));
                         serialCreate.add(Restrictions.eq("ncLetter", ncLine.getNcLetter()));
                         long cntCreate = serialCreate.list().size();
-                        if ((ncLine.getLineQty().compareTo(BigDecimal.ZERO) > 0) &&
+                        if (ncLine != null && ncLine.getLineQty() != null && (ncLine.getLineQty().compareTo(BigDecimal.ZERO) > 0) &&
                                         (cntCreate > ncLine.getLineQty().longValue())) {
                             ncLine.setLineQty(BigDecimal.valueOf(cntCreate));
                             ncLine.setRevision(ncLine.getRevision() + 1);
@@ -3216,7 +3218,7 @@ public class NonconformanceDAO extends BaseDAO {
                         serialDisp.add(Restrictions.eq("ncLetter", ncLineD.getNcLetter()));
                         serialDisp.add(Restrictions.eq("lineNumber", ncLineD.getLineNumber()));
                         long cntDisp = serialDisp.list().size();
-                        if ((ncLineD.getLineQty().compareTo(BigDecimal.ZERO) > 0) &&
+                        if (ncLineD != null && ncLineD.getLineQty() != null && (ncLineD.getLineQty().compareTo(BigDecimal.ZERO) > 0) &&
                                         (cntDisp != ncLineD.getLineQty().longValue())) {
                             ncLineD.setLineQty(BigDecimal.valueOf(cntDisp));
                             ncLineD.setRevision(ncLineD.getRevision() + 1);
@@ -3239,7 +3241,7 @@ public class NonconformanceDAO extends BaseDAO {
                         serialCls.add(Restrictions.eq("ncLetter", ncLineCls.getNcLetter()));
                         serialCls.add(Restrictions.eq("lineNumber", ncLineCls.getLineNumber()));
                         long cntCls = serialCls.list().size();
-                        if ((ncLineCls.getLineQty().compareTo(BigDecimal.ZERO) > 0) &&
+                        if (ncLineCls != null && ncLineCls.getLineQty() != null && (ncLineCls.getLineQty().compareTo(BigDecimal.ZERO) > 0) &&
                                         (cntCls != ncLineCls.getLineQty().longValue())) {
                             ncLineCls.setLineQty(BigDecimal.valueOf(cntCls));
                             ncLineCls.setRevision(ncLineCls.getRevision() + 1);
