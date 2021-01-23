@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -274,16 +275,22 @@ public class SerialDAO extends BaseDAO {
     public long getIntSnTransTmpCount(Session session, List<String> buList, List<String> partList, String serialNum, String opCode ) {
         StringBuilder sb = new StringBuilder( 256 );
 
+        List<String> partsWithQuote = new ArrayList<>();
+        for (String partNumber : partList) {
+            partsWithQuote.add("'" + partNumber +"'");
+        }
+
         sb.append( "SELECT COUNT(1) \n" );
         sb.append( "FROM INT_SN_TRANS_TMP \n" );
-        sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) \n" );
-        sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
+        sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) AND \n" );
+//        sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
+        sb.append(getInClause("PART_NUMBER", partsWithQuote));
         sb.append( "AND SERIALNUM = :serialNum \n" );
         sb.append( "AND OPERATION = :operation ");
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameterList( "buList", buList );
-        query.setParameterList( "partList", partList );
+//        query.setParameterList( "partList", partList );
         query.setParameter( "serialNum", serialNum );
         query.setParameter( "operation", opCode );
 
