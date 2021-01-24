@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GSnTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
@@ -216,10 +217,9 @@ import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
 import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
 import com.tiptech.tipqadatamodel.domain.StgGtTstStation;
-import com.tiptech.tipqadatamodel.domain.StgInventoryTransaction;
+import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
-import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
 import com.tiptech.tipqadatamodel.domain.StgNcHeader;
 import com.tiptech.tipqadatamodel.domain.StgNcSerial;
@@ -238,7 +238,6 @@ import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgSnConfig;
-import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
@@ -281,6 +280,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -332,6 +332,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.StringJoiner;
+import java.util.TreeMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -598,6 +599,9 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private GSnTransactionsDAO gSnTransactionsDAO;
     */
+
+    @Autowired
+    private GSnTransactionsDAO gSnTransactionsDAO;
 
     @Autowired
     private GLotTransactionsDAO gLotTransactionsDAO;
@@ -7536,39 +7540,97 @@ public class InterfaceToTipQaDataService {
 
             agentLog.pushAgentLogDetail(logId, agentInfo,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Processing Inventory Transactions");
-            List<StgInventoryTransaction> stgInventoryTransactionsList = stgInventoryTransactionsDAO.getSTGInventoryTransactions(businessUnit);
+            List<STGInventoryTransaction> stgInventoryTransactionsList = stgInventoryTransactionsDAO.getSTGInventoryTransactions(businessUnit);
             agentRecordProcessCount = stgInventoryTransactionsList.size();
-            for (StgInventoryTransaction stgInvTransaction : stgInventoryTransactionsList) {
+
+            for (STGInventoryTransaction stgInvTransaction : stgInventoryTransactionsList) {
+
                 String errorMessage = null;
-                String logMessage = String.format(
-                        "Inventory Transaction Record Part Number: %s, Quantity: %s, " + "Lot Code: %s, Lot Expiration Date:" +
-                                " %s, Warehouse: %s, " + "Subinventory: %s",
-                        stgInvTransaction.getPartNumber(), stgInvTransaction.getTransactionQuantity(),
-                        stgInvTransaction.getLotNumber(), String.valueOf(stgInvTransaction.getExpirationDate()),
-                        stgInvTransaction.getWarehouse(), stgInvTransaction.getSubinventory());
-
-
+                String logMessage = stgInvTransaction.toString();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage,
                         logs);
-                GLotTransactions gInventoryTransaction = gLotTransactionsDAO.getGInvTransactionFromStg(stgInvTransaction);
-                Boolean newRecord = !(gInventoryTransaction.getgLotTransactionsPk() > 0L);
-
-                if ("D".equals(stgInvTransaction.getTransType()) && !newRecord) {
-                    gInventoryTransaction.setrStatus("I");  //Inactivate the commodity in main table
-                }
-                gInventoryTransaction.setHostLastImportDate(stgInvTransaction.getHostLastImportDate());
-                gInventoryTransaction.setHostMrpType(stgInvTransaction.getHostMrpType());
-                gInventoryTransaction.setHostOrganization(stgInvTransaction.getHostOrganization());
-                String[] propertiesToSkip = {"rStatus"};
-                applyOverwriteSettings(logId, agentInfo, stgInvTransaction, gInventoryTransaction, newRecord,
-                        new HashMap<>(), propertiesToSkip);
                 Boolean saveResult = false;
-                try {
-                    saveResult = gLotTransactionsDAO.saveGLotTransaction(gInventoryTransaction, newRecord);
-                } catch (Exception ex) {
-                    saveResult = false;
-                    errorMessage = ex.getMessage();
-                    logger.error(ex);
+                if(StringHelper.isNullorEmpty(stgInvTransaction.getSerialNumber())) {
+                    //Lot Transaction
+
+                    GLotTransactions gInventoryTransaction = gLotTransactionsDAO.getGInvTransactionFromStg(stgInvTransaction);
+                    Boolean newRecord = !(gInventoryTransaction.getgLotTransactionsPk() > 0L);
+
+                    if ("D".equals(stgInvTransaction.getTransType()) && !newRecord) {
+                        gInventoryTransaction.setrStatus("I");  //Inactivate the commodity in main table
+                    }
+                    gInventoryTransaction.setHostLastImportDate(stgInvTransaction.getHostLastImportDate());
+                    gInventoryTransaction.setHostMrpType(stgInvTransaction.getHostMrpType());
+                    gInventoryTransaction.setHostOrganization(stgInvTransaction.getHostOrganization());
+                    String[] propertiesToSkip = {"rStatus"};
+                    applyOverwriteSettings(logId, agentInfo, stgInvTransaction, gInventoryTransaction, newRecord,
+                            new HashMap<>(), propertiesToSkip);
+                    gInventoryTransaction.setHostOrganization(stgInvTransaction.getOrganizationId());
+                    gInventoryTransaction.setWarehouse(stgInvTransaction.getWarehouse());
+                    gInventoryTransaction.setPartNumber(stgInvTransaction.getPartNumber());
+                    gInventoryTransaction.setUnitOfMeasure(stgInvTransaction.getUnitOfMeasure());
+                    gInventoryTransaction.setPartDesc(stgInvTransaction.getPartDescription());
+                    gInventoryTransaction.setPartRevision(stgInvTransaction.getPartRevision());
+                    gInventoryTransaction.setSubinventory(stgInvTransaction.getSubinventoryCode());
+                    gInventoryTransaction.setLocatorId(stgInvTransaction.getLocatorId());
+                    gInventoryTransaction.setLocationDescription(stgInvTransaction.getLocationDescription());
+                    gInventoryTransaction.setRow(stgInvTransaction.getRowOrShelf());
+                    gInventoryTransaction.setRack(stgInvTransaction.getRack());
+                    gInventoryTransaction.setBin(stgInvTransaction.getBin());
+                    gInventoryTransaction.setProjectId(stgInvTransaction.getProjectId());
+                    gInventoryTransaction.setTaskId(stgInvTransaction.getTaskId());
+                    gInventoryTransaction.setPlanningGroup(stgInvTransaction.getPlanningGroup());
+                    gInventoryTransaction.setTransactionQuantity(stgInvTransaction.getTransactionQuantity());
+                    gInventoryTransaction.setLotNumber(stgInvTransaction.getLotNumber());
+                    gInventoryTransaction.setExpirationDate(stgInvTransaction.getLotExpirationDate());
+                    try {
+                        saveResult = gLotTransactionsDAO.saveGLotTransaction(gInventoryTransaction, newRecord);
+                    } catch (Exception ex) {
+                        saveResult = false;
+                        errorMessage = ex.getMessage();
+                        logger.error(ex);
+                    }
+                } else {
+                    //Serial Transaction
+                    GSnTransactions gSnTransactions = gSnTransactionsDAO.getGSnTransactionFromStg(stgInvTransaction);
+                    Boolean newRecord = !(gSnTransactions.getgSnTransactionsPk() > 0L);
+
+                    if ("D".equals(stgInvTransaction.getTransType()) && !newRecord) {
+                        gSnTransactions.setrStatus("I");  //Inactivate the commodity in main table
+                    }
+                    gSnTransactions.setHostLastImportDate(stgInvTransaction.getHostLastImportDate());
+                    gSnTransactions.setHostMrpType(stgInvTransaction.getHostMrpType());
+                    gSnTransactions.setHostOrganization(stgInvTransaction.getHostOrganization());
+                    String[] propertiesToSkip = {"rStatus"};
+                    applyOverwriteSettings(logId, agentInfo, stgInvTransaction, gSnTransactions, newRecord,
+                            new HashMap<>(), propertiesToSkip); // rstatus
+                    gSnTransactions.setHostOrganization(stgInvTransaction.getOrganizationId());
+                    gSnTransactions.setWarehouse(stgInvTransaction.getWarehouse());
+                    gSnTransactions.setPartNumber(stgInvTransaction.getPartNumber());
+                    gSnTransactions.setUnitOfMeasure(stgInvTransaction.getUnitOfMeasure());
+                    gSnTransactions.setPartDesc(stgInvTransaction.getPartDescription());
+                    gSnTransactions.setPartRevision(stgInvTransaction.getPartRevision());
+                    gSnTransactions.setSubinventory(stgInvTransaction.getSubinventoryCode());
+                    gSnTransactions.setLocatorId(stgInvTransaction.getLocatorId());
+                    gSnTransactions.setLocationDescription(stgInvTransaction.getLocationDescription());
+                    gSnTransactions.setRow(stgInvTransaction.getRowOrShelf());
+                    gSnTransactions.setRack(stgInvTransaction.getRack());
+                    gSnTransactions.setBin(stgInvTransaction.getBin());
+                    gSnTransactions.setProjectId(stgInvTransaction.getProjectId());
+                    gSnTransactions.setTaskId(stgInvTransaction.getTaskId());
+                    gSnTransactions.setPlanningGroup(stgInvTransaction.getPlanningGroup());
+                    gSnTransactions.setTransactionQuantity(stgInvTransaction.getTransactionQuantity());
+                    gSnTransactions.setLotNumber(stgInvTransaction.getSnProvidedLotNumber());
+                    gSnTransactions.setSerialnum(stgInvTransaction.getSerialNumber());
+
+
+                    try {
+                        saveResult = gSnTransactionsDAO.saveGSnTransaction(gSnTransactions, newRecord);
+                    } catch (Exception ex) {
+                        saveResult = false;
+                        errorMessage = ex.getMessage();
+                        logger.error(ex);
+                    }
                 }
                 stgInvTransaction.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgInvTransaction);

@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSnTransactions;
+import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -21,59 +22,71 @@ public class GSnTransactionsDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public GSnTransactions getGSnTransactionFromStg(StgSnTransactions stgSnTransactions) {
+    public GSnTransactions getGSnTransactionFromStg(STGInventoryTransaction stgInventoryTransaction) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GSnTransactions.class);
-        cr.add(Restrictions.eq("partNumber",stgSnTransactions.getPartNumber()));
-        cr.add(Restrictions.eq("businessUnit", stgSnTransactions.getBusinessUnit()));
+        cr.add(Restrictions.eq("partNumber", stgInventoryTransaction.getPartNumber()));
+        cr.add(Restrictions.eq("businessUnit", stgInventoryTransaction.getBusinessUnit()));
 
-        if(stgSnTransactions.getWarehouse() != null) {
-            cr.add(Restrictions.eq("warehouse", stgSnTransactions.getWarehouse()));
-        }  else {
+        if (stgInventoryTransaction.getWarehouse() != null) {
+            cr.add(Restrictions.eq("warehouse", stgInventoryTransaction.getWarehouse()));
+        } else {
             cr.add(Restrictions.isNull("warehouse"));
         }
-
-        if(stgSnTransactions.getSubinventory() != null) {
-            cr.add(Restrictions.eq("subinventory", stgSnTransactions.getSubinventory()));
+        if (stgInventoryTransaction.getSubinventoryCode() != null) {
+            cr.add(Restrictions.eq("subinventory", stgInventoryTransaction.getSubinventoryCode()));
         } else {
             cr.add(Restrictions.isNull("subinventory"));
         }
-
-        if(stgSnTransactions.getPartRevision() != null) {
-            cr.add(Restrictions.eq("partRevision", stgSnTransactions.getPartRevision()));
+        if(stgInventoryTransaction.getPartRevision() != null) {
+            cr.add(Restrictions.eq("partRevision", stgInventoryTransaction.getPartRevision()));
         } else {
             cr.add(Restrictions.isNull("partRevision"));
         }
-
-        if(stgSnTransactions.getProjectId() != null) {
-            cr.add(Restrictions.eq("projectId", stgSnTransactions.getProjectId()));
+        if (stgInventoryTransaction.getRowOrShelf() != null) {
+            cr.add(Restrictions.eq("row", stgInventoryTransaction.getRowOrShelf()));
         } else {
-            cr.add(Restrictions.isNull("projectId"));
+            cr.add(Restrictions.isNull("row"));
         }
-
-        if(stgSnTransactions.getTaskId() != null) {
-            cr.add(Restrictions.eq("taskId", stgSnTransactions.getTaskId()));
+        if (stgInventoryTransaction.getRack() != null) {
+            cr.add(Restrictions.eq("rack", stgInventoryTransaction.getRack()));
         } else {
-            cr.add(Restrictions.isNull("taskId"));
+            cr.add(Restrictions.isNull("rack"));
         }
-
-        if(stgSnTransactions.getLocatorId() != null) {
-            cr.add(Restrictions.eq("locatorId", stgSnTransactions.getLocatorId()));
+        if (stgInventoryTransaction.getBin() != null) {
+            cr.add(Restrictions.eq("bin", stgInventoryTransaction.getBin()));
+        } else {
+            cr.add(Restrictions.isNull("bin"));
+        }
+        if (stgInventoryTransaction.getSerialNumber() != null) {
+            cr.add(Restrictions.eq("serialnum", stgInventoryTransaction.getSerialNumber()));
+        } else {
+            cr.add(Restrictions.isNull("serialnum"));
+        }
+        if(stgInventoryTransaction.getLocatorId() != null) {
+            cr.add(Restrictions.eq("locatorId", stgInventoryTransaction.getLocatorId()));
         } else {
             cr.add(Restrictions.isNull("locatorId"));
         }
-
-        if(stgSnTransactions.getLotNumber() != null) {
-            cr.add(Restrictions.eq("lotNumber", stgSnTransactions.getLotNumber()));
-        } else {
-            cr.add(Restrictions.isNull("lotNumber"));
-        }
-
-        if(stgSnTransactions.getPlanningGroup() != null) {
-            cr.add(Restrictions.eq("planningGroup", stgSnTransactions.getPlanningGroup()));
+        if(stgInventoryTransaction.getPlanningGroup() != null) {
+            cr.add(Restrictions.eq("planningGroup", stgInventoryTransaction.getPlanningGroup()));
         } else {
             cr.add(Restrictions.isNull("planningGroup"));
         }
+        if (stgInventoryTransaction.getProjectId() != null && stgInventoryTransaction.getTaskId() != null) {
+            cr.add(Restrictions.or(Restrictions.eq("projectId", stgInventoryTransaction.getProjectId()),
+                    Restrictions.eq("taskId", stgInventoryTransaction.getTaskId())));
+        } else if (stgInventoryTransaction.getProjectId() == null && stgInventoryTransaction.getTaskId() == null) {
+            cr.add(Restrictions.or(Restrictions.isNull("projectId"),
+                    Restrictions.isNull("taskId")));
+        } else if (stgInventoryTransaction.getProjectId() == null) {
+            cr.add(Restrictions.or(Restrictions.isNull("projectId"),
+                    Restrictions.eq("taskId", stgInventoryTransaction.getTaskId())));
+        } else {
+            cr.add(Restrictions.or(Restrictions.eq("projectId", stgInventoryTransaction.getProjectId()),
+                    Restrictions.isNull("taskId")));
+        }
+
         cr.addOrder(Order.desc("gSnTransactionsPk"));
         cr.setMaxResults(1);
         List<GSnTransactions> gSnTransactionsList =  cr.list();

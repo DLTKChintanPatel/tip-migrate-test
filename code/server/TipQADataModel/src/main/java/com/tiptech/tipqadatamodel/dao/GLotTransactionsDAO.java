@@ -2,7 +2,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
-import com.tiptech.tipqadatamodel.domain.StgInventoryTransaction;
+import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.dto.ValidateGLotTransRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateGLotTransResponseDTO;
@@ -35,7 +35,7 @@ public class GLotTransactionsDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public GLotTransactions getGInvTransactionFromStg(StgInventoryTransaction stgInventoryTransaction) {
+    public GLotTransactions getGInvTransactionFromStg(STGInventoryTransaction stgInventoryTransaction) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GLotTransactions.class);
 
@@ -47,8 +47,8 @@ public class GLotTransactionsDAO {
         } else {
             cr.add(Restrictions.isNull("warehouse"));
         }
-        if (stgInventoryTransaction.getSubinventory() != null) {
-            cr.add(Restrictions.eq("subinventory", stgInventoryTransaction.getSubinventory()));
+        if (stgInventoryTransaction.getSubinventoryCode() != null) {
+            cr.add(Restrictions.eq("subinventory", stgInventoryTransaction.getSubinventoryCode()));
         } else {
             cr.add(Restrictions.isNull("subinventory"));
         }
@@ -57,8 +57,8 @@ public class GLotTransactionsDAO {
         } else {
             cr.add(Restrictions.isNull("partRevision"));
         }
-        if (stgInventoryTransaction.getRow() != null) {
-            cr.add(Restrictions.eq("row", stgInventoryTransaction.getRow()));
+        if (stgInventoryTransaction.getRowOrShelf() != null) {
+            cr.add(Restrictions.eq("row", stgInventoryTransaction.getRowOrShelf()));
         } else {
             cr.add(Restrictions.isNull("row"));
         }
