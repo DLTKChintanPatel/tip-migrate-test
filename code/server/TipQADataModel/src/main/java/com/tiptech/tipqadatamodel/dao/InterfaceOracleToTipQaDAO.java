@@ -5475,11 +5475,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgInventoryTransaction.setWarehouse((String) queryResult[index++]);
                         stgInventoryTransaction.setPartNumber((String) queryResult[index++]);
                         stgInventoryTransaction.setUnitOfMeasure((String) queryResult[index++]);
-                        stgInventoryTransaction.setInventoryItemId((String) queryResult[index++]);
+                        Number queryColumnValue = (Number) queryResult[index++];
+                        stgInventoryTransaction.setInventoryItemId(queryColumnValue.toString());
                         stgInventoryTransaction.setPartDescription((String) queryResult[index++]);
                         stgInventoryTransaction.setPartRevision((String) queryResult[index++]);
                         stgInventoryTransaction.setSubinventoryCode((String) queryResult[index++]);
-                        Number queryColumnValue = (Number) queryResult[index++];
+                        queryColumnValue = (Number) queryResult[index++];
                         stgInventoryTransaction.setLocatorId(isNull(queryColumnValue) ? null : queryColumnValue.longValue());
                         stgInventoryTransaction.setLocationDescription((String) queryResult[index++]);
                         stgInventoryTransaction.setRowOrShelf((String) queryResult[index++]);
