@@ -5,7 +5,7 @@
        date: 12/10/2020
    versions: 10.0.0.15
       issue: TWJ-2427
-       desc: Assoiciate PERSONNEL_ID linked to LOGINID in AC_IDS table where TM_PERSONNEL is null.
+       desc: Assoiciate PERSONNEL_ID linked to LOGINID in AC_IDS table where PERSONNEL_ID is null.
 */
 
 DECLARE 
