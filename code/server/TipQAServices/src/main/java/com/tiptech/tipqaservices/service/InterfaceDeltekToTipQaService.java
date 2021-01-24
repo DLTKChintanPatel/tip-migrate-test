@@ -1069,35 +1069,37 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             workOrder.getWorkOrder(), workOrder.getPartNumber()));
             return false;
         }
-        if (!"I".equals(itemMasterForGeneration.getAutoGenSerialNumber())) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Auto Generate Serial Numbers is not set \"From Interface\" for Part %s",
-                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
-            return false;
-        }
-        if (StringHelper.isNullorEmpty(itemMasterForGeneration.getStartingSerialNumber())) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Starting Serial Number is empty for Part %s",
-                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
-            return false;
-        }
-        if (StringHelper.isNullorEmpty(itemMasterForGeneration.getSerialNumberUniqueness())) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is not set for Part %s",
-                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
-            return false;
-        }
-        if ("F".equals(itemMasterForGeneration.getSerialNumberUniqueness()) && StringHelper.isNullorEmpty(itemMasterForGeneration.getPartFamily())) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is set to Part Family but Part Family is empty for Part %s",
-                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
-            return false;
-        }
-        if (StringHelper.isNullorEmpty(itemMasterForGeneration.getPatternNumber())) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Pattern Format is empty for Part %s",
-                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
-            return false;
+        if (itemMasterForGeneration != null) {
+            if (!"I".equals(itemMasterForGeneration.getAutoGenSerialNumber())) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Auto Generate Serial Numbers is not set \"From Interface\" for Part %s",
+                                workOrder.getWorkOrder(), workOrder.getPartNumber()));
+                return false;
+            }
+            if (StringHelper.isNullorEmpty(itemMasterForGeneration.getStartingSerialNumber())) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Starting Serial Number is empty for Part %s",
+                                workOrder.getWorkOrder(), workOrder.getPartNumber()));
+                return false;
+            }
+            if (StringHelper.isNullorEmpty(itemMasterForGeneration.getSerialNumberUniqueness())) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is not set for Part %s",
+                                workOrder.getWorkOrder(), workOrder.getPartNumber()));
+                return false;
+            }
+            if ("F".equals(itemMasterForGeneration.getSerialNumberUniqueness()) && StringHelper.isNullorEmpty(itemMasterForGeneration.getPartFamily())) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is set to Part Family but Part Family is empty for Part %s",
+                                workOrder.getWorkOrder(), workOrder.getPartNumber()));
+                return false;
+            }
+            if (StringHelper.isNullorEmpty(itemMasterForGeneration.getPatternNumber())) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Pattern Format is empty for Part %s",
+                                workOrder.getWorkOrder(), workOrder.getPartNumber()));
+                return false;
+            }
         }
         return true;
     }
