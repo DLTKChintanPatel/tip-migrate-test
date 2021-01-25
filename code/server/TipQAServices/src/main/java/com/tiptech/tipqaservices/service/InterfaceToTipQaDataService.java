@@ -134,6 +134,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
+import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GProject;

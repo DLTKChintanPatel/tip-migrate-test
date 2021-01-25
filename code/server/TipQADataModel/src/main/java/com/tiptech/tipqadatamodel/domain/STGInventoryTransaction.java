@@ -5,6 +5,7 @@ package com.tiptech.tipqadatamodel.domain;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Objects;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 public class STGInventoryTransaction extends StgMasterBase {
     private long stgInvTransactionId;
