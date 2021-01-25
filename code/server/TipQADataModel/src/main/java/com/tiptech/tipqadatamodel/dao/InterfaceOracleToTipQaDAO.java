@@ -5510,6 +5510,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         } else if (consolidatedInventoryTransaction.equals(stgInventoryTransaction)) {
                             BigDecimal transactionQtyToConsolidate = consolidatedInventoryTransaction.getTransactionQuantity();
                             transactionQtyToConsolidate.add(stgInventoryTransaction.getTransactionQuantity());
+                            consolidatedInventoryTransaction.setLastUpdateTransactionId(stgInventoryTransaction.getLastUpdateTransactionId());
                             consolidatedInventoryTransaction.setTransactionQuantity(transactionQtyToConsolidate);
                         } else {
                             //We are done accounting for all Create and Update transactions since this is a sorted list
@@ -5537,7 +5538,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processInventoryTransaction Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processInventoryTransaction Exception[5477] ", e);
+            logger.error("InterfaceOracleToTipQaDAO.processInventoryTransaction Exception[5540] ", e);
 
         } finally {
             agentLog.pushAgentLog(logs, true);
