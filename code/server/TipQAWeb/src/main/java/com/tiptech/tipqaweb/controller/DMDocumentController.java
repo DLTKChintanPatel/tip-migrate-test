@@ -1128,7 +1128,7 @@ public class DMDocumentController {
         }
 
         try {
-            if (aRequest != null && aRequest.validate()) {
+            if (aRequest != null && aRequest.validate() && aRequest.getDmsn() != null) {
                 recordLockingService.unLockRecord(aRequest.getDmsn(), "DM", aRequest.getLoginId(), aRequest.getBusinessUnit());
             }
         } catch (Exception e) {

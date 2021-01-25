@@ -1359,7 +1359,7 @@ public class TCMInventoryMasterService {
         return tcmInventoryDAO.getRequalificationData(req);
     }
 
-    public MaterialInfoResponseDTO getMaterialInfo(String transactionId, boolean active) {
+    public MaterialInfoResponseDTO getMaterialInfo(String transactionId, boolean active, String businessUnit) {
         StringJoiner sql = new StringJoiner(" ");
 
         sql.add("SELECT")
@@ -1391,17 +1391,17 @@ public class TCMInventoryMasterService {
                 .add("AND")
                 .add("TCM_INV_STAT.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
 
-        sql.add("WHERE TCM_TRANSACTION.TCM_TRANSACTION_PK = :transactionId");
+        sql.add("WHERE TCM_TRANSACTION.TCM_TRANSACTION_PK = :transactionId")
 //                .add("AND")
 //                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
-//                .add("TCM_TRANSACTION.BUSINESS_UNIT IN (:businessUnits)");
+                .add(" AND TCM_TRANSACTION.BUSINESS_UNIT = :businessUnit ");
         MaterialInfoResponseDTO response = new MaterialInfoResponseDTO();
         try (Session session = sessionFactory.openSession()) {
             NativeQuery query = session.createNativeQuery(sql.toString());
 
             query.setParameter("transactionId", transactionId);
     //        query.setParameter("rStatus", String.valueOf(active ? "A" : "I"));
-    //        query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+            query.setParameter("businessUnit", businessUnit);
 
             Object[] rawQResult = (Object[]) query.getSingleResult();
             response = new MaterialInfoResponseDTO(rawQResult);
@@ -1588,7 +1588,7 @@ public class TCMInventoryMasterService {
         List<MaterialLabel> labelContents = new ArrayList<>();
 
         MaterialLabel label = new MaterialLabel();
-        MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(request.getTransactionId(), "A".equals(request.getrStatus()));
+        MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(request.getTransactionId(), "A".equals(request.getrStatus()), request.getBusinessUnit());
         label.setLotCode(materialLabelInfo.getLotCode());
         
         if(StringHelper.isNullorEmpty(materialLabelInfo.getSupplier())) {
@@ -1692,7 +1692,7 @@ public class TCMInventoryMasterService {
             List<MaterialLabel> labelContents = new ArrayList<>();
 
             MaterialLabel label = new MaterialLabel();
-            MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(transactionId, "A".equals(request.getrStatus()));
+            MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(transactionId, "A".equals(request.getrStatus()), request.getBusinessUnit());
             label.setLotCode(materialLabelInfo.getLotCode());
 
             if(StringHelper.isNullorEmpty(materialLabelInfo.getSupplier())) {

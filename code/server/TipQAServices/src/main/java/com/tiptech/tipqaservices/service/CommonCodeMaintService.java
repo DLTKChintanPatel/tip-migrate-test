@@ -3651,14 +3651,16 @@ public class CommonCodeMaintService {
             GtProgramToLoginResponseDTO gtProgramToLoginResponseDTO = new GtProgramToLoginResponseDTO();
 
             AcIds acIdRec = businessUnitDAO.getAcIds(pl.getLoginid());
-            gtProgramToLoginResponseDTO.setFirstname(acIdRec.getFirstname());
-            gtProgramToLoginResponseDTO.setLastname(acIdRec.getLastname());
-            gtProgramToLoginResponseDTO.setProgramCode(pl.getProgramCode());
-            gtProgramToLoginResponseDTO.setLoginid(pl.getLoginid());
-            gtProgramToLoginResponseDTO.setBusinessUnit(pl.getBusinessUnit());
-            gtProgramToLoginResponseDTO.setOrigBusinessUnit(pl.getOrigBusinessUnit());
-            gtProgramToLoginResponseDTO.setGtProgramToLoginPk(pl.getGtProgramToLoginPk());
-            programToLoginList.add(gtProgramToLoginResponseDTO);
+            if(acIdRec != null) {
+                gtProgramToLoginResponseDTO.setFirstname(acIdRec.getFirstname());
+                gtProgramToLoginResponseDTO.setLastname(acIdRec.getLastname());
+                gtProgramToLoginResponseDTO.setProgramCode(pl.getProgramCode());
+                gtProgramToLoginResponseDTO.setLoginid(pl.getLoginid());
+                gtProgramToLoginResponseDTO.setBusinessUnit(pl.getBusinessUnit());
+                gtProgramToLoginResponseDTO.setOrigBusinessUnit(pl.getOrigBusinessUnit());
+                gtProgramToLoginResponseDTO.setGtProgramToLoginPk(pl.getGtProgramToLoginPk());
+                programToLoginList.add(gtProgramToLoginResponseDTO);
+            }
         }
         response.setGtProgramToLoginList(programToLoginList);
         return response;
@@ -4766,27 +4768,29 @@ public class CommonCodeMaintService {
             // Need to get Tst Station List using a raw SQL query
             // because we are calling this getGtMaster method for each tst station record
             GtMaster subToolGtMaster = gtMasterDAO.getGtMaster(gtTstStn.getBusinessUnit(), gtTstStn.getSubToolNum());
-            response.setGtTstStationPk(gtTstStn.getGtTstStationPk());
-            response.setToolNum(gtTstStn.getToolNum());
-            response.setSubToolNum(gtTstStn.getSubToolNum());
-            response.setBusinessUnit(gtTstStn.getBusinessUnit());
-            response.setLocation(subToolGtMaster.getLocation());
-            response.setToolNumDesc(subToolGtMaster.getToolNumDesc());
-            response.setGtStatusCode(subToolGtMaster.getGtStatusCode());
-            response.setManufacturerSn(subToolGtMaster.getManufacturerSn());
-            response.setPartNumber(subToolGtMaster.getPartNumber());
-            response.setCalDueDate(subToolGtMaster.getCalDueDate());
-            response.setGtype(subToolGtMaster.getGtype());
-            response.setStockRoom(subToolGtMaster.getStockRoom());
-            response.setLocationCode(subToolGtMaster.getLocationCode());
-            response.setCustodian(subToolGtMaster.getCustodian());
-            response.setOwningOrganization(subToolGtMaster.getOwningOrganization());
-            response.setOwningDepartment(subToolGtMaster.getOwningDepartment());
-            response.setLocationCmnts(subToolGtMaster.getLocationCmnts());
-            response.setModelNum(subToolGtMaster.getModelNum());
-            response.setRangeNum(subToolGtMaster.getRangeNum());
-            response.setWhoModified(gtTstStn.getWhoModified());
-            gTstStationlist.add(response);
+            if(subToolGtMaster != null) {
+                response.setGtTstStationPk(gtTstStn.getGtTstStationPk());
+                response.setToolNum(gtTstStn.getToolNum());
+                response.setSubToolNum(gtTstStn.getSubToolNum());
+                response.setBusinessUnit(gtTstStn.getBusinessUnit());
+                response.setLocation(subToolGtMaster.getLocation());
+                response.setToolNumDesc(subToolGtMaster.getToolNumDesc());
+                response.setGtStatusCode(subToolGtMaster.getGtStatusCode());
+                response.setManufacturerSn(subToolGtMaster.getManufacturerSn());
+                response.setPartNumber(subToolGtMaster.getPartNumber());
+                response.setCalDueDate(subToolGtMaster.getCalDueDate());
+                response.setGtype(subToolGtMaster.getGtype());
+                response.setStockRoom(subToolGtMaster.getStockRoom());
+                response.setLocationCode(subToolGtMaster.getLocationCode());
+                response.setCustodian(subToolGtMaster.getCustodian());
+                response.setOwningOrganization(subToolGtMaster.getOwningOrganization());
+                response.setOwningDepartment(subToolGtMaster.getOwningDepartment());
+                response.setLocationCmnts(subToolGtMaster.getLocationCmnts());
+                response.setModelNum(subToolGtMaster.getModelNum());
+                response.setRangeNum(subToolGtMaster.getRangeNum());
+                response.setWhoModified(gtTstStn.getWhoModified());
+                gTstStationlist.add(response);
+            }
         }
         responseList.setGtTstStationList(gTstStationlist);
         return responseList;
