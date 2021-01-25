@@ -1050,6 +1050,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     private boolean commonValidationForAutoAssignSnToWo(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GItemMaster partFamily, long logId) throws SQLException, IOException {
+        if (itemMaster == null) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    String.format("(Work Order: %s) Unable to auto assign work order serial numbers because Item Master record for %s could not found",
+                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
+            return false;
+        }
+
         if ("F".equals(itemMaster.getSerialNumberUniqueness()) && partFamily == null) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The PartFamily %s from Work Order Part not found in the Item Master",
