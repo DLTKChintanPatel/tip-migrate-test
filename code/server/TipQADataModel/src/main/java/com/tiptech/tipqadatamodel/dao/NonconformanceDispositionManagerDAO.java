@@ -21,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -451,6 +452,11 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
     public NclineD getLastNclineD(Session session, List<String> buList, List<String> partList, String serialNum) {
         StringBuilder sb = new StringBuilder(1024);
 
+        List<String> partsWithQuote = new ArrayList<>();
+        for (String partNumber : partList) {
+            partsWithQuote.add("'" + partNumber +"'");
+        }
+
         sb.append("SELECT NCLINE_D.* \n");
         sb.append("FROM NONCONFORM \n");
         sb.append("INNER JOIN NC_SERIAL_MASTER ON NC_SERIAL_MASTER.NCSN = NONCONFORM.NCSN AND NC_SERIAL_MASTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
@@ -460,8 +466,9 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         sb.append("INNER JOIN NCLINE_D ON NCLINE_D.NCSN = NC_SERIAL_DISP.NCSN \n");
         sb.append("        AND NCLINE_D.NC_LETTER = NC_SERIAL_DISP.NC_LETTER \n");
         sb.append("        AND NCLINE_D.LINE_NUMBER = NC_SERIAL_DISP.LINE_NUMBER \n");
-        sb.append("        AND NCLINE_D.BUSINESS_UNIT = NC_SERIAL_DISP.BUSINESS_UNIT \n");
-        sb.append("WHERE NONCONFORM.NC_PN IN ( :partList ) \n");
+        sb.append("        AND NCLINE_D.BUSINESS_UNIT = NC_SERIAL_DISP.BUSINESS_UNIT WHERE\n");
+//        sb.append("WHERE NONCONFORM.NC_PN IN ( :partList ) \n");
+        sb.append(getInClause("NONCONFORM.NC_PN", partsWithQuote));
         sb.append("AND NONCONFORM.BUSINESS_UNIT IN ( :buList ) \n");
         sb.append("AND NONCONFORM.NC_STATUS <> 'VD' \n");
         sb.append("AND NC_SERIAL_MASTER.SN = :serialNum \n");
@@ -471,7 +478,7 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         query.addEntity(NclineD.class);
 
         query.setParameterList( "buList", buList );
-        query.setParameterList( "partList", partList );
+//        query.setParameterList( "partList", partList );
         query.setParameter( "serialNum", serialNum );
 
         List<NclineD> qlist = query.list();

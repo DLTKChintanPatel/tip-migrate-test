@@ -335,10 +335,16 @@ public class SerialDAO extends BaseDAO {
     public SnTransCurr getSnTransCurr ( Session session, List<String> buList, List<String> partList, String serialNum ) throws Exception {
         StringBuilder sb = new StringBuilder( 256 );
 
+        List<String> partsWithQuote = new ArrayList<>();
+        for (String partNumber : partList) {
+            partsWithQuote.add("'" + partNumber +"'");
+        }
+
         sb.append( "SELECT * \n" );
         sb.append( "FROM SN_TRANS_CURR \n" );
-        sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) \n" );
-        sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
+        sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) AND \n" );
+//        sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
+        sb.append(getInClause("PART_NUMBER", partsWithQuote));
         sb.append( "AND SERIALNUM = :serialNum \n" );
         sb.append( "AND R_STATUS = 'A' \n" );
 
@@ -346,7 +352,7 @@ public class SerialDAO extends BaseDAO {
         query.addEntity( SnTransCurr.class );
 
         query.setParameterList( "buList", buList );
-        query.setParameterList( "partList", partList );
+//        query.setParameterList( "partList", partList );
         query.setParameter( "serialNum", serialNum );
 
         List<SnTransCurr> qlist = query.list();

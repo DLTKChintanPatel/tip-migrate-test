@@ -2174,10 +2174,16 @@ public class InspectionDAO extends BaseDAO {
     public IpTransact getLastIpTransact ( Session session, List<String> buList, List<String> partList, String serialNum ) {
         StringBuilder sb = new StringBuilder( 256 );
 
+        List<String> partsWithQuote = new ArrayList<>();
+        for (String partNumber : partList) {
+            partsWithQuote.add("'" + partNumber +"'");
+        }
+
         sb.append( "SELECT * \n" );
         sb.append( "FROM IP_TRANSACT \n" );
-        sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) \n" );
-        sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
+        sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) AND\n" );
+//        sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
+        sb.append(getInClause("PART_NUMBER", partsWithQuote));
         sb.append( "AND SERIAL_NUM = :serialNum \n" );
         sb.append( "AND R_STATUS = 'A' \n" );
         sb.append( "ORDER BY DATE_TRANSACT DESC \n" );
@@ -2186,7 +2192,7 @@ public class InspectionDAO extends BaseDAO {
         query.addEntity( IpTransact.class );
 
         query.setParameterList( "buList", buList );
-        query.setParameterList( "partList", partList );
+//        query.setParameterList( "partList", partList );
         query.setParameter( "serialNum", serialNum );
 
         List<IpTransact> qlist = query.list();
