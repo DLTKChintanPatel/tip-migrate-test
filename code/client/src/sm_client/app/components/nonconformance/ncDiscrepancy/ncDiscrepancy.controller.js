@@ -23,12 +23,12 @@ class ncDiscrepancyController extends NonconformanceController {
             this.siState = this.domain.getSiStateData();
         } else {
             this.siState = this.$state.previousState.name;
+        }
             if ( this.$state.previousState.name.includes("sfetestinspectnccreate")) {
                 this.domain.stateToReturn = "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate";
             } else if (this.$state.previousState.name.includes("testinspectnccreate")) {
                 this.domain.stateToReturn = "app.testinspect.testinspectcreate";
             }
-        }
 
         this.screenPermNew = (this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E');
         this.screenPermSpr = (this.userData.menuAccessMap.NCtsCreatePreSupRvw349 && this.userData.menuAccessMap.NCtsCreatePreSupRvw349.accessType == 'E');

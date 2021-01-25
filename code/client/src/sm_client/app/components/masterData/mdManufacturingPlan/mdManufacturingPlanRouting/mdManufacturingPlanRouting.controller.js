@@ -1,4 +1,4 @@
-// LINT_TAG 828B3E66A5EC0B64EAE2E59549C7E37D6698C48BA77D16057FAC297BE14296E4
+// LINT_TAG E1AD2AB61C40AC830EF3F2706F7AA84180C22E669D981C91A8D7FA4BCB83D3D7
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -651,7 +651,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                             this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
                             this.domain.findRoutingStart = false;
                             this.domain.currentSelectedRecord.alternate = this.domain.routingData.gRouteCode.alternate;
-                            if (!this.isNullOrEmpty(this.domain.routingData.gRouteCode.mrpRouteRev)) {
+                            if (!this.isNullOrEmpty(this.domain.routingData.gRouteCode.mrpRouteRev) && this.domain.currentSelectedRecord.mrpRouteRev == "NEW") {
                                 this.domain.currentSelectedRecord.mrpRouteRev = this.domain.routingData.gRouteCode.mrpRouteRev;
                             }
                             this.domain.displayDetail = false;

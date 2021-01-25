@@ -1,4 +1,4 @@
-// LINT_TAG FEFDCC4DB988A6110D8E1FC1168D1B31BE3761FF5243258FC59F5B49C0D37126
+// LINT_TAG 4C37825C874257D861DA5E63CE29983FEAEEA1F6472558C9C09FFF78CF9E1685
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6292,7 +6292,7 @@ class ShopFloorExecutionController extends ComponentController {
         let failed = false;
         let customElementSource = this.objectIsEmpty(groupManagementInfo) ? this.customDataCaptureView : this.customDataCaptureInstView;
         for (var i = 0; i <= dataToSave.length - 1; i++) {
-            if ( dataToSave[i].numberValue && (dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue)) {
+            if ( dataToSave[i].numberValue && ((dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue))) {
                 let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
                 this.customeDatawarningMessage = this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
                 this.customeDatawarningMessage = this.customeDatawarningMessage.replace('%2%', range);
