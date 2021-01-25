@@ -657,7 +657,7 @@ public class ReportService {
                 }
                 break;
             case "date":
-                dval = (cres != null ? dateOnly.format(cres.getDateValue()) : "");
+                dval = ((cres != null && cres.getDateValue() != null) ? dateOnly.format(cres.getDateValue()) : "");
                 svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
                         "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
                 dto.setSvg(svg);
@@ -666,7 +666,7 @@ public class ReportService {
                 break;
             case "timeLapseEvent":
             case "datetime":
-                dval = (cres != null ? dateTime.format(cres.getDateValue()) : "");
+                dval = ((cres != null && cres.getDateValue() != null ) ? dateTime.format(cres.getDateValue()) : "");
                 svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
                         "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
                 html = "<html><body><p>" + dval  + "</p></body></html>";
