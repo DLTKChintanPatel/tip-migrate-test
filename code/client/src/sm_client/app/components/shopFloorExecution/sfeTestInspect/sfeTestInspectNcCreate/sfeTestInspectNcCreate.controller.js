@@ -1,4 +1,4 @@
-// LINT_TAG B53BD4762486BF8D6DEFE982E094C15951E04E3B7B63CF7A6056922D4FAA36A7
+// LINT_TAG 37621ACBC26CD973BDC7CD5D4612B791B3BC878746EE7EC10B982015C3324B6F
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -341,6 +341,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                                 if (this.entryStateParams.fromState === "app.testinspect.testinspectcreate") {
                                     this.$state.go('app.nonconformance.ncdiscrepancy');
                                 } else {
+                                    this.scope.$emit("UPDATE_STEP_NC_STATUS");
                                     this.$state.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
                                 }
                             }

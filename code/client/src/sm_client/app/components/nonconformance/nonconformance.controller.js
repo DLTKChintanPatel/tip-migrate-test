@@ -1,4 +1,4 @@
-// LINT_TAG F0E0B35B2A7D420ECFE617E06329763D8611FAFE8DAAEB75B611D8D491D6819
+// LINT_TAG F4939BDDADA41DD40A051BB9F4CB241F17F2B1C59D11EA296780B1F2BD02F48D
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2032,7 +2032,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone() {
-        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && ((this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || this.domain.getNcData().ncRecord.modLinkFrom == 'RI' || this.domain.getNcData().ncRecord.modLinkFrom == 'IP' ||  this.domain.getNcData().ncRecord.modLinkFrom == 'GT') && this.domain.stateToReturn)) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult") || (this.domain.previousState.url == "/traceableelementtransactionsformview"))) || this.domain.stateToReturn) {
+        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult") || (this.domain.previousState.url == "/traceableelementtransactionsformview"))) || this.domain.stateToReturn) {
             return true;
         } else {
             return false;
