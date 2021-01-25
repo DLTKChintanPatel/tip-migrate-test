@@ -27,14 +27,13 @@ copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\T
 
 
 cd ..
-copy .\product\DB-Updater.jar .\sqm_installer\sm_installation_root\DB-Updater.jar
-REM cd DbUpdater\DBUpdaterApplication
-REM call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash%
-REM cd ..
-REM copy /B DBUpdaterApplication\target\DB-Updater.jar ..\product\DB-Updater.jar
-REM copy /B DBUpdaterApplication\target\DB-Updater.jar ..\sqm_installer\sm_installation_root\DB-Updater.jar
+cd DbUpdater\DBUpdaterApplication
+call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash%
+cd ..
+copy /B DBUpdaterApplication\target\DB-Updater.jar ..\product\DB-Updater.jar
+copy /B DBUpdaterApplication\target\DB-Updater.jar ..\sqm_installer\sm_installation_root\DB-Updater.jar
 
-REM cd ..
+cd ..
 cd CleanDBTool\CleanDBToolApplication
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash%
 cd ..
