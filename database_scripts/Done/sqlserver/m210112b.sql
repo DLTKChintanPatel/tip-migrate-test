@@ -91,7 +91,7 @@ go
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm210112br'
+select @filename = 'm210112b'
 DECLARE @ex int
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
@@ -161,7 +161,7 @@ go
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm210112br'
+select @filename = 'm210112b'
 DECLARE @ex int
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
