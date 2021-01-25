@@ -668,10 +668,12 @@ class ncClosureController extends NonconformanceController {
                 if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" && !this.IsJsonString(data.message)) {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL);
-                        angular.element('#warningMess').modal('show');
+                        this.warningMessage = this.getVariMessage( data.message);
+                        angular.element('#warningMessNcClose').modal('show');
                     } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                         this.ncScope.$emit("SET_WARNING_MESS", data.message);
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        this.warningMessage = this.getVariMessage( data.message);
+                        angular.element('#warningMessNcClose').modal('show');
                     } else {
                         this.userAcceptedAllWarnings = false;
                         this.warningMessage = this.vari[0][data.message];
@@ -685,17 +687,14 @@ class ncClosureController extends NonconformanceController {
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
-                        angular.element('#warningMess').modal('show');
+                        this.warningMessage = this.getVariMessage( data.message);
+                        angular.element('#warningMessNcClose').modal('show');
                     }
                     this.domain.failedLinkedRecMessage = "";
                     if (this.IsJsonString(data.message)) {
                         // Need to handle IP Messages as well like this. For that need to make server side change whe we have nothing to do
                         this.domain.failedLinkedRecMessage = data.message;
                     }
-                    // if (data.message == "RI_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    //     this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].RI_MOD_LINK_CAN_NOT_BE_COMPLETED);
-                    //     angular.element('#warningMess').modal('show');
-                    // }
                     if (data.ncRecord) {
                         let reqParams = {
                             "ncnumber":       data.ncRecord.ncnumber,
@@ -710,7 +709,8 @@ class ncClosureController extends NonconformanceController {
                             .then( ncData => {
                                 if ( ncData.message ) {
                                     this.ncScope.$emit("SET_WARNING_MESS", ncData.message);
-                                    angular.element('#warningMess').modal('show');
+                                    this.warningMessage = this.getVariMessage( ncData.message);
+                                    angular.element('#warningMessNcClose').modal('show');
                                 } else {
                                     this.domain.setNcData( ncData );
                                     this.ncRecord = ncData.ncRecord;
@@ -1290,7 +1290,8 @@ class ncClosureController extends NonconformanceController {
                 .then( data => {
                     if ( data.message ) {
                         this.ncScope.$emit("SET_WARNING_MESS", data.message);
-                        angular.element('#warningMess').modal('show');
+                        this.warningMessage = this.getVariMessage( data.message);
+                        angular.element('#warningMessNcClose').modal('show');
                     } else {
                         if ( data.ncSerialMasterList || data.ncSerialMasterForUnassigned ) {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
@@ -1331,7 +1332,8 @@ class ncClosureController extends NonconformanceController {
             .then( data => {
                 if ( data.message ) {
                     this.ncScope.$emit("SET_WARNING_MESS", data.message);
-                    angular.element('#warningMess').modal('show');
+                    this.warningMessage = this.getVariMessage( data.message);
+                    angular.element('#warningMessNcClose').modal('show');
                 } else {
                     self.getAllocatedBasedOnLetter(self, true);
                     self.moveData = [];
@@ -1359,7 +1361,8 @@ class ncClosureController extends NonconformanceController {
             .then( data => {
                 if ( data.message ) {
                     this.ncScope.$emit("SET_WARNING_MESS", data.message);
-                    angular.element('#warningMess').modal('show');
+                    this.warningMessage = this.getVariMessage( data.message);
+                    angular.element('#warningMessNcClose').modal('show');
                 } else {
                     self.getAllocatedBasedOnLetter(self, true);
                     self.moveData = [];
