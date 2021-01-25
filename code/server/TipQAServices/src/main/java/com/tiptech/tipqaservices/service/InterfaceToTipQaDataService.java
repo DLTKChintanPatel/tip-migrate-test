@@ -1,4 +1,4 @@
-// LINT_TAG 22D7E46CC82D700DB9CFE37C9744738C2267B76890905E87A27AD79DA55996F8
+// LINT_TAG E66849B9DD5C4EC049D3B02C002D7C214B3D2F1D647B4238FBF8978F06F18454
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -140,7 +140,6 @@ import com.tiptech.tipqadatamodel.domain.GProjectTask;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
@@ -219,7 +218,6 @@ import com.tiptech.tipqadatamodel.domain.StgGtTstStation;
 import com.tiptech.tipqadatamodel.domain.StgInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
-import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
 import com.tiptech.tipqadatamodel.domain.StgNcHeader;
 import com.tiptech.tipqadatamodel.domain.StgNcSerial;
@@ -238,7 +236,6 @@ import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgSnConfig;
-import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
