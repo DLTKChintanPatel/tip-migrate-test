@@ -1214,54 +1214,57 @@ public class DMDocumentDAO extends BaseDAO {
     
     public List<DmDocumentHist> getupperLevelDocumentHistList ( Session session, String businessUnit, Long dmsn ) {
 
-        StringBuilder sb = new StringBuilder( 200 );
-        sb.append( "SELECT \n " );
-        sb.append(getDMDocumentHistColumnString());
-        sb.append( " FROM DM_DOCUMENT_HIST hist \n" );
-        sb.append( "WHERE     DMSN = :DMSN \n" );
-        sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
-        sb.append( "AND DM_STATUS = 'REL' \n" );
-        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DM_STATUS = hist.DM_STATUS AND hist2.DOC_REV = hist.DOC_REV AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT) \n" );
-        sb.append( "ORDER BY hist.DATE_RELEASED DESC, hist.REVISION DESC \n");
-        
-        if(session == null){
-            session = sessionFactory.getCurrentSession();
-        }
-        NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.setParameter( "BUSINESS_UNIT", businessUnit );
-        query.setParameter( "DMSN", dmsn );
         List<DmDocumentHist> histList = new ArrayList<>();
-        //Execute query and get response:
-        List<Object[]> queryResponseList = query.list();
-        for ( Object[] element : queryResponseList ) {
-            DmDocumentHist record = new DmDocumentHist(element);
-            histList.add( record );
-        }
+        if (dmsn != null && businessUnit != null) {
+            StringBuilder sb = new StringBuilder(200);
+            sb.append("SELECT \n ");
+            sb.append(getDMDocumentHistColumnString());
+            sb.append(" FROM DM_DOCUMENT_HIST hist \n");
+            sb.append("WHERE     DMSN = :DMSN \n");
+            sb.append("AND BUSINESS_UNIT = :BUSINESS_UNIT \n");
+            sb.append("AND DM_STATUS = 'REL' \n");
+            sb.append("AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DM_STATUS = hist.DM_STATUS AND hist2.DOC_REV = hist.DOC_REV AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT) \n");
+            sb.append("ORDER BY hist.DATE_RELEASED DESC, hist.REVISION DESC \n");
 
-        //Update the DM_RELEASED table if we want to supersedes the prior
-        for(int i = 1; i < histList.size(); i++) {
-            if ("T".equals(histList.get(0).getRevSupersedesPreRev())) {
+            if (session == null) {
+                session = sessionFactory.getCurrentSession();
+            }
+            NativeQuery query = session.createNativeQuery(sb.toString());
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("DMSN", dmsn);
+
+            //Execute query and get response:
+            List<Object[]> queryResponseList = query.list();
+            for (Object[] element : queryResponseList) {
+                DmDocumentHist record = new DmDocumentHist(element);
+                histList.add(record);
+            }
+
+            //Update the DM_RELEASED table if we want to supersedes the prior
+            for (int i = 1; i < histList.size(); i++) {
+                if ("T".equals(histList.get(0).getRevSupersedesPreRev())) {
+                    DmDocumentHist hist = histList.get(i);
+                    if ("F".equals(histList.get(i).getDocSuperseded())) {
+                        hist.setDocSuperseded("T");
+                    }
+                    DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
+                    if (released != null && "F".equals(released.getDocSuperseded())) {
+                        released.setDocSuperseded("T");
+                    }
+                }
+            }
+
+            //One we update the data then set correct flag in DmDocumentHist response dto
+            for (int i = 0; i < histList.size(); i++) {
                 DmDocumentHist hist = histList.get(i);
-                if("F".equals(histList.get(i).getDocSuperseded())) {
+                DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
+                if (released != null && "T".equals(released.getDocSuperseded())) {
                     hist.setDocSuperseded("T");
                 }
-                DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
-                if (released != null && "F".equals(released.getDocSuperseded())) {
-                    released.setDocSuperseded("T");
+
+                if (released != null && "T".equals(hist.getAlwReleaseSecdOnly())) {
+                    hist.setFilename(released.getFilename());
                 }
-            }
-        }
-
-        //One we update the data then set correct flag in DmDocumentHist response dto
-        for(int i = 0; i < histList.size(); i++) {
-            DmDocumentHist hist = histList.get(i);
-            DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
-            if (released != null && "T".equals(released.getDocSuperseded())) {
-                hist.setDocSuperseded("T");
-            }
-
-            if (released != null && "T".equals(hist.getAlwReleaseSecdOnly())) {
-                hist.setFilename(released.getFilename());
             }
         }
         
