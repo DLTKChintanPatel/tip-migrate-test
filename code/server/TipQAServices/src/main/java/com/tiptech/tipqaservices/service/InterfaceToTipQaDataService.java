@@ -1,4 +1,4 @@
-// LINT_TAG E66849B9DD5C4EC049D3B02C002D7C214B3D2F1D647B4238FBF8978F06F18454
+// LINT_TAG 739BD301B6A395350B1CDECDD4C6ECB56B928E6FA4666976F414240058ED2B7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3118,6 +3118,10 @@ public class InterfaceToTipQaDataService {
 
                 if (!woRoutingOperationStepsChanged(stgWoOpStep, gWoOpSteps) && !"D".equals(
                         stgWoOpStep.getTransType())) {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Operation Step update skipping as no Change found for Operation Steps: " + stgWoOpStep.getStepOrder() + "/" + stgWoOpStep.getOperationCode(), logs);
+                    stgWoOpStep.setrStatus("C");
+                    stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
                     continue;
                 }
                 copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
