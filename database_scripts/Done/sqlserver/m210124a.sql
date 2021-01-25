@@ -15,7 +15,7 @@ DECLARE @cnt1 INT
 select @filename = 'm210124a'
 
 DECLARE @db_cursor CURSOR;
-DECLARE @personnel_id NVARCHAR(20);
+DECLARE @personnel_id NVARCHAR(50);
 DECLARE @login_id NVARCHAR(8);
 DECLARE @revision NUMERIC(10,0);
 
