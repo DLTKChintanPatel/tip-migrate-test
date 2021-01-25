@@ -1,4 +1,4 @@
-// LINT_TAG 95F69CB72AD72CF5324E6BFE326D52E6F00722E345E3C672FDF6CA375852FB8C
+// LINT_TAG B247C6F5FE77E82CA1D0DFFB210713750C00A560F4DFE9600D9714789688A254
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -359,16 +359,18 @@ public class StgWoPickListDAO {
         return  resultSet.get(0);
     }
 
-    public BigDecimal getQtyPerLine(String workOrder, String businessUnit, String serialNum) {
+    public BigDecimal getQtyPerLine(String workOrder, String businessUnit, String component, String serialNum) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT QTY_ISSUED  ");
         sql.append("AS QTY_PER_LINE FROM G_WORK_ORDERS_PICK_LIST ");
         sql.append(" where WORK_ORDER = :workOrder and BUSINESS_UNIT = :businessUnit");
+        sql.append(" AND COMPONENT = :component");
         sql.append(" order by WORK_ORDER, COMPONENT, DATE_MODIFIED");
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
+        query.setParameter("component", component);
         List<BigDecimal>  resultSet = query.list();
         if(resultSet == null || resultSet.isEmpty()){
             return null;
