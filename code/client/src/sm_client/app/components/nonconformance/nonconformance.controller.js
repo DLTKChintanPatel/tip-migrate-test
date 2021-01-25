@@ -2034,7 +2034,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone() {
-        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && ((this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || this.domain.getNcData().ncRecord.modLinkFrom == 'RI' || this.domain.getNcData().ncRecord.modLinkFrom == 'IP' ||  this.domain.getNcData().ncRecord.modLinkFrom == 'GT') && this.domain.stateToReturn)) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult") || (this.domain.previousState.url == "/traceableelementtransactionsformview"))) || this.domain.stateToReturn) {
+        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult") || (this.domain.previousState.url == "/traceableelementtransactionsformview"))) || this.domain.stateToReturn) {
             return true;
         } else {
             return false;
