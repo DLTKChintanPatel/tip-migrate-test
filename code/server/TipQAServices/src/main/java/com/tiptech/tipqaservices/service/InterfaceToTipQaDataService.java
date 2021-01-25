@@ -1,4 +1,4 @@
-// LINT_TAG 22D7E46CC82D700DB9CFE37C9744738C2267B76890905E87A27AD79DA55996F8
+// LINT_TAG 739BD301B6A395350B1CDECDD4C6ECB56B928E6FA4666976F414240058ED2B7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -141,7 +141,6 @@ import com.tiptech.tipqadatamodel.domain.GProjectTask;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
@@ -727,7 +726,7 @@ public class InterfaceToTipQaDataService {
     private CustomDataCaptureService customDataCaptureService;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
-        if (isNull(stgOp.getStepOrderDesc()) || isNull(stgOp.getOperationCode()) || isNull(stgOp.getDeptCode())) {
+        if (isNull(stgOp.getStepOrderDesc()) || isNull(stgOp.getOperationCode()) ) {
             return false;
         }
         if (!stgOp.getStepOrderDesc().equals(gOp.getStepOrderDesc())) {
@@ -736,7 +735,7 @@ public class InterfaceToTipQaDataService {
         if (!stgOp.getOperationCode().equals(gOp.getOperationCode())) {
             return true;
         }
-        if (!stgOp.getDeptCode().equals(gOp.getDeptCode())) {
+        if (!isNull(stgOp.getDeptCode()) && !stgOp.getDeptCode().equals(gOp.getDeptCode())) {
             return true;
         }
         return false;
@@ -3125,6 +3124,10 @@ public class InterfaceToTipQaDataService {
 
                 if (!woRoutingOperationStepsChanged(stgWoOpStep, gWoOpSteps) && !"D".equals(
                         stgWoOpStep.getTransType())) {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Operation Step update skipping as no Change found for Operation Steps: " + stgWoOpStep.getStepOrder() + "/" + stgWoOpStep.getOperationCode(), logs);
+                    stgWoOpStep.setrStatus("C");
+                    stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
                     continue;
                 }
                 copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);

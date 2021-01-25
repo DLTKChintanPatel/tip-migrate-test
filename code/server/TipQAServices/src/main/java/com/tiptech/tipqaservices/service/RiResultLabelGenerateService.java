@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.RiResultLabelGenerateRequestDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -51,7 +52,11 @@ public class RiResultLabelGenerateService {
 
     public ReportResponseDTO generateLabel(RiResultLabelGenerateRequestDTO request) throws JRException, IOException, Exception {
 
-        GVendor vendor = gVendorDAO.getGVendor(request.getSupplier(), userInfo.getBusinessUnit());
+        GVendor vendor = null;
+
+        if(StringHelper.isNullorEmpty(request.getSupplier())) {
+            vendor = gVendorDAO.getGVendor(request.getSupplier(), userInfo.getBusinessUnit());
+        }
 
         if(!isNull(vendor)) {
             request.setSupplierName(vendor.getVName());

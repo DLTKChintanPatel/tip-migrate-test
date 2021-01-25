@@ -1796,8 +1796,12 @@ public class AccessControlDAO extends BaseDAO {
     
     public List<AcIdsBum> getAcidsBum(List<String> liginIds) {
         List<QueryCondition> conditions = new ArrayList();
-        conditions.add(new QueryCondition(ConditionType.IN, "loginid", liginIds));
-        return queryList(AcIdsBum.class, conditions);
+        if(liginIds.isEmpty()) {
+            return new ArrayList<>();
+        } else {
+            conditions.add(new QueryCondition(ConditionType.IN, "loginid", liginIds));
+            return queryList(AcIdsBum.class, conditions);
+        }
     }
     
     public List<AcIds> getAcIdsByPartPlanner(String partPlanner) {

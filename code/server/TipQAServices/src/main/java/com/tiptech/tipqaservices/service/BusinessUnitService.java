@@ -138,7 +138,7 @@ public class BusinessUnitService {
         
         businessUnitList.add(gBusinessUnit.getBusinessUnit());
         
-        if (gBusinessUnit != null) {
+        if (gBusinessUnit != null && userInfo != null && userInfo.getConsolidatedSecurityGroup() != null) {
             String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
             if (gBusinessUnit.getParentBu() != null) {
                 if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {

@@ -6338,7 +6338,7 @@ public class InspectionService {
         }
         if (isNull(ipSkipLotRecord) && isNullorEmpty(request.getPartGroup())) {
             GItemMaster itemMaster = itemDAO.getItemMaster(request.getPartNumber(), request.getBusinessUnit());
-            if (!isNullorEmpty(itemMaster.getPartGroup())) {
+            if (itemMaster != null && !isNullorEmpty(itemMaster.getPartGroup())) {
                 ipSkipLotRecord = ipSkipLotDAO.getIpSkipLotRecord(itemMaster.getPartGroup(),
                         null, null, null, "A",
                         request.getBusinessUnit(), true);

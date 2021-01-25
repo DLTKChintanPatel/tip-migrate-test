@@ -78,7 +78,8 @@ public class LabelController {
         try {
             return ResponseEntity.status(200).body(new ResponseDTO<>(inventoryService.getMaterialInfo(
                     request.getTransactionId(),
-                    "A".equals(request.getrStatus())
+                    "A".equals(request.getrStatus()),
+                    request.getBusinessUnit()
             )));
         } catch (Exception e) {
             return ResponseEntity.status(200).body(new ResponseDTO<>(e));
