@@ -403,7 +403,7 @@ public class RiRecordDAO extends BaseDAO{
             session.save(riRecordAudit);
     }
     
-    public List<RiRecord> getReceiverList(FindFormReceiverRequestDTO req, List<String> businessUnits){
+    public List<RiRecord> getReceiverList(FindFormReceiverRequestDTO req, boolean isSiteCodeManagedBU, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
         if(!isNullorEmpty(req.getReceiverNumber())){
@@ -437,7 +437,7 @@ public class RiRecordDAO extends BaseDAO{
                 cr.add(Restrictions.eq("supplier", req.getSupplier()));
             }
         }
-        if(!isNullorEmpty(req.getSiteCode())){
+        if(isSiteCodeManagedBU && !isNullorEmpty(req.getSiteCode())){
             if(req.getSiteCode().contains("%") || req.getSiteCode().contains("_")){
                 cr.add(Restrictions.like("siteCode", req.getSiteCode()));
             }else{

@@ -866,8 +866,12 @@ public class LookupService {
 
     public FindFormReceiverResponseDTO getReceiverList(FindFormReceiverRequestDTO req) {
         FindFormReceiverResponseDTO response = new FindFormReceiverResponseDTO();
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<RiRecord> receiverList = riRecordDAO.getReceiverList(req, businessUnits);
+        List<RiRecord> receiverList = riRecordDAO.getReceiverList(
+                req,
+                "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()),
+                businessUnits);
         response.setReceiverList(receiverList);
         return response;
     }
