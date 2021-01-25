@@ -5486,10 +5486,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgInventoryTransaction.setRowOrShelf((String) queryResult[index++]);
                         stgInventoryTransaction.setRack((String) queryResult[index++]);
                         stgInventoryTransaction.setBin((String) queryResult[index++]);
-                        queryColumnValue = (Number) queryResult[index++];
-                        stgInventoryTransaction.setProjectId(isNull(queryColumnValue) ? null : queryColumnValue.longValue());
-                        queryColumnValue = (Number) queryResult[index++];
-                        stgInventoryTransaction.setTaskId(isNull(queryColumnValue) ? null : queryColumnValue.longValue());
+                        String  queryColumnValueStr = (String) queryResult[index++];
+                        stgInventoryTransaction.setProjectId(queryColumnValueStr != null ? Long.valueOf(queryColumnValueStr) : null);
+                        queryColumnValueStr = (String) queryResult[index++];
+                        stgInventoryTransaction.setTaskId(queryColumnValueStr != null ? Long.valueOf(queryColumnValueStr) : null);
                         stgInventoryTransaction.setSerialNumber((String) queryResult[index++]);
                         stgInventoryTransaction.setSnProvidedLotNumber((String) queryResult[index++]);
                         stgInventoryTransaction.setSnCurrentStatusDescription((String) queryResult[index++]);
@@ -5514,7 +5514,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         } else {
                             //We are done accounting for all Create and Update transactions since this is a sorted list
                             response = stgInventoryTransactionsDAO.saveInventoryTransaction(consolidatedInventoryTransaction, true, logId,agentInfo,logs);
-                            consolidatedInventoryTransaction = null;
+                            consolidatedInventoryTransaction = stgInventoryTransaction;
                         }
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;

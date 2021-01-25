@@ -248,9 +248,9 @@ public class STGInventoryTransaction extends StgMasterBase {
                 ", sub-inventory code='" + subinventoryCode + '\'' +
                 ", locator ID=" + locatorId +
                 ", serial number='" + serialNumber + '\'' +
-                ", lot number='" + lotNumber + '\'' +
+                ", lot number='" + ((StringHelper.isNullorEmpty(serialNumber)) ? lotNumber : snProvidedLotNumber) + '\'' +
                 ", planning group='" + planningGroup + '\'' +
-                "} " + super.toString();
+                "} " ;
     }
 
     @Override
@@ -262,7 +262,23 @@ public class STGInventoryTransaction extends StgMasterBase {
             return false;
         }
         STGInventoryTransaction that = (STGInventoryTransaction) o;
-        return Objects.equals(getOrganizationId(), that.getOrganizationId()) && Objects.equals(getWarehouse(), that.getWarehouse()) && getPartNumber().equals(that.getPartNumber()) && Objects.equals(getPartRevision(), that.getPartRevision()) && getSubinventoryCode().equals(that.getSubinventoryCode()) && getLocatorId().equals(that.getLocatorId()) && Objects.equals(getRowOrShelf(), that.getRowOrShelf()) && Objects.equals(getRack(), that.getRack()) && Objects.equals(getBin(), that.getBin()) && Objects.equals(getProjectId(), that.getProjectId()) && Objects.equals(getTaskId(), that.getTaskId()) && Objects.equals(getSerialNumber(), that.getSerialNumber()) && Objects.equals(getLotNumber(), that.getLotNumber()) && Objects.equals(getPlanningGroup(), that.getPlanningGroup()) && getCreateTransactionId().equals(that.getCreateTransactionId());
+        return (
+                Objects.equals(getOrganizationId(), that.getOrganizationId()) &&
+                        Objects.equals(getWarehouse(), that.getWarehouse()) &&
+                        getPartNumber().equals(that.getPartNumber()) &&
+                        Objects.equals(getPartRevision(), that.getPartRevision()) &&
+                        getSubinventoryCode().equals(that.getSubinventoryCode()) &&
+                        getLocatorId().equals(that.getLocatorId()) &&
+                        Objects.equals(getRowOrShelf(), that.getRowOrShelf()) &&
+                        Objects.equals(getRack(), that.getRack()) &&
+                        Objects.equals(getBin(), that.getBin()) &&
+                        Objects.equals(getProjectId(), that.getProjectId()) &&
+                        Objects.equals(getTaskId(), that.getTaskId()) &&
+                        Objects.equals(getSerialNumber(), that.getSerialNumber()) &&
+                        Objects.equals(getSnProvidedLotNumber(), that.getSnProvidedLotNumber()) &&
+                        Objects.equals(getLotNumber(), that.getLotNumber()) &&
+                        Objects.equals(getPlanningGroup(), that.getPlanningGroup()) &&
+                        getCreateTransactionId().equals(that.getCreateTransactionId()));
     }
 
     @Override
