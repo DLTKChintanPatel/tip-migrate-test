@@ -723,7 +723,7 @@ public class InterfaceToTipQaDataService {
     private CustomDataCaptureService customDataCaptureService;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
-        if (isNull(stgOp.getStepOrderDesc()) || isNull(stgOp.getOperationCode()) || isNull(stgOp.getDeptCode())) {
+        if (isNull(stgOp.getStepOrderDesc()) || isNull(stgOp.getOperationCode()) ) {
             return false;
         }
         if (!stgOp.getStepOrderDesc().equals(gOp.getStepOrderDesc())) {
@@ -732,7 +732,7 @@ public class InterfaceToTipQaDataService {
         if (!stgOp.getOperationCode().equals(gOp.getOperationCode())) {
             return true;
         }
-        if (!stgOp.getDeptCode().equals(gOp.getDeptCode())) {
+        if (!isNull(stgOp.getDeptCode()) && !stgOp.getDeptCode().equals(gOp.getDeptCode())) {
             return true;
         }
         return false;
