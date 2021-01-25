@@ -8169,7 +8169,8 @@ public class InterfaceToTipQaDataService {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 errorMessage, logs);
                     }
-                } else if (stgSpecificCriteria.getAppliesToRi().equals("T")) {
+                }
+                if (stgSpecificCriteria.getAppliesToRi().equals("T")) {
                     List<RiCriteria> riCriteriaList = riCriteriaDAO.getRiCriteriaForGenericIntf(
                             stgSpecificCriteria.getCritCode(), stgSpecificCriteria.getBusinessUnit(),
                             stgSpecificCriteria.getPartNumber(), stgSpecificCriteria.getPartRevision(),
