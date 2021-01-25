@@ -5439,20 +5439,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
 
-                    if (StringHelper.isNullorEmpty(agentOptions.commonStockPlanningGrp)) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                                "Common Stock Planning Group value in the agent options tab is blank or empty.");
-                    } else {
-                        sql.append(" AND PLANNING_GROUP IN :COMMON_STOCK_PLANNING_GROUP ");
-                    }
                     sessionORA = sessionFactoryORA.openSession();
                     SQLQuery query = sessionORA.createSQLQuery(sql.toString());
                     query.setParameterList("ORGIDS",organizationIds);
 
                     query.setParameterList("SUBINVENTORIES", agentOptions.subInventories.split(";"));
-                    if(!StringHelper.isNullorEmpty(agentOptions.commonStockPlanningGrp)) {
-                        query.setParameterList("COMMON_STOCK_PLANNING_GROUP", agentOptions.commonStockPlanningGrp.split(";"));
-                    }
                     query.setParameter("lastRan", lastRan);
                     currentDate = lastRan;
                     List<Object[]> inventoryTransactions = query.list();
