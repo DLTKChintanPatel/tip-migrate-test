@@ -3342,8 +3342,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         StgAltItem stgAltItem = new StgAltItem();
                         stgAltItem.setPartNumber(partNumber);
                         stgAltItem.setAltPartSeqNo(altPartSeqNo);
-                        stgAltItem.setPreferredPart((String) queryResult[resultIndex++]);
-                        stgAltItem.setSupplier((String) queryResult[resultIndex++]);
+                        stgAltItem.setPreferredPart(queryResult[resultIndex] == null ? null : queryResult[resultIndex].toString()); //3
+                        resultIndex++;
+                        stgAltItem.setSupplier((String) queryResult[resultIndex++]); //4
                         stgAltItem.setSupplierPartNumber(supplierPartNumber);
                         resultIndex++;
                         stgAltItem.setSupplierPartRev((String) queryResult[resultIndex++]);
