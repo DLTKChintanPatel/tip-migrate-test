@@ -338,7 +338,9 @@ public class RiRecordDAO extends BaseDAO{
       cr.add( Restrictions.eq( "receiverNum", receiverNum ) );
       cr.add( Restrictions.in( "businessUnit", businessUnits) );
       cr.add( Restrictions.eq( "supplier", supplier) );
-      cr.add( Restrictions.eq( "siteCode", siteCode) );
+      if (siteCode != null) {
+          cr.add( Restrictions.eq( "siteCode", siteCode) );
+      }
       List<RiRecord> riList = (List<RiRecord>) cr.list();
       if ( riList == null ) {
           riList = new ArrayList<>();

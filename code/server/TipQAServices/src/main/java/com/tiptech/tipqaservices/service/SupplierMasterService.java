@@ -1912,6 +1912,7 @@ public class SupplierMasterService {
         DMRepositoryResultDTO response = new DMRepositoryResultDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits( req.getBusinessUnit() );
         List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
         List<DmAppr> apprList = null;
         Set<String> emailSet = null;
         Set<String> notifySet = null;
@@ -1929,8 +1930,9 @@ public class SupplierMasterService {
                     response.setMessage( "RECEIVER_REQUIRED" );
                     return response;
                 }
-                // lookup the risn 
-                List<RiRecord> riList = riRecordDAO.getRiRecordsBySupplier( req.getReceiverNum(), buList, req.getSupplier(), req.getSiteCode() );
+                // lookup the risn
+                String siteCode =  ("F".equals(gBusinessUnit.getActivateSupplierBySiteCode()) && req.getSiteCode().equals("N/A")) ? null : req.getSiteCode();
+                List<RiRecord> riList = riRecordDAO.getRiRecordsBySupplier( req.getReceiverNum(), buList, req.getSupplier(), siteCode);
                 switch ( riList.size() ) {
                     case 0:
                         response.setMessage( "RECEIVER_REQUIRED" );
