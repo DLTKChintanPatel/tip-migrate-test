@@ -1,4 +1,4 @@
-// LINT_TAG 19073BC2D66E439A7498EB5BA9CCEA6D5F3A25DA73BBB6C4565F122D8073C025
+// LINT_TAG F67A77028C7993F2E409B44A5E2AEB7FD31DBEA83592B8B3AE6671622CDC2D42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2259,4 +2259,18 @@ public class NonconformanceController {
        }
        return response;
    }
+
+    @RequestMapping(value = "nc/checkSerialsForNcHoldStatus", method = RequestMethod.PUT)
+    public @ResponseBody NcWorkflowHoldStatusResponseDTO checkSerialsForNcHoldStatus(@RequestBody NcWorkflowHoldStatusRequestDTO request) {
+        NcWorkflowHoldStatusResponseDTO response = null;
+        try {
+            response = nonconformanceService.checkSerialsForNcHoldStatus(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NcWorkflowHoldStatusResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

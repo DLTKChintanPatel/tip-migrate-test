@@ -1,4 +1,4 @@
-// LINT_TAG 8943792138C4575B9D0FED0E97C3FDA345E9E312AEC987495AF707DE21408374
+// LINT_TAG E981129292C906882C55FC6045023A08FA8FF62A3EBE2186C688D430FA2C07F9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7899,6 +7899,30 @@ public class NonconformanceService {
             return response;
         }
 
+        List<NcWorkflowHoldSerialsDTO> filteredSerialList = getFilteredSerialList(request, serialList);
+
+        for (String serial : allSerialsStrings) {
+            NcWorkflowHoldSerialsDTO dto = filteredSerialList.stream().filter(x -> x.getSerialNumber().equals(serial)).findFirst().orElse(null);
+            if (isNull(dto)) {
+                dto = new NcWorkflowHoldSerialsDTO();
+                dto.setSerialNumber(serial);
+                filteredSerialList.add(dto);
+            }
+        }
+
+        response.setSerialList(filteredSerialList);
+        return response;
+    }
+
+    public NcWorkflowHoldStatusResponseDTO checkSerialsForNcHoldStatus (NcWorkflowHoldStatusRequestDTO request) {
+        NcWorkflowHoldStatusResponseDTO response = new NcWorkflowHoldStatusResponseDTO();
+        List<NcWorkflowHoldSerialsDTO> serialList = nonconformanceDAO.getNcWorkFlowHoldSerials(request.getNcsnList(), request.getBusinessUnit());
+        List<NcWorkflowHoldSerialsDTO> filteredSerialList = getFilteredSerialList(request, serialList);
+        response.setSerialList(filteredSerialList);
+        return response;
+    }
+
+    private List<NcWorkflowHoldSerialsDTO> getFilteredSerialList(NcWorkflowHoldStatusRequestDTO request, List<NcWorkflowHoldSerialsDTO> serialList) {
         List<NcWorkflowHoldSerialsDTO> filteredSerialList = new ArrayList<>();
 
         for (NcWorkflowHoldSerialsDTO serial : serialList) {
@@ -7925,17 +7949,6 @@ public class NonconformanceService {
             }
             filteredSerialList.add(serial);
         }
-
-        for (String serial : allSerialsStrings) {
-            NcWorkflowHoldSerialsDTO dto = filteredSerialList.stream().filter(x -> x.getSerialNumber().equals(serial)).findFirst().orElse(null);
-            if (isNull(dto)) {
-                dto = new NcWorkflowHoldSerialsDTO();
-                dto.setSerialNumber(serial);
-                filteredSerialList.add(dto);
-            }
-        }
-
-        response.setSerialList(filteredSerialList);
-        return response;
+        return filteredSerialList;
     }
 }

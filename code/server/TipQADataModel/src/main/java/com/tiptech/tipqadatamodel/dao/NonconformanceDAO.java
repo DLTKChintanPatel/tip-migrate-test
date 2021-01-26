@@ -1,4 +1,4 @@
-// LINT_TAG 72D7CC7D95E1F23F6818B4A74E04198BE129EB5CEDCF7459F37C4BAFA313ABF4
+// LINT_TAG E5977C2ACE6B53922C184CB6A634468F5E08317470405CC310C4088C2EAC0582
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5970,6 +5970,54 @@ public class NonconformanceDAO extends BaseDAO {
         }
         if (!isNull(businessUnitList) && businessUnitList.size() > 0) {
             query.setParameterList("businessUnitList", businessUnitList);
+        }
+
+        List<Object[]> queryResult = query.list();
+        List<NcWorkflowHoldSerialsDTO> ncWorkflowHoldSerialsList = queryResult.stream()
+                .map(x -> new NcWorkflowHoldSerialsDTO(x))
+                .collect(Collectors.toList());
+
+        return ncWorkflowHoldSerialsList;
+    }
+
+    public List<NcWorkflowHoldSerialsDTO> getNcWorkFlowHoldSerials( List<Long> ncsnList, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT \n");
+        sql.append("	nsm.SN, \n");
+        sql.append("	non.NCNUMBER, \n");
+        sql.append("	non.NC_STATUS, \n");
+        sql.append("	non.NC_TYPE, \n");
+        sql.append("    non.BUSINESS_UNIT, \n");
+        sql.append("	non.NC_TYPE_REV, \n");
+        sql.append("	non.STEP_ORDER, \n");
+        sql.append("	non.STEP_ORDER_SUB, \n");
+        sql.append("	non.HOLD_STEP_ORDER, \n");
+        sql.append("	non.HOLD_STEP_ORDER_SUB, \n");
+        sql.append("	non.REWORK_STEP_ORDER, \n");
+        sql.append("	non.REWORK_STEP_ORDER_SUB \n");
+        sql.append("FROM \n");
+        sql.append("	NONCONFORM non \n");
+        sql.append("LEFT JOIN NC_SERIAL_MASTER nsm ON \n");
+        sql.append("	nsm.NCSN = non.NCSN \n");
+        sql.append("LEFT JOIN NC_TYPE_HIST nct ON \n");
+        sql.append("	nct.TYPE_CODE = non.NC_TYPE AND nct.TYPE_REV = non.NC_TYPE_REV \n");
+        sql.append("WHERE \n");
+        if (!isNull(ncsnList) && ncsnList.size() > 0) {
+            sql.append("	non.NCSN IN :ncsnList \n");
+        } else {
+            sql.append("    1 = 0 \n");
+        }
+        sql.append("	AND nct.ENABLE_NC_HOLD = 'T' \n");
+        sql.append("	AND (nct.ACTIVATE_NCA = 'F' OR non.NC_STATUS <> 'WCA') \n");
+        sql.append("	AND non.BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if (!isNull(ncsnList) && ncsnList.size() > 0) {
+            query.setParameterList("ncsnList", ncsnList);
+        }
+        if (!StringHelper.isNullorEmpty(businessUnit)) {
+            query.setParameter("businessUnit", businessUnit);
         }
 
         List<Object[]> queryResult = query.list();
