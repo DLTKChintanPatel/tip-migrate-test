@@ -3752,7 +3752,8 @@ public class InterfaceToTipQaDataService {
         } else {
             ulQunatity = (BigDecimal) upperObject[4];
         }
-        BigDecimal llQuantity = copyOfFlc[1] == null ? null : BigDecimal.valueOf((Double) copyOfFlc[1]);
+        Number llQuantityNum = (Number)copyOfFlc[1];
+        BigDecimal llQuantity = ((llQuantityNum == null) ? null : BigDecimal.valueOf(llQuantityNum.doubleValue()));
         if (llQuantity != null && qtyPerLine != null) {
             llQuantity = llQuantity.subtract(qtyPerLine);
             copyOfFlc[4] = llQuantity.doubleValue();
