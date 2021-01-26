@@ -1,4 +1,4 @@
-// LINT_TAG 65DC27564C409FBCEB021FE25F6AF2B646401E84A238D34914CB3F26D122AB26
+// LINT_TAG D0658A8B784F093B54E6A380692DA1AABF8D6BAAD0DC9DF5A6204031C7AF30D8
 'use strict';
 import $log from 'hlog';
 
@@ -486,8 +486,8 @@ class ncDispositionService {
             return this.dataService.saveDispositionManagerData(data, cleanup);
         } else {
             return this.dataService.saveDispositionManagerData(data).then(result => {
-                for (let i = 0; i < result.data.length; i++) {
-                    const dispositionManager = result.data[i];
+                for (let i = 0; i < result.data.dispositionManagerList.length; i++) {
+                    const dispositionManager = result.data.dispositionManagerList[i];
                     dispositionManager.actionCompleteBool = (dispositionManager.actionComplete === 'T' ? true : false);
                     dispositionManager.actionCompleteIsEditable = this.isActionCompleteEditable(dispositionManager.taskCode);
                     dispositionManager.actionCompleteOriginal = dispositionManager.actionComplete;

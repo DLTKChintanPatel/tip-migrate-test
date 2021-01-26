@@ -1,4 +1,4 @@
-// LINT_TAG C7A24A7B94FFFA042BAC07DD7034CA35F08BB56CED91FD6B42539E69405F7912
+// LINT_TAG E27C614B4379B62A7967E7034A6600EE33D677FD10F95C946743EB6FD5A87E5D
 'use strict';
 import $log from 'hlog';
 
@@ -480,6 +480,10 @@ class ipInspectResultService {
 
     getTraceHistoryList(params) {
         return this.dataService.getTraceHistoryList(params).then(result => result.data);
+    }
+
+    checkSerialsForNcHoldStatus ( request ) {
+        return this.dataService.checkSerialsForNcHoldStatus( request ).then( result => result.data );
     }
 
     static factory ( dataService, $q ) {

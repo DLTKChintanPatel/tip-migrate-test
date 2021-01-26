@@ -1,4 +1,4 @@
-// LINT_TAG 7D47B546696AFD7FF2C38965CB209AE498BC6D44B32A7FF87F3C508F5A0FB0CD
+// LINT_TAG E856080B9833E0D8239C2FFD62F7DBC03C9DC8ED5250F4476406757B88DED0FF
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -241,7 +241,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "VERIFIED"
+                "helpdoc_key":             "VERIFIED"
             },
             {
                 "id":                      "dateEffectivenessDue",
@@ -257,7 +257,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_DUE"
+                "helpdoc_key":             "DATE_DUE"
             },
             {
                 "id":                      "effectVerifiedBy",
@@ -274,7 +274,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "VERIFIED_BY"
+                "helpdoc_key":             "VERIFIED_BY"
             },
             {
                 "id":                      "dateEffectVerified",
@@ -289,7 +289,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_VERIFIED"
+                "helpdoc_key":             "DATE_VERIFIED"
             },
             {
                 "id":                      "effectivenessText",
@@ -312,7 +312,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMMENTS_GLOBAL"
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             },
 
         ];
@@ -332,7 +332,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "LETTER"
+                "helpdoc_key":             "LETTER"
             },
             {
                 "id":                      "letterHighest",
@@ -349,7 +349,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "HIGHEST_LETTER"
+                "helpdoc_key":             "HIGHEST_LETTER"
             },
             {
                 "id":                      "revisedBy",
@@ -367,7 +367,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "revisedDate",
@@ -383,7 +383,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "closureComment",
@@ -404,7 +404,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CLOSURE_COMMENTS"
+                "helpdoc_key":             "CLOSURE_COMMENTS"
             }
         ];
         this.teamRecognitionView = [
@@ -770,6 +770,14 @@ class CaClosureController extends CorrectiveActionController {
         let today = new Date();
         this.caLineItem.teamRecognized === 'T' ? this.caLineItem.dateTeamRecognized = this.dateToFrmtDate( today ) : this.caLineItem.dateTeamRecognized = null;
         this.caLineItem.teamRecognized === 'T' ? this.caLineItem.teamRecognizedBy = this.userData.loginId : this.caLineItem.teamRecognizedBy = null;
+        for (let i = 0; i < this.caData.caClosure.length; i++) {
+            if (this.caLineItem.calineClsPk === this.caData.caClosure[i].calineClsPk) {
+                this.caData.caClosure[i].teamRecognized = this.caLineItem.teamRecognized;
+                this.caData.caClosure[i].dateTeamRecognized = this.caLineItem.dateTeamRecognized;
+                this.caData.caClosure[i].teamRecognizedBy = this.caLineItem.teamRecognizedBy;
+                break;
+            }
+        }
         this.dataModified();
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F0E0B35B2A7D420ECFE617E06329763D8611FAFE8DAAEB75B611D8D491D6819
+// LINT_TAG B50D92841538A772AB34D00C35378858DFA9B2D4D5B7973B06EF12D154052D93
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -83,6 +83,7 @@ class NonconformanceController extends ComponentController {
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
         this.ncWorkflowUpdated = false;
+        this.domain.isCustomDataLoading = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess(this);
 
@@ -778,6 +779,7 @@ class NonconformanceController extends ComponentController {
             this.domain.isNcUpdating = false;
             this.domain.isNcCreating = false;
             this.domain.isNcCreateInit = false;
+            this.domain.dispositionManagerDispostionChanged = false;
             this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
             if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
                 this.unlockNc(this.domain.ncData.ncsn);
@@ -2032,7 +2034,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone() {
-        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && ((this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || this.domain.getNcData().ncRecord.modLinkFrom == 'RI' || this.domain.getNcData().ncRecord.modLinkFrom == 'IP' ||  this.domain.getNcData().ncRecord.modLinkFrom == 'GT') && this.domain.stateToReturn)) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult") || (this.domain.previousState.url == "/traceableelementtransactionsformview"))) || this.domain.stateToReturn) {
+        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult") || (this.domain.previousState.url == "/traceableelementtransactionsformview"))) || this.domain.stateToReturn) {
             return true;
         } else {
             return false;
@@ -2778,7 +2780,7 @@ class NonconformanceController extends ComponentController {
                 elementToView.canFlowOver = false;
                 elementToView.isRequired = false;
                 elementToView.maxlength = 50;
-            }
+        }
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = false;
@@ -2897,6 +2899,7 @@ class NonconformanceController extends ComponentController {
             };
             /** Clear the custom data element values before loading them from DB and setting them. */
             this.clearCustomDataElementValues(elementIdList);
+            this.domain.isCustomDataLoading = true;
             return this.nonconformanceservice.getSavedCustomElementDataForNc(params).then(data => {
                 let message = data.message;
                 if (message) {
@@ -2907,6 +2910,7 @@ class NonconformanceController extends ComponentController {
                         this.assignCustomDataToElement(data.customElementsData);
                     }
                 }
+                this.domain.isCustomDataLoading = false;
             });
         }
     }
@@ -3144,7 +3148,7 @@ class NonconformanceController extends ComponentController {
     saveCustomElementsData(ncLetter, ncLine) {
         let dataToSave = this.createCustomElemenetDataDto();
         return this.$q((resolve, reject) => {
-            if (this.ncRecord.ncsn) {
+            if (this.ncRecord.ncsn && this.domain.isCustomDataLoading != true) {
                 let params = {
                     "customElementsData": dataToSave,
                     "loginId":            this.userData.loginId,
@@ -3742,7 +3746,7 @@ class NonconformanceController extends ComponentController {
                         this.domain.isNcUpdating = false;
                         if (this.ncWorkflowUpdated) {
                             this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
-                        }
+                    }
                     }
                 });
         });

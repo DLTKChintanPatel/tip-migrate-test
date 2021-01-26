@@ -1,4 +1,4 @@
-// LINT_TAG 6EF6FFEA90FD6CDD51360094D282C3D9BFFF0440229AD47183BF1878A5AD454C
+// LINT_TAG 9E19EB6B11BB5C9575AA773BA5CCFF03DDA50559A3B4FC738BF43F555996BBB6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -172,14 +172,12 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     clickOK() {
-
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         dataGrid.saveEditData().then(() => {
             if (this.validateQty()) {
                 this.parentscope[this.saveevent](angular.copy(this.riTraceGridData), true);
             }
         });
-
     }
 
     clickCancel() {
@@ -195,17 +193,19 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     validateQty() {
         let qtySum = 0;
-        for (let rowIndex = 0; rowIndex < this.riTraceGridData; rowIndex++) {
-            if (!this.riTraceGridData[rowIndex].qtySn || this.riTraceGridData[rowIndex].qtySn == 0) {
-                this.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
-            } else {
-                qtySum += this.riTraceGridData[rowIndex].qtySn;
+        if (this.riTraceGridData) {
+            for (let rowIndex = 0; rowIndex < this.riTraceGridData.length; rowIndex++) {
+                if (!this.riTraceGridData[rowIndex].qtySn || this.riTraceGridData[rowIndex].qtySn == 0) {
+                    this.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else {
+                    qtySum += this.riTraceGridData[rowIndex].qtySn;
+                }
             }
-        }
-        if (qtySum > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
-            this.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_LESS_OR_EQUAL_LOT, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return false;
+            if (qtySum > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
+                this.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_LESS_OR_EQUAL_LOT, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
         }
         return true;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG D078FB099BBC2BBF1A75EE886E2373090BF88AF3D372B385E3BD1855F46591B6
+// LINT_TAG 34ECA33E9BBF66AB4F2D05F2FFE34CAB208FCBBFA9726FF0BBA252DF0FC94AF6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -60,7 +60,7 @@ class ncDispositionController extends NonconformanceController {
         this.investTextLoadedSet = new Set();
         this.hasDependency = true;
         this.messageDialogBoxService = messageDialogBoxService;
-
+        
         // BEGIN FROM DISPOSITION MANAGER
         this.domain.isNcUpdating = false;
 
@@ -76,6 +76,14 @@ class ncDispositionController extends NonconformanceController {
         this.actionTakenMemoIsReadOnly = true;
         this.dispositionManagerIsIncomplete = true;
         this.useDispositionManager = false;
+
+        this.usePreviousDispositionRecord = false;
+        this.previousDisposition = "";
+        this.previousActionNeededMemo = "";
+        this.previousActionTakenMemo = "";
+        this.previousOriginalActionNeededMemo = "";
+        this.previousOriginalActionTakenMemo = "";
+        this.domain.dispositionManagerDispostionChanged = false;
 
         this.taskCodeMessage = this.vari[0].SELECTION_SETS_FLAGS_ON_GRID;
 
@@ -113,7 +121,7 @@ class ncDispositionController extends NonconformanceController {
             if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
             } else if (doLogout) {
-                this.logout(true);
+                this.logout( true );
             } else {
                 this.springlogout();
             }
@@ -262,7 +270,7 @@ class ncDispositionController extends NonconformanceController {
         }
 
         if (this.ncRecord) {
-            this.useDispositionManager = this.ncType.activateDispositionManager === 'T' && (this.ncRecord.ncSerials !== 'F' || this.ncRecord.ncLotControlled !== 'F') && this.ncRecord.ncQtyNc === 1;
+            this.useDispositionManager = this.ncType.activateDispositionManager === 'T' && this.ncRecord.ncSerials !== 'F' && this.ncRecord.ncQtyNc === 1;
 
             this.updateNcLineItem();
 
@@ -822,7 +830,7 @@ class ncDispositionController extends NonconformanceController {
                 "drawRedBorder":           false,
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   this.ncType.activateDispositionManager === 'F',
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
@@ -951,7 +959,7 @@ class ncDispositionController extends NonconformanceController {
                 "cssClass":              'uppercase',
                 "bindValue":             "referenceDesignator",
                 "ngChangeEventName":     "dataModified",
-                "isRequiredIconVisible": true,
+                "isRequiredIconVisible": this.ncType.activateDispositionManager === 'F',
                 "helpdoc_key":           "REFERENCE_DESIGNATOR"
             },
         ];
@@ -1036,7 +1044,7 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "splitToNcnumber",
                 "helpdoc_key": "SPLIT_FROM_NC_NUMBER"
-               
+
             },
         ];
     }
@@ -1453,7 +1461,7 @@ class ncDispositionController extends NonconformanceController {
                 return;
             }
 
-            if ((this.ncType.allowZeroSplit == 'F' && this.isNullOrEmpty(this.ncData.nclinesD[index].lineQty)) || (this.ncType.allowZeroSplit == 'T' && this.isMutipleReceiverAttachedWithNC)) {
+            if ((this.ncType.allowZeroSplit == 'F' && this.isNullOrEmpty(this.ncData.nclinesD[index].lineQty))) {
                 this.lookUpUIElementById.lineQty.drawRedBorder = true;
                 this.warningMessage = this.vari[0].LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": " + this.ncData.nclinesD[index].letterAndLine;
                 //angular.element( '#warningMessNcDisp' ).modal( 'show' );
@@ -2451,18 +2459,15 @@ class ncDispositionController extends NonconformanceController {
                 if (rows[0].ncLine.length == 1) {
                     this.saveNcLine(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0]).then(data => {
                         super.unlockNc(this.ncRecord.ncsn);
-                        this.navBack();
                     });
                 } else {
                     this.saveDispositionManager(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0]).then(data => {
                         super.unlockNc(this.ncRecord.ncsn);
-                        this.navBack();
                     });
                 }
             }
         } else {
             super.unlockNc(this.ncRecord.ncsn);
-            this.navBack();
         }
     }
 
@@ -3868,6 +3873,14 @@ class ncDispositionController extends NonconformanceController {
             }
             const data = this.selectedDisposition;
             if (data) {
+                this.usePreviousDispositionRecord = true;
+                this.previousDisposition = this.dispositionCode;
+                this.previousActionNeededMemo = this.actionNeededMemo;
+                this.previousActionTakenMemo = this.actionTakenMemo;
+                this.previousOriginalActionNeededMemo = this.originalActionNeededMemo;
+                this.previousOriginalActionTakenMemo = this.originalActionTakenMemo;
+                this.previousActionNeededAttachmentGrp = this.actionNeededAttachSettings.attachmentGrp;
+                this.previousActionTakenAttachmentGrp = this.actionTakenAttachSettings.attachmentGrp;
                 this.updateMemoFields(data);
                 this.dispositionCode = data.disposition;
                 this.disableDisposition = ((data.ncLine.length == 1) ||
@@ -4344,6 +4357,7 @@ class ncDispositionController extends NonconformanceController {
 
     updateDispositionCodeFromSelect() {
         this.domain.isNcUpdating = true;
+        this.domain.dispositionManagerDispostionChanged = true;
     }
 
     insertDispositionManagerData(dto) {
@@ -4480,6 +4494,14 @@ class ncDispositionController extends NonconformanceController {
 
     saveDispositionManager(data, cleanup) {
         return this.saveNcLine(data, cleanup).then(() => {
+            let dispositionCode = this.usePreviousDispositionRecord ? this.previousDisposition : this.dispositionCode;
+            let actionNeededMemo = this.usePreviousDispositionRecord ? this.previousActionNeededMemo : this.actionNeededMemo;
+            let actionTakenMemo = this.usePreviousDispositionRecord ? this.previousActionTakenMemo : this.actionTakenMemo;
+            let originalActionNeededMemo = this.usePreviousDispositionRecord ? this.previousOriginalActionNeededMemo : this.originalActionNeededMemo;
+            let originalActionTakenMemo = this.usePreviousDispositionRecord ? this.previousOriginalActionTakenMemo : this.originalActionTakenMemo;
+            let actionNeededAttachmentGrp = this.usePreviousDispositionRecord ? this.previousActionNeededAttachmentGrp : this.actionNeededAttachSettings.attachmentGrp;
+            let actionTakenAttachmentGrp = this.usePreviousDispositionRecord ? this.previousActionTakenAttachmentGrp : this.actionTakenAttachSettings.attachmentGrp;
+            let dispositionChanged = this.domain.dispositionManagerDispostionChanged;
             const dispositionSaveRequest = new NcDispositionManagerSaveRequestDto();
             dispositionSaveRequest.loginId = this.userData.loginId;
             dispositionSaveRequest.ncsn = data.ncsn;
@@ -4489,23 +4511,31 @@ class ncDispositionController extends NonconformanceController {
             dispositionSaveRequest.actionCompletedBy = data.actionCompletedBy;
             dispositionSaveRequest.inspectionComplete = data.inspectionComplete;
             dispositionSaveRequest.inspectedBy = data.inspectedBy;
-            dispositionSaveRequest.attachmentGrpActionNeeded = this.actionNeededAttachSettings.attachmentGrp;
-            dispositionSaveRequest.attachmentGrpActionTaken = this.actionTakenAttachSettings.attachmentGrp;
+            dispositionSaveRequest.attachmentGrpActionNeeded = actionNeededAttachmentGrp;
+            dispositionSaveRequest.attachmentGrpActionTaken = actionTakenAttachmentGrp;
             dispositionSaveRequest.whoModified = this.userData.loginId;
-            dispositionSaveRequest.disposition = this.dispositionCode;
+            dispositionSaveRequest.disposition = dispositionCode;
             dispositionSaveRequest.revision = data.revision + 1;
-            dispositionSaveRequest.actionNeededText = this.actionNeededMemo;
-            dispositionSaveRequest.actionTakenText = this.actionTakenMemo;
+            dispositionSaveRequest.actionNeededText = actionNeededMemo;
+            dispositionSaveRequest.actionTakenText = actionTakenMemo;
             dispositionSaveRequest.actionNeededMtsn = data.actionNeededMtsn;
             dispositionSaveRequest.actionTakenMtsn = data.actionTakenMtsn;
-            dispositionSaveRequest.isActionNeededTextRevised = this.originalActionNeededMemo !== this.actionNeededMemo ? 'T' : 'F';
-            dispositionSaveRequest.isActionTakenTextRevised = this.originalActionTakenMemo !== this.actionTakenMemo ? 'T' : 'F';
+            dispositionSaveRequest.isActionNeededTextRevised = originalActionNeededMemo !== actionNeededMemo ? 'T' : 'F';
+            dispositionSaveRequest.isActionTakenTextRevised = originalActionTakenMemo !== actionTakenMemo ? 'T' : 'F';
             dispositionSaveRequest.updateDateActionCompleted = data.updateDateActionCompleted;
             dispositionSaveRequest.updateDateInspected = data.updateDateInspected;
             dispositionSaveRequest.dateActionCompleted = data.dateActionCompleted;
             dispositionSaveRequest.dateInspected = data.dateInspected;
+            this.usePreviousDispositionRecord = false;
+            this.domain.dispositionManagerDispostionChanged = false;
             console.log(`DISPOSITION SAVE REQUEST: ${JSON.stringify(dispositionSaveRequest)}`);
-            return this.ncDispositionService.saveDispositionManager(dispositionSaveRequest, cleanup);
+            return this.ncDispositionService.saveDispositionManager(dispositionSaveRequest, cleanup).then(data => {
+                let message = data.message;
+                if (message && message == "FORCE_TO_CREATE_CHILD_NC" && dispositionChanged) {
+                    this.processChildNc();
+                }
+                return data.dispositionManagerList;
+            });
         });
     }
 
@@ -4672,63 +4702,67 @@ class ncDispositionController extends NonconformanceController {
     insertNcSerialDisp ( moveData ) {
         let ncSerailDispList = [];
         let self = this;
-        for ( var i = 0; i < moveData.length; i++ ) {
-            let element = {
-                "ncsn":         moveData[i].ncsn,
-                "ncLetter":     moveData[i].ncLetter,
-                "businessUnit": moveData[i].businessUnit,
-                "ncTransactSn": moveData[i].ncTransactSn,
-                "quantity":     moveData[i].quantity,
-                "lineNumber":   this.ncLineItem.lineNumber
+        if(moveData) {
+            for ( var i = 0; i < moveData.length; i++ ) {
+                let element = {
+                    "ncsn":         moveData[i].ncsn,
+                    "ncLetter":     moveData[i].ncLetter,
+                    "businessUnit": moveData[i].businessUnit,
+                    "ncTransactSn": moveData[i].ncTransactSn,
+                    "quantity":     moveData[i].quantity,
+                    "lineNumber":   this.ncLineItem.lineNumber
+                };
+                ncSerailDispList.push( element );
+            }
+            let params = {
+                "ncSerialDispList": ncSerailDispList
             };
-            ncSerailDispList.push( element );
+            this.ncDispositionService.saveNcSerialDispPerLetterPerTracebility( params )
+                .then( data => {
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                        this.displayErrorMessage(this.warningMessage);
+                    } else {
+                        self.getAllocatedBasedOnLetter(  );
+                        self.moveData = [];
+                        // if (this.autoAssignSerial) {
+                        //     this.closeAllocateDeallocate ();
+                        // }
+                    }
+            });
         }
-        let params = {
-            "ncSerialDispList": ncSerailDispList
-        };
-        this.ncDispositionService.saveNcSerialDispPerLetterPerTracebility( params )
-            .then( data => {
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    //angular.element( '#warningMessNcDisp' ).modal( 'show' );
-                    this.displayErrorMessage(this.warningMessage);
-                } else {
-                    self.getAllocatedBasedOnLetter(  );
-                    self.moveData = [];
-                    // if (this.autoAssignSerial) {
-                    //     this.closeAllocateDeallocate ();
-                    // }
-                }
-            } );
     }
 
     deleteNcSerialDisp ( moveData ) {
         let ncSerailDispList = [];
         let self = this;
-        for ( var i = 0; i < moveData.length; i++ ) {
-            let element = {
-                "ncsn":         moveData[i].ncsn,
-                "ncLetter":     moveData[i].ncLetter,
-                "businessUnit": moveData[i].businessUnit,
-                "ncTransactSn": moveData[i].ncTransactSn,
-                "quantity":     moveData[i].quantity,
+        if(moveData) {
+            for ( var i = 0; i < moveData.length; i++ ) {
+                let element = {
+                    "ncsn":         moveData[i].ncsn,
+                    "ncLetter":     moveData[i].ncLetter,
+                    "businessUnit": moveData[i].businessUnit,
+                    "ncTransactSn": moveData[i].ncTransactSn,
+                    "quantity":     moveData[i].quantity,
+                };
+                ncSerailDispList.push( element );
+            }
+            let params = {
+                "ncSerialDispList": ncSerailDispList
             };
-            ncSerailDispList.push( element );
+            this.ncDispositionService.deleteNcSerialDisp( params )
+                .then( data => {
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                        this.displayErrorMessage(this.warningMessage);
+                    } else {
+                        self.getAllocatedBasedOnLetter( true );
+                        self.moveData = [];
+                    }
+            });
         }
-        let params = {
-            "ncSerialDispList": ncSerailDispList
-        };
-        this.ncDispositionService.deleteNcSerialDisp( params )
-            .then( data => {
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    //angular.element( '#warningMessNcDisp' ).modal( 'show' );
-                    this.displayErrorMessage(this.warningMessage);
-                } else {
-                    self.getAllocatedBasedOnLetter( true );
-                    self.moveData = [];
-                }
-            } );
     }
 
     updateQuantityBasedOnGrid () {
@@ -6045,12 +6079,12 @@ class ncDispositionController extends NonconformanceController {
                 "dataType":  'string',
                 "caption":   lang.SERIAL_NUMBER
             },
-            {
-                "alignment": 'center',
-                "dataField": 'lotCode',
-                "dataType":  'string',
-                "caption":   lang.LOT_CODE
-            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'lotCode',
+            //     "dataType":  'string',
+            //     "caption":   lang.LOT_CODE
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',

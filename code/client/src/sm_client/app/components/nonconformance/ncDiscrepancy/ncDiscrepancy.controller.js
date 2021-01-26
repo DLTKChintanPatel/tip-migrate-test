@@ -1,4 +1,4 @@
-// LINT_TAG 66C53031C8C739D8FE39DA76BC96006A1F51074B10A492620907078DB9102067
+// LINT_TAG F720400682BA61646A0D8218F26C538B88502F8A357FE93EF9D6DBB392B68899
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -23,12 +23,12 @@ class ncDiscrepancyController extends NonconformanceController {
             this.siState = this.domain.getSiStateData();
         } else {
             this.siState = this.$state.previousState.name;
+        }
             if ( this.$state.previousState.name.includes("sfetestinspectnccreate")) {
                 this.domain.stateToReturn = "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate";
             } else if (this.$state.previousState.name.includes("testinspectnccreate")) {
                 this.domain.stateToReturn = "app.testinspect.testinspectcreate";
             }
-        }
 
         this.screenPermNew = (this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E');
         this.screenPermSpr = (this.userData.menuAccessMap.NCtsCreatePreSupRvw349 && this.userData.menuAccessMap.NCtsCreatePreSupRvw349.accessType == 'E');
@@ -111,7 +111,7 @@ class ncDiscrepancyController extends NonconformanceController {
             if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
             } else if (doLogout) {
-                this.logout(true);
+                this.logout( true );
             } else {
                 this.springlogout();
             }
@@ -578,10 +578,10 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dropdownselection":       "ncDefectLocations",
                 "drawRedBorder":           false,
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
+                "isRequiredIconVisible":   this.ncType.activateDispositionManager === 'F',
+                "isLookupIconVisible":     this.ncType.activateDispositionManager === 'F',
+                "isNullIconVisible":       this.ncType.activateDispositionManager === 'F',
+                "isValidationIconVisible": this.ncType.activateDispositionManager === 'F',
                 "helpdoc_key":             "DEFECT_LOCATION"
             },
             {
@@ -709,7 +709,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "cssClass":              'uppercase',
                 "bindValue":             "referenceDesignator",
                 "ngChangeEventName":     "dataModified",
-                "isRequiredIconVisible": true,
+                "isRequiredIconVisible": this.ncType.activateDispositionManager === 'F',
                 "helpdoc_key":           "REFERENCE_DESIGNATOR"
             },
         ];
@@ -4658,12 +4658,12 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dataType":  'string',
                 "caption":   lang.FRACAS_IDENTIFIER
             },
-            {
-                "alignment": 'center',
-                "dataField": 'lotCode',
-                "dataType":  'string',
-                "caption":   lang.LOT_CODE
-            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'lotCode',
+            //     "dataType":  'string',
+            //     "caption":   lang.LOT_CODE
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'productGroup',

@@ -1,4 +1,4 @@
-// LINT_TAG 146D5C9B71D8285EF5561B12ED9BCF91FDEDBC4CE0D3D7885B097C8DF3310B13
+// LINT_TAG 3E31C5A0DD69D39DEE5B8B9EAE76FDD46ED3672382CE89328BAAD392D5BAC354
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -986,26 +986,26 @@ class NcIdentificationController extends NonconformanceController {
 
     getDefaultContacts() {
         if(this.ncRecord && this.ncRecord.ncSupplier) {
-            let params = {
-                "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
-                "businessUnit": this.ncRecord.businessUnit
-            };
+        let params = {
+            "supplier":     this.ncRecord.ncSupplier,
+            "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
+            "businessUnit": this.ncRecord.businessUnit
+        };
 
-            this.dataService.getSupplierDefaultContacts(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                    angular.element('#warningMessNcIdent').modal('show');
-                } else {
-                    if (data.data.contactList.length > 0) {
-                        this.defaultContacts[0] = data.data.contactList[0];
-                        if (data.data.contactList[1]) {
-                            this.defaultContacts[1] = data.data.contactList[1];
-                        }
+        this.dataService.getSupplierDefaultContacts(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                angular.element('#warningMessNcIdent').modal('show');
+            } else {
+                if (data.data.contactList.length > 0) {
+                    this.defaultContacts[0] = data.data.contactList[0];
+                    if (data.data.contactList[1]) {
+                        this.defaultContacts[1] = data.data.contactList[1];
                     }
                 }
-            });
-        }
+            }
+        });
+    }
     }
 
     /**Set screen in view only mode */
@@ -1824,7 +1824,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             this.processNextFromSerialModel();
         //}
-    }
+        }
 
     processNextFromSerialModel() {
         if (this.traceBySerialGridData.length != 0) {
@@ -2268,7 +2268,7 @@ class NcIdentificationController extends NonconformanceController {
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
-                if (this.loadCustomDataFromOtherModule) {  
+                if (this.loadCustomDataFromOtherModule) {
                     if (this.stateParams.ncDataInfo && this.stateParams.ncDataInfo.ncRecordParams && this.stateParams.ncDataInfo.ncRecordParams.customElementsData && this.stateParams.ncDataInfo.ncRecordParams.customElementsData.length > 0) {
                         let moduleNameforMemoText = this.stateParams.ncDataInfo.ncRecordParams.fromModuleName ? this.stateParams.ncDataInfo.ncRecordParams.fromModuleName : "NC";
                         this.assignCustomDataToElement(this.stateParams.ncDataInfo.ncRecordParams.customElementsData, false, moduleNameforMemoText, this.loadCustomDataFromOtherModule);
@@ -3756,10 +3756,10 @@ class NcIdentificationController extends NonconformanceController {
             "maxlength":               20,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     true,
-            "isNullIconVisible":       true,
-            "isValidationIconVisible": true,
-            "helpdoc_key": "PROCESS_CODE"
+            "isLookupIconVisible":     this.ncType.activateDispositionManager === 'F',
+            "isNullIconVisible":       this.ncType.activateDispositionManager === 'F',
+            "isValidationIconVisible": this.ncType.activateDispositionManager === 'F',
+            "helpdoc_key":             "PROCESS_CODE"
         },
         {
             "id":                      "fracasIdentifier",

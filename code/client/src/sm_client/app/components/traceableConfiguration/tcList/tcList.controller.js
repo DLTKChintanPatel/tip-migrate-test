@@ -1,4 +1,4 @@
-// LINT_TAG 2C62BC4956DC7327EB33F2CA06BF07A53DCC683CEE40C281F8729CFEF32CEEA9
+// LINT_TAG AC45C51931B60BCD044140FE8CD344A1780172E602CF657819E024F66E4F412
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -156,6 +156,7 @@ class TcListController extends TraceableConfigurationController {
         this.domain.partList.push({
             "partNo":   this.domain.tcSelectedRow.ulPartNumber,
             "ulsn":     this.domain.tcSelectedRow.ulsn,
+            "ulRev":    this.domain.tcSelectedRow.ulRev,
             "partDesc": this.domain.tcSelectedRow.partDescription
         });
         // getGridInstance(this.tcListGridContainer).selectRows(this.domain.tcSelectedRow, false);
@@ -199,6 +200,7 @@ class TcListController extends TraceableConfigurationController {
                     this.domain.partList.push({
                         "partNo":   this.domain.tcSelectedRow.ulPartNumber,
                         "ulsn":     this.domain.tcSelectedRow.ulsn,
+                        "ulRev":    this.domain.tcSelectedRow.ulRev,
                         "partDesc": this.domain.tcSelectedRow.partDescription
                     });
                 }
@@ -235,6 +237,7 @@ class TcListController extends TraceableConfigurationController {
                     this.domain.partList.push({
                         "partNo":   e.key.ulPartNumber,
                         "ulsn":     e.key.ulsn,
+                        "ulRev":    e.key.ulRev,
                         "partDesc": e.key.partDescription
                     });
                     e.component.selectRows(e.key, false);

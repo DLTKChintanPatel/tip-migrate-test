@@ -1,5 +1,5 @@
 
-// LINT_TAG B9A9E749430A13810D2905F4228C8387A3040D4EF380DF822D1D81FC31464D4F
+// LINT_TAG 10D6750A6E25B41BE3D55DDD21694B331C352DC3D1FEF1DD0449B07D7D432AAB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -198,9 +198,7 @@ class AssetNumberFindFormController {
                     }
                 }
                 getTreeListInstance(this.assetNumberListGridContainer).refresh();
-                this.timeout(() => {
-                    angular.element('#findAssetResult').trigger('click');
-                }, 0);
+                angular.element('#findAssetResult').trigger('click');
             }
         });
     }

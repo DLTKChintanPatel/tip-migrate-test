@@ -1,4 +1,4 @@
-// LINT_TAG 6388FB9BD476469CEAB283610FB98B2730D83F9123AA59BB615D945E10C83F2
+// LINT_TAG ADA41C79CFD1C507823648288B2A7855407CBACC83E8B17341733829A472F7D5
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -334,7 +334,6 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.API_BASE_URL = this.restService.getUrl();
         var url = this.API_BASE_URL + 'gt/downloadTransactionOutCSV';
         var form = document.createElement( "form" );
-        form.target = '_blank';
         form.method = "POST";
         form.action = url;
         form.encoding = "application/x-www-form-urlencoded";
@@ -377,7 +376,6 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.API_BASE_URL = this.restService.getUrl();
         var url = this.API_BASE_URL + 'gt/downloadTransactionOutPDF';
         var form = document.createElement( "form" );
-        form.target = '_blank';
         form.method = "POST";
         form.action = url;
         form.encoding = "application/x-www-form-urlencoded";

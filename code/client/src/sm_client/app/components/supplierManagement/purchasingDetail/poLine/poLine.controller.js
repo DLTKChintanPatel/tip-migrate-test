@@ -1,4 +1,4 @@
-// LINT_TAG 6B093257928F2AD0373BE42C8331C5533919A3D556E8109C8A2CB9CA574AC8B2
+// LINT_TAG 134C03543C6F71421465FDCD7854A24616DBAC2D53EC832146C33F4DA883F4F1
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -154,7 +154,7 @@ class PoLineController extends PurchasingDetailController {
 
         this.clauseNotesAttachSettings = {
             "isViewOnly":          true,
-            "moduleType":          "G", // since the data is from G_Clause_Code
+            "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
