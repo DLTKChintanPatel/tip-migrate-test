@@ -1,4 +1,4 @@
-// LINT_TAG 44FEBAD8677D164B9065B6B505CF41EF0ADC036749F633B5B3D45AC3DB78412D
+// LINT_TAG D67948130281E1F96737111B15779D4C60D845B4CCD7A56DBC02346650F1F458
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1151,8 +1151,7 @@ class IpInspectResultController extends IpInspectController {
                             }
                         }
                         if (this.domain.locus == "SFE" && this.domain.externalDomain.currentOperationInfo.operation.allowProWOpennc == 'F' && ncsnList.length > 0) {
-                            this.warningMessage = this.vari[0].ONE_OR_MORE_OPEN_NC_EXIST_IN_INSPECTION;
-                            angular.element( '#warningMess' ).modal( 'show' );
+                            this.checkSerialsForNcHoldStatus(ncsnList);
                         } else {
                             if (ncsnList.length > 0) {
                                 if (this.inspectionData.ipTypeObj.checkForOpenNc == 'M' )  {
@@ -1187,6 +1186,29 @@ class IpInspectResultController extends IpInspectController {
         } else {
             this.inspectionCompletion();
         }
+    }
+
+    checkSerialsForNcHoldStatus(ncsnList) {
+        let params = {
+            "operationCode": this.inspectionData.ipRec.operationCode,
+            "stepOrder":     this.inspectionData.ipRec.stepOrder,
+            "stepOrderSub":  this.inspectionData.ipRec.stepOrderSub,
+            "businessUnit":  this.userData.businessUnit,
+            "ncsnList":      ncsnList
+        };
+        this.ipInspectResultService.checkSerialsForNcHoldStatus(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.serialList && data.serialList.length > 0) {
+                let index = data.serialList.findIndex(row => row.hold == true);
+                if (index < 0) {
+                    this.inspectionCompletion();
+                } else {
+                    let warningMessage = this.vari[0].ONE_OR_MORE_OPEN_NC_EXIST_IN_INSPECTION;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        });
     }
 
     continueWithOpenNc () {
