@@ -1,5 +1,5 @@
 
-// LINT_TAG 8343D8D232B3EEB22FA0055776D90DDCB659CAD0DA1C6D0094F103F723C60192
+// LINT_TAG ADE58B1D3600BDF0A78235F12CD5829E8F7E085DF92B418F8C34586AF7B40741
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9582,6 +9582,10 @@ class DataService {
 
     getSpecInstOperationInfo(params) {
         return this.doPut('getSpecInstOperationInfo', params);
+    }
+
+    checkSerialsForNcHoldStatus(params) {
+        return this.doPut('nc/checkSerialsForNcHoldStatus', params);
     }
 
     static factory($q, $http, restService) {
