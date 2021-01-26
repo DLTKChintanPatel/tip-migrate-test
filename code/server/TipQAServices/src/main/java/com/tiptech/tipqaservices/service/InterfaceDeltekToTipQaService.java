@@ -623,6 +623,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgWorkOrder.setWarehouse(Objects.toString(queryResult[23], null));
         stgWorkOrder.setWorkOrderType(StringHelper.getStringValueFromQueryResult(queryResult[25], "P"));
         stgWorkOrder.setWorkOrderNoteMtsn(memoService.saveMemo("G", businessUnit, Objects.toString(queryResult[26], null), 0L));
+        stgWorkOrder.setMrpRouteRev(stgWorkOrder.getPartRevision());
     }
 
     public Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent
