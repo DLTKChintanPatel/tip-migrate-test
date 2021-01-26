@@ -1,4 +1,4 @@
-// LINT_TAG 2E48FDBBA3558110C7A0A560CDE166531E462FE1E8E8CFF2BE1B53A748459B08
+// LINT_TAG 4E9F41797C0C2752FB50B7F21E130654C282D48CDFFA92BB4824298CDECEE9B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -157,7 +157,7 @@ public class RiTransactDAO extends BaseDAO {
     }
     
     @Transactional
-    public RiTransact getRiTransactRec(Session session, String busUnit, String lotCode, String receiverNum, String inventoryItemNumber) {
+    public List<RiTransact> getRiTransactRec(Session session, String busUnit, String lotCode, String receiverNum, String inventoryItemNumber) {
        StringBuilder sb = new StringBuilder(1048);
         sb.append("Select * from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :busUnit \n"
                 + " AND RI_TRANSACT.R_STATUS = 'A' \n"
@@ -184,9 +184,7 @@ public class RiTransactDAO extends BaseDAO {
         if(!isNullorEmpty(inventoryItemNumber)) {
             query.setParameter("inventoryItemNumber", inventoryItemNumber);
         }
-
-        RiTransact result = (RiTransact)query.uniqueResult();
-        return result;
+        return query.list();
     }
 
 

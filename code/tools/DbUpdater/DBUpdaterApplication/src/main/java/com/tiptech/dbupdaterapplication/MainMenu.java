@@ -353,6 +353,7 @@ public class MainMenu extends JFrame {
                     if(currentVersion != null) {
                         currentVersion = currentVersion.replaceAll("-TIPWEB", "");
                         currentVersion = currentVersion.replaceAll("_DevA", "");
+                        currentVersion = currentVersion.replaceAll("_Beta", "");
                     }
                     return currentVersion;
                 }

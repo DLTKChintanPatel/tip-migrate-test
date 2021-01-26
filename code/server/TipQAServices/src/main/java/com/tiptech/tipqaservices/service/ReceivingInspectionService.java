@@ -1,4 +1,4 @@
-// LINT_TAG EFD0FBDCB394F6503FB37A0291158F97FBE1C592DF770798B02ACFABE9983848
+// LINT_TAG A53A2CC3A06FCBB8C21DC90D867CA9AD42E69D797F1099979510FFF323D105F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -580,9 +580,9 @@ public class ReceivingInspectionService {
             riClause.setBusinessUnit(businessUnit);
             riClause.setOrigBusinessUnit(srcBusinessUnit);
             riClause.setClauseCode(clauseCode);
-            long newMtsn = memosDAO.copyMemo(session, "G", srcMtsn, srcBusinessUnit, "RI", businessUnit);
+            long newMtsn = memosDAO.copyMemo(session, "RI", srcMtsn, srcBusinessUnit, "RI", businessUnit);
             riClause.setClauseMtsn(newMtsn);
-            long newAttachmentGrp = attachmentsDAO.copyAttachmentGroup(session, "G", srcAttachmentGrp, srcBusinessUnit, "RI", businessUnit);
+            long newAttachmentGrp = attachmentsDAO.copyAttachmentGroup(session, "RI", srcAttachmentGrp, srcBusinessUnit, "RI", businessUnit);
             riClause.setAttachmentGrp(newAttachmentGrp);
             session.saveOrUpdate(riClause);
         }

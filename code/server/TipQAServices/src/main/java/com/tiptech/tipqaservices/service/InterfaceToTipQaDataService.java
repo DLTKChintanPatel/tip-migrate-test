@@ -332,7 +332,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.StringJoiner;
-import java.util.TreeMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -9598,12 +9597,12 @@ stgSpecificCriteria.getSiteCode() : null,
                                         logs);
                                 continue;
                             }
-                            ZNextId zNextIdForAttachmentGroup = itemDAO.getNext("G_CRIT_ATTACH", businessUnit,
+                            ZNextId zNextIdForAttachmentGroup = itemDAO.getNext("RI_CRIT_ATTACH", businessUnit,
                                     "ATTACHMENT");
                             long atsn = zNextIdForAttachmentGroup.getNextId();
                             AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = new AttachmentUpdateRequestDTO();
                             attachmentUpdateRequestDTO.setUpdateKind(UpdateKind.Insert);
-                            attachmentUpdateRequestDTO.setModuleType("G");
+                            attachmentUpdateRequestDTO.setModuleType("RI");
                             attachmentUpdateRequestDTO.setFilename(stgClauseCode.getAttachmentFileName());
                             attachmentUpdateRequestDTO.setAttachment(
                                     attachment.getBytes(1l, (int) attachment.length()));

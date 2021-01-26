@@ -7990,6 +7990,30 @@ public class NonconformanceService {
             return response;
         }
 
+        List<NcWorkflowHoldSerialsDTO> filteredSerialList = getFilteredSerialList(request, serialList);
+
+        for (String serial : allSerialsStrings) {
+            NcWorkflowHoldSerialsDTO dto = filteredSerialList.stream().filter(x -> x.getSerialNumber().equals(serial)).findFirst().orElse(null);
+            if (isNull(dto)) {
+                dto = new NcWorkflowHoldSerialsDTO();
+                dto.setSerialNumber(serial);
+                filteredSerialList.add(dto);
+            }
+        }
+
+        response.setSerialList(filteredSerialList);
+        return response;
+    }
+
+    public NcWorkflowHoldStatusResponseDTO checkSerialsForNcHoldStatus (NcWorkflowHoldStatusRequestDTO request) {
+        NcWorkflowHoldStatusResponseDTO response = new NcWorkflowHoldStatusResponseDTO();
+        List<NcWorkflowHoldSerialsDTO> serialList = nonconformanceDAO.getNcWorkFlowHoldSerials(request.getNcsnList(), request.getBusinessUnit());
+        List<NcWorkflowHoldSerialsDTO> filteredSerialList = getFilteredSerialList(request, serialList);
+        response.setSerialList(filteredSerialList);
+        return response;
+    }
+
+    private List<NcWorkflowHoldSerialsDTO> getFilteredSerialList(NcWorkflowHoldStatusRequestDTO request, List<NcWorkflowHoldSerialsDTO> serialList) {
         List<NcWorkflowHoldSerialsDTO> filteredSerialList = new ArrayList<>();
 
         for (NcWorkflowHoldSerialsDTO serial : serialList) {
@@ -8016,17 +8040,6 @@ public class NonconformanceService {
             }
             filteredSerialList.add(serial);
         }
-
-        for (String serial : allSerialsStrings) {
-            NcWorkflowHoldSerialsDTO dto = filteredSerialList.stream().filter(x -> x.getSerialNumber().equals(serial)).findFirst().orElse(null);
-            if (isNull(dto)) {
-                dto = new NcWorkflowHoldSerialsDTO();
-                dto.setSerialNumber(serial);
-                filteredSerialList.add(dto);
+        return filteredSerialList;
             }
         }
-
-        response.setSerialList(filteredSerialList);
-        return response;
-    }
-}
