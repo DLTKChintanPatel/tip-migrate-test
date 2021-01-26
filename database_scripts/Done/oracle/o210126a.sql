@@ -26,7 +26,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  
+	  -- No script for Oracle needed. Only for SQL Server environment. 
+	  --Hence this section is intentionally left blank.
     -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
