@@ -27,9 +27,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  
-    BEGIN
-      EXECUTE IMMEDIATE 'Update G_VENDOR SET G_VENDOR.SUPPLIER_STATUS = 
+		BEGIN
+			EXECUTE IMMEDIATE 'Update G_VENDOR SET G_VENDOR.SUPPLIER_STATUS = 
 							(SELECT 
 							CASE 
 								WHEN SUPPLIER_STATUS is null THEN ''U''
@@ -40,7 +39,7 @@ BEGIN
 								( SELECT MAX(dssc.C_DATETIME ) 
 								FROM SR_STAT_CHANGE dssc 
 								WHERE ssc.V_NUMBER = dssc.V_NUMBER 
-								AND ssc.BUSINESS_UNIT = dssc.BUSINESS_UNIT GROUP BY dssc.V_NUMBER, dssc.BUSINESS_UNIT )
+								AND ssc.BUSINESS_UNIT = dssc.BUSINESS_UNIT AND ROWNUM = 1 GROUP BY dssc.V_NUMBER, dssc.BUSINESS_UNIT )
 							AND ssc.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT
 							AND ssc.V_NUMBER = G_VENDOR.V_NUMBER )
 						, G_VENDOR.V_STATUS = 
@@ -54,7 +53,7 @@ BEGIN
 								( SELECT MAX(dssc.C_DATETIME ) 
 								FROM SR_STAT_CHANGE dssc 
 								WHERE ssc.V_NUMBER = dssc.V_NUMBER 
-								AND ssc.BUSINESS_UNIT = dssc.BUSINESS_UNIT GROUP BY dssc.V_NUMBER, dssc.BUSINESS_UNIT )
+								AND ssc.BUSINESS_UNIT = dssc.BUSINESS_UNIT AND ROWNUM = 1 GROUP BY dssc.V_NUMBER, dssc.BUSINESS_UNIT )
 							AND ssc.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT
 							AND ssc.V_NUMBER = G_VENDOR.V_NUMBER )
 						WHERE G_VENDOR.BUSINESS_UNIT IN (
@@ -67,7 +66,10 @@ BEGIN
 							SELECT wssc.V_NUMBER FROM SR_STAT_CHANGE wssc 
 							WHERE wssc.V_NUMBER = G_VENDOR.V_NUMBER
 							AND wssc.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT)';
-    END;
+		EXCEPTION
+		WHEN others THEN
+		  NULL;
+		END;
     
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
