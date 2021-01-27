@@ -99,16 +99,12 @@ public class DatabaseConnection {
         String serverName = getServerNameFromConnectionSettings(databaseType, connectionSettings);
 
         String currentDirectory = Settings.directory;
-        String folderPath = currentDirectory+"\\WEB-INF\\database_scripts\\" + directoryName;
+        String folderPath = currentDirectory + File.separator + "WEB-INF"+ File.separator + "database_scripts" + File.separator + directoryName;
 
         if("oracle".equalsIgnoreCase(databaseType)) {
-            folderPath+="\\oracle";
+            folderPath+= File.separator +"oracle";
         } else {
-            folderPath+= "\\sqlserver";
-        }
-
-        if(Settings.os.contains("linux")) {
-            folderPath = folderPath.replaceAll("\\\\","/");
+            folderPath+= File.separator +"sqlserver";
         }
 
         File folder = new File(folderPath);
@@ -127,14 +123,14 @@ public class DatabaseConnection {
 
         Log.appendLog("Running SQL  Scripts from "+ folderPath+" \n");
 
-        String updateSqlPrepFilePath  = folderPath + "\\update_prep.sql";
-        if(Settings.os.contains("linux")) {
-            updateSqlPrepFilePath = updateSqlPrepFilePath.replaceAll("\\\\","/");
-        }
+        String updateSqlPrepFilePath  = folderPath + File.separator +"update_prep.sql";
+
 
         File updatePrepSqlFile = new File(updateSqlPrepFilePath);
         if(updatePrepSqlFile.exists()) {
             runSQLFile(connectionSettings, serverName, updatePrepSqlFile);
+        } else {
+            Log.appendLog("Unable to execute the update prep SQL file : "+ updatePrepSqlFile.getAbsolutePath()+" \n");
         }
 
         
