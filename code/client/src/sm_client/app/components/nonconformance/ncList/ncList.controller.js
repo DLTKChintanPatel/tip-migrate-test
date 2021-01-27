@@ -530,7 +530,7 @@ class NcListController extends NonconformanceController {
             e.toolbarOptions.items.unshift(settings);
 
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.ncListGridData);
+            activatePivotGrid(e, self.vari[0], self.domain.findFormLoaded);
         };
         gridConfig.customizeExportData = (columns, rows) => {
             // this is a deprecated method, but continuing with this as system does not have ExcelJS package
