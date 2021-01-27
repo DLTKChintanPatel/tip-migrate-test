@@ -214,7 +214,7 @@ public class DatabaseConnection {
                     Log.appendLog(file.getName() + " : Skipped");
                     break;
                 } else if(s.toLowerCase().contains("error")) {
-                    Log.appendLog(file.getName() + " : Error");
+                    Log.appendLog(file.getName() + "-" +s +": Error");
                     throw new Exception("SQL error");
                 } else if(s.toLowerCase().contains("execute")) {
                     Log.appendLog(file.getName() + ": Executing");
@@ -223,7 +223,7 @@ public class DatabaseConnection {
             
             while ((s = stdError.readLine()) != null) {
                 if(!s.isEmpty()) {
-                    Log.appendLog(file.getName() + " : Error");
+                    Log.appendLog(file.getName() + "-" +s +": Error");
                     throw new Exception("SQL error");
                 }
             }
