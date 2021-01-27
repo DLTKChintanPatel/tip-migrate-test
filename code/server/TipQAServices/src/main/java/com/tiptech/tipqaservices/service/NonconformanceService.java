@@ -3229,8 +3229,12 @@ public class NonconformanceService {
             if(!request.isFromInterface()) {
                 ncRecord.setNcDeptResp(userInfo.getDeptResp());
             }
-            ncRecord.setNcSerials(booleanToSimpleString(request.isIsSerialized()));
+            if(isNullorEmpty(ncRecord.getNcSerials())) {
+                ncRecord.setNcSerials(booleanToSimpleString(request.isIsSerialized()));
+            }
+            if(isNullorEmpty(ncRecord.getNcLotControlled())) {
             ncRecord.setNcLotControlled(booleanToSimpleString(request.isIsLotControlled()));
+            }
     }
     
     public CheckModifyDTO checkModifyNcline(NcLetterRequestDTO req) throws SQLException {
