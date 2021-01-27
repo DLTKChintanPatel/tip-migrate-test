@@ -1,4 +1,4 @@
-// LINT_TAG 4E3A931A16D657DAC8BDC60B1BE4F092BC7906E91A2E5D14A9881A2DE1C8BD4
+// LINT_TAG 176B73ABA1A48E984C1187EFD855F04006E92852BD87952F686048206977281F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -653,6 +653,7 @@ public class TCMInventoryMasterService {
                              if (res == 0) {
                                  rTrans.setRevision(rTrans.getRevision() + 1);
                                  rTrans.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
+                                 rTrans.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
                                  riTransactDAO.saveRiTransact(session, rTrans);
                                  this.updateTcmInventoryRecDis(session, tcmInventory, rTrans);
                              } else if (res == 1) {
@@ -665,6 +666,7 @@ public class TCMInventoryMasterService {
                                  rTransNew.setDateTransact(dateUtils.getCurrentDBDate());
                                  rTransNew.setRevision(1);
                                  rTransNew.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
+                                 rTransNew.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
                                  rTransNew = riTransactDAO.saveRiTransact(session, rTransNew);
                                  BigDecimal newQty = rTrans.getQtySn().subtract(BigDecimal.ONE);
                                  rTrans.setQtySn(newQty);
