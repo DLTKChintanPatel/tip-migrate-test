@@ -1,4 +1,4 @@
-// LINT_TAG 176B73ABA1A48E984C1187EFD855F04006E92852BD87952F686048206977281F
+// LINT_TAG 5F5C2221841E0295D4A38477173A75D0E16B25207C62F70466EA0D3B15E73975
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -739,8 +739,24 @@ public class TCMInventoryMasterService {
         businessUnitList.add(riTransact.getBusinessUnit());
         List<SrReceiver> srReceiverList = srReceiverDAO.getSrReceiverListOrderByLotQty(riTransact.getReceiverNum(), riTransact.getBusinessUnit());
         List<RiTransactDTO> riTransactList = receivingDAO.getRiTransactList(riTransact.getReceiverNum(), null, businessUnitList);
+
+        for(RiTransactDTO riTrans : riTransactList) {
+            if(!isNull(riTrans.getHostOrderNumber())) {
+                BigDecimal qty = riTrans.getQtySn();
+                for (SrReceiver srReceiver : srReceiverList) {
+                    if(riTrans.getHostOrderNumber().equals(srReceiver.getHostOrderNumber())) {
+                        srReceiver.setLotQty(srReceiver.getLotQty().subtract(qty));
+                        break;
+                    }
+                }
+            }
+        }
+
         for(RiTransactDTO riTrans : riTransactList) {
             BigDecimal qty = riTrans.getQtySn();
+            if(!isNull(riTrans.getHostOrderNumber())) {
+                continue;
+            }
             for(SrReceiver srReceiver : srReceiverList) {
                 if(srReceiver.getLotQty().compareTo(qty) >= 0) {
                     riTrans.setHostOrderNumber(srReceiver.getHostOrderNumber());
