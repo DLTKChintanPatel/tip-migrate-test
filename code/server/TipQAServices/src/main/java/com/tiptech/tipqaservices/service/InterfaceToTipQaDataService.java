@@ -3815,11 +3815,11 @@ public class InterfaceToTipQaDataService {
             snLowerLevel.setLlQuantity(lowerObject[1] == null ? null : BigDecimal.valueOf((Double) lowerObject[1]));
         }
         snLowerLevel.setLlRefDesignator((String) lowerObject[2]);
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            snLowerLevel.setTotalQuantity(lowerObject[4] == null ? null : (BigDecimal) lowerObject[4]);
-        }else{
-            snLowerLevel.setTotalQuantity(lowerObject[4] == null ? null : BigDecimal.valueOf((Double) lowerObject[4]));
-        }
+
+        Number llQuantityNum = (Number)lowerObject[4]);
+        BigDecimal llQuantity = ((llQuantityNum == null) ? null : new BigDecimal( llQuantityNum.toString() ));
+        snLowerLevel.setTotalQuantity(llQuantity);
+
         snLowerLevel.setLlPartNumber((String) lowerObject[5]);
         snLowerLevel.setLlSerialNumber((String) lowerObject[6]);
         snLowerLevel.setLotCode((String) lowerObject[7]);
