@@ -3816,7 +3816,7 @@ public class InterfaceToTipQaDataService {
         }
         snLowerLevel.setLlRefDesignator((String) lowerObject[2]);
 
-        Number llQuantityNum = (Number)lowerObject[4]);
+        Number llQuantityNum = ((Number)lowerObject[4]);
         BigDecimal llQuantity = ((llQuantityNum == null) ? null : new BigDecimal( llQuantityNum.toString() ));
         snLowerLevel.setTotalQuantity(llQuantity);
 
