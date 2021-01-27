@@ -1,4 +1,4 @@
-// LINT_TAG F35888CA4DB99454AB2A2B4A4EDA3B5FABD7EBF0668DB80A1A964596F232F0D8
+// LINT_TAG F5271ACFD5EAAEDF147CC346A7A55C8AD0A9EE748BB87DA55A3C097DB8D25118
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6312,6 +6312,7 @@ public class InspectionService {
             ipSkipLotRecord = ipSkipLotList.stream().
                     filter(x -> x.getPartNumber().equals(request.getPartNumber()) &&
                             x.getOperationCode().equals(request.getOperationCode()) &&
+                            x.getPartRevision() != null &&
                             x.getPartRevision().equals(request.getPartRevision())).
                     findFirst().
                     orElse(null);
@@ -6326,6 +6327,7 @@ public class InspectionService {
         if (isNull(ipSkipLotRecord) && !isNullorEmpty(request.getPartNumber()) && !isNullorEmpty(request.getPartRevision())) {
             ipSkipLotRecord = ipSkipLotList.stream().
                     filter(x -> x.getPartNumber().equals(request.getPartNumber()) &&
+                            x.getPartRevision() != null &&
                             x.getPartRevision().equals(request.getPartRevision())).
                     findFirst().
                     orElse(null);
