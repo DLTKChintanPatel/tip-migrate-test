@@ -1,4 +1,4 @@
-// LINT_TAG 4FCC44F55EC645DCE07D210DAF6E439747793560546DB8F11472901D3B336952
+// LINT_TAG 446F65A46C17AD39DC62557F85BAB28D2C117CBDF680C4801537E66D6AF7487D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -279,6 +279,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
 import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
@@ -3675,13 +3676,7 @@ public class InterfaceToTipQaDataService {
                 if(!processLowerConfigForPicklistExplosion(lowerConfigProcessedCnt,llsn , lowerConfigurations.size())){
                     continue;
                 }
-                BigDecimal llQuantity = null;
-                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                    llQuantity = filteredList.get(i)[1] == null ? null : (BigDecimal) filteredList.get(i)[1];
-                }else{
-                    llQuantity = filteredList.get(i)[1] == null ? null : BigDecimal.valueOf(
-                            (Double) filteredList.get(i)[1]);
-                }
+                BigDecimal llQuantity = PropertyHelper.convertFloatToBigDecimal(filteredList.get(i)[1]);
                 if (llQuantity != null && llQuantity.compareTo(qtyPerLine) < 0) {
                     qtyAllocated = qtyAllocated.add(llQuantity);
                 } else {
@@ -3752,8 +3747,7 @@ public class InterfaceToTipQaDataService {
         } else {
             ulQunatity = (BigDecimal) upperObject[4];
         }
-        Number llQuantityNum = (Number)copyOfFlc[1];
-        BigDecimal llQuantity = ((llQuantityNum == null) ? null : new BigDecimal( llQuantityNum.toString() ));
+        BigDecimal llQuantity = PropertyHelper.convertFloatToBigDecimal(copyOfFlc[1]);;
         if (llQuantity != null && qtyPerLine != null) {
             llQuantity = llQuantity.subtract(qtyPerLine);
             copyOfFlc[4] = llQuantity.doubleValue();
@@ -3810,14 +3804,12 @@ public class InterfaceToTipQaDataService {
         SnLowerLevel snLowerLevel = stgWoPickListDAO.getSnLowerLevel(llsn.longValue(), businessUnit);
         snLowerLevel.setLlComponentBomConfigId((String) lowerObject[0]);
 
-        Number llQuantityNum = ((Number)lowerObject[1]);
-        BigDecimal llQuantity = ((llQuantityNum == null) ? null : new BigDecimal( llQuantityNum.toString() ));
+        BigDecimal llQuantity = PropertyHelper.convertFloatToBigDecimal(lowerObject[1]);
         snLowerLevel.setLlQuantity(llQuantity);
 
         snLowerLevel.setLlRefDesignator((String) lowerObject[2]);
 
-        Number totalQuantityNum = ((Number)lowerObject[4]);
-        BigDecimal totalQuantity = ((totalQuantityNum == null) ? null : new BigDecimal( totalQuantityNum.toString() ));
+        BigDecimal totalQuantity = PropertyHelper.convertFloatToBigDecimal(lowerObject[4]);
         snLowerLevel.setTotalQuantity(totalQuantity);
 
         snLowerLevel.setLlPartNumber((String) lowerObject[5]);
@@ -3877,7 +3869,7 @@ public class InterfaceToTipQaDataService {
             return traceCheckResults;
         }
         if (isSerialized) {
-            BigDecimal llQuantity = BigDecimal.valueOf((Double)lowerConfigObject[1]);
+            BigDecimal llQuantity = PropertyHelper.convertFloatToBigDecimal(lowerConfigObject[1]);
             result = (qtyConfigurations.compareTo(BigDecimal.ONE) == 0)
                     && equalBigDecimal(llQuantity, qtyPerLine)
                     && (!hasReferenceDesignator || (BigDecimal.ONE.compareTo(gWorkOrdersPickList.getQtyRequired()) == 0));
