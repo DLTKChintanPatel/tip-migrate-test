@@ -7698,7 +7698,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     checkIfTraceableInformationIsSame(lowerRecordA, lowerRecordB) {
         let proipertiesToCheck = [ "lotCode",
-            "llSerialNumber",
+            //"llSerialNumber",
             "inventoryItemNumber", ];
         let equal = true;
         proipertiesToCheck.forEach(key => equal = equal && this.areTwoStringEqualAfterDenull(lowerRecordA[key], lowerRecordB[key]));
