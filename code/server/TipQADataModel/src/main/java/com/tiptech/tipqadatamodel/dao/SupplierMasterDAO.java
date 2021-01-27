@@ -299,8 +299,8 @@ public class SupplierMasterDAO {
         sql.append(" LEFT JOIN sr_vendor_rate vr  \n");
         sql.append(" ON vr.v_number = G_VENDOR.V_NUMBER  \n");
         sql.append(" and vr.business_unit = G_VENDOR.BUSINESS_UNIT  \n");
-        sql.append(" and vr.R_YR = (select MAX(R_YR) from sr_vendor_rate where v_number = vr.V_NUMBER and BUSINESS_UNIT = vr.BUSINESS_UNIT)  \n");
-        sql.append(" and vr.R_MNT = (select MAX(R_MNT) from sr_vendor_rate where v_number = vr.V_NUMBER and BUSINESS_UNIT = vr.BUSINESS_UNIT and r_yr = vr.r_yr)  \n");
+//        sql.append(" and vr.R_YR = (select MAX(R_YR) from sr_vendor_rate where v_number = vr.V_NUMBER and BUSINESS_UNIT = vr.BUSINESS_UNIT)  \n");
+//        sql.append(" and vr.R_MNT = (select MAX(R_MNT) from sr_vendor_rate where v_number = vr.V_NUMBER and BUSINESS_UNIT = vr.BUSINESS_UNIT and r_yr = vr.r_yr)  \n");
         if ( "T".equals(buInfo.getActivateSupplierBySiteCode()) ) {
             sql.append("and vr.site_code = G_VENDOR_SITES.SITE_CODE \n");
         }
@@ -370,7 +370,8 @@ public class SupplierMasterDAO {
                 sql.append("\n");
             }
         }
-
+        sql.append(" and (vr.SR_VENDOR_RATE_PK IS NULL or (vr.R_YR = (select MAX(r_yr) from sr_vendor_rate where v_number = vr.V_NUMBER and BUSINESS_UNIT = vr.BUSINESS_UNIT) \n");
+        sql.append(" and vr.R_MNT = (select MAX(R_MNT) from sr_vendor_rate where v_number = vr.V_NUMBER and BUSINESS_UNIT = vr.BUSINESS_UNIT and r_yr = vr.r_yr))) \n");
         sql.append("ORDER BY G_VENDOR.V_NUMBER \n");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
             sql.append(", G_VENDOR_SITES.SITE_CODE \n");
