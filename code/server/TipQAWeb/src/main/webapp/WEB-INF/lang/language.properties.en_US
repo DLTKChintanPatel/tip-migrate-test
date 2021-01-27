@@ -10134,5 +10134,5 @@ ALL_DEVICE_APPROVAL_FOR_NON_UNIQUE_NCS=Allow Device Approval for Non-Unique NCs
 PO_LINE_STATUS=PO Line Status
 
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
-
+PIVOT_GRID = Pivot Grid
 
