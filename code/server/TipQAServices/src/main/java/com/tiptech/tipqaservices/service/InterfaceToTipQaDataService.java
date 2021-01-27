@@ -3809,16 +3809,16 @@ public class InterfaceToTipQaDataService {
 
         SnLowerLevel snLowerLevel = stgWoPickListDAO.getSnLowerLevel(llsn.longValue(), businessUnit);
         snLowerLevel.setLlComponentBomConfigId((String) lowerObject[0]);
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            snLowerLevel.setLlQuantity(lowerObject[1] == null ? null : (BigDecimal) lowerObject[1]);
-        }else{
-            snLowerLevel.setLlQuantity(lowerObject[1] == null ? null : BigDecimal.valueOf((Double) lowerObject[1]));
-        }
+
+        Number llQuantityNum = ((Number)lowerObject[1]);
+        BigDecimal llQuantity = ((llQuantityNum == null) ? null : new BigDecimal( llQuantityNum.toString() ));
+        snLowerLevel.setLlQuantity(llQuantity);
+
         snLowerLevel.setLlRefDesignator((String) lowerObject[2]);
 
-        Number llQuantityNum = ((Number)lowerObject[4]);
-        BigDecimal llQuantity = ((llQuantityNum == null) ? null : new BigDecimal( llQuantityNum.toString() ));
-        snLowerLevel.setTotalQuantity(llQuantity);
+        Number totalQuantityNum = ((Number)lowerObject[4]);
+        BigDecimal totalQuantity = ((totalQuantityNum == null) ? null : new BigDecimal( totalQuantityNum.toString() ));
+        snLowerLevel.setTotalQuantity(totalQuantity);
 
         snLowerLevel.setLlPartNumber((String) lowerObject[5]);
         snLowerLevel.setLlSerialNumber((String) lowerObject[6]);
