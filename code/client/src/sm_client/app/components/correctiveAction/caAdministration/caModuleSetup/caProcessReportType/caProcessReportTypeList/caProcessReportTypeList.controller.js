@@ -1,4 +1,4 @@
-// LINT_TAG 7F4B6C20A234674401BBC3E9E1F5854EBB12E06477F3EADBD1C4A887705E81AE
+// LINT_TAG 37664D4B68AC53C2BED2A3D9772F2D0D094B6749D2B55E2E2E0CF816AC90979A
 'use strict';
 import $log from 'hlog';
 import CaProcessReportTypeController from '../caProcessReportType.controller';
@@ -12,7 +12,7 @@ import {
 
 class CaProcessReportTypeListController extends CaProcessReportTypeController {
     constructor(caProcessReportTypeListService, dataService, $state, caProcessReportTypeDomain, $stateParams, $q, $scope, $location, $timeout, caProcessReportTypeService, messageDialogBoxService) {
-        super("caProcessReportTypeList", caProcessReportTypeService, dataService, $state, caProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("caProcessReportTypeList", caProcessReportTypeService, dataService, $state, caProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.caProcessReportTypeListService = caProcessReportTypeListService;
@@ -33,14 +33,14 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
         this.caProcessReportTypeListGridConfig = this.getCaProcessReportTypeListGridConfig(this);
         if (!this.domain.caProcessReportTypeGridData || this.domain.caProcessReportTypeGridData.length < 1) {
             let params = {
-                businessUnit: this.userData.businessUnit
-            }
+                "businessUnit": this.userData.businessUnit
+            };
             this.caProcessReportTypeListService.getCaProcessReportList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.caProcessReportList) {
+                    if (data.caProcessReportList) {
                         let dateModifiedData = data.caProcessReportList.map(row => {
                             this.domain.convertDataForUi(row);
                             return row;
@@ -62,14 +62,14 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -87,7 +87,7 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.caProcessReportTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.caProcessReportTypeRowData) {
-                        this.domain.currentSelectedRecord = self.caProcessReportTypeRowData
+                        this.domain.currentSelectedRecord = self.caProcessReportTypeRowData;
                         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {
@@ -106,7 +106,7 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
                             self.domain.caProcessReportTypeGridResults = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                                if(newCurrentRecordIndex === -1) {
+                                if (newCurrentRecordIndex === -1) {
                                     self.domain.currentRecordIndex = 0;
                                     self.setRecord(self.domain.caProcessReportTypeGridResults[self.domain.currentRecordIndex]);
                                     self.changeSelectedRow();
@@ -114,7 +114,7 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
                             } else {
                                 self.domain.firstLoad = false;
                             }
-                        });  
+                        });
                 }
                 this.setIsReadOnlyValue();
             }

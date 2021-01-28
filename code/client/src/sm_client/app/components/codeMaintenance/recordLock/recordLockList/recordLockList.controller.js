@@ -1,4 +1,4 @@
-// LINT_TAG AC646D1F1D32E89EF6267EDD6EFD85D9F0BCF6698E253A6CC29C79B3697DAE9F
+// LINT_TAG DB246A3C8E66FF8ABBAD381EDE24FB806F2762BC4AC7307AC5E4B45ED45B0F1B
 'use strict';
 import $log from 'hlog';
 import RecordLockController from '../recordLock.controller';
@@ -14,7 +14,7 @@ import {
 
 class RecordLockListController extends RecordLockController {
     constructor(recordLockListService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("recordLocklList", recordLockListService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, messageDialogBoxService)
+        super("recordLocklList", recordLockListService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -34,8 +34,8 @@ class RecordLockListController extends RecordLockController {
             self.changeSelectedRow();
         });
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.originalGridData.slice(),
-            paginate: false
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
         });
         this.loadData();
     }
@@ -60,14 +60,14 @@ class RecordLockListController extends RecordLockController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -86,7 +86,7 @@ class RecordLockListController extends RecordLockController {
                     e.component.selectRowsByIndexes(0);
                     self.recordLockRowData = e.component.getSelectedRowsData()[0];
                     if (self.recordLockRowData) {
-                        this.domain.currentSelectedRecord = self.recordLockRowData
+                        this.domain.currentSelectedRecord = self.recordLockRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -143,7 +143,7 @@ class RecordLockListController extends RecordLockController {
         let warningMessage = this.vari[0]['UNLOCK_ALL_RECORD_LOCK_WARNING'];
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.unlockAll();
                 }
             });
@@ -152,18 +152,18 @@ class RecordLockListController extends RecordLockController {
     unlockAll() {
         let gLockFilePkList = this.domain.originalGridData.filter(item => item.businessUnit == this.userData.businessUnit).map(item => item.glockFilePk);
         let params = {
-            gLockFilePkList : gLockFilePkList
-        }
+            "gLockFilePkList": gLockFilePkList
+        };
 
         this.recordLockListService.unlockRecordLocks(params).then(data => {
-            if(data.success) {
+            if (data.success) {
                 this.recordLockGridData = [];
                 this.domain.originalGridData = [];
             } else {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
-        })
+        });
     }
 }
 

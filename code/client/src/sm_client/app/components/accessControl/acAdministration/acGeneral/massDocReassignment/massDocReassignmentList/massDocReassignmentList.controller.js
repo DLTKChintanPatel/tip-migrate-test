@@ -1,4 +1,4 @@
-// LINT_TAG D19480A2ABA6326643A11423960DA070CB452A8FD3BDA8EAA27464C00FB4BFEE
+// LINT_TAG F51458C3652EA756A4B08726A278059603D5260BDF60C7BDE8C6D40698E733F6
 'use strict';
 import $log from 'hlog';
 import MassDocReassignmentController from '../massDocReassignment.controller';
@@ -65,7 +65,7 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
     }
 
     loadListData() {
-        this.massDocReassignmentList = this.domain.massDocReassignmentGridData ? this.domain.massDocReassignmentGridData: [];
+        this.massDocReassignmentList = this.domain.massDocReassignmentGridData ? this.domain.massDocReassignmentGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.massDocReassignmentList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {

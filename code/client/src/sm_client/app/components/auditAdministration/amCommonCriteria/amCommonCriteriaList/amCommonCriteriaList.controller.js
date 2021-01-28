@@ -1,4 +1,4 @@
-// LINT_TAG C8EF8D9C7944A12A4182292A60EFBA0B0ABE6C944DD3096554784F2A48313CD8
+// LINT_TAG 7CA92748EB0EA575B8A6C3241E053AD472C3DAA85225931039E30F9A6F552361
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -26,11 +26,10 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.repaintGrid = false;
         this.firstLoad = true;
         this.domain.deleteDisable = true;
-        if(this.domain.accessType != "E"){
+        if (this.domain.accessType != "E") {
             this.domain.createNewDisable = true;
             this.domain.deleteDisable = true;
-        }
-        else{
+        } else {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
         }
@@ -82,7 +81,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             this.domain.newQueryExecuted = false;
             this.domain.currentRecordIndex = 0;
         }
-        if(!this.amCommonCriteriaList || this.amCommonCriteriaList.length == 0){
+        if (!this.amCommonCriteriaList || this.amCommonCriteriaList.length == 0) {
             this.domain.deleteDisable = true;
         }
     }
@@ -183,7 +182,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             $log.info( 'onInitNewRow', e );
         };
         gridConfig.onRowPrepared = (e) => {
-            $(e.rowElement).attr({'data-row-index': e.rowIndex + 1});
+            $(e.rowElement).attr({ 'data-row-index': e.rowIndex + 1 });
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.amCommonCriteriaListGridContainer, this.amCommonCriteriaListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {

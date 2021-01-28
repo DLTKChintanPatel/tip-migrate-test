@@ -1,4 +1,4 @@
-// LINT_TAG A756FBB35A33471F1F89B9DB68015BECE2351946581C695C82885DFE8E7E11DA
+// LINT_TAG 48BAD6A7079A2DB0E5A34D47653BA09BD240D5D07ADE23893BE91B52C141C9E9
 'use strict';
 import $log from 'hlog';
 import CostWorkTypeController from '../costWorkType.controller';
@@ -12,7 +12,7 @@ import {
 
 class CostWorkTypeListController extends CostWorkTypeController {
     constructor(costWorkTypeListService, dataService, $state, costWorkTypeDomain, $stateParams, $q, $scope, $location, $timeout, costWorkTypeService, messageDialogBoxService) {
-        super("costWorkTypeList", costWorkTypeService, dataService, $state, costWorkTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("costWorkTypeList", costWorkTypeService, dataService, $state, costWorkTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.costWorkTypeListService = costWorkTypeListService;
@@ -44,14 +44,14 @@ class CostWorkTypeListController extends CostWorkTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -70,7 +70,7 @@ class CostWorkTypeListController extends CostWorkTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.costWorkTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.costWorkTypeRowData) {
-                        this.domain.currentSelectedRecord = self.costWorkTypeRowData
+                        this.domain.currentSelectedRecord = self.costWorkTypeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

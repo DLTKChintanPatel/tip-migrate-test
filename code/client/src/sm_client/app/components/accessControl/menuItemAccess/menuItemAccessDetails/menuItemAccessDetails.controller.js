@@ -1,4 +1,4 @@
-// LINT_TAG A1452193E1D638756696086DE14ACD2EF62107582E31617DEF6A92D3875E277
+// LINT_TAG 19CA042E39D16A99270D9EAD4B42DCB270EB144E789DD46215C748785CFE4FB9
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -127,8 +127,8 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             if (menuItem.menuType == 'S' || menuItem.menuType == 'M') {
                 return menuItem;
             }
-            if (self.domain && 
-                self.domain.currentSelectedSecurityGroupRecord && 
+            if (self.domain &&
+                self.domain.currentSelectedSecurityGroupRecord &&
                 self.domain.currentSelectedSecurityGroupRecord.viewOnlySecurityGroup == "T") {
                 menuItem.accessType = this.viewonlyAccessType;
             } else {

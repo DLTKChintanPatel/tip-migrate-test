@@ -1,4 +1,4 @@
-// LINT_TAG DCE0D4F3F5D4B98083538D7AE423E71EB3A4E42FE5439B2C396DE8CC4E8B54BA
+// LINT_TAG B67D3FA42B738CA915FA9322456AF263060B343B3010B92B49988B082604225E
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -38,8 +38,8 @@ class WarehouseListController extends WarehouseController {
             self.changeSelectedRow();
         });
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.originalGridData.slice(),
-            paginate: false
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
         });
         this.loadData();
     }
@@ -64,14 +64,14 @@ class WarehouseListController extends WarehouseController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -90,7 +90,7 @@ class WarehouseListController extends WarehouseController {
                     e.component.selectRowsByIndexes(0);
                     self.warehouseRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.warehouseRowData) {
-                        this.domain.currentSelectedRecord = self.warehouseRowData
+                        this.domain.currentSelectedRecord = self.warehouseRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

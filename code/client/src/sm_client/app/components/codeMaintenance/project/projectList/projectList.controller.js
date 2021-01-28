@@ -1,4 +1,4 @@
-// LINT_TAG 3519887992D215D3B25D5212602902748EBE43261AD4302F86C508C25FB2A664
+// LINT_TAG 89461E9A373E5CC9D9F49D559B4BC4F6884D6C01DC21E830BC2D6F6F36E7198D
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller';
@@ -14,7 +14,7 @@ import {
 
 class ProjectListController extends ProjectController {
     constructor(projectListService, dataService, $state, projectDomain, $stateParams, $q, $scope, $location, $timeout, projectService) {
-        super("projectList", projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout)
+        super("projectList", projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -47,8 +47,8 @@ class ProjectListController extends ProjectController {
             this.projectListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.projectListData.slice(),
-            paginate: false
+            "store":    this.projectListData.slice(),
+            "paginate": false
         });
         this.projectGridConfig = this.getListGridConfig(this);
     }
@@ -64,14 +64,14 @@ class ProjectListController extends ProjectController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -90,7 +90,7 @@ class ProjectListController extends ProjectController {
                     e.component.selectRowsByIndexes(0);
                     self.projectRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.projectRowData) {
-                        this.domain.currentSelectedRecord = self.projectRowData
+                        this.domain.currentSelectedRecord = self.projectRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

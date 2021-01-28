@@ -1,4 +1,4 @@
-// LINT_TAG 25E2F0325E158BAAF70BD3E64CD31D9B4C15DA8249EF0044D248C0F22E2B90CF
+// LINT_TAG AE7136D0549C6BB0D20C8437CC373A3E7A48CA60BAC2319C25D84ACA599E84A0
 'use strict';
 import $log from 'hlog';
 import CriteriaClassificationController from '../criteriaClassification.controller';
@@ -12,7 +12,7 @@ import {
 
 class CriteriaClassificationListController extends CriteriaClassificationController {
     constructor(criteriaClassificationListService, dataService, $state, criteriaClassificationDomain, $stateParams, $q, $scope, $location, $timeout, criteriaClassificationService, messageDialogBoxService) {
-        super("criteriaClassificationList", criteriaClassificationService, dataService, $state, criteriaClassificationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("criteriaClassificationList", criteriaClassificationService, dataService, $state, criteriaClassificationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.criteriaClassificationListService = criteriaClassificationListService;
@@ -45,14 +45,14 @@ class CriteriaClassificationListController extends CriteriaClassificationControl
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -71,7 +71,7 @@ class CriteriaClassificationListController extends CriteriaClassificationControl
                     e.component.selectRowsByIndexes(0);
                     self.criteriaClassificationRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.criteriaClassificationRowData) {
-                        this.domain.currentSelectedRecord = self.criteriaClassificationRowData
+                        this.domain.currentSelectedRecord = self.criteriaClassificationRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

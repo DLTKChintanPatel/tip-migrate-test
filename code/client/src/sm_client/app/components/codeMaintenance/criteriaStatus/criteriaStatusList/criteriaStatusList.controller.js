@@ -1,4 +1,4 @@
-// LINT_TAG 1F74CDA30AE588299E9073A4C148BFD8B4812C073F25BF563B4A488D6177942D
+// LINT_TAG 411AA1A92672950D6B802F3C14289EDC8C828CC0791855658CBD52FCDA87994F
 'use strict';
 import $log from 'hlog';
 import CriteriaStatusController from '../criteriaStatus.controller';
@@ -12,7 +12,7 @@ import {
 
 class CriteriaStatusListController extends CriteriaStatusController {
     constructor(criteriaStatusListService, dataService, $state, criteriaStatusDomain, $stateParams, $q, $scope, $location, $timeout, criteriaStatusService, messageDialogBoxService) {
-        super("criteriaStatusList", criteriaStatusService, dataService, $state, criteriaStatusDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("criteriaStatusList", criteriaStatusService, dataService, $state, criteriaStatusDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.criteriaStatusListService = criteriaStatusListService;
@@ -45,14 +45,14 @@ class CriteriaStatusListController extends CriteriaStatusController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -71,7 +71,7 @@ class CriteriaStatusListController extends CriteriaStatusController {
                     e.component.selectRowsByIndexes(0);
                     self.criteriaStatusRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.criteriaStatusRowData) {
-                        this.domain.currentSelectedRecord = self.criteriaStatusRowData
+                        this.domain.currentSelectedRecord = self.criteriaStatusRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

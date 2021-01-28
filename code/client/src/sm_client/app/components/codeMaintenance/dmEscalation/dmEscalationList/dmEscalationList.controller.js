@@ -1,4 +1,4 @@
-// LINT_TAG 8FC231359380626BD19CAD9A88B9644B6010FD8BAA9E178D7124D7BB168D6A9E
+// LINT_TAG 8D9ED62930D6DA5EE41CC8EB3BD62294A8C8588104D18DB5A09348864FD6E2E8
 'use strict';
 import $log from 'hlog';
 import dmEscalationController from '../dmEscalation.controller';
@@ -12,7 +12,7 @@ import {
 
 class dmEscalationListController extends dmEscalationController {
     constructor(dmEscalationListService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $location, $timeout, dmescalationservice, messageDialogBoxService) {
-        super("dmEscalationList", dmescalationservice, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("dmEscalationList", dmescalationservice, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -40,8 +40,8 @@ class dmEscalationListController extends dmEscalationController {
             this.gridListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.gridListData.slice(),
-            paginate: false
+            "store":    this.gridListData.slice(),
+            "paginate": false
         });
         this.gridConfig = this.getListGridConfig(this);
     }
@@ -57,14 +57,14 @@ class dmEscalationListController extends dmEscalationController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -83,7 +83,7 @@ class dmEscalationListController extends dmEscalationController {
                     e.component.selectRowsByIndexes(0);
                     self.dmEscalationRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.dmEscalationRowData) {
-                        this.domain.currentSelectedRecord = self.dmEscalationRowData
+                        this.domain.currentSelectedRecord = self.dmEscalationRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

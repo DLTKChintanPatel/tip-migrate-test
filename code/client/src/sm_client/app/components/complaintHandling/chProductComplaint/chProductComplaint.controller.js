@@ -1,4 +1,4 @@
-// LINT_TAG BF0FFCD6952F568E85A1E01AD2A4C0427008E6800486157E9AAD47C697D03A45
+// LINT_TAG 3AE1A34E69CB0549F18555949BCBE6A594D6DD28170BFAFCE029C9B7170BFAD
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2877,7 +2877,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
@@ -2906,7 +2908,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }

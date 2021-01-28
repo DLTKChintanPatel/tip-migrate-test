@@ -1,4 +1,4 @@
-// LINT_TAG 3E7BC98B256ED3FAF604B47464A718BD83BEADCE96ECBA40A1F6B78062413D3
+// LINT_TAG 9317BF84916847194F158FE6BFE13F172ABD812027492494D0FA0934C34B6AAA
 'use strict';
 import $log from 'hlog';
 import PartCriticalityCodeController from '../partCriticalityCode.controller';
@@ -12,7 +12,7 @@ import {
 
 class PartCriticalityCodeListController extends PartCriticalityCodeController {
     constructor(partCriticalityCodeListService, dataService, $state, partCriticalityCodeDomain, $stateParams, $q, $scope, $location, $timeout, partCriticalityCodeService, messageDialogBoxService) {
-        super("partCriticalityCodeList", partCriticalityCodeService, dataService, $state, partCriticalityCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("partCriticalityCodeList", partCriticalityCodeService, dataService, $state, partCriticalityCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.partCriticalityCodeListService = partCriticalityCodeListService;
@@ -44,14 +44,14 @@ class PartCriticalityCodeListController extends PartCriticalityCodeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -70,7 +70,7 @@ class PartCriticalityCodeListController extends PartCriticalityCodeController {
                     e.component.selectRowsByIndexes(0);
                     self.partCriticalityCodeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.partCriticalityCodeRowData) {
-                        this.domain.currentSelectedRecord = self.partCriticalityCodeRowData
+                        this.domain.currentSelectedRecord = self.partCriticalityCodeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

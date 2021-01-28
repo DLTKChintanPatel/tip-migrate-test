@@ -1,4 +1,4 @@
-// LINT_TAG 70B3FC021406ABA1684350987A6A93A5FF0862253F65032CFE39476EFA37B46F
+// LINT_TAG A79162C8B8835857C9298C17D6CC38520B3008D857EA6E61FB56A3B60263E0F6
 'use strict';
 import $log from 'hlog';
 import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller';
@@ -14,7 +14,7 @@ import {
 
 class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeController {
     constructor(sampleMethodToSampleSizeListService, dataService, $state, sampleMethodToSampleSizeDomain, $stateParams, $q, $scope, $location, $timeout, sampleMethodToSampleSizeService, messageDialogBoxService) {
-        super("sampleMethodToSampleSizeList", sampleMethodToSampleSizeService, dataService, $state, sampleMethodToSampleSizeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("sampleMethodToSampleSizeList", sampleMethodToSampleSizeService, dataService, $state, sampleMethodToSampleSizeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.timeout = $timeout;
@@ -45,8 +45,8 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
             sampleMethodListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: sampleMethodListData.slice(),
-            paginate: false
+            "store":    sampleMethodListData.slice(),
+            "paginate": false
         });
         this.timeout(() => {
             getGridInstance(this.sampleMethodGridContainer).refresh();
@@ -65,14 +65,14 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -91,7 +91,7 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
                     e.component.selectRowsByIndexes(0);
                     let sampleMethodRowData = e.component.getSelectedRowsData(0)[0];
                     if (sampleMethodRowData) {
-                        this.domain.currentSelectedRecord = sampleMethodRowData
+                        this.domain.currentSelectedRecord = sampleMethodRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

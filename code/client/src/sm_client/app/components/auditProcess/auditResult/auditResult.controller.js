@@ -1,4 +1,4 @@
-// LINT_TAG AC910E0BD165CFAB439424F8D74363AB8125C781A8EE2E873A6279E4F024494D
+// LINT_TAG 4886BDBDB773F680A4D98130F9F219EC8E457B69758CD549E880FC5EF632C0E7
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -531,13 +531,15 @@ class AuditResultController extends AuditProcessController {
         this.gridConfigForAuditToCaList.stateStoring = initGridStateStoring(this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName);
         this.gridConfigForAuditToCaList.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName, this.gridConfigForAuditToCaList, this.vari[0]);
         this.gridConfigForAuditToCaList.onRowClick = (e) => {
-            let rowData = e.data;
-            if (gridDoubleClick(e)) {
-                let params = {
-                    "casn":                   rowData.casn,
-                    "amIdentificationParams": this.params
-                };
-                this.$state.go('app.correctiveaction.caidentification', params);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let rowData = e.data;
+                if (gridDoubleClick(e)) {
+                    let params = {
+                        "casn":                   rowData.casn,
+                        "amIdentificationParams": this.params
+                    };
+                    this.$state.go('app.correctiveaction.caidentification', params);
+                }
             }
         };
 
@@ -2574,7 +2576,7 @@ class AuditResultController extends AuditProcessController {
 
     getDefaultContacts() {
         let selected = this.domain.getSelectedListRow();
-        if(selected && selected.supplier) {
+        if (selected && selected.supplier) {
             let params = {
                 "supplier":     selected.supplier,
                 "siteCode":     this.isNullOrEmpty(selected.siteCode) ? 'N/A' : selected.siteCode,

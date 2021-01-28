@@ -1,4 +1,4 @@
-// LINT_TAG 47EFA1895353BF1E92D0214DF54FF50DCAEC0A0D39CFE7F907B772D44C80827C
+// LINT_TAG A9EE300E38D6384E233EBEBC42FA92E743CAD06583A74109D71F21F015576B5C
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -2279,7 +2279,7 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
-    // Return memotext for mtsn from other modules 
+    // Return memotext for mtsn from other modules
     getMemoTextByMtsnFromOtheModule( mtsn, moduleName ) {
         let caParams = {
             "businessUnit": this.userData.businessUnit,
@@ -2308,7 +2308,7 @@ class CorrectiveActionController extends ComponentController {
             }
         } );
     }
-    
+
     /**Save custom element data in DB*/
     saveCustomElementsData ( caLetter ) {
         return this.$q((resolve, reject) => {

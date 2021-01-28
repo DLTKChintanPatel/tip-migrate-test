@@ -1,4 +1,4 @@
-// LINT_TAG C10E4DFF2E3DF374457A859AC96CDCDF37F88A236548D20A740624FEA5F216F
+// LINT_TAG 3C963785D63255E5DA5166C08B7A0412F96D4B52F359C3D4178F890409A53199
 'use strict';
 import $log from 'hlog';
 import IntervalTypeController from '../intervalType.controller';
@@ -24,7 +24,7 @@ class IntervalTypeListController extends IntervalTypeController {
 
         let self = this;
 
-        this.routingListGridData = []
+        this.routingListGridData = [];
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
@@ -35,7 +35,6 @@ class IntervalTypeListController extends IntervalTypeController {
         $scope.$on('DELETE_DATA', function () {
             self.updateGridRow();
         });
-
     }
 
     updateGridRow() {
@@ -92,22 +91,22 @@ class IntervalTypeListController extends IntervalTypeController {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'intervalType',
-                caption: lang.INTERVAL_TYPE
+                "alignment": 'center',
+                "dataField": 'intervalType',
+                "caption":   lang.INTERVAL_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'intervalDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'intervalDesc',
+                "caption":   lang.DESCRIPTION
 
             },
 
             {
-                alignment: 'center',
-                dataField: 'alwInterQtyCheckInUpdate',
-                caption: lang.ALW_CUR_INTR_CHK_SCR,
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'alwInterQtyCheckInUpdate',
+                "caption":            lang.ALW_CUR_INTR_CHK_SCR,
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.alwInterQtyCheckInUpdate == 'T' || data.alwInterQtyCheckInUpdate == true) ? true : false;
                     return cellvalue;
                 },
@@ -115,25 +114,24 @@ class IntervalTypeListController extends IntervalTypeController {
             },
 
             {
-                alignment: 'center',
-                dataField: 'alwInterQtyPmUpdate',
-                caption: lang.ALW_CUR_INTR_PM_SCR ,
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'alwInterQtyPmUpdate',
+                "caption":            lang.ALW_CUR_INTR_PM_SCR,
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.alwInterQtyPmUpdate == 'T' || data.alwInterQtyPmUpdate == true) ? true : false;
                     return cellvalue;
                 },
 
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
 
             }
-        ]
+        ];
         return columns;
     }
-
 }
 
 export default IntervalTypeListController;

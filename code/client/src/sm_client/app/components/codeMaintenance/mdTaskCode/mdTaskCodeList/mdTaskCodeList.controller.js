@@ -1,4 +1,4 @@
-// LINT_TAG BB7A2578A4B68482269697B82433B3DC6033B1FEC0996A45DB75A11E595A58D0
+// LINT_TAG D98DA11AB3781E380BD45F93CF0FE277EAEE3E774C33C14549F7BC1DE2724C45
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -30,31 +30,31 @@ class MDTaskCodeListController extends MDTaskCodeController {
         });
         this.domain.createMapSource();
         this.loadData();
-    } 
+    }
 
-    loadData(){
+    loadData() {
         this.taskCodeGridConfig = this.getListGridConfigs(this);
     }
 
-    changeSelectedRow(){
+    changeSelectedRow() {
         let dataGrid = getGridInstance(this.taskCodeGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
-    getListGridConfigs(self){
+    getListGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.mdTaskCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -73,7 +73,7 @@ class MDTaskCodeListController extends MDTaskCodeController {
                     e.component.selectRowsByIndexes(0);
                     self.taskCodeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.taskCodeRowData) {
-                        this.domain.currentSelectedRecord = self.taskCodeRowData
+                        this.domain.currentSelectedRecord = self.taskCodeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

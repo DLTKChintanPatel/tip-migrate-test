@@ -1,4 +1,4 @@
-// LINT_TAG 410265C0158894CAE0C1BE0D8BB9EA3D1201270BAFF93DD3739179925DEAC9FA
+// LINT_TAG F7BD94455599B1E6E138219C4532EB2BF2B3E46C58D6264DA7E94D241F24B049
 'use strict';
 import $log from 'hlog';
 import PlanningTypeController from '../planningType.controller';
@@ -12,7 +12,7 @@ import {
 
 class PlanningTypeListController extends PlanningTypeController {
     constructor(planningTypeListService, dataService, $state, planningTypeDomain, $stateParams, $q, $scope, $location, $timeout, planningTypeService, messageDialogBoxService) {
-        super("planningTypeList", planningTypeService, dataService, $state, planningTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("planningTypeList", planningTypeService, dataService, $state, planningTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.planningTypeListService = planningTypeListService;
@@ -44,14 +44,14 @@ class PlanningTypeListController extends PlanningTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -70,7 +70,7 @@ class PlanningTypeListController extends PlanningTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.planningTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.planningTypeRowData) {
-                        this.domain.currentSelectedRecord = self.planningTypeRowData
+                        this.domain.currentSelectedRecord = self.planningTypeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

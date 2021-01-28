@@ -1,4 +1,4 @@
-// LINT_TAG 24C8C2C9D13664F5025E1B62959D9A1AEC4A60E42E76ECA72774A8D09D81FBF7
+// LINT_TAG 418DB9DAEC632AC69311D1A60FD6C2543615D0858067D9D0F546258139EB3ED7
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
@@ -61,13 +61,13 @@ class gtEscalationListController extends gtEscalationController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'row',
+            "mode":          'row',
             'allowUpdating': false,
             'allowDeleting': false,
             'allowAdding':   false,
         };
         gridConfig.bindingOptions = {
-            'dataSource':   'vm.results',
+            'dataSource': 'vm.results',
         };
         gridConfig.scrolling = {
             "mode": 'standard'
@@ -92,7 +92,7 @@ class gtEscalationListController extends gtEscalationController {
             }
         };
 
-        let superOnRowScroll = gridConfig.onRowScroll; 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             superOnRowScroll(e);
@@ -163,9 +163,9 @@ class gtEscalationListController extends gtEscalationController {
                 "allowEditing": false,
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
         ];
         return columns;

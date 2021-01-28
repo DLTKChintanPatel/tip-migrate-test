@@ -1,4 +1,4 @@
-// LINT_TAG AAC4B8ADE8DC1DA279EEA77F1FDF21126ADB39AD1A01150842D096631E475829
+// LINT_TAG A99DC8C54AFA7373EBE8A56DB489A47CC5813C7F38F4427D3062F298388E4A8D
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -40,17 +40,15 @@ class AuditTypeListController extends AuditProcessController {
             }
         });
 
-        
         this.loadAuditTypeList();
     }
 
     navigateToIdentificationTab(rowData, fromState) {
-        var params = { auditDTO: rowData, fromState: fromState };
+        var params = { "auditDTO": rowData, "fromState": fromState };
         $log.info('navigateToAuditIdentification', params);
         this.navigateToIdentification(params);
-        this.domain.isFromUIConfiguration = true
+        this.domain.isFromUIConfiguration = true;
     }
-
 
     activate(self) {
         super.activate();
@@ -84,7 +82,7 @@ class AuditTypeListController extends AuditProcessController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.$state.go('error', { "data": data.message });
                 }
                 this.auditTypeListGridData = data.amTypes;
                 $log.info('RESULTS: ', this.auditTypeListGridData);

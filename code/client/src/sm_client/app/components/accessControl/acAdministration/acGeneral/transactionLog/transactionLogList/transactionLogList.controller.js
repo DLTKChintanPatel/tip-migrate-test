@@ -1,4 +1,4 @@
-// LINT_TAG F270BA66B8515BC952BD88862D9807D12B36D580DACA5873E284051D19A2136
+// LINT_TAG E70F1A867F21DA192ABDCA2B632DAAFD967B94E80ED2F95E78224B8D9021DE84
 'use strict';
 import $log from 'hlog';
 import transactionLogController from '../transactionLog.controller';
@@ -21,10 +21,10 @@ class transactionLogListController extends transactionLogController {
         this.securityGroupList = this.domain.securityGroupList;
         this.activate();
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.securityGroupList,
-            paginate: false
+            "store":    this.domain.securityGroupList,
+            "paginate": false
         });
-        $scope.$on('RECORD_CHANGED', function(){
+        $scope.$on('RECORD_CHANGED', function() {
             self.changeSelectedRow();
         });
     }
@@ -106,7 +106,6 @@ class transactionLogListController extends transactionLogController {
         let dataGrid = getGridInstance(this.gridSecurityGroupListContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
-
 }
 
 export default transactionLogListController;

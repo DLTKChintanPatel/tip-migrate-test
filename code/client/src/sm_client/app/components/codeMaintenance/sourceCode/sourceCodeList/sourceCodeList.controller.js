@@ -1,4 +1,4 @@
-// LINT_TAG A1FB75D41FD60D98348A9948396B1F93C15A9E58B9A8D3519BEA4134FCBF4925
+// LINT_TAG AAD1CE5C0D3E450ED0942EA1F2BF6BA36FD9A9CAEEB41A84BE91D9D28EB4C78E
 'use strict';
 import $log from 'hlog';
 import SourceCodeController from '../sourceCode.controller';
@@ -12,7 +12,7 @@ import {
 
 class SourceCodeListController extends SourceCodeController {
     constructor(sourceCodeListService, dataService, $state, sourceCodeDomain, $stateParams, $q, $scope, $location, $timeout, sourceCodeService, messageDialogBoxService) {
-        super("sourceCodeList", sourceCodeService, dataService, $state, sourceCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("sourceCodeList", sourceCodeService, dataService, $state, sourceCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.sourceCodeListService = sourceCodeListService;
@@ -44,14 +44,14 @@ class SourceCodeListController extends SourceCodeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -70,7 +70,7 @@ class SourceCodeListController extends SourceCodeController {
                     e.component.selectRowsByIndexes(0);
                     self.sourceCodeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.sourceCodeRowData) {
-                        this.domain.currentSelectedRecord = self.sourceCodeRowData
+                        this.domain.currentSelectedRecord = self.sourceCodeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

@@ -1,4 +1,4 @@
-// LINT_TAG C0374485F5B1DEA847DC9B0A225F62ECA7D924F4D03B7DBCC952B1BE1FBE1E8B
+// LINT_TAG 9C192AE668E2C70BE7D89C97BDE42FDE07E6FC098E6F4E580350FD85B885D4AB
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1907,11 +1907,11 @@ class DmParentDocumentController extends dmEvaluationController {
         //self.dmType.partNumber = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
         if (self.lookUpUIElementById[19]) {
             self.dmtypedomain.dmType.contractValidate = self.lookUpUIElementById[19].validationType;
-            self.dmtypedomain.dmType.lockContractFld = self.lookUpUIElementById[19].isLocked ? "T" : "F";;
+            self.dmtypedomain.dmType.lockContractFld = self.lookUpUIElementById[19].isLocked ? "T" : "F";
         }
         if (self.lookUpUIElementById[18]) {
             self.dmtypedomain.dmType.projectValidate = self.lookUpUIElementById[18].validationType;
-            self.dmtypedomain.dmType.lockProjectFld = self.lookUpUIElementById[18].isLocked ? "T" : "F";;
+            self.dmtypedomain.dmType.lockProjectFld = self.lookUpUIElementById[18].isLocked ? "T" : "F";
         }
         if (self.lookUpUIElementById[25]) {
             self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById[25].validationType;

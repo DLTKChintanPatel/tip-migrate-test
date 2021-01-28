@@ -1,4 +1,4 @@
-// LINT_TAG 6E5487CB20D28DE52444B8F04F6E69B408BEDB86F22C6A973B02649FE2E82E36
+// LINT_TAG 8C21C688838092AD356BC92222A05146F850AFBC98D68FCD8CE9E6CFE79B1B11
 'use strict';
 import $log from 'hlog';
 import CustomerTypeController from '../customerType.controller';
@@ -12,7 +12,7 @@ import {
 
 class CustomerTypeListController extends CustomerTypeController {
     constructor(customerTypeListService, dataService, $state, customerTypeDomain, $stateParams, $q, $scope, $location, $timeout, customerTypeService, messageDialogBoxService) {
-        super("customerTypeList", customerTypeService, dataService, $state, customerTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("customerTypeList", customerTypeService, dataService, $state, customerTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.customerTypeListService = customerTypeListService;
@@ -43,14 +43,14 @@ class CustomerTypeListController extends CustomerTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -69,7 +69,7 @@ class CustomerTypeListController extends CustomerTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.customerTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.customerTypeRowData) {
-                        this.domain.currentSelectedRecord = self.customerTypeRowData
+                        this.domain.currentSelectedRecord = self.customerTypeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

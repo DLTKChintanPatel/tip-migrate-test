@@ -1,4 +1,4 @@
-// LINT_TAG 62365C7FA9C506ABE5238BF031B3C5F9505CE21A8D1D59853461E68C3CCC79FD
+// LINT_TAG 6C27FE4E045BD9F5BA2EED3ADD1B66894F6D1A2098348AEAD9A298A5C2E8B243
 'use strict';
 import $log from 'hlog';
 import CountryCodeController from '../countryCode.controller';
@@ -14,7 +14,7 @@ import {
 
 class CountryCodeListController extends CountryCodeController {
     constructor(countryCodeListService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("countryCodeList",countryCodeListService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, messageDialogBoxService)
+        super("countryCodeList", countryCodeListService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -37,8 +37,8 @@ class CountryCodeListController extends CountryCodeController {
         } );
 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.originalGridData.slice(),
-            paginate: false
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
         });
         this.loadData();
     }
@@ -63,14 +63,14 @@ class CountryCodeListController extends CountryCodeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -89,7 +89,7 @@ class CountryCodeListController extends CountryCodeController {
                     e.component.selectRowsByIndexes(0);
                     self.countryCodeRowData = e.component.getSelectedRowsData()[0];
                     if (self.countryCodeRowData) {
-                        this.domain.currentSelectedRecord = self.countryCodeRowData
+                        this.domain.currentSelectedRecord = self.countryCodeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

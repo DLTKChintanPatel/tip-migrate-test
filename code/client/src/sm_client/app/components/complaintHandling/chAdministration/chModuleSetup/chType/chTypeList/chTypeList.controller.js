@@ -1,4 +1,4 @@
-// LINT_TAG AA70C867D7A7E1291A27DB0B179461E536D638D86F0A8051C2360493813D5E46
+// LINT_TAG E1419A4F51123A88B55248A109B967026BCA4088E77C253B78164EF5A72EC71C
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../chType.controller';
@@ -12,7 +12,7 @@ import {
 
 class ChTypeListController extends ChTypeController {
     constructor(chTypeListService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $location, $timeout, chTypeService, messageDialogBoxService) {
-        super("chTypeList", chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("chTypeList", chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -40,15 +40,15 @@ class ChTypeListController extends ChTypeController {
         this.chTypeListCurrentGridConfig = this.getChTypeListCurrentGridConfig(this);
         if (!this.domain.chTypeGridOriginalData || this.domain.chTypeGridOriginalData.length < 1) {
             let params = {
-                allowQueryLbu: 'T',
-                businessUnit: this.userData.businessUnit
-            }
+                "allowQueryLbu": 'T',
+                "businessUnit":  this.userData.businessUnit
+            };
             this.chTypeListService.getChTypeCurrentList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.chTypeList) {
+                    if (data.chTypeList) {
                         let dateModifiedData = data.chTypeList.map(row => {
                             this.domain.convertDataForUi(row);
                             return row;
@@ -72,14 +72,14 @@ class ChTypeListController extends ChTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -97,7 +97,7 @@ class ChTypeListController extends ChTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.chTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.chTypeRowData) {
-                        this.domain.currentSelectedRecord = self.chTypeRowData
+                        this.domain.currentSelectedRecord = self.chTypeRowData;
                         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                         this.setAccess();
                     }
@@ -117,7 +117,7 @@ class ChTypeListController extends ChTypeController {
                             self.domain.chTypeGridResults = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                                if(newCurrentRecordIndex === -1) {
+                                if (newCurrentRecordIndex === -1) {
                                     self.domain.currentRecordIndex = 0;
                                     self.setRecord(self.domain.chTypeGridResults[self.domain.currentRecordIndex]);
                                     self.changeSelectedRow();
@@ -125,7 +125,7 @@ class ChTypeListController extends ChTypeController {
                             } else {
                                 self.domain.firstLoad = false;
                             }
-                        });  
+                        });
                 }
             }
         };
@@ -158,7 +158,7 @@ class ChTypeListController extends ChTypeController {
     chTypeFilter() {
         let previousLength = this.domain.chTypeGridData.length;
         this.domain.chTypeGridData = this.domain.chTypeGridOriginalData.filter(item => item.chType.startsWith(this.domain.chTypeFilterValue));
-        if(previousLength != this.domain.chTypeGridData.length) {
+        if (previousLength != this.domain.chTypeGridData.length) {
             let dataGrid = getGridInstance(this.chTypeListGridContainer);
             dataGrid.clearSelection();
             this.domain.currentSelectedRecord = {};

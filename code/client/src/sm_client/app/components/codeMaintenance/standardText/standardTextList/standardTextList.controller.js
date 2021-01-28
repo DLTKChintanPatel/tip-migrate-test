@@ -1,4 +1,4 @@
-// LINT_TAG 62A0A264FC6D3175D6BA1EAB2AE033A95C4B293BB573633AFF2A8A2440E540C1
+// LINT_TAG C17489C680142C191B36A570FC3110B55A5247B4EE91D9FA83C74F223A5BD0BC
 'use strict';
 import $log from 'hlog';
 import StandardTextController from '../standardText.controller';
@@ -12,7 +12,7 @@ import {
 
 class StandardTextListController extends StandardTextController {
     constructor(standardTextListService, dataService, $state, standardTextDomain, $stateParams, $q, $scope, $location, $timeout, standardTextService, messageDialogBoxService) {
-        super("standardTextList", standardTextService, dataService, $state, standardTextDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("standardTextList", standardTextService, dataService, $state, standardTextDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.standardTextListService = standardTextListService;
@@ -44,14 +44,14 @@ class StandardTextListController extends StandardTextController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -70,7 +70,7 @@ class StandardTextListController extends StandardTextController {
                     e.component.selectRowsByIndexes(0);
                     self.standardTextRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.standardTextRowData) {
-                        this.domain.currentSelectedRecord = self.standardTextRowData
+                        this.domain.currentSelectedRecord = self.standardTextRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

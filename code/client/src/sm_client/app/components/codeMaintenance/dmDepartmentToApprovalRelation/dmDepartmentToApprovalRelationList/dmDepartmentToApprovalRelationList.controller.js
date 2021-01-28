@@ -1,4 +1,4 @@
-// LINT_TAG E7D7E7ADD07805F93089C69CB3F2D7B98D75F8EBCC6C95303FA98761F277CD74
+// LINT_TAG 2D463CCF3B401FD00F71D1431401F576F722E4E917C2DE15B1E80151408897BE
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
@@ -39,8 +39,8 @@ class dmDepartmentToApprovalRelationListController extends dmDepartmentToApprova
             this.gridListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.gridListData.slice(),
-            paginate: false
+            "store":    this.gridListData.slice(),
+            "paginate": false
         });
         this.gridConfig = this.getListGridConfig(this);
     }
@@ -56,14 +56,14 @@ class dmDepartmentToApprovalRelationListController extends dmDepartmentToApprova
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

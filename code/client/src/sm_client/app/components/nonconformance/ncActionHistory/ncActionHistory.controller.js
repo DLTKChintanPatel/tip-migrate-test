@@ -1,4 +1,4 @@
-// LINT_TAG 3872C6498FDC82BEE27DFE8FB8EE6384396BB995342B47F860017713F52FC665
+// LINT_TAG 477D245F725FA5BB64489A96C985006341CCC51F80B764D06963BF024FFEFB2D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -68,11 +68,9 @@ class NcActionHistoryController extends NonconformanceController {
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();

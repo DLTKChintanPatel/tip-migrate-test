@@ -1,4 +1,4 @@
-// LINT_TAG F7004F3D834DCD360CF3E8CAC321E88E294581F8013E12E345B8BFA1DE1E3579
+// LINT_TAG 531201626A6FC8F66C4E5CA63CEDADB8E64AD107E53424081F02D7EC36ED754C
 'use strict';
 import $log from 'hlog';
 import SampleMethodController from '../sampleMethod.controller';
@@ -14,7 +14,7 @@ import {
 
 class SampleMethodListController extends SampleMethodController {
     constructor(sampleMethodListService, dataService, $state, sampleMethodDomain, $stateParams, $q, $scope, $location, $timeout, sampleMethodService) {
-        super("sampleMethodList", sampleMethodService, dataService, $state, sampleMethodDomain, $stateParams, $q, $scope, $timeout)
+        super("sampleMethodList", sampleMethodService, dataService, $state, sampleMethodDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -37,7 +37,7 @@ class SampleMethodListController extends SampleMethodController {
             self.sampleMethodListData = self.domain.originalGridData;
             $timeout(()=>{
                 self.loadGridData();
-            },0);
+            }, 0);
         });
         this.loadGridData();
         if (this.domain.loadData) {
@@ -48,7 +48,7 @@ class SampleMethodListController extends SampleMethodController {
 
     loadData() {
         let params = {
-            businessUnit: this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.sampleMethodListService.getSampleMethod(params).then(data => {
             if (data.message) {
@@ -59,13 +59,13 @@ class SampleMethodListController extends SampleMethodController {
                     row.samplForRiTrace = row.samplForRiTrace == 'T' ? true : false;
                     row.samplForIpTrace = row.samplForIpTrace == 'T' ? true : false;
                     return row;
-                })
+                });
                 this.domain.originalGridData = modifiedData;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
                 this.loadGridData();
             }
-        })
+        });
     }
 
     loadGridData() {
@@ -75,8 +75,8 @@ class SampleMethodListController extends SampleMethodController {
             this.sampleMethodListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.sampleMethodListData.slice(),
-            paginate: false
+            "store":    this.sampleMethodListData.slice(),
+            "paginate": false
         });
         this.sampleMethodGridConfig = this.getListGridConfig(this);
     }
@@ -92,14 +92,14 @@ class SampleMethodListController extends SampleMethodController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -118,7 +118,7 @@ class SampleMethodListController extends SampleMethodController {
                     e.component.selectRowsByIndexes(0);
                     self.sampleMethodRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.sampleMethodRowData) {
-                        this.domain.currentSelectedRecord = self.sampleMethodRowData
+                        this.domain.currentSelectedRecord = self.sampleMethodRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
