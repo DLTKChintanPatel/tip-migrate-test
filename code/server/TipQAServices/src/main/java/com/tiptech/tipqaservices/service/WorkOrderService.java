@@ -1,4 +1,4 @@
-// LINT_TAG 2A430E0CCCF5DDFEB427170A4D6F94E335D4DB970D5AD718BB65D949378A6BE
+// LINT_TAG 341522F846BF366D12849563945BC9485F3624BE8D0C859495CBE004F53AC53A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,6 +100,7 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
@@ -351,14 +352,14 @@ public class WorkOrderService {
                                 && nc.getReworkOperationCode().equals(item.getOperationCode())
                                 && nc.getReworkStepOrder() == item.getStepOrder()
                                 && nc.getReworkStepOrderSub() == item.getStepOrderSub()) {
-                            reworkCloseCnt++;
+                            reworkCloseCnt = isStepTheLastInNcWorkFlow(nc, item) ? reworkCloseCnt + 1 : reworkCloseCnt;
                             continue nextNc;
                         }
                         if(StringUtils.isNotEmpty(nc.getHoldOperationCode())
                                 && nc.getHoldOperationCode().equals(item.getOperationCode())
                                 && nc.getHoldStepOrder() == item.getStepOrder()
                                 && nc.getHoldStepOrderSub() == item.getStepOrderSub()) {
-                            holdCloseCnt++;
+                            holdCloseCnt = isStepTheLastInNcWorkFlow(nc, item) ? holdCloseCnt + 1 : holdCloseCnt;
                             continue nextNc;
                         }
                     }
@@ -396,7 +397,7 @@ public class WorkOrderService {
                         && nc.getOperationCode().equals(item.getOperationCode())
                         && nc.getStepOrder() == item.getStepOrder()
                         && nc.getStepOrderSub() == item.getStepOrderSub()) {
-                    closeCnt++;
+                    closeCnt = isStepTheLastInNcWorkFlow(nc, item) ? closeCnt + 1 : closeCnt;
                     continue nextNc;
                 }
 
@@ -1949,4 +1950,15 @@ public class WorkOrderService {
         return gRoutingList.isEmpty() ?  null : gRoutingList.get(0);
     }
 
+    private boolean isStepTheLastInNcWorkFlow(Nonconform ncRecord, WorkOrderOperationsResponseDTO item) {
+        boolean response = false;
+        Long maxStep = TipUtils.nullSafeMax(ncRecord.getStepOrder(),
+                TipUtils.nullSafeMax(ncRecord.getHoldStepOrder(), ncRecord.getReworkStepOrder()));
+        Long maxStepOrderSub = TipUtils.nullSafeMax(ncRecord.getStepOrderSub(),
+                TipUtils.nullSafeMax(ncRecord.getHoldStepOrderSub(), ncRecord.getReworkStepOrderSub()));
+        if (maxStep != null && maxStepOrderSub != null && maxStep.equals(item.getStepOrder()) && maxStepOrderSub.equals(item.getStepOrderSub())){
+            response = true;
+        }
+        return response;
+    }
 }

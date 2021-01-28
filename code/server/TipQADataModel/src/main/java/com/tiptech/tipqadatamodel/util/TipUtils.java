@@ -1,4 +1,4 @@
-// LINT_TAG 7F7D82310AC0AF66AF50C9FEB0FEBE90BCAECE2E3C39810D2330761FBDEDA73B
+// LINT_TAG 2264BAFAB01B47E8C33BF31ACA7772CBE64179C592893A4440166B919D54B3EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -140,5 +140,13 @@ public final class TipUtils {
         }
         return result;
     }
-    
+
+    public static <T extends Comparable<T> > T nullSafeMax(T n1, T n2) {
+        T maxValue = n1;
+        if (n1 == null ||
+                (n2 != null && n2.compareTo(n1) > 0)) {
+            maxValue = n2;
+        }
+        return maxValue;
+    }
 }
