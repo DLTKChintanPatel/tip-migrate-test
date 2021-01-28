@@ -1,4 +1,4 @@
-// LINT_TAG F6F3D16223EC29FEFC2E4009EAEE7360B859CA9B4643FA10BE8A420D3E35B16F
+// LINT_TAG DC43D181D08EE9C4195EB77AA17E4BF19DD57C8F0B8D62E5911FF52AEC6373F8
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -11,6 +11,7 @@ class GTMasterTestStationController extends GTMasterController {
         super(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
+        this.timeout = $timeout;
         this.$state = $state;
         this.$compile = $compile;
         this.fromState = $stateParams.fromState;
@@ -21,6 +22,7 @@ class GTMasterTestStationController extends GTMasterController {
         this.gridDataCopyBeforeInserting = [];
         this.relationDataEdited = false;
         this.gridCanEdit = !this.domain.viewOnly;
+        this.findFormLoaded = {};
 
         this.gridTestStationListContainer = this.enums.GT_MASTER_TEST_LIST_GRID_CONTAINER;
         this.gridTestStationListGenericName = this.enums.GT_MASTER_TEST_LIST_GENERIC_NAME;
@@ -704,8 +706,11 @@ class GTMasterTestStationController extends GTMasterController {
             let key = datagrid.getKeyByRowIndex(index);
             if (key) {
                 datagrid.byKey(key).then(data => {
-                    angular.element('#assetNumberQuery').modal('show');
-                    openAssetNumberFindForm(this, false);
+                    this.findFormLoaded.assetNumberFindForm = true;
+                    this.timeout(() => {
+                        angular.element('#assetNumberQuery').modal('show');
+                        openAssetNumberFindForm(this, false);
+                    }, 0);
                 });
             }
         }
@@ -719,9 +724,12 @@ class GTMasterTestStationController extends GTMasterController {
             this.warningMessage = this.getVariMessage('PLEASE_MARK_THIS_TOOL_TO_BE_USED_AS_TEST_STATION_BEFORE_CONTINUING');
             angular.element("#gtMastertestStationWarningModal").modal("show");
         } else {
-            angular.element('#assetNumberQuery').modal('show');
             this.multiSelectProgramFindForm = true;
-            openAssetNumberFindForm(this, true);
+            this.findFormLoaded.assetNumberFindForm = true;
+            this.timeout(() => {
+                angular.element('#assetNumberQuery').modal('show');
+                openAssetNumberFindForm(this, true);
+            }, 0);
         }
     }
 

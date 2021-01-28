@@ -1,4 +1,4 @@
-// LINT_TAG 5064FD09485D0123339219718F740A8B80B7D2EE5152A99187BE482B2F6E2BBC
+// LINT_TAG D77E69055CD303CC0F528CB947FBEF6E2CFABE68C81B5897893934BCDDE771B
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -14,11 +14,13 @@ class GTMasterGridViewController extends GTMasterController {
         super(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
+        this.timeout = $timeout;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.gtMasterGridViewService = gtMasterGridViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = gtmasterdomain;
+        this.findFormLoaded = {};
         this.getGtType();
         this.gridListContainer = this.enums.GT_MASTER_LIST_GRID_CONTAINER;
         this.gridListGenericName = this.enums.GT_MASTER_LIST_GENERIC_NAME;
@@ -904,8 +906,11 @@ class GTMasterGridViewController extends GTMasterController {
     }
 
     openContractFind () {
-        openContractFindForm( this);
-        angular.element( '#contractQuery' ).modal( 'show' );
+        this.findFormLoaded.contractFindForm = true;
+        this.timeout(() => {
+            openContractFindForm( this);
+            angular.element( '#contractQuery' ).modal( 'show' );
+        }, 0);
     }
 
     contractFindFormGridClickOK ( rowData ) {
@@ -914,8 +919,11 @@ class GTMasterGridViewController extends GTMasterController {
     }
 
     openCustomerFindForm () {
-        angular.element( '#customerQuery' ).modal( 'show' );
-        openCustomerFindForm( this );
+        this.findFormLoaded.customerFindForm = true;
+        this.timeout(() => {
+            angular.element( '#customerQuery' ).modal( 'show' );
+            openCustomerFindForm( this );
+        }, 0);
     }
 
     customerFindFormGridClickOK ( selectedRow ) {
@@ -924,7 +932,10 @@ class GTMasterGridViewController extends GTMasterController {
     }
 
     openPartNumberFindForm() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -933,8 +944,11 @@ class GTMasterGridViewController extends GTMasterController {
     }
 
     openAssetFamilyFindForm () {
-        angular.element( '#assetFamilyQuery' ).modal( 'show' );
-        openAssetFamilyFindForm(this);
+        this.findFormLoaded.assetFamilyFindForm = true;
+        this.timeout(() => {
+            angular.element( '#assetFamilyQuery' ).modal( 'show' );
+            openAssetFamilyFindForm(this);
+        }, 0);
     }
 
     assetFamilyFindFormGridClickOK(selectedRow) {

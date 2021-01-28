@@ -1,4 +1,4 @@
-// LINT_TAG B0F14AA675406E34600FAE9151578EA93E6504050BA9DAD5D8A2259C9F5CE443
+// LINT_TAG A2BF8E8A05BB425FDD7E1A911042492C7686B73A47C98C02E77958ED3486AFB3
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -21,6 +21,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = gtmasterdomain;
         this.oldRecord = {};
+        this.findFormLoaded = {};
         this.preventiveMaintenanceDataEdited = false;
         this.preventiveMaintenanceGridContainer = this.enums.GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER;
         this.preventiveMaintenanceGridGenericName = this.enums.GT_PREVENTIVE_MAINTENANCE_GENERIC_NAME;
@@ -875,8 +876,11 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
 
     openSupplierFindForm () {
         if (this.gridCanEdit) {
-            angular.element( '#supplierQuery' ).modal( 'show' );
-            openSupplierFindForm( this );
+            this.findFormLoaded.supplierFindForm = true;
+            this.timeout(() => {
+                angular.element( '#supplierQuery' ).modal( 'show' );
+                openSupplierFindForm( this );
+            }, 0);
         }
     }
 
@@ -891,13 +895,19 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
     }
 
     showMaintenanceDetails(controller) {
-        openMaintenanceDetails(controller, controller.currentSelectedRecord, true);
+        this.findFormLoaded.maintenanceDetails = true;
+        this.timeout(() => {
+            openMaintenanceDetails(controller, controller.currentSelectedRecord, true);
+        }, 0);
     }
 
     openProcedureCodeFindForm() {
         if (this.gridCanEdit) {
-            angular.element('#ProcedureCodeQuery').modal('show');
-            openProcedureCodeFindForm(this);
+            this.findFormLoaded.procedureCodeFindForm = true;
+            this.timeout(() => {
+                angular.element('#ProcedureCodeQuery').modal('show');
+                openProcedureCodeFindForm(this);
+            }, 0);
         }
     }
 
