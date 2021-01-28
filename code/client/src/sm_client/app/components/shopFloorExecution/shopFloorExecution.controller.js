@@ -1,4 +1,4 @@
-// LINT_TAG FFE3923E93B7F1ED52659F217C34883B5B498A3B96DE5B06B6AA3C39C76AECE3
+// LINT_TAG 582D1DC7328D3493DF61B7BD1236011A953809A28D2AEE77E3A7E886834C6668
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8020,11 +8020,13 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (self.traceabilityEdited == false && !e.component.hasEditData()) {
-                let index = self.tcLowerLevelList.indexOf(e.data);
-                e.component.selectRowsByIndexes(index, false);
-            } else {
-                e.cancel = true;
+            if (e.column && !self.isNullOrEmptyString(e.column.dataField)) {
+                if (self.traceabilityEdited == false && !e.component.hasEditData()) {
+                    let index = e.component.getVisibleRows().map(x => x.data).indexOf(e.data);
+                    e.component.selectRowsByIndexes(index, false);
+                } else {
+                    e.cancel = true;
+                }
             }
         };
 
