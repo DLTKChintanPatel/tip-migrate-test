@@ -1,4 +1,4 @@
-// LINT_TAG 46305D3064B075A1D3B1E67159B292AF4BF06CABAA736D40F202C15892E4A8E3
+// LINT_TAG 9C839B49A5812CCFA37B93EA062A7417CCDEF1D586F2DDBDFD2B93B4DBD600F9
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -13,6 +13,7 @@ class ItemMasterIntegration extends ItemMasterController {
         super( 'itemMasterIntegration', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.itemmasterdomain = itemmasterdomain;
         this.itemMasterIntegrationService = itemMasterIntegrationService;
@@ -20,6 +21,7 @@ class ItemMasterIntegration extends ItemMasterController {
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
         this.$state = $state;
+        this.findFormLoaded = {};
 
         var self = this;
 
@@ -133,8 +135,11 @@ class ItemMasterIntegration extends ItemMasterController {
     }
 
     openCountryCodeFind() {
-        angular.element('#countryCodeQuery').modal('show');
-        openCountryCodeFindForm( this );
+        this.findFormLoaded.countryCodeFindForm = true;
+        this.timeout(() => {
+            angular.element('#countryCodeQuery').modal('show');
+            openCountryCodeFindForm( this );
+        }, 0);
     }
 
     countryCodeFindFormGridClickOK ( selectedRow ) {
@@ -146,8 +151,11 @@ class ItemMasterIntegration extends ItemMasterController {
     }
 
     openDesignAuthFindForm() {
-        angular.element('#designAuthorityQuery').modal('show');
-        openDesignAuthorityFindForm( this );
+        this.findFormLoaded.designAuthorityFindForm = true;
+        this.timeout(() => {
+            angular.element('#designAuthorityQuery').modal('show');
+            openDesignAuthorityFindForm( this );
+        }, 0);
     }
 
     designAuthorityFindFormGridClickOK ( selectedRow ) {
