@@ -1,4 +1,4 @@
-// LINT_TAG 4809F34060CEA126970316F49AAA50ED14AE2D8B308528BEBB037179C56F1A92
+// LINT_TAG AE99A264ADA0487D91A076E473C55194EA93164D0E615AA3D5C638D9F623B541
 'use strict';
 import GridController from '../../../../grid/grid.controller';
 import {
@@ -27,15 +27,16 @@ class MassUpdateWorkOrderController {
 
     getSpecificInstructions() {
         let request = {
-            "operationCode": this.currentStep.operationCode,
-            "partNumber":    this.currentWorkOrder.partNumber,
-            "partRevision":  this.currentWorkOrder.partRevision,
-            "workOrder":     this.currentStep.workOrder,
-            "stepOrder":     this.currentStep.stepOrder,
-            "subStepOrder":  this.currentStep.stepOrderSub,
-            "routeCode":     this.currentWorkOrder.templateRouteCodeUsed,
-            "routeNumber":   this.currentWorkOrder.templateRouteNumberUsed,
-            "businessUnit":  this.userData.businessUnit
+            "operationCode":  this.currentStep.operationCode,
+            "partNumber":     this.currentWorkOrder.partNumber,
+            "partRevision":   this.currentWorkOrder.partRevision,
+            "workOrder":      this.currentStep.workOrder,
+            "stepOrder":      this.currentStep.stepOrder,
+            "subStepOrder":   this.currentStep.stepOrderSub,
+            "routeCode":      this.currentWorkOrder.templateRouteCodeUsed,
+            "routeNumber":    this.currentWorkOrder.templateRouteNumberUsed,
+            "opcodeRevision": this.currentStep.opcodeRevision ? this.currentStep.opcodeRevision : 0,
+            "businessUnit":   this.userData.businessUnit
         };
 
         this.dataService.getSFEInstructionData(request).then(result => result.data)

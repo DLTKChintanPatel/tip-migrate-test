@@ -1,4 +1,4 @@
-// LINT_TAG B75716D968F6256B34D310C095235ADA6F687B46A2DF84A2BB4A3F27168ADF2E
+// LINT_TAG 2B94DF3D68B42ECCC1DA461C0CF216B25594D190D5853480054413A50D144057
 'use strict';
 import Enums from "../../../common/enums";
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -22,15 +22,16 @@ class MassUpdateRouteController {
     getSpecificInstructions( request, initializing) {
         if (!request) {
             request = {
-                "operationCode": this.currentStep.operationCode,
-                "partNumber":    this.currentRouteCode.partNumber,
-                "partRevision":  this.currentRouteCode.partRevision,
-                "workOrder":     this.currentStep.workOrder,
-                "stepOrder":     this.currentStep.stepOrder,
-                "subStepOrder":  this.currentStep.stepOrderSub,
-                "routeCode":     this.currentRouteCode.routeCode,
-                "routeNumber":   this.currentRouteCode.routeNumber,
-                "businessUnit":  this.userData.businessUnit
+                "operationCode":  this.currentStep.operationCode,
+                "partNumber":     this.currentRouteCode.partNumber,
+                "partRevision":   this.currentRouteCode.partRevision,
+                "workOrder":      this.currentStep.workOrder,
+                "stepOrder":      this.currentStep.stepOrder,
+                "subStepOrder":   this.currentStep.stepOrderSub,
+                "opcodeRevision": this.currentStep.opcodeRevision ? this.currentStep.opcodeRevision : 0,
+                "routeCode":      this.currentRouteCode.routeCode,
+                "routeNumber":    this.currentRouteCode.routeNumber,
+                "businessUnit":   this.userData.businessUnit
             };
         }
 
