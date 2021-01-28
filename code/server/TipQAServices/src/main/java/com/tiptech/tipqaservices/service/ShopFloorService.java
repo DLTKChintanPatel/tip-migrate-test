@@ -1,4 +1,4 @@
-// LINT_TAG 4E026EB490CF5B28564BDA819CE7E481CF16E37F48221AAA8D035E4B4FDD3F70
+// LINT_TAG DC12AD5E0E896BFDF75F5783F14226963E1C9F0F04C326E69F33FF70D172C241
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1180,7 +1180,10 @@ public class ShopFloorService {
             }
         }
 
-        GOperation operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
+        GOperation operationCode = null;
+        if(req.getOpcodeRevision()!=null) {
+            operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
+        }
 
         if (!instructions.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())
                 && !includeSpecInstWithPlanZeroForCommonOperation(operationCode)) {
@@ -3929,7 +3932,11 @@ public class ShopFloorService {
            }
        }
 
-        GOperation operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), businessUnitList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
+        GOperation operationCode = null;
+
+        if(req.getOpcodeRevision() != null) {
+            operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), businessUnitList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
+        }
 
         if (!instructionList.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())
                 && !includeSpecInstWithPlanZeroForCommonOperation(operationCode)) {
