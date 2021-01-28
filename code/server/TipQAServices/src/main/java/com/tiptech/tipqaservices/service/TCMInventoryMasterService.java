@@ -653,6 +653,7 @@ public class TCMInventoryMasterService {
                              if (res == 0) {
                                  rTrans.setRevision(rTrans.getRevision() + 1);
                                  rTrans.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
+                                 rTrans.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
                                  riTransactDAO.saveRiTransact(session, rTrans);
                                  this.updateTcmInventoryRecDis(session, tcmInventory, rTrans);
                              } else if (res == 1) {
@@ -665,6 +666,7 @@ public class TCMInventoryMasterService {
                                  rTransNew.setDateTransact(dateUtils.getCurrentDBDate());
                                  rTransNew.setRevision(1);
                                  rTransNew.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
+                                 rTransNew.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
                                  rTransNew = riTransactDAO.saveRiTransact(session, rTransNew);
                                  BigDecimal newQty = rTrans.getQtySn().subtract(BigDecimal.ONE);
                                  rTrans.setQtySn(newQty);
@@ -737,8 +739,24 @@ public class TCMInventoryMasterService {
         businessUnitList.add(riTransact.getBusinessUnit());
         List<SrReceiver> srReceiverList = srReceiverDAO.getSrReceiverListOrderByLotQty(riTransact.getReceiverNum(), riTransact.getBusinessUnit());
         List<RiTransactDTO> riTransactList = receivingDAO.getRiTransactList(riTransact.getReceiverNum(), null, businessUnitList);
+
+        for(RiTransactDTO riTrans : riTransactList) {
+            if(!isNull(riTrans.getHostOrderNumber())) {
+                BigDecimal qty = riTrans.getQtySn();
+                for (SrReceiver srReceiver : srReceiverList) {
+                    if(riTrans.getHostOrderNumber().equals(srReceiver.getHostOrderNumber())) {
+                        srReceiver.setLotQty(srReceiver.getLotQty().subtract(qty));
+                        break;
+                    }
+                }
+            }
+        }
+
         for(RiTransactDTO riTrans : riTransactList) {
             BigDecimal qty = riTrans.getQtySn();
+            if(!isNull(riTrans.getHostOrderNumber())) {
+                continue;
+            }
             for(SrReceiver srReceiver : srReceiverList) {
                 if(srReceiver.getLotQty().compareTo(qty) >= 0) {
                     riTrans.setHostOrderNumber(srReceiver.getHostOrderNumber());

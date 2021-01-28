@@ -1541,6 +1541,8 @@ public class InterfaceService {
                 ignoredColumns = new ArrayList();
                 break;
         }
+        ignoredColumns.add("savedClassProperties");
+        ignoredColumns.add("logger");
         return ignoredColumns;
     }
     

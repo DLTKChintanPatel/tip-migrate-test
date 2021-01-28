@@ -1,4 +1,4 @@
-// LINT_TAG BAFA839633AB33D605C1E65E3FB1D165A0E1C792A4C340762024138D0091199C
+// LINT_TAG A714336C0F19CCEA4DAFA88EC9DA0C58C153A780AA3866B1094E609BD6459E0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,6 +83,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
@@ -98,8 +100,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Objects;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 
 import static java.util.Objects.isNull;
@@ -200,6 +200,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     @Autowired
     private MemoService memoService;
+
+    @Autowired
+    private SerialNumberRangeService serialNumberRangeService;
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
@@ -1140,27 +1143,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         if("F".equals(itemMaster.getSerialNumberUniqueness())) {
             itemMasterForGeneration = itemFamily;
         }
-
-        String startingSn = null;
-        if (!StringHelper.isNullorEmpty(itemMasterForGeneration.getLastSerialNumberUsed())) {
-            List<String> serials = getSerialWithPattern(itemMasterForGeneration.getPatternNumber(),
-                    itemMasterForGeneration.getLastSerialNumberUsed(),
-                    "",
-                    2);
-            if (serials.size() >= 2) {
-                startingSn = serials.get(1); // we will use the next serial number of the last serial number used, otherwise constraint violation might occur
-            } else {
-                startingSn = itemMasterForGeneration.getLastSerialNumberUsed();
-            }
-        } else {
-            startingSn = itemMasterForGeneration.getStartingSerialNumber();
-        }
-
-        String endingSn = StringHelper.isNullorEmpty(itemMaster.getEndingSerialNumber()) ? "" : itemMasterForGeneration.getEndingSerialNumber();
-
-        Integer quantity = orderQty - totalSn;
-
-        List<String> autoAssignSerials = getSerialWithPattern(itemMasterForGeneration.getPatternNumber(), startingSn, endingSn, quantity);
+        List<String> autoAssignSerials = autoGenerateSerialNumber(itemMasterForGeneration, orderQty, totalSn,
+                workOrder.getWorkOrder(), logId, agentInfo);
 
         List<IntSnTransTmp> newSnList = new ArrayList<>();
         String lastSn = itemMasterForGeneration.getLastSerialNumberUsed();
@@ -1197,165 +1181,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         itemMasterForGeneration.setLastSerialNumberUsed(lastSn);
         businessUnitDAO.saveOrUpdateObject(itemMasterForGeneration);
         return true;
-    }
-
-    // Code from serialNumberRangeService, since we cannot import service into dao
-    private List<String> getSerialWithPattern(String snPattern, String startingSn, String endingSn, Integer quantity) {
-        List<String> serials = new ArrayList<>();
-        String prefix;
-        String suffix;
-        String midstr;
-        int s;
-        int e = 0;
-        boolean intRange = false;
-
-        if (!StringHelper.isNullorEmpty(startingSn) && !serialPatternMatch(snPattern, startingSn)) {
-            return serials;
-        }
-
-        if (!StringHelper.isNullorEmpty(endingSn) && !serialPatternMatch(snPattern, endingSn)) {
-            return serials;
-        }
-
-        if (!StringHelper.isNullorEmpty(startingSn) && StringHelper.isNullorEmpty(endingSn) && quantity <= 0) {
-            // Only Stargin SN and pattern passed, return the SN
-            serials.add(startingSn);
-        } else if (StringHelper.isNullorEmpty(startingSn) && !StringHelper.isNullorEmpty(endingSn)) {
-            // Only Ending SN and pattern passed, ignore qty and return the SN
-            serials.add(endingSn);
-        } else {
-            s = snPattern.indexOf("?");
-            if (s > -1) {
-                e = (startingSn.length() - snPattern.length()) + (s + 1); // SN could be longer than pattern, need the offset
-                intRange = true;
-            } else {
-                Matcher matcher = Pattern.compile("[\\^#]").matcher(snPattern);
-                while (matcher.find()) {
-                    s = (s > -1) ? Integer.min(s, matcher.start()) : matcher.start();
-                    e = Integer.max(s, matcher.end());
-                }
-            }
-
-            prefix = startingSn.substring(0, s);
-            suffix = startingSn.substring(e, startingSn.length());
-            midstr = startingSn.substring(s, e);
-            serials = getSerialNumbers(midstr, endingSn, quantity, prefix, suffix, intRange);
-
-            String lastSn = serials.get(serials.size() - 1);
-            if (!StringHelper.isNullorEmpty(endingSn) && ((quantity > 0 && serials.size() != quantity) || !lastSn.equals(endingSn))) {
-                serials.clear();
-            }
-        }
-
-        return serials;
-    }
-
-    public boolean serialPatternMatch(String snPattern, String serialNumber) {
-        boolean serialPassed = true;
-        int pos = 0;
-        char[] pattern = snPattern.toUpperCase().toCharArray();
-        char[] serial = serialNumber.toUpperCase().toCharArray();
-
-        if (serialNumber.length() != snPattern.length() && !snPattern.contains("?")) { // DDD: might need refactoring. Do not have time to do that 9/21/18
-            serialPassed = false;
-        } else {
-            OUTER:
-            for (int i = 0; i <= pattern.length - 1; i++) {
-                if (serial.length < pos) {
-                    serialPassed = false;
-                    break;
-                }
-
-                switch (pattern[i]) {
-                    case '#': // numeric character expected
-                        if (!Character.isDigit(serial[pos])) {
-                            serialPassed = false;
-                            break OUTER;
-                        }
-                        break;
-                    case '^': // alpha character expected
-                        if (!Character.isLetter(serial[pos])) {
-                            serialPassed = false;
-                            break OUTER;
-                        }
-                        break;
-                    case '?': // numeric range 1-n expected
-                        if (!Character.isDigit(serial[pos])) {
-                            serialPassed = false;
-                            break OUTER;
-                        } else {
-                            for (int x = pos; x <= serial.length - 1; x++) {
-                                if ((serial.length <= pos + 1) || !Character.isDigit(serial[pos + 1])) {
-                                    break;
-                                }
-                                pos++;
-                            }
-                        }
-                        break;
-                    default: // liternal match expected
-                        if (pattern[i] != serial[pos]) {
-                            serialPassed = false;
-                            break OUTER;
-                        }
-                        break;
-                }
-                pos++;
-            }
-        }
-        return serialPassed;
-    }
-
-    private List<String> getSerialNumbers(String startingSn, String endingSn, Integer quantity, String prefix, String suffix, boolean useIntRange) {
-        List<String> response = new ArrayList<>();
-        String nextSn = startingSn;
-        int i;
-
-        if (quantity > 0) {
-            for (i = 0; i < quantity; i++) {
-                response.add(prefix + nextSn + suffix);
-                nextSn = increment(nextSn, useIntRange);
-            }
-        } else if (!"".equals(endingSn)) {
-            String thisSn = "";
-            for (i = 0; i < 1000; i++) {  // Sanity check so we don't go into an infinite loop if ending SN will never match due to a pattern issue
-                thisSn = prefix + nextSn + suffix;
-                response.add(thisSn);
-                nextSn = increment(nextSn, useIntRange);
-                if (thisSn.equals(endingSn)) {
-                    break;
-                }
-            }
-        }
-
-        return response;
-    }
-
-    private String increment(String number, boolean useIntRange) {
-        if (useIntRange) {
-            // should be safe to cast as int, we've already verified from pattern that it's a number
-            int s = Integer.parseInt(number);
-            return Integer.toString(s + 1);
-        } else {
-            char[] cars = number.toUpperCase().toCharArray();
-            OUTER:
-            for (int i = cars.length - 1; i >= 0; i--) {
-                switch (cars[i]) {
-                    case 'Z':
-                        cars[i] = 'A';
-                        break;
-                    case '9':
-                        cars[i] = '0';
-                        break;
-                    default:
-                        if (Character.isLetterOrDigit(cars[i])) {
-                            cars[i]++;
-                            break OUTER;
-                        }
-                        break;
-                }
-            }
-            return String.valueOf(cars);
-        }
     }
 
 
@@ -3452,5 +3277,29 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             agentLog.pushAgentLog(logs, true);
         }
         return response;
+    }
+
+    private List<String> autoGenerateSerialNumber(GItemMaster itemMasterForGeneration, int orderQty, int totalSn,
+                                                  String workOrder, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+        List<String> serialList = new ArrayList<>();
+        if(serialNumberRangeService.serialPatternMatch(itemMasterForGeneration.getPatternNumber(), itemMasterForGeneration.getStartingSerialNumber())){
+            SerialNumberRangeRequestDTO serialNumberRangeRequestDTO = new SerialNumberRangeRequestDTO();
+            serialNumberRangeRequestDTO.setStartingSerial(itemMasterForGeneration.getStartingSerialNumber());
+            serialNumberRangeRequestDTO.setEndingSerial(itemMasterForGeneration.getEndingSerialNumber());
+            serialNumberRangeRequestDTO.setBusinessUnit(itemMasterForGeneration.getBusinessUnit());
+            serialNumberRangeRequestDTO.setPartNumber(itemMasterForGeneration.getPartNumber());
+            serialNumberRangeRequestDTO.setSerialPattern(itemMasterForGeneration.getPatternNumber());
+            serialNumberRangeRequestDTO.setQuantity(orderQty - totalSn);
+
+            SerialNumberRangeResponseDTO responseDTO = serialNumberRangeService.getSerialNumberRange(serialNumberRangeRequestDTO);
+            if(!StringHelper.isNullorEmpty(responseDTO.getMessage())){
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        String.format("(Work Order: %s) Unable to auto assign work order serial numbers because %s",
+                                workOrder, responseDTO.getMessage()));
+            }else{
+                serialList = responseDTO.getSerialNumbers();
+            }
+        }
+        return serialList;
     }
 }
