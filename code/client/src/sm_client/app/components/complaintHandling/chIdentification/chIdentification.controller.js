@@ -1,4 +1,4 @@
-// LINT_TAG 53D969C2AC49C28E77B5BA856EAE10DE0612C447D3879D9DC9F62A54E35749F3
+// LINT_TAG B0657EF3985D4C30242A86B0132E19B5A3C0F15D2E24C47C9F5320F4D4F9B5D
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -2544,7 +2544,9 @@ class ChIdentificationController extends ComplaintHandlingController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClickForTrace', e);
-            this.setDataToGlobalVar(e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar(e);
+            }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);

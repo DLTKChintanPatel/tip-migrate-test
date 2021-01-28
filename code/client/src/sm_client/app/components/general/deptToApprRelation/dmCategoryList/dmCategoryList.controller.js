@@ -1,4 +1,4 @@
-// LINT_TAG D5CD7A2E616404FECA87F5EF9A748D4C42A45C82A0BCD90DDA246469B157FBD4
+// LINT_TAG 79D3D5716C674515DA5CD25627621F04A860D844CD79480C7E1B9793168135F8
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -81,42 +81,43 @@ class DMCategoryListController extends DMCategoryController {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
                 self.domain.originalGridData = self.mapSource.store()._array;
 
                 let self_ = this;
-                if (filter || sortOptions){
+                if (filter || sortOptions) {
                     self_.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self_.domain.originalGridData = items;
-                        if(!self_.domain.firstLoad){
-                            self_.domain.currentRecordIndex = 0;
-                            self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
-                            self_.changeSelectedRow();
-                        }
-                        else{
-                            self_.domain.firstLoad = false;
-                        }
-                    });
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self_.domain.originalGridData = items;
+                            if (!self_.domain.firstLoad) {
+                                self_.domain.currentRecordIndex = 0;
+                                self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
+                                self_.changeSelectedRow();
+                            } else {
+                                self_.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
-        }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.dmcategory.dmcategoryformview.ncloginidrelation");
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.dmcategory.dmcategoryformview.ncloginidrelation");
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.dmCategoryListGridContainer, self.dmCategoryListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.dmCategoryListGridContainer, self.dmCategoryListGenericName, self.gridConfigList, self.vari[0]);
-        }
+        };
         return gridConfig;
     }
 

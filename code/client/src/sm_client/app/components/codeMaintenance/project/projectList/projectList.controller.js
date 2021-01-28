@@ -1,7 +1,7 @@
-// LINT_TAG AB0529B5CDCBE00EE5C550054AE4D65CDDCBFD2357F4179310A5C9B2910B8D9
+// LINT_TAG 3519887992D215D3B25D5212602902748EBE43261AD4302F86C508C25FB2A664
 'use strict';
 import $log from 'hlog';
-import ProjectController from '../project.controller'
+import ProjectController from '../project.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -122,12 +122,14 @@ class ProjectListController extends ProjectController {
             getToolBarConfig(e, self, self.projectGridContainer, self.projectGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.project.projectformview');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.project.projectformview');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

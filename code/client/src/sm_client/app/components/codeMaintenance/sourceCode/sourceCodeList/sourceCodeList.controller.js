@@ -1,7 +1,7 @@
-// LINT_TAG F537DB6E9479038CF0AB7197572262C8CF6F35E46394B5D0D292A492446ECB28
+// LINT_TAG A1FB75D41FD60D98348A9948396B1F93C15A9E58B9A8D3519BEA4134FCBF4925
 'use strict';
 import $log from 'hlog';
-import SourceCodeController from '../sourceCode.controller'
+import SourceCodeController from '../sourceCode.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -104,13 +104,15 @@ class SourceCodeListController extends SourceCodeController {
             getToolBarConfig(e, self, self.sourceCodeGridContainer, self.sourceCodeGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.sourcecode.sourcecodeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.sourcecode.sourcecodeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

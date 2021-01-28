@@ -1,4 +1,4 @@
-// LINT_TAG D9114A0920CD8051198AB93C6B35CC78BB94B6A99A87EC94844F9CE9CF2EA55B
+// LINT_TAG EF1805FCCD50DB718D39144E400D436A7803E58B731B5F86EC671B3E89E7F53B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -161,11 +161,13 @@ class DataSegmentFindFormController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.dataSegmentRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.$timeout(() => {
-                    this.dataSegmentGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.dataSegmentRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.$timeout(() => {
+                        this.dataSegmentGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

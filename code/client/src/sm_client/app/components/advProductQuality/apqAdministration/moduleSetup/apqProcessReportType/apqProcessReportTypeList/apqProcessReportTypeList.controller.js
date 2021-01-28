@@ -1,4 +1,4 @@
-// LINT_TAG EBA2E64B89B178CB8F17CE22DC5009E0732C2C91E841D6684E0D08A3CD30ACD8
+// LINT_TAG C591B3B41F11F2B6DF3D6F4F864666B3BC0A4838144779E4ECD1D415BAA2A756
 'use strict';
 import $log from 'hlog';
 import { last } from 'lodash';
@@ -134,13 +134,15 @@ class ApqProcessReportTypeListController extends ApqProcessReportTypeController 
             getToolBarConfig(e, self, self.apqProcessReportTypeListGridContainer, self.apqProcessReportTypeListGridGenericName, self.apqProcessReportTypeListGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.apqprocessreporttype.apqprocessreporttypegeneral');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.apqProcessReportTypeGridResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.apqprocessreporttype.apqprocessreporttypegeneral');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.apqProcessReportTypeGridResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

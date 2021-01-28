@@ -1,4 +1,4 @@
-// LINT_TAG 2C18965D4BCE2AF2FC8F922BCCD23F75B4F734A0EF6E8DA96F623BBBA352BD4A
+// LINT_TAG AB1486B82A09AE5CC96BC2A47193274F0B7BCB714ABC7682165DAC996173BB00
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -113,7 +113,7 @@ class FaiListController extends FaiController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if ( e.key ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (gridDoubleClick(e)) {
                     this.$state.go( 'app.fai.faiinspect' );
                 } else {

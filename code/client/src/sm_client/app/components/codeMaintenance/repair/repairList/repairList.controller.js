@@ -1,4 +1,4 @@
-// LINT_TAG B5F70803F1F4828AB7404C1A830C6051A1802CDA7F5E9169FFA8C010B7CE33B3
+// LINT_TAG A330464A2618D27B5A96B8F4E57D65D89C3B9EE70061231D865515514451D6E3
 'use strict';
 import $log from 'hlog';
 import RepairController from '../repair.controller';
@@ -73,11 +73,13 @@ class RepairListController extends RepairController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

@@ -1,4 +1,4 @@
-// LINT_TAG 51867552D115FA03E59880CDE52A5E885422CB570D4D77C4C77709F3D957E8E4
+// LINT_TAG B401F08858F8D2CC11D2C02F92C44510A7777F4BFCE5280EF8E946F0CD5E8F9B
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -1541,7 +1541,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (e.rowIndex != null) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.rowIndex != null) {
                 e.component.selectRowsByIndexes(e.rowIndex);
             }
         };

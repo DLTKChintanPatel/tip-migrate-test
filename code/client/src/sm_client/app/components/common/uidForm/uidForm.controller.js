@@ -1,4 +1,4 @@
-// LINT_TAG 7615E8DA0DEF204622BF7E25060A441A9D79434275DB8D89439CBDA513E3914F
+// LINT_TAG 2143308CBAEDB638990424C70E2F47277A99BED343B1BFCAAF523A30A7BEEE3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -462,7 +462,9 @@ class UidFormController {
             self.updateStateForRow();
         };
         gridConfig.onRowClick = (e) => {
-            e.component.selectRows(e.key, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, false);
+            }
         };
         return gridConfig;
     }

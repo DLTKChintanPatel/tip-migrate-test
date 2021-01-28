@@ -1,7 +1,7 @@
-// LINT_TAG 811D487FF064BEDE7276730EB70BC71E1E2DEFFE586FD62E36206159B5DAFD43
+// LINT_TAG A756FBB35A33471F1F89B9DB68015BECE2351946581C695C82885DFE8E7E11DA
 'use strict';
 import $log from 'hlog';
-import CostWorkTypeController from '../costWorkType.controller'
+import CostWorkTypeController from '../costWorkType.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -104,13 +104,15 @@ class CostWorkTypeListController extends CostWorkTypeController {
             getToolBarConfig(e, self, self.costWorkTypeGridContainer, self.costWorkTypeGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.costworktype.costworktypeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.costworktype.costworktypeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

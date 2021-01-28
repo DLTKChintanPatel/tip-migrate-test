@@ -1,13 +1,13 @@
-// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
+// LINT_TAG C10E4DFF2E3DF374457A859AC96CDCDF37F88A236548D20A740624FEA5F216F
 'use strict';
 import $log from 'hlog';
-import IntervalTypeController from '../intervalType.controller'
+import IntervalTypeController from '../intervalType.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class IntervalTypeListController extends IntervalTypeController {
     constructor(intervalTypeListService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, $location, $timeout, intervaltypeservice) {
-        super(intervalTypeListService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope)
+        super(intervalTypeListService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -73,11 +73,13 @@ class IntervalTypeListController extends IntervalTypeController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

@@ -1,4 +1,4 @@
-// LINT_TAG 8939DC80EEA5FB0E6CA57A371339CF3BD4E5BA7B0F50F1C8DA2D222D0780F8D6
+// LINT_TAG A4FE11A1E4CC152A4D55859D0D89C58DB8ADE437139B2CB9124DADB158184A4A
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -193,17 +193,19 @@ class ItemMasterListController extends ItemMasterController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    self.loadClickedRowData(e, true);
+                } else {
+                    this.clickTimer = setTimeout(function () {
+                        self.loadClickedRowData(e, false);
+                    }, 350);
+                }
                 this.lastRowCLickedId = e.rowIndex;
-                self.loadClickedRowData(e, true);
-            } else {
-                this.clickTimer = setTimeout(function () {
-                    self.loadClickedRowData(e, false);
-                }, 350);
             }
-            this.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );

@@ -1,4 +1,4 @@
-// LINT_TAG 332D4DB886188814253FA36C098FCDE10547FABD14EF1B078D47DBD9B451CAFE
+// LINT_TAG 77C099D7D82B7D9A8760DDAEC93233AE707B39691CA9243A2D13CDCD5B97639F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -217,7 +217,9 @@ class GaApprovalsController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.selectedRowData = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedRowData = e.data;
+            }
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

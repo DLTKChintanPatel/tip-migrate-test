@@ -1,4 +1,4 @@
-// LINT_TAG B77672B04D099AD5DF54E1F3A5C9A076D7FDE2DD35F4D2E5049DDFFC2FB684DB
+// LINT_TAG 2A0B37BF19B303EBE0B518F6C7750C2955EA0F9F3D11BEAB9DC33E502007B23E
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -114,12 +114,14 @@ class IpSkipLotListController extends IpSkipLotController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.gridVisibleItems.indexOf(e.data);
-                this.updateGridRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.gridVisibleItems.indexOf(e.data);
+                    this.updateGridRow();
+                }
             }
         };
 

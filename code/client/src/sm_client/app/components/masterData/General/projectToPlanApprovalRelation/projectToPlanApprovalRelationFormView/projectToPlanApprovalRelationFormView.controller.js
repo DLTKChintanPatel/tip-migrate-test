@@ -1,4 +1,4 @@
-// LINT_TAG 50C2F0CCB6431DB26419BD33D685C04AD76AF58CA2FA03AF7B90C6C4F7074435
+// LINT_TAG 851B1AF7B432797970FE776415448FB2DAC834F799D3538FAF26671A2473213E
 'use strict';
 
 import $log from 'hlog';
@@ -120,7 +120,9 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(self.selectedRelation, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(self.selectedRelation, false);
+            }
         };
 
         gridConfig.onEditingStart = (e) => {

@@ -1,4 +1,4 @@
-// LINT_TAG 2F71F83DEE40A805A81155E58A9A89E4A0ADCD9D4761C879C87F0C3F81FD9175
+// LINT_TAG DF7B8CCA5BB83EB33DA9DA8330AF9419B726309E7141FB446D7023B62873940C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -85,10 +85,12 @@ class AssetCategoryFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.assetCategoryGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.assetCategoryGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

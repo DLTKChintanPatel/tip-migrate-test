@@ -1,4 +1,4 @@
-// LINT_TAG F21BF8C897D6546B37BF3E941D0B51370E6F34A2778A5998E6858C0CB62AA10E
+// LINT_TAG 83BF2308B747407DBD094CCD2170F816724761B5AE626593F6CF2C20D0B8A4F1
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1150,7 +1150,9 @@ class IpInspectInspectController extends IpInspectController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.getFaiTextArea( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.getFaiTextArea( e );
+            }
         };
         return gridConfig;
     }

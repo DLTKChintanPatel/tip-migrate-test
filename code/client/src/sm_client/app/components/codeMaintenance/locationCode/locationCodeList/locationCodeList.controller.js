@@ -1,4 +1,4 @@
-// LINT_TAG 85842140FB9C7F0B802D06CDF1B9996F9F30D2F1515D5A358FA7D6A20A417361
+// LINT_TAG 7D470FAB10D3BD23D283BD0D04D7A1E09C54EB8014DE5D9E8367E4A96A8386F
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -73,11 +73,13 @@ class LocationCodeListController extends LocationCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

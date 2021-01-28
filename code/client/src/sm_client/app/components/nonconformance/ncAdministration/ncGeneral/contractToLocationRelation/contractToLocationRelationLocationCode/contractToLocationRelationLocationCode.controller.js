@@ -1,4 +1,4 @@
-// LINT_TAG BDD5469A301DB738E255F7D0A3AC9FE1D08053BAC7E12A190F083C0B4B712182
+// LINT_TAG EB127B513FD1F4461A3F7348F73DE40A9154D32D82F6DE7682B59B728404E08D
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -202,12 +202,14 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (self.relationDataEdited == false) {
-                self.selectedRelation = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (self.relationDataEdited == false) {
+                    self.selectedRelation = e.data;
+                }
+                let dataGrid = getGridInstance(self.gridListContainer);
+                dataGrid.selectRows(self.selectedRelation, false);
+                self.disableDeleteButton = false;
             }
-            let dataGrid = getGridInstance(self.gridListContainer);
-            dataGrid.selectRows(self.selectedRelation, false);
-            self.disableDeleteButton = false;
         };
 
         gridConfig.onCellClick = (e) => {

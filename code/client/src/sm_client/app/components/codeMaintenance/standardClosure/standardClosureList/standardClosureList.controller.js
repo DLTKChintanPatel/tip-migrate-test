@@ -1,13 +1,13 @@
-// LINT_TAG A3B32B92F7F6975D530B08861FAD9B3F6B0DE68B0610D22C8B8A66464E20EBA3
+// LINT_TAG C07221800BC2824109BB3E9668A77ABEBF658544B952B05A9D6A00B257C697EB
 'use strict';
 import $log from 'hlog';
-import StandardClosureController from '../standardClosure.controller'
+import StandardClosureController from '../standardClosure.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
 
 class StandardClosureListController extends StandardClosureController {
     constructor(standardClosureListService, dataService, $state, standardclosuredomain, $stateParams, $q, $scope, $location, $timeout, standardclosureservice) {
-        super(standardClosureListService, dataService, $state, standardclosuredomain, $stateParams, $q, $scope)
+        super(standardClosureListService, dataService, $state, standardclosuredomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -65,49 +65,50 @@ class StandardClosureListController extends StandardClosureController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-                alignment: 'center',
-                dataField: 'shortDesc',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'shortDesc',
+                "caption":   lang.DESCRIPTION
             },
-            {            
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.REVISED_BY
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.REVISED_BY
             },
-            {            
-                alignment: 'center',
-                dataField: 'ndate',
-                dataType: 'date',
-                caption: lang.DATE_REVISED
+            {
+                "alignment": 'center',
+                "dataField": 'ndate',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default StandardClosureListController;

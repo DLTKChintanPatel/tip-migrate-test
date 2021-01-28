@@ -1,4 +1,4 @@
-// LINT_TAG D3C70D57098B2A03AB4952BF7EF17CB7E7AC1AAE5B2ECD44D01D410204D33080
+// LINT_TAG F8F01636C6A466B99AE8ACC4A049608BFA36A6A0635096F10971D729B8447570
 'use strict';
 import $log from 'hlog';
 import ncVoidController from '../ncVoid.controller';
@@ -66,11 +66,13 @@ class ncVoidListController extends ncVoidController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab(e);
-            } else {
-                self.domain.currentVoidIndex = self.domain.voidGridData.indexOf(e.data);
-                self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab(e);
+                } else {
+                    self.domain.currentVoidIndex = self.domain.voidGridData.indexOf(e.data);
+                    self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
+                }
             }
         };
 

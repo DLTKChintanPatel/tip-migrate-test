@@ -1,4 +1,4 @@
-// LINT_TAG 1636F2BD1284A02160B7D4F927091ADF4178279D05264AA53D9D3C378545DCC0
+// LINT_TAG A4C7F668DD31D414596A93E2B67816BD4211D82B9C7DFB4CE522E177476BF0DD
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller';
@@ -130,12 +130,14 @@ class DepartmentListController extends DepartmentController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.department.departmentformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.department.departmentformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

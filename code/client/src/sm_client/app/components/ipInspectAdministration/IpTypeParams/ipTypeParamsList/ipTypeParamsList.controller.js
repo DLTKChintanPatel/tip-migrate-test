@@ -1,4 +1,4 @@
-// LINT_TAG A3D7E6BCAE8F89EDDC7E6F76FCA66D3F1F5AB95263D6A7DDC79814F14025144C
+// LINT_TAG E717AD2BE74517CE90D194008801247BD436E283FC256AB7A8E108AA13C9C948
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -192,18 +192,20 @@ class IpTypeParamsListController extends IpTypeParamsController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (!self.domain.dataChanged) {
-                if (gridDoubleClick(e)) {
-                    self.navigateToActivationPage();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!self.domain.dataChanged) {
+                    if (gridDoubleClick(e)) {
+                        self.navigateToActivationPage();
+                    } else {
+                        self.domain.currentIpTypeParamsRecordIndex = self.domain.currentGridResults.indexOf( e.data );
+                        self.domain.selectedListRow = self.domain.currentGridResults[self.domain.currentIpTypeParamsRecordIndex];
+                        self.domain.originalRecord = angular.copy(self.domain.selectedListRow);
+                        self.changeSelectedRow();
+                    }
                 } else {
-                    self.domain.currentIpTypeParamsRecordIndex = self.domain.currentGridResults.indexOf( e.data );
-                    self.domain.selectedListRow = self.domain.currentGridResults[self.domain.currentIpTypeParamsRecordIndex];
-                    self.domain.originalRecord = angular.copy(self.domain.selectedListRow);
-                    self.changeSelectedRow();
+                    self.messageDialogBoxService.show("SAVE_DATA_WARNING", self.enums.MESSAGE_DIALOG_BOX.OK);
+                    e.preventDefault();
                 }
-            } else {
-                self.messageDialogBoxService.show("SAVE_DATA_WARNING", self.enums.MESSAGE_DIALOG_BOX.OK);
-                e.preventDefault();
             }
         };
         gridConfig.onRowRemoving = ( e ) => {

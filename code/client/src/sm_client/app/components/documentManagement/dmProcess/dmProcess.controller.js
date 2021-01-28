@@ -1,4 +1,4 @@
-// LINT_TAG EFEFE77BB79A785B83540E273A83BC15324CF3DB9EE76AED8901A5710455CED9
+// LINT_TAG 43310D4C397BD6AB284CA40FEAD467F724007AC6B46704F980E6D3D6F06A1B7D
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1098,7 +1098,9 @@ class dmProcessController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

@@ -1,4 +1,4 @@
-// LINT_TAG 9EE01B914E915B2FF006E7121954FDFC8C422FDFD1F6C9C661E7A3D04CE3FA90
+// LINT_TAG 3872C6498FDC82BEE27DFE8FB8EE6384396BB995342B47F860017713F52FC665
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -133,12 +133,14 @@ class NcActionHistoryController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let params = {
-                "mtsn":         e.data.agingMtsn,
-                "businessUnit": e.data.businessUnit
-            };
-            this.getActionHistoryComments( params );
-            this.getActionHistoryAttachmentSetting(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let params = {
+                    "mtsn":         e.data.agingMtsn,
+                    "businessUnit": e.data.businessUnit
+                };
+                this.getActionHistoryComments( params );
+                this.getActionHistoryAttachmentSetting(e.data);
+            }
         };
         gridConfig.onKeyDown = ( e ) => {
             let self = this;

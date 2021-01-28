@@ -1,4 +1,4 @@
-// LINT_TAG 7613BA2C7708BFBB6CCCA76D4D234C148B24859CCCF5AA4365B6B43F6CDC2523
+// LINT_TAG E3B62C888A4EF69498BF2A4B441582FE0118D668AC7F5BA9C0A6E247244653C7
 'use strict';
 import $log from 'hlog';
 import apqVoidController from '../apqVoid.controller';
@@ -90,11 +90,13 @@ class apqVoidListController extends apqVoidController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab(e);
-            } else {
-                self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(e.data);
-                self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab(e);
+                } else {
+                    self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(e.data);
+                    self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
+                }
             }
         };
         let superOnRowScroll = gridConfig.onRowScroll;

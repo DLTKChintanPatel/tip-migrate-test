@@ -1,4 +1,4 @@
-// LINT_TAG C88FD98B8E249968FBE7B421A5791DB3AB5EEA6331FA1B4A30343129A246285F
+// LINT_TAG 9ED243FF32B0E19A9AF8CBC4CBB278F8B729204DC7C3CD4E5A68A4C9051E310
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -913,7 +913,9 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.BOMPartRevRowSelectedData = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.BOMPartRevRowSelectedData = e.data;
+            }
         };
         return gridConfig;
     }

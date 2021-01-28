@@ -1,7 +1,7 @@
-// LINT_TAG 5A82DF1E9D35E421136D42B353E8166EC0A8EB1836CC6EDF9A5930E64F229405
+// LINT_TAG 6BE60079C09CA8BCE8FD5E3F549518D035C794B980176FE67DF5CDFB58DB4E54
 'use strict';
 import $log from 'hlog';
-import DmHeaderPageController from '../dmHeaderPage.controller'
+import DmHeaderPageController from '../dmHeaderPage.controller';
 import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -124,14 +124,16 @@ class DmHeaderPageListController extends DmHeaderPageController {
             getToolBarConfig(e, self, self.dmHeaderPageListGridContainer, self.dmHeaderPageListGridGenericName, self.dmHeaderPageListGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.dmheaderpage.dmheaderpagegeneral');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.dmHeaderPageGridResults.indexOf(e.data);
-                this.changeSelectedRow();
-                this.setIsReadOnlyValue();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.dmheaderpage.dmheaderpagegeneral');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.dmHeaderPageGridResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                    this.setIsReadOnlyValue();
+                }
             }
         };
 

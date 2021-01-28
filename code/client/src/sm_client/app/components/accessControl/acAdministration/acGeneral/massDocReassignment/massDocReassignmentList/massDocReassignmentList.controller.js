@@ -1,4 +1,4 @@
-// LINT_TAG D2782DA5E3BDB3721D8631431D201A691BF863A62DADBB7BB2B7B4A3FB62C0D6
+// LINT_TAG D19480A2ABA6326643A11423960DA070CB452A8FD3BDA8EAA27464C00FB4BFEE
 'use strict';
 import $log from 'hlog';
 import MassDocReassignmentController from '../massDocReassignment.controller';
@@ -166,13 +166,15 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.navigateToDetailPage();
-            } else {
-                this.domain.currentMassDocReassignmentRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentMassDocReassignmentRecordIndex];
-                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navigateToDetailPage();
+                } else {
+                    this.domain.currentMassDocReassignmentRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentMassDocReassignmentRecordIndex];
+                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {

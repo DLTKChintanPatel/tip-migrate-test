@@ -1,4 +1,4 @@
-// LINT_TAG 543E3C633F0A9ABF5AEC48D775B81563BFCABD4E8F243F85247E5ED8569D08F2
+// LINT_TAG 8A0F8DB6F46F2851062CC1069741818385A3C9D9311881352EAEE4EF49C8D8B9
 
 'use strict';
 import $log from 'hlog';
@@ -2315,7 +2315,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         if ( confirm ) {
             this.caTypeListGridConfig = this.getCaTypeListGrid();
             this.caTypeListGridConfig.onRowClick = ( e ) => {
-                if ( gridDoubleClick( e ) ) {
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick( e )) {
                     this.changeDocumentType();
                 }
             };

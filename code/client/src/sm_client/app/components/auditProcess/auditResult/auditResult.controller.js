@@ -1,4 +1,4 @@
-// LINT_TAG 24C91C95ADB5B7A127258D3902A5B394C7F613D6F224D406D627782F7CC09957
+// LINT_TAG AC910E0BD165CFAB439424F8D74363AB8125C781A8EE2E873A6279E4F024494D
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -406,7 +406,9 @@ class AuditResultController extends AuditProcessController {
         };
         this.gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, true);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, true);
+            }
             /*e.component.editRow(e.rowIndex);
             if(e.isSelected && !this.isRecordViewOnly && this.lookUpUIElementById){
                 this.lookUpUIElementById[2].isReadOnly = false;
@@ -2145,8 +2147,10 @@ class AuditResultController extends AuditProcessController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            if ( gridDoubleClick(e) ) {
-                this.generatingCaSelectOKClick();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( gridDoubleClick(e) ) {
+                    this.generatingCaSelectOKClick();
+                }
             }
         };
         gridConfig.onKeyDown = (e) => {
@@ -2218,8 +2222,10 @@ class AuditResultController extends AuditProcessController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            if ( gridDoubleClick(e) ) {
-                this.caTypeSelectOKClick();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( gridDoubleClick(e) ) {
+                    this.caTypeSelectOKClick();
+                }
             }
         };
         gridConfig.onKeyDown = (e) => {

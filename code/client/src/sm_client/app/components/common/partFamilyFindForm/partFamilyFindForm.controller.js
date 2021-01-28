@@ -1,4 +1,4 @@
-// LINT_TAG 6060FAD1FBCEF9A240BD772084A7BDBED3A82430556CFAAAE27BE21215E7CF0E
+// LINT_TAG 6CAA58F165F7F9CE954A1767F93340EB619F4CD71C985311739586F299865BA0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -91,10 +91,12 @@ class PartFamilyFindFormController extends ComponentController {
         gridConfig.height = 320;
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickPartFamilyOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickPartFamilyOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

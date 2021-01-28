@@ -1,4 +1,4 @@
-// LINT_TAG 4E7C9A7EB5BDBE56F742493E749F4F50A2247762AE49FB0AE288A17038DA3948
+// LINT_TAG CF539BA7AB0C43ADF5D18CBA19D8079299E9B15652B59B0808C5DA2BC8DAA02B
 'use strict';
 
 import ApqTypeController from '../apqType.controller';
@@ -116,12 +116,14 @@ class ApqTypeListController extends ApqTypeController {
             getToolBarConfig(e, self, self.apqTypeListGridContainer, self.apqTypeListGenericName, self.apqTypeListCurrentGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                self.$state.go('app.apqtype.apqtypeactivation');
-            } else {
-                self.setRecord(e.data);
-                self.domain.currentRecordIndex = self.domain.apqTypeGridResults.indexOf(e.data);
-                self.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.$state.go('app.apqtype.apqtypeactivation');
+                } else {
+                    self.setRecord(e.data);
+                    self.domain.currentRecordIndex = self.domain.apqTypeGridResults.indexOf(e.data);
+                    self.changeSelectedRow();
+                }
             }
         };
         return gridConfig;

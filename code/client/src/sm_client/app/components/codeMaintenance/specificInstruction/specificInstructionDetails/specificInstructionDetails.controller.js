@@ -1,4 +1,4 @@
-// LINT_TAG A9C1CA849DDA495B6C79B96F2F91A90FAEA7B5530A0392AF0ADEF678DE4B6365
+// LINT_TAG 3BDC136508D5997420C2A6C11E6A7A54E5AC8605F3A5CD9B8ED587FD60A11510
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -518,11 +518,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.specificInstructionAuditTrailSelectedRecord = e.data;
-            this.currentRecordIndex = this.currentSpecificInstructionAuditTrailGridResults.indexOf( e.data );
-            this.auditTrailVisibleAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrpViewable;
-            this.specificInstructionAuditTrailAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrp;
-            this.loadSpecificInstrucionForAuditTrail();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.specificInstructionAuditTrailSelectedRecord = e.data;
+                this.currentRecordIndex = this.currentSpecificInstructionAuditTrailGridResults.indexOf( e.data );
+                this.auditTrailVisibleAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrpViewable;
+                this.specificInstructionAuditTrailAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrp;
+                this.loadSpecificInstrucionForAuditTrail();
+            }
         };
 
         return gridConfig;
@@ -1946,7 +1948,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         };
 
         gridConfig.onRowClick = (e) => {
-            if (e.rowIndex != null) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.rowIndex != null) {
                 e.component.selectRowsByIndexes(e.rowIndex);
             }
         };

@@ -1,4 +1,4 @@
-// LINT_TAG 23E66A03272A546D8706C1057987031113AC53381D793DFBA9A1B0D5F07BB60A
+// LINT_TAG CE6184C2786510C14DC92206A5DB5E158E6EC9077243F79D14AFFCB38FCB65F6
 'use strict';
 import $log from 'hlog';
 import ManufacturerSiteController from '../manufacturerSite.controller';
@@ -122,12 +122,14 @@ class ManufacturerSiteListController extends ManufacturerSiteController {
             getToolBarConfig(e, self, self.manufacturerSiteGridContainer, self.manufacturerSiteGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.manufacturersite.manufacturersiteformview');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.manufacturersite.manufacturersiteformview');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 277C5F5BD1A05D1FB608103911AF3EDEAA350DA3D805EB78D4408C0752ED45DE
+// LINT_TAG 3C06623935CBDC560629964E275CD307ECA2621CE3CF8708AAE0DE4F76C4DFAD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3292,7 +3292,9 @@ class CaIdentificationController extends CorrectiveActionController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, false);
+            }
         };
         gridConfig.onCellClick = (e) =>{
             $log.info('onCellClick ', e);
@@ -3910,7 +3912,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if ( confirm ) {
             this.caTypeListGridConfig = this.getCaTypeListGrid();
             this.caTypeListGridConfig.onRowClick = ( e ) => {
-                if ( gridDoubleClick( e ) ) {
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick( e )) {
                     this.changeDocumentType();
                 }
             };

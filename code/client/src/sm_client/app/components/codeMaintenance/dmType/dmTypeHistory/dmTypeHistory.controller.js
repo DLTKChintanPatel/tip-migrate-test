@@ -1,4 +1,4 @@
-// LINT_TAG 3E45FF327DD8C190FECB3A20DB242567E4F13348A21250876C72C2673E186184
+// LINT_TAG AFED24B5E1A547657AA794009D05B971AEBA3BFBBE386A55409520BEE1DD2BE9
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../dmType.controller';
@@ -112,7 +112,9 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.loadHistoryData(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.loadHistoryData(e.data);
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.dmTypeHistoryListGridContainer, self.dmTypeHistoryListGenericName);
         gridConfig.onToolbarPreparing = (e) => {

@@ -1,4 +1,4 @@
-// LINT_TAG E63B32CA135DE74CB76E54A1102082DAB5E195E9A51944938E6E76ADA99370CF
+// LINT_TAG 2A885FFF9843C2FB721D29B00E7171FD7A60A911E2F6382F136FDC717A591954
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -131,7 +131,9 @@ class ChTypeRelCaTypeController extends ChTypeController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(self.selectedRelation, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(self.selectedRelation, false);
+            }
         };
 
         gridConfig.onSelectionChanged = (e) => {

@@ -1,4 +1,4 @@
-// LINT_TAG C3231B76487A6894F2EA5F725E2E9ED2ED58F1DE9E6319AE9093F754DE11127C
+// LINT_TAG E7D7E7ADD07805F93089C69CB3F2D7B98D75F8EBCC6C95303FA98761F277CD74
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
@@ -113,12 +113,14 @@ class dmDepartmentToApprovalRelationListController extends dmDepartmentToApprova
             getToolBarConfig(e, self, self.gridContainer, self.genericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationformview');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationformview');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

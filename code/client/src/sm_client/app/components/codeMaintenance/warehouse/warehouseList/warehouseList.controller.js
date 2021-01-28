@@ -1,4 +1,4 @@
-// LINT_TAG 7309C4B79F895310407F5DDA8A3296A0E8131166522E2110B5A10213FE84ABB1
+// LINT_TAG DCE0D4F3F5D4B98083538D7AE423E71EB3A4E42FE5439B2C396DE8CC4E8B54BA
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -122,12 +122,14 @@ class WarehouseListController extends WarehouseController {
             getToolBarConfig(e, self, self.warehouseGridContainer, self.warehouseGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.warehouse.warehouseformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.warehouse.warehouseformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

@@ -1,4 +1,4 @@
-// LINT_TAG 1BF21EAF404665F1B5611C9682882FF6B2E408BFDEA2CB2A57DEC876CAD9B099
+// LINT_TAG 183ED55BA4B1963B055F77AB71CCB6DD7B4D7B7992DF4101FCF7E713B7DFE943
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -75,9 +75,11 @@ class SampleAdjustListController extends SampleAdjustController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.domain.currentRecordIndex = self.domain.autoLevelListData.indexOf(e.data);
-            self.domain.currentRecord = self.domain.autoLevelListData[self.domain.currentRecordIndex];
-            self.$state.go('app.codemaintenance.sampleadjust.sampleadjustdetail');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.domain.currentRecordIndex = self.domain.autoLevelListData.indexOf(e.data);
+                self.domain.currentRecord = self.domain.autoLevelListData[self.domain.currentRecordIndex];
+                self.$state.go('app.codemaintenance.sampleadjust.sampleadjustdetail');
+            }
         };
         return gridConfig;
     }

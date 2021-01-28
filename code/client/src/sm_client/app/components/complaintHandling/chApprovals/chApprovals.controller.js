@@ -1,4 +1,4 @@
-// LINT_TAG 7153179879F6937D63C988FF2AB6571E2B3622104FB22E7B08629A403AC32E05
+// LINT_TAG 79F80138FE5FF55AED2669A9F1BDD097DD8E3A3B299D2592A4F86B9CF863F428
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -212,7 +212,9 @@ class ChApprovalsController extends ComplaintHandlingController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.selectedRowData = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedRowData = e.data;
+            }
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

@@ -1,4 +1,4 @@
-// LINT_TAG F4939BDDADA41DD40A051BB9F4CB241F17F2B1C59D11EA296780B1F2BD02F48D
+// LINT_TAG 28D0BCDB6CAA7EA16219589517D92262119F95D9D47301AD421EA6BEF6C015D2
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1085,7 +1085,7 @@ class NonconformanceController extends ComponentController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 self.ncTypeSelectOkClick(containerName);
             }
         };
@@ -4282,8 +4282,10 @@ class NonconformanceController extends ComponentController {
             self.currentSelectedNcLetter = self.ncLetterListGridData[self.ncLetterListGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = (e) => {
-            self.currentSelectedNcLetter = e.data;
-            self.getAllMemoTextForNcLetter();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.currentSelectedNcLetter = e.data;
+                self.getAllMemoTextForNcLetter();
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.ncLetterListGridContainer, self.ncLetterListGenericName);
         gridConfig.onToolbarPreparing = (e) => {

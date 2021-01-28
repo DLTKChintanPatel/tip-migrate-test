@@ -1,4 +1,4 @@
-// LINT_TAG EDA75BA772B1D36AC0A6B00147620AF4E9498B9CA96672F9D3277689BF8192A
+// LINT_TAG CE9AEE2898002CDAD5753CC5698A75115AB5373DFE266858E5C7D76FF7AD7118
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../AssetCriticalitycode.controller';
@@ -90,11 +90,13 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

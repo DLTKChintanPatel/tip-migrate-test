@@ -1,4 +1,4 @@
-// LINT_TAG 775D151F4DACCCB38516C4C42565452F3C181B93F3BABC52B9F4575F0DAC2525
+// LINT_TAG 15117DDEF415F2D3A520F70466F18B6F1D4D9B5A289EF91B095DB6815B858E71
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller';
@@ -70,11 +70,13 @@ class TaskCodeListController extends TaskCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;

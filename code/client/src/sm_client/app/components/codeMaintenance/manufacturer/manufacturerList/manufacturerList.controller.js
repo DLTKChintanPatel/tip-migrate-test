@@ -1,4 +1,4 @@
-// LINT_TAG 6E0BDF4977732B2DA88ADCD1B06BD5A1E07B9D56CBD008F59E57CDA2258135DF
+// LINT_TAG 296CBE008B57FF583B53FBC196A66C1930453CAD9CD5BBCAD410F459C5F23399
 'use strict';
 import $log from 'hlog';
 import ManufacturerController from '../manufacturer.controller';
@@ -128,12 +128,14 @@ class ManufacturerListController extends ManufacturerController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.manufacturer.manufacturerformview');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.manufacturer.manufacturerformview');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

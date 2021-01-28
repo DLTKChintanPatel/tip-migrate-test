@@ -1,4 +1,4 @@
-// LINT_TAG 180ED31AAD9D4C063AD81C470847F05650E44C9214F94B0FD4B8D44078C03466
+// LINT_TAG 68067E13E151C6A7A5B2EC0A1046B4E3C7723E21C56DD13E47BBF97CC3F8F1C3
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -302,39 +302,41 @@ class CaListController extends CorrectiveActionController {
         };
 
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-            // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // the only difference is whether or not we navigate to the new page
-            if (( self.clickTimer && self.lastRowCLickedId === e.rowIndex )) {
-                $log.info("rowIndex: ", e.rowIndex);
-                clearTimeout(self.clickTimer);
-                self.clickTimer = null;
-                self.lastRowCLickedId = e.rowIndex;
-                self.getDataAndGo(e.data);
-            } else {
-                self.lastRowCLickedId = e.rowIndex;
-                $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
-                self.clickTimer = setTimeout(function () {
-                    //single click
-                    $log.info("single");
-                    if (e.data) {
-                        self.domain.setSelectedListRow(e.data);
-                        self.domain.currentCaRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                        self.caRowData = e.data;
-                        self.caRowData.isCaViewOnly = true;
-                        let defer = self.getCA(self.caRowData, true);
-                        defer.then(data => {
-                            if (!data.message || data.messageType === 'INFO') {
-                                self.updateDomainData(data, self.parentScope);
-                            }
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                $log.info( 'onRowClick', e );
+                // standard gridDoubleClick doesn't work, as we need both single & double click.
+                // the only difference is whether or not we navigate to the new page
+                if (( self.clickTimer && self.lastRowCLickedId === e.rowIndex )) {
+                    $log.info("rowIndex: ", e.rowIndex);
+                    clearTimeout(self.clickTimer);
+                    self.clickTimer = null;
+                    self.lastRowCLickedId = e.rowIndex;
+                    self.getDataAndGo(e.data);
+                } else {
+                    self.lastRowCLickedId = e.rowIndex;
+                    $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
+                    self.clickTimer = setTimeout(function () {
+                        //single click
+                        $log.info("single");
+                        if (e.data) {
+                            self.domain.setSelectedListRow(e.data);
+                            self.domain.currentCaRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                            self.caRowData = e.data;
+                            self.caRowData.isCaViewOnly = true;
+                            let defer = self.getCA(self.caRowData, true);
+                            defer.then(data => {
+                                if (!data.message || data.messageType === 'INFO') {
+                                    self.updateDomainData(data, self.parentScope);
+                                }
 
-                            self.caRowData.isCaViewOnly = false;
-                        });
-                        self.changeSelectedRow(false);
-                    }
-                }, 400);
+                                self.caRowData.isCaViewOnly = false;
+                            });
+                            self.changeSelectedRow(false);
+                        }
+                    }, 400);
+                }
+                self.lastRowCLickedId = e.rowIndex;
             }
-            self.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);

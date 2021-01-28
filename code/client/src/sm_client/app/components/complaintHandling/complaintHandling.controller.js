@@ -1,4 +1,4 @@
-// LINT_TAG DF961C3F599D71C369E628F307133E431AFF062CCC2746EB5355F5EE5E115C44
+// LINT_TAG 15947106E368C5F56255197CA7B569706733E90581748B73F41ACB0D7A5B4A18
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1199,8 +1199,10 @@ class ComplaintHandlingController extends ComponentController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                self.chTypeSelectOkClick();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.chTypeSelectOkClick();
+                }
             }
         };
         gridConfig.onKeyDown = (e) => {

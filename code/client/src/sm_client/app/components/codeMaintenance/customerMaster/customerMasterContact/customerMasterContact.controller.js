@@ -1,4 +1,4 @@
-// LINT_TAG FDCCA2B1F7D9EFDAC60F5EC3371F15E4E085EEE66C0DC84EAACA49EE51CED07F
+// LINT_TAG 592CE883AFF56877ACB2D9BE92ADEC5AD87D65E73C7808E8859FE5A6B5A8BAC8
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -222,7 +222,7 @@ class CustomerMasterContactController extends CustomerMasterController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (e.data) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.siteData = e.data;
                 self.getCustomerSiteContactData();
             }

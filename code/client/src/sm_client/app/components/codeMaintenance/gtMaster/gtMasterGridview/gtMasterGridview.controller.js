@@ -1,4 +1,4 @@
-// LINT_TAG 5064FD09485D0123339219718F740A8B80B7D2EE5152A99187BE482B2F6E2BBC
+// LINT_TAG C91336E41B3FBBBF173CEF406B5232CF465BB369C542146B0697779955BB9AFD
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -230,29 +230,31 @@ class GTMasterGridViewController extends GTMasterController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.checkIfSelectedGtMasterHasReadOnlyToolStatus();
-                self.navToListTab();
-            } else {
-                // let params={
-                //     toolNum:e.data.toolNum,
-                //     businessUnit: this.userData.businessUnit
-                // };
-                // this.getgtMasterRevisiomHistory(params)
-                // .then(data=>{
-                //     if(data.message){
-                //         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                //         angular.element('#warningMessGTMasterQuery').modal('show');
-                //     }
-                //     else{
-                //         this.domain.RevisionHistoryData = data.gtMasterHistList;
-                //         this.domain.currentRecordIndex = null;
-                //         this.domain.currentSelectedRecord = null;
-                //         //this.navToListTab();
-                //     }
-                // })
-                self.domain.currentSelectedRecord = e.data;
-                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.checkIfSelectedGtMasterHasReadOnlyToolStatus();
+                    self.navToListTab();
+                } else {
+                    // let params={
+                    //     toolNum:e.data.toolNum,
+                    //     businessUnit: this.userData.businessUnit
+                    // };
+                    // this.getgtMasterRevisiomHistory(params)
+                    // .then(data=>{
+                    //     if(data.message){
+                    //         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    //         angular.element('#warningMessGTMasterQuery').modal('show');
+                    //     }
+                    //     else{
+                    //         this.domain.RevisionHistoryData = data.gtMasterHistList;
+                    //         this.domain.currentRecordIndex = null;
+                    //         this.domain.currentSelectedRecord = null;
+                    //         //this.navToListTab();
+                    //     }
+                    // })
+                    self.domain.currentSelectedRecord = e.data;
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

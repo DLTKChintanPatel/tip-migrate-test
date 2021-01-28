@@ -1,7 +1,7 @@
-// LINT_TAG 1378ACE4F8DB18B9370DB36ED088673FAD799D5730C0F8F13B985C5ADE692140
+// LINT_TAG 1F74CDA30AE588299E9073A4C148BFD8B4812C073F25BF563B4A488D6177942D
 'use strict';
 import $log from 'hlog';
-import CriteriaStatusController from '../criteriaStatus.controller'
+import CriteriaStatusController from '../criteriaStatus.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -105,13 +105,15 @@ class CriteriaStatusListController extends CriteriaStatusController {
             getToolBarConfig(e, self, self.criteriaStatusGridContainer, self.criteriaStatusGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.criteriastatus.criteriastatusformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.criteriastatus.criteriastatusformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

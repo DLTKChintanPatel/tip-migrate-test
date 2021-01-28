@@ -1,4 +1,4 @@
-// LINT_TAG 8DDAE7DEB876106ECAB32D541C0F030029FA29470BD7CFA46DE7054751920981
+// LINT_TAG F34DDCAF75949904EA4FBE599B7908483AB9299AD7DDE75F7EE68863B66B87D5
 'use strict';
 import KeywordController from '../keyword.controller';
 import GridController from './../../../grid/grid.controller';
@@ -131,10 +131,12 @@ class KeywordListController extends KeywordController {
         };
 
         gridConfig.onRowClick = (e) => {
-            self.updateFocusedRow(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.updateFocusedRow(e.data);
 
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.keyword.keywordformview');
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.keyword.keywordformview');
+                }
             }
         };
 

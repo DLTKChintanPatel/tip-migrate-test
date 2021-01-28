@@ -1,4 +1,4 @@
-// LINT_TAG 4A71695C28803BB4FC7684BF33C5FD9E9FEB171802E8EC01A1ADADB8540A6102
+// LINT_TAG 851A71D0AE48C5D67331C0CEC597E0845410A8EAC1AFA6E6D906BFE2E3527737
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionCodeController from '../correctiveActionCode.controller';
@@ -72,11 +72,13 @@ class CorrectiveActionCodeListController extends CorrectiveActionCodeController 
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;

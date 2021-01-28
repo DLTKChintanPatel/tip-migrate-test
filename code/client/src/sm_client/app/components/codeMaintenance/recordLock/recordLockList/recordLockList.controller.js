@@ -1,7 +1,7 @@
-// LINT_TAG D29B0A5463C816BE06B239FDDEA7FAA2885669F9BFDB51797C6C2F2A1ACBB4CA
+// LINT_TAG AC646D1F1D32E89EF6267EDD6EFD85D9F0BCF6698E253A6CC29C79B3697DAE9F
 'use strict';
 import $log from 'hlog';
-import RecordLockController from '../recordLock.controller'
+import RecordLockController from '../recordLock.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -125,14 +125,16 @@ class RecordLockListController extends RecordLockController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.recordlock.recordlockformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.recordlock.recordlockformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
-        }
+        };
 
         return gridConfig;
     }

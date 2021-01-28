@@ -1,7 +1,7 @@
-// LINT_TAG 454D9564E30D66845939BE11B618AAF1202C1B1E0A3596DFA8A61791A16D1C85
+// LINT_TAG DD82B50DB9F29241C98492D402E8B1A8D7244CE56559476C1787D570935261E4
 'use strict';
 import $log from 'hlog';
-import ChLetterTypeController from '../chLetterType.controller'
+import ChLetterTypeController from '../chLetterType.controller';
 import GridController from '../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -146,15 +146,17 @@ class ChLetterTypeListController extends ChLetterTypeController {
             getToolBarConfig(e, self, self.chLetterTypeGridContainer, self.chLetterTypeGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.chlettertype.chlettertypegeneral');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.chlettertype.chlettertypegeneral');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.modifiedRecord = angular.copy(this.domain.currentSelectedRecord);
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.domain.loadIntroductionMemo = true;
+                this.domain.loadClosingMemo = true;
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data
-            this.domain.modifiedRecord = angular.copy(this.domain.currentSelectedRecord);
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.domain.loadIntroductionMemo = true;
-            this.domain.loadClosingMemo = true;
-            this.changeSelectedRow();
         };
 
         return gridConfig;

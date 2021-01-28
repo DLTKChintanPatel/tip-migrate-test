@@ -1,4 +1,4 @@
-// LINT_TAG E4CF976A13725E08523ABC2D2383ABB45F06618768DD2477C873EE15F9B9B564
+// LINT_TAG 418AFC7AD66BEBBE53D81D3ECF4509BD19C4CDEDF5DA75E92E02DB13A9A7395D
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -375,27 +375,27 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         gridConfig.onRowClick = (e) => {
             if (e.rowType !== "data") {
                 return;
-            }
+            } else if (e.data) {
+                //Do not select/edit another row if there is already a row editing
+                if (self.formMode == self.enums.FROM_MODE_EDIT ||
+                    self.formMode == self.enums.FROM_MODE_NEW) {
+                    return;
+                }
 
-            //Do not select/edit another row if there is already a row editing
-            if (self.formMode == self.enums.FROM_MODE_EDIT ||
-                self.formMode == self.enums.FROM_MODE_NEW) {
-                return;
-            }
+                //Focus current row
+                this.currentRecordIndex = e.rowIndex;
+                self.selectRow(e.data);
 
-            //Focus current row
-            this.currentRecordIndex = e.rowIndex;
-            self.selectRow(e.data);
+                //On double click enable, editing, check if its eligible to edit
+                if (self.isReadOnly()) {
+                    return;
+                }
 
-            //On double click enable, editing, check if its eligible to edit
-            if (self.isReadOnly()) {
-                return;
-            }
-
-            if (gridDoubleClick(e)) {
-                self.customEditField.approvalGroup = e.data.approvalGroup;
-                self.oldDataForCancel = angular.copy(e.data);
-                e.component.editRow(e.rowIndex);
+                if (gridDoubleClick(e)) {
+                    self.customEditField.approvalGroup = e.data.approvalGroup;
+                    self.oldDataForCancel = angular.copy(e.data);
+                    e.component.editRow(e.rowIndex);
+                }
             }
         };
         //**End */

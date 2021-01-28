@@ -1,4 +1,4 @@
-// LINT_TAG FD59880ED24CEE38349B9DE571932ADBDAA2AFF14CC3B44CD9C2E94321FFF92D
+// LINT_TAG 840C0B94A8A1928F51AF18E68CDA4C78A4DB78EF9DD49FFC90D9969C875F48E7
 'use strict';
 import $log from 'hlog';
 import ActionController from '../action.controller';
@@ -110,13 +110,15 @@ class ActionListController extends ActionController {
             getToolBarConfig(e, self, self.actionGridContainer, self.actionListGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.action.actionformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.action.actionformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

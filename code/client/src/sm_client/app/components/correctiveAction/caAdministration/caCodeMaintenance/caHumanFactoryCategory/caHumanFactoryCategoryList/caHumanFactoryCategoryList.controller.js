@@ -1,4 +1,4 @@
-// LINT_TAG A385D02FF8D2A786550B82873E6D0FAE88FD349472AFAD8BD5C006739AEA48D
+// LINT_TAG 49BAE448B69475D4B7DEBB70F56C277EC4ED7708B6828F3C6A44BE6C7B9472F9
 'use strict';
 import $log from 'hlog';
 import CAHumanFactoryCategoryController from './../caHumanFactoryCategory.controller';
@@ -123,11 +123,13 @@ class CAHumanFactoryCategoryListController extends CAHumanFactoryCategoryControl
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.cahumanfactorycategory.cahumanfactorycategoryformview");
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.cahumanfactorycategory.cahumanfactorycategoryformview");
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.caHumanFactoryCategoryListGridContainer, self.caHumanFactoryCategoryListGenericName);

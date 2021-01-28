@@ -1,4 +1,4 @@
-// LINT_TAG F0682D092481677655C5728836EB3F04E2FE60424CE08DD7181DE554070D34CA
+// LINT_TAG A37CC5E0DE7E60E963BD5862B694B977150C34FCA25739CB9CAF75FA5EDB2C6F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -204,12 +204,14 @@ class OperationFindFormController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.operationRowData = e.data;
-            this.isOKDisabled = false;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickOperationOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.operationRowData = e.data;
+                this.isOKDisabled = false;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickOperationOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

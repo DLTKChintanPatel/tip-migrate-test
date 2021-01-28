@@ -1,4 +1,4 @@
-// LINT_TAG B894D9E18912D45D22BAC3DB1F5CE101BD68E828C8CE4C9CA327FB1A5BFF7BD4
+// LINT_TAG FC77F2B04EF98CE3ED50641C4103E5016B2CBD9EF94EA4DD7FB89421C0505BC6
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -162,13 +162,15 @@ class MotdListController extends MotdController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if ( e.key ) {
-                self.domain.selectedRow = e.data;
-                self.domain.origRow = angular.copy(self.domain.selectedRow);
-                self.domain.currentRecordIndex = e.rowIndex;
-            }
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.motd.motddetail");
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( e.key ) {
+                    self.domain.selectedRow = e.data;
+                    self.domain.origRow = angular.copy(self.domain.selectedRow);
+                    self.domain.currentRecordIndex = e.rowIndex;
+                }
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.motd.motddetail");
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.motdListGridContainer, this.motdListGridGenericName );

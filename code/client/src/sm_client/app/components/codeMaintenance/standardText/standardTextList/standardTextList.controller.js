@@ -1,7 +1,7 @@
-// LINT_TAG F95040DA9E91716B9B8D0BDE2CAE2ADA55454CD14395C011A26AAA49B4000E04
+// LINT_TAG 62A0A264FC6D3175D6BA1EAB2AE033A95C4B293BB573633AFF2A8A2440E540C1
 'use strict';
 import $log from 'hlog';
-import StandardTextController from '../standardText.controller'
+import StandardTextController from '../standardText.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -104,13 +104,15 @@ class StandardTextListController extends StandardTextController {
             getToolBarConfig(e, self, self.standardTextGridContainer, self.standardTextGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.standardtext.standardtextformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.standardtext.standardtextformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

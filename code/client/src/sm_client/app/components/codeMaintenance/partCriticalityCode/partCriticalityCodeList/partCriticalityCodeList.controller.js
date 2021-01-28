@@ -1,7 +1,7 @@
-// LINT_TAG 2135C633CE0095D5D18B688620D879C7ADDCD9F1202F89D694E8231F23F6A3B7
+// LINT_TAG 3E7BC98B256ED3FAF604B47464A718BD83BEADCE96ECBA40A1F6B78062413D3
 'use strict';
 import $log from 'hlog';
-import PartCriticalityCodeController from '../partCriticalityCode.controller'
+import PartCriticalityCodeController from '../partCriticalityCode.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -104,13 +104,15 @@ class PartCriticalityCodeListController extends PartCriticalityCodeController {
             getToolBarConfig(e, self, self.partCriticalityCodeGridContainer, self.partCriticalityCodeGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

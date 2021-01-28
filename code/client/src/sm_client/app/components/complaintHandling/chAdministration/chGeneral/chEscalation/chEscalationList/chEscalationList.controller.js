@@ -1,4 +1,4 @@
-// LINT_TAG 2C290227EE592E078F92F2D71417848EC2FCA75BA4F447011C256F2AF3714698
+// LINT_TAG 7C6862BF330ED46B726B59F4EDB6E99C18737673E572C0E340DB277A7C87EC47
 'use strict';
 import $log from 'hlog';
 import ChEscalationController from '../chEscalation.controller';
@@ -104,13 +104,15 @@ class ChEscalationListController extends ChEscalationController {
             getToolBarConfig(e, self, self.chEscalationGridContainer, self.chEscalationGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.chescalation.chescalationformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.chescalation.chescalationformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
         let superOnRowScroll = gridConfig.onRowScroll;

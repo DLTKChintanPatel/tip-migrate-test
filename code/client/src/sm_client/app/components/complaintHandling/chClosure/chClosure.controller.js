@@ -1,4 +1,4 @@
-// LINT_TAG 20BC1CE18341E76DEC86628AF4D3867A1B24615D0272C36442931791BDC933C4
+// LINT_TAG F256AB84523D7C9523B7E691E597250CD6A4E1F6E2B20FC6A8FCA2125C3DB215
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -1047,7 +1047,9 @@ class chClosureController extends ComplaintHandlingController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

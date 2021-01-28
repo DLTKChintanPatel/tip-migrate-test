@@ -1,4 +1,4 @@
-// LINT_TAG 868C2656FFDCA1CD72A6B560559BFB415AE314E57E5E7729866B02969B27EA36
+// LINT_TAG AE41A5DE795905A5D317DF4AB1BB16981D20AB0D5581C7A7DD4AB0680D59A9A8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -96,8 +96,10 @@ class ConditionFormatController extends ComponentController {
         };
 
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedRecord = e.data;
-            this.cancelDisable = false;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedRecord = e.data;
+                this.cancelDisable = false;
+            }
         };
         return gridConfig;
     }

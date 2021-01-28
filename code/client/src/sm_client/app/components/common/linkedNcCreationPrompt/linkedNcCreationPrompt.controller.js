@@ -1,4 +1,4 @@
-// LINT_TAG D9EB6E5C95AC2896FD065ED26007E1F31ED4432BBB30238B1B5EF2C6BB4F2200
+// LINT_TAG 3FBB0A94F61648CB8A269F96977AE9767CE884DE62E3BE81F5A1B6F545B57566
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -677,9 +677,11 @@ class LinkedNcCreationPromptController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, false);
-            if (gridDoubleClick(e)) {
-                this.selectedNcType();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, false);
+                if (gridDoubleClick(e)) {
+                    this.selectedNcType();
+                }
             }
         };
         return gridConfig;

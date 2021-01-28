@@ -1,7 +1,7 @@
-// LINT_TAG 2135C633CE0095D5D18B688620D879C7ADDCD9F1202F89D694E8231F23F6A3B7
+// LINT_TAG 410265C0158894CAE0C1BE0D8BB9EA3D1201270BAFF93DD3739179925DEAC9FA
 'use strict';
 import $log from 'hlog';
-import PlanningTypeController from '../planningType.controller'
+import PlanningTypeController from '../planningType.controller';
 import GridController from './../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -109,13 +109,15 @@ class PlanningTypeListController extends PlanningTypeController {
             getToolBarConfig(e, self, self.planningTypeGridContainer, self.planningTypeGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.masterdata.planningtype.planningtypeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.masterdata.planningtype.planningtypeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

@@ -1,5 +1,5 @@
 
-// LINT_TAG B9A9E749430A13810D2905F4228C8387A3040D4EF380DF822D1D81FC31464D4F
+// LINT_TAG A1C70A6008729BCDBBA44C3C81B226E5353E12F2900420B71AA92101BFC67BB3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -253,10 +253,12 @@ class AssetNumberFindFormController {
         };
         treeListConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickAssetNumberOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickAssetNumberOkFunction();
+                    }, 0);
+                }
             }
         };
         return treeListConfig;

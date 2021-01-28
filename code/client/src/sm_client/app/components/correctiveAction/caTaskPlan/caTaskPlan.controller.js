@@ -1,4 +1,4 @@
-// LINT_TAG C2BF822A8A6F9A778B89DF98455E4FA66510945572377E73D3A69AFDCC333C54
+// LINT_TAG 6EB53E42B2D20D18B591CF1365CB9F552FAFED56C91892162FDDEE8C0B5EBF6E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -853,8 +853,10 @@ class CaTaskPlanController extends CorrectiveActionController {
         gridConfig.columns = this.caTaskPlanService.getTaskPlanGridTemplateUpperColumns( this.vari[0], this.$scope, this.$compile );
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
-            this.taskPlanTemplateLower = rows[0].taskPlanTemplateLower;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
+                this.taskPlanTemplateLower = rows[0].taskPlanTemplateLower;
+            }
         };
         gridConfig.paging = {
             "pageSize": 5

@@ -1,4 +1,4 @@
-// LINT_TAG 38C0F64EEFCC7DDCF7A9FC98A9D18E9C2A4A3893009ACDBCFD6627C27F0E771A
+// LINT_TAG 9350A23DEF6E3493C99B89929A215F32F8FBC2EA4E05A1168F3B755242E20B31
 'use strict';
 import $log from 'hlog';
 import WorkCenterController from '../workCenter.controller';
@@ -74,11 +74,13 @@ class WorkCenterListController extends WorkCenterController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
         };
 

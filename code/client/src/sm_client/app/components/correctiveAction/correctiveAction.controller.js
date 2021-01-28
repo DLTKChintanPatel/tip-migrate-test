@@ -1,4 +1,4 @@
-// LINT_TAG F5169CEF4E8B087189635A9F519D461D4A81A2C8D2CC5FC20AD374012279003B
+// LINT_TAG 47EFA1895353BF1E92D0214DF54FF50DCAEC0A0D39CFE7F907B772D44C80827C
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -997,8 +997,10 @@ class CorrectiveActionController extends ComponentController {
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
-                this.caTypeSelectOKClick();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( gridDoubleClick( e ) ) {
+                    this.caTypeSelectOKClick();
+                }
             }
         };
         gridConfig.onKeyDown = ( e ) => {
@@ -2441,7 +2443,9 @@ class CorrectiveActionController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

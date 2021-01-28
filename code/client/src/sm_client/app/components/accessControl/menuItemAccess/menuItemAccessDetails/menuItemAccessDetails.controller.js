@@ -1,4 +1,4 @@
-// LINT_TAG 1F392D678D96C7FDD00052758584F56AB3DEE5C00B57DC9E4978B880ED7D5E2C
+// LINT_TAG A1452193E1D638756696086DE14ACD2EF62107582E31617DEF6A92D3875E277
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -388,9 +388,11 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.currentSelectedMenuItemAccessRecord = e.data;
-            this.currentRecordIndex = this.menuItemAccessGridData.indexOf(e.data);
-            console.log(this);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedMenuItemAccessRecord = e.data;
+                this.currentRecordIndex = this.menuItemAccessGridData.indexOf(e.data);
+                console.log(this);
+            }
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;

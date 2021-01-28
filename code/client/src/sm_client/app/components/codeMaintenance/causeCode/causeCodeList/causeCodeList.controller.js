@@ -1,4 +1,4 @@
-// LINT_TAG D5C2419C23BDF615E7F9775E3165A5ACB906028479FC70F23DA9004C1F2958DA
+// LINT_TAG C2DDECC3A978F587C17FE5E65560205A05EFCD3299FABC5A75195DA4442B0EA7
 'use strict';
 import $log from 'hlog';
 import CauseCodeController from '../causeCode.controller';
@@ -72,11 +72,13 @@ class CauseCodeListController extends CauseCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;

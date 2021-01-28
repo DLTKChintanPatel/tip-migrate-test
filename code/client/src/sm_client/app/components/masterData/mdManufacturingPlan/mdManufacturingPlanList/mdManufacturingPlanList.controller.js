@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG 7642A3ED797E1C45D49D6339873D94B356AB21DCADB3927528F172AEACE46A70
+// LINT_TAG EA9C9AA586084FFDC92847F49905D65256CA6DEAF7F33B4C97FD968464676C96
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -167,13 +167,15 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         };
 
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                //this.clearDomainFlags();
-                this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
-            } else {
-                self.domain.currentSelectedRecordOriginalData = e.data;
-                self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
-                self.domain.currentRecordIndex = self.domain.manufacturingPlanListGridDataResult.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    //this.clearDomainFlags();
+                    this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
+                } else {
+                    self.domain.currentSelectedRecordOriginalData = e.data;
+                    self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
+                    self.domain.currentRecordIndex = self.domain.manufacturingPlanListGridDataResult.indexOf(e.data);
+                }
             }
         };
 

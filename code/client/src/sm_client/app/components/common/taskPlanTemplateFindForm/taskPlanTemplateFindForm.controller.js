@@ -1,4 +1,4 @@
-// LINT_TAG B020BB0ECB9741A8400BEE43689683A0E8F8FD911AFE027005CC7F1A4FB77143
+// LINT_TAG D7D2179F90E2BF0F31A677FECE2B70EAF84DA8B5C1E8976C276FD1855A7DEC86
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -129,10 +129,12 @@ class TaskPlanTemplateFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.taskPlanTemplateGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.taskPlanTemplateGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

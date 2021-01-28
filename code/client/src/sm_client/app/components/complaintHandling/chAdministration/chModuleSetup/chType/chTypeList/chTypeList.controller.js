@@ -1,7 +1,7 @@
-// LINT_TAG BD88D891BC42DC816453232311B06BD8774EDF8FE83F47638461CF562C27822D
+// LINT_TAG AA70C867D7A7E1291A27DB0B179461E536D638D86F0A8051C2360493813D5E46
 'use strict';
 import $log from 'hlog';
-import ChTypeController from '../chType.controller'
+import ChTypeController from '../chType.controller';
 import GridController from '../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -134,14 +134,16 @@ class ChTypeListController extends ChTypeController {
             getToolBarConfig(e, self, self.chTypeListGridContainer, self.chTypeListGenericName, self.chTypeListCurrentGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.chtype.chactivation');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.chTypeGridResults.indexOf(e.data);
-                this.changeSelectedRow();
-                this.setAccess();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.chtype.chactivation');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.chTypeGridResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                    this.setAccess();
+                }
             }
         };
 

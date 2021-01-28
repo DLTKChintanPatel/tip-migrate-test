@@ -1,4 +1,4 @@
-// LINT_TAG 79A3C913927B1084BD89B64DD38840E587365606F7EAEDFDA0867F6FA79719AA
+// LINT_TAG 8FC231359380626BD19CAD9A88B9644B6010FD8BAA9E178D7124D7BB168D6A9E
 'use strict';
 import $log from 'hlog';
 import dmEscalationController from '../dmEscalation.controller';
@@ -115,12 +115,14 @@ class dmEscalationListController extends dmEscalationController {
             getToolBarConfig(e, self, self.gridContainer, self.genericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.dmescalation.dmescalationresult');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.dmescalation.dmescalationresult');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.currentGridDataResults.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.currentGridDataResults.indexOf(e.data);
-            this.changeSelectedRow();
         };
         return gridConfig;
     }

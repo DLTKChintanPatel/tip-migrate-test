@@ -1,7 +1,7 @@
-// LINT_TAG BC8967C7F8A4533A34BD82026AE97518AC8F738C67CB32CE59EB40083F89F48D
+// LINT_TAG F7004F3D834DCD360CF3E8CAC321E88E294581F8013E12E345B8BFA1DE1E3579
 'use strict';
 import $log from 'hlog';
-import SampleMethodController from '../sampleMethod.controller'
+import SampleMethodController from '../sampleMethod.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -150,12 +150,14 @@ class SampleMethodListController extends SampleMethodController {
             getToolBarConfig(e, self, self.sampleMethodGridContainer, self.sampleMethodGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.samplemethod.samplemethodformview');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.samplemethod.samplemethodformview');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

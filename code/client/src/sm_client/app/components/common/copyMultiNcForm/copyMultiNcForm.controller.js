@@ -1,4 +1,4 @@
-// LINT_TAG F170193EE4205FD5F10A0439C61A6A33EE4D5071928926307742BD1F93AE6BF
+// LINT_TAG 1F46978F724E68346E0DD44197AB40DE0830CCC1BA98694B121214823CDF189B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -1327,18 +1327,20 @@ class CopyMultiNcFormController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.cmnfSelectedRow = e.data;
-            if (self.cmnfSelectedRow) {
-                let ncsn = self.cmnfSelectedRow.ncsn;
-                self.cmnfListIdx = self.newNcList.indexOf(e.data);
-                self.newNc = angular.copy(self.cmnfSelectedRow);
-                self.cmnfCurrentLines = self.newNcListLines.get(ncsn);
-                self.newNcLines = [];
-                self.newLinesFromOld(ncsn);
-                self.newNcLines =
-                    self.changed = false;
-                self.redBorder = {};
-                angular.element('#copy_Entry').trigger('click');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.cmnfSelectedRow = e.data;
+                if (self.cmnfSelectedRow) {
+                    let ncsn = self.cmnfSelectedRow.ncsn;
+                    self.cmnfListIdx = self.newNcList.indexOf(e.data);
+                    self.newNc = angular.copy(self.cmnfSelectedRow);
+                    self.cmnfCurrentLines = self.newNcListLines.get(ncsn);
+                    self.newNcLines = [];
+                    self.newLinesFromOld(ncsn);
+                    self.newNcLines =
+                        self.changed = false;
+                    self.redBorder = {};
+                    angular.element('#copy_Entry').trigger('click');
+                }
             }
         };
         gridConfig.onExported = (e) => {

@@ -1,4 +1,4 @@
-// LINT_TAG 554E10AAD4BD4FA70AB9C8B9DEACD547827D9270A9C09C9CC236C66CDBCFAE26
+// LINT_TAG 407F259D4BE2568C3BED1F2E2D1BB3F66CEB83B4D1589B6BA9CFAB66198D2313
 'use strict';
 import $log from 'hlog';
 import DispositionCodeController from '../dispositionCode.controller';
@@ -70,11 +70,13 @@ class DispositionCodeListController extends DispositionCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;

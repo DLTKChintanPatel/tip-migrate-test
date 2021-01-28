@@ -1,4 +1,4 @@
-// LINT_TAG BCA5F4D24F2211DB346A3F815ADB60DB570F7124880A3B832AC9393684A25D39
+// LINT_TAG C0374485F5B1DEA847DC9B0A225F62ECA7D924F4D03B7DBCC952B1BE1FBE1E8B
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -588,10 +588,12 @@ class DmParentDocumentController extends dmEvaluationController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            var dataGrid = getGridInstance(self.keywordDmGridContainer);
-            this.selectedRelationIndex = this.dmDocumentToKeywordList.indexOf(e.data);
-            this.keyWordRow = angular.copy(e.data);
-            e.component.selectRowsByIndexes(this.selectedRelationIndex);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                var dataGrid = getGridInstance(self.keywordDmGridContainer);
+                this.selectedRelationIndex = this.dmDocumentToKeywordList.indexOf(e.data);
+                this.keyWordRow = angular.copy(e.data);
+                e.component.selectRowsByIndexes(this.selectedRelationIndex);
+            }
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);

@@ -1,7 +1,7 @@
-// LINT_TAG E3A2AE8BF57AACDD6DEB15FCE51F3994BFADD9E9A2824B58B87503D79A10CECE
+// LINT_TAG 6E5487CB20D28DE52444B8F04F6E69B408BEDB86F22C6A973B02649FE2E82E36
 'use strict';
 import $log from 'hlog';
-import CustomerTypeController from '../customerType.controller'
+import CustomerTypeController from '../customerType.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -103,13 +103,15 @@ class CustomerTypeListController extends CustomerTypeController {
             getToolBarConfig(e, self, self.customerTypeGridContainer, self.customerTypeGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.customertype.customertypeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.customertype.customertypeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

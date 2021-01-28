@@ -1,7 +1,7 @@
-// LINT_TAG 3DEA19F51363A0A01B2BF703F08BC059AAE0BAC8D3A303D304ED4E14F76A476C
+// LINT_TAG 7F4B6C20A234674401BBC3E9E1F5854EBB12E06477F3EADBD1C4A887705E81AE
 'use strict';
 import $log from 'hlog';
-import CaProcessReportTypeController from '../caProcessReportType.controller'
+import CaProcessReportTypeController from '../caProcessReportType.controller';
 import GridController from './../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -124,14 +124,16 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
             getToolBarConfig(e, self, self.caProcessReportTypeListGridContainer, self.caProcessReportTypeListGridGenericName, self.caProcessReportTypeListGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.caprocessreporttype.caprocessreporttypegeneral');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.caProcessReportTypeGridResults.indexOf(e.data);
-                this.changeSelectedRow();
-                this.setIsReadOnlyValue();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.caprocessreporttype.caprocessreporttypegeneral');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.caProcessReportTypeGridResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                    this.setIsReadOnlyValue();
+                }
             }
         };
 

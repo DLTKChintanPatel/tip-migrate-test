@@ -1,4 +1,4 @@
-// LINT_TAG 2B6A979B4CFB38645FA4909C2B26CAAF073966788AF2C0285AD2C40A47673BE8
+// LINT_TAG 332929F97FA1099A311BFE4CA28F7F60E8469F3AD64B9ECA03D897B4B0E230E7
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -137,45 +137,45 @@ class loginIdSupplierAccessController extends LoginIdController {
                             if (!self.domain.firstLoad) {
                                 self.currentSelectedSupplierAccessRecord = self.loginIdSupplierAccessGridData[0];
                                 self.changeSelectedRow();
-                            }
-                            else {
+                            } else {
                                 self.domain.firstLoad = false;
                             }
                         });
                 }
             }
-        }
+        };
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-             e.component.columnOption("siteCode", "allowEditing", this.activateBySiteCode);
-        }
+            e.component.columnOption("siteCode", "allowEditing", this.activateBySiteCode);
+        };
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedSupplierAccessRecord = e.data;
-            this.changeSelectedRow();
-        }
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.currentSelectedSupplierAccessRecord = e.data;
+                this.changeSelectedRow();
+            }
+        };
 
         gridConfig.onCellClick = (e) => {
             if (e.column && e.column.dataField === "isDefault" && e.data.isDefault === "F" && !this.domain.isScreenReadOnly) {
                 // Set the other items to false as there can only be one default
                 this.loginIdSupplierAccessGridData.forEach(row => {
                     row.isDefault = 'F';
-                })
+                });
                 e.data.isDefault = 'T';
 
                 // Save the data in domain for use when "Save" is pressed
                 this.domain.defaultSupplier.current = e.data;
                 this.domain.defaultSupplier.requestData = {
-                    acIdSupplierRelPk: e.data.acIdSupplierRelPk,
-                    loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-                    businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+                    "acIdSupplierRelPk": e.data.acIdSupplierRelPk,
+                    "loginId":           this.domain.currentSelectedLoginIdRecord.loginid,
+                    "businessUnit":      this.domain.currentSelectedLoginIdRecord.businessUnit
                 };
                 this.dataModified();
 

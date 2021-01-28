@@ -1,4 +1,4 @@
-// LINT_TAG 6D0B87099BEC24ED4D3A9953441F4FE264E0335D3403B7730A91CB1839D3C2D7
+// LINT_TAG 24C8C2C9D13664F5025E1B62959D9A1AEC4A60E42E76ECA72774A8D09D81FBF7
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
@@ -101,14 +101,16 @@ class gtEscalationListController extends gtEscalationController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.gtescalation.gtescalationresult');
-            } else {
-                self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
-                self.domain.selectedEscalation = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.gtescalation.gtescalationresult');
+                } else {
+                    self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
+                    self.domain.selectedEscalation = e.data;
+                }
             }
         };
-        
+
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gtEscalationListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gtEscalationListGenericName, self.gridConfigList, self.vari[0], false);

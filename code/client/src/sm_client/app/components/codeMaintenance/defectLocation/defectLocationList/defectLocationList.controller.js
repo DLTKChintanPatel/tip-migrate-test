@@ -1,4 +1,4 @@
-// LINT_TAG 20FB5559E3FBE86198E34DBA16301ED7264993E34EAC54B17810F70FE2A2A2C4
+// LINT_TAG C21E77C67D0E89FA26ACC42DB47CBF31C44B6DE65A3B0A41488FEF5247CF8A
 'use strict';
 import $log from 'hlog';
 import DefectLocationController from '../defectLocation.controller';
@@ -72,11 +72,13 @@ class DefectLocationListController extends DefectLocationController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;

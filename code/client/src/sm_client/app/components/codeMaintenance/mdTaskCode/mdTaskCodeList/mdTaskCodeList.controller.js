@@ -1,18 +1,18 @@
-// LINT_TAG F1AB286808F675F9C159441C433932FE3ED1C9787C0A68BEE56843AD4CE7B475
+// LINT_TAG BB7A2578A4B68482269697B82433B3DC6033B1FEC0996A45DB75A11E595A58D0
 'use strict';
 import $log from 'hlog';
-import MDTaskCodeController from '../mdTaskCode.controller'
+import MDTaskCodeController from '../mdTaskCode.controller';
 import GridController from './../../../grid/grid.controller';
-import { 
-    getGridInstance, 
+import {
+    getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
-    gridDoubleClick 
+    gridDoubleClick
 } from './../../../grid/grid.controller';
 
 class MDTaskCodeListController extends MDTaskCodeController {
     constructor(mdTaskCodeListService, dataService, $state, mdTaskCodeDomain, $stateParams, $q, $scope, $timeout, $location, mdTaskCodeService, messageDialogBoxService) {
-        super('mdTaskCodeList', dataService, mdTaskCodeDomain, mdTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super('mdTaskCodeList', dataService, mdTaskCodeDomain, mdTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -107,13 +107,15 @@ class MDTaskCodeListController extends MDTaskCodeController {
             getToolBarConfig(e, self, self.taskCodeGridContainer, self.taskCodeGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.mdtaskcode.mdtaskcodeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.mdtaskcode.mdtaskcodeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

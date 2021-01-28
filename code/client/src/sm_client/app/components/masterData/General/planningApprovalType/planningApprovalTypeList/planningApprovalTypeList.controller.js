@@ -1,4 +1,4 @@
-// LINT_TAG ABD0450CB6E9F84A51A3109AAEFC6229B5C8B7893FB663382EC433F097B6361A
+// LINT_TAG 99FE3F760373C58BB46D233BB8AC2151026351B7F6BF43F7955D204DF5F6417D
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from '../planningApprovalType.controller';
@@ -93,10 +93,12 @@ class PlanningApprovalTypeListController extends PlanningApprovalTypeController 
         };
 
         gridConfig.onRowClick = (e) => {
-            self.updateFocusedRow(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.updateFocusedRow(e.data);
 
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.planningapprovaltype.planningapprovaltypeformview');
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.planningapprovaltype.planningapprovaltypeformview');
+                }
             }
         };
 

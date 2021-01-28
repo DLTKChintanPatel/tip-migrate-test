@@ -1,4 +1,4 @@
-// LINT_TAG 30A5B52C57AEEB6B209648DE1712E469B7DA82802A85F3A58BABE200BC14C9B2
+// LINT_TAG F315544C668473438C2D91F459B0F5FDFD597C6D85994EC19869B38E57A895AC
 'use strict';
 import $log from 'hlog';
 import AcWorkDayController from '../acWorkDay.controller';
@@ -122,12 +122,14 @@ class AcWorkDayListController extends AcWorkDayController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                self.$state.go('app.accesscontrol.acworkday.acworkdayform');
-            } else {
-                self.domain.currentSelectedRecord = e.data;
-                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                self.changeSelectedRow(self);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.$state.go('app.accesscontrol.acworkday.acworkdayform');
+                } else {
+                    self.domain.currentSelectedRecord = e.data;
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                    self.changeSelectedRow(self);
+                }
             }
         };
 

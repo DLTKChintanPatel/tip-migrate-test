@@ -1,4 +1,4 @@
-// LINT_TAG 90800B89298A5997F3AF3C412C160D58289ADFFE68CD13555DE5698632C67A60
+// LINT_TAG 15EB7248B7FDF2082C4333EEF22D9DED7E050956ADCDD6DAEEAC4081DD6D3621
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -380,7 +380,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( e.data ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.loadAuditInstructionMemoText(e.data);
             }
         };

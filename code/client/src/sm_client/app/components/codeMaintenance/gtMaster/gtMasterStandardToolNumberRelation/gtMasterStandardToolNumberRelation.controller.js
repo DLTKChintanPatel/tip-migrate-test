@@ -1,4 +1,4 @@
-// LINT_TAG 5DE6931332F13579076F5B712753D7835244042C4CFA5364DF36B1FEEB255D51
+// LINT_TAG D5D51D4B51C3ED966BC50EE1D1E0C845EE084358D42182E613E725CA311511D0
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -172,16 +172,18 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (self.relationDataEdited == false) {
-                self.stnCurrentSelectedRecord = e.data;
-                this.currentRecordIndex = this.standardToolNumListGridData.indexOf(e.data);
-            }
-            let dataGrid = getGridInstance(self.gridStandardListContainer);
-            dataGrid.selectRows(self.stnCurrentSelectedRecord, false);
-            if ((self.stnCurrentSelectedRecord.businessUnit != self.userData.businessUnit)) {
-                self.disableDeleteButton = true;
-            } else {
-                self.disableDeleteButton = false;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (self.relationDataEdited == false) {
+                    self.stnCurrentSelectedRecord = e.data;
+                    this.currentRecordIndex = this.standardToolNumListGridData.indexOf(e.data);
+                }
+                let dataGrid = getGridInstance(self.gridStandardListContainer);
+                dataGrid.selectRows(self.stnCurrentSelectedRecord, false);
+                if ((self.stnCurrentSelectedRecord.businessUnit != self.userData.businessUnit)) {
+                    self.disableDeleteButton = true;
+                } else {
+                    self.disableDeleteButton = false;
+                }
             }
         };
 

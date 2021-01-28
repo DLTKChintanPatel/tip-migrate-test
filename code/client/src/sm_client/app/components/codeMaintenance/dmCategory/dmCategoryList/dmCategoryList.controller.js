@@ -1,4 +1,4 @@
-// LINT_TAG AA7CA3445081C4B31A3AE3F3C1136E1DCF6DEDA8411D60B7918118350B36F28D
+// LINT_TAG A42BD3F796F7DDF23873337AAA6C6571DEFD1FD7AB9772484E896591638315E0
 'use strict';
 import DMCategoryController from './../dmCategory.controller';
 import GridController from '../../../grid/grid.controller';
@@ -135,10 +135,12 @@ class DMCategoryListController extends DMCategoryController {
         };
 
         gridConfig.onRowClick = (e) => {
-            self.updateFocusedRow(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.updateFocusedRow(e.data);
 
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.dmcategory.dmcategoryformview');
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.dmcategory.dmcategoryformview');
+                }
             }
         };
 

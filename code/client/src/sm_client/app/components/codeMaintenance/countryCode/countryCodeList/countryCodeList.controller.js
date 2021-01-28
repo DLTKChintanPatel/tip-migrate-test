@@ -1,7 +1,7 @@
-// LINT_TAG 69B499C818B2D620BF0D5620EA9037676B3855E02CA2E17E3C265E2651FC2DF5
+// LINT_TAG 62365C7FA9C506ABE5238BF031B3C5F9505CE21A8D1D59853461E68C3CCC79FD
 'use strict';
 import $log from 'hlog';
-import CountryCodeController from '../countryCode.controller'
+import CountryCodeController from '../countryCode.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -128,15 +128,17 @@ class CountryCodeListController extends CountryCodeController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.clearDomainFlags();
-                this.$state.go('app.codemaintenance.countrycode.countrycodeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.clearDomainFlags();
+                    this.$state.go('app.codemaintenance.countrycode.countrycodeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
-        }
+        };
 
         return gridConfig;
     }
