@@ -1043,6 +1043,10 @@ public class OperationDAO extends BaseDAO {
                 extensionProperties.setAppliesToMfg("T");
             }
 
+            if (StringHelper.isNullorEmpty(extensionProperties.getCloneAssociatedSpecInst())) {
+                extensionProperties.setCloneAssociatedSpecInst("T");
+            }
+
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
             session.save(gOperationHist);
             if(requiredToolList != null && requiredToolList.size() > 0) {
@@ -1462,11 +1466,14 @@ public class OperationDAO extends BaseDAO {
                 gOp.setCommonOperation("F");
                 GOperationExt ext = new GOperationExt();
                 BeanUtils.copyProperties(gOp, ext);
-                if(isNull(ext.getAppliesToTc())) {
+                if(StringHelper.isNullorEmpty(ext.getAppliesToTc())) {
                     ext.setAppliesToTc("T");
                 }
-                if(isNull(ext.getAppliesToMfg())) {
+                if(StringHelper.isNullorEmpty(ext.getAppliesToMfg())) {
                     ext.setAppliesToMfg("T");
+                }
+                if (StringHelper.isNullorEmpty(ext.getCloneAssociatedSpecInst())) {
+                    ext.setCloneAssociatedSpecInst("T");
                 }
                 session.saveOrUpdate(gOp);
                 
