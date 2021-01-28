@@ -1,4 +1,4 @@
-// LINT_TAG 4C37825C874257D861DA5E63CE29983FEAEEA1F6472558C9C09FFF78CF9E1685
+// LINT_TAG FFE3923E93B7F1ED52659F217C34883B5B498A3B96DE5B06B6AA3C39C76AECE3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10480,6 +10480,8 @@ class ShopFloorExecutionController extends ComponentController {
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
             } else if (this.currentLowerRecord.traceByLotCode == 'T') {
+                this.openTransactMaterialLotCodePrompt();
+            } else if (this.currentLowerRecord.traceByLotCode == 'F' && this.currentLowerRecord.traceByInventoryItemNumber == 'F' && this.currentLowerRecord.traceBySerialNumber == 'F') {
                 this.openTransactMaterialLotCodePrompt();
             } else {
                 this.appliedThroughInventoryItemNumber = false;
