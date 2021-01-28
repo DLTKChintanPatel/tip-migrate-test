@@ -1043,6 +1043,10 @@ public class OperationDAO extends BaseDAO {
                 extensionProperties.setAppliesToMfg("T");
             }
 
+            if (StringHelper.isNullorEmpty(extensionProperties.getCloneAssociatedSpecInst())) {
+                extensionProperties.setCloneAssociatedSpecInst("T");
+            }
+
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
             session.save(gOperationHist);
             if(requiredToolList != null && requiredToolList.size() > 0) {
