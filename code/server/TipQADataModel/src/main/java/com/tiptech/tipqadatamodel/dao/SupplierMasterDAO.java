@@ -324,7 +324,7 @@ public class SupplierMasterDAO {
         if (qOptions.getJoins() != null) {
             for (String join : qOptions.getJoins()) {
                 if (!("T".equals(buInfo.getActivateSupplierBySiteCode()))){
-                    join.replaceAll("AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE" , "");
+                    join = join.replaceAll("AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE" , "");
                 }
                 sql.append(join);
                 sql.append("\n");
