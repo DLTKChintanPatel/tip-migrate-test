@@ -1,4 +1,4 @@
-// LINT_TAG FE029CE2BF1F52C56C4D0617307869119035DB39D276DA29FEAB9C6D436C28ED
+// LINT_TAG B8FFBE40390AD2D995DF545FCB1B218BE6C14799DC07B77D78E65A671232C419
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1452,8 +1452,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("AND n.nc_pn = :pn  \n");  
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append("AND nsm.sn = :sn  \n");  
-        }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
+        } else if ( StringUtils.isNotEmpty( lotCode ) ) {
           sb.append("AND nsm.lot_code = :lotCode  \n");  
         } 
         if ( StringUtils.isNotEmpty( heatCode ) ) {
@@ -1473,8 +1472,7 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("pn", pn); 
         if ( StringUtils.isNotEmpty( sn ) ) {
           query.setParameter("sn", sn);  
-        }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
+        } else if ( StringUtils.isNotEmpty( lotCode ) ) {
           query.setParameter("lotCode", lotCode);   
         } 
         if ( StringUtils.isNotEmpty( heatCode ) ) {

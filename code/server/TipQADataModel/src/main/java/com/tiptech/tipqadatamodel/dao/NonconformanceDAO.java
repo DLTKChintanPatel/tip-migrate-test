@@ -1,4 +1,4 @@
-// LINT_TAG E5977C2ACE6B53922C184CB6A634468F5E08317470405CC310C4088C2EAC0582
+// LINT_TAG CFB6D24CD5A9C8E8ACDCAD5E64C0D75BD04A5774B387626DFF802ABF9D2927A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4914,12 +4914,10 @@ public class NonconformanceDAO extends BaseDAO {
         
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append(" AND nsm.sn = :sn  \n");  
+        } else if ( StringUtils.isNotEmpty( lotCode ) ) {
+            sb.append(" AND nsm.lot_code = :lotCode  \n");
         }
-        
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
-          sb.append(" AND nsm.lot_code = :lotCode  \n");  
-        }
-        
+
         if ( StringUtils.isNotEmpty( heatCode ) ) {
           sb.append(" AND nsm.heat_code = :heatCode  \n");  
         }
@@ -4927,27 +4925,26 @@ public class NonconformanceDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( dateCode ) ) {
           sb.append(" AND nsm.date_code = :dateCode  \n");  
         }
-        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.addEntity(Nonconform.class);
         query.setParameter("businessUnit", businessUnit);
-        
-        if ( StringUtils.isNotEmpty( sn ) ) {
-          query.setParameter("sn", sn);  
-        }
-        if ( StringUtils.isNotEmpty( pn ) ) {
-          query.setParameter("pn", pn);  
-        }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
-          query.setParameter("lotCode", lotCode);   
-        } 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          query.setParameter("heatCode", heatCode);   
-        }
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          query.setParameter("dateCode", dateCode);   
-        }
+
+         if (StringUtils.isNotEmpty(sn)) {
+             query.setParameter("sn", sn);
+         } else if (StringUtils.isNotEmpty(lotCode)) {
+             query.setParameter("lotCode", lotCode);
+         }
+         if (StringUtils.isNotEmpty(pn)) {
+             query.setParameter("pn", pn);
+         }
+         if (StringUtils.isNotEmpty(heatCode)) {
+             query.setParameter("heatCode", heatCode);
+         }
+         if (StringUtils.isNotEmpty(dateCode)) {
+             query.setParameter("dateCode", dateCode);
+         }
 
         response = query.list();
         return response;
