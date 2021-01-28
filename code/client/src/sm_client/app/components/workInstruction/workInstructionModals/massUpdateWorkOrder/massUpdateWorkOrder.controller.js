@@ -1,4 +1,4 @@
-// LINT_TAG 298BA6FE8368BBEEDCB43750785C616A0DB1A790394E6C5B60C532801BA92514
+// LINT_TAG 1D52CE5C22AE5AC5A3B95D7DA91ADDCA12985A111952F534783BD23D929E6A78
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -25,15 +25,16 @@ class MassUpdateWorkOrderController {
     getSpecificInstructions(request, initializing) {
         if (!request) {
             request = {
-                "operationCode": this.currentStep.operationCode,
-                "partNumber":    this.currentWorkOrder.partNumber,
-                "partRevision":  this.currentWorkOrder.partRevision,
-                "workOrder":     this.currentStep.workOrder,
-                "stepOrder":     this.currentStep.stepOrder,
-                "subStepOrder":  this.currentStep.stepOrderSub,
-                "routeCode":     this.currentWorkOrder.templateRouteCodeUsed,
-                "routeNumber":   this.currentWorkOrder.templateRouteNumberUsed,
-                "businessUnit":  this.userData.businessUnit
+                "operationCode":  this.currentStep.operationCode,
+                "partNumber":     this.currentWorkOrder.partNumber,
+                "partRevision":   this.currentWorkOrder.partRevision,
+                "workOrder":      this.currentStep.workOrder,
+                "stepOrder":      this.currentStep.stepOrder,
+                "subStepOrder":   this.currentStep.stepOrderSub,
+                "opcodeRevision": this.currentStep.opcodeRevision ? this.currentStep.opcodeRevision : 0,
+                "routeCode":      this.currentWorkOrder.templateRouteCodeUsed,
+                "routeNumber":    this.currentWorkOrder.templateRouteNumberUsed,
+                "businessUnit":   this.userData.businessUnit
             };
         }
 
