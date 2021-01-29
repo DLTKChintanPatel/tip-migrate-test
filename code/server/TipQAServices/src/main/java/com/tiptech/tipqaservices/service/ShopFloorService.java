@@ -1,4 +1,4 @@
-// LINT_TAG DC12AD5E0E896BFDF75F5783F14226963E1C9F0F04C326E69F33FF70D172C241
+// LINT_TAG B397C08E92C0D6ACF3696B2C85887BBA98483715B227E65D4A2746E1EFA73F59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3750,7 +3750,7 @@ public class ShopFloorService {
                         }
                     }
                     //Capture the incomplete operation for a serial
-                    if(!isPriorOperationCompleteForSerial) {
+                    if(!isPriorOperationCompleteForSerial && isIncompletePriorStepOrder(woOpStepRelList.get(i))) {
                         SerialNumberListDTO serialNumberListDTO = new SerialNumberListDTO(req.getSerialNumbers().get(k));
                         serialNumberList.add(serialNumberListDTO);
 //                        compPriorSerial.add(woOpStepRelList.get(i).getOperationCode());
@@ -3779,6 +3779,11 @@ public class ShopFloorService {
         response.setFailedOpList(failedOpList);
 //        response.setCompPriorSerial(compPriorSerial);
         return response;
+    }
+
+    private Boolean isIncompletePriorStepOrder(WoOpStepResultDTO woOpStep) {
+        return (!("T".equals(woOpStep.getPreventIfPriorIncomplete()) && "A".equals(woOpStep.getOperationStatus()))
+                && (!"C".equals(woOpStep.getOperationStatus()) && !"A".equals(woOpStep.getOperationStatus()) && !"P".equals(woOpStep.getLaunchExternalType())));
     }
     
     public SerialListResponseDTO getNotWitnessedAssignedSNForOperation(SFEWitnessTransRequestDTO req){
