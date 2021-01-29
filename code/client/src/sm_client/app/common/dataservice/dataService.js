@@ -1,5 +1,5 @@
 
-// LINT_TAG ADE58B1D3600BDF0A78235F12CD5829E8F7E085DF92B418F8C34586AF7B40741
+// LINT_TAG E142CB10C4B3302481C087C1105E154515A17D0B4B5F871723D5B8013A0DD675
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9522,6 +9522,10 @@ class DataService {
 
     modifyBlankIpCriteria(params) {
         return this.doPut('ip/modifyBlankIpCrit', params);
+    }
+
+    getIPMasterRelationQueryResult(params) {
+        return this.doPut('ip/ipMasterRelationQuery', params);
     }
 
     getInventoryList(params) {

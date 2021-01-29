@@ -2,22 +2,20 @@
     <div class="row">   
         <div class="col-md-offset-9 col-md-3 col-sm-12">
             <label>
-                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.queryObject.rstatus"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:0')" >
+                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.queryObject.rstatus">
                 {{vm.vari[0].ACTIVE}}</label> 
             <button class="btn btn-md btn-default" ng-click="vm.clearScreen()">{{ vm.vari[0].CLEAR }}</button>
             <button class="btn btn-md btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].QUERY }}</button>
         </div>
     </div>
     <div class="row">   
-        <div class="col-md-12 col-sm-12">
+        <div class="col-md-6 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6 has-feedback">
-                    <input type="text" list="partNumberMRUList" class="form-control uppercase" ng-model="vm.domain.queryObject.partNumber" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:2')" >
+                    <input type="text" list="partNumberMRUList" class="form-control uppercase" ng-model="vm.domain.queryObject.partNumber" name="none" autocomplete="off">
                     <datalist id="partNumberMRUList">
                         <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
@@ -25,11 +23,11 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
+                <div class="col-md-3 col-sm-6">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
                 </div>
-                <div class="col-md-7 col-sm-6 col-xs-12">
-                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.currentLevel" name="none" autocomplete="off" >
+                <div class="col-md-5 col-sm-6">
+                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.operationCode" name="none" autocomplete="off" >
                 </div>
             </div>
         </div>
@@ -43,8 +41,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CURRENT_LEVEL}}">{{vm.vari[0].CURRENT_LEVEL}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.currentLevel" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CURRENT_LEVEL, 'Current_Level', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:19')" >
+                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.currLevel" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -52,8 +49,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PREVISOUS_LEVEL}}">{{vm.vari[0].PREVISOUS_LEVEL}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.previousLevel" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PREVISOUS_LEVEL, 'Previous_Level', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:20')">
+                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.previousLevel" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -61,8 +57,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CHANGE_DIRECTION}}">{{vm.vari[0].CHANGE_DIRECTION}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <select class="form-control" ng-model="vm.domain.queryObject.changeDirection"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CHANGE_DIRECTION, 'Change_Direction', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:21')" >
+                        <select class="form-control" ng-model="vm.domain.queryObject.changeDirection">
                             <option ng-repeat="select in vm.directionArray" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>
@@ -72,8 +67,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12 has-feedback">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.revisedBy" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:22')" >
+                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.changeId" name="none" autocomplete="off">
                         <span ng-click="vm.openLoginIdFindFormForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
@@ -82,8 +76,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CHANGE_SOURCE}}">{{vm.vari[0].CHANGE_SOURCE}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <select class="form-control" ng-model="vm.domain.queryObject.changeSource"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CHANGE_SOURCE, 'Change_Source', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:23')" >
+                        <select class="form-control" ng-model="vm.domain.queryObject.changeSource">
                             <option ng-repeat="select in vm.sourceArray" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>
@@ -93,8 +86,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REASON_CHANGED}}">{{vm.vari[0].REASON_CHANGED}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.reasonChangedSampling" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REASON_CHANGED, 'Reason_Changed', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:24')" >
+                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.changeReason" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -102,30 +94,37 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CURRENT_LEVEL_REVISION}}">{{vm.vari[0].CURRENT_LEVEL_REVISION}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="text" validate-number min="0" step="1" class="form-control " ng-model="vm.domain.queryObject.currentLevelRevision" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CURRENT_LEVEL_REVISION, 'Current_Level_Revision', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:25')" >
+                        <input type="text" validate-number min="0" step="1" class="form-control " ng-model="vm.domain.queryObject.currentLevelRevision" name="none" autocomplete="off">
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-5 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                        </div>
+                        <div class="col-md-7 col-sm-6 col-xs-12">
+                            <input type="date"  class="form-control" ng-model="vm.domain.queryObject.changeDateFrom"/>
+                        </div>
                     </div>
-                    <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="date" class="form-control " ng-model="vm.domain.queryObject.dateRevised"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:26')" >
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-5 col-sm-6">
+                            <label class="wrap-lablel"  style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                        </div>
+                        <div class="col-md-7 col-sm-6 col-xs-12">
+                            <input type="date" class="form-control" ng-model="vm.domain.queryObject.changeDateTo"/>
+                        </div>
                     </div>
-                </div>
+                </fieldset>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-3 col-md-6 col-sm-6">
-                        <div id="disContSampl" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.disContSampl"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DISCONTINUE_SAMPLING, 'Discontinue_Z14_Sampling', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:27')" ></div>
+                        <div id="disContSampl" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.discontinue"></div>
                         <label>{{vm.vari[0].DISCONTINUE_SAMPLING}} </label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-3 col-md-6 col-sm-6">
-                        <div id="recordUsedInSampling" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.recordUsedInSampling"
-                        ng-focus="vm.helpModalListener(vm.vari[0].RECORD_USED_IN_SAMPLING, 'Record_Used_In_Sampling', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:28')" ></div>
+                        <div id="recordUsedInSampling" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.useAsSamp"></div>
                         <label>{{vm.vari[0].RECORD_USED_IN_SAMPLING}} </label>
                     </div>
                 </div>

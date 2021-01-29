@@ -1,10 +1,11 @@
-// LINT_TAG 6C65E116DB13A9CF0F0C01CAAA903E264CE3E4E2E2F9D72010B8FC0C1DE2825B
+// LINT_TAG 1AC26BCB39D93A179DBD426646559F6BE02DA2CB5D31C8BEDC98AD45E3A06A45
 'use strict';
 import $log from 'hlog';
 import IpMasterRelationController from '../ipMasterRelation.controller';
 import GridController from '../../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { openLoginIdFindForm } from "../../../common/loginIdFindForm/loginIdFindForm.controller";
 
 class IpMasterRelationQueryController extends IpMasterRelationController {
     constructor(ipMasterRelationQueryService, dataService, $state, ipmasterrelationdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -75,22 +76,21 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
 
     performQuery() {
         let params = {
-            "businessUnit":             this.userData.businessUnit,
-            "partNumber":               this.domain.queryObject.partNumber,
-            "operationCode":            this.domain.queryObject.operationCode,
-            "currentLevel":             this.domain.queryObject.currentLevel,
-            "previousLevel":            this.domain.queryObject.previousLevel,
-            "changeDirection":          this.domain.queryObject.changeDirection,
-            "revisedBy":                this.domain.queryObject.revisedBy,
-            "changeSource":             this.domain.queryObject.changeSource,
-            "reasonChangedSampling":    this.domain.queryObject.reasonChangedSampling,
-            "currentLevelRevision":     this.domain.queryObject.currentLevelRevision,
-            "dateRevised":              this.domain.queryObject.dateRevised ? this.dateToFrmtDate(this.domain.queryObject.dateRevised) : this.domain.queryObject.dateRevised,
-            "disContSampl":             this.domain.queryObject.disContSampl ? (this.domain.queryObject.disContSampl == true ? "T" : "F") : null,
-            "recordUsedInSampling":     this.domain.queryObject.recordUsedInSampling ? (this.domain.queryObject.recordUsedInSampling == true ? "T" : "F") : null,
-            "recordUsedInFirstRcptChk": this.domain.queryObject.recordUsedInFirstRcptChk ? (this.domain.queryObject.recordUsedInFirstRcptChk == true ? "T" : "F") : null,
-            "recordUsedInSkipLotChk":   this.domain.queryObject.recordUsedInSkipLotChk ? (this.domain.queryObject.recordUsedInSkipLotChk == true ? "T" : "F") : null,
-            "rStatus":                  this.domain.queryObject.rstatus == "T" ? "A" : "I"
+            "businessUnit":         this.userData.businessUnit,
+            "partNumber":           this.domain.queryObject.partNumber,
+            "operationCode":        this.domain.queryObject.operationCode,
+            "currLevel":            this.domain.queryObject.currLevel,
+            "previousLevel":        this.domain.queryObject.previousLevel,
+            "changeDirection":      this.domain.queryObject.changeDirection,
+            "changeId":             this.domain.queryObject.changeId,
+            "changeSource":         this.domain.queryObject.changeSource,
+            "changeReason":         this.domain.queryObject.changeReason,
+            "currentLevelRevision": this.domain.queryObject.currentLevelRevision,
+            "changeDateFrom":       this.domain.queryObject.changeDateFrom ? this.dateToFrmtDate(this.domain.queryObject.changeDateFrom) : this.domain.queryObject.changeDateFrom,
+            "changeDateTo":         this.domain.queryObject.changeDateTo ? this.dateToFrmtDate(this.domain.queryObject.changeDateTo) : this.domain.queryObject.changeDateTo,
+            "discontinue":          this.domain.queryObject.discontinue ? (this.domain.queryObject.discontinue == true ? "T" : "F") : null,
+            "useAsSamp":            this.domain.queryObject.recordUsedInSampling ? (this.domain.queryObject.useAsSamp == true ? "T" : "F") : null,
+            "rStatus":              this.domain.queryObject.rstatus == "T" ? "A" : "I"
         };
         this.ipMasterRelationQueryService.getIpMasterRelationQueryResult(params).then(data =>{
             if (data.message) {
@@ -103,7 +103,7 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
                 // this.domain.clear();
-                this.$state.go( 'app.rimasterrelation.rimasterrelationlist' );
+                this.$state.go( 'app.ipmasterrelation.ipmasterrelationlist' );
             }
         });
     }
@@ -111,7 +111,6 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
     clearScreen() {
         this.initializeVariables();
     }
-
 
     openPartFindForQuery () {
         this.findPartFamily = false;
@@ -134,6 +133,17 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
     }
 
+    openLoginIdFindFormForQuery() {
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(rowData) {
+        angular.element('#loginIdQuery').modal('hide');
+        if (rowData && rowData[0].loginId) {
+            this.domain.queryObject.changeId = rowData[0].loginId;
+        }
+    }
 }
 
 export default IpMasterRelationQueryController;
