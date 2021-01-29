@@ -1,4 +1,4 @@
-// LINT_TAG F0A6B520A5EE3C7C12ADD366F04B2734CB8B2EC02334F09453ED97972B3400A9
+// LINT_TAG 982AF70FB771083469E9D39BD25038A2B8F956304882149C6F689B747FB5F460
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -69,6 +69,7 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
 import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
+import com.tiptech.tipqaservices.dto.IpSampLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSkipLotAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSkipLotListResponseDTO;
@@ -1354,6 +1355,22 @@ public class IPInspectionController {
             System.out.println(request.toString());
             logger.error("Exception Occured : " + ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ip/saveUpdateIpSampleLevelList", method = RequestMethod.PUT)
+    public @ResponseBody IpSampLevelSaveUpdateRequestDTO saveUpdateRiSampleLevelList(@RequestBody IpSampLevelSaveUpdateRequestDTO request) {
+        IpSampLevelSaveUpdateRequestDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = inspectionService.saveUpdateIpSampLevel(request);
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new IpSampLevelSaveUpdateRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ ex.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

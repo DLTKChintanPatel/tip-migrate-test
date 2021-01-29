@@ -10135,4 +10135,5 @@ PO_LINE_STATUS=PO Line Status
 
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 PIVOT_GRID = Pivot Grid
-
+ACTIVE_IP_MASTER_EXIST = A Duplicate Active IP Master record already exist in the database. Please re-enter.
+DEACTIVE_IP_MASTER_EXIST = A Duplicate Deactive IP Master record already exist in the database. Please re-enter.
