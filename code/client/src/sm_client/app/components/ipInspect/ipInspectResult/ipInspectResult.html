@@ -770,9 +770,9 @@
 <!-- MemoText Find Form -->
 <tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
 
-<tipspcpastresultsdetails lang='vm.vari[0]' pagescope='vm'></tipspcpastresultsdetails>
+<tipspcpastresultsdetails lang='vm.vari[0]' ng-if="vm.findFormLoaded.spcPastResultsDetails" pagescope='vm'></tipspcpastresultsdetails>
 
-<tipuidform lang="vm.vari[0]" parentscope="vm"></tipuidform>
+<tipuidform lang="vm.vari[0]" ng-if="vm.findFormLoaded.uidForm" parentscope="vm"></tipuidform>
 
 <!-- Audit trail grid model -->
 <div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

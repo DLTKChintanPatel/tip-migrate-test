@@ -1,4 +1,4 @@
-// LINT_TAG D67948130281E1F96737111B15779D4C60D845B4CCD7A56DBC02346650F1F458
+// LINT_TAG EC3776F3437F9E3EDC579CA554C03C31933D8757AAC9FE0874606F68B3C8CAE9
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -20,6 +20,7 @@ class IpInspectResultController extends IpInspectController {
         this.state = $state;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.timeout = $timeout;
 
         this.ipInspectResultService = ipInspectResultService;
         this.tcDetailService = tcDetailService;
@@ -40,6 +41,7 @@ class IpInspectResultController extends IpInspectController {
         this.isCreateNcDisable = false;
         this.originalInspectorRemarks = "";
         this.currentInspectorRemarks = "";
+        this.findFormLoaded = {};
         this.totalNcQtyInLinkedNC = 0;
         this.quantities = {
             "openQuantity":       0,
@@ -3259,12 +3261,15 @@ class IpInspectResultController extends IpInspectController {
     }
 
     actuallyViewSpcPastResults() {
-        let params = {
-            "partNumber":   this.inspectionData.ipRec.partNumber,
-            "machine":      'FROMIP',
-            "businessUnit": this.inspectionData.ipRec.businessUnit
-        };
-        openStandaloneSpcPastResultsDetails(params);
+        this.findFormLoaded.spcPastResultsDetails = true;
+        this.timeout(() => {
+            let params = {
+                "partNumber":   this.inspectionData.ipRec.partNumber,
+                "machine":      'FROMIP',
+                "businessUnit": this.inspectionData.ipRec.businessUnit
+            };
+            openStandaloneSpcPastResultsDetails(params);
+        }, 0);
     }
 
     openTraceableHistory() {
@@ -3421,7 +3426,10 @@ class IpInspectResultController extends IpInspectController {
             row.dateUidConfirmed = row.dateConfirmed;
             row.whoUidConfirmed = row.whoConfirmed;
         }
-        openUidForm(this, rows, true);
+        this.findFormLoaded.uidForm = true;
+        this.timeout(() => {
+            openUidForm(this, rows, true);
+        }, 0);
     }
 
     uidFormGridClickOK () {

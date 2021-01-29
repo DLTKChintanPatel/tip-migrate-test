@@ -1,4 +1,4 @@
-// LINT_TAG C474CE3F26CE5089AA48ED7D16EB9A3AD91502C7EA1B2407C2F5BECB7A340011
+// LINT_TAG 899A6D0A39F914663B22A52C24068EB09A818B8941C16F47B8AF61960899526E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,10 +10,11 @@ import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFin
 import poNumberFindForm from '../../../common/poNumberFindForm/poNumberFindForm';
 import DepartmentFindForm from '../../../common/contractFindForm/contractFindForm';
 import zoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
+import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 
 let gtMasterIdentification = angular.module('gtMasterIdentification', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'manufacturerfindform', 'partnumberfindform', locationCodeFindForm.name, skillLevelFindForm.name, DepartmentFindForm.name, zoomMemoForm.name,
-    poNumberFindForm.name
+    poNumberFindForm.name, 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

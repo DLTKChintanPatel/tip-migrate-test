@@ -1,4 +1,4 @@
-// LINT_TAG F21BF8C897D6546B37BF3E941D0B51370E6F34A2778A5998E6858C0CB62AA10E
+// LINT_TAG A1F512F3274D663E7AF199044D3018C7E671CFD8710D0E195400A982591FA772
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -19,7 +19,7 @@ class IpInspectInspectController extends IpInspectController {
         super( 'ipInspectInspect', dataService, ipinspectdomain, ipInspectInspectService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService );
         this.$scope = $scope;
         this.$compile = $compile;
-        this.$timeout = $timeout;
+        this.timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
 
         this.state = $state;
@@ -42,6 +42,7 @@ class IpInspectInspectController extends IpInspectController {
         this.validatingSkillLevel = false;
         this.validatingSkillLevelValue = null;
         this.validatingSkillLevelValueSn = null;
+        this.findFormLoaded = {};
 
         this.isReload = false;
         this.domain.setFlagChange( false );
@@ -637,7 +638,7 @@ class IpInspectInspectController extends IpInspectController {
                     e.cancel = true;
                 }
             }
-            // this.$timeout(() => {
+            // this.timeout(() => {
             //     e.component.selectRows([ e.data ], false);
             // }, 100);
             if (e.cancel != true) {
@@ -1358,8 +1359,11 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     findFormCommonCrit () {
-        angular.element( '#commonCriteriaQuery' ).modal( 'show' );
-        openCommonCriteriaFindForm( this, "IP" );
+        this.findFormLoaded.commonCriteriaFindForm = true;
+        this.timeout(() => {
+            angular.element( '#commonCriteriaQuery' ).modal( 'show' );
+            openCommonCriteriaFindForm( this, "IP" );
+        }, 0);
     }
 
     commonCriteriaFindFormGridClickOK ( rowData ) {
@@ -2566,8 +2570,11 @@ class IpInspectInspectController extends IpInspectController {
 
     openAssetNumberFindForm() {
         if (!this.toolNumEntry.toolBeingValidated) {
-            angular.element('#assetNumberQuery').modal('show');
-            openAssetNumberFindForm(this, false, null, null);
+            this.findFormLoaded.assetNumberFindForm = true;
+            this.timeout(() => {
+                angular.element('#assetNumberQuery').modal('show');
+                openAssetNumberFindForm(this, false, null, null);
+            }, 0);
         }
     }
 
@@ -3223,7 +3230,7 @@ class IpInspectInspectController extends IpInspectController {
                         }
                     }
                     if (this.isInPollingMode) {
-                        this.$timeout(() => {
+                        this.timeout(() => {
                             if (this.isInPollingMode) {
                                 this.machineFunction(url, params, index);
                             }
@@ -3336,7 +3343,10 @@ class IpInspectInspectController extends IpInspectController {
 
     openSkillLevelOverride() {
         if (this.selectedCriteria) {
-            openSkillLevelOverride(this, 'IP_RESULT', 'IP', this.selectedCriteria.pk);
+            this.findFormLoaded.skillLevelOverrideModal = true;
+            this.timeout(() => {
+                openSkillLevelOverride(this, 'IP_RESULT', 'IP', this.selectedCriteria.pk);
+            }, 0);
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 390E045E6456F4CC84244348195DF5B87AAE417429F3821A0E11DB2302350428
+// LINT_TAG F71D93A415D824B039DA848DB27CD5E4ABE0DF7A19F5F052A9CE6F407B9CFC8B
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -2560,9 +2560,10 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "businessUnit":   this.itemMasterRecord.businessUnit,
                 "drilldownType":  type
             };
-            this.timeout(() => {
-                showInfoDrilldown(this, caption, params);
-            }, 0);
+            // this.findFormLoaded.infoDrillDownFindForm = true;
+            // this.timeout(() => {
+            showInfoDrilldown(this, caption, params);
+            // }, 0);
         }
     }
 

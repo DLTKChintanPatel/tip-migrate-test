@@ -1,4 +1,4 @@
-// LINT_TAG 643054A4683411CED01F266E7407775E8637BE7449C4A95BA2D64EE09412D277
+// LINT_TAG 9F73C6A427206A70A96578D774338B64E6D5C0E1F0137002E950CA27C327F86F
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -15,6 +15,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         super("gtProcessToolCriteria", dataService, gtprocessdomain, gtProcessToolCriteriaService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.$compile = $compile;
         this.scope = $scope;
+        this.timeout = $timeout;
 
         this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
         this.gtToolCriteriaGridContainer = this.enums.GT_TOOL_CRITERIA_GRID_CONTAINER;
@@ -36,6 +37,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.validatingSkillLevel = false;
         this.validatingSkillLevelValue = null;
         this.validatingSkillLevelValueSn = null;
+        this.findFormLoaded = {};
 
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "processToolCriteria tip:logout", event );
@@ -81,8 +83,15 @@ class GtProcessToolCriteriaController extends GtProcessController {
             this.validatingSkillLevel = true;
             this.validatingSkillLevelValue = params.value;
             this.validatingSkillLevelValueSn = params.valueSn;
-            checkSkillValidation(this, params);
+            this.findFormLoaded.skillValidation = true;
+            this.timeout(() => {
+                checkSkillValidation(this, params);
+            }, 0);
         }
+    }
+
+    openSkillValidation(params) {
+
     }
 
     hasTriedValidation (critCode, gtCalResultPk) {
@@ -1283,8 +1292,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     findFormCommonCrit () {
-        angular.element( '#commonCriteriaQuery' ).modal( 'show' );
-        openCommonCriteriaFindForm( this, "GT" );
+        this.findFormLoaded.commonCriteriaFindForm = true;
+        this.timeout(() => {
+            angular.element( '#commonCriteriaQuery' ).modal( 'show' );
+            openCommonCriteriaFindForm( this, "GT" );
+        }, 0);
     }
 
     commonCriteriaFindFormGridClickOK ( rowData ) {
@@ -1540,8 +1552,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     openAssetNumberFindFormModal() {
-        angular.element('#assetNumberQuery').modal('show');
-        openAssetNumberFindForm(this, false);
+        this.findFormLoaded.assetNumberFindForm = true;
+        this.timeout(() => {
+            angular.element('#assetNumberQuery').modal('show');
+            openAssetNumberFindForm(this, false);
+        }, 0);
     }
 
     assetNumberFindFormGridClickOK(dataList, multiSelect) {
@@ -1612,7 +1627,10 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     openSkillLevelOverride() {
         if (this.selectedCriteria) {
-            openSkillLevelOverride(this, 'GT_CAL_RESULT', 'GT', this.selectedCriteria.gtCalResultPk);
+            this.findFormLoaded.skillLevelOverrideModal = true;
+            this.timeout(() => {
+                openSkillLevelOverride(this, 'GT_CAL_RESULT', 'GT', this.selectedCriteria.gtCalResultPk);
+            }, 0);
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 3E254996F362835ECF1A9028286B73FDB12CCD5D255450454CF023CDB5452B4E
+// LINT_TAG B08AECF93DB6C0DF2AF381524E8DF142E25487AA0C0A7622DFF671D4A153AA86
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,9 +9,10 @@ import CriticalityCodeFindForm from '../../../common/criticalityCodeFindForm/cri
 import AssetLimitaionFindForm from '../../../common/assetLimitaionFindForm/assetLimitaionFindForm';
 import LocationFindForm from '../../../common/locationFindForm/locationFindForm';
 import DepartmentFindForm from '../../../common/contractFindForm/contractFindForm';
+import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 
 let gtMasterToolStatus = angular.module('gtMasterToolStatus', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', CriticalityCodeFindForm.name, AssetLimitaionFindForm.name, LocationFindForm.name, DepartmentFindForm.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', CriticalityCodeFindForm.name, AssetLimitaionFindForm.name, LocationFindForm.name, DepartmentFindForm.name, 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

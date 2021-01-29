@@ -1,4 +1,4 @@
-// LINT_TAG D4F38FA9E2C3184E3FC4BC8A5F0FF149B4204B231C1856461423928EB1761F22
+// LINT_TAG 78F1140421923DC412FC5C80D2FACB380106562886508B88759056B177364BB1
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,11 +10,13 @@ import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linke
 import standardTextFindForm from '../../../common/standardTextFindForm/standardTextFindForm';
 import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
 import locationFindForm from '../../../common/locationFindForm/locationFindForm';
+import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm';
 
 let GtProcessCaliResults = angular.module('gtProcessCaliResults', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'standardtextfindform', 'assetnumberfindform', 'locationfindform',
     infoDrilldownForm.name,
-    LinkedNcCreationPrompt.name
+    LinkedNcCreationPrompt.name,
+    SupplierFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
