@@ -1,4 +1,4 @@
-// LINT_TAG E59AFA2FA294E4BD42CE56124C6AA57B05783838E775AC3493D3A76EA1D03C0
+// LINT_TAG 387B2C80574E26C576724B505519979580E3A4FA195FC94C49F49511F57529A5
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -29,7 +29,6 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
         this.samplingHistoryListGridContainer = this.enums.IP_MASTER_SAMPLING_HISTORY_LIST_GRID_CONTAINER;
         this.samplingHistoryListGenericName = this.enums.IP_MASTER_SAMPLING_HISTORY_LIST_GENERIC_NAME;
         this.samplingHistoryList = [];
-        this.populateTemp();
         // this.riSampleType = [{"riSampleType":"AUTO"},{"riSampleType":"Z14"},{"riSampleType":"1916"}]
 
         $scope.$on( 'tip:logout', () => {
@@ -63,13 +62,6 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
         } );
 
         this.loadGridData();
-    }
-    populateTemp() {
-        this.domain.selectedListRow = new Object();
-        this.domain.selectedListRow.ipMasterPk = 1;
-        this.domain.selectedListRow.partNumber = "MK-LOT";
-        this.domain.selectedListRow.businessUnit = 'PRD';
-        this.domain.selectedListRow.operationCode = 'ASSY';
     }
 
     loadGridData() {

@@ -1,4 +1,4 @@
-// LINT_TAG 1AC26BCB39D93A179DBD426646559F6BE02DA2CB5D31C8BEDC98AD45E3A06A45
+// LINT_TAG D28571725B08D6EC107965CF0BFEAA24D1EDE8DDD8180E0EA5F7D105ACA509D9
 'use strict';
 import $log from 'hlog';
 import IpMasterRelationController from '../ipMasterRelation.controller';
@@ -99,7 +99,7 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
             } else {
                 this.domain.clear();
                 this.domain.headerFlagsReset();
-                this.domain.ipMasterRelGridData = data.ipMasterRelationList;
+                this.domain.ipMasterRelGridData = data.ipMasterList;
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
                 // this.domain.clear();

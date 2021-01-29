@@ -29,7 +29,7 @@
                 <div class="col-md-8 col-sm-6 has-feedback">
                     <input type="text" ng-model="vm.domain.selectedListRow.operationCode" class="form-control" capitalize="true"
                      ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.ipMasterPk > 0 || vm.domain.operationCodeDisabled" name="none" autocomplete="off">
-                    <span ng-hide="vm.domain.operationCodeDisabled" ng-click="!vm.isIpMasterViewOnly() && vm.openPartFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
+                     <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -110,7 +110,8 @@
 <!-- Find Forms -->
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' style="z-index: 1070;"></tipinfodrilldownform>
-
+<!-- Operation Code -->
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
 
 
 
