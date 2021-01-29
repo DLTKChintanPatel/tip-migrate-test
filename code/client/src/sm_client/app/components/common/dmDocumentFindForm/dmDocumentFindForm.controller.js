@@ -1,4 +1,4 @@
-// LINT_TAG DBA0138B511355B503E43EF06C26855836FE26EC09D184D40D2F8707562D2434
+// LINT_TAG ABD0C5A60E53A2A23A0E4DB4E53FFFC9AB0190B33425E4408B3622D4B4755323
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -24,6 +24,7 @@ class DmDocumentFindFormController extends ComponentController {
         this.timeout = $timeout;
         this.dataService = dataService;
         this.scope = $scope;
+        this.findFormLoaded = {};
         var generateUid = function (separator) {
             var delim = separator || "-";
             function S4() {
@@ -370,8 +371,11 @@ class DmDocumentFindFormController extends ComponentController {
     }
 
     openProjectFindForm() {
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this);
+        this.findFormLoaded.projectFindForm = true;
+        this.timeout(() => {
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this);
+        }, 0);
     }
 
     projectFindFormGridClickOK(selectedRow) {
@@ -384,8 +388,11 @@ class DmDocumentFindFormController extends ComponentController {
     }
 
     openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
+        this.findFormLoaded.contractFindForm = true;
+        this.timeout(() => {
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
     }
 
     contractFindFormGridClickOK(selectedRow) {
@@ -396,8 +403,11 @@ class DmDocumentFindFormController extends ComponentController {
     }
 
     openFactoryFindForm() {
-        angular.element('#factoryQuery').modal('show');
-        openFactoryFindForm(this);
+        this.findFormLoaded.factoryFindForm = true;
+        this.timeout(() => {
+            angular.element('#factoryQuery').modal('show');
+            openFactoryFindForm(this);
+        }, 0);
     }
 
     factoryFindFormGridClickOK(selectedRow) {
@@ -408,8 +418,11 @@ class DmDocumentFindFormController extends ComponentController {
     }
 
     openLocationFindForm() {
-        angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this);
+        this.findFormLoaded.locationFindForm = true;
+        this.timeout(() => {
+            angular.element('#locationQuery').modal('show');
+            openLocationFindForm(this);
+        }, 0);
     }
 
     locationFindFormGridClickOK(selectedRow) {
@@ -420,8 +433,11 @@ class DmDocumentFindFormController extends ComponentController {
     }
 
     openProgramFindForm() {
-        angular.element('#programQuery').modal('show');
-        openProgramFindForm(this);
+        this.findFormLoaded.programFindForm = true;
+        this.timeout(() => {
+            angular.element('#programQuery').modal('show');
+            openProgramFindForm(this);
+        }, 0);
     }
 
     programFindFormGridClickOK(selectedRow) {
@@ -432,8 +448,11 @@ class DmDocumentFindFormController extends ComponentController {
     }
 
     openCustomerFindForm() {
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this);
+        this.findFormLoaded.customerFindForm = true;
+        this.timeout(() => {
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
     }
 
     customerFindFormGridClickOK(selectedRow) {
@@ -444,7 +463,10 @@ class DmDocumentFindFormController extends ComponentController {
     }
 
     openPartNumberFindForm () {
-        openPartNumberFindForm( this, true );
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm( this, true );
+        }, 0);
     }
 
     partNumberFindFormGridClickOK (selectedRow) {
@@ -455,8 +477,11 @@ class DmDocumentFindFormController extends ComponentController {
     }
 
     openDepartmentFindForm() {
-        angular.element( '#departmentQuery' ).modal( 'show' );
-        openDepartmentFindForm( this );
+        this.findFormLoaded.departmentFindForm = true;
+        this.timeout(() => {
+            angular.element( '#departmentQuery' ).modal( 'show' );
+            openDepartmentFindForm( this );
+        }, 0);
     }
 
     departmentFindFormGridClickOK (selectedRow) {
@@ -467,21 +492,30 @@ class DmDocumentFindFormController extends ComponentController {
     }
 
     openAssignedToFindForm() {
-        this.loginIdFind = "assignedTo";
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, false);
+        this.findFormLoaded.loginIdFindForm = true;
+        this.timeout(() => {
+            this.loginIdFind = "assignedTo";
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this, false);
+        }, 0);
     }
 
     openOwnerFindForm() {
-        this.loginIdFind = "owner";
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, false);
+        this.findFormLoaded.loginIdFindForm = true;
+        this.timeout(() => {
+            this.loginIdFind = "owner";
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this, false);
+        }, 0);
     }
 
     openAuthorFindForm() {
-        this.loginIdFind = "author";
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, false);
+        this.findFormLoaded.loginIdFindForm = true;
+        this.timeout(() => {
+            this.loginIdFind = "author";
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this, false);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK(data) {

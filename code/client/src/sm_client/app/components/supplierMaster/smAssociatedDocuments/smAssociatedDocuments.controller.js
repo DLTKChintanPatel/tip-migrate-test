@@ -1,4 +1,4 @@
-// LINT_TAG 85E06C5AAD71AEDEB20B6AA2294761184AC4BC9FB43F7A73F03DAED2AC818D25
+// LINT_TAG 188339846D1AC00A4A0CF4D0713B09D6D531AF02D57038FE521FCAE7F924B2BC
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -17,11 +17,12 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
         this.location = $location;
         this.$compile = $compile;
+        this.timeout = $timeout;
         this.restService = restService;
         this.fromState = $stateParams.fromState;
         this.stateName = $state.current.name;
         this.smAssociatedDocumentsService = smAssociatedDocumentsService;
-        this.timeout = $timeout;
+        this.findFormLoaded = {};
         this.smAssociatedDocumentsGridContainer = 'smAssociatedDocumentsGridContainer';
         this.smDocumentsSubmittalGridContainer = 'smDocumentsSubmittalGridContainer';
         this.smAssociatedDocumentsGridConfig = this.getListGridConfig();
@@ -422,8 +423,11 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     }
 
     openDmDocumentFindForm () {
-        angular.element('#dmDocumentFindFormModal').modal('show');
-        openDmDocumentFindForm(this, false);
+        this.findFormLoaded.dmTemplateFindForm = true;
+        this.timeout(() => {
+            angular.element('#dmDocumentFindFormModal').modal('show');
+            openDmDocumentFindForm(this, false);
+        }, 0);
     }
 
     selectDmDocumentFind (selectedRow) {
@@ -786,8 +790,11 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     }
 
     openReceiverFindForm () {
-        angular.element( '#receiverQuery' ).modal( 'show' );
-        openReceiverFindForm( this );
+        this.findFormLoaded.receiverFindForm = true;
+        this.timeout(() => {
+            angular.element( '#receiverQuery' ).modal( 'show' );
+            openReceiverFindForm( this );
+        }, 0);
     }
 
     receiverFindFormGridClickOK ( selectedRow ) {
@@ -798,8 +805,11 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     }
 
     insertPoNumber () {
-        angular.element( '#poNumberQuery' ).modal( 'show' );
-        openPoNumberFindForm( this, true );
+        this.findFormLoaded.poNumberFindForm = true;
+        this.timeout(() => {
+            angular.element( '#poNumberQuery' ).modal( 'show' );
+            openPoNumberFindForm( this, true );
+        }, 0);
     }
 
     poNumberFindFormGridClickOK ( selectedRow ) {
