@@ -1,4 +1,4 @@
-// LINT_TAG 7437341A71A04098DF2A5745EE0D6DB5C28C5A9812FE9D90FAED064CE6512CC
+// LINT_TAG DA976A1EC34099465C139D8E8FED1EB2E9CDCA9B8ED74B76F0605D8532B709B4
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.IpMaster;
@@ -11,6 +11,8 @@ public class IpSampLevelSaveUpdateRequestDTO extends BaseRequestDTO {
     private List<IpSampLevel> ipSampLevelList;
     private IpMaster ipMaster;
     private boolean isCreating;
+    private boolean isDeleting;
+    private boolean isReactivating;
 
     public List<IpSampLevel> getIpSampLevelList() {
         return ipSampLevelList;
@@ -28,11 +30,27 @@ public class IpSampLevelSaveUpdateRequestDTO extends BaseRequestDTO {
         this.ipMaster = ipMaster;
     }
 
-    public boolean isCreating() {
+    public boolean getIsCreating() {
         return isCreating;
     }
 
-    public void setCreating(boolean creating) {
-        isCreating = creating;
+    public void setIsCreating(boolean isCreating) {
+        this.isCreating = isCreating;
+    }
+
+    public boolean getIsDeleting() {
+        return isDeleting;
+    }
+
+    public void setIsDeleting(boolean isDeleting) {
+        this.isDeleting = isDeleting;
+    }
+
+    public boolean getIsReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean isReactivating) {
+        this.isReactivating = isReactivating;
     }
 }

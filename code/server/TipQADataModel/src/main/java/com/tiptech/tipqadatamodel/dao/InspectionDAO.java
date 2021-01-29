@@ -1,4 +1,4 @@
-// LINT_TAG 4E2870A4196E128E3F7DFDFC3C52A829D7E315D89FEEABD671B737C428C5501B
+// LINT_TAG 8CB12DBE0096BA7BD5A680CE287B004ECA0E12A0C388FFA5DC3757830C82604C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpSampLevel;
+import com.tiptech.tipqadatamodel.domain.IpSampLevelHist;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
@@ -3679,6 +3680,17 @@ public class InspectionDAO extends BaseDAO {
     }
 
     @Transactional
+    public List<IpSampLevelHist> getIpSampLevelHistList(long riMasterPk, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(IpSampLevelHist.class);
+        cr.add(Restrictions.in("ipMasterPk", riMasterPk));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<IpSampLevelHist> response = cr.list();
+        return response;
+    }
+
+    @Transactional
     public List<IpSampLevel> getIpSampLevel(IpSampLevelQueryRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpSampLevel.class);
@@ -3690,7 +3702,7 @@ public class InspectionDAO extends BaseDAO {
 
     public List<IpMaster> getIpMasterList(IpMasterRelationQueryDTO request) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append(" SELECT IP_MASTER.IP_MASTER_PK, PART_NUMBER, OPERATION_CODE, IP_MASTER.R_STATUS, IP_MASTER.BUSINESS_UNIT ");
+        sql.append(" SELECT DISTINCT IP_MASTER.IP_MASTER_PK, PART_NUMBER, OPERATION_CODE, IP_MASTER.R_STATUS, IP_MASTER.BUSINESS_UNIT ");
         sql.append(" FROM IP_MASTER LEFT JOIN IP_SAMP_LEVEL ");
         sql.append(" ON IP_MASTER.IP_MASTER_PK = IP_SAMP_LEVEL.IP_MASTER_PK ");
         sql.append(" WHERE IP_MASTER.BUSINESS_UNIT = :businessUnit ");
