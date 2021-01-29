@@ -1,4 +1,4 @@
-// LINT_TAG EB974C49EDF7F4D64BEC55A336FC16EE75712BD76C1A9E5E4021A4A4B99F1DC
+// LINT_TAG C0B48E98F74F3469A026C6028568C6B2C231DDD77F125B160F508D778351F267
 'use strict';
 import $log from 'hlog';
 
@@ -150,6 +150,11 @@ class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'opcodeRevision',
+                "caption":   lang.OPERATION_CODE_REVISION
             },
             {
                 "alignment": 'center',
