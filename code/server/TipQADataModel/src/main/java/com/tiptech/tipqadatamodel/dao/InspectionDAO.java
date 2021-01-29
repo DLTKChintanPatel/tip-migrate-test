@@ -1,4 +1,4 @@
-// LINT_TAG 94F2AC956D5BCBF2D56624E9A3231FE837E23B0593FD392CBEBBEAE4946CB1B0
+// LINT_TAG 4E2870A4196E128E3F7DFDFC3C52A829D7E315D89FEEABD671B737C428C5501B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -3681,14 +3681,11 @@ public class InspectionDAO extends BaseDAO {
     @Transactional
     public List<IpSampLevel> getIpSampLevel(IpSampLevelQueryRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<IpSampLevel> criteria = builder.createQuery(IpSampLevel.class);
-        Root<IpSampLevel> root = criteria.from(IpSampLevel.class);
-        List<Predicate> predicates = new ArrayList<>(2);
-        predicates.add(builder.equal(root.get("ipMasterPk"), request.getIpMasterPk()));
-        predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        return session.createQuery(criteria).list();
+        Criteria cr = session.createCriteria(IpSampLevel.class);
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.add(Restrictions.eq("ipMasterPk", request.getIpMasterPk()));
+        List<IpSampLevel> ipSampLevels = cr.list();
+        return ipSampLevels;
     }
 
     public List<IpMaster> getIpMasterList(IpMasterRelationQueryDTO request) {
