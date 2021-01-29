@@ -6726,12 +6726,16 @@ public class InterfaceToTipQaDataService {
                     receiptNumParam = stgReceiver.getWarehouse() + "-" + receiptNumParam;
                 }
 
-                boolean alreadyProcessedHostOrderNumber = isCombined && shouldSkipSrReceiver(stgReceiver.getHostOrderNumber(), receiptNumParam, businessUnits);
+                if(isCombined) {
+                    receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("RI_TRANSACT", receiptNumParam, riRecord.getReceiverNum(),
+                            businessUnit);
+                }
 
+                boolean alreadyProcessedHostOrderNumber = isCombined && shouldSkipSrReceiver(stgReceiver.getHostOrderNumber(), receiptNumParam, businessUnits);
                 if (!EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && !alreadyProcessedHostOrderNumber) {
                     srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
                     if (isCombined) {
-                        srReceiverDAO.updateSrReceiverRecordWithReceiptNum(receiptNumParam, riRecord.getReceiverNum(),
+                        receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("SR_RECEIVER", receiptNumParam, riRecord.getReceiverNum(),
                                 businessUnit);
                     }
                 }
