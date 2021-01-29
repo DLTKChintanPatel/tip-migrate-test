@@ -1,4 +1,4 @@
-// LINT_TAG A20191ECFC468D6088E1DB611836DDEACB2F3A6922D23C82FC4E0558AA70CE96
+// LINT_TAG 1C52FBB479F2D3741163B447C9D53071C914D109182B3E708745A5DAB36A71E0
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -20,10 +20,10 @@ public class IpMasterRelationQueryDTO extends BaseRequestDTO {
     private Long currentLevelRevision;
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
-    private Date dateRevisedFrom;
+    private Date changeDateFrom;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
-    private Date dateRevisedTo;
+    private Date changeDateTo;
     private String discontinue;
     private String useAsSamp;
 
@@ -91,22 +91,6 @@ public class IpMasterRelationQueryDTO extends BaseRequestDTO {
         this.currentLevelRevision = currentLevelRevision;
     }
 
-    public Date getDateRevisedFrom() {
-        return dateRevisedFrom;
-    }
-
-    public void setDateRevisedFrom(Date dateRevisedFrom) {
-        this.dateRevisedFrom = dateRevisedFrom;
-    }
-
-    public Date getDateRevisedTo() {
-        return dateRevisedTo;
-    }
-
-    public void setDateRevisedTo(Date dateRevisedTo) {
-        this.dateRevisedTo = dateRevisedTo;
-    }
-
     public String getChangeReason() {
         return changeReason;
     }
@@ -129,5 +113,21 @@ public class IpMasterRelationQueryDTO extends BaseRequestDTO {
 
     public void setUseAsSamp(String useAsSamp) {
         this.useAsSamp = useAsSamp;
+    }
+
+    public Date getChangeDateFrom() {
+        return changeDateFrom;
+    }
+
+    public void setChangeDateFrom(Date changeDateFrom) {
+        this.changeDateFrom = changeDateFrom;
+    }
+
+    public Date getChangeDateTo() {
+        return changeDateTo;
+    }
+
+    public void setChangeDateTo(Date changeDateTo) {
+        this.changeDateTo = changeDateTo;
     }
 }

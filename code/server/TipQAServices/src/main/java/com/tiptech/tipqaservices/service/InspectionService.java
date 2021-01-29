@@ -1,4 +1,4 @@
-// LINT_TAG 624222F670AD6FCF1DE1322544D72C96DDE2F0AE8BD594FC6DE356ED2BBA7BC6
+// LINT_TAG A6D977ECA343BED6E18E4DF338FBD0390FD601CF9B3B505306FAD11D3C725A03
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -109,6 +109,8 @@ import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpSkipLotAuditTrailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSkipLotListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
@@ -6789,6 +6791,12 @@ public class InspectionService {
     public IpMasterRelationQueryResultDTO getIpMaster (IpMasterRelationQueryDTO request) {
         IpMasterRelationQueryResultDTO response = new IpMasterRelationQueryResultDTO();
         response.setIpMasterList(inspectionDAO.getIpMasterList(request));
+        return response;
+    }
+
+    public IpSampLevelQueryResponseDTO getIpSampLevel(IpSampLevelQueryRequestDTO request) {
+        IpSampLevelQueryResponseDTO response = new IpSampLevelQueryResponseDTO();
+        response.setIpSampLevelList(inspectionDAO.getIpSampLevel(request));
         return response;
     }
 

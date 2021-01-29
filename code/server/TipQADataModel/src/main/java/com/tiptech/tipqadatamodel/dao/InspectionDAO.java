@@ -1,4 +1,4 @@
-// LINT_TAG 98F1267D70D751FC6E27834E422D6401D1B1C4D6DB6AC3C2AB6A8DE31426448B
+// LINT_TAG 9988EEA098211FC959CAF5828BE8D9818751336DCC56C66486E87432EB11278
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -3677,14 +3678,28 @@ public class InspectionDAO extends BaseDAO {
         return resultList;
     }
 
+    @Transactional
+    public List<IpSampLevel> getIpSampLevel(IpSampLevelQueryRequestDTO request) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpSampLevel> criteria = builder.createQuery(IpSampLevel.class);
+        Root<IpSampLevel> root = criteria.from(IpSampLevel.class);
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("ipMasterPk"), request.getRiMasterPk()));
+        predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).list();
+
+
+    }
 
     public List<IpMaster> getIpMasterList(IpMasterRelationQueryDTO request) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append(" SELECT IP_MASTER_PK, PART_NUMBER, OPERATION_CODE, R_STATUS, BUSINESS_UNIT ");
+        sql.append(" SELECT IP_MASTER.IP_MASTER_PK, PART_NUMBER, OPERATION_CODE, IP_MASTER.R_STATUS, IP_MASTER.BUSINESS_UNIT ");
         sql.append(" FROM IP_MASTER LEFT JOIN IP_SAMP_LEVEL ");
         sql.append(" ON IP_MASTER.IP_MASTER_PK = IP_SAMP_LEVEL.IP_MASTER_PK ");
         sql.append(" WHERE IP_MASTER.BUSINESS_UNIT = :businessUnit ");
-        sql.append(" AND IP_MASTER.R_STATUS = :rStatus");
+        sql.append(" AND IP_MASTER.R_STATUS = :rStatus ");
 
         if(!isNullorEmpty(request.getPartNumber())) {
             if(request.getPartNumber().contains("%") || request.getPartNumber().contains("_")) {
@@ -3744,7 +3759,9 @@ public class InspectionDAO extends BaseDAO {
         if(!isNull(request.getCurrentLevelRevision())) {
             sql.append(" AND IP_SAMP_LEVEL.CUR_LVL_REV = :currentLevelRevision ");
         }
-        //TOD date related
+        if(!isNull(request.getChangeDateFrom())) {
+            sql.append(" AND IP_SAMP_LEVEL.CHANGE_DATE > :changeDateFrom ");
+        }
         if(!isNullorEmpty(request.getDiscontinue())) {
             sql.append(" AND IP_SAMP_LEVEL.DISCONTINUE = :discontinue ");
         }
@@ -3783,7 +3800,11 @@ public class InspectionDAO extends BaseDAO {
         if(!isNull(request.getCurrentLevelRevision())) {
             query.setParameter("currentLevelRevision", request.getCurrentLevelRevision());
         }
-        //TOD date related
+
+        if(!isNull(request.getChangeDateFrom())) {
+            query.setParameter("changeDateFrom", request.getChangeDateFrom());
+        }
+
         if(!isNullorEmpty(request.getDiscontinue())) {
             query.setParameter("discontinue", request.getDiscontinue());
         }
@@ -3791,11 +3812,13 @@ public class InspectionDAO extends BaseDAO {
         if(!isNullorEmpty(request.getUseAsSamp())) {
             query.setParameter("useAsSamp", request.getUseAsSamp());
         }
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        query.setParameter("rStatus", request.getrStatus());
         List<IpMaster> response = new ArrayList<>();
         List<Object []> queryList = query.list();
         for(Object [] queryObject : queryList) {
             IpMaster ipMaster = new IpMaster();
-            ipMaster.setIpMasterPk(Long.valueOf((String) queryObject[0]));
+            ipMaster.setIpMasterPk(Long.valueOf(queryObject[0].toString()));
             ipMaster.setPartNumber((String) queryObject[1]);
             ipMaster.setOperationCode((String) queryObject[2]);
             ipMaster.setrStatus((String) queryObject[3]);

@@ -1,4 +1,4 @@
-// LINT_TAG A9367539E45FAA915E93A6C27463E759F15FD1B70972FFC8CDCA6FF048B54D88
+// LINT_TAG F0A6B520A5EE3C7C12ADD366F04B2734CB8B2EC02334F09453ED97972B3400A9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -20,6 +20,8 @@ import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpSkipLotAuditTrailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSkipLotListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
@@ -1326,16 +1328,32 @@ public class IPInspectionController {
     }
 
     @RequestMapping(value = "ip/ipMasterRelationQuery", method = RequestMethod.PUT)
-    public IpMasterRelationQueryResultDTO getIpMasterRelationQuery(@RequestBody IpMasterRelationQueryDTO request) {
+    public IpMasterRelationQueryResultDTO getIpMasterRelation(@RequestBody IpMasterRelationQueryDTO request) {
         IpMasterRelationQueryResultDTO response = new IpMasterRelationQueryResultDTO();
         try {
             if (request != null && request.validate()) {
                 response = inspectionService.getIpMaster(request);
             }
-        } catch (Throwable e) {
+        } catch (Exception ex) {
             System.out.println(request.toString());
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error("Exception Occured : " + ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ip/ipSampLevelQuery", method = RequestMethod.PUT)
+    public IpSampLevelQueryResponseDTO getIpSampLevel(@RequestBody IpSampLevelQueryRequestDTO request) {
+        IpSampLevelQueryResponseDTO response = new IpSampLevelQueryResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = inspectionService.getIpSampLevel(request);
+            }
+        } catch (Throwable ex) {
+            System.out.println(request.toString());
+            logger.error("Exception Occured : " + ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
