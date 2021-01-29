@@ -10137,3 +10137,4 @@ PO_LINE_STATUS=PO Line Status
 PIVOT_GRID = Pivot Grid
 ACTIVE_IP_MASTER_EXIST = A Duplicate Active IP Master record already exist in the database. Please re-enter.
 DEACTIVE_IP_MASTER_EXIST = A Duplicate Deactive IP Master record already exist in the database. Please re-enter.
+IP_SAMPLING_HISTORY = Ip Sampling History
