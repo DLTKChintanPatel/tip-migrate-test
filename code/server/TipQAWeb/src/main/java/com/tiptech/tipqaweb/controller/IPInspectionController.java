@@ -1,4 +1,4 @@
-// LINT_TAG 29B3D58665E06F95821BD900881D178AEF8491C99448974D438492EEF29D8B9B
+// LINT_TAG A9367539E45FAA915E93A6C27463E759F15FD1B70972FFC8CDCA6FF048B54D88
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
+import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryResultDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaRequestDTO;
@@ -1320,6 +1322,22 @@ public class IPInspectionController {
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 		}
+        return response;
+    }
+
+    @RequestMapping(value = "ip/ipMasterRelationQuery", method = RequestMethod.PUT)
+    public IpMasterRelationQueryResultDTO getIpMasterRelationQuery(@RequestBody IpMasterRelationQueryDTO request) {
+        IpMasterRelationQueryResultDTO response = new IpMasterRelationQueryResultDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = inspectionService.getIpMaster(request);
+            }
+        } catch (Throwable e) {
+            System.out.println(request.toString());
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
 

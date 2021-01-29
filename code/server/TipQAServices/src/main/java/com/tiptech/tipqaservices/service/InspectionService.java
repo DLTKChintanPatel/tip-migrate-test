@@ -1,4 +1,4 @@
-// LINT_TAG F5271ACFD5EAAEDF147CC346A7A55C8AD0A9EE748BB87DA55A3C097DB8D25118
+// LINT_TAG 624222F670AD6FCF1DE1322544D72C96DDE2F0AE8BD594FC6DE356ED2BBA7BC6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -102,6 +102,8 @@ import com.tiptech.tipqadatamodel.dto.IpCriteriaSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
+import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryResultDTO;
 import com.tiptech.tipqadatamodel.dto.IpMeasurementDetailSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordDeleteRequestDTO;
@@ -6781,6 +6783,12 @@ public class InspectionService {
 
         ReportResponseDTO response = reportService.triplesToReportResponse(tempName, zipName, reports);
 
+        return response;
+    }
+
+    public IpMasterRelationQueryResultDTO getIpMaster (IpMasterRelationQueryDTO request) {
+        IpMasterRelationQueryResultDTO response = new IpMasterRelationQueryResultDTO();
+        response.setIpMasterList(inspectionDAO.getIpMasterList(request));
         return response;
     }
 
