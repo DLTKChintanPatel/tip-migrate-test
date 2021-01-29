@@ -1,4 +1,4 @@
-// LINT_TAG 87737B085F0C0676AE65EC88F06AEBB196F472D246504CD89BF8068531F8997C
+// LINT_TAG 8293779E1EA16FC305D3D0F91A852222F579EDB6F7CED80A37966DA2A94AFA7E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -7,6 +7,7 @@ import ComponentController from '../../components.controller';
 
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 
 class IpMasterRelationController extends ComponentController {
     constructor ( name, dataService, ipmasterrelationdomain, ipmasterrelationservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -154,7 +155,7 @@ class IpMasterRelationController extends ComponentController {
     saveDataToDb (isDeleting, isReactivating) {
         $log.info( "saveDataToDb" );
         if (!isDeleting && !isReactivating && this.$state.current.name == "app.ipmasterrelation.ipmasterrelationsampling") {
-            this.riMasterRelationScope.$broadcast( 'SAVE_SAMPLING_DATA' );
+            this.ipMasterRelationScope.$broadcast( 'SAVE_SAMPLING_DATA' );
         } else {
             if (this.domain.selectedListRow && this.domain.selectedListRow.ipMasterPk >= 0) {
                 let params = {
@@ -177,12 +178,7 @@ class IpMasterRelationController extends ComponentController {
                     if ( data.data.message ) {
                         /// Show msg here
                     } else {
-                        if ( params.isUpdating && !params.isReactivating) {
-                            this.domain.currentGridResults[this.domain.currentIpMasterRelRecordIndex] = data.data.ipMaster;
-                        } else if (params.isCreating) {
-                            this.domain.ipMasterRelGridData.push( data.data.ipMaster );
-                            this.domain.currentIpMasterRelRecordIndex = this.domain.ipMasterRelGridData.length - 1;
-                        } else if (params.isDeleting || params.isReactivating) {
+                        if (params.isDeleting || params.isReactivating) {
                             if ( this.domain.ipMasterRelGridData && this.domain.ipMasterRelGridData.length > 0 ) {
                                 let rowIndex = this.domain.ipMasterRelGridData.indexOf( this.domain.selectedListRow );
                                 if ( rowIndex > -1 ) {
@@ -254,7 +250,7 @@ class IpMasterRelationController extends ComponentController {
 
         this.domain.selectedListRow = {};
         this.domain.selectedListRow.isSamplingModified = false;
-        this.domain.selectedListRow.rstatus = "A";
+        this.domain.selectedListRow.rStatus = "A";
         this.domain.selectedListRow.operationCode = "";
         this.domain.selectedListRow.partNumber = "";
         this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
@@ -281,27 +277,6 @@ class IpMasterRelationController extends ComponentController {
         // this.domain.selectedListRow.isFirstReceiptModified = false;
         this.ipMasterRelationScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
-    /*
-    validateSupplierAndGetSiteCodes(checkSupplier = false) {
-        if (this.domain.selectedListRow && this.domain.selectedListRow.supplier && !this.domain.supplierSiteCodeDisabled) {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.selectedListRow.supplier
-            };
-            this.dataService.getSupplierName(params).then(data => {
-                if (checkSupplier && data.data.message == "Invalid Supplier") {
-                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_SUPPLIER;
-                    angular.element( "#riMasterRelationParentWarningModal" ).modal( "show" );
-                } else if (checkSupplier && data.data.message && data.data.message != "Supplier Name") {
-                    this.warningMessage = data.data.message ;
-                    angular.element( "#riMasterRelationParentWarningModal" ).modal( "show" );
-                } else {
-                    this.domain.siteCodeArray = data.data.siteCodeList ? data.data.siteCodeList : [];
-                    this.domain.siteCodeArray.sort();
-                }
-            });
-        }
-    } */
 
     openPartFind () {
         if (!this.partNumberDisabled) {
@@ -318,6 +293,23 @@ class IpMasterRelationController extends ComponentController {
 
     partNumberFindFormClickCancel() {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
+    }
+
+    openOperationFindForm() {
+        let findFormParams = {};
+        findFormParams.appliesTo = [];
+        findFormParams.disableAllAppliesToFields = "T";
+        openOperationFindForm(this, findFormParams);
+        setTimeout(() => {
+            angular.element("#OperationFind").modal("show");
+        }, 0);
+    }
+
+    selectOperationFind(selectRow) {
+        angular.element("#OperationFind").modal("hide");
+        if (selectRow && selectRow.length > 0) {
+            this.domain.selectedListRow.operationCode = selectRow[0].operationCode;
+        }
     }
 
     partNumberDrillDownOpen() {
