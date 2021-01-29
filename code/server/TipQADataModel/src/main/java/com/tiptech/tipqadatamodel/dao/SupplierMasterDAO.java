@@ -279,7 +279,7 @@ public class SupplierMasterDAO {
             sql.append("G_VENDOR_SITES.SITE_CODE ");      // 69
         }
 
-        sql.append(", GVS.SURVEY_LAST \n");
+        sql.append(", G_VENDOR_SURVEY.SURVEY_LAST \n");
         
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -306,9 +306,9 @@ public class SupplierMasterDAO {
         }
         sql.append(" LEFT JOIN SR_VENDOR_RATE_QM vrqm on vrqm.RATE_FK = vr.SR_VENDOR_RATE_PK  \n");
 
-        sql.append(" LEFT JOIN G_VENDOR_SURVEY GVS ON GVS.SUPPLIER = G_VENDOR.V_NUMBER AND GVS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
+        sql.append(" LEFT JOIN G_VENDOR_SURVEY G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR.V_NUMBER AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
-            sql.append(" AND GVS.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+            sql.append(" AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
 
         sql.append(" LEFT JOIN SR_STAT_CHANGE SR_STAT ON SR_STAT.SR_STAT_CHANGE_PK = (SELECT ss1.SR_STAT_CHANGE_PK FROM SR_STAT_CHANGE ss1 WHERE ss1.V_NUMBER = G_VENDOR.V_NUMBER AND ss1.BUSINESS_UNIT IN ( :buList ) ");
@@ -323,8 +323,8 @@ public class SupplierMasterDAO {
 
         if (qOptions.getJoins() != null) {
             for (String join : qOptions.getJoins()) {
-                if (!("T".equals(buInfo.getActivateSupplierBySiteCode()))){
-                    join = join.replaceAll("AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE" , "");
+                if(join.contains("AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE")) {
+                    continue;
                 }
                 sql.append(join);
                 sql.append("\n");
