@@ -49,7 +49,7 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].RI_SAMPLING_HISTORY}}</h5>
+                <h5 class="modal-title">{{vm.vari[0].IP_SAMPLING_HISTORY}}</h5>
             </div>
             <div class="modal-body" >
                 <div class="row margin-btn-rows">  
@@ -57,70 +57,20 @@
                         <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.partNumber" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:0')" >
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.partNumber" readonly name="none" autocomplete="off" >
                     </div>
                     <div class="col-md-2 col-sm-2">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}">{{ vm.vari[0].MANUFACTURER }}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{ vm.vari[0].OPERATION_CODE }}</label>
                     </div>
                     <div class="col-md-3 col-sm-4">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.manufacturer" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER, 'Manufacturer', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:1')" >
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">  
-                    <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
-                    </div>
-                    <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" maxlength = "20" ng-model="vm.domain.selectedListRow.partRevision" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:2')" >
-                    </div>
-                    <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{ vm.vari[0].SUPPLIER }}</label>
-                    </div>
-                    <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.supplier" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:3')" >
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">  
-                    <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
-                    </div>
-                    <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.siteCode" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:4')" >
-                    </div>
-                    <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].REVISION}}">{{ vm.vari[0].REVISION }}</label>
-                    </div>
-                    <div class="col-md-3 col-sm-3">
-                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.revision" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'replace', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:5')" >
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">  
-                    <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}}</label>
-                    </div>
-                    <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.rstatus" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].STATUS, 'Status_Code', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:6')" > 
-                    </div>
-                    <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{ vm.vari[0].ASSIGNED_TO }}</label>
-                    </div>
-                    <div class="col-md-3 col-sm-3">
-                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.frstRcptWhoMod" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].ASSIGNED_TO, 'Assigned_To', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:7')" >
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.operationCode" readonly name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <tipgrid 
                             gridcontainer= "vm.samplingHistoryListGridContainer" 
-                            gridconfig= "vm.riMasterRelationSamplingListGridConfig" 
+                            gridconfig= "vm.ipMasterRelationSamplingListGridConfig" 
                             results= "vm.samplingHistoryList" 
                             gridcanedit= "vm.gridCanEdit"
                             stategenericname= "vm.samplingHistoryListGenericName"

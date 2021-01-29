@@ -1,5 +1,5 @@
 
-// LINT_TAG CECD1D8B427B57D19BFD2DFB11F6EC267386BFAAFD49A4D0E0B52935E01E096B
+// LINT_TAG BF991ECD27536D7F6D90E1C8EF400B1DCBE2B9542A4553FFBFC419BA747BF29F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5988,6 +5988,10 @@ class DataService {
         return this.doPut("ri/saveUpdateDeleteRiMasterRecord", params);
     }
 
+    saveUpdateDeleteIpMasterRecord(params) {
+        return this.doPut("ip/saveUpdateDeleteIpMasterRecord", params);
+    }
+
     riMasterMassUpdate(params) {
         return this.doPut("ri/riMasterMassUpdate", params);
     }
@@ -5996,12 +6000,20 @@ class DataService {
         return this.doPut("ri/saveUpdateRiSampleLevelList", params);
     }
 
+    saveUpdateIpSampleLevelList(params) {
+        return this.doPut("ip/saveUpdateIpSampleLevelList", params);
+    }
+
     getPartFamilies(params) {
         return this.doPut("itemMaster/getPartFamilies", params);
     }
 
     getRiSampleLevelHistoryList(params) {
         return this.doPut("ri/getRiSampleLevelHistoryList", params);
+    }
+
+    getIpSampleLevelHistoryList(params) {
+        return this.doPut("ip/getIpSampleLevelHistoryList", params);
     }
 
     getTcmInventoryListForRiTransacts(params) {

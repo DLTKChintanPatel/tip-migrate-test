@@ -1,4 +1,4 @@
-// LINT_TAG D28571725B08D6EC107965CF0BFEAA24D1EDE8DDD8180E0EA5F7D105ACA509D9
+// LINT_TAG 8AF98B2AD097F02FA670DDC869607E038C80F0A6BB281FD9B0BB075E70725EF9
 'use strict';
 import $log from 'hlog';
 import IpMasterRelationController from '../ipMasterRelation.controller';
@@ -6,6 +6,7 @@ import GridController from '../../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 import { openLoginIdFindForm } from "../../../common/loginIdFindForm/loginIdFindForm.controller";
+import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 
 class IpMasterRelationQueryController extends IpMasterRelationController {
     constructor(ipMasterRelationQueryService, dataService, $state, ipmasterrelationdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -131,6 +132,23 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
 
     partNumberFindFormClickCancel() {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
+    }
+
+    openOperationFindFormForQuery() {
+        let findFormParams = {};
+        findFormParams.appliesTo = [];
+        findFormParams.disableAllAppliesToFields = "T";
+        openOperationFindForm(this, findFormParams);
+        setTimeout(() => {
+            angular.element("#OperationFind").modal("show");
+        }, 0);
+    }
+
+    selectOperationFind(selectRow) {
+        angular.element("#OperationFind").modal("hide");
+        if (selectRow && selectRow.length > 0) {
+            this.domain.queryObject.operationCode = selectRow[0].operationCode;
+        }
     }
 
     openLoginIdFindFormForQuery() {

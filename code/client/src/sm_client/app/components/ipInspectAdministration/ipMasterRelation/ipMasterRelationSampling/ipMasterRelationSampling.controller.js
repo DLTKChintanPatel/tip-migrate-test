@@ -1,4 +1,4 @@
-// LINT_TAG 387B2C80574E26C576724B505519979580E3A4FA195FC94C49F49511F57529A5
+// LINT_TAG B23AE9F906991A698B34FCA381786F1CAA58B2153163A84C84A5647F0D95DC0B
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -98,7 +98,7 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.ipMasterRelationSamplingList = data.ipSmapleLevelList ? data.ipSmapleLevelList : [];
+                    this.ipMasterRelationSamplingList = data.ipSampLevelList ? data.ipSampLevelList : [];
                     this.orignalGridData = [];
                     this.orignalGridData = angular.copy(this.ipMasterRelationSamplingList);
                 }
@@ -386,8 +386,8 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
                         deletedRow.rStatus = 'I';
                         let params = {
                             "ipMaster":           this.domain.selectedListRow,
-                            "isCreatingRiMaster": false,
-                            "ipSampleLevelList":  [ deletedRow ],
+                            "isCreatingIpMaster": false,
+                            "ipSampLevelList":    [ deletedRow ],
                             "businessUnit":       this.domain.selectedListRow.businessUnit
                         };
                         this.ipMasterRelationSamplingService.saveUpdateIpSampleLevelList(params).then(data => {
@@ -442,17 +442,17 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
         if (!error) {
             let editedSamplingLevelList = this.ipMasterRelationSamplingList.filter(item => (item.isEdited == "T" || item.ipMasterPk == 0) );
             let params = {
-                "ipMaster":           this.domain.selectedListRow,
-                "isCreatingRiMaster": ( this.domain.selectedListRow.riMasterPk != 0 && this.domain.selectedListRow.ipMasterPk > 0 ) ? false : true,
-                "riSampleLevelList":  editedSamplingLevelList,
-                "businessUnit":       this.domain.selectedListRow.businessUnit
+                "ipMaster":        this.domain.selectedListRow,
+                "isCreating":      ( this.domain.selectedListRow.ipMasterPk != 0 && this.domain.selectedListRow.ipMasterPk > 0 ) ? false : true,
+                "ipSampLevelList": editedSamplingLevelList,
+                "businessUnit":    this.domain.selectedListRow.businessUnit
             };
-            if (params.isCreatingRiMaster && !this.validateHeaderData()) {
+            if (params.isCreating && !this.validateHeaderData()) {
                 this.warningMessage = this.vari[0].ENTER_HEADER_DATA;
                 angular.element( "#riMasterRelationSamplingWarningMess" ).modal( "show" );
                 return;
             }
-            params.ipMaster.firstDate = this.domain.selectedListRow.firstDate ? this.dateToFrmtDate( this.domain.selectedListRow.firstDate ) : null;
+            //params.ipMaster.firstDate = this.domain.selectedListRow.firstDate ? this.dateToFrmtDate( this.domain.selectedListRow.firstDate ) : null;
             this.ipMasterRelationSamplingService.saveUpdateIpSampleLevelList(params).then(data =>{
                 if ( data.message == "ACTIVE_RI_MASTER_EXIST" ) {
                     this.warningMessage = this.vari[0][data.message];
@@ -464,7 +464,7 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
                     this.warningMessage = data.message;
                     angular.element( "#riMasterRelationSamplingWarningMess" ).modal( "show" );
                 } else {
-                    if (params.isCreatingRiMaster) {
+                    if (params.isCreating) {
                         this.domain.ipMasterRelGridData.push( data.ipMaster );
                         this.domain.currentRiMasterRelRecordIndex = this.domain.ipMasterRelGridData.length - 1;
                         this.domain.selectedListRow = data.ipMaster;
