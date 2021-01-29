@@ -1,4 +1,4 @@
-// LINT_TAG 9988EEA098211FC959CAF5828BE8D9818751336DCC56C66486E87432EB11278
+// LINT_TAG BCAAA2F87D382876797451F9329DB7BC42C35CF8EFE174383E951F3D956DEBDA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -3757,11 +3757,15 @@ public class InspectionDAO extends BaseDAO {
             }
         }
         if(!isNull(request.getCurrentLevelRevision())) {
-            sql.append(" AND IP_SAMP_LEVEL.CUR_LVL_REV = :currentLevelRevision ");
+            sql.append(" AND IP_SAMP_LEVEL.CURR_LVL_REV = :currentLevelRevision ");
         }
         if(!isNull(request.getChangeDateFrom())) {
             sql.append(" AND IP_SAMP_LEVEL.CHANGE_DATE > :changeDateFrom ");
         }
+        if(!isNull(request.getChangeDateTo())) {
+            sql.append("AND IP_SAMP_LEVEL.CHANGE_DATE < :changeDateTo ");
+        }
+
         if(!isNullorEmpty(request.getDiscontinue())) {
             sql.append(" AND IP_SAMP_LEVEL.DISCONTINUE = :discontinue ");
         }
@@ -3803,6 +3807,10 @@ public class InspectionDAO extends BaseDAO {
 
         if(!isNull(request.getChangeDateFrom())) {
             query.setParameter("changeDateFrom", request.getChangeDateFrom());
+        }
+
+        if(!isNull(request.getChangeDateTo())) {
+            query.setParameter("changeDateTo", request.getChangeDateTo());
         }
 
         if(!isNullorEmpty(request.getDiscontinue())) {
