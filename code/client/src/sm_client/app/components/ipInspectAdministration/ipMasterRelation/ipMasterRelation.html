@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].RI_MASTER_RELATION}}</h4>
+            <h4>{{ vm.vari[0].IP_MASTER_RELATION}}</h4>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -24,13 +24,12 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label>{{ vm.vari[0].PART_FAMILY}}</label>
+                    <label>{{ vm.vari[0].OPERATION_CODE}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" ng-model="vm.domain.selectedListRow.partFamily" class="form-control" capitalize="true"
-                     ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.partFamilyDisabled" name="none" autocomplete="off"
-                     ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:4')" >
-                    <span ng-hide="vm.domain.partFamilyDisabled" ng-click="!vm.isRiMasterViewOnly() && vm.openPartFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-model="vm.domain.selectedListRow.operationCode" class="form-control" capitalize="true"
+                     ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.ipMasterPk > 0 || vm.domain.operationCodeDisabled" name="none" autocomplete="off">
+                    <span ng-hide="vm.domain.operationCodeDisabled" ng-click="!vm.isIpMasterViewOnly() && vm.openPartFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>

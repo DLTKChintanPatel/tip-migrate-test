@@ -1,4 +1,4 @@
-// LINT_TAG 4A054B385CF08C6E1DCD1A803E19DAE127359772C64F3AA4D407ACA5F63744AD
+// LINT_TAG 87737B085F0C0676AE65EC88F06AEBB196F472D246504CD89BF8068531F8997C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -158,13 +158,13 @@ class IpMasterRelationController extends ComponentController {
         } else {
             if (this.domain.selectedListRow && this.domain.selectedListRow.ipMasterPk >= 0) {
                 let params = {
-                    "ipMaster":                 this.domain.selectedListRow,
-                    "businessUnit":             this.userData.businessUnit,
-                    "isCreating":               ( this.domain.selectedListRow.riMasterPk != 0 && this.domain.selectedListRow.riMasterPk > 0 ) ? false : true,
-                    "isUpdating":               !isDeleting && this.domain.selectedListRow.riMasterPk > 0 ? true : false,
-                    "isDeleting":               isDeleting ? true : false,
-                    "isReactivating":           isReactivating ? true : false,
-                    "partNumberDisabled":       this.domain.partNumberDisabled
+                    "ipMaster":           this.domain.selectedListRow,
+                    "businessUnit":       this.userData.businessUnit,
+                    "isCreating":         ( this.domain.selectedListRow.riMasterPk != 0 && this.domain.selectedListRow.riMasterPk > 0 ) ? false : true,
+                    "isUpdating":         !isDeleting && this.domain.selectedListRow.riMasterPk > 0 ? true : false,
+                    "isDeleting":         isDeleting ? true : false,
+                    "isReactivating":     isReactivating ? true : false,
+                    "partNumberDisabled": this.domain.partNumberDisabled
                 };
                 if (params.isCreating && !this.validateData()) {
                     return;
@@ -175,7 +175,7 @@ class IpMasterRelationController extends ComponentController {
                 this.dataService.saveUpdateDeleteIpMasterRecord( params ).then( data =>{
                     $log.info( "saveDataToDb result: ", data );
                     if ( data.data.message ) {
-                       /// Show msg here
+                        /// Show msg here
                     } else {
                         if ( params.isUpdating && !params.isReactivating) {
                             this.domain.currentGridResults[this.domain.currentIpMasterRelRecordIndex] = data.data.ipMaster;
@@ -261,8 +261,7 @@ class IpMasterRelationController extends ComponentController {
         this.domain.selectedListRow.ipMasterPk = 0;
 
         this.enabledDiabledHeaderFldsBasedOnIpSetup(this.domain.ipSetup.autoSampKeyRel);
-        this.$state.go( "app.rimasterrelation.rimasterrelationsampling", {},  { "reload": 'app.rimasterrelation.rimasterrelationsampling' } );
-        
+        this.$state.go( "app.ipmasterrelation.ipmasterrelationsampling", {},  { "reload": 'app.ipmasterrelation.ipmasterrelationsampling' } );
     }
 
     enabledDiabledHeaderFldsBasedOnIpSetup(parameter) {

@@ -1,4 +1,4 @@
-// LINT_TAG 89F5D00DEC6C8E0936DA459EFEDDBE30ABDE653134E38393561ECF47355EB14B
+// LINT_TAG E59AFA2FA294E4BD42CE56124C6AA57B05783838E775AC3493D3A76EA1D03C0
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -29,6 +29,7 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
         this.samplingHistoryListGridContainer = this.enums.IP_MASTER_SAMPLING_HISTORY_LIST_GRID_CONTAINER;
         this.samplingHistoryListGenericName = this.enums.IP_MASTER_SAMPLING_HISTORY_LIST_GENERIC_NAME;
         this.samplingHistoryList = [];
+        this.populateTemp();
         // this.riSampleType = [{"riSampleType":"AUTO"},{"riSampleType":"Z14"},{"riSampleType":"1916"}]
 
         $scope.$on( 'tip:logout', () => {
@@ -63,14 +64,20 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
 
         this.loadGridData();
     }
+    populateTemp() {
+        this.domain.selectedListRow = new Object();
+        this.domain.selectedListRow.ipMasterPk = 1;
+        this.domain.selectedListRow.partNumber = "MK-LOT";
+        this.domain.selectedListRow.businessUnit = 'PRD';
+        this.domain.selectedListRow.operationCode = 'ASSY';
+    }
 
     loadGridData() {
         let self = this;
         this.dataLoading = true;
         this.manageScreenAccess();
-        // this.getDefectCodeList();
         this.getAutoLevelList();
-        this.getRiSampleLevelList();
+        this.getIpSampleLevelList();
         setTimeout( function () {
             self.dataLoading = false;
         }, 300 );
@@ -91,13 +98,13 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
     getIpSampleLevelList() {
         if (this.domain.selectedListRow && this.domain.selectedListRow.ipMasterPk) {
             let params = {
-                "riMasterPk":   this.domain.selectedListRow.ipMasterPk,
+                "ipMasterPk":   this.domain.selectedListRow.ipMasterPk,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
             this.ipMasterRelationSamplingService.getIpSampleLevelListForIpMaster(params).then(data =>{
                 if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element("#riMasterRelationSamplingWarningMess").modal("show");
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.ipMasterRelationSamplingList = data.ipSmapleLevelList ? data.ipSmapleLevelList : [];
                     this.orignalGridData = [];

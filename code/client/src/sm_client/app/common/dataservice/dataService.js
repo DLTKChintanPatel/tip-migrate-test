@@ -1,5 +1,5 @@
 
-// LINT_TAG E142CB10C4B3302481C087C1105E154515A17D0B4B5F871723D5B8013A0DD675
+// LINT_TAG CECD1D8B427B57D19BFD2DFB11F6EC267386BFAAFD49A4D0E0B52935E01E096B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5970,6 +5970,10 @@ class DataService {
 
     getRiSampleLevelListForRiMaster(params) {
         return this.doPut("ri/getRiSampleLevelListForRiMaster", params);
+    }
+
+    getIpSampleLevelListForIpMaster(params) {
+        return this.doPut("ip/ipSampLevelQuery", params);
     }
 
     getRiFirstReceiptHistoryList(params) {
