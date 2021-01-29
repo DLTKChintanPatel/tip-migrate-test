@@ -1,4 +1,4 @@
-// LINT_TAG 440EA2F989520B030D098F9CDFF9AEA9FD9E0BE0C5F6DBC0A217A534AAA4C66A
+// LINT_TAG F14D482A38F2273D78F98114410DB2E35403790593570006740E44BA5251A7B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2898,6 +2898,7 @@ class AppController extends ComponentController {
                                         "isVisible":  this.userCanViewPage('IPfrmIPCurrAutoLevel121'),
                                         "name":       lang.IP_MASTER_RELATION,
                                         "url":        "app.ipmasterrelation.ipmasterrelationquery",
+                                        "parentName": "app.ipmasterrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.IPfrmIPCurrAutoLevel121 ? this.userData.menuAccessMap.IPfrmIPCurrAutoLevel121.accessType : "N"
                                     },
                                     {
