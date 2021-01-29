@@ -1,4 +1,4 @@
-// LINT_TAG 446F65A46C17AD39DC62557F85BAB28D2C117CBDF680C4801537E66D6AF7487D
+// LINT_TAG FA5469DE316E1913E69027D7DC687A9568DB53C65D6237EA8E8424EFEE7DA714
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -281,7 +281,6 @@ import com.tiptech.tipqadatamodel.util.ErrorHandler;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -7572,7 +7571,7 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage,
                         logs);
                 Boolean saveResult = false;
-                if(StringHelper.isNullorEmpty(stgInvTransaction.getSerialNumber())) {
+                if(isNullorEmpty(stgInvTransaction.getSerialNumber())) {
                     //Lot Transaction
 
                     GLotTransactions gInventoryTransaction = gLotTransactionsDAO.getGInvTransactionFromStg(stgInvTransaction);
