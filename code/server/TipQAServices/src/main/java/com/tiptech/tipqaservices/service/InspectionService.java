@@ -1,4 +1,4 @@
-// LINT_TAG F5271ACFD5EAAEDF147CC346A7A55C8AD0A9EE748BB87DA55A3C097DB8D25118
+// LINT_TAG FE15B5D1E1E351322589002436081E6948DBD8853F1FA86EC585F4A366EF4D4B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -666,7 +666,7 @@ public class InspectionService {
         }
         List<String> buList = businessUnitService.getBusinessUnitList( busUnit );
         Set<String> sset = new HashSet();
-        List<Long> ipsnList = inspectionDAO.getWorkOrderIpsnList( busUnit, req.getWorkOrder() );
+        List<Long> ipsnList = inspectionDAO.getWorkOrderIpsnList( busUnit, req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
         if ( ipsnList.size() > 0 ) {
             List<IpTransact> list = transactionDAO.getIpTransactList( busUnit, ipsnList );
             for ( IpTransact t : list ) {
@@ -6201,13 +6201,13 @@ public class InspectionService {
     private ipDuplicateDTO checkForDuplicateIP(IPInspectionResponseDTO req) {
         ipDuplicateDTO warning = new ipDuplicateDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getIpRec().getBusinessUnit());
-        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), null, null, req.getIpRec().getPartNumber(), null);
+        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), null);
         if (ipList.isEmpty()) {
             return warning;
         }
 
         for(SerialDTO serial : req.getSerialList()) {
-            List<IPInspectRecord> ipTranceList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), null, null, req.getIpRec().getPartNumber(), serial.getDateCode(), serial.getLotCode(), serial.getHeatCode());
+            List<IPInspectRecord> ipTranceList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), serial.getDateCode(), serial.getLotCode(), serial.getHeatCode());
 
             boolean open = false;
             for (IPInspectRecord exRec : ipTranceList) {
