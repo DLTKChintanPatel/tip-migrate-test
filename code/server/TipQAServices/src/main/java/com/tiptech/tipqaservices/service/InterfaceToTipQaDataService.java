@@ -1,4 +1,4 @@
-// LINT_TAG FA5469DE316E1913E69027D7DC687A9568DB53C65D6237EA8E8424EFEE7DA714
+// LINT_TAG AEAF805149813631DCEED463088AE4D3ED633FA31C8470C7CB4917ABAC5F3BBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7071,7 +7071,7 @@ public class InterfaceToTipQaDataService {
         for (StgPoDistributions stgPoDistributions : stgPoDistributionsList) {
             Boolean newRecord = false;
             RiPoDistributions riPoDistributions = riPoDistributionsDAO.getRiPodistributions(receiver.getReceiverNum(),
-                    businessUnit);
+                    businessUnit, stgPoDistributions.getPoDistributionId());
 
             if (isNull(riPoDistributions)) {
                 riPoDistributions = new RiPoDistributions();
