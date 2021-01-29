@@ -7079,7 +7079,8 @@ public class InterfaceToTipQaDataService {
                 riPoDistributions.setrStatus("A");
             }
             if ("A".equals(riPoDistributions.getrStatus())) {
-                riPoDistributions.setQtyOpen(receiver.getLotQty());
+//                riPoDistributions.setQtyOpen(receiver.getLotQty());
+                riPoDistributions.setQtyOpen(stgPoDistributions.getQuantityOrdered());
                 riPoDistributions.setHostOrderNumber(receiver.getHostOrderNumber());
                 riPoDistributions.setHostOrganization(receiver.getHostOrganization());
                 riPoDistributions.setPoNumber(receiver.getPoNumber());
