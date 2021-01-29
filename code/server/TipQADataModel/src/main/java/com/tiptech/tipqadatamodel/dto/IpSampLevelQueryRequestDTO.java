@@ -1,14 +1,14 @@
-// LINT_TAG C24A75FB2D1E6FF6912591AEB8CC6372439DA25D90F01671D2CBAD187FD13446
+// LINT_TAG B74CA5F0CD745CFC9DEE37C78E5D8ABB2830975B751EF00AB1312E1051BB756B
 package com.tiptech.tipqadatamodel.dto;
 
 public class IpSampLevelQueryRequestDTO extends BaseRequestDTO {
-    public long riMasterPk;
+    public long ipMasterPk;
 
-    public long getRiMasterPk() {
-        return riMasterPk;
+    public long getIpMasterPk() {
+        return ipMasterPk;
     }
 
-    public void setRiMasterPk(long riMasterPk) {
-        this.riMasterPk = riMasterPk;
+    public void setIpMasterPk(long ipMasterPk) {
+        this.ipMasterPk = ipMasterPk;
     }
 }
