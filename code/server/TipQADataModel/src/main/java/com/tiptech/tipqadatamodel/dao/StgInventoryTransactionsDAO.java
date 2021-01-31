@@ -47,7 +47,7 @@ public class StgInventoryTransactionsDAO {
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
         cr.addOrder(Order.asc("createTransactionId"));
-        cr.addOrder(Order.asc("updateTransactionId"));
+        cr.addOrder(Order.asc("lastUpdateTransactionId"));
         return (List<STGInventoryTransaction>) cr.list();
     }
 
