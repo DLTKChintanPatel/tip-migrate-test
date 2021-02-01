@@ -1,4 +1,4 @@
-// LINT_TAG 5C89A8E35EE67EB014091B40FB91BA779746B8AD4517365A954025A75EA0943C
+// LINT_TAG 912BE5E7050749E0951112FED011528FFDE5508441D6548BEBC1C07856509431
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -111,7 +111,10 @@ class ChListController extends ComplaintHandlingController {
             this.passedQuery = null;
         } else if (this.domain.getChList().length > 0) {
             this.chListGridData = this.domain.getChList();
-            this.pivotGridConfig = updatePivotGridConfig(this.chListGridData);
+            this.pivotGridConfig = updatePivotGridConfig(this.chListGridData, 'chListPivot', this, this.gridConfigList, 'chListPivotGeneric');
+            this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'chListPivot', 'chListPivotGeneric');
+            this.pivotGridConfig.pivotgridcontainer = "chListPivot";
+            this.pivotGridConfig.stategenericname = 'chListPivotGeneric';
             this.mapSource = new DevExpress.data.DataSource({
                 "store":    this.chListGridData,
                 "paginate": false
@@ -437,7 +440,7 @@ class ChListController extends ComplaintHandlingController {
             };
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.chListGridData);
+            activatePivotGrid(e, self.vari[0], true, 'chListPivot');
             e.component.endUpdate();
             $log.info(`onToolbarPreparing end: ${new Date().getTime() - this.domain.startMs}`);
         };
@@ -489,7 +492,10 @@ class ChListController extends ComplaintHandlingController {
                         }
                         self.chListGridData = data.data.chList ? data.data.chList : [];
                         self.buildAdditionalGridColumns(self);
-                        self.pivotGridConfig = updatePivotGridConfig(self.chListGridData);
+                        self.pivotGridConfig = updatePivotGridConfig(self.chListGridData, 'chListPivot', self, self.gridConfigList, 'chListPivotGeneric');
+                        self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'chListPivot', 'chListPivotGeneric');
+                        self.pivotGridConfig.pivotgridcontainer = "chListPivot";
+                        self.pivotGridConfig.stategenericname = 'chListPivotGeneric';
                         self.mapSource = new DevExpress.data.DataSource({
                             "store":    self.chListGridData,
                             "paginate": false
