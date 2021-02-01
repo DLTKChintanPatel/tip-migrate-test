@@ -5178,7 +5178,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append("select LAST_UPDATE_DATE, ORGANIZATION_ID, HOST_ORDER_NUMBER, RECEIPT_NUM, ");
             sql.append("RECEIVER_NUM, ORDER_NUMBER, RELEASE_NUM, ORDER_LINE,");
             sql.append("SHIPMENT_NUM, PO_DISTRIBUTION_ID, PROJECT_ID, TASK_ID,");
-            sql.append("PROJECT, PO_DISTRIBUTION_ID, DISTRIBUTION_QTY, QUANTITY_DELIVERED ");
+            sql.append("PROJECT, DISTRIBUTION_QTY, QUANTITY_DELIVERED ");
             sql.append("from ").append(viewName);
             sql.append(" where HOST_ORDER_NUMBER = :hostOrderNumber ");
 
