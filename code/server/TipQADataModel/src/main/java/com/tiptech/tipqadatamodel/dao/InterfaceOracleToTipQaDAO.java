@@ -4767,8 +4767,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                     if("RECEIVE".equals(transactionType)) {
                         processSubAgentSerialNum(stgReceiver, agentInfo, sessionFactoryORA, agentOptions, logId, isSalesOrder, logs);
-                        if( !isNull(agentOptions.activateReceiverDistributions) && agentOptions.activateReceiverDistributions && poDistributionViewPresent) {
-                            processSubAgentPoDistribution(stgReceiver, agentInfo, sessionFactoryORA, logId, logs, poDistributionViewName);
+                        if( !isNull(agentOptions.activateReceiverDistributions) && agentOptions.activateReceiverDistributions && rcvDistributionViewPresent) {
+                            processSubAgentPoDistribution(stgReceiver, agentInfo, sessionFactoryORA, logId, logs, rcvDistributionViewName);
                         }
                     }
                     if(hostRecordDate.after(currentDate)) {
