@@ -13,7 +13,7 @@ DECLARE @res int
 DECLARE @ex int
 select @filename = 'm210201a'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
     Begin
     PRINT 'skipped ' + @filename 
@@ -29,7 +29,7 @@ Else
         -- ----------------------------------------------------------------------
 
         set @ex = dbo.columnExists('RI_PO_DISTRIBUTIONS', 'QTY_CORRECTED');
-        if @ex > 0
+        if @ex < 1
         begin
             ALTER TABLE RI_PO_DISTRIBUTIONS add QTY_CORRECTED numeric(14,4) DEFAULT 0;
         end;
