@@ -5202,7 +5202,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 stgPoDistribution.setProject((String)queryResult[12]);
                 BigDecimal projectId = (BigDecimal) queryResult[10];
                 stgPoDistribution.setProjectId(isNull(projectId) ? null : projectId.longValue());
-                BigDecimal quantityOrdered = (BigDecimal) queryResult[14];
+                BigDecimal quantityOrdered = (BigDecimal) queryResult[13];
                 stgPoDistribution.setQuantityOrdered(quantityOrdered);
                 stgPoDistribution.setrStatus("A");
                 stgPoDistribution.setTransType("A");
