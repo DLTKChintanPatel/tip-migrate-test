@@ -1287,7 +1287,9 @@ class NonconformanceController extends ComponentController {
         let result = false;
         let pwa = this.domain.getPwadmin();
 
-        if ( pwa && (pwa.allowSplitNcFromCreate == 'T' || pwa.allowSplitNcFromDisp == 'T') && this.domain.selectedListRow && this.domain.selectedListRow.ncStatus && this.domain.selectedListRow.ncQtyNc > 1 ) {
+        if ( pwa && 
+                (pwa.allowSplitNcFromCreate == 'T' || pwa.allowSplitNcFromDisp == 'T') && 
+                this.domain.selectedListRow && this.domain.selectedListRow.ncStatus ) {
             switch (this.domain.selectedListRow.ncStatus) {
                 case 'WD':
                     result = (pwa.allowSplitNcFromDisp == 'T' ? true : false);
@@ -1308,11 +1310,15 @@ class NonconformanceController extends ComponentController {
                     result = false;
                 } else if (nc && nc.ncsn == this.domain.selectedListRow.ncsn) {
                     //multiple work orders?
-                    if (nc.workOrderList && nc.workOrderList.length > 0) {
+                    if (nc.workOrderList && nc.workOrderList.length > 1) {
                         result = false;
                     }
                     //multiple receivers?
-                    if (result && nc.receiverList && nc.receiverList.length > 0) {
+                    if (result && nc.receiverList && nc.receiverList.length > 1) {
+                        result = false;
+                    }
+                    //Mod linked NC
+                    if (result && nc.modLinkSn) {
                         result = false;
                     }
                     if (result) {
