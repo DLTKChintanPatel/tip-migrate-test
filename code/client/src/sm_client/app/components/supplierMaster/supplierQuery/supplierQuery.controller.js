@@ -195,30 +195,30 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                self.smRowData = e.data;
-                if (self.smRowData) {
-                    if (gridDoubleClick(e)) {
-                        self.getSrSetupRecord(self.smRowData)
-                            .then(data => {
-                                self.domain.setSrSetup(data);
-                                self.navigateToGeneralTab(self.smRowData);
-                            });
-                    } else {
-                        self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                        self.domain.setSmRecord(self.smRowData);
-                        this.smRecord = self.smRowData;
-                        self.domain.setCurrentSupplier(self.smRowData);
-                        self.domain.setSupplierSelected(true);
-                        self.domain.setCurrentSiteCode(self.smRowData.siteCode ? self.smRowData.siteCode : (self.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? self.userData.businessUnitObj.defaultSiteCode : ""));
-                        $log.info("domain.supplierSelected: " + self.domain.supplierSelected);
-                        self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
-                        self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
-                        self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
-                        self.timeout(() => {
-                            self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
-                        }, 360);
-                    }
+            self.smRowData = e.data;
+            if (self.smRowData) {
+                if (gridDoubleClick(e)) {
+                    self.getSrSetupRecord(self.smRowData)
+                        .then(data => {
+                            self.domain.setSrSetup(data);
+                            self.navigateToGeneralTab(self.smRowData);
+                        });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                    self.domain.setSmRecord(self.smRowData);
+                    this.smRecord = self.smRowData;
+                    self.domain.setCurrentSupplier(self.smRowData);
+                    self.domain.setSupplierSelected(true);
+                    self.domain.setCurrentSiteCode(self.smRowData.siteCode ? self.smRowData.siteCode : (self.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? self.userData.businessUnitObj.defaultSiteCode : ""));
+                    $log.info("domain.supplierSelected: " + self.domain.supplierSelected);
+                    self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
+                    self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
+                    self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
+                    self.timeout(() => {
+                        self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
+                    }, 360);
                 }
+            }
             }
         };
         gridConfig.onRowRemoving = (e) => {
@@ -231,7 +231,7 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.smListGridContainer, self.smListGenericName, self.gridConfigList, self.vari[0]);
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.smListGridData);
+            activatePivotGrid(e, self.vari[0], true);
         };
         return gridConfig;
     }
@@ -444,7 +444,10 @@ class SupplierQueryController extends SupplierMasterController {
                             "paginate": false
                         });
                         self.buildAdditionalGridColumns(self);
-                        self.pivotGridConfig = updatePivotGridConfig(self.smListGridData);
+                        self.pivotGridConfig = updatePivotGridConfig(self.smListGridData, 'smListPivot', self, self.gridConfigList, 'smListPivotGeneric');
+                        self.pivotGridConfig.pivotgridcontainer = "smListPivot";
+                        self.pivotGridConfig.stategenericname = 'smListPivotGeneric';
+                        self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'smListPivot', 'smListPivotGeneric');
                         // this.domain.currentRecordIndex = 0;
                         if (self.smListGridData) {
                             for (var i = 0; i < self.smListGridData.length; i++) {
@@ -529,7 +532,10 @@ class SupplierQueryController extends SupplierMasterController {
                 }
                 //this.loadUILayout();
                 this.domain.setSupplierList(this.smListGridData);
-                this.pivotGridConfig = updatePivotGridConfig(this.smListGridData);
+                this.pivotGridConfig = updatePivotGridConfig(this.smListGridData, 'smListPivot', this, this.gridConfigList, 'smListPivotGeneric');
+                this.pivotGridConfig.pivotgridcontainer = "smListPivot";
+                this.pivotGridConfig.stategenericname = 'smListPivotGeneric';
+                this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'smListPivot', 'smListPivotGeneric');
                 if (this.smListGridData.length) {
                     this.domain.setCurrentSupplier(this.domain.supplierList[0]);
                     this.domain.setSupplierSelected(true);

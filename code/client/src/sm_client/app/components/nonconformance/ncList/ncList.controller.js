@@ -129,7 +129,10 @@ class NcListController extends NonconformanceController {
             this.passedQuery = null;
         } else if (this.domain.getNcList().length > 0) {
             this.ncListGridData = this.domain.getNcList();
-            this.pivotGridConfig = updatePivotGridConfig(this.ncListGridData);
+            this.pivotGridConfig = updatePivotGridConfig(self.ncListGridData, 'ncListPivot', this, self.gridConfigList, 'ncListPivotGeneric');
+            this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'ncListPivot', 'ncListPivotGeneric');
+            this.pivotGridConfig.pivotgridcontainer = "ncListPivot";
+            this.pivotGridConfig.stategenericname = 'ncListPivotGeneric';
             this.mapSource = new DevExpress.data.DataSource({
                 "store":    this.ncListGridData,
                 "paginate": false,
@@ -465,24 +468,24 @@ class NcListController extends NonconformanceController {
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                // standard gridDoubleClick doesn't work, as we need both single & double click.
-                // the only difference is whether or not we navigate to the new page
-                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                    clearTimeout(this.clickTimer);
-                    this.clickTimer = null;
-                    this.lastRowCLickedId = e.rowIndex;
-                    // console.log('double');
-                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                        self.listGridSelect(e.data, true);
-                    }
-                } else {
-                    this.clickTimer = setTimeout(function () {
-                        if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                            self.listGridSelect(e.data, false, true);
-                        }
-                    }, 350);
-                }
+            // standard gridDoubleClick doesn't work, as we need both single & double click.
+            // the only difference is whether or not we navigate to the new page
+            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                clearTimeout(this.clickTimer);
+                this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
+                // console.log('double');
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                    self.listGridSelect(e.data, true);
+                }
+            } else {
+                this.clickTimer = setTimeout(function () {
+                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                        self.listGridSelect(e.data, false, true);
+                    }
+                }, 350);
+            }
+            this.lastRowCLickedId = e.rowIndex;
             }
         };
         gridConfig.onRowRemoving = (e) => {
@@ -530,7 +533,7 @@ class NcListController extends NonconformanceController {
             e.toolbarOptions.items.unshift(settings);
 
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.domain.findFormLoaded);
+            activatePivotGrid(e, self.vari[0], self.domain.findFormLoaded, 'ncListPivot');
         };
         gridConfig.customizeExportData = (columns, rows) => {
             // this is a deprecated method, but continuing with this as system does not have ExcelJS package
@@ -601,7 +604,10 @@ class NcListController extends NonconformanceController {
                     self.buildAdditionalGridColumns(self);
                     self.updateDateGridColumnsToMapSource(self);
 
-                    self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData);
+                    self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData, 'ncListPivot', this, self.gridConfigList, 'ncListPivotGeneric');
+                    self.pivotGridConfig.pivotgridcontainer = "ncListPivot";
+                    self.pivotGridConfig.stategenericname = 'ncListPivotGeneric';
+                    self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'ncListPivot', 'ncListPivotGeneric');
                     self.mapSource = new DevExpress.data.DataSource({
                         "store":    self.ncListGridData,
                         "paginate": false,

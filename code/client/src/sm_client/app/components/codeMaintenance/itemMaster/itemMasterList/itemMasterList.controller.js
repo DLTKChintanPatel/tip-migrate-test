@@ -70,7 +70,10 @@ class ItemMasterListController extends ItemMasterController {
 
     loadListData() {
         this.itemMasterList = this.itemmasterdomain.itemMasterGridData ? this.itemmasterdomain.itemMasterGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.itemMasterList );
+        this.pivotGridConfig = updatePivotGridConfig(self.itemMasterList, 'imListPivot', this, self.gridConfigList, 'imListPivotGeneric');
+        this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'imListPivot', 'imListPivotGeneric');
+        this.pivotGridConfig.pivotgridcontainer = "imListPivot";
+        this.pivotGridConfig.stategenericname = 'imListPivotGeneric';
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.itemMasterList,
@@ -194,17 +197,17 @@ class ItemMasterListController extends ItemMasterController {
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                    clearTimeout(this.clickTimer);
-                    this.clickTimer = null;
-                    this.lastRowCLickedId = e.rowIndex;
-                    self.loadClickedRowData(e, true);
-                } else {
-                    this.clickTimer = setTimeout(function () {
-                        self.loadClickedRowData(e, false);
-                    }, 350);
-                }
+            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                clearTimeout(this.clickTimer);
+                this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
+                self.loadClickedRowData(e, true);
+            } else {
+                this.clickTimer = setTimeout(function () {
+                    self.loadClickedRowData(e, false);
+                }, 350);
+            }
+            this.lastRowCLickedId = e.rowIndex;
             }
         };
         gridConfig.onRowRemoving = ( e ) => {
@@ -217,7 +220,7 @@ class ItemMasterListController extends ItemMasterController {
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.itemMasterListGridContainer, self.itemMasterListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig );
+            activatePivotGrid(e, self.vari[0], true, 'imListPivot');
         };
         return gridConfig;
     }

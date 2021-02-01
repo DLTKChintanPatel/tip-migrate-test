@@ -98,20 +98,20 @@ class SourceListController extends SourceInspectionController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                let defer = this.getSiIdentification(e.data, true);
-                defer.then(data => {
-                    $log.info('Received Selected Row Data: ', data);
-                    if (!data.message || data.messageType === 'INFO') {
-                        this.domain.currentSiRecordIndex = this.domain.currentGridResults.indexOf(e.data);
-                        this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentSiRecordIndex];
-                        this.domain.setDomainData(data);
-                        this.siResultData = data;
-                        this.changeSelectedRow();
-                        this.domain.setResultData(this.siResultData);
-                        super.setHeaderInfo(this.siResultData.riRecord, this.parentScope);
-                        this.navigateBasedOnStatus(e.data, this.fromState);
-                    }
-                });
+            let defer = this.getSiIdentification(e.data, true);
+            defer.then(data => {
+                $log.info('Received Selected Row Data: ', data);
+                if (!data.message || data.messageType === 'INFO') {
+                    this.domain.currentSiRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentSiRecordIndex];
+                    this.domain.setDomainData(data);
+                    this.siResultData = data;
+                    this.changeSelectedRow();
+                    this.domain.setResultData(this.siResultData);
+                    super.setHeaderInfo(this.siResultData.riRecord, this.parentScope);
+                    this.navigateBasedOnStatus(e.data, this.fromState);
+                }
+            });
             }
         };
         gridConfig.onRowRemoving = (e) => {
@@ -190,7 +190,7 @@ class SourceListController extends SourceInspectionController {
             };
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.ncListGridData);
+            activatePivotGrid(e, self.vari[0], true );
         };
         // if(this.internalUser){
         //     gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
@@ -267,7 +267,10 @@ class SourceListController extends SourceInspectionController {
                 } else {
                     this.siListGridData = data.data.siRecords;
                     this.buildAdditionalGridColumns(this);
-                    this.pivotGridConfig = updatePivotGridConfig(this.siListGridData);
+                    this.pivotGridConfig = updatePivotGridConfig(this.siListGridData, 'siListPivot', this, this.gridConfigList, 'siListPivotGeneric');
+                    this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'siListPivot', 'siListPivotGeneric');
+                    this.pivotGridConfig.pivotgridcontainer = "siListPivot";
+                    this.pivotGridConfig.stategenericname = 'siListPivotGeneric';
                     this.riPwadmin = data.data.riPwadmin;
                     this.domain.setSIAuth(this.riPwadmin);
                     this.domain.setSiConfig(data.data.riSetup);

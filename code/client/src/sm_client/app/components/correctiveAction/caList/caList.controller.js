@@ -94,7 +94,10 @@ class CaListController extends CorrectiveActionController {
             this.passedQuery = null;
         } else if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
             this.caListGridData = this.domain.getGridResults();
-            this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
+            this.pivotGridConfig = updatePivotGridConfig(this.caListGridData, 'caListPivot', this, this.gridConfigList, 'caListPivotGeneric');
+            this.pivotGridConfig.pivotgridcontainer = "caListPivot";
+            this.pivotGridConfig.stategenericname = 'caListPivotGeneric';
+            this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'caListPivot', 'caListPivotGeneric');
             this.mapSource = new DevExpress.data.DataSource( {
                 "store":    this.caListGridData,
                 "paginate": false,
@@ -303,39 +306,39 @@ class CaListController extends CorrectiveActionController {
 
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                $log.info( 'onRowClick', e );
-                // standard gridDoubleClick doesn't work, as we need both single & double click.
-                // the only difference is whether or not we navigate to the new page
-                if (( self.clickTimer && self.lastRowCLickedId === e.rowIndex )) {
-                    $log.info("rowIndex: ", e.rowIndex);
-                    clearTimeout(self.clickTimer);
-                    self.clickTimer = null;
-                    self.lastRowCLickedId = e.rowIndex;
-                    self.getDataAndGo(e.data);
-                } else {
-                    self.lastRowCLickedId = e.rowIndex;
-                    $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
-                    self.clickTimer = setTimeout(function () {
-                        //single click
-                        $log.info("single");
-                        if (e.data) {
-                            self.domain.setSelectedListRow(e.data);
-                            self.domain.currentCaRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                            self.caRowData = e.data;
-                            self.caRowData.isCaViewOnly = true;
-                            let defer = self.getCA(self.caRowData, true);
-                            defer.then(data => {
-                                if (!data.message || data.messageType === 'INFO') {
-                                    self.updateDomainData(data, self.parentScope);
-                                }
-
-                                self.caRowData.isCaViewOnly = false;
-                            });
-                            self.changeSelectedRow(false);
-                        }
-                    }, 400);
-                }
+            $log.info( 'onRowClick', e );
+            // standard gridDoubleClick doesn't work, as we need both single & double click.
+            // the only difference is whether or not we navigate to the new page
+            if (( self.clickTimer && self.lastRowCLickedId === e.rowIndex )) {
+                $log.info("rowIndex: ", e.rowIndex);
+                clearTimeout(self.clickTimer);
+                self.clickTimer = null;
                 self.lastRowCLickedId = e.rowIndex;
+                self.getDataAndGo(e.data);
+            } else {
+                self.lastRowCLickedId = e.rowIndex;
+                $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
+                self.clickTimer = setTimeout(function () {
+                    //single click
+                    $log.info("single");
+                    if (e.data) {
+                        self.domain.setSelectedListRow(e.data);
+                        self.domain.currentCaRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                        self.caRowData = e.data;
+                        self.caRowData.isCaViewOnly = true;
+                        let defer = self.getCA(self.caRowData, true);
+                        defer.then(data => {
+                            if (!data.message || data.messageType === 'INFO') {
+                                self.updateDomainData(data, self.parentScope);
+                            }
+
+                            self.caRowData.isCaViewOnly = false;
+                        });
+                        self.changeSelectedRow(false);
+                    }
+                }, 400);
+            }
+            self.lastRowCLickedId = e.rowIndex;
             }
         };
         gridConfig.onRowPrepared = (e) => {
@@ -378,7 +381,7 @@ class CaListController extends CorrectiveActionController {
             e.toolbarOptions.items.unshift(settings);
 
             //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.findFormLoaded );
+            activatePivotGrid( e, this.vari[0], true );
         };
         return gridConfig;
     }
@@ -426,7 +429,10 @@ class CaListController extends CorrectiveActionController {
                     this.caListGridData = data.data.caresponseDTO ? data.data.caresponseDTO : [];
                     this.buildAdditionalGridColumns(this);
                     this.updateDateGridColumnsToMapSource();
-                    this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
+                    this.pivotGridConfig = updatePivotGridConfig(this.caListGridData, 'caListPivot', this, this.gridConfigList, 'caListPivotGeneric');
+                    this.pivotGridConfig.pivotgridcontainer = "caListPivot";
+                    this.pivotGridConfig.stategenericname = 'caListPivotGeneric';
+                    this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'caListPivot', 'caListPivotGeneric');
                     this.domain.setSelectedListRow( null );
                     this.caPwadmin = data.data.caPwadmin;
                     this.domain.setCaPwadmin( this.caPwadmin );
