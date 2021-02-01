@@ -1,4 +1,4 @@
-// LINT_TAG B50D92841538A772AB34D00C35378858DFA9B2D4D5B7973B06EF12D154052D93
+// LINT_TAG 15D964723B016C84BB4D1EF86D72BDB596A93E47914E1082D2B0FFEE17A3CDF2
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -3869,7 +3869,7 @@ class NonconformanceController extends ComponentController {
         this.workFlowStepFind = "rework";
         this.domain.findFormLoaded.stepOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+            openStepOrderFindForm(this, this.ncRecord.workOrder);
         }, 0);
     }
 
