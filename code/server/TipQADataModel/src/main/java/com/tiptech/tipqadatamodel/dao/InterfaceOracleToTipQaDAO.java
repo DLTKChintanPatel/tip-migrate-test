@@ -4602,7 +4602,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 //                    return false;
 //                }
 
-                String rcvDistributionViewName = "TIPQA_RCV_DISTRIBUTIONS_V";
+                String rcvDistributionViewName = "TIPQA_RECEIVER_DIST_V";
                 boolean rcvDistributionViewPresent = isViewPresent(sessionFactoryORA, rcvDistributionViewName, agentInfo);
                 if(!rcvDistributionViewPresent) {
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
