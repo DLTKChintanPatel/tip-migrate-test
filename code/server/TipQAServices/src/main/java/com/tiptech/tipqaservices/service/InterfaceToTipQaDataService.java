@@ -1,4 +1,4 @@
-// LINT_TAG 446F65A46C17AD39DC62557F85BAB28D2C117CBDF680C4801537E66D6AF7487D
+// LINT_TAG AEAF805149813631DCEED463088AE4D3ED633FA31C8470C7CB4917ABAC5F3BBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -281,7 +281,6 @@ import com.tiptech.tipqadatamodel.util.ErrorHandler;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -6726,12 +6725,16 @@ public class InterfaceToTipQaDataService {
                     receiptNumParam = stgReceiver.getWarehouse() + "-" + receiptNumParam;
                 }
 
-                boolean alreadyProcessedHostOrderNumber = isCombined && shouldSkipSrReceiver(stgReceiver.getHostOrderNumber(), receiptNumParam, businessUnits);
+                if(isCombined) {
+                    receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("RI_TRANSACT", receiptNumParam, riRecord.getReceiverNum(),
+                            businessUnit);
+                }
 
+                boolean alreadyProcessedHostOrderNumber = isCombined && shouldSkipSrReceiver(stgReceiver.getHostOrderNumber(), receiptNumParam, businessUnits);
                 if (!EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && !alreadyProcessedHostOrderNumber) {
                     srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
                     if (isCombined) {
-                        srReceiverDAO.updateSrReceiverRecordWithReceiptNum(receiptNumParam, riRecord.getReceiverNum(),
+                        receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("SR_RECEIVER", receiptNumParam, riRecord.getReceiverNum(),
                                 businessUnit);
                     }
                 }
@@ -7068,7 +7071,7 @@ public class InterfaceToTipQaDataService {
         for (StgPoDistributions stgPoDistributions : stgPoDistributionsList) {
             Boolean newRecord = false;
             RiPoDistributions riPoDistributions = riPoDistributionsDAO.getRiPodistributions(receiver.getReceiverNum(),
-                    businessUnit);
+                    businessUnit, stgPoDistributions.getPoDistributionId());
 
             if (isNull(riPoDistributions)) {
                 riPoDistributions = new RiPoDistributions();
@@ -7076,7 +7079,8 @@ public class InterfaceToTipQaDataService {
                 riPoDistributions.setrStatus("A");
             }
             if ("A".equals(riPoDistributions.getrStatus())) {
-                riPoDistributions.setQtyOpen(receiver.getLotQty());
+//                riPoDistributions.setQtyOpen(receiver.getLotQty());
+                riPoDistributions.setQtyOpen(stgPoDistributions.getQuantityOrdered());
                 riPoDistributions.setHostOrderNumber(receiver.getHostOrderNumber());
                 riPoDistributions.setHostOrganization(receiver.getHostOrganization());
                 riPoDistributions.setPoNumber(receiver.getPoNumber());
@@ -7568,7 +7572,7 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage,
                         logs);
                 Boolean saveResult = false;
-                if(StringHelper.isNullorEmpty(stgInvTransaction.getSerialNumber())) {
+                if(isNullorEmpty(stgInvTransaction.getSerialNumber())) {
                     //Lot Transaction
 
                     GLotTransactions gInventoryTransaction = gLotTransactionsDAO.getGInvTransactionFromStg(stgInvTransaction);
