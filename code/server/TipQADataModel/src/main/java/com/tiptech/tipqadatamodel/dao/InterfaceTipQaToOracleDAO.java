@@ -1,4 +1,4 @@
-// LINT_TAG 7D794FE8555D3A89E42C979C9360A555D2359CBCAA5B5E8E2DA99B74C09CD17E
+// LINT_TAG 37C85FD5DD84B2FAB73E78C822B8A0DD256D852D3396B079D5666AF01B1F774E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1444,12 +1444,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         sql.append("SELECT ");
         if ("I".equals(inspOrigin)) {
             sql.append(" REQUISITION_LINE_ID, ");
-            sql.append(" REQ_DISTRIBUTION_ID ");
+            sql.append(" REQ_DISTRIBUTION_ID, ");
+            sql.append(" UNIT_OF_MEASURE ");
             sql.append(" FROM TIPQA_INTERNAL_RECEIVER_V ");
         } else {
             sql.append(" PO_HEADER_ID, ");
             sql.append(" PO_LINE_ID, ");
-            sql.append(" PO_LINE_LOCATION_ID ");
+            sql.append(" PO_LINE_LOCATION_ID, ");
+            sql.append(" UNIT_OF_MEASURE ");
             sql.append(" FROM TIPQA_RECEIVER_V ");
         }
         sql.append("  where HOST_ORDER_NUMBER = :hostOrderNumber ");
@@ -1573,7 +1575,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     "Warehouse " + record.getWarehouse() + " is not configured for Delivery Transactions. Please configure Warehouse " + record.getWarehouse(), logs);
             }
             else{   
-            Object[] receiverData = getReceiverRecordFromView(session, record.getInspOrigin(), record.getHostOrderNumber());
+                String hostOrderNumber = getOriginalHostOrderNumber(session, record.getHostOrderNumber());
+            Object[] receiverData = getReceiverRecordFromView(session, record.getInspOrigin(), hostOrderNumber);
             Long groupId = getNextGroupIDForRcvInterface(agentInfo, session, logId, logs);
             Object[] locatorFields = getLocatorFields(session, record, orgId, iter, status, now, logId, logs, agentInfo);
             boolean inspectOrigin = "I".equals(record.getInspOrigin());
@@ -1616,7 +1619,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     "SUBINVENTORY, " +
                     "PROJECT_ID, " +
                     "TASK_ID, " +
-                    "PO_DISTRIBUTION_ID ) ");
+                    "PO_DISTRIBUTION_ID, " +
+                    "UNIT_OF_MEASURE) ");
 
                 sql.append(" VALUES( " +
                         nextSequence + ", " +
@@ -1650,7 +1654,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 addSqlValue(sql, locatorFields[2], true);
                 addSqlValue(sql, riPoDistributions.getProjectId() != null ? riPoDistributions.getProjectId() : 0, true);
                 addSqlValue(sql, riPoDistributions.getTaskId() != null ? riPoDistributions.getTaskId() : 0, true);
-                addSqlValue(sql, riPoDistributions.getPoDistributionId() == 0? null : riPoDistributions.getPoDistributionId(), false);
+                addSqlValue(sql, riPoDistributions.getPoDistributionId() == 0? null : riPoDistributions.getPoDistributionId(), true);
+                addSqlValue(sql, locatorFields[3], false);
                 sql.append(" )");
 
                 SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
@@ -1715,6 +1720,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 deliveryQuantity = bigDecimalAddOrSubstract(deliveryQuantity, riPoDistributions.getQtyScrap(), true);
                 deliveryQuantity = bigDecimalAddOrSubstract(deliveryQuantity, riPoDistributions.getQtyMrb(), true);
                 deliveryQuantity = bigDecimalAddOrSubstract(deliveryQuantity, riPoDistributions.getQtyDestroyed(), true);
+                deliveryQuantity = bigDecimalAddOrSubstract(deliveryQuantity, riPoDistributions.getQtyReturned(), false);
                 BigDecimal qtyOpen = bigDecimalAddOrSubstract(actualRemaining, deliveryQuantity, false);
                 riPoDistributions.setQtyOpen(qtyOpen);
             }
@@ -1764,12 +1770,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return defaultDelimeter;
     }
 
-    private List<Object[]> getSubInventoryList(Session session, Long organizationId) {
+    private List<Object[]> getSubInventoryList(Session session, Long organizationId, Date now) {
         String sql = "select SECONDARY_INVENTORY_NAME, ORGANIZATION_ID " +
                 " from APPS.MTL_SECONDARY_INVENTORIES " +
-                " where ORGANIZATION_ID = :orgId";
+                " where ORGANIZATION_ID = :orgId " +
+                " and ((DISABLE_DATE IS NULL) or (DISABLE_DATE > :now))";
         SQLQuery sqlQuery = session.createSQLQuery(sql);
         sqlQuery.setParameter("orgId", organizationId);
+        sqlQuery.setParameter("now", now);
         return sqlQuery.list();
     }
 
@@ -1902,7 +1910,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         //getting subinventoryList
         //object[0] = SECONDARY_INVENTORY_NAME
         //object[1] = ORGANIZATION_ID
-        List<Object[]> subInventoryList = getSubInventoryList(session, orgId);
+        List<Object[]> subInventoryList = getSubInventoryList(session, orgId, now);
         GWarehouse warehouse = getWarehouse(gHostTrans, logId, logs);
         String wareHouseInvField = getSubInventory(warehouse, iteratorNo);
         for(Object[] subInventoryQueryResult : subInventoryList) {
@@ -2295,7 +2303,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             List<RiPoDistributions> riPoDistributionsList = riPoDistributionsDAO.getRiPoDistributionListByReceiverAndHostOrderNum(
                     record.getQaOrderNumber(), record.getHostOrderNumber(),record.getBusinessUnit());
             qtyValues = getQtyValues(agentInfo,record, logId, logs);
-            Object[] receiverData = getReceiverRecordFromView(session, record.getInspOrigin(), record.getHostOrderNumber());
+            String hostOrderNumber = getOriginalHostOrderNumber(session, record.getHostOrderNumber());
+            Object[] receiverData = getReceiverRecordFromView(session, record.getInspOrigin(), hostOrderNumber);
             boolean inspectOrigin = "I".equals(record.getInspOrigin());
             Boolean enableOkay = true;
             try {
@@ -2317,7 +2326,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     sql.append(" LAST_UPDATE_LOGIN,TRANSACTION_DATE,PROCESSING_STATUS_CODE,PROCESSING_MODE_CODE, ");
                     sql.append(" TRANSACTION_STATUS_CODE,INTERFACE_SOURCE_CODE,AUTO_TRANSACT_CODE,RECEIPT_SOURCE_CODE, ");
                     sql.append(" TO_ORGANIZATION_ID,SOURCE_DOCUMENT_CODE,PO_HEADER_ID,PO_LINE_ID, ");
-                    sql.append(" PO_LINE_LOCATION_ID,DESTINATION_TYPE_CODE,VALIDATION_FLAG, GROUP_ID, QUANTITY ");
+                    sql.append(" PO_LINE_LOCATION_ID,DESTINATION_TYPE_CODE,VALIDATION_FLAG, GROUP_ID, QUANTITY, UNIT_OF_MEASURE ");
 
                     if (deliveryDisable) {
                         sql.append(" ,COMMENTS ");
@@ -2338,7 +2347,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[2] ,true);
                     sql.append(" 'RECEIVING', 'Y', ");
                     addSqlValue(sql, groupId, true);
-                    addSqlValue(sql, quantity, false);
+                    addSqlValue(sql, quantity, true);
+                    if (inspectOrigin) {
+                        addSqlValue(sql, receiverData == null ? null : receiverData[2], false);
+                    } else {
+                        addSqlValue(sql, receiverData == null ? null : receiverData[3], false);
+                    }
 
                     String ncNumberofCurrentRecord = record.getNcnumber()!=null ? record.getNcnumber() : "";
                     comments = (record.getQtyMrb()!=null && record.getQtyMrb().longValue() > 0L) ? "'PENDING TIPQA MRB DISPOSITION with NCNUMBNER = " + ncNumberofCurrentRecord + "'" : null;
@@ -3600,5 +3614,33 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             gHostTransCurrentItemList.add(gHostTrans);
         }
         return gHostTransCurrentItemList;
+    }
+
+    public String getOriginalHostOrderNumber(Session session, String hostOrderNumber) {
+        StringBuilder sql = new StringBuilder();
+
+        Boolean findNextParent = true;
+        String parentTransactionID = "";
+
+        sql.append(" SELECT PARENT_TRANSACTION_ID FROM APPS.RCV_TRANSACTIONS ");
+        sql.append(" WHERE TRANSACTION_ID = :TRANSID ");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        while (findNextParent) {
+            query.setParameter("TRANSID", hostOrderNumber);
+
+            Object parentTransactionResult = query.uniqueResult();
+            if (parentTransactionResult != null) {
+                parentTransactionID = parentTransactionResult.toString();
+                if ("-1".equals(parentTransactionID)) {
+                    findNextParent = false;
+                } else {
+                    hostOrderNumber = parentTransactionID;
+                }
+            } else {
+                findNextParent = false;
+            }
+        }
+        return hostOrderNumber;
     }
 }
