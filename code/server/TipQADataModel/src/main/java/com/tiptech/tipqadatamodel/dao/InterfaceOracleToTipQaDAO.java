@@ -5180,7 +5180,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append("SHIPMENT_NUM, PO_DISTRIBUTION_ID, PROJECT_ID, TASK_ID,");
             sql.append("PROJECT, PO_DISTRIBUTION_ID, DISTRIBUTION_QTY, QUANTITY_DELIVERED");
             sql.append("from ").append(viewName);
-            sql.append("HOST_ORDER_NUMBER = :HOST_ORDER_NUMBER ");
+            sql.append("where HOST_ORDER_NUMBER = :HOST_ORDER_NUMBER ");
 
 
             session = sessionFactoryORA.openSession();

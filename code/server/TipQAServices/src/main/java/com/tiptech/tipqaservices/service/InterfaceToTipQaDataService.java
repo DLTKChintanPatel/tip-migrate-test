@@ -7098,9 +7098,7 @@ public class InterfaceToTipQaDataService {
                 riPoDistributions.setPoNumber(receiver.getPoNumber());
                 riPoDistributions.setPoLine(receiver.getLineNumber());
                 riPoDistributions.setQuantityOrdered(stgPoDistributions.getQuantityOrdered());
-                if (stgPoDistributions.getProject() != null) {
-                    riPoDistributions.setProject(stgPoDistributions.getProject());
-                }
+                riPoDistributions.setProject(stgPoDistributions.getProject());
                 copyProperties(stgPoDistributions, riPoDistributions, getNullPropertyNames(stgPoDistributions));
                 if (newRecord) {
                     riPoDistributions.setTransactionType("RECEIVE");
