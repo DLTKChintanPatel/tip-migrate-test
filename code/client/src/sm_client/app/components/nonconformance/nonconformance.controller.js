@@ -1287,7 +1287,9 @@ class NonconformanceController extends ComponentController {
         let result = false;
         let pwa = this.domain.getPwadmin();
 
-        if ( pwa && (pwa.allowSplitNcFromCreate == 'T' || pwa.allowSplitNcFromDisp == 'T') && this.domain.selectedListRow && this.domain.selectedListRow.ncStatus && this.domain.selectedListRow.ncQtyNc > 1 ) {
+        if ( pwa && 
+                (pwa.allowSplitNcFromCreate == 'T' || pwa.allowSplitNcFromDisp == 'T') && 
+                this.domain.selectedListRow && this.domain.selectedListRow.ncStatus ) {
             switch (this.domain.selectedListRow.ncStatus) {
                 case 'WD':
                     result = (pwa.allowSplitNcFromDisp == 'T' ? true : false);
