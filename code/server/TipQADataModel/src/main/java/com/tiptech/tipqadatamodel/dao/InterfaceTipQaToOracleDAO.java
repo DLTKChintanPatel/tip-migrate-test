@@ -1648,8 +1648,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 addSqlValue(sql, locatorFields[0], true);
                 addSqlValue(sql, locatorFields[1], true);
                 addSqlValue(sql, locatorFields[2], true);
-                addSqlValue(sql, riPoDistributions.getProjectId(), true);
-                addSqlValue(sql, riPoDistributions.getTaskId(), true);
+                addSqlValue(sql, riPoDistributions.getProjectId() != null ? riPoDistributions.getProjectId() : 0, true);
+                addSqlValue(sql, riPoDistributions.getTaskId() != null ? riPoDistributions.getTaskId() : 0, true);
                 addSqlValue(sql, riPoDistributions.getPoDistributionId() == 0? null : riPoDistributions.getPoDistributionId(), false);
                 sql.append(" )");
 
@@ -2010,7 +2010,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
         }
 
-        if(gHostTrans.getProjectId() == null || gHostTrans.getTaskId() == null) {
+        if(gHostTrans.getProjectId() == null || gHostTrans.getTaskId() == null || gHostTrans.getProjectId() == 0 || gHostTrans.getTaskId() == 0) {
             if("ACCEPT".equals(acceptRejectType) && !locationEnteredInWarehouse) {
                 if(isNullorEmpty(dfltSubInvAcceptLoc)) {
                     String option;
