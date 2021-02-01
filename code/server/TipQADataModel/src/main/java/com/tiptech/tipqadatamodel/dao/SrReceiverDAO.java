@@ -121,6 +121,16 @@ public class SrReceiverDAO extends BaseDAO {
         return (SrReceiver) cr.uniqueResult();
     }
 
+    public SrReceiver getSrReciverRecordbyHostOrderNumber(String receiverNum, String hostOrderNumber, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrReceiver.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("receiverNum",receiverNum));
+        if(hostOrderNumber != null){
+            cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
+        }
+        return (SrReceiver) cr.uniqueResult();
+    }
 
 //    public Boolean deleteSrReceiver(String receiverNum, String businessUnit) throws Exception {
 //        StringBuilder sql = new StringBuilder(2048);

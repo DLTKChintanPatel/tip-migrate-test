@@ -6540,6 +6540,9 @@ public class InterfaceToTipQaDataService {
                 applyOverwriteSettings(logId, agentInfo, stgReceiver, riRecord, newRecord, new HashMap<>(),
                         propertiesToSkip);
 
+                SrReceiver srReceiver = null;
+                srReceiver = srReceiverDAO.getSrReciverRecordbyHostOrderNumber(stgReceiver.getReceiverNum(),
+                        stgReceiver.getHostOrderNumber(), businessUnits);
 
                 if (newRecord) {
                     riRecord.setFromHost("T");
@@ -6547,7 +6550,11 @@ public class InterfaceToTipQaDataService {
                     riRecord.setStepOrder(BigDecimal.ONE.longValue());
                     riRecord.setDateCreated(dateUtils.getDateTime());
                     riRecord.setRevision(1);
-                    riRecord.setLotQty(stgReceiver.getLotQty());
+                    if(srReceiver != null) {
+                        riRecord.setLotQty(stgReceiver.getLotQty().subtract(srReceiver.getLotQty()));
+                    } else {
+                        riRecord.setLotQty(stgReceiver.getLotQty());
+                    }
                     riRecord.setQtyOpen(stgReceiver.getLotQty());
                     riRecord.setSerializedDateCd("F");
                     riRecord.setReinspect("F");
@@ -6575,8 +6582,12 @@ public class InterfaceToTipQaDataService {
                     } else if (!isCombined) {
                         totalLot = lotQty;
                     }
-
-                    riRecord.setLotQty(totalLot);
+                    if(srReceiver != null) {
+                        riRecord.setLotQty(totalLot.subtract(srReceiver.getLotQty()));
+                    } else {
+                        riRecord.setLotQty(totalLot);
+                    }
+//                    riRecord.setLotQty(totalLot);
                     BigDecimal qtyOpen = isNull(totalLot) ? null : totalLot.subtract(
                             isNull(riRecord.getQtyAccepted()) ? BigDecimal.ZERO : riRecord.getQtyAccepted()).subtract(
                             isNull(riRecord.getQtyRejected()) ? BigDecimal.ZERO : riRecord.getQtyRejected()).subtract(
