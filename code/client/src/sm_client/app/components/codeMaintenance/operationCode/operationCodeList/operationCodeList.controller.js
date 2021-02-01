@@ -1,4 +1,4 @@
-// LINT_TAG 7420AF25A7ED53995C57097E96F77747A3284EFF15480FF99F6CCA9A2D672163
+// LINT_TAG 1D636B91E349315F950B79C78F0CA7C5CC783E318DF0E563AE21D05E9C4BE25E
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -173,16 +173,18 @@ class OperationCodeListController extends OperationCodeController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                    this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+                        this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
+                    } else {
+                        this.$state.go("app.operationcode.operationcodedetails");
+                    }
                 } else {
-                    this.$state.go("app.operationcode.operationcodedetails");
+                    this.domain.currentSelectedOperationRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.indexOf(e.data);
+                    this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
                 }
-            } else {
-                this.domain.currentSelectedOperationRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.indexOf(e.data);
-                this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
             }
         };
         gridConfig['stateStoring'] = initGridStateStoring(self, self.operationCodeListGridContainer, self.operationCodeListGenericName);

@@ -1,4 +1,4 @@
-// LINT_TAG 4D19A5E7F33D5B272A319043D95C42C65B68AD50DB2940324526D8BD6D38126F
+// LINT_TAG 16E955EE310EEA3F124FEB6B7BB148B6F97359E422E63BD60BC31BDFB0F56F41
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -67,7 +67,9 @@ class CaTypeListController extends CorrectiveActionController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.navigateToIdentificationTab( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.navigateToIdentificationTab( e.data );
+            }
         };
         return gridConfig;
     }

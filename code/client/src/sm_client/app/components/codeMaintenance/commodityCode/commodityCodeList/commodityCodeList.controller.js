@@ -1,4 +1,4 @@
-// LINT_TAG 14B2E209062F914FF4AD44F735E9F286949791D95595E47194B51FB96A35B91F
+// LINT_TAG E366657F8651287686C0B9A406349AE3DE2E0324020052E7E5B535F8DAF8B8D2
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -84,12 +84,14 @@ class CommodityCodeListController extends CommodityCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                // this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.domain.currentRecordIndex = this.domain.visibleItems.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    // this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.domain.currentRecordIndex = this.domain.visibleItems.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

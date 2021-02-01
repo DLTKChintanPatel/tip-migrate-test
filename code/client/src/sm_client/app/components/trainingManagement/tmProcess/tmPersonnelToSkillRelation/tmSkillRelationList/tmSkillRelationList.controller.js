@@ -1,4 +1,4 @@
-// LINT_TAG DFBD2AC3D67EF1545F842EB5D50866A7CDC1CB76ED30B0B83EAE336A7CD45422
+// LINT_TAG B5E32C1A48A1E3CCE1D3A8F1C08D6DABC08400BF8905BEAD1F3E2CF82BAA31F4
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -780,7 +780,9 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.getAuditCommentAndAttchmentGrp();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.getAuditCommentAndAttchmentGrp();
+            }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.tmEmpToSkillHistListGridContainer, this.tmEmpToSkillHistListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {

@@ -1,4 +1,4 @@
-// LINT_TAG 1D52CE5C22AE5AC5A3B95D7DA91ADDCA12985A111952F534783BD23D929E6A78
+// LINT_TAG 1C9C8740310A361B6849056372BF2F7494BBF3F5320EA86334146D9D556F6597
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -145,8 +145,10 @@ class MassUpdateWorkOrderController {
         };
 
         gridConfig.onRowClick = (e) => {
-            this.currentWorkOrder = e.data;
-            this.loadWorkOrderStepOperations();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentWorkOrder = e.data;
+                this.loadWorkOrderStepOperations();
+            }
         };
         return gridConfig;
     }
@@ -232,9 +234,11 @@ class MassUpdateWorkOrderController {
             superContentReady(e);
         };
         gridConfig.onRowClick = (e) => {
-            this.currentStepSn = e.data.stepSn;
-            this.currentStep = e.data;
-            this.getSpecificInstructions();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentStepSn = e.data.stepSn;
+                this.currentStep = e.data;
+                this.getSpecificInstructions();
+            }
         };
         return gridConfig;
     }

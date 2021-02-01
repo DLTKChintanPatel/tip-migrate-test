@@ -1,4 +1,4 @@
-// LINT_TAG C3A62ACA0C145744CB30C913003E99B249DE74F257EBF030B6965CA636648D1B
+// LINT_TAG 8121DA7FAF849A965C2974A6E32CDB3F1D14B014162FA869076A10EB288CE46
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -85,11 +85,13 @@ class processToDefectRelationListController extends processToDefectRelationContr
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.getProcessData(self.domain.selectedProcess, true);
-            } else {
-                self.domain.selectedProcessIndex = self.domain.processList.indexOf(e.data);
-                self.domain.selectedProcess = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.getProcessData(self.domain.selectedProcess, true);
+                } else {
+                    self.domain.selectedProcessIndex = self.domain.processList.indexOf(e.data);
+                    self.domain.selectedProcess = e.data;
+                }
             }
         };
         return gridConfig;

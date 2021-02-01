@@ -1,4 +1,4 @@
-// LINT_TAG DA837BE9D928A165313E329048FEDEE5C5BFD549D4C0554FD4F886D8D9037C6A
+// LINT_TAG 634DAED85DDB76614B053D03B61381834D44B54FAF59E789FAA6026BE32EA4E3
 'use strict';
 import $log from 'hlog';
 import FracasController from '../fracas.controller';
@@ -118,13 +118,15 @@ class FracasListController extends FracasController {
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if ( e.key ) {
-                self.domain.selectedRow = e.data;
-                self.domain.origRow = angular.copy(self.domain.selectedRow);
-                self.domain.currentRecordIndex = e.rowIndex;
-            }
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.fracas.fracasdetail");
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( e.key ) {
+                    self.domain.selectedRow = e.data;
+                    self.domain.origRow = angular.copy(self.domain.selectedRow);
+                    self.domain.currentRecordIndex = e.rowIndex;
+                }
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.fracas.fracasdetail");
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.fracasGridContainer, this.fracasGenericName );

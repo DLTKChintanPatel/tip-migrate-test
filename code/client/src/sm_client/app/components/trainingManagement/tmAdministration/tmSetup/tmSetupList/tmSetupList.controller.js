@@ -1,4 +1,4 @@
-// LINT_TAG 34B91040164DF0912A3738882EF31C788764891AF8679E6C616E14F5777B250
+// LINT_TAG B369A5D3B9D1A62B1D74617BA3BC5BC0D1B88C41A7CCBBD2763D6180904A8669
 'use strict';
 import $log from 'hlog';
 import TmSetupController from '../tmSetup.controller';
@@ -187,18 +187,20 @@ class TmSetupListController extends TmSetupController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToValidationTab();
-                self.detailedRevisionDate();
-            } else {
-                self.domain.currentRecordIndex = self.domain.mappedGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
-                if (self.domain.currentRecordIndex > -1) {
-                    self.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToValidationTab();
+                    self.detailedRevisionDate();
                 } else {
-                    self.domain.originalRecord = null;
+                    self.domain.currentRecordIndex = self.domain.mappedGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                    if (self.domain.currentRecordIndex > -1) {
+                        self.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
+                    } else {
+                        self.domain.originalRecord = null;
+                    }
+                    self.detailedRevisionDate();
                 }
-                self.detailedRevisionDate();
             }
         };
         return gridConfig;

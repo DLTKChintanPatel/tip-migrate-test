@@ -1,4 +1,4 @@
-// LINT_TAG 5D87F7464B0E2E16DA504F719DF88655AD9EEB8656B125295A82B5E3E1E43BF2
+// LINT_TAG B8862295E8ED388B8273BC6D052C2D5BE105E6147EFCA4D1BD3A0EE5A56994F1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -316,8 +316,10 @@ class AuditProcessController extends ComponentController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.amTypeSelectOkClick();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.amTypeSelectOkClick();
+                }
             }
         };
         gridConfig.onKeyDown = (e) => {

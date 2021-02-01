@@ -1,4 +1,4 @@
-// LINT_TAG B210FF230EAE51F2CE2DCEBD56F7D8BFEAC3F62BC3A8843C3B2EF85CA90893E0
+// LINT_TAG 11D1BF4500C588A5C6A5A0135B6B55A92B08112D875F1A776A336D6859CC60EE
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -228,8 +228,10 @@ class ViewAllocationsListController extends ViewAllocationsController {
         };
 
         gridConfig.onRowClick = ( e ) => {
-            self.domain.currentSelectedRecord = e.data;
-            self.domain.currentRecordIndex = self.domain.viewAllocationsListGridDataResult.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.domain.currentSelectedRecord = e.data;
+                self.domain.currentRecordIndex = self.domain.viewAllocationsListGridDataResult.indexOf(e.data);
+            }
         };
         gridConfig.onRowPrepared = (e) => {
             self.formatRows(e);

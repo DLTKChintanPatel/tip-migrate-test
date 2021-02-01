@@ -1,4 +1,4 @@
-// LINT_TAG 6BA90B1A9A8DF01E9184D4E9FE0E1F762A8EA4D973B2B29238234557D3DD9367
+// LINT_TAG 48DAB3ED092BA2108C0091881A92993A2CF83B4BC48FFD08D0D8C08E2FA2CD64
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -91,11 +91,13 @@ class FactoryFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.factoryRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickFactoryOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.factoryRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickFactoryOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

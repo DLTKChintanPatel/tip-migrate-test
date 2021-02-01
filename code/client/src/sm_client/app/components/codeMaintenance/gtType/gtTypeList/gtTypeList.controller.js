@@ -1,4 +1,4 @@
-// LINT_TAG 153A50D1F130E8BAB63419CF1758ABEC4AC426009849D1A948B3A0B6A055565B
+// LINT_TAG 9E43A18993A20EEB2CE7F7003AA067E04ECC8AFFC38B79E845990DE60CDEC228
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
@@ -144,24 +144,26 @@ class gtTypeListController extends gtTypeController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            this.domain.setGTType(e.data);
-            this.domain.currentRecordIndex = this.domain.gttypelistGridData.indexOf(e.data);
-            this.domain.currentSelectedRecord = this.domain.gttypelistGridData[this.domain.currentRecordIndex];
-            // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // the only difference is whether or not we navigate to the new page
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.setGTType(e.data);
+                this.domain.currentRecordIndex = this.domain.gttypelistGridData.indexOf(e.data);
+                this.domain.currentSelectedRecord = this.domain.gttypelistGridData[this.domain.currentRecordIndex];
+                // standard gridDoubleClick doesn't work, as we need both single & double click.
+                // the only difference is whether or not we navigate to the new page
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    this.$state.go("app.gttype.gttypeactivation");
+                } else {
+                    this.clickTimer = setTimeout(function () {
+                        // console.log('single');
+                    }, 350);
+                }
+                self.domain.obsoleteDis = (e.data.dmStatus == 'OBS' ? true : false || e.data.dmStatus == 'VD' ? true : false);
                 this.lastRowCLickedId = e.rowIndex;
-                this.$state.go("app.gttype.gttypeactivation");
-            } else {
-                this.clickTimer = setTimeout(function () {
-                    // console.log('single');
-                }, 350);
+                this.isGTTypeModuleViewOnly();
             }
-            self.domain.obsoleteDis = (e.data.dmStatus == 'OBS' ? true : false || e.data.dmStatus == 'VD' ? true : false);
-            this.lastRowCLickedId = e.rowIndex;
-            this.isGTTypeModuleViewOnly();
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gttypelistGridContainer, self.gttypelistGenericName);
         gridConfig.onToolbarPreparing = (e) => {

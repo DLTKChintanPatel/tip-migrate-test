@@ -1,4 +1,4 @@
-// LINT_TAG 9B603E8E143A72F3BC9989530EB79B33C177E8A99751ACA419E58C28C32A7C2F
+// LINT_TAG 26AEBF59064FE1104AE00A4083A1EB958AE22F7F9483C4594D017EEC06A0242
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller';
@@ -116,13 +116,15 @@ class RiClauseListController extends RiClauseController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info("onRowClick: ", e);
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.riclause.riclauseformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.riclause.riclauseformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig.onSelectionChanged = (e) => {

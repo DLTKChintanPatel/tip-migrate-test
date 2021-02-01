@@ -1,4 +1,4 @@
-// LINT_TAG 81BC4FF50558468AE15412FC5199DE795412135CC6315EA75A49C7B21DB8E535
+// LINT_TAG 140C5FA158A74DDF143B8E73EA3EF0903F32A5DB4ACD9E705F253C4FF372EBB3
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -81,11 +81,13 @@ class PartGroupListController extends PartGroupController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

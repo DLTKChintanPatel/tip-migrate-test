@@ -1,4 +1,4 @@
-// LINT_TAG 999BDAE0818058B804DBE6D3EE85BD388406A9C494642FD0AEF6E66293E644EE
+// LINT_TAG 724635D4FE13A8230386BD28D2D4121ACCA00A5E5A2D7637D11075B677AEF837
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
@@ -142,11 +142,13 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
             }
         };
         gridConfig.onRowClick = (e) => {
-            let data = e.data;
-            if (!this.domain.recordEdited) {
-                this.domain.currentSelectedRelation = data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let data = e.data;
+                if (!this.domain.recordEdited) {
+                    this.domain.currentSelectedRelation = data;
+                }
+                this.changeSelectedRow();
             }
-            this.changeSelectedRow();
         };
 
         gridConfig.onEditingStart = (row) => {

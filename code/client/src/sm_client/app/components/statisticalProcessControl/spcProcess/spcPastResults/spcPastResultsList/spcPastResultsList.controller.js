@@ -1,4 +1,4 @@
-// LINT_TAG 40291AC287FB885B4803D0839B594CA07EA633FC991E46D565CF7F4D689F385
+// LINT_TAG 23FE5BE8B176F5C8B11DE02ACCECAD1A02E1723FB032AE1FED881311B2003290
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller';
@@ -116,13 +116,15 @@ class SpcPastResultsListController extends SpcPastResultsController {
             getToolBarConfig(e, self, self.spcPastResultsGridContainer, self.spcPastResultsGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
-                this.domain.sessionAvailable = true;
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
+                    this.domain.sessionAvailable = true;
+                    this.changeSelectedRow();
+                }
             }
         };
 

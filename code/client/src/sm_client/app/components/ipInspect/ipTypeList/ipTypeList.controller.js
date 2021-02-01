@@ -1,3 +1,4 @@
+// LINT_TAG B80DA68AC67CB1A67FB23BD664115892F44A6FCB423C2A59D3D3BB5425842DCF
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -56,7 +57,7 @@ class IpTypeListController extends IpInspectController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
@@ -67,7 +68,9 @@ class IpTypeListController extends IpInspectController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.navigateToIdentificationTab( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.navigateToIdentificationTab( e.data );
+            }
         };
         return gridConfig;
     }

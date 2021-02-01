@@ -1,4 +1,4 @@
-// LINT_TAG BE7EAAF8C6527FCCE3A2037F3A7B3EBFC071B3D59E0287EC3E9C0E551BA082CB
+// LINT_TAG A9E75A889215F30CA0217D44D3388C55E62C19F2F367DBEAADD4C710D2C698A8
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -635,9 +635,11 @@ class RiMaintenanceStateController extends RiMaintenanceController {
             });
         };
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedKeyData = e.data;
-            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
-            this.changeSelectedKeyData();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedKeyData = e.data;
+                this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
+                this.changeSelectedKeyData();
+            }
         };
         gridConfig.onRowUpdated = (e) => {
             this.keyDataModified = true;
@@ -871,7 +873,9 @@ class RiMaintenanceStateController extends RiMaintenanceController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            this.loadClauseIdNotes(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.loadClauseIdNotes(e.data);
+            }
         };
         gridConfig.height = 200;
         return gridConfig;

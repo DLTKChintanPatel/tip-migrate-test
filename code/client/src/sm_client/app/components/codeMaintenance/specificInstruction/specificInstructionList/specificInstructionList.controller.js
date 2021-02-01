@@ -1,4 +1,4 @@
-// LINT_TAG 3AF3FF79DB9141A15ECBEFE91C66305A74C1396B8AD51415B670A318B85B4563
+// LINT_TAG 7AB8F7086ACA6F4845A346E2CAFD4DC5A728988A13251DBB62B781F9E412B45B
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -261,17 +261,19 @@ class SpecificInstructionListController extends SpecificInstructionController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                if (!this.isInMfgPlanSpecificInstruction()) {
-                    this.state.go('app.codemaintenance.specificinstruction.specificinstructiondetails');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    if (!this.isInMfgPlanSpecificInstruction()) {
+                        this.state.go('app.codemaintenance.specificinstruction.specificinstructiondetails');
+                    } else {
+                        this.state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
+                    }
                 } else {
-                    this.state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
+                    this.domain.currentSelectedSpecificInstructionRecord = e.data;
+                    this.domain.currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0) ? this.domain.currentSpecificInstructionGridResults.findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk)
+                        : (this.domain.currentRecordIndex != null ? this.domain.currentRecordIndex : -1);
+                    // this.changeSelectedRow();
                 }
-            } else {
-                this.domain.currentSelectedSpecificInstructionRecord = e.data;
-                this.domain.currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0) ? this.domain.currentSpecificInstructionGridResults.findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk)
-                    : (this.domain.currentRecordIndex != null ? this.domain.currentRecordIndex : -1);
-                // this.changeSelectedRow();
             }
         };
 

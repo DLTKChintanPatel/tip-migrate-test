@@ -1,4 +1,4 @@
-// LINT_TAG EFEFE77BB79A785B83540E273A83BC15324CF3DB9EE76AED8901A5710455CED9
+// LINT_TAG E369EAA1E3EB12278B65F5AF72B421A46EDF7A88930493390CDE35F3FF04EA21
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -141,9 +141,11 @@ class dmProcessController extends ComponentController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.departmentRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.dmTypeSelectOkClick();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.departmentRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.dmTypeSelectOkClick();
+                }
             }
         };
         return gridConfig;
@@ -1098,7 +1100,9 @@ class dmProcessController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

@@ -1,4 +1,4 @@
-// LINT_TAG F87648EDF6736798CC9913C1C84A0EA07E743B5D984D4A67161C5BCF26449CC0
+// LINT_TAG 95E5A459317DEFF7C64C29A87C1597D76704EB9FC4ECF24DED8D20B98B944B79
 
 'use strict';
 import $log from 'hlog';
@@ -357,7 +357,9 @@ class MassReassCommForNcCaController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.assigneeRowData = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.assigneeRowData = e.data;
+            }
         };
         return gridConfig;
     }

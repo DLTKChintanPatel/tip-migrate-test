@@ -1,4 +1,4 @@
-// LINT_TAG 1F392D678D96C7FDD00052758584F56AB3DEE5C00B57DC9E4978B880ED7D5E2C
+// LINT_TAG 19CA042E39D16A99270D9EAD4B42DCB270EB144E789DD46215C748785CFE4FB9
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -127,8 +127,8 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             if (menuItem.menuType == 'S' || menuItem.menuType == 'M') {
                 return menuItem;
             }
-            if (self.domain && 
-                self.domain.currentSelectedSecurityGroupRecord && 
+            if (self.domain &&
+                self.domain.currentSelectedSecurityGroupRecord &&
                 self.domain.currentSelectedSecurityGroupRecord.viewOnlySecurityGroup == "T") {
                 menuItem.accessType = this.viewonlyAccessType;
             } else {
@@ -388,9 +388,11 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.currentSelectedMenuItemAccessRecord = e.data;
-            this.currentRecordIndex = this.menuItemAccessGridData.indexOf(e.data);
-            console.log(this);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedMenuItemAccessRecord = e.data;
+                this.currentRecordIndex = this.menuItemAccessGridData.indexOf(e.data);
+                console.log(this);
+            }
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;

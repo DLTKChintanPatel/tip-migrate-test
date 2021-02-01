@@ -1,4 +1,4 @@
-// LINT_TAG 732DBE00F10697F660ECC3CC20FFF7238FEC919CB1E26119F97E216227D8134F
+// LINT_TAG 6B676FBFCA5CCE5F8FF07E6B9A6310755625A1867F536A5553A29494BB753A87
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -236,11 +236,13 @@ class TcmTransactionOutController extends ComponentController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.showAvailableMaterialModal();
-            } else {
-                let currentSelectedTcmBomIndex = self.tcmFilteredWorkOrderBomList.indexOf(e.data);
-                self.currentSelectedTcmBomRecord = self.tcmFilteredWorkOrderBomList[currentSelectedTcmBomIndex];
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.showAvailableMaterialModal();
+                } else {
+                    let currentSelectedTcmBomIndex = self.tcmFilteredWorkOrderBomList.indexOf(e.data);
+                    self.currentSelectedTcmBomRecord = self.tcmFilteredWorkOrderBomList[currentSelectedTcmBomIndex];
+                }
             }
         };
 
@@ -441,7 +443,9 @@ class TcmTransactionOutController extends ComponentController {
         gridConfig.height = 450;
 
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedRecord = e.data;
+            }
         };
 
         //Focus row in the grid, when visiting the tab

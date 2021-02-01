@@ -1,4 +1,4 @@
-// LINT_TAG 622B18D1E3975E933A7177DFA8B0E87C48FDB4BDC7061070AC9819BD631894EF
+// LINT_TAG 50BE8CDBCE86AD6876AB52C4B97DC43B909E3944ED64F4DEB0A739ABAF8D0CD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -72,7 +72,7 @@ class SecurityGroupFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.timeout(() => {
                     this.securityGroupGridClickOK();
                 }, 0);

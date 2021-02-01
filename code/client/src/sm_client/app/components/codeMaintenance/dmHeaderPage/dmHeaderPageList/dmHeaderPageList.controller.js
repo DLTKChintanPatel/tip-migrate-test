@@ -1,7 +1,7 @@
-// LINT_TAG 5A82DF1E9D35E421136D42B353E8166EC0A8EB1836CC6EDF9A5930E64F229405
+// LINT_TAG CCCCAE3CA9A5F5D2D58C15194978958F232CB0CE8C03EF8751B91C13B6EDF1DA
 'use strict';
 import $log from 'hlog';
-import DmHeaderPageController from '../dmHeaderPage.controller'
+import DmHeaderPageController from '../dmHeaderPage.controller';
 import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -33,7 +33,7 @@ class DmHeaderPageListController extends DmHeaderPageController {
         this.dmHeaderPageListGridConfig = this.getDmHeaderPageListGridConfig(this);
         if (!this.domain.dmHeaderPageGridData || this.domain.dmHeaderPageGridData.length < 1) {
             let params = {
-                businessUnit: this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.dmHeaderPageListService.getDmProcessReportList(params).then(data => {
                 if (data.message) {
@@ -62,14 +62,14 @@ class DmHeaderPageListController extends DmHeaderPageController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -124,14 +124,16 @@ class DmHeaderPageListController extends DmHeaderPageController {
             getToolBarConfig(e, self, self.dmHeaderPageListGridContainer, self.dmHeaderPageListGridGenericName, self.dmHeaderPageListGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.dmheaderpage.dmheaderpagegeneral');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.dmHeaderPageGridResults.indexOf(e.data);
-                this.changeSelectedRow();
-                this.setIsReadOnlyValue();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.dmheaderpage.dmheaderpagegeneral');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.dmHeaderPageGridResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                    this.setIsReadOnlyValue();
+                }
             }
         };
 

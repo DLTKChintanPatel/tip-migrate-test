@@ -394,16 +394,18 @@ class GTMasterTestStationController extends GTMasterController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (self.relationDataEdited == false) {
-                self.currentTestStationSelectedRecord = e.data;
-                this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.indexOf(e.data);
-            }
-            let dataGrid = getGridInstance(self.gridTestStationListContainer);
-            dataGrid.selectRows(self.currentTestStationSelectedRecord, false);
-            if ((self.currentTestStationSelectedRecord.businessUnit != self.userData.businessUnit)) {
-                self.disableDeleteButton = true;
-            } else {
-                self.disableDeleteButton = false;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (self.relationDataEdited == false) {
+                    self.currentTestStationSelectedRecord = e.data;
+                    this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.indexOf(e.data);
+                }
+                let dataGrid = getGridInstance(self.gridTestStationListContainer);
+                dataGrid.selectRows(self.currentTestStationSelectedRecord, false);
+                if ((self.currentTestStationSelectedRecord.businessUnit != self.userData.businessUnit)) {
+                    self.disableDeleteButton = true;
+                } else {
+                    self.disableDeleteButton = false;
+                }
             }
         };
 

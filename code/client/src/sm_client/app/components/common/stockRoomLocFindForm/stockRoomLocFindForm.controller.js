@@ -1,4 +1,4 @@
-// LINT_TAG 3FE2A06B8B5AD7B80B8C1CE96E8888E91D8107267475CE30DBF79BD3BC4C1DE2
+// LINT_TAG F03D7C2617ADA55E6B48DBF8F83CE95A8B889DA578382155B285CABB6E76CC06
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -97,11 +97,13 @@ class StockRoomLocFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.stockRoomLocationRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickStockRoomLocationOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.stockRoomLocationRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickStockRoomLocationOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

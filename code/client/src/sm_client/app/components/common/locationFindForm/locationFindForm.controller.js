@@ -1,4 +1,4 @@
-// LINT_TAG CDA431D3EAA0140039DCAD1C457457D371630DA9B50A79B7A94B12503014A9BD
+// LINT_TAG AA94D5B05481EAB7DF11203BADDF0427A038996A0F5ADE2535C33DFBBA796E12
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -104,11 +104,13 @@ class LocationFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.locationRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickLocationOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.locationRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickLocationOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

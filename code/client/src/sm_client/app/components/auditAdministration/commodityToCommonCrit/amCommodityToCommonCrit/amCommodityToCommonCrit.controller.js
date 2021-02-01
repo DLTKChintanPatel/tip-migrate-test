@@ -1,4 +1,4 @@
-// LINT_TAG C2F0075D362A2F4E24E71939297F728E37E5AE6F05FC306E7701ED08210D77B
+// LINT_TAG A7A1AEDFDB4D993CF4A044495124EEBC411B578FA524458F6CF01E877125822A
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -141,10 +141,12 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (!this.relationDataEdited) {
-                this.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!this.relationDataEdited) {
+                    this.currentSelectedRecord = e.data;
+                }
+                this.changeSelectedRow();
             }
-            this.changeSelectedRow();
         };
 
         gridConfig['onRowPrepared'] = (e) => {

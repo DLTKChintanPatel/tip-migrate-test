@@ -1,4 +1,4 @@
-// LINT_TAG A31374D3FA09DF0EFD93525EE821EF013D852448F92C0121420CFCBC7A7ED091
+// LINT_TAG CC109F02412D0F38F4987A4066B30159DC77FFC40FC5067196D9516345677F02
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1122,7 +1122,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( e.data ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.loadAuditInstructionMemoText(e.data);
             }
         };
@@ -1371,16 +1371,18 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
         };
         gridConfig.onRowClick = (e) => {
-            this.reToolsEditRowIndex = e.rowIndex;
-            if (this.critRecord.toolNumbersRequired === 'F') return;
-            if (gridDoubleClick(e)) {
-                this.requiredToolsEdit = true;
-                self.customEditField.assetName = e.data.assetName;
-                e.component.editRow(e.rowIndex);
-                this.toolNumberBtnDisable.add = true;
-                this.toolNumberBtnDisable.delete = true;
-                this.toolNumberBtnDisable.save = false;
-                this.toolNumberBtnDisable.cancel = false;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.reToolsEditRowIndex = e.rowIndex;
+                if (this.critRecord.toolNumbersRequired === 'F') return;
+                if (gridDoubleClick(e)) {
+                    this.requiredToolsEdit = true;
+                    self.customEditField.assetName = e.data.assetName;
+                    e.component.editRow(e.rowIndex);
+                    this.toolNumberBtnDisable.add = true;
+                    this.toolNumberBtnDisable.delete = true;
+                    this.toolNumberBtnDisable.save = false;
+                    this.toolNumberBtnDisable.cancel = false;
+                }
             }
         };
 

@@ -1,4 +1,4 @@
-// LINT_TAG BA93510BD619E762319C8281502E2FA41D0588B48F4EAF82F24EAD6BF3C05A6A
+// LINT_TAG 7120989EDB082597FAF60F05BCD1556A38F95F7AD5CDC86D30D8FB57DE4A717A
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
@@ -84,11 +84,13 @@ class caVoidListController extends caVoidController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab(e);
-            } else {
-                self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(e.data);
-                self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab(e);
+                } else {
+                    self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(e.data);
+                    self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
+                }
             }
         };
         let superOnRowScroll = gridConfig.onRowScroll;

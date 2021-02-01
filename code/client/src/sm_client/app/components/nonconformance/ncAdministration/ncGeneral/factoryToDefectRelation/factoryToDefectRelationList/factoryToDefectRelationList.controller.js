@@ -1,4 +1,4 @@
-// LINT_TAG 305AFE379F5E495C7A0DD3EDC306CA78A80D2D513FA83E71A4CF9D6E55133942
+// LINT_TAG DD213522B35E72FB4560C51FD7044D5E845542544E5F1C0A76A7CA69B4AABBF3
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -85,11 +85,13 @@ class factoryToDefectRelationListController extends factoryToDefectRelationContr
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.getFactoryData(self.domain.selectedFactory, true);
-            } else {
-                self.domain.selectedFactoryIndex = self.domain.factoryCodeList.indexOf(e.data);
-                self.domain.selectedFactory = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.getFactoryData(self.domain.selectedFactory, true);
+                } else {
+                    self.domain.selectedFactoryIndex = self.domain.factoryCodeList.indexOf(e.data);
+                    self.domain.selectedFactory = e.data;
+                }
             }
         };
         return gridConfig;

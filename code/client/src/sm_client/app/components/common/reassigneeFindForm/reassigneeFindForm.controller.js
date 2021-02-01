@@ -1,4 +1,4 @@
-// LINT_TAG E7571821E7E91714D8A2CDD4B91187850DBE53AA1456A546066A61CD037287AB
+// LINT_TAG 585B648EC1CED4AE587B41D48F68E129EB0AAE2A8082E3FAD5A692BC91E2322E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -203,14 +203,16 @@ class ReassigneeFindFormController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.assigneeRowData = e.data;
-            // setTimeout(() => {
-            //     $('#assgineeGridClickOK').focus();
-            // }, 500);
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.assigneeGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.assigneeRowData = e.data;
+                // setTimeout(() => {
+                //     $('#assgineeGridClickOK').focus();
+                // }, 500);
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.assigneeGridClickOK();
+                    }, 0);
+                }
             }
         };
         gridConfig.stateStoring = {
@@ -457,7 +459,9 @@ class ReassigneeFindFormController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.assigneeRowData = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.assigneeRowData = e.data;
+            }
         };
         return gridConfig;
     }

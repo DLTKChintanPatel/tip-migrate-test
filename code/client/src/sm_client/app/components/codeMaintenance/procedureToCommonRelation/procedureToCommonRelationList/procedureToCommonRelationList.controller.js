@@ -1,4 +1,4 @@
-// LINT_TAG E3A9B0EDA4BE0164F1043F50FF42BE88E03F36C18860B367EC7EA93FA19C462B
+// LINT_TAG 4EF2AEA63B06B28D9CDDAE2815F201FE39E91FD35F7621867543B4DDE2B5AB71
 'use strict';
 import $log from 'hlog';
 import procedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -88,11 +88,13 @@ class procedureToCommonRelationListController extends procedureToCommonRelationC
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.getProgramData(self.domain.selectedProgram, true);
-            } else {
-                self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.data);
-                self.domain.selectedProgram = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.getProgramData(self.domain.selectedProgram, true);
+                } else {
+                    self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.data);
+                    self.domain.selectedProgram = e.data;
+                }
             }
         };
         return gridConfig;

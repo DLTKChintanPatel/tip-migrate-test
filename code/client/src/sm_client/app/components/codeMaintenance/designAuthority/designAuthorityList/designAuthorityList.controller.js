@@ -1,4 +1,4 @@
-// LINT_TAG DCCC8C22318F9D0AEC64516174C915D94338522AAF5FB2AD3EA76DFA5120D54
+// LINT_TAG 1698E59D678A6AB133C8583841AF57BAC5DCB22002D5B354D33945081ED43315
 'use strict';
 import $log from 'hlog';
 import DesignAuthorityController from '../designAuthority.controller';
@@ -72,11 +72,13 @@ class DesignAuthorityListController extends DesignAuthorityController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;

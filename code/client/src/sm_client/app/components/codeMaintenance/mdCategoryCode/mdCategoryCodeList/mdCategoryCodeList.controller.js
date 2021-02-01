@@ -1,4 +1,4 @@
-// LINT_TAG 4DEDC442FB36BF4EE7B7091EE9BD7427AF441E0377B4907E422C3AD8C818AE32
+// LINT_TAG D60746A64DD452F0252EE04F2E48B15EC4A5BDB0E81D53ACE5005831ABC83550
 'use strict';
 
 import $log from 'hlog';
@@ -116,11 +116,13 @@ class MDCategoryCodeListController extends MDCategoryCodeController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.codemaintenance.mdcategorycodeformview");
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.codemaintenance.mdcategorycodeformview");
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.mdCategoryCodeListGridContainer, self.mdCategoryCodeListGenericName);

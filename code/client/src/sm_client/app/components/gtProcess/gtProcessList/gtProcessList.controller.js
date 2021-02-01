@@ -1,4 +1,4 @@
-// LINT_TAG 882B4F191FCA7A6C0A07102075AFA5462950941A21EEAC9CC01108B9C4FC8A2
+// LINT_TAG 132C35453A77D13B433DD7B4321669B08ADBF46DB870AC5816956664C42CF3FC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -345,28 +345,29 @@ class GtProcessListController extends GtProcessController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    // console.log('double');
+                    self.listGridSelect(e.data, true);
+                    //self.scope.$emit("DM_Record_Selected", e.data, true);
+                } else {
+                    this.clickTimer = setTimeout(function () {
+                        // console.log('single');
+                        self.listGridSelect(e.data, false);
+                        //self.scope.$emit("DM_Record_Selected", e.data, false);
+                    }, 350);
+                }
+                this.lastRowCLickedId = e.rowIndex;
+            }
             // if ( e.key ) {
             //     self.domain.gtSelectRow = e.key;
             //     //self.navigateToTab();
             //     //this.$scope.$parent.vm.userSelectedGtRow();
             // }
             // self.listGridSelect(e.data, true);
-
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
-                this.lastRowCLickedId = e.rowIndex;
-                // console.log('double');
-                self.listGridSelect(e.data, true);
-                //self.scope.$emit("DM_Record_Selected", e.data, true);
-            } else {
-                this.clickTimer = setTimeout(function () {
-                    // console.log('single');
-                    self.listGridSelect(e.data, false);
-                    //self.scope.$emit("DM_Record_Selected", e.data, false);
-                }, 350);
-            }
-            this.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.gtProcessGridContainer, this.gtProcessGenericName );
         gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.gtProcessGridContainer, this.gtProcessGenericName, this.gridConfigList, this.vari[0] );

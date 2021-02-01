@@ -1,4 +1,4 @@
-// LINT_TAG 4077F44F485BC1DAAD384986632CD12B7F453E16B1AC22E587B7A29956DEBD9B
+// LINT_TAG B1D75B40E735F2164DEF1F2748B4D9F07C2A712966DFC1AF0EE7B3D4CFAB5019
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -117,7 +117,7 @@ class RiFaiListController extends RiFaiController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (e.key) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (this.doubleClickDelay) {
                     this.doubleClickDelay = false;
                     self.domain.selectedRow = e.key;

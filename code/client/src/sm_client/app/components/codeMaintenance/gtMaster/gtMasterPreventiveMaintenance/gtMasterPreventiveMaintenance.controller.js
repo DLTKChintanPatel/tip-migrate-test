@@ -1,4 +1,4 @@
-// LINT_TAG B0F14AA675406E34600FAE9151578EA93E6504050BA9DAD5D8A2259C9F5CE443
+// LINT_TAG 3CB120F7B3DCBA6FEE194DCCA9DB8E77A33F7E27031FEDA48083088B33919B0C
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -169,13 +169,15 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (!self.preventiveMaintenanceDataEdited) {
-                self.currentSelectedRecord = e.data;
-                self.currentSelectedRecordCopy = angular.copy(self.currentSelectedRecord);
-                this.currentRecordIndex = e.component.getRowIndexByKey(e.key);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!self.preventiveMaintenanceDataEdited) {
+                    self.currentSelectedRecord = e.data;
+                    self.currentSelectedRecordCopy = angular.copy(self.currentSelectedRecord);
+                    this.currentRecordIndex = e.component.getRowIndexByKey(e.key);
+                }
+                let dataGrid = getGridInstance(self.preventiveMaintenanceGridContainer);
+                dataGrid.selectRows(self.currentSelectedRecord, false);
             }
-            let dataGrid = getGridInstance(self.preventiveMaintenanceGridContainer);
-            dataGrid.selectRows(self.currentSelectedRecord, false);
         };
 
         gridConfig.onCellClick = (e) => {

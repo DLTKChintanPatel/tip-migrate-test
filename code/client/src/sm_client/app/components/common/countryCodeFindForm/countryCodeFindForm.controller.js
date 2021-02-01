@@ -1,4 +1,4 @@
-// LINT_TAG 917B7582EC15D292287CBE2B7D320EBC6A1B758723CECE2628232BF0B39DD7C3
+// LINT_TAG FFDFBB994665CB497791C79AAC429364EFB43FD9F9CB147F567365F09E6FA0E7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -80,10 +80,12 @@ class CountryCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.countryCodeGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.countryCodeGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

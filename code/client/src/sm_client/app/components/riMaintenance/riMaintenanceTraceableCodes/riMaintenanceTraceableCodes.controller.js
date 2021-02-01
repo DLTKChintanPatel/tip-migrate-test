@@ -1,4 +1,4 @@
-// LINT_TAG 2EA33850524A53A36F9215C243548ABD884EB7B8C524D9547098FCA629C65EC7
+// LINT_TAG 451759CACF0B90CBD0C70B5333262D4940C21C2ADAAC3DDA3EC500C9AB96DAEE
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -224,7 +224,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
             }
         };
         gridConfig.onRowClick = (e) => {
-            if (!this.editedTraceableCode) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.editedTraceableCode) {
                 this.setTraceableCode(e.data);
                 this.currentTraceableCodesIndex = e.rowIndex;
             }

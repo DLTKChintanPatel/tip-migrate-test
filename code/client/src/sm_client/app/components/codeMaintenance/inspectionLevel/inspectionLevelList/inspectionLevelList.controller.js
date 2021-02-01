@@ -1,4 +1,4 @@
-// LINT_TAG EA64F0E98728EE92C4E2BAA9F20A6FD84135ADA710D30F8BC541B364A7F3A04D
+// LINT_TAG DF7FC21A9381CCB943B0C4115EA89A5A4EF75078534D624BF2A82999640F5293
 'use strict';
 import $log from 'hlog';
 import InspectionLevelController from '../inspectionLevel.controller';
@@ -143,12 +143,14 @@ class InspectionLevelListController extends InspectionLevelController {
             getToolBarConfig(e, self, self.inspectionLevelGridContainer, self.inspectionLevelGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.inspectionlevel.inspectionlevelformview');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.inspectionlevel.inspectionlevelformview');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         let superOnRowScroll = gridConfig.onRowScroll;

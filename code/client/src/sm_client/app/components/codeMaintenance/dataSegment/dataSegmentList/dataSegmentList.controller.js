@@ -1,4 +1,4 @@
-// LINT_TAG 76F3FC178D1ACA24C74075D76B011249941AE7B284E6B27983BFC9A25B4C34F5
+// LINT_TAG EB348A2846BAEB78DC9D033DA264655E4956B43C2E08FB09D255B767907FAC3E
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -117,16 +117,18 @@ class DataSegmentListController extends DataSegmentController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.datasegment.datasegmentdetail");
-            } else {
-                this.domain.currentSelectedDataSegment = e.data;
-                let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
-                let segmentType = segmentTypeList.find( x => x.id === e.data.elementType );
-                this.domain.elementType = segmentType ? segmentType.name : e.data.elementType;
-                //this.domain.elementType = e.data.elementType;
-                this.domain.label = e.data.label;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.datasegment.datasegmentdetail");
+                } else {
+                    this.domain.currentSelectedDataSegment = e.data;
+                    let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+                    let segmentType = segmentTypeList.find( x => x.id === e.data.elementType );
+                    this.domain.elementType = segmentType ? segmentType.name : e.data.elementType;
+                    //this.domain.elementType = e.data.elementType;
+                    this.domain.label = e.data.label;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.dataSegmentListGridContainer, self.dataSegmentListGenericName);

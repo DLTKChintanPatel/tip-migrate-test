@@ -1,4 +1,4 @@
-// LINT_TAG A6398A593486C2EAF0419E38F5B0FA1589ED21133A60FC338837BF63B6A2E296
+// LINT_TAG CA953C5426F81F97EF60F86F477FB5E6570340A69FADA51BB30AA204785B4812
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -160,10 +160,12 @@ class SecurityGroupListController extends MenuItemAccessController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedSecurityGroupRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.currentSecurityGroupGridResults.indexOf(e.data);
-            this.securityGroupListScope.$emit("SEC_GROUP_CHANGED");
-            console.log(this.domain);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.currentSelectedSecurityGroupRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.currentSecurityGroupGridResults.indexOf(e.data);
+                this.securityGroupListScope.$emit("SEC_GROUP_CHANGED");
+                console.log(this.domain);
+            }
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.securityGroupListGridContainer, self.securityGroupListGenericName);

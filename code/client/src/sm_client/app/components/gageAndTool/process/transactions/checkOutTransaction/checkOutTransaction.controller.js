@@ -395,7 +395,7 @@ class CheckOutTransactionController extends ComponentController {
             }
         };
         treeListConfig.onRowClick = (row) => {
-            if (!this.domain.recordEdited) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.recordEdited) {
                 this.currentSelectedKey = row.data.toolNum;
                 this.currentSelectedRecord = angular.copy(row.data);
 

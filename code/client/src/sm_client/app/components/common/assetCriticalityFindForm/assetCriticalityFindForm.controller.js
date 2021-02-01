@@ -1,4 +1,4 @@
-// LINT_TAG 628719F7A4AD5BCEDA3E6CCED524718DC77401A8B094D7FCB400E38EA45B3659
+// LINT_TAG 3FD9D60B39FAB0BB38C73F09D2B8A91A3FC803A83233AADAFEA6A6078988A49A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -99,11 +99,13 @@ class AssetCriticalityFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.assetCriticalityRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickassetCriticalityOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.assetCriticalityRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickassetCriticalityOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

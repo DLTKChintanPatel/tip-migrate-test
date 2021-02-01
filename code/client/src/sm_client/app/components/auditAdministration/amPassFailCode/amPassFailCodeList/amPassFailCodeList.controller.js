@@ -1,4 +1,4 @@
-// LINT_TAG 298F5DBA297641CBE06C489374785EF8DF8A427F4034CC3F43A0B61AC5A7DC88
+// LINT_TAG 3F64D9169D999B18DB218E2E920372E891329170784E3C49F2EBE32764B0C539
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -83,14 +83,16 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.domain.currentRecordIndex = e.rowIndex;
-            if (gridDoubleClick(e)) {
-                if (this.domain.amPfMapList != null && this.domain.amPfMapList.length > 0) {
-                    self.domain.setCurrentAmPf(self.domain.amPfMapList[self.domain.currentRecordIndex], self.userData.businessUnit);
-                } else {
-                    self.domain.setCurrentAmPf(self.domain.amPfListGridData[self.domain.currentRecordIndex], self.userData.businessUnit);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.domain.currentRecordIndex = e.rowIndex;
+                if (gridDoubleClick(e)) {
+                    if (this.domain.amPfMapList != null && this.domain.amPfMapList.length > 0) {
+                        self.domain.setCurrentAmPf(self.domain.amPfMapList[self.domain.currentRecordIndex], self.userData.businessUnit);
+                    } else {
+                        self.domain.setCurrentAmPf(self.domain.amPfListGridData[self.domain.currentRecordIndex], self.userData.businessUnit);
+                    }
+                    self.$state.go('app.ampassfailcode.ampassfailcodeform', {}, { "reload": 'app.ampassfailcode.ampassfailcodeform' });
                 }
-                self.$state.go('app.ampassfailcode.ampassfailcodeform', {}, { "reload": 'app.ampassfailcode.ampassfailcodeform' });
             }
         };
         return gridConfig;

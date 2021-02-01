@@ -1,4 +1,4 @@
-// LINT_TAG 9145A07D39D20FD40E0A59BF161C185E0229E352D407DCF1330FBBD133A5382B
+// LINT_TAG 3BA2F34428F9E40025FF3026FB354EB0A72EEC4DDDAE47887A7A843D28BE3730
 'use strict';
 import $log from 'hlog';
 import BinLocationController from '../binLocation.controller';
@@ -78,11 +78,13 @@ class BinLocationListController extends BinLocationController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;

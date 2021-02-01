@@ -1,4 +1,4 @@
-// LINT_TAG 17FFDB294478A0BB20A5A0BD58F66CB1BB3E724DF41A71060147DEACA95767E
+// LINT_TAG 9A1F3C094BBEA9D21D15B07799E896F1E74A1A8C1F2BA0EFFA92CDCEFBA6BF8C
 'use strict';
 import $log from 'hlog';
 import FederalSupplyCodeController from '../federalSupplyCode.controller';
@@ -73,11 +73,13 @@ class FederalSupplyCodeListController extends FederalSupplyCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

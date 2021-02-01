@@ -1,4 +1,4 @@
-// LINT_TAG 543E3C633F0A9ABF5AEC48D775B81563BFCABD4E8F243F85247E5ED8569D08F2
+// LINT_TAG 31D9610E5AC5DCAE3ACA79AF05FD0C52C8B9C9AAFF70CFF0B8F936F0B1F125BC
 
 'use strict';
 import $log from 'hlog';
@@ -318,7 +318,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "LETTER"
+                "helpdoc_key":             "LETTER"
             },
             {
                 "id":                      "letterHighest",
@@ -334,7 +334,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "HIGHEST_LETTER"
+                "helpdoc_key":             "HIGHEST_LETTER"
             },
             {
                 "id":                      "revisedBy",
@@ -351,7 +351,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "revisedDate",
@@ -366,7 +366,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "caCategory",
@@ -386,7 +386,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "drawRedBorder":           false,
-                "helpdoc_key": "CATEGORY_CODE"
+                "helpdoc_key":             "CATEGORY_CODE"
             },
             {
                 "id":                      "processCode",
@@ -406,7 +406,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "PROCESS_CODE"
+                "helpdoc_key":             "PROCESS_CODE"
             },
             {
                 "id":                      "defectLocation",
@@ -425,7 +425,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "DEFECT_LOCATION"
+                "helpdoc_key":             "DEFECT_LOCATION"
             },
             {
                 "id":                      "d2ProblemDefined",
@@ -460,7 +460,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DESCRIPTION"
+                "helpdoc_key":             "DESCRIPTION"
             }
         ];
 
@@ -550,7 +550,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMMENTS_GLOBAL"
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             },
             {
                 "id":                      "dateContainmentDue",
@@ -565,7 +565,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_CONTAINMENT_DUE"
+                "helpdoc_key":             "DATE_CONTAINMENT_DUE"
             },
             {
                 "id":                      "containPerformedBy",
@@ -582,7 +582,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PERFORMED_BY"
+                "helpdoc_key":             "PERFORMED_BY"
             },
             {
                 "id":                      "dateContainComplete",
@@ -597,7 +597,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_COMPLETED"
+                "helpdoc_key":             "DATE_COMPLETED"
             },
             {
                 "id":                      "containImplemented",
@@ -614,7 +614,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CONTAINMENT_IMPLEMENTED"
+                "helpdoc_key":             "CONTAINMENT_IMPLEMENTED"
             },
         ];
 
@@ -637,7 +637,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMMENTS_GLOBAL"
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             },
             {
                 "id":                      "riskCompletedBy",
@@ -654,7 +654,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMPLETED_BY"
+                "helpdoc_key":             "COMPLETED_BY"
             },
             {
                 "id":                      "riskAssessmentLevel",
@@ -673,7 +673,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "RISK_ASSESSMENT_LEVEL"
+                "helpdoc_key":             "RISK_ASSESSMENT_LEVEL"
             },
             {
                 "id":                      "dateRiskCompleted",
@@ -688,7 +688,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMPLETED"
+                "helpdoc_key":             "COMPLETED"
             },
             {
                 "id":                      "riskCompleted",
@@ -705,7 +705,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_COMPLETED"
+                "helpdoc_key":             "DATE_COMPLETED"
             },
         ];
     }
@@ -2315,7 +2315,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         if ( confirm ) {
             this.caTypeListGridConfig = this.getCaTypeListGrid();
             this.caTypeListGridConfig.onRowClick = ( e ) => {
-                if ( gridDoubleClick( e ) ) {
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick( e )) {
                     this.changeDocumentType();
                 }
             };

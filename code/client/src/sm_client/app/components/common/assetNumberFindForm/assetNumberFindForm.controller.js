@@ -251,10 +251,12 @@ class AssetNumberFindFormController {
         };
         treeListConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickAssetNumberOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickAssetNumberOkFunction();
+                    }, 0);
+                }
             }
         };
         return treeListConfig;

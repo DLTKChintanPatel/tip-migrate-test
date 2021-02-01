@@ -1,4 +1,4 @@
-// LINT_TAG 3D86F3FE43AAC2D37EB961CB08FB6FF103938010947B930AE5B45CC40A6BD405
+// LINT_TAG FE358E8E7A36F265749A83B7A0E8DCDCC8E698164206C91885E918685EC63092
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -245,9 +245,11 @@ class TraceableResultController extends RIResultController {
             getToolBarConfig(e, self, self.RITraceableResultGridContainer, self.RITraceableResultGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            this.domain.currentRITraceableResultRecord = e.data;
-            this.domain.currentRITraceableResultIndex = this.domain.RITraceableResultData.indexOf(e.data);
-            this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.currentRITraceableResultRecord = e.data;
+                this.domain.currentRITraceableResultIndex = this.domain.RITraceableResultData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
         };
         // let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
@@ -875,9 +877,11 @@ class TraceableResultController extends RIResultController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.BOMPartRevRowSelectedData = e.data;
-            if ( this.multipleTCBom ) {
-                this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.BOMPartRevRowSelectedData = e.data;
+                if ( this.multipleTCBom ) {
+                    this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+                }
             }
         };
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG AC45C51931B60BCD044140FE8CD344A1780172E602CF657819E024F66E4F412
+// LINT_TAG 5EB609BCCEE66F0A69DDAB9ECFC58C2D6A230AABD029A486AD736577B117870C
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -225,7 +225,7 @@ class TcListController extends TraceableConfigurationController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if ( e.key ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (gridDoubleClick(e)) {
                     this.navigateDetailsPage();
                 } else {

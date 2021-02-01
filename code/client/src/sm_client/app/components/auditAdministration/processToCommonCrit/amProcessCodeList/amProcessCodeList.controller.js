@@ -1,4 +1,4 @@
-// LINT_TAG E0A4973DC323B9EE6A8E3E1EB1BFF1C95B364436371D2680D81BD6DD2D03410B
+// LINT_TAG 49B825CCF6403F312596B20085CDFFDB0631AADF2734111448A2119EC7689BD3
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -92,7 +92,7 @@ class AmProcessCodeListController extends ProcessToCommonRelation {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.changeState();
             }
         };

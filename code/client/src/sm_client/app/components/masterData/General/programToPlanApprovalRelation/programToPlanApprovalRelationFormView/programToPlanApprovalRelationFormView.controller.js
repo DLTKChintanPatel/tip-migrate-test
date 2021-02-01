@@ -1,4 +1,4 @@
-// LINT_TAG 7225C5E7B2C54E54383018C51826B1E38D9C99AEEE4BF985E5A64EDFE0122B70
+// LINT_TAG 82B5906BDC56DDFAACC94B79F1093807CFE71F0A078AC11927AC0F31F8ADEA45
 'use strict';
 import $log from 'hlog';
 import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
@@ -120,11 +120,13 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if (self.domain.relationDataEdited == false) {
-                self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
-            }
-            if (self.domain.relationDataEdited == true && self.selectedRelation != e.data) {
-                e.cancel = true;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (self.domain.relationDataEdited == false) {
+                    self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
+                }
+                if (self.domain.relationDataEdited == true && self.selectedRelation != e.data) {
+                    e.cancel = true;
+                }
             }
         };
 

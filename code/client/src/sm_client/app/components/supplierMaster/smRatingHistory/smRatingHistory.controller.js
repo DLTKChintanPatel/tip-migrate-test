@@ -1,4 +1,4 @@
-// LINT_TAG 4BE631CBD16536B1A59BE07B20483487A095D1A21FAE8FD4107E3E5A7D293808
+// LINT_TAG 3DC7B35B9FF5697CB4E385BE7E101EFCD4B14C86924A84440C1330B9679DFFA3
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -87,18 +87,20 @@ class SmRatingHistoryController extends SupplierMasterController {
 
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            let params = {
-                "ratingBySupplier":      true,
-                "ratingByPartNumber":    false,
-                "ratingByCommodityCode": false,
-                "supplier":              e.data.supplier,
-                "ratingMonth":           e.data.ratingMonth,
-                "ratingYear":            e.data.ratingYear,
-                "businessUnit":          e.data.businessUnit,
-                "doNotCalculateRating":  true
-            };
-            if (this.userData.suppliers) {
-                this.$state.go('app.processmonthlyresults.receivingdelivery', params);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let params = {
+                    "ratingBySupplier":      true,
+                    "ratingByPartNumber":    false,
+                    "ratingByCommodityCode": false,
+                    "supplier":              e.data.supplier,
+                    "ratingMonth":           e.data.ratingMonth,
+                    "ratingYear":            e.data.ratingYear,
+                    "businessUnit":          e.data.businessUnit,
+                    "doNotCalculateRating":  true
+                };
+                if (this.userData.suppliers) {
+                    this.$state.go('app.processmonthlyresults.receivingdelivery', params);
+                }
             }
         };
         let superOnContentReady = gridConfig['onContentReady'];

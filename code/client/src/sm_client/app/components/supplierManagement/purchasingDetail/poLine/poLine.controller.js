@@ -1,4 +1,4 @@
-// LINT_TAG 134C03543C6F71421465FDCD7854A24616DBAC2D53EC832146C33F4DA883F4F1
+// LINT_TAG 5696FFDBC8086454EB4698F5FB2D17B5D5806C1D772BFC9A7A5A5D625F56FEAF
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -234,7 +234,7 @@ class PoLineController extends PurchasingDetailController {
 
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (!e.isNewRow) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !e.isNewRow) {
                 self.selectClauseRow();
             }
         };

@@ -1087,7 +1087,7 @@ class NonconformanceController extends ComponentController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 self.ncTypeSelectOkClick(containerName);
             }
         };
@@ -4328,8 +4328,10 @@ class NonconformanceController extends ComponentController {
             self.currentSelectedNcLetter = self.ncLetterListGridData[self.ncLetterListGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = (e) => {
-            self.currentSelectedNcLetter = e.data;
-            self.getAllMemoTextForNcLetter();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.currentSelectedNcLetter = e.data;
+                self.getAllMemoTextForNcLetter();
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.ncLetterListGridContainer, self.ncLetterListGenericName);
         gridConfig.onToolbarPreparing = (e) => {

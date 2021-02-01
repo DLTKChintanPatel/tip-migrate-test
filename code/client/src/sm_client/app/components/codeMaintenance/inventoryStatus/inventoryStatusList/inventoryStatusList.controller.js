@@ -1,4 +1,4 @@
-// LINT_TAG 2C988DC27BEE5A42C1D30060CC8C45F3FC28CAD00FBF145C2D4E95E2EB9A4FE7
+// LINT_TAG C548BEED42C34E786DC5A03BC12A67D546839D33B6D4CF801DA77F3E71309568
 'use strict';
 import $log from 'hlog';
 import InventoryStatusController from '../inventoryStatus.controller';
@@ -136,10 +136,12 @@ class InventoryStatusListController extends InventoryStatusController {
         };
 
         gridConfig.onRowClick = (e) => {
-            self.updateFocusedRow(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.updateFocusedRow(e.data);
 
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.inventorystatus.inventorystatusformview');
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.inventorystatus.inventorystatusformview');
+                }
             }
         };
 

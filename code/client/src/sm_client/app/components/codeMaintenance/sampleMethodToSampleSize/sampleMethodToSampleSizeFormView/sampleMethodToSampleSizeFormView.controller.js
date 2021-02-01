@@ -1,4 +1,4 @@
-// LINT_TAG 27468A8A291F06613D19D2538A495818760AA711B082A38227BCF6D528F7AEFA
+// LINT_TAG FDBF7493DFF8BC64E3F9E7C196C81A502E9FCEE38411B6F1048045E82298565
 'use strict';
 import $log from 'hlog';
 import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller';
@@ -201,7 +201,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
             this.valueChanged();
         };
         gridConfig.onRowClick = (e) => {
-            if (!this.domain.recordEdited) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.recordEdited) {
                 this.domain.currentSelectedSizeRecord = e.key;
                 this.domain.currentSizeRecordIndex = e.rowIndex;
                 this.changeSelectedRow();

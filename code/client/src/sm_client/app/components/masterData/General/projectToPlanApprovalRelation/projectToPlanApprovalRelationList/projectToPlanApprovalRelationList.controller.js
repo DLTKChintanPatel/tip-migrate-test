@@ -1,4 +1,4 @@
-// LINT_TAG 3A7181CE13B5E08CEBBB20957F4C01320E596DB15D30B4F4E6F42089E4086940
+// LINT_TAG 535FF4DB35439E1B88F7D650E897130626AB89E9AC8730739CBEA6B1EAD66338
 'use strict';
 
 import ProjectToPlanApprovalRelationController from '../projectToPlanApprovalRelation.controller';
@@ -82,10 +82,12 @@ class ProjectToPlanApprovalRelationListController extends ProjectToPlanApprovalR
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.masterdata.projecttoplanapprovalrelation.projecttoplanapprovalrelationformview');
-            } else {
-                this.domain.currentSelectedProjectCodeRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.masterdata.projecttoplanapprovalrelation.projecttoplanapprovalrelationformview');
+                } else {
+                    this.domain.currentSelectedProjectCodeRecord = e.data;
+                }
             }
         };
 

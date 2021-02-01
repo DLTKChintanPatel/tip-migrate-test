@@ -1,4 +1,4 @@
-// LINT_TAG 2826F6ED60117FEBA06F09961D26CA4141F463628E7E15B8385C2519F2104A9F
+// LINT_TAG D8011DE7EB92C88EF5D2E50DEFFB62AA7AD6AFA35542C084B10600E2FEBBF765
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -958,10 +958,12 @@ class SourceInspectionController extends ComponentController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            let index = self.poDetailGridData.indexOf(e.data);
-            self.poDetailObj = self.poDetailGridData[index];
-            if (self.poDetailObj) {
-                self.setSelctedRowData(self.poDetailObj);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let index = self.poDetailGridData.indexOf(e.data);
+                self.poDetailObj = self.poDetailGridData[index];
+                if (self.poDetailObj) {
+                    self.setSelctedRowData(self.poDetailObj);
+                }
             }
         };
 

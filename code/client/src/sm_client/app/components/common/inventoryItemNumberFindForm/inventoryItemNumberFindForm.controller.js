@@ -1,4 +1,4 @@
-// LINT_TAG 334DF38925F4E413FCABA5025D622C205FF71AE05074F4A9BD47230DDEC9A851
+// LINT_TAG BC982460095F549C274DA6A806275C61D1E5258102FBCBA692E978A17E9106FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -131,12 +131,14 @@ class InventoryItemNumberFindFormController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.inventoryItemNumberRowData = e.data;
-            this.isOKDisabled = false;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickInventoryItemNumberOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.inventoryItemNumberRowData = e.data;
+                this.isOKDisabled = false;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickInventoryItemNumberOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

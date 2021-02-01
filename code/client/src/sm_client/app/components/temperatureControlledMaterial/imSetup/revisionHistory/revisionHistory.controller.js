@@ -1,4 +1,4 @@
-// LINT_TAG 114BD88C68E7A3260CFE2A21B182BC02C1B39EE775BDA16EDF85A4E14B26EA77
+// LINT_TAG 9F3A80E927F50F5CA941F07144C6A9E0836F04C1E0E5EA444F4B5F658CC29447
 'use strict';
 import $log from 'hlog';
 import ImSetupController from '../imSetup.controller';
@@ -14,7 +14,7 @@ import {
 
 class RevisionHistoryController extends ImSetupController {
     constructor(dataService, $state, imSetupDomain, $stateParams, $q, $scope, $location, $timeout, imSetupService, messageDialogBoxService) {
-        super("revisionHistory", imSetupService, dataService, $state, imSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("revisionHistory", imSetupService, dataService, $state, imSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -38,14 +38,14 @@ class RevisionHistoryController extends ImSetupController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -60,19 +60,20 @@ class RevisionHistoryController extends ImSetupController {
                     this.domain.currentSelectedRecord = {};
                 }
             } else {
-                dataGrid.selectRows([this.domain.currentSelectedRecord]);
+                dataGrid.selectRows([ this.domain.currentSelectedRecord ]);
             }
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.imsetup.validation');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.imsetup.validation');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;
     }
-
 }
 
 export default RevisionHistoryController;

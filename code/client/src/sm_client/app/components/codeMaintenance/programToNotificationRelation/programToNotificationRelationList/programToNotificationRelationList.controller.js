@@ -1,4 +1,4 @@
-// LINT_TAG 8C13BF2D47CC115D6711940706294527851BA40D87B29F448E914EFC7E4B7852
+// LINT_TAG 89BC24AA7F93BDDC026C85E09A837CB319759EE0CA516171A3EB7C8221B00675
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -88,11 +88,13 @@ class programToNotificationRelationListController extends programToNotificationR
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.getProgramData(self.domain.selectedProgram, true);
-            } else {
-                self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.data);
-                self.domain.selectedProgram = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.getProgramData(self.domain.selectedProgram, true);
+                } else {
+                    self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.data);
+                    self.domain.selectedProgram = e.data;
+                }
             }
         };
         return gridConfig;

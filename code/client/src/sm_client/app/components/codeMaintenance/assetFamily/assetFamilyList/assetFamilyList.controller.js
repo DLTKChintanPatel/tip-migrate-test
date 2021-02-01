@@ -1,4 +1,4 @@
-// LINT_TAG 781BA0FCEFA250EFFEC12B60F084C30E939DACB131AFA795F6C1AA56CC8FA856
+// LINT_TAG 2C5944266374CFCBF2563FC047170C24B420FCD66D06210EAE74E867100AE6BA
 'use strict';
 
 import $log from 'hlog';
@@ -120,16 +120,18 @@ class AssetFamilyListController extends AssetFamilyController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.clearDomainFlags();
-                this.$state.go('app.codemaintenance.assetfamily.assetfamilyformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.headerAssetFamily = e.data.toolFamily;
-                this.domain.headerAssetFamilyDesc = e.data.toolFamilyDesc;
-                this.domain.currentRecordIndex = this.domain.currentAssetFamilyGridResults.indexOf(e.data);
-                this.changeMovementFlags();
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.clearDomainFlags();
+                    this.$state.go('app.codemaintenance.assetfamily.assetfamilyformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.headerAssetFamily = e.data.toolFamily;
+                    this.domain.headerAssetFamilyDesc = e.data.toolFamilyDesc;
+                    this.domain.currentRecordIndex = this.domain.currentAssetFamilyGridResults.indexOf(e.data);
+                    this.changeMovementFlags();
+                    this.changeSelectedRow();
+                }
             }
         };
 

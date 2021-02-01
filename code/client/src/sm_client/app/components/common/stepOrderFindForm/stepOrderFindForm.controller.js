@@ -1,4 +1,4 @@
-// LINT_TAG 7A75C8F5E0B0F51837AE865811F75CA22F55601301FCF7D3DA1D7AC46759FF46
+// LINT_TAG 19F5908A670A05BA0E19364534D439F0F07AF1408D5BE070F3B3859B88EBF557
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -96,11 +96,13 @@ class StepOrderFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.stepOrderRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.stepOrderGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.stepOrderRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.stepOrderGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

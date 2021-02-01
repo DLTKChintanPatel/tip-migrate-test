@@ -1,4 +1,4 @@
-// LINT_TAG 1221215AA29754D0DA9218204A8853A8071038524471020EB53329978B316AA3
+// LINT_TAG 9F010B6215E9A97CD177F430B24E21CE4FD3590FBAB653F34D6FEA7790C0CF5A
 'use strict';
 import $log from 'hlog';
 import EnvironmentController from '../environment.controller';
@@ -122,12 +122,14 @@ class EnvironmentListController extends EnvironmentController {
             getToolBarConfig(e, self, self.environmentGridContainer, self.environmentGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.environment.environmentformview');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.environment.environmentformview');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

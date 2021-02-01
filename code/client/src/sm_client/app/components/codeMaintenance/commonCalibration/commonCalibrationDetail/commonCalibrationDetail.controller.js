@@ -1,4 +1,4 @@
-// LINT_TAG D693F681E0CD65B43708E7E7B6B90856CA48175DDE9CB8DF55D9E0AD9C17D8CB
+// LINT_TAG 207A69ED85B01D1C2754A1009FCF66FC1AFB9AF6AF313683FD5EE7F6A558D344
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -222,18 +222,20 @@ class CommonCalibrationListController extends CommonCalibrationController {
         gridConfig.onSelectionChanged = (e) => {
         };
         gridConfig.onRowClick = (e) => {
-            this.reToolsEditRowIndex = e.rowIndex;
-            if (this.critRecord.toolNumbersRequired === 'F') return;
-            if (gridDoubleClick(e)) {
-                this.requiredToolsEdit = true;
-                self.customEditField.assetName = e.data.assetName;
-                e.component.editRow(e.rowIndex);
-                this.toolNumberBtnDisable.add = true;
-                this.toolNumberBtnDisable.delete = true;
-                this.toolNumberBtnDisable.save = false;
-                this.toolNumberBtnDisable.cancel = false;
-                this.dataChanged();
-                this.domain.requiredToolChanged = true;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.reToolsEditRowIndex = e.rowIndex;
+                if (this.critRecord.toolNumbersRequired === 'F') return;
+                if (gridDoubleClick(e)) {
+                    this.requiredToolsEdit = true;
+                    self.customEditField.assetName = e.data.assetName;
+                    e.component.editRow(e.rowIndex);
+                    this.toolNumberBtnDisable.add = true;
+                    this.toolNumberBtnDisable.delete = true;
+                    this.toolNumberBtnDisable.save = false;
+                    this.toolNumberBtnDisable.cancel = false;
+                    this.dataChanged();
+                    this.domain.requiredToolChanged = true;
+                }
             }
         };
 
@@ -980,7 +982,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = (e) => {
-            if ( e.data ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.loadAuditInstructionMemoText(e.data);
             }
         };

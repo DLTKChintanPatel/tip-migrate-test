@@ -1,4 +1,4 @@
-// LINT_TAG 14F04F6D03F804DF860D7FC79FD20A54D8B9DEA36E9582A9E758A340360B2F39
+// LINT_TAG F0846754BF46F6FAE0807AC6AF175B70879E1E3D22C3A676743D10E801DEEC4A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -100,11 +100,13 @@ class ProcessCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.processCodeRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.processCodeGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.processCodeRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.processCodeGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

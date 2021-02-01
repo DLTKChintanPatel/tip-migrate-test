@@ -1,4 +1,4 @@
-// LINT_TAG 876A4B745239C2F794550536F0E2ED1B4DA72477DC2BE52774B650D25551799E
+// LINT_TAG 3D8F8E19CC1D7019864BD6345316AAF8594CE0546DB102254584BD8D1758C1E8
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -102,11 +102,13 @@ class ApprovalGroupListController extends ApprovalGroupController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.approvalgroup.approvalgroupformview.amloginidrelation");
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.approvalgroup.approvalgroupformview.amloginidrelation");
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.approvalGroupListGridContainer, self.approvalGroupListGenericName);

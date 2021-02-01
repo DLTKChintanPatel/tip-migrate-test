@@ -1,4 +1,4 @@
-// LINT_TAG 543A8F3D5FDF87B6C61BBFC69BFFD115A3B71AAE508F7643754520E65A6A1B4F
+// LINT_TAG 964A7B6E2AB717BC114581979CF9D64378C569C94AE71BE4374EE23A787BD25D
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
@@ -134,12 +134,14 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
             getToolBarConfig(e, self, self.inspectionLevelLotQtyRelListGridContainer, self.inspectionLevelLotQtyRelListGenericName, self.inspectionLevelLotQtyRelListGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (!this.domain.relationDataEdited || this.currentSelectedRecord == e.data) {
-                this.currentSelectedRecord = e.data;
-                this.currentSelectedRecordOriginalData = angular.copy(this.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!this.domain.relationDataEdited || this.currentSelectedRecord == e.data) {
+                    this.currentSelectedRecord = e.data;
+                    this.currentSelectedRecordOriginalData = angular.copy(this.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
+                }
+                this.changeSelectedRow();
             }
-            this.changeSelectedRow();
         };
         gridConfig.onCellClick = (e) => {
             if (!this.domain.relationDataEdited || this.currentSelectedRecord == e.data) {

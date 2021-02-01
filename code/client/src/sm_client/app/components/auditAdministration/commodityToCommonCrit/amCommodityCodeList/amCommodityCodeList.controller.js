@@ -1,4 +1,4 @@
-// LINT_TAG 39032E7C4661E7057C260E98BEB19DC4536726D70C2451536CF0A3CA89CF26CC
+// LINT_TAG F7AAC73B40AB099F3FE2DE72890F44575AC949B68F69575423A7E56E378500AC
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -96,7 +96,7 @@ class AmCommodityCodeListController extends CommodityToCommonRelation {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.changeState();
             }
         };

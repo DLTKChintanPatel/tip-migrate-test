@@ -1,4 +1,4 @@
-// LINT_TAG A736B072BE5976217ABC7DC3E8D80BB5E6C428FF068D4AFD9ABFE2D69ADE4EFC
+// LINT_TAG 95FF4EC7E3E815CD626326955D9BDA1D4A47F34A44AA67D64DC670F8095A03C9
 'use strict';
 import $log from 'hlog';
 import TmSurveyFollowUpFreqController from '../tmSurveyFollowUpFreq.controller';
@@ -113,11 +113,13 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

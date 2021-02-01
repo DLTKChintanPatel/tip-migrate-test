@@ -1,4 +1,4 @@
-// LINT_TAG E27B42B6616321FF41809C9CB33DBA450B2683BFC515CF38A515DDBFD2482C98
+// LINT_TAG A6470E18F69FA577C85AF058FDAD1D248B381A0A76ACEE708129580C20C7AAD
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -375,17 +375,19 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
         };
         gridConfig.onRowClick = (e) => {
-            this.reToolsEditRowIndex = e.rowIndex;
-            if (this.critRecord.toolNumbersRequired === 'F') return;
-            if (gridDoubleClick(e)) {
-                this.requiredToolsEdit = true;
-                self.customEditField.assetName = e.data.assetName;
-                e.component.editRow(e.rowIndex);
-                this.toolNumberBtnDisable.add = true;
-                this.toolNumberBtnDisable.delete = true;
-                this.toolNumberBtnDisable.save = false;
-                this.toolNumberBtnDisable.cancel = false;
-                this.domain.requiredToolChanged = true;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.reToolsEditRowIndex = e.rowIndex;
+                if (this.critRecord.toolNumbersRequired === 'F') return;
+                if (gridDoubleClick(e)) {
+                    this.requiredToolsEdit = true;
+                    self.customEditField.assetName = e.data.assetName;
+                    e.component.editRow(e.rowIndex);
+                    this.toolNumberBtnDisable.add = true;
+                    this.toolNumberBtnDisable.delete = true;
+                    this.toolNumberBtnDisable.save = false;
+                    this.toolNumberBtnDisable.cancel = false;
+                    this.domain.requiredToolChanged = true;
+                }
             }
         };
         //Setup the data items
@@ -1273,7 +1275,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.getMemoTextHistForCommCrit();
         };
         gridConfig.onRowClick = ( e ) => {
-            this.currentCommCritHistRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentCommCritHistRecord = e.data;
+            }
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );

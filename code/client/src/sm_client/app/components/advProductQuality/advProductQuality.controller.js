@@ -1,4 +1,4 @@
-// LINT_TAG 6C93AC16F92227620A511ADE4390E01A00EECD370EE664D0AB2BAE86C376D657
+// LINT_TAG 66972F9EF45DD5CA11D5615CD8228F2DCC339B695731035FAF27F46775B2D09B
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -151,8 +151,10 @@ class AdvProductQualityController extends ComponentController {
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
-                this.apqTypeSelectOKClick();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( gridDoubleClick( e ) ) {
+                    this.apqTypeSelectOKClick();
+                }
             }
         };
         gridConfig.onKeyDown = ( e ) => {

@@ -1,7 +1,7 @@
-// LINT_TAG 3B5CE6126601E8981A8D587AF5730B7F91506DB3D3D20A36A7B58DF2B702D09A
+// LINT_TAG AE7136D0549C6BB0D20C8437CC373A3E7A48CA60BAC2319C25D84ACA599E84A0
 'use strict';
 import $log from 'hlog';
-import CriteriaClassificationController from '../criteriaClassification.controller'
+import CriteriaClassificationController from '../criteriaClassification.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class CriteriaClassificationListController extends CriteriaClassificationController {
     constructor(criteriaClassificationListService, dataService, $state, criteriaClassificationDomain, $stateParams, $q, $scope, $location, $timeout, criteriaClassificationService, messageDialogBoxService) {
-        super("criteriaClassificationList", criteriaClassificationService, dataService, $state, criteriaClassificationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("criteriaClassificationList", criteriaClassificationService, dataService, $state, criteriaClassificationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.criteriaClassificationListService = criteriaClassificationListService;
@@ -45,14 +45,14 @@ class CriteriaClassificationListController extends CriteriaClassificationControl
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -71,7 +71,7 @@ class CriteriaClassificationListController extends CriteriaClassificationControl
                     e.component.selectRowsByIndexes(0);
                     self.criteriaClassificationRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.criteriaClassificationRowData) {
-                        this.domain.currentSelectedRecord = self.criteriaClassificationRowData
+                        this.domain.currentSelectedRecord = self.criteriaClassificationRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -105,13 +105,15 @@ class CriteriaClassificationListController extends CriteriaClassificationControl
             getToolBarConfig(e, self, self.criteriaClassificationGridContainer, self.criteriaClassificationGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.criteriaclassification.criteriaclassificationformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.criteriaclassification.criteriaclassificationformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

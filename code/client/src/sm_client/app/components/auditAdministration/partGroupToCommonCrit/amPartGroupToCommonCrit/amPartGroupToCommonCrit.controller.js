@@ -1,4 +1,4 @@
-// LINT_TAG 3F5821CC876C8AB1E1B9178C8EC855EF96B4A4FA9CD6131F9EA2BBF09F4CE01C
+// LINT_TAG 3182CD6995C4ED8D2E8CD75923A30805EA77672DD65CF577C5152ED1B9E95444
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -140,10 +140,12 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (!this.relationDataEdited) {
-                this.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!this.relationDataEdited) {
+                    this.currentSelectedRecord = e.data;
+                }
+                this.changeSelectedRow();
             }
-            this.changeSelectedRow();
         };
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('rowPrepared', e);

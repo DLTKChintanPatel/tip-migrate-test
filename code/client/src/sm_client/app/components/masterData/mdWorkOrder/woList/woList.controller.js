@@ -1,4 +1,4 @@
-// LINT_TAG 16D95B0FD1E8CCA2B9CA9BD5AE35981C64E4B364BDBB7C8BE85E3F16BDAB361F
+// LINT_TAG 37F0FC7844CEFC88F218528F40CF989CA80D2EFE7F21ADF5ADB177BD182A5559
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -156,7 +156,7 @@ class WOListController extends MasterDataController {
         };
 
         gridConfig.onRowClick = ( e ) => {
-            if (e.data) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.$state.go('app.masterdata.mdworkorder.workorder');
                 } else {

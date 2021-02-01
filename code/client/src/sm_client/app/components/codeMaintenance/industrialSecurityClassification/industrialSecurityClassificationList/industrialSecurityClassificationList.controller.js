@@ -1,4 +1,4 @@
-// LINT_TAG B554757AC99CDA5248C0926CB1CE67D30DBBB0AA6B7586BC31B088D70B2C698C
+// LINT_TAG CFECD39636F9C705E48B200EEF30E80CD20FD9DFA1FE6C41FE89ED3164AAACE6
 'use strict';
 import $log from 'hlog';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';
@@ -73,11 +73,13 @@ class IndustrialSecurityClassificationListController extends IndustrialSecurityC
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

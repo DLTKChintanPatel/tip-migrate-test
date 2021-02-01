@@ -1,4 +1,4 @@
-// LINT_TAG 6E615C5A601D81AE51EDE8DD46D7B4F37739343120C93859313ECB0214879CF4
+// LINT_TAG 74844360D7BA2A81596EF05641A09AFE3FB039D002CCF6839B02CD46FBDE0E8D
 'use strict';
 import $log from 'hlog';
 import ProductGroupController from '../productGroup.controller';
@@ -72,11 +72,13 @@ class ProductGroupListController extends ProductGroupController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;

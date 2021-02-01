@@ -1,4 +1,4 @@
-// LINT_TAG 3C99C758F32B26A581868EF2B64B8B5AB68CC4AC29075D2874E81B6A2396202D
+// LINT_TAG A0A52310818D4FAB685F2CEE7B3C67F1282058C5B2B1D97BBB7B248B039CD31D
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -167,25 +167,27 @@ class ApqListController extends AdvProductQualityController {
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            // Double Click
-            if (( self.clickTimer && self.lastRowCLickedId === e.rowIndex )) {
-                $log.info("rowIndex: ", e.rowIndex);
-                clearTimeout(self.clickTimer);
-                self.clickTimer = null;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                // Double Click
+                if (( self.clickTimer && self.lastRowCLickedId === e.rowIndex )) {
+                    $log.info("rowIndex: ", e.rowIndex);
+                    clearTimeout(self.clickTimer);
+                    self.clickTimer = null;
+                    self.lastRowCLickedId = e.rowIndex;
+                    self.getDataAndGo(e.data);
+                } else {
+                    self.lastRowCLickedId = e.rowIndex;
+                    $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
+                    self.clickTimer = setTimeout(function () {
+                        //single click
+                        $log.info("single");
+                        if (e.data) {
+                            self.setCurrentRecord(e.data);
+                        }
+                    }, 400);
+                }
                 self.lastRowCLickedId = e.rowIndex;
-                self.getDataAndGo(e.data);
-            } else {
-                self.lastRowCLickedId = e.rowIndex;
-                $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
-                self.clickTimer = setTimeout(function () {
-                    //single click
-                    $log.info("single");
-                    if (e.data) {
-                        self.setCurrentRecord(e.data);
-                    }
-                }, 400);
             }
-            self.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.apqListGridContainer, this.apqListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {

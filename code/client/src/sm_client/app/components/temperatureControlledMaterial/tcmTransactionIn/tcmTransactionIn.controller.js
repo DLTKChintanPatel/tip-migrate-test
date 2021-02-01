@@ -1,4 +1,4 @@
-// LINT_TAG 188A86AA9A63B22AF011A26EF1FE71E46AF240A1C0DB2EFDB56F4302FCB20CF0
+// LINT_TAG 68A94BE22460C68B146DB51EB8CDF734B0FF3A38F9F2CE3BDF703DF9D119F6BF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -171,7 +171,9 @@ class TcmTransactionInController extends ComponentController {
         gridConfig.height = 450;
 
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedRecord = e.data;
+            }
         };
 
         //Focus row in the grid, when visiting the tab

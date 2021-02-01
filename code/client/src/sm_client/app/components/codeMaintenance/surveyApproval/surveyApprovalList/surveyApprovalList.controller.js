@@ -1,4 +1,4 @@
-// LINT_TAG E65D299F3B18309DCF80E67FCF0F715CFF6D8FD38413B7EF0554DB8C1DB93AE9
+// LINT_TAG CA4773DABC0A2033B6CA309D2C5865BE48CC01EEB1EB99C7CB766B1D14CF5236
 'use strict';
 import $log from 'hlog';
 import SurveyApprovalController from '../surveyApproval.controller';
@@ -81,11 +81,13 @@ class SurveyApprovalListController extends SurveyApprovalController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
