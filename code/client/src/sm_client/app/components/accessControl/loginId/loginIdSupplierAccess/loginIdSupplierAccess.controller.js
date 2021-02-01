@@ -1,4 +1,4 @@
-// LINT_TAG DD9090C66B04815D7793BF47B4B809BC07F1C539A08B4E11AB985AC7D1F7B027
+// LINT_TAG 7EC5D4A185BF46F7C1E3BE470636FD8DE688AC731EA5F64A0192FD64040E0F3B
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -82,6 +82,9 @@ class loginIdSupplierAccessController extends LoginIdController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
+        gridConfig.editing = {
+            "mode": 'cell'
+        };
 
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -94,14 +97,18 @@ class loginIdSupplierAccessController extends LoginIdController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.loginIdSupplierAccessGridContainer);
 
-            if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
-                dataGrid.addColumn({
-                    "alignment":    'center',
-                    "dataField":    'siteCode',
-                    "caption":      this.vari[0].SITE_CODE,
-                    "visibleIndex": 3,
-                    "allowEditing": this.activateBySiteCode
-                });
+            if (this.activateBySiteCode) {
+                if (!dataGrid.columnOption('siteCode')) {
+                    dataGrid.addColumn({
+                        "alignment":    'center',
+                        "dataField":    'siteCode',
+                        "caption":      this.vari[0].SITE_CODE,
+                        "visibleIndex": 3,
+                        "allowEditing": false
+                    });
+                } else {
+                    dataGrid.columnOption('siteCode', 'allowEditing', false);
+                }
             }
 
             if (this.loginIdSupplierAccessGridData.length > 0) {
@@ -148,7 +155,7 @@ class loginIdSupplierAccessController extends LoginIdController {
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            e.component.columnOption("siteCode", "allowEditing", this.activateBySiteCode);
+            // e.component.columnOption("siteCode", "allowEditing", this.activateBySiteCode);
         };
 
         gridConfig.onRowClick = (e) => {
