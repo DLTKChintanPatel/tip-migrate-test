@@ -1308,11 +1308,15 @@ class NonconformanceController extends ComponentController {
                     result = false;
                 } else if (nc && nc.ncsn == this.domain.selectedListRow.ncsn) {
                     //multiple work orders?
-                    if (nc.workOrderList && nc.workOrderList.length > 0) {
+                    if (nc.workOrderList && nc.workOrderList.length > 1) {
                         result = false;
                     }
                     //multiple receivers?
-                    if (result && nc.receiverList && nc.receiverList.length > 0) {
+                    if (result && nc.receiverList && nc.receiverList.length > 1) {
+                        result = false;
+                    }
+                    //Mod linked NC
+                    if (result && nc.modLinkSn) {
                         result = false;
                     }
                     if (result) {
