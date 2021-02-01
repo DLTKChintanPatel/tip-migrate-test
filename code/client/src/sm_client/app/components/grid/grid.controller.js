@@ -1,8 +1,9 @@
-// LINT_TAG 4AE9556FC35B48486BAFA95095066F6BF9A93BFF055861097172DA36CB689014
+// LINT_TAG EA8CD1D80D197FD86509E7CD2F25CE2BB728AAF8CA0CBFCA370C9B52FE3DAD2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
+import { setPivotGridConfigs } from '../pivotGrid/pivotGrid.controller';
 
 function getColumnIndex ( columns, dataIndex ) {
     for ( let i = 0; i < columns.length; i++ ) {
@@ -17,7 +18,7 @@ export function getGridInstance ( containerName ) {
     return $( '#' + containerName ).dxDataGrid( 'instance' );
 }
 
-export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
+export function activatePivotGrid ( thisGrid, lang, findFormLoaded, pivotGridContainer ) {
     let pivotbutton = {
         "location": "after",
         "widget":   "dxButton",
@@ -30,11 +31,11 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
                 }
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element( '#pivotGrid' ).modal( 'show' );
-                    var pivotGridInstance = $( "#pivotgridcontainer" ).dxPivotGrid( "instance" );
+                    //var pivotGridInstance = $( "#" + pivotGridContainer ).dxPivotGrid( "instance" );
                     var chartInstance = $("#pivotgridchartcontainer").dxChart("instance");
-                    if (pivotGridInstance) {
+                    if (chartInstance) {
                         chartInstance.render();
-                        pivotGridInstance._refresh();
+                        //pivotGridInstance._refresh();
                         //let dataSource = pivotGridInstance.getDataSource();
                         //Hold execution until pivot grid popup open completely
                         // setTimeout( function () {
@@ -51,8 +52,8 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
     thisGrid.toolbarOptions.items.unshift( pivotbutton );
 }
 
-export function updatePivotGridConfig ( listGridData ) {
-    pivotGridConfig = new PivotGridController().getPivotGridDefaultConfig();
+export function updatePivotGridConfig ( listGridData, pivotGridContainer, pageScope, globalConfigList, pivotGridContainerGeneric ) {
+    pivotGridConfig = new PivotGridController().getPivotGridDefaultConfig(pivotGridContainer, pageScope, globalConfigList, pivotGridContainerGeneric);
     var pivotGridDataSource = new DevExpress.data.PivotGridDataSource({
         "store": listGridData
     });

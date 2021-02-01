@@ -1,4 +1,4 @@
-// LINT_TAG A7158A28D4DD9237BD04F2A85D29309F1F8ADC5FEC0CB4F30412E6C7D1DA731E
+// LINT_TAG 7BE26FBC64D97EBB4F8A5DEE12CD818FA0F3F59D53EAE15CB75306857286DB14
 'use strict';
 import $log from 'hlog';
 
@@ -8,12 +8,26 @@ class PivotGridController {
         this.pivotGridDefaultConfig = null;
         this.pivotgridchartcontainer;
         this.pivotgridcontainer;
-        this.types = [ "bar", "line", "area", "fullstackedline", "pie" ];
+        this.types = [ "Bar", "Line", "Area", "Fullstackedline" ];
         this.currentType = this.types[0];
+
+        this.charttypes = {
+            "items":          this.types,
+            "bindingOptions": {
+                "value": "vm.currentType"
+            }
+        };
+
+        this.closepivotmodel = {
+            "icon":    "close",
+            "onClick": function ( e ) {
+                angular.element( '#pivotGrid' ).modal( 'hide' );
+            },
+        };
     }
 
-    getPivotGridDefaultConfig() {
-        var self = this;
+    getPivotGridDefaultConfig(pivotGridContainer, pageScope, globalConfigList, pivotGridContainerGeneric) {
+        let configList = globalConfigList[pivotGridContainer] = [];
         this.pivotGridDefaultConfig = {
             "gridConfig": {
                 "onContentReady": function(e) {
@@ -33,14 +47,14 @@ class PivotGridController {
                 "fieldChooser":          {
                     "enabled": false,
                 },
+                "export": {
+                    "enabled": true
+                }
             },
             "chartConfig": {
                 "bindingOptions": {
                     "commonSeriesSettings.type": "vm.currentType"
                 },
-                // "commonSeriesSettings": {
-                //     "type": self.currentType,
-                // },
                 "tooltip": {
                     "enabled": true,
                 },
@@ -50,12 +64,9 @@ class PivotGridController {
                     "border":              { "visible": true }
                 },
                 "title":  "",
-                "series": [
-                    {
-                        "argumentField": "",
-                        "valuefield":    "",
-                    }
-                ]
+                "export": {
+                    "enabled": true
+                },
             },
             "fieldChooserOptions": {
                 "texts": {
@@ -65,6 +76,31 @@ class PivotGridController {
                     "rowFields":    "Rows",
                     "filterFields": "Filter"
                 },
+            },
+            "deletePivConfig": {
+                "icon":    "trash",
+                "onClick": function ( e ) {
+                    self.onGridConfigDeleteClick( pivotGridContainer, false, pageScope );
+                }
+            },
+            "savePivConfig": {
+                "icon":    "save",
+                "onClick": function ( e ) {
+                    angular.element( '#' + pivotGridContainer + 'Config' ).modal( 'show' );
+                }
+            },
+            "gridLayoutSelectConfig": {
+                "width":         200,
+                "items":         configList,
+                "displayExpr":   "text",
+                "valueExpr":     "value",
+                // value: "config1",
+                "onInitialized": function ( e ) {
+                    pageScope.onInitializedGridConfigList( pivotGridContainer, pivotGridContainerGeneric, configList, e.component );
+                },
+                "onValueChanged": function ( e ) {
+                    pageScope.onValueChangedGridConfig( pivotGridContainer, this.vm.pivotgridfieldchooser.dataSource, e.value );
+                }
             }
 
         };
@@ -72,25 +108,9 @@ class PivotGridController {
         return this.pivotGridDefaultConfig;
     }
 
-    showFieldChooser() {
-        var pivotGridInstance = $("#pivotgridcontainer").dxPivotGrid("instance");
-        pivotGridInstance.getFieldChooserPopup().show();
+    closeModal ( modal ) {
+        angular.element( '#' + modal ).modal( 'hide' );
     }
-
-    getDefaults() {
-        // need to load in saved data
-    }
-}
-
-export function bindChart(thisGrid, pageScope, pivotConfig) {
-    //var pivotGrid = thisGrid.component;
-    var test = {
-        "aa": {
-            "onInitialized": function (e) {
-                console.log("here");
-            }
-        }
-    };
 }
 
 export default PivotGridController;

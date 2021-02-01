@@ -1,4 +1,4 @@
-// LINT_TAG 3603C3FDDF4193BF7AD85DD74A64CB0E17751F16ED98CE42409A8A8BC71E033F
+// LINT_TAG 8E7BFE500694513D145725B825EDC59C3D01A181E1645F1C47C0B76B1B76CF7D
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -189,7 +189,7 @@ class SourceListController extends SourceInspectionController {
             };
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.ncListGridData);
+            activatePivotGrid(e, self.vari[0], true );
         };
         // if(this.internalUser){
         //     gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
@@ -266,7 +266,10 @@ class SourceListController extends SourceInspectionController {
                 } else {
                     this.siListGridData = data.data.siRecords;
                     this.buildAdditionalGridColumns(this);
-                    this.pivotGridConfig = updatePivotGridConfig(this.siListGridData);
+                    this.pivotGridConfig = updatePivotGridConfig(this.siListGridData, 'siListPivot', this, this.gridConfigList, 'siListPivotGeneric');
+                    this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'siListPivot', 'siListPivotGeneric');
+                    this.pivotGridConfig.pivotgridcontainer = "siListPivot";
+                    this.pivotGridConfig.stategenericname = 'siListPivotGeneric';
                     this.riPwadmin = data.data.riPwadmin;
                     this.domain.setSIAuth(this.riPwadmin);
                     this.domain.setSiConfig(data.data.riSetup);
