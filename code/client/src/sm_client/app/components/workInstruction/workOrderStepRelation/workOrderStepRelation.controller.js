@@ -1,4 +1,4 @@
-// LINT_TAG 80410D365A59606C7B59BD780CA6024349C0C8B62C6B05C9968C0CB6DE7D34F8
+// LINT_TAG 4FBA17092D1D5C9CB87CA1E028631E8044F689C109161A350FA528A4390A9B88
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -479,7 +479,7 @@ class WOOpStepRelController extends WorkInstructionController {
         }
 
         if (this.domain.workInstructions.selectedWo.planNumber !== 0) {
-            response = this.opStepListValid(data, applyingStepList);
+            response = response && this.opStepListValid(data, applyingStepList);
         }
 
         return response;

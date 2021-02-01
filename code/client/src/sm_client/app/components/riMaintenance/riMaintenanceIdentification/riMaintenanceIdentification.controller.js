@@ -1,4 +1,4 @@
-// LINT_TAG 27869C8D5FA8BB1787BFDB2ACD00B980CD2C545F75A52FE6F6C89AD21231D05E
+// LINT_TAG 25DFB1947522A91D3E8ED04EBC76EC4959DAA32E36BF59904F42555648F5EDED
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -821,7 +821,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "displayLabelID":          "LOT_QUANTITY",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly || (!this.domain.recordNew && this.domain.riPwAdmin.editQtysOnMaint != 'T'),
-                "isRequired":              false,
+                "isRequired":              true,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "numMinValue":             0,

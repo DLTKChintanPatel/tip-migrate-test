@@ -18,6 +18,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.caApprovalsService = caApprovalsService;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.userData = this.dataService.getUser().getUserData();
         this.caApprovalsGridContainer = 'caApprovalsGridContainer';
         this.setIsStatusViewOnly( true );
         this.forceLoginIdApprAction = null;
@@ -114,7 +115,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.curruntRevision = "";
         this.getApprRejectReasons();
         this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
-
+        this.ApprUserName = this.userData.loginId;
         if ( this.caRecord ) {
             this.loadCAApprovalsGrid();
             this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
@@ -629,6 +630,8 @@ class CaApprovalsController extends CorrectiveActionController {
                     } else {
                         if ( data.isValid == true ) {
                             this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
+                            this.ApprUserName = this.userData.loginId;
+                            $log.info( 'ApprUserName: ', this.ApprUserName );
                             angular.element( '#markAsApproval' ).modal( 'show' );
                         } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
                             window.localStorage.setItem('moduleSn', this.caRecord.casn);
@@ -864,6 +867,7 @@ class CaApprovalsController extends CorrectiveActionController {
     yesMarkAsApproved (reassignTo) {
         var dataGrid = getGridInstance( this.caApprovalsGridContainer );
         let selectedRowData = dataGrid.getSelectedRowsData()[0];
+        $log.info( 'ApprUserName: ', this.ApprUserName );
         let params = {
             "casn":           this.caRecord.casn,
             "caType":         this.caType.type,
@@ -909,6 +913,7 @@ class CaApprovalsController extends CorrectiveActionController {
     //yesMarkAsReject () {
         var dataGrid = getGridInstance( this.caApprovalsGridContainer );
         let selectedRowData = dataGrid.getSelectedRowsData()[0];
+        $log.info( 'ApprUserName: ', this.ApprUserName );
         let params = {
             "casn":              this.caRecord.casn,
             "caType":            this.caType.type,

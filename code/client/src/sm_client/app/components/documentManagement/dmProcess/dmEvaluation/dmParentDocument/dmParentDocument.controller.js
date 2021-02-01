@@ -1918,6 +1918,7 @@ class DmParentDocumentController extends dmEvaluationController {
         }
         if (self.lookUpUIElementById[20]) {
             self.dmtypedomain.dmType.priorityValidate = self.lookUpUIElementById[20].validationType;
+            self.dmtypedomain.dmType.lockPriorityFld = self.lookUpUIElementById[20].isLocked ? "T" : "F";;
         }
         if (self.lookUpUIElementById[8]) {
             self.dmtypedomain.dmType.factoryValidate = self.lookUpUIElementById[8].validationType;

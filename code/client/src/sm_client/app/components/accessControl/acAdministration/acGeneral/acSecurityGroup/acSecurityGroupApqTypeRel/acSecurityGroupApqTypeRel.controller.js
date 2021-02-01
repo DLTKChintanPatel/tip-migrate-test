@@ -1,4 +1,4 @@
-// LINT_TAG 535361ABA57E16E7D48A7AE5A1DC34C4CD80023BC03F6B0F1623FC0B654D6038
+// LINT_TAG 10AC8C9B9F1270C1B63BCB547DF07B9A5A20D555D2C2E09101788B33E801A9DA
 'use strict';
 
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -248,7 +248,6 @@ class acSecurityGroupApqTypeRelController extends acSecurityGroupController {
             }
             if ( e.dataField == "allowClose" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
                     e.row.data.allowClose = args.value == true ? 'T' : 'F';
                     self.dataModified(true, false);
                 };

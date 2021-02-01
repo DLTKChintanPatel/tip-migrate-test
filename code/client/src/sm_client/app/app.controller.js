@@ -5078,14 +5078,7 @@ class AppController extends ComponentController {
                                         "parentName": "app.codemaintenance.workcenter",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
                                     },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmWorkOrderType953'),
-                                        "name":       lang.WORK_ORDER_TYPE,
-                                        "url":        "app.codemaintenance.workordertype.workordertypequery",
-                                        "parentName": "app.codemaintenance.workordertype",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkOrderType953 ? this.userData.menuAccessMap.MDfrmWorkOrderType953.accessType : "N"
-                                    },
-                                    {
+                                   {
                                         "isVisible":  this.userCanViewPage('MDfrmGTaskCodes953'),
                                         "name":       lang.TASK_CODE,
                                         "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",

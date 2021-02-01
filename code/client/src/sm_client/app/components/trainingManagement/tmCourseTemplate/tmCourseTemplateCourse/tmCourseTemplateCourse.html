@@ -54,7 +54,7 @@
                 <div class="row">
                     <div class="col-md-4">
                         <label >{{vm.vari[0].COURSE_DURATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.courseDuration"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COURSE_DURATION, 'Duration', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:4')"/>
+                        <input type="text" class="form-control" validate-number min="-99999999" max="999999999" ng-model="vm.domain.currentSelectedRecord.courseDuration"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COURSE_DURATION, 'Duration', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:4')"/>
                     </div>
                     <div class="col-md-8">
                         <label >{{vm.vari[0].TRAINING_METHOD}}</label>
@@ -90,7 +90,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label >{{vm.vari[0].TRAINING_LOCATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.trainingLocation"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_LOCATION, 'Training_Location', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:8')"/>
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.trainingLocation"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_LOCATION, 'Training_Location', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:8')" maxlength="40"/>
                     </div>
                 </div>
                 <div class="row">
@@ -105,21 +105,21 @@
                 <div class="row">
                     <div class="col-md-4">
                         <label >{{vm.vari[0].START_TIME}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.startTime"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].START_TIME, 'Start_Time', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:10')"/>
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.startTime"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" maxlength="10" ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].START_TIME, 'Start_Time', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:10')"/>
                     </div>
                     <div class="col-md-4">
                         <label >{{vm.vari[0].MIN_ATTENDEES}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.domain.currentSelectedRecord.minAttendees"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MIN_ATTENDEES, 'Min_Attendees', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:11')"/>
+                        <input type="text" validate-number min="-9999" max="99999" class="form-control" ng-model="vm.domain.currentSelectedRecord.minAttendees"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MIN_ATTENDEES, 'Min_Attendees', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:11')"/>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
                         <label >{{vm.vari[0].END_TIME}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.endTime"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].END_TIME, 'End_Time', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:12')"/>
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.endTime"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-change="vm.dataChanged()" maxlength="10" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].END_TIME, 'End_Time', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:12')"/>
                     </div>
                     <div class="col-md-4">
                         <label >{{vm.vari[0].MAX_ATTENDEES}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.domain.currentSelectedRecord.maxAttendees"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MAX_ATTENDEES, 'Max_Attendees', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:13')"/>
+                        <input type="text" validate-number min="-9999" max="99999" class="form-control" ng-model="vm.domain.currentSelectedRecord.maxAttendees"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MAX_ATTENDEES, 'Max_Attendees', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:13')"/>
                     </div>
                 </div>
                 <div class="row">
@@ -129,7 +129,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <label >{{vm.vari[0].COURSE_BUDGET}}</label>
-                                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.courseBudget"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COURSE_BUDGET, 'Class_Budget_Costs_GB', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:14')"/>
+                                    <input type="text" class="form-control" validate-number min="-9999999999" max="99999999999" ng-model="vm.domain.currentSelectedRecord.courseBudget"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COURSE_BUDGET, 'Class_Budget_Costs_GB', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:14')"/>
                                 </div>
                             </div>
                             <div class="row">
@@ -141,7 +141,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <label >{{vm.vari[0].ACTUAL_COST}}</label>
-                                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.actualCost"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ACTUAL_COST, 'Class_Budget_Costs_GB', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:16')"/>
+                                    <input type="text" class="form-control" validate-number min="-9999999999" max="99999999999" ng-model="vm.domain.currentSelectedRecord.actualCost"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ACTUAL_COST, 'Class_Budget_Costs_GB', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:16')"/>
                                 </div>
                             </div>
                         </fieldset>
@@ -205,7 +205,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label >{{vm.vari[0].GRADE_PARAMETERS}}</label>
-                                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.gradeParams" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].GRADE_PARAMETERS, 'Grade_Parameters', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:23')"/>
+                                <input type="text" class="form-control" maxlength="10" ng-model="vm.domain.currentSelectedRecord.gradeParams" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].GRADE_PARAMETERS, 'Grade_Parameters', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:23')"/>
                             </div>
                         </div>
                     </fieldset>

@@ -404,7 +404,7 @@ class dmReleaseController extends dmProcessController {
     getDmReleaseGridConfig() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        let isEditable = this.domain.selectedListRow.dmStatus === 'VD' ? false : true;
+        let isEditable = ((this.domain.selectedListRow && this.domain.selectedListRow.dmStatus === 'VD') ? false : true);
         gridConfig.columns = this.dmReleaseService.getSerialAssignGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;

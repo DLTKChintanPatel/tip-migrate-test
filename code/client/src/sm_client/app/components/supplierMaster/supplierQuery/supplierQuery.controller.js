@@ -118,7 +118,7 @@ class SupplierQueryController extends SupplierMasterController {
             "pageSize": 16
         };
         gridConfig.scrolling = {
-            "mode": 'standard'
+            "mode": 'virtual'
         };
         let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {

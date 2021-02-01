@@ -1,4 +1,4 @@
-// LINT_TAG 175963D7F2A8F5C82536DCA05F346D8EFFB2743B794A7DFC15997DA32EAD2629
+// LINT_TAG 46ECF1D5FE019A83D828F43907F00D0D3FCDE9688CF68E3155EA2CC9313643A1
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -746,9 +746,7 @@ class CheckOutTransactionController extends ComponentController {
                             this.domain.toolListForLabelPrinting.push(...tools);
                         }
                         this.removeTransactionFromCheckOut();
-                        if (this.domain.originalTreeListData.length <= 0) {
-                            this.resetScreenData();
-                        }
+                        this.resetScreenData(this.domain.originalTreeListData.length > 0);
                     }
                 });
             }
@@ -1078,11 +1076,11 @@ class CheckOutTransactionController extends ComponentController {
         this.resetScreenData();
     }
 
-    resetScreenData() {
-        this.domain.byEmpCommentEditable = false;
-        this.domain.bySuppCommentEditable = false;
-        this.domain.byCustCommentEditable = false;
-        this.domain.byTransCommentEditable = false;
+    resetScreenData(commentEditable = false) {
+        this.domain.byEmpCommentEditable = commentEditable;
+        this.domain.bySuppCommentEditable = commentEditable;
+        this.domain.byCustCommentEditable = commentEditable;
+        this.domain.byTransCommentEditable = commentEditable;
 
         this.domain.outByEmployeeInfo = {};
         this.domain.outByEmployeeInfo.dateTakenForUI = this.domain.transactionDate;
@@ -1103,6 +1101,7 @@ class CheckOutTransactionController extends ComponentController {
         this.domain.outToTransferInfo = {};
         this.domain.outToTransferInfo.commentsText = "";
         this.domain.outToTransferInfo.tranferOutDateForUI = this.domain.transactionDate;
+        this.$scope.$broadcast("GT_SCREEN_RESET");
     }
 
     getAssetStatusList() {

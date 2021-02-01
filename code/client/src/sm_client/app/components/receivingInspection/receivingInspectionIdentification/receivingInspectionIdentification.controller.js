@@ -1177,7 +1177,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             {
                 "id":                      "dateInsp",
                 "elementType":             "datetime",
-                "displayLabelID":          "DATE_INSPECTION_STARTED",
+                "displayLabelID":          "DATE_INSP_STARTED",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.alwDtEntOnLot == 'F',
                 "isRequired":              false,
@@ -1662,7 +1662,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "SALES_ORDER_LINE"
+                "helpdoc_key":             "SALES_ORDER_NUMBER"
             },
             {
                 "id":                      "salesOrderLineNumber",

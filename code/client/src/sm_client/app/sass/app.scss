@@ -669,6 +669,21 @@ input[type="button"].btn-block {
   .modal-lg {
     width: 900px; } }
 
+@media (min-width: 768px) {
+  .modal-xl {
+    height: 95%;
+  }
+}
+
+.dx-fieldchooser-popup .dx-popup-normal {
+  width: 40% !important;
+  height: 90% !important;
+}
+
+.dx-pivotgridfieldchooser {
+  height: 100% !important;
+}
+
 .modal-dialog-wide {
   width: 80%!important;
 }

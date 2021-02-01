@@ -1,4 +1,4 @@
-// LINT_TAG A5CC442FCDE378A16F97914EF82B87F79AFDACF3893F57DF880715F40344A2E1
+// LINT_TAG F720400682BA61646A0D8218F26C538B88502F8A357FE93EF9D6DBB392B68899
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,11 +24,11 @@ class ncDiscrepancyController extends NonconformanceController {
         } else {
             this.siState = this.$state.previousState.name;
         }
-        if ( this.$state.previousState.name.includes("sfetestinspectnccreate")) {
-            this.domain.stateToReturn = "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate";
-        } else if (this.$state.previousState.name.includes("testinspectnccreate")) {
-            this.domain.stateToReturn = "app.testinspect.testinspectcreate";
-        }
+            if ( this.$state.previousState.name.includes("sfetestinspectnccreate")) {
+                this.domain.stateToReturn = "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate";
+            } else if (this.$state.previousState.name.includes("testinspectnccreate")) {
+                this.domain.stateToReturn = "app.testinspect.testinspectcreate";
+            }
 
         this.screenPermNew = (this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E');
         this.screenPermSpr = (this.userData.menuAccessMap.NCtsCreatePreSupRvw349 && this.userData.menuAccessMap.NCtsCreatePreSupRvw349.accessType == 'E');
@@ -111,7 +111,7 @@ class ncDiscrepancyController extends NonconformanceController {
             if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
             } else if (doLogout) {
-                this.logout(true);
+                this.logout( true );
             } else {
                 this.springlogout();
             }
@@ -578,10 +578,10 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dropdownselection":       "ncDefectLocations",
                 "drawRedBorder":           false,
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
+                "isRequiredIconVisible":   this.ncType.activateDispositionManager === 'F',
+                "isLookupIconVisible":     this.ncType.activateDispositionManager === 'F',
+                "isNullIconVisible":       this.ncType.activateDispositionManager === 'F',
+                "isValidationIconVisible": this.ncType.activateDispositionManager === 'F',
                 "helpdoc_key":             "DEFECT_LOCATION"
             },
             {
@@ -709,7 +709,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "cssClass":              'uppercase',
                 "bindValue":             "referenceDesignator",
                 "ngChangeEventName":     "dataModified",
-                "isRequiredIconVisible": true,
+                "isRequiredIconVisible": this.ncType.activateDispositionManager === 'F',
                 "helpdoc_key":           "REFERENCE_DESIGNATOR"
             },
         ];
@@ -4658,12 +4658,12 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dataType":  'string',
                 "caption":   lang.FRACAS_IDENTIFIER
             },
-            {
-                "alignment": 'center',
-                "dataField": 'lotCode',
-                "dataType":  'string',
-                "caption":   lang.LOT_CODE
-            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'lotCode',
+            //     "dataType":  'string',
+            //     "caption":   lang.LOT_CODE
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'productGroup',
@@ -4890,7 +4890,7 @@ class ncDiscrepancyController extends NonconformanceController {
         let ncsn = this.getSnFromNumber(row.ncnumber);
         if (ncsn && ncsn != this.ncRecord.ncsn) {
             angular.element('#NcTraceableHistory').modal('hide');
-            this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name });
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name, "parentncsn": this.ncRecord.ncsn });
         }
     }
 
