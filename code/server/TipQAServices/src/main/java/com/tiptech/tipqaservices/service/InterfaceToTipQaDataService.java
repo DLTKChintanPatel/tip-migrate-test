@@ -1,4 +1,4 @@
-// LINT_TAG AEAF805149813631DCEED463088AE4D3ED633FA31C8470C7CB4917ABAC5F3BBE
+// LINT_TAG 4F877219B5AB6E78EC6FBB8158945FF54B4D4BB67F2DA5A2DE95AA7CF539A2B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2503,6 +2503,15 @@ public class InterfaceToTipQaDataService {
         return gItemMasterExt;
     }
 
+    private void setPrvnWoClsFlagsForNewItemMaster(StgItemMaster itemMaster, GBusinessUnit businessUnitObject) {
+        itemMaster.setPrvntWoCloseOpenIp(businessUnitObject.getPrvntWoCloseOpenIp());
+        itemMaster.setPrvntWoCloseOpenNc(businessUnitObject.getPrvntWoCloseOpenNc());
+        itemMaster.setPrvntWoCloseMissingConfig(businessUnitObject.getPrvntWoCloseMissingConfig());
+        itemMaster.setPrvntWoCloseIncompConfig(businessUnitObject.getPrvntWoCloseIncompConfig());
+        itemMaster.setPrvntWoCloseDeviceConfig(businessUnitObject.getPrvntWoCloseDeviceConfig());
+        itemMaster.setPrvntWoCloseRoutedQty(businessUnitObject.getPrvntWoCloseRoutedQty());
+    }
+
     public Boolean processItemMaster(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         int agentRecordProcessCount = 0;
@@ -2558,8 +2567,6 @@ public class InterfaceToTipQaDataService {
                 } else {
                     String[] defaultProperties = {"traceByHeatCode", "traceByTraceCode", "autoGenSerialNumber"
                             , "itemCfeGfe", "proprietary", "traceByUid", "traceByWorkOrder", "configurationRequired",
-                            "prvntWoCloseOpenIp", "prvntWoCloseOpenNc", "prvntWoCloseMissingConfig",
-                            "prvntWoCloseIncompConfig", "prvntWoCloseDeviceConfig", "prvntWoCloseRoutedQty",
                             "timeControlledItem", "softwareRequired", "hazmatControlled",
                             "itemType", "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
                             "externallyManaged"};
@@ -2567,7 +2574,12 @@ public class InterfaceToTipQaDataService {
                     propertiesToSkip = defaultProperties;
                 }
 
-                applyOverwriteSettings(logId, agentInfo, stgItemMaster, itemMaster, newRecord, new HashMap<>(),
+                StgItemMaster stgItemMasterToBeUsedForCopy = new StgItemMaster(); // for copy purpose only; do not save this object in DB
+                copyProperties(stgItemMaster, stgItemMasterToBeUsedForCopy);
+                if("T".equals(businessUnitObject.getUsePrvntWoDfltInInt())) {
+                    setPrvnWoClsFlagsForNewItemMaster(stgItemMasterToBeUsedForCopy, businessUnitObject);
+                }
+                applyOverwriteSettings(logId, agentInfo, stgItemMasterToBeUsedForCopy, itemMaster, newRecord, new HashMap<>(),
                         propertiesToSkip);
 
                 itemMaster.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
