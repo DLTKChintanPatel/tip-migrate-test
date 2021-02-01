@@ -1,4 +1,4 @@
-// LINT_TAG 84121A5AF31E9EF026D23C4B704A35488DF541E90496010E562FE2F2679544A1
+// LINT_TAG F6A84A035FF23F6A897B5CDD9142458CA5132E8352F47CC46032AB9E3E9553A8
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -291,7 +291,9 @@ class NcTaskPlanController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            e.component.selectRows( e.key, true );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows( e.key, true );
+            }
 
             /*
                 if(e.isSelected && !this.isRecordViewOnly && this.lookUpUIElementById){
@@ -1273,8 +1275,10 @@ class NcTaskPlanController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let ncTaskCodeRowData = e.data;
-            this.ncTaskPlanCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let ncTaskCodeRowData = e.data;
+                this.ncTaskPlanCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+            }
         };
         gridConfig.selection = {
             "mode": "multiple"
@@ -1347,8 +1351,10 @@ class NcTaskPlanController extends NonconformanceController {
         gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridTemplateUpperColumns( this.vari[0] );
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
-            this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
+                this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
+            }
         };
         return gridConfig;
     }
@@ -1373,8 +1379,10 @@ class NcTaskPlanController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let ncTaskCodeRowData = e.data;
-            this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let ncTaskCodeRowData = e.data;
+                this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged Template', e );

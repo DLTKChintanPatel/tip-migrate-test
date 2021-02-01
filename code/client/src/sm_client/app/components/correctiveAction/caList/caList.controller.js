@@ -1,4 +1,4 @@
-// LINT_TAG 9CC8F4240FBC98D3D898F645E7C46013B16E5E5846A7D953DA14E17355088B62
+// LINT_TAG 6A829CBF75C5DAF50A06A42EA4B3821465F96C84F01CF0D9D2D0E6E26C1CEE2F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -305,6 +305,7 @@ class CaListController extends CorrectiveActionController {
         };
 
         gridConfig.onRowClick = ( e ) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             $log.info( 'onRowClick', e );
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
@@ -338,6 +339,7 @@ class CaListController extends CorrectiveActionController {
                 }, 400);
             }
             self.lastRowCLickedId = e.rowIndex;
+            }
         };
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);

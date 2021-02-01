@@ -1,4 +1,4 @@
-// LINT_TAG 686CBBC891E2E8513DC1978971DBAE9C3136EED03E39D3285CD85429D185D9EA
+// LINT_TAG 69A89E49C5587DAE7C7E153E271719D637817B3D7B2E039A880C792487EC4899
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -93,11 +93,13 @@ class ProductGroupFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            self.productGroupRowData = e.data;
-            if (gridDoubleClick(e)) {
-                self.timeout(() => {
-                    self.clickProductGroupOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.productGroupRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    self.timeout(() => {
+                        self.clickProductGroupOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

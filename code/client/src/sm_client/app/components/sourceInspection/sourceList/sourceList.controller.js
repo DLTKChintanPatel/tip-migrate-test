@@ -1,4 +1,4 @@
-// LINT_TAG 8E7BFE500694513D145725B825EDC59C3D01A181E1645F1C47C0B76B1B76CF7D
+// LINT_TAG 700598A30FE22927FBAA4A4B7FB7049BE5CEF33CC471501EC40F51D5B36AA6F2
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -97,7 +97,7 @@ class SourceListController extends SourceInspectionController {
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             let defer = this.getSiIdentification(e.data, true);
             defer.then(data => {
                 $log.info('Received Selected Row Data: ', data);
@@ -112,6 +112,7 @@ class SourceListController extends SourceInspectionController {
                     this.navigateBasedOnStatus(e.data, this.fromState);
                 }
             });
+            }
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);

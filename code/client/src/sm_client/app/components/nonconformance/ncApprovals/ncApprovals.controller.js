@@ -1,4 +1,4 @@
-// LINT_TAG 57E81FDA7BE9EE74C843510AE831D1CEE5F1680E67FCFD1D715CDFF0AD254A00
+// LINT_TAG 1768F28B48265FB45A0B8C14E481EF172F555919B0CC25C4CEF3E4F446CAD6E8
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -229,7 +229,9 @@ class NcApprovalsController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.selectedRowData = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedRowData = e.data;
+            }
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -498,7 +500,9 @@ class NcApprovalsController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

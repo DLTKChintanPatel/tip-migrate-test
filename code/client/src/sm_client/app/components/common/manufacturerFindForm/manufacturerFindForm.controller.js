@@ -1,4 +1,4 @@
-// LINT_TAG D46E4B391F6E146C23180F38A1A94E8484ACFBF31173BA1A89A4C4EEC65690C3
+// LINT_TAG F0909DAD111EACC1B3087FA2BE499B3F3FA9F61035794B06A83C4A823CF66651
 
 'use strict';
 import $log from 'hlog';
@@ -79,11 +79,13 @@ class ManufacturerFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.manufacturerRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.manufacturerGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.manufacturerRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.manufacturerGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

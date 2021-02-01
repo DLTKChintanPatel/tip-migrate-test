@@ -1,4 +1,4 @@
-// LINT_TAG 7B10A7A554A913E82F8B6C09BB77BD379F632799A304EEA21CB36700B3B22E3B
+// LINT_TAG 40475BC3B53D57535F1BAD82848B394400A4427E80806D1DBAEB4733EE0D2B3B
 'use strict';
 import $log from 'hlog';
 import GageRRController from '../gageRR.controller';
@@ -161,14 +161,16 @@ class GageRRListController extends GageRRController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            this.domain.currentGageRRRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-            this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentGageRRRecordIndex];
-            this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.currentGageRRRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentGageRRRecordIndex];
+                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
 
-            if (gridDoubleClick(e)) {
-                this.navigateToDetailPage();
-            } else {
-                this.changeSelectedRow();
+                if (gridDoubleClick(e)) {
+                    this.navigateToDetailPage();
+                } else {
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {

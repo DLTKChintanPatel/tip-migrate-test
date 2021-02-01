@@ -1,4 +1,4 @@
-// LINT_TAG 15D964723B016C84BB4D1EF86D72BDB596A93E47914E1082D2B0FFEE17A3CDF2
+// LINT_TAG 4EEAF3DD61BA1D3C8CB3AAEE615B220F83D77965825BA9EB01AFD4FFADB27016
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1087,7 +1087,7 @@ class NonconformanceController extends ComponentController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 self.ncTypeSelectOkClick(containerName);
             }
         };
@@ -1287,7 +1287,9 @@ class NonconformanceController extends ComponentController {
         let result = false;
         let pwa = this.domain.getPwadmin();
 
-        if ( pwa && (pwa.allowSplitNcFromCreate == 'T' || pwa.allowSplitNcFromDisp == 'T') && this.domain.selectedListRow && this.domain.selectedListRow.ncStatus && this.domain.selectedListRow.ncQtyNc > 1 ) {
+        if ( pwa && 
+                (pwa.allowSplitNcFromCreate == 'T' || pwa.allowSplitNcFromDisp == 'T') && 
+                this.domain.selectedListRow && this.domain.selectedListRow.ncStatus ) {
             switch (this.domain.selectedListRow.ncStatus) {
                 case 'WD':
                     result = (pwa.allowSplitNcFromDisp == 'T' ? true : false);
@@ -1308,11 +1310,15 @@ class NonconformanceController extends ComponentController {
                     result = false;
                 } else if (nc && nc.ncsn == this.domain.selectedListRow.ncsn) {
                     //multiple work orders?
-                    if (nc.workOrderList && nc.workOrderList.length > 0) {
+                    if (nc.workOrderList && nc.workOrderList.length > 1) {
                         result = false;
                     }
                     //multiple receivers?
-                    if (result && nc.receiverList && nc.receiverList.length > 0) {
+                    if (result && nc.receiverList && nc.receiverList.length > 1) {
+                        result = false;
+                    }
+                    //Mod linked NC
+                    if (result && nc.modLinkSn) {
                         result = false;
                     }
                     if (result) {
@@ -1335,7 +1341,7 @@ class NonconformanceController extends ComponentController {
         this.canSplitByLot = false;
         this.canSplitByLetter = false;
         let nc = this.domain.getNcData();
-        if (nc && nc.nclines && nc.nclines.length > 1 && (!nc.serialMaster || nc.serialMaster.length == 0) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
+        if (nc && nc.nclines && nc.nclines.length > 1 && (!nc.serialMaster || nc.serialMaster.length <= 1) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
             this.canSplitByLetter = true;
         }
         if (nc && nc.serialMaster && nc.serialMaster.length > 1) {
@@ -2106,7 +2112,7 @@ class NonconformanceController extends ComponentController {
                 let params = { 'chsn': this.domain.getNcData().ncRecord.modLinkSn };
                 let stateToGo = 'app.complainthandling.chidentification';
                 this.$state.go(stateToGo, params);
-            } else if (this.domain.parentncsn != null){
+            } else if (this.domain.parentncsn != null) {
                 this.navigateToParentNc(this.domain.parentncsn);
             }
         }
@@ -2780,7 +2786,7 @@ class NonconformanceController extends ComponentController {
                 elementToView.canFlowOver = false;
                 elementToView.isRequired = false;
                 elementToView.maxlength = 50;
-        }
+            }
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = false;
@@ -3746,7 +3752,6 @@ class NonconformanceController extends ComponentController {
             //ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             ncRecordParams.serialMaster = this.serialMasterList;
 
-
             this.dataService.saveNcIdentification(ncRecordParams)
                 .then(data => {
                     data = data.data;
@@ -3758,7 +3763,7 @@ class NonconformanceController extends ComponentController {
                         this.domain.isNcUpdating = false;
                         if (this.ncWorkflowUpdated) {
                             this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
-                    }
+                        }
                     }
                 });
         });
@@ -4328,8 +4333,10 @@ class NonconformanceController extends ComponentController {
             self.currentSelectedNcLetter = self.ncLetterListGridData[self.ncLetterListGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = (e) => {
-            self.currentSelectedNcLetter = e.data;
-            self.getAllMemoTextForNcLetter();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.currentSelectedNcLetter = e.data;
+                self.getAllMemoTextForNcLetter();
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.ncLetterListGridContainer, self.ncLetterListGenericName);
         gridConfig.onToolbarPreparing = (e) => {

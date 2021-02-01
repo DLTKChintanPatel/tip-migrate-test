@@ -1,4 +1,4 @@
-// LINT_TAG 6EC2B48A238FFFCCC61D2DD5833C861929EDBD04A3D48F605605E231FECD5C3
+// LINT_TAG BF5DB29A7FDF4EACEB4852661D9E2932FA934CB662810E50848C3130311496D9
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -102,19 +102,21 @@ class DocumentViewerListController extends DocumentViewerController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.DMListRowSelectedData = e.data;
-            var dmsn = e.data.dmsn;
-            this.rowClickCount = this.rowClickCount + 1;
-            this.parentDmNumber = dmsn;
-            if (dmsn === undefined) {
-                e.cancel = true;
-                return;
-            }
-            if (this.rowClickCount > 1 && this.temp_dmsn == dmsn) {
-                this.validationBeforeDownload(e);
-                this.rowClickCount = 0;
-            } else {
-                this.temp_dmsn = dmsn;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.DMListRowSelectedData = e.data;
+                var dmsn = e.data.dmsn;
+                this.rowClickCount = this.rowClickCount + 1;
+                this.parentDmNumber = dmsn;
+                if (dmsn === undefined) {
+                    e.cancel = true;
+                    return;
+                }
+                if (this.rowClickCount > 1 && this.temp_dmsn == dmsn) {
+                    this.validationBeforeDownload(e);
+                    this.rowClickCount = 0;
+                } else {
+                    this.temp_dmsn = dmsn;
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.gridContainer, self.dmViewerListGenericName );

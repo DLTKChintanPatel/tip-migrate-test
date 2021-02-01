@@ -1,7 +1,7 @@
-// LINT_TAG 811D487FF064BEDE7276730EB70BC71E1E2DEFFE586FD62E36206159B5DAFD43
+// LINT_TAG 94CB02EA871986CB9AAA00DB69CA8A1BF23C2E3562A8AEF6687833000C41F6A1
 'use strict';
 import $log from 'hlog';
-import CostWorkTypeController from '../costWorkType.controller'
+import CostWorkTypeController from '../costWorkType.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class CostWorkTypeListController extends CostWorkTypeController {
     constructor(costWorkTypeListService, dataService, $state, costWorkTypeDomain, $stateParams, $q, $scope, $location, $timeout, costWorkTypeService, messageDialogBoxService) {
-        super("costWorkTypeList", costWorkTypeService, dataService, $state, costWorkTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("costWorkTypeList", costWorkTypeService, dataService, $state, costWorkTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.costWorkTypeListService = costWorkTypeListService;
@@ -44,14 +44,14 @@ class CostWorkTypeListController extends CostWorkTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -70,7 +70,7 @@ class CostWorkTypeListController extends CostWorkTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.costWorkTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.costWorkTypeRowData) {
-                        this.domain.currentSelectedRecord = self.costWorkTypeRowData
+                        this.domain.currentSelectedRecord = self.costWorkTypeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -104,13 +104,15 @@ class CostWorkTypeListController extends CostWorkTypeController {
             getToolBarConfig(e, self, self.costWorkTypeGridContainer, self.costWorkTypeGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.costworktype.costworktypeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.costworktype.costworktypeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

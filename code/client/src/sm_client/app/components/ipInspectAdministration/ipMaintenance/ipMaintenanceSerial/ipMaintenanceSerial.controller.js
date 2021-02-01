@@ -1,4 +1,4 @@
-// LINT_TAG ED2B87A8814F69A182545DA07A270E4E998C73E9D814002B8078F2B3F341E0B2
+// LINT_TAG 3C3A0E614514DB4967C5F95B978FBA2F706A75B96AF230A2F43D9DCAA1F97C0E
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -188,7 +188,9 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
             "mode": 'virtual'
         };
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedSNRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedSNRecord = e.data;
+            }
         };
         gridConfig.height = 300;
         gridConfig.bindingOptions = {

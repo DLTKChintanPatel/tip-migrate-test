@@ -1,4 +1,4 @@
-// LINT_TAG FCF6BEAE12F83C3128B20CA9E540A0F546F6B8A945AA86090128F13E4B521E77
+// LINT_TAG 893CD8A3DC30AD18116855CCD7238974E019D3B80A0D9C985A6BC575E737A6B9
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -226,12 +226,14 @@ class AuditListController extends AuditProcessController {
         this.gridConfig.onRowClick = (e) => {
             $log.info('onRowClick');
 
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             self.domain.currentAuditRecordIndex = self.domain.currentGridResults.indexOf(e.data);
             self.domain.setSelectedListRow(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
             self.domain.setAuditIdentificationParams(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
             this.setHeaderInfo(e.data, this.parentScope);
             if (gridDoubleClick(e)) {
                 this.navigateBasedOnStatus(e.data, this.fromState);
+            }
             }
         };
         /*this.gridConfig['onInitialized'] = (e) =>{

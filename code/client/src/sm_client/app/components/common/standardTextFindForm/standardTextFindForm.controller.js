@@ -1,4 +1,4 @@
-// LINT_TAG BEE8ABAFB34CF6744427EE032B459150087E1CA3FFDFC68071BAE7E75E4A4306
+// LINT_TAG D0604FEE937DBE9E89E0FDBCE751EEDE82D3BE25753B934F72506367A73450DB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -70,13 +70,15 @@ class StandardTextFindFormController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if ( e.data ) {
-                self.getMemoText ( self, e.data );
-            }
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.stdTextOkFunction();
-                }, 0);
+            if (e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( e.data ) {
+                    self.getMemoText ( self, e.data );
+                }
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.stdTextOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

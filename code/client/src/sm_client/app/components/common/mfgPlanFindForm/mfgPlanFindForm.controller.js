@@ -1,4 +1,4 @@
-// LINT_TAG FECC8435EF94051956758A2035F77DC6C5C6F773F32229095CFDAF09BAABF787
+// LINT_TAG 6B190139294360B00AA042A7DF4040FFE7F52582181C20466963E84D6235E2E9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -99,11 +99,13 @@ class MfgPlanFindFormController extends ComponentController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.mfgPlanRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.mfgPlanGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.mfgPlanRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.mfgPlanGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

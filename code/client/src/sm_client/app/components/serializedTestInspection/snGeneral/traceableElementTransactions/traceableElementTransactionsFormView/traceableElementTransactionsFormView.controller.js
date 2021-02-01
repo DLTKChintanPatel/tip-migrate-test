@@ -1,4 +1,4 @@
-// LINT_TAG 55FE93D567953D5A87A118AC194F2168CCC21B03D47A370AC7707BA569CCF1D9
+// LINT_TAG FD849727AD01838C09E30C9DFB20ADC1DCD6E5F066FBA65A3C4F6C9DBCE0A61D
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -350,7 +350,9 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         };
         gridConfig.onRowClick = ( e ) => {
             this.selectedHistRec = e.data ? e.data : null;
-            this.loadHistCommentsData();
+            if (e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.loadHistCommentsData();
+            }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.historyListGridContainer, this.historyListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {

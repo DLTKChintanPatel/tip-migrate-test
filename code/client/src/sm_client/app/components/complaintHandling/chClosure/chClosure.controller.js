@@ -1,4 +1,4 @@
-// LINT_TAG 20BC1CE18341E76DEC86628AF4D3867A1B24615D0272C36442931791BDC933C4
+// LINT_TAG D7054DCDFEF168DC6AFD5D831858394617ABA45FC06F84BD09AC3556588408E0
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -258,7 +258,7 @@ class chClosureController extends ComplaintHandlingController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "chLineItem",
                 "bindValue":      "chLetter",
-                "helpdoc_key": "LETTER"
+                "helpdoc_key":    "LETTER"
             },
             {
                 "id":             "letterHighest",
@@ -269,7 +269,7 @@ class chClosureController extends ComplaintHandlingController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "scope",
                 "bindValue":      "letterHighest",
-                "helpdoc_key": "HIGHEST_LETTER"
+                "helpdoc_key":    "HIGHEST_LETTER"
             },
             {
                 "id":             "revision",
@@ -281,7 +281,7 @@ class chClosureController extends ComplaintHandlingController {
                 "dataSourceName": "chLineItem",
                 "bindValue":      "revision",
                 "drawRedBorder":  false,
-                "helpdoc_key": "REVISION"
+                "helpdoc_key":    "REVISION"
             },
             {
                 "id":                      "whoModified",
@@ -294,7 +294,7 @@ class chClosureController extends ComplaintHandlingController {
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownRevisedBy",
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":             "dateModified",
@@ -305,7 +305,7 @@ class chClosureController extends ComplaintHandlingController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "chLineItem",
                 "bindValue":      "dateModified",
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":             "lineQty",
@@ -317,7 +317,7 @@ class chClosureController extends ComplaintHandlingController {
                 "dataSourceName": "chLineItem",
                 "bindValue":      "lineQty",
                 "drawRedBorder":  false,
-                "helpdoc_key": "QUANTITY"
+                "helpdoc_key":    "QUANTITY"
             },
             {
                 "id":                "shipDate",
@@ -330,7 +330,7 @@ class chClosureController extends ComplaintHandlingController {
                 "bindValue":         "shipDate",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "DATE_SHIPPED"
+                "helpdoc_key":       "DATE_SHIPPED"
             },
             {
                 "id":                "trackingNumber",
@@ -344,7 +344,7 @@ class chClosureController extends ComplaintHandlingController {
                 "bindValue":         "trackingNumber",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "TRACKING_NUMBER"
+                "helpdoc_key":       "TRACKING_NUMBER"
             },
             {
                 "id":                "customerNotified",
@@ -357,7 +357,7 @@ class chClosureController extends ComplaintHandlingController {
                 "bindValue":         "customerNotified",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "CUSTOMER_NOTIFIED"
+                "helpdoc_key":       "CUSTOMER_NOTIFIED"
             }
         ];
 
@@ -376,7 +376,7 @@ class chClosureController extends ComplaintHandlingController {
                 "ngChangeEventName":       "updateClsCommentsText",
                 "drawRedBorder":           false,
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "helpdoc_key": "CLOSURE_COMMENTS"
+                "helpdoc_key":             "CLOSURE_COMMENTS"
             },
         ];
     }
@@ -1047,7 +1047,9 @@ class chClosureController extends ComplaintHandlingController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

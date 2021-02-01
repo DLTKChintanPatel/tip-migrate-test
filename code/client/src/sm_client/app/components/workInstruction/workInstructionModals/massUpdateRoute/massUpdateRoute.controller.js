@@ -1,4 +1,4 @@
-// LINT_TAG 2B94DF3D68B42ECCC1DA461C0CF216B25594D190D5853480054413A50D144057
+// LINT_TAG A39563904C4E0A39FD877E2EEC693ABBACE7E3A33A2A3257C94BE91E2771F0A2
 'use strict';
 import Enums from "../../../common/enums";
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -126,8 +126,10 @@ class MassUpdateRouteController {
         };
 
         gridConfig.onRowClick = (e) => {
-            this.currentRouteCode = e.data;
-            this.loadRouteCodeStepOperations();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentRouteCode = e.data;
+                this.loadRouteCodeStepOperations();
+            }
         };
         return gridConfig;
     }
@@ -198,9 +200,11 @@ class MassUpdateRouteController {
             superContentReady(e);
         };
         gridConfig.onRowClick = (e) => {
-            this.currentStepSn = e.data.stepOrder;
-            this.currentStep = e.data;
-            this.getSpecificInstructions();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentStepSn = e.data.stepOrder;
+                this.currentStep = e.data;
+                this.getSpecificInstructions();
+            }
         };
         return gridConfig;
     }

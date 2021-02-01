@@ -1,4 +1,4 @@
-// LINT_TAG BA7B5EDDD184FD343D4E7D95FC178D8F2C891A6409E182AA66B9DA897896FA71
+// LINT_TAG B31D4A24E21EF1A8231AFA41263E9B71C6C5B75D15AC41D72793FFDB0B8D8CC7
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -194,6 +194,7 @@ class SupplierQueryController extends SupplierMasterController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             self.smRowData = e.data;
             if (self.smRowData) {
                 if (gridDoubleClick(e)) {
@@ -217,6 +218,7 @@ class SupplierQueryController extends SupplierMasterController {
                         self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
                     }, 360);
                 }
+            }
             }
         };
         gridConfig.onRowRemoving = (e) => {

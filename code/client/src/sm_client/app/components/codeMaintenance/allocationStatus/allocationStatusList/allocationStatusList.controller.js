@@ -1,4 +1,4 @@
-// LINT_TAG 707B9F27180D23FC048B0D669A5DF10F0848F98D81E65D572B21F0050D166EEC
+// LINT_TAG E931A520E219326D6D1A282F1BA7D4031617CF58BBE42795DF93C1C047323FAE
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -139,14 +139,16 @@ class AllocationStatusListController extends AllocationStatusController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.clearDomainFlags();
-                this.$state.go('app.codemaintenance.allocationstatus.allocationstatusformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.checkDifferentBusinessUnit(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.clearDomainFlags();
+                    this.$state.go('app.codemaintenance.allocationstatus.allocationstatusformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.checkDifferentBusinessUnit(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
         return gridConfig;

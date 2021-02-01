@@ -1,4 +1,4 @@
-// LINT_TAG D82082813B53D132139E7A43722E006FB395EC675E0B0E1F0B84DFDF8E70600D
+// LINT_TAG 4C7F7D28FD70804B900E2C43FC5C13EAA284526A29A3A80DCF1A0B1ABEF98FBA
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -184,12 +184,14 @@ class CodeUsageController extends CaTypeController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.standardTextRowData = e.data;
-            this.currentRowIndex = e.rowIndex;
-            if (gridDoubleClick(e)) {
-                setTimeout(() => {
-                    this.standardTextGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.standardTextRowData = e.data;
+                this.currentRowIndex = e.rowIndex;
+                if (gridDoubleClick(e)) {
+                    setTimeout(() => {
+                        this.standardTextGridClickOK();
+                    }, 0);
+                }
             }
         };
         gridConfig.export = {

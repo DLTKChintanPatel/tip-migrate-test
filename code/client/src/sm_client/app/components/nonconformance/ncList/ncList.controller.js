@@ -1,4 +1,4 @@
-// LINT_TAG F712B359BA876975A9EF45B750192DE81F4FBD9DF0551A5219FAB2FB61DC2B99
+// LINT_TAG AF77C37551E0AAE7960E12B33AFB0C95264A3E6C664D0118C94D0A3A7D89BFCE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -467,6 +467,7 @@ class NcListController extends NonconformanceController {
             self.listGridSelect(e.currentSelectedRowKeys[0], false, true);
         };
         gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
             if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
@@ -485,6 +486,7 @@ class NcListController extends NonconformanceController {
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
+            }
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);

@@ -1,4 +1,4 @@
-// LINT_TAG 66E4E87C24722252B00CC1D3B2B678EF72E14A6DE287BC37D609E8CDF0604052
+// LINT_TAG F950AD9F8B938C5E11686CD890B28F46ABB3E3F1B754A3E2B7247B524A8D9761
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -137,12 +137,14 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.getTemplateNameData(self.domain.selectedTemplateName, true);
-            } else {
-                self.getTemplateNameData(self.domain.selectedTemplateName, false, true);
-                self.domain.selectedTemplateNameIndex = self.domain.templateNameList.indexOf(e.data);
-                self.domain.selectedTemplateName = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.getTemplateNameData(self.domain.selectedTemplateName, true);
+                } else {
+                    self.getTemplateNameData(self.domain.selectedTemplateName, false, true);
+                    self.domain.selectedTemplateNameIndex = self.domain.templateNameList.indexOf(e.data);
+                    self.domain.selectedTemplateName = e.data;
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.caTaskPlanTemplateListGridContainer, self.caTaskPlanTemplateListGenericName);

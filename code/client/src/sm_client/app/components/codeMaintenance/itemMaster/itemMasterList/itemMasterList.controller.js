@@ -1,4 +1,4 @@
-// LINT_TAG 430FE4C7716C088484270F5893D0890AF1EF604BD89DC6BEA96D027C7F728B87
+// LINT_TAG 21BA63AA1E4BA8EF337EC9E9E01CA082A683D1B644C6B5DCCDBE8C7883D90ECB
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -196,6 +196,7 @@ class ItemMasterListController extends ItemMasterController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
                 clearTimeout(this.clickTimer);
                 this.clickTimer = null;
@@ -207,6 +208,7 @@ class ItemMasterListController extends ItemMasterController {
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
+            }
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );

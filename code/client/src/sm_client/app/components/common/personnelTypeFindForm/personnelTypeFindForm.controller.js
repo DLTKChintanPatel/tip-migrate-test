@@ -1,4 +1,4 @@
-// LINT_TAG 6CDD6972BB675DC0FBE77C0F7B42E56E445B28370945CABC632254E9BEAA5FE0
+// LINT_TAG 6868FF0D6CF5528AA483F4B558EC3F74883358A49EE69C26844A33DCD3858540
 -'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -70,7 +70,7 @@ class PersonnelTypeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.timeout(() => {
                     this.personnelTypeGridClickOK();
                 }, 0);

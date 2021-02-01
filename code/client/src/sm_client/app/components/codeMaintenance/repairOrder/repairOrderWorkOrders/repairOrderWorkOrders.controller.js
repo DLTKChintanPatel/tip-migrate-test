@@ -1,4 +1,4 @@
-// LINT_TAG 9E42F7A223A3AA337BF2E36F901D742F47702D23016225FE2418C0950987E702
+// LINT_TAG 1CBFB60B95124259B643668A3A4B49112A540759A37ABF5C647F35A93284CDF8
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
@@ -77,8 +77,10 @@ class RepairOrderWorkOrdersController extends RepairOrderController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.domain.currentWorkOrderRecordIndex = self.domain.originalWorkOrdersGridData.indexOf(e.data);
-            self.domain.currentSelectedWorkOrderRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.domain.currentWorkOrderRecordIndex = self.domain.originalWorkOrdersGridData.indexOf(e.data);
+                self.domain.currentSelectedWorkOrderRecord = e.data;
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {

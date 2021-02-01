@@ -1,4 +1,4 @@
-// LINT_TAG 8927B7F4831D251EC125978186F5D5A08DC889F0DEC91C5F2E49E26C339402DB
+// LINT_TAG 92F1D97E4AF5DB17CE8C104F3147576ED186E4717BCDFB39EA6EA51BBDE5C493
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -65,12 +65,14 @@ class LetterListController extends SupplierCommAdminController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            var dataGrid = getGridInstance(this.gridContainer);
-            this.letterListService.commAdminData = e.data;
-            this.getLetterSetupDetails(this.letterListService.commAdminData);
-            this.letterListService.isLetterReadOnly = !(this.letterListService.commAdminData.businessUnit == this.userData.businessUnit);
-            this.letterListService.origIsLetterReadOnly = this.letterListService.isLetterReadOnly;
-            this.navigateToHeader();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                var dataGrid = getGridInstance(this.gridContainer);
+                this.letterListService.commAdminData = e.data;
+                this.getLetterSetupDetails(this.letterListService.commAdminData);
+                this.letterListService.isLetterReadOnly = !(this.letterListService.commAdminData.businessUnit == this.userData.businessUnit);
+                this.letterListService.origIsLetterReadOnly = this.letterListService.isLetterReadOnly;
+                this.navigateToHeader();
+            }
         };
         return gridConfig;
     }

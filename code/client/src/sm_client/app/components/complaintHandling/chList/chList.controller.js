@@ -1,4 +1,4 @@
-// LINT_TAG 912BE5E7050749E0951112FED011528FFDE5508441D6548BEBC1C07856509431
+// LINT_TAG 4FF54CB4AB11C802C267B6B463A9A3D37E9F1883F934DFB09A947F803572F39
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -400,6 +400,7 @@ class ChListController extends ComplaintHandlingController {
             self.domain.rowCount = (self.domain.selectedRows ? self.domain.selectedRows.length : 0);
         };
         gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
             if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
@@ -415,6 +416,7 @@ class ChListController extends ComplaintHandlingController {
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
+            }
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);

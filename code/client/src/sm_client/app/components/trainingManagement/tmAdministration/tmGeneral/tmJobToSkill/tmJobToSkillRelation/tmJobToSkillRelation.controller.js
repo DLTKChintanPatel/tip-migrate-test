@@ -1,4 +1,4 @@
-// LINT_TAG 839867A54648D4C2B0B85DC607D537F580D987F3789332FBA65D918FFF98A048
+// LINT_TAG 97BC3BB1265C625519C804B108F283E4FB4D6C022ADA4F63C1FF4DFC8608B433
 'use strict';
 import $log from 'hlog';
 import TmJobToSkillController from '../tmJobToSkill.controller';
@@ -142,12 +142,14 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            let data = e.data;
-            if (!this.domain.recordEdited) {
-                this.domain.currentSelectedRelation = data;
-                this.editorPrepared = false;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let data = e.data;
+                if (!this.domain.recordEdited) {
+                    this.domain.currentSelectedRelation = data;
+                    this.editorPrepared = false;
+                }
+                this.changeSelectedRow();
             }
-            this.changeSelectedRow();
         };
 
         gridConfig.onEditingStart = (row) => {

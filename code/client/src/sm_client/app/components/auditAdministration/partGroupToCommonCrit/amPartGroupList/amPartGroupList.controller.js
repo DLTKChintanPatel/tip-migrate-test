@@ -1,4 +1,4 @@
-// LINT_TAG A841A90D7D40F7F712222B42F336CBD85285B887408ED166C34D8276F354EEA2
+// LINT_TAG B65640744F8AF86CC9698A42456FE45AC6BA15A12099FBF6AC098BA2306F8658
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -88,7 +88,7 @@ class AmPartGroupListController extends PartGroupToCommonRelationController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.changeState();
             }
         };

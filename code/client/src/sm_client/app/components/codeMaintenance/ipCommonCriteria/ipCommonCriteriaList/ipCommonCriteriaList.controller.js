@@ -1,4 +1,4 @@
-// LINT_TAG C85A719F3F21710B22C994585D7A18EC158A62FDB3948063AD3D916E9C8C3253
+// LINT_TAG 865E4F1F324AA569191C13C9B5F10E4C8E685AD439F1525686546B8276BB17BB
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -174,12 +174,14 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             // this.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.ipcommoncriteria.ipcommoncriteriadetail');
-            } else {
-                this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( e.data );
-                this.ipcommoncriteriadomain.selectedListRow = this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex];
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.ipcommoncriteria.ipcommoncriteriadetail');
+                } else {
+                    this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( e.data );
+                    this.ipcommoncriteriadomain.selectedListRow = this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex];
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {
