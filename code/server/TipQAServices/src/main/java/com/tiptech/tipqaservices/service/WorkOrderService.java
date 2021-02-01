@@ -1,4 +1,4 @@
-// LINT_TAG 341522F846BF366D12849563945BC9485F3624BE8D0C859495CBE004F53AC53A
+// LINT_TAG A85B669DF0E3CECC32857CDC47DB31F5FF8E60F3C1FACEF7BD9333129B2A390A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1442,23 +1442,13 @@ public class WorkOrderService {
             activateSkillLevelWoClose = true;
         }
 
-        // per Jim Wright, if UsePrvntWoDfltInInt == 'T' then user the gItemMaster settings (if they exist) else use the busUnit settings
-        boolean prvntWoCloseOpenNc = "T".equals(gBusinessUnit.getPrvntWoCloseOpenNc());
-        boolean prvntWoCloseOpenIp = "T".equals(gBusinessUnit.getPrvntWoCloseOpenIp());
-        boolean prvntWoCloseMissingConfig = "T".equals(gBusinessUnit.getPrvntWoCloseMissingConfig());
-        boolean prvntWoCloseIncompConfig = "T".equals(gBusinessUnit.getPrvntWoCloseIncompConfig());
-        boolean prvntWoCloseDeviceConfig = "T".equals(gBusinessUnit.getPrvntWoCloseDeviceConfig());
-        boolean prvntWoCloseRoutedQty = "T".equals(gBusinessUnit.getPrvntWoCloseRoutedQty());
+        boolean prvntWoCloseOpenNc = "T".equals(gItemMaster.getPrvntWoCloseOpenNc());
+        boolean prvntWoCloseOpenIp = "T".equals(gItemMaster.getPrvntWoCloseOpenIp());
+        boolean prvntWoCloseMissingConfig = "T".equals(gItemMaster.getPrvntWoCloseMissingConfig());
+        boolean prvntWoCloseIncompConfig = "T".equals(gItemMaster.getPrvntWoCloseIncompConfig());
+        boolean prvntWoCloseDeviceConfig = "T".equals(gItemMaster.getPrvntWoCloseDeviceConfig());
+        boolean prvntWoCloseRoutedQty = "T".equals(gItemMaster.getPrvntWoCloseRoutedQty());
         boolean configurationRequired = "T".equals(gItemMaster.getConfigurationRequired());
-        if (TRUE_FLAG.equals(gBusinessUnit.getUsePrvntWoDfltInInt())) {
-            // use gItemMaster settings if they exist
-            prvntWoCloseOpenNc = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseOpenNc()) ? "T".equals(gItemMaster.getPrvntWoCloseOpenNc()) : "T".equals(gBusinessUnit.getPrvntWoCloseOpenNc()));
-            prvntWoCloseOpenIp = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseOpenIp()) ? "T".equals(gItemMaster.getPrvntWoCloseOpenIp()) : "T".equals(gBusinessUnit.getPrvntWoCloseOpenIp()));
-            prvntWoCloseMissingConfig = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseMissingConfig()) ? "T".equals(gItemMaster.getPrvntWoCloseMissingConfig()) : "T".equals(gBusinessUnit.getPrvntWoCloseMissingConfig()));
-            prvntWoCloseIncompConfig = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseIncompConfig()) ? "T".equals(gItemMaster.getPrvntWoCloseIncompConfig()) : "T".equals(gBusinessUnit.getPrvntWoCloseIncompConfig()));
-            prvntWoCloseDeviceConfig = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseDeviceConfig()) ? "T".equals(gItemMaster.getPrvntWoCloseDeviceConfig()) : "T".equals(gBusinessUnit.getPrvntWoCloseDeviceConfig()));
-            prvntWoCloseRoutedQty = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseRoutedQty()) ? "T".equals(gItemMaster.getPrvntWoCloseRoutedQty()) : "T".equals(gBusinessUnit.getPrvntWoCloseRoutedQty()));
-        }
 
         // Check for Skill Level
         if (activateSkillLevelWoClose) {
