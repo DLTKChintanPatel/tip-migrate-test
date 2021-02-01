@@ -1,4 +1,4 @@
-// LINT_TAG C19F3168C53A75004C029375363D36EEFCE2CF1733185D4287A43C9BEC7D7527
+// LINT_TAG 50B4FFED5F3EB878F6CF8B03635E3DBB4B35E69097FD2686F58A43F87ECE6D4A
 'use strict';
 import $log from 'hlog';
 import GridController, { gridDoubleClick, getGridInstance } from '../../grid/grid.controller';
@@ -91,11 +91,13 @@ class openDmNumberFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.dmNumberRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.dmNumberGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.dmNumberRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.dmNumberGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

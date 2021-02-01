@@ -1,4 +1,4 @@
-// LINT_TAG 5C89A8E35EE67EB014091B40FB91BA779746B8AD4517365A954025A75EA0943C
+// LINT_TAG 4FF54CB4AB11C802C267B6B463A9A3D37E9F1883F934DFB09A947F803572F39
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -397,21 +397,23 @@ class ChListController extends ComplaintHandlingController {
             self.domain.rowCount = (self.domain.selectedRows ? self.domain.selectedRows.length : 0);
         };
         gridConfig.onRowClick = (e) => {
-            // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // the only difference is whether or not we navigate to the new page
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                // standard gridDoubleClick doesn't work, as we need both single & double click.
+                // the only difference is whether or not we navigate to the new page
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    // console.log('double');
+                    self.listGridSelect(e.data, true);
+                } else {
+                    this.clickTimer = setTimeout(function () {
+                        // console.log('single');
+                        self.listGridSelect(e.data, false);
+                    }, 350);
+                }
                 this.lastRowCLickedId = e.rowIndex;
-                // console.log('double');
-                self.listGridSelect(e.data, true);
-            } else {
-                this.clickTimer = setTimeout(function () {
-                    // console.log('single');
-                    self.listGridSelect(e.data, false);
-                }, 350);
             }
-            this.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);

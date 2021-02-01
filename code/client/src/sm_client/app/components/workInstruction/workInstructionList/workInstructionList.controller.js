@@ -1,4 +1,4 @@
-// LINT_TAG 313394C07063BD04244D455EFA10A9114D78A7B435AD68D5A5B49373D5423C80
+// LINT_TAG F73469B61B0D9B0FD0B2B34CD4AE2E728B161EDACC142FF1F8A2C0B9BAADE923
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -157,26 +157,28 @@ class WorkInstructionListController extends WorkInstructionController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            // self.domain.workInstructions.selectedWo = e.data;
-            // self.getWoStepRelation(self.domain.workInstructions.selectedWo);
-            // this.domain.workInstructions.header.partNumber = self.domain.workInstructions.selectedWo.partNumber;
-            // this.domain.workInstructions.header.partRevision = self.domain.workInstructions.selectedWo.partRevision;
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
-                this.lastRowCLickedId = e.rowIndex;
-                // console.log('double');
-                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                    self.navigateToSpecificInstructionTab();
-                }
-            } else {
-                this.clickTimer = setTimeout(function () {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                // self.domain.workInstructions.selectedWo = e.data;
+                // self.getWoStepRelation(self.domain.workInstructions.selectedWo);
+                // this.domain.workInstructions.header.partNumber = self.domain.workInstructions.selectedWo.partNumber;
+                // this.domain.workInstructions.header.partRevision = self.domain.workInstructions.selectedWo.partRevision;
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    // console.log('double');
                     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                        //do nothing here
+                        self.navigateToSpecificInstructionTab();
                     }
-                }, 350);
+                } else {
+                    this.clickTimer = setTimeout(function () {
+                        if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                            //do nothing here
+                        }
+                    }, 350);
+                }
+                this.lastRowCLickedId = e.rowIndex;
             }
-            this.lastRowCLickedId = e.rowIndex;
         };
         return gridConfig;
     }

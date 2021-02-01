@@ -1,4 +1,4 @@
-// LINT_TAG 9F73C6A427206A70A96578D774338B64E6D5C0E1F0137002E950CA27C327F86F
+// LINT_TAG 2AE854AE344F15518E530E10767EC8529A9D853E77F4C357C22931262BC5A7ED
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -296,8 +296,10 @@ class GtProcessToolCriteriaController extends GtProcessController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let currentRow = this.gtToolCriteriaGridData.indexOf( e.data );
-            e.component.selectRowsByIndexes( currentRow );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let currentRow = this.gtToolCriteriaGridData.indexOf( e.data );
+                e.component.selectRowsByIndexes( currentRow );
+            }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
@@ -1105,9 +1107,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.selectedGtToolCriteria = e.data;
-            this.selectedGtToolRowIndex = e.dataIndex;
-            this.getGtCritToolData();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedGtToolCriteria = e.data;
+                this.selectedGtToolRowIndex = e.dataIndex;
+                this.getGtCritToolData();
+            }
         };
         return gridConfig;
     }

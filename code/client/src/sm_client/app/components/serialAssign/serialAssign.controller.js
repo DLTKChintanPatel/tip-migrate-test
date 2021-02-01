@@ -1,4 +1,4 @@
-// LINT_TAG ED3E2B295AE839EB6B13A1AFAAAE67826F81B89EFE9DE200409A5914BFA540D2
+// LINT_TAG C570AA12846B72CD6E1159A0F8632CCBDCB18C644A6FFF9E36E8397B1EABC7B4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -287,7 +287,7 @@ class SerialAssignController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.openTcTraceability(e.data);
             }
         };
@@ -487,9 +487,11 @@ class SerialAssignController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.BOMPartRevRowSelectedData = e.data;
-            if ( this.multipleTCBom ) {
-                this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.BOMPartRevRowSelectedData = e.data;
+                if ( this.multipleTCBom ) {
+                    this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+                }
             }
         };
         return gridConfig;

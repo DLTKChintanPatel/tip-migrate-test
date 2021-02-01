@@ -1,4 +1,4 @@
-// LINT_TAG 9EA2D33A078E9811F5DBA6A02FC93490043AF2FFFDEC882A9377F20DAFD4EA4F
+// LINT_TAG 3E2D4FD3FCCA59ADA2AC1FBF3A48513A4534408A05F6C37E14E8ECA4BED9BD48
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1899,7 +1899,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         gridConfig.height = 200;
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.getFaiTextArea(e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.getFaiTextArea(e);
+            }
         };
         return gridConfig;
     }

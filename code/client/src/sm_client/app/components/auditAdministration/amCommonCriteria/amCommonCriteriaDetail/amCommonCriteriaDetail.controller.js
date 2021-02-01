@@ -1,4 +1,4 @@
-// LINT_TAG E3E18BD1DC62C9AB125714F10CA3A4D508AC97D7D9BA7F5298624D9AC0BB24E9
+// LINT_TAG 7926795C3B4A38084F744E7189903E5E5D7CB7B4D833473F66C85B77431C0EE
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -393,7 +393,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( e.data ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.loadAuditInstructionMemoText(e.data);
             }
         };

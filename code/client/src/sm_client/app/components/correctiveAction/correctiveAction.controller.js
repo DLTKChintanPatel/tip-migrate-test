@@ -1,4 +1,4 @@
-// LINT_TAG F5169CEF4E8B087189635A9F519D461D4A81A2C8D2CC5FC20AD374012279003B
+// LINT_TAG EC4C572FE46CC08C3A24EAF5541A9C1484DE722CC9DE4E929F056E21BAB9C860
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -997,8 +997,10 @@ class CorrectiveActionController extends ComponentController {
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
-                this.caTypeSelectOKClick();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( gridDoubleClick( e ) ) {
+                    this.caTypeSelectOKClick();
+                }
             }
         };
         gridConfig.onKeyDown = ( e ) => {
@@ -2277,7 +2279,7 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
-    // Return memotext for mtsn from other modules 
+    // Return memotext for mtsn from other modules
     getMemoTextByMtsnFromOtheModule( mtsn, moduleName ) {
         let caParams = {
             "businessUnit": this.userData.businessUnit,
@@ -2306,7 +2308,7 @@ class CorrectiveActionController extends ComponentController {
             }
         } );
     }
-    
+
     /**Save custom element data in DB*/
     saveCustomElementsData ( caLetter ) {
         return this.$q((resolve, reject) => {
@@ -2441,7 +2443,9 @@ class CorrectiveActionController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

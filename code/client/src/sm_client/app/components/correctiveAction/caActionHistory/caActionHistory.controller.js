@@ -1,4 +1,4 @@
-// LINT_TAG 6934BBCEFF08E3D42AA0A57616145D6F2CB59610F3760F62CEDE79961E0EF04E
+// LINT_TAG 2001FC0C6958860E88D39DFB3B2F66566F9029FB8E9979DDB626A838FAD02FFC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -149,12 +149,14 @@ class CaActionHistoryController extends CorrectiveActionController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let params = {
-                "mtsn":         e.data.agingMtsn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.getActionHistoryComments( params );
-            this.getActionHistoryAttachmentSetting(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let params = {
+                    "mtsn":         e.data.agingMtsn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.getActionHistoryComments( params );
+                this.getActionHistoryAttachmentSetting(e.data);
+            }
         };
 
         gridConfig.stateStoring = initGridStateStoring( self, self.caActionHistoryGridContainer, self.caActionHistoryGenericName );

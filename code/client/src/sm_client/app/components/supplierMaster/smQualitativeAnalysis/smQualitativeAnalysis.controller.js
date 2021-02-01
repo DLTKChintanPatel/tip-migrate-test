@@ -1,4 +1,4 @@
-// LINT_TAG 9DFE154DA727A68208CCD15BCC47258CDF5CD1F34FFE6EA47F237714D5C2950A
+// LINT_TAG A6C07B94DD3E26CD4F05DD37EBE020F4C144F88373938A18A81EA59E86B5C265
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -180,7 +180,9 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, true);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, true);
+            }
         };
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
@@ -211,7 +213,9 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, true);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, true);
+            }
         };
         gridConfig['bindingOptions'] =  {
             "dataSource":            'vm.results',

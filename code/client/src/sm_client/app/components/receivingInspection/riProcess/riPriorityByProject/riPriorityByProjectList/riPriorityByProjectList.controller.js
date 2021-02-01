@@ -1,7 +1,7 @@
-// LINT_TAG 90DEAF4C0634B50AB7E18316C420564D8C688B58D83BB49DED4A8BA0FEA99381
+// LINT_TAG 21906FD75EE04ADB42938311B2EC44E5934C5FD3728246090A1F9E9DFE93CBFC
 'use strict';
 import $log from 'hlog';
-import RiPriorityByProjectController from '../riPriorityByProject.controller'
+import RiPriorityByProjectController from '../riPriorityByProject.controller';
 import GridController from './../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class RiPriorityByProjectListController extends RiPriorityByProjectController {
     constructor(riPriorityByProjectListService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByProjectService, messageDialogBoxService) {
-        super("riPriorityByProjectList", riPriorityByProjectService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riPriorityByProjectList", riPriorityByProjectService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riPriorityByProjectListService = riPriorityByProjectListService;
@@ -45,14 +45,14 @@ class RiPriorityByProjectListController extends RiPriorityByProjectController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -71,7 +71,7 @@ class RiPriorityByProjectListController extends RiPriorityByProjectController {
                     e.component.selectRowsByIndexes(0);
                     self.riPriorityByProjectRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.riPriorityByProjectRowData) {
-                        this.domain.currentSelectedRecord = self.riPriorityByProjectRowData
+                        this.domain.currentSelectedRecord = self.riPriorityByProjectRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -105,13 +105,15 @@ class RiPriorityByProjectListController extends RiPriorityByProjectController {
             getToolBarConfig(e, self, self.riPriorityByProjectGridContainer, self.riPriorityByProjectGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.riprioritybyproject.riprioritybyprojectformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.riprioritybyproject.riprioritybyprojectformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

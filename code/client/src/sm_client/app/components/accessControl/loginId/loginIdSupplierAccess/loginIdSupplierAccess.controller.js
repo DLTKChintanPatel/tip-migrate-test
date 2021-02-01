@@ -1,4 +1,4 @@
-// LINT_TAG 2B6A979B4CFB38645FA4909C2B26CAAF073966788AF2C0285AD2C40A47673BE8
+// LINT_TAG DD9090C66B04815D7793BF47B4B809BC07F1C539A08B4E11AB985AC7D1F7B027
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -60,10 +60,9 @@ class loginIdSupplierAccessController extends LoginIdController {
         $scope.$on('CANCEL_EDIT_MODE', this.cancelEditMode.bind(this));
 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.loginIdSupplierAccessGridData.slice(),
-            paginate: false
-        })
-
+            "store":    this.loginIdSupplierAccessGridData.slice(),
+            "paginate": false
+        });
     }
 
     loadData() {
@@ -78,17 +77,17 @@ class loginIdSupplierAccessController extends LoginIdController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
-        }
+            "enabled": true
+        };
         gridConfig.scrolling = {
-            mode: 'infinite'
-        }
+            "mode": 'infinite'
+        };
 
-        gridConfig.height = 500
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
-        }
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -96,15 +95,13 @@ class loginIdSupplierAccessController extends LoginIdController {
             let dataGrid = getGridInstance(self.loginIdSupplierAccessGridContainer);
 
             if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
-                dataGrid.addColumn(
-                    {
-                        alignment: 'center',
-                        dataField: 'siteCode',
-                        caption: this.vari[0].SITE_CODE,
-                        visibleIndex: 3,
-                        allowEditing: this.activateBySiteCode
-                    }
-                );
+                dataGrid.addColumn({
+                    "alignment":    'center',
+                    "dataField":    'siteCode',
+                    "caption":      this.vari[0].SITE_CODE,
+                    "visibleIndex": 3,
+                    "allowEditing": this.activateBySiteCode
+                });
             }
 
             if (this.loginIdSupplierAccessGridData.length > 0) {
@@ -118,7 +115,7 @@ class loginIdSupplierAccessController extends LoginIdController {
                     e.component.selectRowsByIndexes(0);
                     self.supplierAccessRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.supplierAccessRowData) {
-                        this.domain.currentSelectedSupplierAccessRecord = self.supplierAccessRowData
+                        this.domain.currentSelectedSupplierAccessRecord = self.supplierAccessRowData;
                     }
                 } else {
                     this.changeSelectedRow();
@@ -137,45 +134,45 @@ class loginIdSupplierAccessController extends LoginIdController {
                             if (!self.domain.firstLoad) {
                                 self.currentSelectedSupplierAccessRecord = self.loginIdSupplierAccessGridData[0];
                                 self.changeSelectedRow();
-                            }
-                            else {
+                            } else {
                                 self.domain.firstLoad = false;
                             }
                         });
                 }
             }
-        }
+        };
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-             e.component.columnOption("siteCode", "allowEditing", this.activateBySiteCode);
-        }
+            e.component.columnOption("siteCode", "allowEditing", this.activateBySiteCode);
+        };
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedSupplierAccessRecord = e.data;
-            this.changeSelectedRow();
-        }
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.currentSelectedSupplierAccessRecord = e.data;
+                this.changeSelectedRow();
+            }
+        };
 
         gridConfig.onCellClick = (e) => {
             if (e.column && e.column.dataField === "isDefault" && e.data.isDefault === "F" && !this.domain.isScreenReadOnly) {
                 // Set the other items to false as there can only be one default
                 this.loginIdSupplierAccessGridData.forEach(row => {
                     row.isDefault = 'F';
-                })
+                });
                 e.data.isDefault = 'T';
 
                 // Save the data in domain for use when "Save" is pressed
                 this.domain.defaultSupplier.current = e.data;
                 this.domain.defaultSupplier.requestData = {
-                    acIdSupplierRelPk: e.data.acIdSupplierRelPk,
-                    loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-                    businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+                    "acIdSupplierRelPk": e.data.acIdSupplierRelPk,
+                    "loginId":           this.domain.currentSelectedLoginIdRecord.loginid,
+                    "businessUnit":      this.domain.currentSelectedLoginIdRecord.businessUnit
                 };
                 this.dataModified();
 
@@ -183,16 +180,16 @@ class loginIdSupplierAccessController extends LoginIdController {
                 this.domain.currentSelectedSupplierAccessRecord = e.data;
                 this.changeSelectedRow();
             }
-        }
+        };
 
         gridConfig.onRowUpdated = (e) => {
             this.dataModified();
-        }
+        };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.loginIdSupplierAccessGridContainer, self.loginIdSupplierAccessGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.loginIdSupplierAccessGridContainer, self.loginIdSupplierAccessGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
-        }
+        };
 
         return gridConfig;
     }
@@ -200,8 +197,8 @@ class loginIdSupplierAccessController extends LoginIdController {
     loadLoginIdSupplierAccess() {
         if (this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) {
             const params = {
-                loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-                businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+                "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+                "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
 
             this.loginIdSupplierAccessService.getLoginIdSupplierAccess(params)
@@ -242,7 +239,7 @@ class loginIdSupplierAccessController extends LoginIdController {
         const deletedSupplierAccess = this.domain.currentSelectedSupplierAccessRecord;
 
         if (deletedSupplierAccess.isDefault === "T") {
-            if(this.loginIdSupplierAccessGridData && this.loginIdSupplierAccessGridData.length > 1){
+            if (this.loginIdSupplierAccessGridData && this.loginIdSupplierAccessGridData.length > 1) {
                 let warningMessage = this.vari[0].DEFAULT_SUPPLIER_DELETE_WARNING_WHEN_MULTIPLE_SUPPLIER_EXIST;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
@@ -253,7 +250,7 @@ class loginIdSupplierAccessController extends LoginIdController {
             if (Array.isArray(this.domain.deletedSupplierAccessList)) {
                 this.domain.deletedSupplierAccessList.push(deletedSupplierAccess);
             } else {
-                this.domain.deletedSupplierAccessList = [deletedSupplierAccess];
+                this.domain.deletedSupplierAccessList = [ deletedSupplierAccess ];
             }
         }
 
@@ -287,21 +284,21 @@ class loginIdSupplierAccessController extends LoginIdController {
             } else {
                 if (data && data.supplierNumber) {
                     const newSupplierAccess = {
-                        isDefault: isFirst ? 'F' : 'T',
-                        supplier: data.supplierNumber,
-                        supplierName: data.vName,
-                        whoModified: this.dataService.getUser().getUserData().loginId,
-                        dateModified: result.data.currentDate,
-                        siteCode: this.activateBySiteCode ? data.siteCode : null,
-                        new: true,
-                        loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-                        businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+                        "isDefault":    isFirst ? 'F' : 'T',
+                        "supplier":     data.supplierNumber,
+                        "supplierName": data.vName,
+                        "whoModified":  this.dataService.getUser().getUserData().loginId,
+                        "dateModified": result.data.currentDate,
+                        "siteCode":     this.activateBySiteCode ? data.siteCode : null,
+                        "new":          true,
+                        "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+                        "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
                     };
 
                     if (Array.isArray(this.domain.newSupplierAccessList)) {
                         this.domain.newSupplierAccessList.push(newSupplierAccess);
                     } else {
-                        this.domain.newSupplierAccessList = [newSupplierAccess];
+                        this.domain.newSupplierAccessList = [ newSupplierAccess ];
                     }
 
                     this.loginIdSupplierAccessGridData.push(newSupplierAccess);
@@ -314,7 +311,7 @@ class loginIdSupplierAccessController extends LoginIdController {
                     this.dataModified();
                 }
             }
-        })
+        });
     }
 
     validateSupplierAndGetSiteCodes() {
@@ -328,15 +325,13 @@ class loginIdSupplierAccessController extends LoginIdController {
         gridConfig.height = 350;
         gridConfig.stateStoring = initGridStateStoring(self, self.supplierHistoryGridContainer, self.supplierHistoryGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(
-                e,
+            getToolBarConfig(e,
                 self,
                 self.supplierHistoryGridContainer,
                 self.supplierHistoryGenericName,
                 self.gridConfigList,
-                self.vari[0]
-            );
-        }
+                self.vari[0]);
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -344,16 +339,14 @@ class loginIdSupplierAccessController extends LoginIdController {
             var dataGrid = getGridInstance(this.supplierHistoryGridContainer);
 
             if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
-                dataGrid.addColumn(
-                    {
-                        alignment: 'center',
-                        dataField: 'siteCode',
-                        caption: this.vari[0].SITE_CODE,
-                        visibleIndex: 4
-                    }
-                );
+                dataGrid.addColumn({
+                    "alignment":    'center',
+                    "dataField":    'siteCode',
+                    "caption":      this.vari[0].SITE_CODE,
+                    "visibleIndex": 4
+                });
             }
-        }
+        };
 
         return gridConfig;
     }
@@ -361,8 +354,8 @@ class loginIdSupplierAccessController extends LoginIdController {
     openAuditTrailModal() {
         this.supplierHistoryGridConfig = this.getAuditTrailGridConfig();
         const params = {
-            loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-            businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+            "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+            "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };
         this.supplierHistoryData = [];
         this.loginIdSupplierAccessService.getLoginIdSupplierAccessAuditTrail(params).then(data => {
@@ -382,21 +375,17 @@ class loginIdSupplierAccessController extends LoginIdController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.loginIdSupplierAccessService.getAllBusinessUnitsGridColumns(this.vari[0]);
         gridConfig.height = 350;
-        gridConfig.stateStoring = initGridStateStoring(
-            this,
+        gridConfig.stateStoring = initGridStateStoring(this,
             this.allBusinessUnitsGridContainer,
-            this.allBusinessUnitsGridGenericName
-        );
+            this.allBusinessUnitsGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(
-                e,
+            getToolBarConfig(e,
                 this,
                 this.allBusinessUnitsGridContainer,
                 this.allBusinessUnitsGenericName,
                 this.gridConfigList,
-                this.vari[0]
-            );
-        }
+                this.vari[0]);
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -404,16 +393,14 @@ class loginIdSupplierAccessController extends LoginIdController {
             var dataGrid = getGridInstance(this.allBusinessUnitsGridContainer);
 
             if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
-                dataGrid.addColumn(
-                    {
-                        alignment: 'center',
-                        dataField: 'siteCode',
-                        caption: this.vari[0].SITE_CODE,
-                        visibleIndex: 4
-                    }
-                );
+                dataGrid.addColumn({
+                    "alignment":    'center',
+                    "dataField":    'siteCode',
+                    "caption":      this.vari[0].SITE_CODE,
+                    "visibleIndex": 4
+                });
             }
-        }
+        };
 
         return gridConfig;
     }
@@ -421,7 +408,7 @@ class loginIdSupplierAccessController extends LoginIdController {
     openAllBusinessUnitsModal() {
         this.allBusinessUnitsGridConfig = this.getAllBusinessUnitsGridConfig();
         const params = {
-            loginId: this.domain.currentSelectedLoginIdRecord.loginid
+            "loginId": this.domain.currentSelectedLoginIdRecord.loginid
         };
         this.allBusinessUnitsData = [];
         this.loginIdSupplierAccessService.getLoginIdSupplierAccessAllBusinessUnits(params).then(data => {
@@ -442,29 +429,27 @@ class loginIdSupplierAccessController extends LoginIdController {
         const supplierAccessPromises = [];
 
         if (this.domain.newSupplierAccessList && this.domain.newSupplierAccessList.length) {
-            const {areAllNewItems, defaultItem} = this.loginIdSupplierAccessGridData.reduce((result, item) => {
+            const { areAllNewItems, defaultItem } = this.loginIdSupplierAccessGridData.reduce((result, item) => {
                 result.areAllNewItems = result.areAllNewItems && item.new;
                 if (item.isDefault === 'T') {
                     result.defaultItem = item;
                 }
                 return result;
-            }, {areAllNewItems: true});
+            }, { "areAllNewItems": true });
 
             let supplierAccessSavePromise;
 
             if (this.domain.newSupplierAccessList.length && areAllNewItems) {
                 supplierAccessSavePromise = this.loginIdSupplierAccessService
-                    .addSupplierAccess([defaultItem])
+                    .addSupplierAccess([ defaultItem ])
                     .then(() => this.loginIdSupplierAccessService
                         .addSupplierAccess(this.domain.newSupplierAccessList.filter(item => {
-                            return item.isDefault !== 'T'
-                        }))
-                    )
+                            return item.isDefault !== 'T';
+                        })))
                     .catch(error => {
                         $log(error);
                         return Promise.reject(error);
-                    })
-
+                    });
             } else {
                 supplierAccessSavePromise = this.loginIdSupplierAccessService.addSupplierAccess(this.domain.newSupplierAccessList);
             }
@@ -494,7 +479,6 @@ class loginIdSupplierAccessController extends LoginIdController {
                 this.domain.deletedSupplierAccessList = [];
                 this.loadLoginIdSupplierAccess();
             });
-
     }
 
     cancelEditMode() {
@@ -504,7 +488,6 @@ class loginIdSupplierAccessController extends LoginIdController {
 
         this.loadLoginIdSupplierAccess();
     }
-
 }
 
 export default loginIdSupplierAccessController;

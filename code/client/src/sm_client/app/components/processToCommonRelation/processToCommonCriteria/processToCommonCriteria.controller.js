@@ -1,4 +1,4 @@
-// LINT_TAG 2D8AC5AB53C39661B557DB23DD45D146F055CA6A175535CABFB4E58FC2BE1118
+// LINT_TAG FC3DF683B7FF5C05FE6CB4BCAE8369C29738B89EAF3927D98E6E0829059E274A
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -443,7 +443,9 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(self.selectedRelation, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(self.selectedRelation, false);
+            }
         };
 
         gridConfig.onEditingStart = (e) => {

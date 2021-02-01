@@ -1,4 +1,4 @@
-// LINT_TAG C77FEC4DCD2B2C67A6409B97985BCEBBBB356A8AFF1A4CA43CE8207B62BFF4BA
+// LINT_TAG D68E9F250AF811F7F9E64451AFDBAA29C16F34408FA15054DDF23EA90E4ABD85
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -74,7 +74,7 @@ class SourceCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.timeout(() => {
                     this.sourceCodeGridClickOK();
                 }, 0);

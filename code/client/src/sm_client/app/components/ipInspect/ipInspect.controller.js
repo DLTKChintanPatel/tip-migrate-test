@@ -1,4 +1,4 @@
-// LINT_TAG 6EDA4323D90C036D04ED19F112F4A4B39A0F2821F5B4B5389F8B1EC93EB6B849
+// LINT_TAG 370BCD010AA9716E4706366A2C4F9D6B323754031813AD5FDEFB1BD256374D5D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3208,7 +3208,9 @@ class IpInspectController extends ComponentController {
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.canDeleteProcessCode( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.canDeleteProcessCode( e.data );
+            }
         };
         // gridConfig['onRowRemoving'] = (e) => {
         //     $log.info('onRowRemoving', e);
@@ -4935,9 +4937,11 @@ class IpInspectController extends ComponentController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedKeyData = e.data;
-            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
-            this.changeSelectedKeyData();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedKeyData = e.data;
+                this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
+                this.changeSelectedKeyData();
+            }
         };
         gridConfig.onRowUpdated = () => {
             this.keyDataModified = true;

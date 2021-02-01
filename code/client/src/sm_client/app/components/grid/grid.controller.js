@@ -1,4 +1,4 @@
-// LINT_TAG 23A8AC426AC74BA1BE8C7F9A0F68C9A0ED92A80C34C606B7199767E1BD07FEFA
+// LINT_TAG 2BD17BDD768EEFB339A45A8DDEF0296116CC1556F579E2D68AB88836BD215ACE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -31,15 +31,19 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element( '#pivotGrid' ).modal( 'show' );
                     var pivotGridInstance = $( "#pivotgridcontainer" ).dxPivotGrid( "instance" );
-                    if(pivotGridInstance) {
-                        let dataSource = pivotGridInstance.getDataSource();
+                    var chartInstance = $("#pivotgridchartcontainer").dxChart("instance");
+                    if (pivotGridInstance) {
+                        chartInstance.render();
+                        pivotGridInstance._refresh();
+                        //let dataSource = pivotGridInstance.getDataSource();
                         //Hold execution until pivot grid popup open completely
-                        setTimeout( function () {
-                            if ( dataSource._data.rows.length == 0 ) {
-                                pivotGridInstance.getFieldChooserPopup().show();
-                            }
-                        }, 250 );
-                }
+                        // setTimeout( function () {
+                        //     if ( dataSource._data.rows.length == 0 ) {
+                        //         //load grid to proper size
+
+                        //     }
+                        // }, 250 );
+                    }
                 }, 0);
             }
         }
@@ -49,9 +53,11 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
 
 export function updatePivotGridConfig ( listGridData ) {
     pivotGridConfig = new PivotGridController().getPivotGridDefaultConfig();
-    pivotGridConfig.gridConfig.dataSource = {
+    var pivotGridDataSource = new DevExpress.data.PivotGridDataSource({
         "store": listGridData
-    };
+    });
+    pivotGridConfig.gridConfig.dataSource = pivotGridDataSource;
+    pivotGridConfig.fieldChooserOptions.dataSource = pivotGridDataSource;
     return pivotGridConfig;
 }
 

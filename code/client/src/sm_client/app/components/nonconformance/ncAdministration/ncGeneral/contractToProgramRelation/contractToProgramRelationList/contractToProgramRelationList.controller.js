@@ -1,4 +1,4 @@
-// LINT_TAG 66CDC1ADAF548EFD59A89A87C0CD47CA09B6E49A06446C10B4FC0EEFF07E819A
+// LINT_TAG 8EFB51667A98606B5569CC3D5BA2A041C487C66710D2CA34D5804A7B8761465D
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -85,11 +85,13 @@ class contractToProgramRelationListController extends contractToProgramRelationC
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.getContractData(self.domain.selectedContract, true);
-            } else {
-                self.domain.selectedContractIndex = self.domain.contractList.indexOf(e.data);
-                self.domain.selectedContract = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.getContractData(self.domain.selectedContract, true);
+                } else {
+                    self.domain.selectedContractIndex = self.domain.contractList.indexOf(e.data);
+                    self.domain.selectedContract = e.data;
+                }
             }
         };
         return gridConfig;

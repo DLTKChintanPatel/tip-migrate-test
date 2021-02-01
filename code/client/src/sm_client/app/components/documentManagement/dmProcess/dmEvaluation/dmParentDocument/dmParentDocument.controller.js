@@ -1,4 +1,4 @@
-// LINT_TAG BCA5F4D24F2211DB346A3F815ADB60DB570F7124880A3B832AC9393684A25D39
+// LINT_TAG 344FB50934805C75ADAED543697F892652EF6D6CF792318D901EC1B8588D12A0
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -588,10 +588,12 @@ class DmParentDocumentController extends dmEvaluationController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            var dataGrid = getGridInstance(self.keywordDmGridContainer);
-            this.selectedRelationIndex = this.dmDocumentToKeywordList.indexOf(e.data);
-            this.keyWordRow = angular.copy(e.data);
-            e.component.selectRowsByIndexes(this.selectedRelationIndex);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                var dataGrid = getGridInstance(self.keywordDmGridContainer);
+                this.selectedRelationIndex = this.dmDocumentToKeywordList.indexOf(e.data);
+                this.keyWordRow = angular.copy(e.data);
+                e.component.selectRowsByIndexes(this.selectedRelationIndex);
+            }
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -1390,8 +1392,10 @@ class DmParentDocumentController extends dmEvaluationController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            let dmsn = e.data.dmsn;
-            this.parentDmNumber = dmsn;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let dmsn = e.data.dmsn;
+                this.parentDmNumber = dmsn;
+            }
         };
 
         return gridConfig;
@@ -1905,18 +1909,18 @@ class DmParentDocumentController extends dmEvaluationController {
         //self.dmType.partNumber = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
         if (self.lookUpUIElementById[19]) {
             self.dmtypedomain.dmType.contractValidate = self.lookUpUIElementById[19].validationType;
-            self.dmtypedomain.dmType.lockContractFld = self.lookUpUIElementById[19].isLocked ? "T" : "F";;
+            self.dmtypedomain.dmType.lockContractFld = self.lookUpUIElementById[19].isLocked ? "T" : "F";
         }
         if (self.lookUpUIElementById[18]) {
             self.dmtypedomain.dmType.projectValidate = self.lookUpUIElementById[18].validationType;
-            self.dmtypedomain.dmType.lockProjectFld = self.lookUpUIElementById[18].isLocked ? "T" : "F";;
+            self.dmtypedomain.dmType.lockProjectFld = self.lookUpUIElementById[18].isLocked ? "T" : "F";
         }
         if (self.lookUpUIElementById[25]) {
             self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById[25].validationType;
         }
         if (self.lookUpUIElementById[20]) {
             self.dmtypedomain.dmType.priorityValidate = self.lookUpUIElementById[20].validationType;
-            self.dmtypedomain.dmType.lockPriorityFld = self.lookUpUIElementById[20].isLocked ? "T" : "F";;
+            self.dmtypedomain.dmType.lockPriorityFld = self.lookUpUIElementById[20].isLocked ? "T" : "F";
         }
         if (self.lookUpUIElementById[8]) {
             self.dmtypedomain.dmType.factoryValidate = self.lookUpUIElementById[8].validationType;

@@ -1,7 +1,7 @@
-// LINT_TAG F95040DA9E91716B9B8D0BDE2CAE2ADA55454CD14395C011A26AAA49B4000E04
+// LINT_TAG 4F42BD2252114F9D70722599CC30E39EF9B38B97B4ECAF214C52CA2148143137
 'use strict';
 import $log from 'hlog';
-import StandardTextController from '../standardText.controller'
+import StandardTextController from '../standardText.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class StandardTextListController extends StandardTextController {
     constructor(standardTextListService, dataService, $state, standardTextDomain, $stateParams, $q, $scope, $location, $timeout, standardTextService, messageDialogBoxService) {
-        super("standardTextList", standardTextService, dataService, $state, standardTextDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("standardTextList", standardTextService, dataService, $state, standardTextDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.standardTextListService = standardTextListService;
@@ -44,14 +44,14 @@ class StandardTextListController extends StandardTextController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -70,7 +70,7 @@ class StandardTextListController extends StandardTextController {
                     e.component.selectRowsByIndexes(0);
                     self.standardTextRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.standardTextRowData) {
-                        this.domain.currentSelectedRecord = self.standardTextRowData
+                        this.domain.currentSelectedRecord = self.standardTextRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -104,13 +104,15 @@ class StandardTextListController extends StandardTextController {
             getToolBarConfig(e, self, self.standardTextGridContainer, self.standardTextGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.standardtext.standardtextformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.standardtext.standardtextformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

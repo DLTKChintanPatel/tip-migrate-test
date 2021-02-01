@@ -1,7 +1,7 @@
-// LINT_TAG C6CE016E89D4AC982BF88EB5E58D404DDF6F0B0A7FCE02A08D03B0E9EA2B339B
+// LINT_TAG 28B2845B1EC7CB0FA982FA9825A588EF1BF73DBE26F6D322AF2F6845408BD1B6
 'use strict';
 import $log from 'hlog';
-import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
+import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller';
 import GridController from './../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class RiPriorityByPartNumberListController extends RiPriorityByPartNumberController {
     constructor(riPriorityByPartNumberListService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPartNumberService, messageDialogBoxService) {
-        super("riPriorityByPartNumberList", riPriorityByPartNumberService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riPriorityByPartNumberList", riPriorityByPartNumberService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riPriorityByPartNumberListService = riPriorityByPartNumberListService;
@@ -45,14 +45,14 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -71,7 +71,7 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
                     e.component.selectRowsByIndexes(0);
                     self.riPriorityByPartNumberRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.riPriorityByPartNumberRowData) {
-                        this.domain.currentSelectedRecord = self.riPriorityByPartNumberRowData
+                        this.domain.currentSelectedRecord = self.riPriorityByPartNumberRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -105,13 +105,15 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
             getToolBarConfig(e, self, self.riPriorityByPartNumberGridContainer, self.riPriorityByPartNumberGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.riprioritybypartnumber.riprioritybypartnumberformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.riprioritybypartnumber.riprioritybypartnumberformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

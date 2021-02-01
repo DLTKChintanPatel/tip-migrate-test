@@ -1,4 +1,4 @@
-// LINT_TAG B50D92841538A772AB34D00C35378858DFA9B2D4D5B7973B06EF12D154052D93
+// LINT_TAG 4EEAF3DD61BA1D3C8CB3AAEE615B220F83D77965825BA9EB01AFD4FFADB27016
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1087,7 +1087,7 @@ class NonconformanceController extends ComponentController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 self.ncTypeSelectOkClick(containerName);
             }
         };
@@ -1335,7 +1335,7 @@ class NonconformanceController extends ComponentController {
         this.canSplitByLot = false;
         this.canSplitByLetter = false;
         let nc = this.domain.getNcData();
-        if (nc && nc.nclines && nc.nclines.length > 1 && (!nc.serialMaster || nc.serialMaster.length == 0) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
+        if (nc && nc.nclines && nc.nclines.length > 1 && (!nc.serialMaster || nc.serialMaster.length <= 1) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
             this.canSplitByLetter = true;
         }
         if (nc && nc.serialMaster && nc.serialMaster.length > 1) {
@@ -2106,7 +2106,7 @@ class NonconformanceController extends ComponentController {
                 let params = { 'chsn': this.domain.getNcData().ncRecord.modLinkSn };
                 let stateToGo = 'app.complainthandling.chidentification';
                 this.$state.go(stateToGo, params);
-            } else if (this.domain.parentncsn != null){
+            } else if (this.domain.parentncsn != null) {
                 this.navigateToParentNc(this.domain.parentncsn);
             }
         }
@@ -2780,7 +2780,7 @@ class NonconformanceController extends ComponentController {
                 elementToView.canFlowOver = false;
                 elementToView.isRequired = false;
                 elementToView.maxlength = 50;
-        }
+            }
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = false;
@@ -3746,7 +3746,6 @@ class NonconformanceController extends ComponentController {
             //ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             ncRecordParams.serialMaster = this.serialMasterList;
 
-
             this.dataService.saveNcIdentification(ncRecordParams)
                 .then(data => {
                     data = data.data;
@@ -3758,7 +3757,7 @@ class NonconformanceController extends ComponentController {
                         this.domain.isNcUpdating = false;
                         if (this.ncWorkflowUpdated) {
                             this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
-                    }
+                        }
                     }
                 });
         });
@@ -3869,7 +3868,7 @@ class NonconformanceController extends ComponentController {
         this.workFlowStepFind = "rework";
         this.domain.findFormLoaded.stepOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+            openStepOrderFindForm(this, this.ncRecord.workOrder);
         }, 0);
     }
 
@@ -4328,8 +4327,10 @@ class NonconformanceController extends ComponentController {
             self.currentSelectedNcLetter = self.ncLetterListGridData[self.ncLetterListGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = (e) => {
-            self.currentSelectedNcLetter = e.data;
-            self.getAllMemoTextForNcLetter();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.currentSelectedNcLetter = e.data;
+                self.getAllMemoTextForNcLetter();
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.ncLetterListGridContainer, self.ncLetterListGenericName);
         gridConfig.onToolbarPreparing = (e) => {

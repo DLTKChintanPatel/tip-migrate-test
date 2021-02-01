@@ -1,4 +1,4 @@
-// LINT_TAG 2F0EB041594DD7A8992831F115B9F71C08654C49D0F5F88F0E94BCB58A11FB7D
+// LINT_TAG 1BDEEC2C1F2A59C832512EDFB9A04EDAF9D0A5F2C3F3F36644B7EB837DC9E674
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -2028,7 +2028,9 @@ class DataSegmentDetailController extends DataSegmentController {
         };
 
         gridConfig.onRowClick = (e) => {
-            e.component.selectRowsByIndexes(e.rowIndex);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRowsByIndexes(e.rowIndex);
+            }
         };
 
         gridConfig['height'] = 250;

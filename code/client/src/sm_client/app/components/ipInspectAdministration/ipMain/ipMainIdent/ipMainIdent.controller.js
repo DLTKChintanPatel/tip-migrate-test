@@ -1,4 +1,4 @@
-// LINT_TAG 872228246C7BC4739DD8428B2BB77509A0CFC1DD1C113EDF8D0344D17DA151D3
+// LINT_TAG EEE09F6D340B62A175FCD93D00D7E597CFB7A0C7BB0A744ED60A3460286EED44
 'use strict';
 
 import $log from 'hlog';
@@ -546,8 +546,10 @@ class IpMainIdentController extends IpMainController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.canDeleteProcessCode(e.data);
-            this.selectedProcessCodeIndex = e.rowIndex;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.canDeleteProcessCode(e.data);
+                this.selectedProcessCodeIndex = e.rowIndex;
+            }
         };
         return gridConfig;
     }

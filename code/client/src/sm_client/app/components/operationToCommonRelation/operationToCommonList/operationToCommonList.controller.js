@@ -1,4 +1,4 @@
-// LINT_TAG 2BFE7B64B6A83B19C17D543789850F953DFD9BEE3463E24FC77284ED26BB7B2A
+// LINT_TAG D394B0D890861EF532FF3B0C8C4B69075E8949FECA2A1044363190356CCEB7BD
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -76,7 +76,6 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
             superOnContentReady( e );
             let dataGrid = getGridInstance( self.operationToCommonListGridContainer );
 
-            
             if ( this.firstLoad ) {
                 this.firstLoad = false;
                 if ( this.domain.operationToCommonGridData.length > 0 ) {
@@ -124,11 +123,13 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.$state.go( "app.operationtocommonrelation.operationtocommoncriteria" );
-            } else {
-                this.domain.currentSelectedOperationRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.currentOperationToCommonGridResults.indexOf( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go( "app.operationtocommonrelation.operationtocommoncriteria" );
+                } else {
+                    this.domain.currentSelectedOperationRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.currentOperationToCommonGridResults.indexOf( e.data );
+                }
             }
         };
         return gridConfig;
@@ -141,7 +142,7 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-     scrollToSelectedListRow(dataGrid, rowIndex) {
+    scrollToSelectedListRow(dataGrid, rowIndex) {
         if (rowIndex >= 0) {
             let pgSize = dataGrid.pageSize();
             let pageIndex = Math.floor(rowIndex / pgSize);

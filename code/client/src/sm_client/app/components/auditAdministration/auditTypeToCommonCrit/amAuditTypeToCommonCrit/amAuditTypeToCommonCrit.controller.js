@@ -1,4 +1,4 @@
-// LINT_TAG 28185427DF6C113333325E1F92B42B28F9CA8BA9F124ECCE7AB2654E58EC01C2
+// LINT_TAG 61085E0EF4A0B8FFA8CD50D1607154098C245C4D9B8990081E31468DC10D4AEA
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -141,10 +141,12 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (!this.relationDataEdited) {
-                this.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!this.relationDataEdited) {
+                    this.currentSelectedRecord = e.data;
+                }
+                this.changeSelectedRow();
             }
-            this.changeSelectedRow();
         };
 
         gridConfig['onRowPrepared'] = (e) => {

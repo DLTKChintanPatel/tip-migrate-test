@@ -1,4 +1,4 @@
-// LINT_TAG D2A15956A6EEFE105EC67DE62F19C5DFA229033A3CD190293192098FFD2A32DD
+// LINT_TAG 8F61DF994468116F6938ACBB6CF3A1778C7AFDE028191569B6B08501945A084D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -352,7 +352,9 @@ class CaApprovalsController extends CorrectiveActionController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.selectedRowData = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedRowData = e.data;
+            }
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -782,7 +784,9 @@ class CaApprovalsController extends CorrectiveActionController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

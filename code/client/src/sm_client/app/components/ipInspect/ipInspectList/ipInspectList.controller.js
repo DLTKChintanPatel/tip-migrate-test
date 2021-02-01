@@ -1,4 +1,4 @@
-// LINT_TAG 68450E99E5D0836CC442745C68C7E17DDE79A33B42FF2F5C86BEC62D40D27DA8
+// LINT_TAG 3EF26BB94C5310399CD77AEF52B8F9B479BB2915149619F5432829B5C74F3B2E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -319,7 +319,7 @@ class IpInspectListController extends IpInspectController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if ( e.key ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 self.domain.ipSelectRow = e.data;
                 self.domain.currentIpRecordIndex = self.domain.currentIpGridResults.findIndex( item => {
                     return item.ipsn == self.domain.ipSelectRow.ipsn;

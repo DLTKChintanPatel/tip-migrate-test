@@ -1,7 +1,7 @@
-// LINT_TAG 454D9564E30D66845939BE11B618AAF1202C1B1E0A3596DFA8A61791A16D1C85
+// LINT_TAG 893BE755284A586FD3A01A756EA57662ED7F5360469B6D1B9E26F548652B5742
 'use strict';
 import $log from 'hlog';
-import ChLetterTypeController from '../chLetterType.controller'
+import ChLetterTypeController from '../chLetterType.controller';
 import GridController from '../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class ChLetterTypeListController extends ChLetterTypeController {
     constructor(chLetterTypeListService, dataService, $state, chLetterTypeDomain, $stateParams, $q, $scope, $location, $timeout, chLetterTypeService, messageDialogBoxService) {
-        super("chLetterTypeList", chLetterTypeService, dataService, $state, chLetterTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("chLetterTypeList", chLetterTypeService, dataService, $state, chLetterTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -46,13 +46,13 @@ class ChLetterTypeListController extends ChLetterTypeController {
         }
     }
 
-    loadData(){
+    loadData() {
         let params = {
-            businessUnit: this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.chLetterTypeListService.getChLetterTypeList(params).then(data => {
-            if(data.message){
-                this.messageDialogBoxService.show(this.getVariMessage(data.message),this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let modifiedData = data.chLetterTypeList.map(row => {
                     return this.convertStringToBoolean(row);
@@ -72,8 +72,8 @@ class ChLetterTypeListController extends ChLetterTypeController {
         this.domain.loadIntroductionMemo = true;
         this.domain.loadClosingMemo = true;
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.chLetterTypeListData.slice(),
-            paginate: false
+            "store":    this.chLetterTypeListData.slice(),
+            "paginate": false
         });
         this.chLetterTypeGridConfig = this.getListGridConfig(this);
     }
@@ -87,14 +87,14 @@ class ChLetterTypeListController extends ChLetterTypeController {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.chLetterTypeListService.getListGridColumns(this.vari[0]);
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -113,7 +113,7 @@ class ChLetterTypeListController extends ChLetterTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.chLetterTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.chLetterTypeRowData) {
-                        this.domain.currentSelectedRecord = self.chLetterTypeRowData
+                        this.domain.currentSelectedRecord = self.chLetterTypeRowData;
                         this.domain.modifiedRecord = angular.copy(this.domain.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {
@@ -146,15 +146,17 @@ class ChLetterTypeListController extends ChLetterTypeController {
             getToolBarConfig(e, self, self.chLetterTypeGridContainer, self.chLetterTypeGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.chlettertype.chlettertypegeneral');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.chlettertype.chlettertypegeneral');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.modifiedRecord = angular.copy(this.domain.currentSelectedRecord);
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.domain.loadIntroductionMemo = true;
+                this.domain.loadClosingMemo = true;
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data
-            this.domain.modifiedRecord = angular.copy(this.domain.currentSelectedRecord);
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.domain.loadIntroductionMemo = true;
-            this.domain.loadClosingMemo = true;
-            this.changeSelectedRow();
         };
 
         return gridConfig;

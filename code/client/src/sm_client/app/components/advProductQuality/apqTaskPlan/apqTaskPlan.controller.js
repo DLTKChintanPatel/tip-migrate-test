@@ -1,4 +1,4 @@
-// LINT_TAG 5AB4D4A3220D468470E660C7E5D2D89616DCA9A8052B68CC24C04209BD0ED3F9
+// LINT_TAG ED52B2EE536A1CB7CDDDF07560745DD265C905C123C27B54DB1AE217D909FBC6
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -537,8 +537,10 @@ class ApqTaskPlanController extends AdvProductQualityController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            let apqTaskCodeRowData = e.data;
-            this.apqTaskCodeAttachSettings.attachmentGrp = apqTaskCodeRowData.attachGrpTaskPlan;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let apqTaskCodeRowData = e.data;
+                this.apqTaskCodeAttachSettings.attachmentGrp = apqTaskCodeRowData.attachGrpTaskPlan;
+            }
         };
         gridConfig.onSelectionChanged = (e) => {
             this.loadApqTaskCodeMemoText(e);
@@ -697,9 +699,11 @@ class ApqTaskPlanController extends AdvProductQualityController {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.apqTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
         gridConfig.onRowClick = (e) => {
-            this.apqTaskTemplateText = '';
-            let rows = gridGetSelectedRowsDataAll(this.taskPlanTemplateUpperGridContainer);
-            this.taskPlanTemplateLower = rows[0].gtaskPlanTemplateLower;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.apqTaskTemplateText = '';
+                let rows = gridGetSelectedRowsDataAll(this.taskPlanTemplateUpperGridContainer);
+                this.taskPlanTemplateLower = rows[0].gtaskPlanTemplateLower;
+            }
         };
         gridConfig.paging = {
             "pageSize": 5
@@ -727,8 +731,10 @@ class ApqTaskPlanController extends AdvProductQualityController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            let apqTaskCodeRowData = e.data;
-            this.apqTaskTemplateAttachSettings.attachmentGrp = apqTaskCodeRowData.attachGrpTaskPlan;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let apqTaskCodeRowData = e.data;
+                this.apqTaskTemplateAttachSettings.attachmentGrp = apqTaskCodeRowData.attachGrpTaskPlan;
+            }
         };
         gridConfig.onSelectionChanged = (e) => {
             this.loadApqTaskTemplateMemoText(e);

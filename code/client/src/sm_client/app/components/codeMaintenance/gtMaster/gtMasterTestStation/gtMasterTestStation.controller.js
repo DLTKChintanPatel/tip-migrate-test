@@ -1,4 +1,4 @@
-// LINT_TAG DC43D181D08EE9C4195EB77AA17E4BF19DD57C8F0B8D62E5911FF52AEC6373F8
+// LINT_TAG 88EB587A1A1F6E26B6B7E68BB7BEE74D2E581B1C49272D65B7CB3E27BB58361
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -396,16 +396,18 @@ class GTMasterTestStationController extends GTMasterController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (self.relationDataEdited == false) {
-                self.currentTestStationSelectedRecord = e.data;
-                this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.indexOf(e.data);
-            }
-            let dataGrid = getGridInstance(self.gridTestStationListContainer);
-            dataGrid.selectRows(self.currentTestStationSelectedRecord, false);
-            if ((self.currentTestStationSelectedRecord.businessUnit != self.userData.businessUnit)) {
-                self.disableDeleteButton = true;
-            } else {
-                self.disableDeleteButton = false;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (self.relationDataEdited == false) {
+                    self.currentTestStationSelectedRecord = e.data;
+                    this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.indexOf(e.data);
+                }
+                let dataGrid = getGridInstance(self.gridTestStationListContainer);
+                dataGrid.selectRows(self.currentTestStationSelectedRecord, false);
+                if ((self.currentTestStationSelectedRecord.businessUnit != self.userData.businessUnit)) {
+                    self.disableDeleteButton = true;
+                } else {
+                    self.disableDeleteButton = false;
+                }
             }
         };
 

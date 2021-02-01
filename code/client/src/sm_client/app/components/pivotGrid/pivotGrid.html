@@ -1,16 +1,33 @@
 
-<div class="modal" id="pivotGrid" tabindex="-1" role="dialog" data-backdrop="static"  style="max-height: 1000px;">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
+<div class="modal" id="pivotGrid" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-xl" role="document">
+        <div class="modal-content" style="height: 100%; margin-left: 5%; width: 90%;">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <button type="button" class="btn btn-default" ng-click="vm.showFieldChooser()">{{vm.lang.FIELD_CHOOSER}}</button>
+                <div class="pull-right">
+                    
+                    <div style="width: 150px; display: inline-block;">
+                        <select ng-model="vm.currentType" class="form-control" ng-options="x for x in vm.types"></select>
+                    </div>
+                    <div style="display: inline-block;">
+                        <button class="btn" data-dismiss="modal"><i class="glyphicon glyphicon-remove"></i></button>
+                    </div>
+                </div>
             </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div id="pivotgridchartcontainer" dx-chart="vm.pivotchartconfig"></div>
-                    </br>
-                    <div id="pivotgridcontainer" dx-pivot-grid="vm.pivotgridconfig"></div>
+            <div class="modal-body" style="height: 100%;">
+                <div class="row" style="height: 100%; width: 100%;">
+                    <div class="col-md-4" style="height: 100%;">
+                        <div dx-pivot-grid-field-chooser="vm.pivotgridconfig"></div>
+                    </div>
+                    <div class="col-md-8" style="height: inherit;">
+                        <div class="row" style="width: 100%; height: inherit;">
+                            <div style="height: 50%;">
+                                <div id="pivotgridchartcontainer" dx-chart="vm.pivotchartconfig" style="width: 100%;"></div>
+                            </div>
+                            <div id="pivotGridDiv" style="height: 49%;">
+                                <div id="pivotgridcontainer" dx-pivot-grid="vm.pivotgridconfig" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

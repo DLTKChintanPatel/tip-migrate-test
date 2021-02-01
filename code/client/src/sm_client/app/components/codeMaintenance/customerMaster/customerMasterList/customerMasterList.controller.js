@@ -1,4 +1,4 @@
-// LINT_TAG 26E278C331B2C96CC91C676D3C2ABB60E6FCFDE9CFC11F3FEE113D0392B6C7BC
+// LINT_TAG 58BA9AA917C77F0A17659AF920D4DDDBD57A9933722570BC3CBA47C224CB4454
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -100,13 +100,15 @@ class CustomerMasterListController extends CustomerMasterController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                if (e.data) {
-                    self.loadCustomerSiteData(true);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    if (e.data) {
+                        self.loadCustomerSiteData(true);
+                    }
+                } else {
+                    self.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.customerListGridData.indexOf(e.data);
                 }
-            } else {
-                self.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.customerListGridData.indexOf(e.data);
             }
         };
 

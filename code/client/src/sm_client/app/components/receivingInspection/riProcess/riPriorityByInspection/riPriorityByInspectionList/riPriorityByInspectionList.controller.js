@@ -1,4 +1,4 @@
-// LINT_TAG EE096EE992E85A586AA3A4020F065210EF1A3C2F708E2F4D0C44066E63A030B6
+// LINT_TAG 2AA95184B85F3BB6D11B04FD459074271AF2668F38D13D34ADFBF3D55C8269E5
 'use strict';
 import $log from 'hlog';
 import RiPriorityByInspectionController from './../riPriorityByInspection.controller';
@@ -106,13 +106,15 @@ class RiPriorityByInspectionListController extends RiPriorityByInspectionControl
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.riprioritybyinspection.riprioritybyinspectiondetail");
-            } else {
-                this.domain.originalSelectedRecord = e.data;
-                this.domain.currentSelectedRecord = angular.copy(e.data);
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.updateReadOnly();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.riprioritybyinspection.riprioritybyinspectiondetail");
+                } else {
+                    this.domain.originalSelectedRecord = e.data;
+                    this.domain.currentSelectedRecord = angular.copy(e.data);
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.updateReadOnly();
+                }
             }
         };
         gridConfig.onSelectionChanged = (e) => {

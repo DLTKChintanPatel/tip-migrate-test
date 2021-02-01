@@ -1,4 +1,4 @@
-// LINT_TAG BE3D6AD85B1FB7E08E2100613B421A1448A121CE611C4AE8661F483AEDB81ED1
+// LINT_TAG 57613756BA4D7B08B500339E3C6971CB631A020B0586941D512CFCD15DE2BD1F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -131,11 +131,13 @@ class ComplaintFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.complaintRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.complaintGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.complaintRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.complaintGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

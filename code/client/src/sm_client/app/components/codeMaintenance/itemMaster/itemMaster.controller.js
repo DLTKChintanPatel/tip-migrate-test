@@ -1,4 +1,4 @@
-// LINT_TAG 8ACAB92D50B1C0DC9A5117148D2816AD1779CDA6FFF9FAE570CD2348D2AFD41E
+// LINT_TAG E11D8DFDACA68FD8B30FE44F5725885BC92334F8D29B8574F23BDAE8C47FF543
 
 'use strict';
 import $log from 'hlog';
@@ -469,8 +469,10 @@ class ItemMasterController extends ComponentController {
         };
 
         gridConfig.onRowClick = (e) => {
-            self.domain.currentSelectedUpdateTcBomRecord = e.data;
-            self.domain.currentSelectedUpdateTcBomRecordIndex = self.domain.updateTcBomListGridDataResult.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.domain.currentSelectedUpdateTcBomRecord = e.data;
+                self.domain.currentSelectedUpdateTcBomRecordIndex = self.domain.updateTcBomListGridDataResult.indexOf(e.data);
+            }
         };
 
         return gridConfig;

@@ -1,7 +1,7 @@
-// LINT_TAG 2C2429EF54B9B3B220615A494E8545D4244C875A7430C5EB3334A00517E457F9
+// LINT_TAG 8A6DCA14C9E1F3836C842979A18ED60956E4F54A17751199B0228F29EB9BBDD6
 'use strict';
 import $log from 'hlog';
-import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller'
+import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller';
 import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeController {
     constructor(sampleMethodToSampleSizeListService, dataService, $state, sampleMethodToSampleSizeDomain, $stateParams, $q, $scope, $location, $timeout, sampleMethodToSampleSizeService, messageDialogBoxService) {
-        super("sampleMethodToSampleSizeList", sampleMethodToSampleSizeService, dataService, $state, sampleMethodToSampleSizeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("sampleMethodToSampleSizeList", sampleMethodToSampleSizeService, dataService, $state, sampleMethodToSampleSizeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.timeout = $timeout;
@@ -45,8 +45,8 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
             sampleMethodListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: sampleMethodListData.slice(),
-            paginate: false
+            "store":    sampleMethodListData.slice(),
+            "paginate": false
         });
         this.timeout(() => {
             getGridInstance(this.sampleMethodGridContainer).refresh();
@@ -65,14 +65,14 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -91,7 +91,7 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
                     e.component.selectRowsByIndexes(0);
                     let sampleMethodRowData = e.component.getSelectedRowsData(0)[0];
                     if (sampleMethodRowData) {
-                        this.domain.currentSelectedRecord = sampleMethodRowData
+                        this.domain.currentSelectedRecord = sampleMethodRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -123,12 +123,14 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
             getToolBarConfig(e, self, self.sampleMethodGridContainer, self.sampleMethodGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizeformview');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizeformview');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

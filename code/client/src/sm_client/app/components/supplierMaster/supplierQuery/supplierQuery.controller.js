@@ -1,4 +1,4 @@
-// LINT_TAG 42866687756D305F996AD894E062781E2E2C410DC5788020AF8561683F6902BA
+// LINT_TAG B31D4A24E21EF1A8231AFA41263E9B71C6C5B75D15AC41D72793FFDB0B8D8CC7
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -194,28 +194,30 @@ class SupplierQueryController extends SupplierMasterController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.smRowData = e.data;
-            if (self.smRowData) {
-                if (gridDoubleClick(e)) {
-                    self.getSrSetupRecord(self.smRowData)
-                        .then(data => {
-                            self.domain.setSrSetup(data);
-                            self.navigateToGeneralTab(self.smRowData);
-                        });
-                } else {
-                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                    self.domain.setSmRecord(self.smRowData);
-                    this.smRecord = self.smRowData;
-                    self.domain.setCurrentSupplier(self.smRowData);
-                    self.domain.setSupplierSelected(true);
-                    self.domain.setCurrentSiteCode(self.smRowData.siteCode ? self.smRowData.siteCode : (self.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? self.userData.businessUnitObj.defaultSiteCode : ""));
-                    $log.info("domain.supplierSelected: " + self.domain.supplierSelected);
-                    self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
-                    self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
-                    self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
-                    self.timeout(() => {
-                        self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
-                    }, 360);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.smRowData = e.data;
+                if (self.smRowData) {
+                    if (gridDoubleClick(e)) {
+                        self.getSrSetupRecord(self.smRowData)
+                            .then(data => {
+                                self.domain.setSrSetup(data);
+                                self.navigateToGeneralTab(self.smRowData);
+                            });
+                    } else {
+                        self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                        self.domain.setSmRecord(self.smRowData);
+                        this.smRecord = self.smRowData;
+                        self.domain.setCurrentSupplier(self.smRowData);
+                        self.domain.setSupplierSelected(true);
+                        self.domain.setCurrentSiteCode(self.smRowData.siteCode ? self.smRowData.siteCode : (self.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? self.userData.businessUnitObj.defaultSiteCode : ""));
+                        $log.info("domain.supplierSelected: " + self.domain.supplierSelected);
+                        self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
+                        self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
+                        self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
+                        self.timeout(() => {
+                            self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
+                        }, 360);
+                    }
                 }
             }
         };

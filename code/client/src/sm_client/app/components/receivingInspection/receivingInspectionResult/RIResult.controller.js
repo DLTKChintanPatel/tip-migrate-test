@@ -1,4 +1,4 @@
-// LINT_TAG 72BD812012C01399063021B9FEA38CB7793C22059AF40B9BB1704C92C69AADE2
+// LINT_TAG 42EB148E07EDAD2244C9327EEA237BCE8500A5E99704628374442C3AB61B5947
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1238,7 +1238,9 @@ class RIResultController extends ReceivingInspectionController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, true);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, true);
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.failedCriteriaListGridContainer, self.failedCriteriaGenericName);
         gridConfig.onToolbarPreparing = (e) => {

@@ -1,4 +1,4 @@
-// LINT_TAG 5709069AD0D25117C806759AD73CEF4106677F744B6A40E04D44D2B8A79522ED
+// LINT_TAG 1B16D4DCDEC5EBCB3835FF38C8F4AF0C69289527A989DA6B977AA10EA8BD82B
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -233,8 +233,10 @@ class securityGroupListController extends LoginIdController {
         };
 
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedSecurityGroupRecord = e.data;
-            this.currentRecordIndex = this.domain.securityGroupGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedSecurityGroupRecord = e.data;
+                this.currentRecordIndex = this.domain.securityGroupGridData.indexOf(e.data);
+            }
         };
 
         gridConfig.onEditingStart = (e) => {

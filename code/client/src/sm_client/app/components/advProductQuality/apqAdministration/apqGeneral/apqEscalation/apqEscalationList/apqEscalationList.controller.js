@@ -1,4 +1,4 @@
-// LINT_TAG C05BFF4B30DC3B426B40B1FD9F46C84630925B365F63AD9CB3470300FDBE5B6A
+// LINT_TAG ECEC31509AFA7F56851954812496F28DB9F828E60D7B946CC48205E2314038DE
 'use strict';
 import $log from 'hlog';
 import apqEscalationController from '../apqEscalation.controller';
@@ -124,11 +124,13 @@ class apqEscalationListController extends apqEscalationController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.apqescalation.apqescalationresult');
-            } else {
-                self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
-                self.domain.selectedEscalation = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.apqescalation.apqescalationresult');
+                } else {
+                    self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
+                    self.domain.selectedEscalation = e.data;
+                }
             }
         };
 

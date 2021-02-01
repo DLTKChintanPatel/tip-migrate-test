@@ -1,4 +1,4 @@
-// LINT_TAG 37621ACBC26CD973BDC7CD5D4612B791B3BC878746EE7EC10B982015C3324B6F
+// LINT_TAG B82EF679596303C240796AAC9F16493560E12072C0D83848746EFDBEC81AF869
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -129,7 +129,9 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectAll();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectAll();
+            }
         };
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);
@@ -213,7 +215,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig['onRowClick'] = (e) => {
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.ncTypeSelectOkClick();
             }
         };

@@ -1,4 +1,4 @@
-// LINT_TAG 583B02246DB188CDFE96A88B34AD51293B6D20B504418A473773BDB40E03648A
+// LINT_TAG 1FF3BBAB7C3712A9B34091950F0131B16D81675EBA6B11D595A0ECE12794DFC8
 'use strict';
 import $log from 'hlog';
 import ProcessCodeController from '../processCode.controller';
@@ -72,11 +72,13 @@ class ProcessCodeListController extends ProcessCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;

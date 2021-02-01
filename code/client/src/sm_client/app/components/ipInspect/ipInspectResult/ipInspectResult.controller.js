@@ -1,4 +1,4 @@
-// LINT_TAG EC3776F3437F9E3EDC579CA554C03C31933D8757AAC9FE0874606F68B3C8CAE9
+// LINT_TAG FBF1CBD3B98B9962CE90BB93C38A013D28520F4715D2046B6B7ADEBF2AF64422
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -259,15 +259,17 @@ class IpInspectResultController extends IpInspectController {
             self.multipleSelected = e.component.getSelectedRowsData().length;
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                let rowData = e.data;
-                if (rowData && rowData.childNcsn) {
-                    self.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.childNcsn, "stateToReturn": this.$state.current.name });
-                }
-            } else {
-                if ( e.key ) {
-                    self.ipResultTransRow = e.key;
-                    self.updateButtonStatus( self );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    let rowData = e.data;
+                    if (rowData && rowData.childNcsn) {
+                        self.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.childNcsn, "stateToReturn": this.$state.current.name });
+                    }
+                } else {
+                    if ( e.key ) {
+                        self.ipResultTransRow = e.key;
+                        self.updateButtonStatus( self );
+                    }
                 }
             }
         };
@@ -288,7 +290,7 @@ class IpInspectResultController extends IpInspectController {
         gridConfig.columns = this.ipInspectResultService.getIpResultLinkedNcGridColumns( lang );
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 let rowData = e.data;
                 if (rowData && rowData.ncsn) {
                     this.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn, "stateToReturn": this.$state.current.name });
@@ -346,9 +348,11 @@ class IpInspectResultController extends IpInspectController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.BOMPartRevRowSelectedData = e.data;
-            if ( this.multipleTCBom ) {
-                this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.BOMPartRevRowSelectedData = e.data;
+                if ( this.multipleTCBom ) {
+                    this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+                }
             }
         };
         return gridConfig;
@@ -2325,7 +2329,7 @@ class IpInspectResultController extends IpInspectController {
             $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.ncTypeSelectOkClick();
             }
         };

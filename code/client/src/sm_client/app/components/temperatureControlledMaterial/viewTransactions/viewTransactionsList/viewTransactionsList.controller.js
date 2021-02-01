@@ -1,4 +1,4 @@
-// LINT_TAG 57CDAF2ABA52DFAF80949DA96676CC4DF6FC513DC2D17C58F6D79602A0C51B
+// LINT_TAG B2523FC96DAFC023F6249EF899812FCCA8E9DD26188CB3C6DCBCCF55DE786BE0
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -242,8 +242,10 @@ class ViewTransactionsListController extends ViewTransactionsController {
         };
 
         gridConfig.onRowClick = ( e ) => {
-            self.domain.currentSelectedRecord = e.data;
-            self.domain.currentRecordIndex = self.domain.viewTransactionsListGridDataResult.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.domain.currentSelectedRecord = e.data;
+                self.domain.currentRecordIndex = self.domain.viewTransactionsListGridDataResult.indexOf(e.data);
+            }
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

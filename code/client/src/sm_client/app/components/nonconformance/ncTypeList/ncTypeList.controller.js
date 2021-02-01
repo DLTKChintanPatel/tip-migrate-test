@@ -1,4 +1,4 @@
-// LINT_TAG D6A5428B12EC5CA65755E70320BCA5086C56EB4ABAD572A1B6C147983FCED3F9
+// LINT_TAG 4CD6839B3572249DF7FAEC1E3D2319CEA55EA28530BA60471FAE8234C36141FD
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -44,7 +44,7 @@ class NcTypeListController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
@@ -55,7 +55,9 @@ class NcTypeListController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.navigateToIdentificationTab( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.navigateToIdentificationTab( e.data );
+            }
         };
         return gridConfig;
     }
