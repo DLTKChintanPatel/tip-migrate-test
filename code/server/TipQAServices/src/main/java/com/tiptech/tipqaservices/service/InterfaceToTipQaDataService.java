@@ -6695,7 +6695,7 @@ public class InterfaceToTipQaDataService {
                     populateReceiverPriority(riRecord, businessUnits);
                 }
 
-                SrReceiver srReceiver = null;
+                srReceiver = null;
                 Boolean isNewSrReceiberRecord = false;
                 if (!isCombined) {
                     srReceiver = srReceiverDAO.getSrReciverRecord(stgReceiver.getReceiverNum(),
