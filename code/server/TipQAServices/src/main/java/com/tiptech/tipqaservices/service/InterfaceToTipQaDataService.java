@@ -6540,6 +6540,7 @@ public class InterfaceToTipQaDataService {
                 applyOverwriteSettings(logId, agentInfo, stgReceiver, riRecord, newRecord, new HashMap<>(),
                         propertiesToSkip);
 
+
                 if (newRecord) {
                     riRecord.setFromHost("T");
                     riRecord.setInspStatus("W");
