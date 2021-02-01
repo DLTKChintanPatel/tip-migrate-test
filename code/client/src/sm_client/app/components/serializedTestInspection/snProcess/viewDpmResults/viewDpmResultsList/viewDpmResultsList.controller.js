@@ -1,4 +1,4 @@
-// LINT_TAG 276440F4C2E1517C887D53C692B0D958F36D635C87DF5A71DDE00721D6F567AE
+// LINT_TAG DC9BE56C1C96E4B822F864DAE7FFCCF2C7A8B944DFD4592BEB92F9D36D379E0F
 'use strict';
 import $log from 'hlog';
 import ViewDpmResultsController from '../viewDpmResults.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class ViewDpmResultsListController extends ViewDpmResultsController {
     constructor(viewDpmResultsListService, dataService, $state, viewdpmresultsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('viewDpmResultsList', dataService, viewdpmresultsdomain,viewDpmResultsListService, $state, $stateParams, $q, $scope, $timeout);
+        super('viewDpmResultsList', dataService, viewdpmresultsdomain, viewDpmResultsListService, $state, $stateParams, $q, $scope, $timeout);
 
         this.scope = $scope;
         this.location =  $location;
@@ -17,11 +17,11 @@ class ViewDpmResultsListController extends ViewDpmResultsController {
         this.viewDpmResultsListService = viewDpmResultsListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         this.viewDpmResultsListGridContainer = this.enums.VIEW_DPM_RESULTS_LIST_GRID_CONTAINER;
         this.viewDpmResultsListGenericName = this.enums.VIEW_DPM_RESULTS_LIST_GENERIC_NAME;
-        this.viewDpmResultsList = []
+        this.viewDpmResultsList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -53,22 +53,22 @@ class ViewDpmResultsListController extends ViewDpmResultsController {
             } );
         }
 
-        $scope.$on('RECORD_CHANGED', function(event,arg){
+        $scope.$on('RECORD_CHANGED', function(event, arg) {
             self.changeSelectedRow();
-         });
+        });
 
-        this.loadListData()
+        this.loadListData();
     }
 
-    loadListData(){
-        this.viewDpmResultsList = this.domain.viewDpmResultsGridData? this.domain.viewDpmResultsGridData: [];
+    loadListData() {
+        this.viewDpmResultsList = this.domain.viewDpmResultsGridData ? this.domain.viewDpmResultsGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.viewDpmResultsList );
-        let self_ = this
+        let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.viewDpmResultsList,
             "paginate": false
         } );
-        if(this.domain.newQueryExecuted){
+        if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
             this.domain.newQueryExecuted = false;
@@ -81,7 +81,7 @@ class ViewDpmResultsListController extends ViewDpmResultsController {
         gridConfig.columns = this.viewDpmResultsListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.selection = { mode: 'single' };
+        gridConfig.selection = { "mode": 'single' };
         gridConfig.export = {
             "enabled": true
         };
@@ -102,7 +102,7 @@ class ViewDpmResultsListController extends ViewDpmResultsController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.domain.viewDpmResultsGridData && this.domain.viewDpmResultsGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
@@ -138,7 +138,7 @@ class ViewDpmResultsListController extends ViewDpmResultsController {
                                 self_.domain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true
+                                self_.domain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
@@ -205,11 +205,10 @@ class ViewDpmResultsListController extends ViewDpmResultsController {
             }
         }
     }
-    
-    navigateToDetailPage(){
-        this.$state.go( 'app.viewdpmresults.viewdpmresultsformview' ); 
+
+    navigateToDetailPage() {
+        this.$state.go( 'app.viewdpmresults.viewdpmresultsformview' );
     }
-  
 }
 
 export default ViewDpmResultsListController;

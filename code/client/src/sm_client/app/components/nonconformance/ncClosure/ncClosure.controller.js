@@ -1,4 +1,4 @@
-// LINT_TAG B1C88AA76ED53C2DA8215B7647FBC6363F6717747143D1B12656FA9CD7878B2A
+// LINT_TAG 808AE4DC5279159ADEB351B4BBB2C7A1A14FA99EB7F01227D2191CA6452F3845
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -59,11 +59,9 @@ class ncClosureController extends NonconformanceController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -320,7 +318,7 @@ class ncClosureController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "letterAndLine",
-                "helpdoc_key": "LETTER"
+                "helpdoc_key":    "LETTER"
             },
             {
                 "id":             "letterHighest",
@@ -331,7 +329,7 @@ class ncClosureController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "scope",
                 "bindValue":      "highestLine",
-                "helpdoc_key": "HIGHEST_LETTER"
+                "helpdoc_key":    "HIGHEST_LETTER"
             },
             {
                 "id":                      "loginId",
@@ -344,7 +342,7 @@ class ncClosureController extends NonconformanceController {
                 "bindValue":               "loginid",
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownRevisedBy",
-                "helpdoc_key": "REVISION_BY"
+                "helpdoc_key":             "REVISION_BY"
             },
             {
                 "id":             "ndate",
@@ -355,7 +353,7 @@ class ncClosureController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ndate",
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":             "lineQty",
@@ -367,7 +365,7 @@ class ncClosureController extends NonconformanceController {
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "lineQty",
                 "drawRedBorder":  false,
-                "helpdoc_key": "QUANTITY"
+                "helpdoc_key":    "QUANTITY"
             },
             {
                 "id":                "physicalQty",
@@ -380,7 +378,7 @@ class ncClosureController extends NonconformanceController {
                 "bindValue":         "physicalQty",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "PHYSICAL_QUANTITY"
+                "helpdoc_key":       "PHYSICAL_QUANTITY"
             }
         ];
 
@@ -399,7 +397,7 @@ class ncClosureController extends NonconformanceController {
                 "ngChangeEventName":       "updateClsCommentsText",
                 "drawRedBorder":           false,
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "helpdoc_key": "CLOSURE_COMMENTS"
+                "helpdoc_key":             "CLOSURE_COMMENTS"
             },
         ];
     }

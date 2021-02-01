@@ -1,4 +1,4 @@
-// LINT_TAG D4F8EE0364ECB2A05F85603AB652C8222F5AA877FD6C1B00FF5D21848B4C7B71
+// LINT_TAG 69405C4D8D4F12091912638D6277B69E268954919E0D7A3C6EC80DE1940621DF
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -144,7 +144,7 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
         if (rowIndex >= 0) {
             let scrollable = dataGrid.getScrollable();
             let selectedRowElements = dataGrid.getCellElement(rowIndex, 0);
-            if(selectedRowElements) {
+            if (selectedRowElements) {
                 setTimeout(() => {
                     scrollable.scrollToElement(selectedRowElements.parent());
                 }, 0);

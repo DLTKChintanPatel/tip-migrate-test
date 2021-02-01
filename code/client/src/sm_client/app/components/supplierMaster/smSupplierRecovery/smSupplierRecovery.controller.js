@@ -1,4 +1,4 @@
-// LINT_TAG 2D7AE6EA71AE7B827E33B8B3CB36B5AA8025DDA5F7DADC3E93D048D4C252D14E
+// LINT_TAG 8C278E700FFDEBDC3C04294E664871570BD8EDB6DBA4F3581F6C2B255024FEB1
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -26,7 +26,7 @@ class SmListController extends SupplierMasterController {
         }
         this.isSmSuppRecoveryViewOnly = false;
         this.smSupplierRecoverygridCanEdit = true;
-        
+
         if (this.domain.getSMList().length > 0) {
             this.smSupplierRecoveryGridData = this.domain.getSMList();
         } else {
@@ -40,8 +40,8 @@ class SmListController extends SupplierMasterController {
         // $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
         //     self1.loadSMListGrid();
         // }
-        
-        this.activate(); 
+
+        this.activate();
     }
 
     activate() {
@@ -53,18 +53,18 @@ class SmListController extends SupplierMasterController {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smSupplierRecoveryService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] = {
-            mode: 'row'
-        }
+            "mode": 'row'
+        };
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
-            'editing.allowAdding': false,
-        }
+            'editing.allowAdding':   false,
+        };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.smSupplierRecoveryGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -77,15 +77,14 @@ class SmListController extends SupplierMasterController {
                             this.domain.setDomainData(data);
                             let rowData = data.smResults;
                             super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
-
                         }
                     });
                 }
             }
-        }
+        };
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -105,10 +104,10 @@ class SmListController extends SupplierMasterController {
         };
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);
-        }
+        };
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
-        }
+        };
         return gridConfig;
     }
 
@@ -116,12 +115,12 @@ class SmListController extends SupplierMasterController {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smSupplierRecoveryService.getSmTypeListGridColumns(this.vari[0]);
         gridConfig['editing'] = {
-            mode: 'row'
-        }
+            "mode": 'row'
+        };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.smTypeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -131,13 +130,13 @@ class SmListController extends SupplierMasterController {
                 //     this.getCA(this.caType);
                 // }
             }
-        }
+        };
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-        }
+        };
         return gridConfig;
     }
 
@@ -146,7 +145,7 @@ class SmListController extends SupplierMasterController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.$state.go('error', { "data": data.message });
                 } else {
                     this.smSupplierRecoveryGridData = data.smresponseDTO;
                     this.smPwadmin = data.smPwadmin;
@@ -168,7 +167,7 @@ class SmListController extends SupplierMasterController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.$state.go('error', { "data": data.message });
                 } else {
                     this.smTypeListGridData = data.smTypes;
                     // this.domain.setCAList(this.caListGridData);
@@ -176,11 +175,11 @@ class SmListController extends SupplierMasterController {
             });
         angular.element('#SmTypeSelect').modal('show');
         // this.domain.setDomainData([]);
-        // this.navigateToIdentificationTab();  
-    };
+        // this.navigateToIdentificationTab();
+    }
 
     navigateToIdentificationTab(rowData) {
-        var params = { auditDTO: rowData, fromState: this.fromState };
+        var params = { "auditDTO": rowData, "fromState": this.fromState };
         $log.info('navigateToCaIdentification', params);
         super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
         this.navigateToIdentification(params);
@@ -189,7 +188,7 @@ class SmListController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+        if (this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
             this.setScreenViewOnly();
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 43045618011619E839A7FE9BA4BF8CF16041B7A9FBA5969CB0DD87CE39DE8011
+// LINT_TAG C1D14A40566C70CA0B50CE1E3138EFDD7E2131111C008A523885B36C1AEBBF2F
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1920,7 +1920,7 @@ class DmParentDocumentController extends dmEvaluationController {
         }
         if (self.lookUpUIElementById[20]) {
             self.dmtypedomain.dmType.priorityValidate = self.lookUpUIElementById[20].validationType;
-            self.dmtypedomain.dmType.lockPriorityFld = self.lookUpUIElementById[20].isLocked ? "T" : "F";;
+            self.dmtypedomain.dmType.lockPriorityFld = self.lookUpUIElementById[20].isLocked ? "T" : "F";
         }
         if (self.lookUpUIElementById[8]) {
             self.dmtypedomain.dmType.factoryValidate = self.lookUpUIElementById[8].validationType;

@@ -1,4 +1,4 @@
-// LINT_TAG 6C7CD1DCD3E8C7FE1FDA323C36C3736A0D1DFB73EAAD36A9AD9D27A11922FE7F
+// LINT_TAG 73B6D737988C0C93199E3F3DF3A53730CB61EB582D421FAEA45F8AA56342D4E6
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -17,44 +17,44 @@ class RiCommodityCodeListController extends CommodityToCommonRelation {
         this.riCommodityCodeListGridConfig = this.getGridConfig();
 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.riCommodityListGridData,
-            paginate: false
-        });  
+            "store":    this.riCommodityListGridData,
+            "paginate": false
+        });
         this.gridcanedit = false;
         this.firstLoad = true;
-        var self = this
+        var self = this;
 
-        $scope.$on('COMMODITY_CHANGED',function(event,arg){
+        $scope.$on('COMMODITY_CHANGED', function(event, arg) {
             self.changeSelectedRow();
-         });
+        });
         this.riCommodityListGridData = this.ricommoditytocommonrelationdomain.getCommodityListForUI();
     }
 
-    getGridConfig(){
+    getGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.riCommodityCodeListService.getCommodityListGridColumns(this.vari[0]);
         gridConfig['paging'] = {
             "enabled":  false,
             "pageSize": 10
-        }
-        gridConfig['height'] = 500
+        };
+        gridConfig['height'] = 500;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
         gridConfig['scrolling'] = {
-            mode: 'virtual'
-        }
+            "mode": 'virtual'
+        };
         gridConfig['onInitialized'] = (e) =>{
-            if(!this.isEmpty(this.ricommoditytocommonrelationdomain.commodityGridState)){
-                if(!this.isEmpty(this.ricommoditytocommonrelationdomain.currentCommodityCodeData)){
-                    this.ricommoditytocommonrelationdomain.commodityGridState.selectedRowKeys = this.ricommoditytocommonrelationdomain.currentCommodityCodeData
+            if (!this.isEmpty(this.ricommoditytocommonrelationdomain.commodityGridState)) {
+                if (!this.isEmpty(this.ricommoditytocommonrelationdomain.currentCommodityCodeData)) {
+                    this.ricommoditytocommonrelationdomain.commodityGridState.selectedRowKeys = this.ricommoditytocommonrelationdomain.currentCommodityCodeData;
                 }
                 e.component.state(this.ricommoditytocommonrelationdomain.commodityGridState);
             }
-        }
+        };
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            superOnContentReady(e);  
+        gridConfig['onContentReady'] = (e) => {
+            superOnContentReady(e);
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(this.riCommodityCodeListGridContainer);
 
@@ -62,38 +62,36 @@ class RiCommodityCodeListController extends CommodityToCommonRelation {
                 this.firstLoad = false;
                 let filter =  dataGrid.getCombinedFilter();
                 let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-                if(filter){
-                    this.ricommoditytocommonrelationdomain.currentCommodityCodeData = {}
+                if (filter) {
+                    this.ricommoditytocommonrelationdomain.currentCommodityCodeData = {};
                 }
-                if(!this.isEmpty(this.ricommoditytocommonrelationdomain.currentCommodityCodeData)){
+                if (!this.isEmpty(this.ricommoditytocommonrelationdomain.currentCommodityCodeData)) {
                     this.changeSelectedRow();
-                }else{
+                } else {
                     e.component.selectRowsByIndexes(0);
-                    this.ricommoditytocommonrelationdomain.currentCommodityCodeData = e.component.getSelectedRowsData()[0]
-                    this.updateHeaderInfo(e.component.getSelectedRowsData()[0])
+                    this.ricommoditytocommonrelationdomain.currentCommodityCodeData = e.component.getSelectedRowsData()[0];
+                    this.updateHeaderInfo(e.component.getSelectedRowsData()[0]);
                 }
-                this.mapSource.filter(filter ? filter: null);
-                this.mapSource.sort(sortOptions ? sortOptions:null);
+                this.mapSource.filter(filter ? filter : null);
+                this.mapSource.sort(sortOptions ? sortOptions : null);
                 this.ricommoditytocommonrelationdomain.commodityList = this.mapSource.store()._array;
                 // dataGrid.filter(filter);
-                let self_ = this
-                if (filter || sortOptions){
+                let self_ = this;
+                if (filter || sortOptions) {
                     this.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        
-                        self_.ricommoditytocommonrelationdomain.commodityList= items;
-                    });
-                }
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
 
+                            self_.ricommoditytocommonrelationdomain.commodityList = items;
+                        });
+                }
             }
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
+        };
+        gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             this.ricommoditytocommonrelationdomain.setCurrentCommodityCodeData(e.selectedRowsData[0]);
             this.updateHeaderInfo(e.selectedRowsData[0]);
-            
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
@@ -101,28 +99,25 @@ class RiCommodityCodeListController extends CommodityToCommonRelation {
             }
         };
         gridConfig['onDisposing'] = (e) => {
-            
             this.ricommoditytocommonrelationdomain.commodityGridState = e.component.state() ;
             $log.info('onDisposing', e);
-            
-        }
-        return gridConfig;   
+        };
+        return gridConfig;
     }
 
-    changeState(){
+    changeState() {
         this.$state.go('app.ricommoditytocommonrelation.ricommoditytocommoncrit');
     }
 
-    updateHeaderInfo(data){
-        if(data){
+    updateHeaderInfo(data) {
+        if (data) {
             this.ricommoditytocommonrelationdomain.currentCommodityRecordIndex = this.ricommoditytocommonrelationdomain.commodityListForUI.indexOf(data);
-            $("#commodityCode").val(data.commRefNum)
-            $("#commCodeDesc").val(data.commDesc)
+            $("#commodityCode").val(data.commRefNum);
+            $("#commCodeDesc").val(data.commDesc);
         }
-
     }
 
-    changeSelectedRow(){
+    changeSelectedRow() {
         let dataGrid = getGridInstance(this.riCommodityCodeListGridContainer);
         dataGrid.selectRows(this.ricommoditytocommonrelationdomain.currentCommodityCodeData, false);
         this.scrollToSelectedListRow(dataGrid, this.ricommoditytocommonrelationdomain.currentRecordIndex );
@@ -140,13 +135,12 @@ class RiCommodityCodeListController extends CommodityToCommonRelation {
     }
 
     isEmpty(obj) {
-        for(var key in obj) {
-            if(obj.hasOwnProperty(key))
+        for (var key in obj) {
+            if (obj.hasOwnProperty(key))
                 return false;
         }
         return true;
     }
-
 }
 
 export default RiCommodityCodeListController;

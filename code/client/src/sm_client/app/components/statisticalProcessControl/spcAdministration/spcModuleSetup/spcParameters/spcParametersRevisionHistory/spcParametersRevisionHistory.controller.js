@@ -1,4 +1,4 @@
-// LINT_TAG 72F2F53F8949E854845338B5B9AF82DB035B478C64F8D9E8186F65B27AC8FD8A
+// LINT_TAG 2777FF69459AD80FEBC83343B51396AA6B7ACAA503C6097C71FA6D7180031D39
 'use strict';
 import $log from 'hlog';
 import SpcParametersController from '../spcParameters.controller';
@@ -12,7 +12,7 @@ import {
 
 class SpcParametersRevisionHistoryController extends SpcParametersController {
     constructor(spcParametersRevisionHistoryService, dataService, $state, spcParametersDomain, $stateParams, $q, $scope, $location, $timeout, spcParametersService, messageDialogBoxService) {
-        super("spcParametersRevisionHistory", spcParametersService, dataService, $state, spcParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("spcParametersRevisionHistory", spcParametersService, dataService, $state, spcParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.spcParametersRevisionHistoryService = spcParametersRevisionHistoryService;
@@ -33,19 +33,19 @@ class SpcParametersRevisionHistoryController extends SpcParametersController {
         this.spcParametersGridConfig = this.getListGridConfig(this);
 
         let params = {
-            businessUnit: this.userData.businessUnit
-        }
-        if(!this.domain.gridData || this.domain.gridData.length < 1) {
+            "businessUnit": this.userData.businessUnit
+        };
+        if (!this.domain.gridData || this.domain.gridData.length < 1) {
             this.spcParametersRevisionHistoryService.listSpcSetups(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.spcSetupList != null) {
+                    if (data.spcSetupList != null) {
                         let modifiedData = data.spcSetupList.map(item => {
                             this.convertDataForUI(item);
                             return item;
-                        })
+                        });
                         this.domain.gridData = modifiedData;
                     } else {
                         this.domain.gridData = [];
@@ -53,8 +53,7 @@ class SpcParametersRevisionHistoryController extends SpcParametersController {
                     this.domain.createMapSource();
                     this.domain.firstLoad = true;
                 }
-
-            })
+            });
         }
     }
 
@@ -69,14 +68,14 @@ class SpcParametersRevisionHistoryController extends SpcParametersController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -95,7 +94,7 @@ class SpcParametersRevisionHistoryController extends SpcParametersController {
                     e.component.selectRowsByIndexes(0);
                     self.spcParametersRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.spcParametersRowData) {
-                        this.domain.currentSelectedRecord = self.spcParametersRowData
+                        this.domain.currentSelectedRecord = self.spcParametersRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

@@ -1,4 +1,4 @@
-// LINT_TAG E877E18EF722A4CDB2A87AEFCB80E1F7FECB06CE30BFB660262A5EAE67BEF09C
+// LINT_TAG 51A16FC90B652ED15082B61169FF23CBA6DCE77038AE30373158936AA8C663BF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -60,7 +60,7 @@ class ncDispositionController extends NonconformanceController {
         this.investTextLoadedSet = new Set();
         this.hasDependency = true;
         this.messageDialogBoxService = messageDialogBoxService;
-        
+
         // BEGIN FROM DISPOSITION MANAGER
         this.domain.isNcUpdating = false;
 
@@ -1043,7 +1043,7 @@ class ncDispositionController extends NonconformanceController {
                 "isRequired":     false,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "splitToNcnumber",
-                "helpdoc_key": "SPLIT_FROM_NC_NUMBER"
+                "helpdoc_key":    "SPLIT_FROM_NC_NUMBER"
 
             },
         ];
@@ -4710,7 +4710,7 @@ class ncDispositionController extends NonconformanceController {
     insertNcSerialDisp ( moveData ) {
         let ncSerailDispList = [];
         let self = this;
-        if(moveData) {
+        if (moveData) {
             for ( var i = 0; i < moveData.length; i++ ) {
                 let element = {
                     "ncsn":         moveData[i].ncsn,
@@ -4738,14 +4738,14 @@ class ncDispositionController extends NonconformanceController {
                         //     this.closeAllocateDeallocate ();
                         // }
                     }
-            });
+                });
         }
     }
 
     deleteNcSerialDisp ( moveData ) {
         let ncSerailDispList = [];
         let self = this;
-        if(moveData) {
+        if (moveData) {
             for ( var i = 0; i < moveData.length; i++ ) {
                 let element = {
                     "ncsn":         moveData[i].ncsn,
@@ -4769,7 +4769,7 @@ class ncDispositionController extends NonconformanceController {
                         self.getAllocatedBasedOnLetter( true );
                         self.moveData = [];
                     }
-            });
+                });
         }
     }
 
@@ -6143,7 +6143,7 @@ class ncDispositionController extends NonconformanceController {
         let ncsn = this.getSnFromNumber(row.ncnumber);
         if (ncsn && ncsn != this.ncRecord.ncsn) {
             angular.element('#NcTraceableHistory').modal('hide');
-            this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name, "parentncsn": this.ncRecord.ncsn});
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name, "parentncsn": this.ncRecord.ncsn });
         }
     }
 

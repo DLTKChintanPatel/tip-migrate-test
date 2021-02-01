@@ -1,4 +1,4 @@
-// LINT_TAG 7EB7C9948D9D99450A9BAC0DEA76F97599E8DE0353BC0D430729C02A0CA9E493
+// LINT_TAG 9C47ECB0B9ECE9B17C4974D73939E6BB4ED3B209933981345A78DE011755CA8E
 'use strict';
 import $log from 'hlog';
 import TmEscalationController from '../tmEscalation.controller';
@@ -12,7 +12,7 @@ import {
 
 class TmEscalationListController extends TmEscalationController {
     constructor(tmEscalationListService, dataService, $state, tmEscalationDomain, $stateParams, $q, $scope, $location, $timeout, tmEscalationService, messageDialogBoxService) {
-        super("tmEscalationList", tmEscalationService, dataService, $state, tmEscalationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("tmEscalationList", tmEscalationService, dataService, $state, tmEscalationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.tmEscalationListService = tmEscalationListService;
@@ -44,14 +44,14 @@ class TmEscalationListController extends TmEscalationController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -70,7 +70,7 @@ class TmEscalationListController extends TmEscalationController {
                     e.component.selectRowsByIndexes(0);
                     self.tmEscalationRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.tmEscalationRowData) {
-                        this.domain.currentSelectedRecord = self.tmEscalationRowData
+                        this.domain.currentSelectedRecord = self.tmEscalationRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

@@ -1,4 +1,4 @@
-// LINT_TAG 17E382A83BAEAE81A52E9A6A8E2F77AC9C7D3E05DC44208DBB2BC8DF598AE322
+// LINT_TAG 98D18ED7856D369878D6C4C1DFE98DC1F8EA3B81895B6D6F56C10D3616F9DDF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,11 +24,11 @@ class ncDiscrepancyController extends NonconformanceController {
         } else {
             this.siState = this.$state.previousState.name;
         }
-            if ( this.$state.previousState.name.includes("sfetestinspectnccreate")) {
-                this.domain.stateToReturn = "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate";
-            } else if (this.$state.previousState.name.includes("testinspectnccreate")) {
-                this.domain.stateToReturn = "app.testinspect.testinspectcreate";
-            }
+        if ( this.$state.previousState.name.includes("sfetestinspectnccreate")) {
+            this.domain.stateToReturn = "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate";
+        } else if (this.$state.previousState.name.includes("testinspectnccreate")) {
+            this.domain.stateToReturn = "app.testinspect.testinspectcreate";
+        }
 
         this.screenPermNew = (this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E');
         this.screenPermSpr = (this.userData.menuAccessMap.NCtsCreatePreSupRvw349 && this.userData.menuAccessMap.NCtsCreatePreSupRvw349.accessType == 'E');

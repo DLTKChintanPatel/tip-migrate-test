@@ -1,4 +1,4 @@
-// LINT_TAG 1639E8B3AE25730DC1AE5CA8CD678B0AF5DB4A1D5846A6EF590FBCEC4E4A4FAD
+// LINT_TAG BA27111EA1FF19B1F7D9D67610EC9E4A2691E5395730FCD1301D3CA959036F0C
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller';
@@ -12,7 +12,7 @@ import {
 
 class RiPriorityByPoLineNumberListController extends RiPriorityByPoLineNumberController {
     constructor(riPriorityByPoLineNumberListService, dataService, $state, riPriorityByPoLineNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPoLineNumberService, messageDialogBoxService) {
-        super("riPriorityByPoLineNumberList", riPriorityByPoLineNumberService, dataService, $state, riPriorityByPoLineNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riPriorityByPoLineNumberList", riPriorityByPoLineNumberService, dataService, $state, riPriorityByPoLineNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riPriorityByPoLineNumberListService = riPriorityByPoLineNumberListService;
@@ -45,14 +45,14 @@ class RiPriorityByPoLineNumberListController extends RiPriorityByPoLineNumberCon
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -71,7 +71,7 @@ class RiPriorityByPoLineNumberListController extends RiPriorityByPoLineNumberCon
                     e.component.selectRowsByIndexes(0);
                     self.riPriorityByPoLineNumberRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.riPriorityByPoLineNumberRowData) {
-                        this.domain.currentSelectedRecord = self.riPriorityByPoLineNumberRowData
+                        this.domain.currentSelectedRecord = self.riPriorityByPoLineNumberRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

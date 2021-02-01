@@ -1,4 +1,4 @@
-// LINT_TAG 8F441622AF0D7C062C9D9CDB383DCE62299F4FD54BB965DE6A5E942FB906488C
+// LINT_TAG 9F3A80E927F50F5CA941F07144C6A9E0836F04C1E0E5EA444F4B5F658CC29447
 'use strict';
 import $log from 'hlog';
 import ImSetupController from '../imSetup.controller';
@@ -14,7 +14,7 @@ import {
 
 class RevisionHistoryController extends ImSetupController {
     constructor(dataService, $state, imSetupDomain, $stateParams, $q, $scope, $location, $timeout, imSetupService, messageDialogBoxService) {
-        super("revisionHistory", imSetupService, dataService, $state, imSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("revisionHistory", imSetupService, dataService, $state, imSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -38,14 +38,14 @@ class RevisionHistoryController extends ImSetupController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

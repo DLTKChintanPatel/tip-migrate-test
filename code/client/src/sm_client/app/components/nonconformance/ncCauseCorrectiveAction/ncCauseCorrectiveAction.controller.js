@@ -1,4 +1,4 @@
-// LINT_TAG D3E3C8683C815EFF748101BF133C570852EF98191329CD8C958A6E308F78A5FF
+// LINT_TAG CC9F40D05E572EC12EF415FF914A51FA3BE0E29D5248A9C6583A595992BB27B5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -46,11 +46,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -356,7 +354,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "attachmentSaveEventName": "saveCauseAttachments",
                 "ngChangeEventName":       "updateCauseDescription",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "helpdoc_key": "CAUSE_DESCRIPTION"
+                "helpdoc_key":             "CAUSE_DESCRIPTION"
             },
             {
                 "id":                      "correctiveActionDescription",
@@ -371,7 +369,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "attachmentSaveEventName": "saveCorrectiveActionAttachments",
                 "ngChangeEventName":       "updateCorrectiveActionDescription",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "helpdoc_key": "CORRECTIVE_ACTION_DESCRIPTION"
+                "helpdoc_key":             "CORRECTIVE_ACTION_DESCRIPTION"
             },
 
         ];

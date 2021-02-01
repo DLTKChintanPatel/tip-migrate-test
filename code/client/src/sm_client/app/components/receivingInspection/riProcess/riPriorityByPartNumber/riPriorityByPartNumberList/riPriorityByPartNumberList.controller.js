@@ -1,4 +1,4 @@
-// LINT_TAG BE5F7297BF24BEA5F8170F5F38C037F87DBEBB9B90C244F73C185304C5172AF3
+// LINT_TAG 92ACE48A794CB5BB4130A588D9C33C6333A28E6F0C317DB0EB8839D8183F7372
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller';
@@ -12,7 +12,7 @@ import {
 
 class RiPriorityByPartNumberListController extends RiPriorityByPartNumberController {
     constructor(riPriorityByPartNumberListService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPartNumberService, messageDialogBoxService) {
-        super("riPriorityByPartNumberList", riPriorityByPartNumberService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riPriorityByPartNumberList", riPriorityByPartNumberService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riPriorityByPartNumberListService = riPriorityByPartNumberListService;
@@ -45,14 +45,14 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -71,7 +71,7 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
                     e.component.selectRowsByIndexes(0);
                     self.riPriorityByPartNumberRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.riPriorityByPartNumberRowData) {
-                        this.domain.currentSelectedRecord = self.riPriorityByPartNumberRowData
+                        this.domain.currentSelectedRecord = self.riPriorityByPartNumberRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

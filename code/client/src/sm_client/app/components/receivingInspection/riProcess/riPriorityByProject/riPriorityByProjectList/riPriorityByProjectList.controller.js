@@ -1,4 +1,4 @@
-// LINT_TAG 55ACDABEDAD756A328328C567DC918BC0E446513AF0FFBDD7F0F2E9332DD13E4
+// LINT_TAG C1A9C68BED9007B87D1097BAA24FF5EB15C3B1A089F844A4BA2FC15954F9EBFE
 'use strict';
 import $log from 'hlog';
 import RiPriorityByProjectController from '../riPriorityByProject.controller';
@@ -12,7 +12,7 @@ import {
 
 class RiPriorityByProjectListController extends RiPriorityByProjectController {
     constructor(riPriorityByProjectListService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByProjectService, messageDialogBoxService) {
-        super("riPriorityByProjectList", riPriorityByProjectService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riPriorityByProjectList", riPriorityByProjectService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riPriorityByProjectListService = riPriorityByProjectListService;
@@ -45,14 +45,14 @@ class RiPriorityByProjectListController extends RiPriorityByProjectController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -71,7 +71,7 @@ class RiPriorityByProjectListController extends RiPriorityByProjectController {
                     e.component.selectRowsByIndexes(0);
                     self.riPriorityByProjectRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.riPriorityByProjectRowData) {
-                        this.domain.currentSelectedRecord = self.riPriorityByProjectRowData
+                        this.domain.currentSelectedRecord = self.riPriorityByProjectRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

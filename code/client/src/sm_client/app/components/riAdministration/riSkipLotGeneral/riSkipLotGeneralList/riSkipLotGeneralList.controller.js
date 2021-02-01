@@ -1,4 +1,4 @@
-// LINT_TAG 7DC20F5E7671ECE2E5DBAD3FCF6D735CF495AF97E533711A62B67403A809F83C
+// LINT_TAG FC722476285975DDC387BCBFF6CC0C0F4DE6AF862A506320099FF3B5A6175CA9
 'use strict';
 import $log from 'hlog';
 import RiSkipLotGeneralController from '../riSkipLotGeneral.controller';
@@ -12,7 +12,7 @@ import {
 
 class RiSkipLotGeneralListController extends RiSkipLotGeneralController {
     constructor(riSkipLotGeneralListService, dataService, $state, riSkipLotGeneralDomain, $stateParams, $q, $scope, $location, $timeout, riSkipLotGeneralService, messageDialogBoxService) {
-        super("riSkipLotGeneralList", riSkipLotGeneralService, dataService, $state, riSkipLotGeneralDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riSkipLotGeneralList", riSkipLotGeneralService, dataService, $state, riSkipLotGeneralDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riSkipLotGeneralListService = riSkipLotGeneralListService;
@@ -45,14 +45,14 @@ class RiSkipLotGeneralListController extends RiSkipLotGeneralController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -71,7 +71,7 @@ class RiSkipLotGeneralListController extends RiSkipLotGeneralController {
                     e.component.selectRowsByIndexes(0);
                     self.riSkipLotGeneralRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.riSkipLotGeneralRowData) {
-                        this.domain.currentSelectedRecord = self.riSkipLotGeneralRowData
+                        this.domain.currentSelectedRecord = self.riSkipLotGeneralRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

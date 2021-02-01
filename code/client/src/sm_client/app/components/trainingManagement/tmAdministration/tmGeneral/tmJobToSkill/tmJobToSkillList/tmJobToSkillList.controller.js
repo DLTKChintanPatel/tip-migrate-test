@@ -1,4 +1,4 @@
-// LINT_TAG 5917EB68C0F52F12626D03D3B1B4DA05538FA2B8D9AC7C527F27D0535EC1F55
+// LINT_TAG 74A7DD82A84E1EF424FF88A0FC19E887BF51E4EEA23B148C862762EA385FED8D
 'use strict';
 import $log from 'hlog';
 import TmJobToSkillController from '../tmJobToSkill.controller';
@@ -14,7 +14,7 @@ import {
 
 class TmJobToSkillListController extends TmJobToSkillController {
     constructor(tmJobToSkillListService, dataService, $state, tmJobToSkillDomain, $stateParams, $q, $scope, $location, $timeout, tmJobToSkillService, messageDialogBoxService) {
-        super("tmJobToSkillList", tmJobToSkillService, dataService, $state, tmJobToSkillDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("tmJobToSkillList", tmJobToSkillService, dataService, $state, tmJobToSkillDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -43,8 +43,8 @@ class TmJobToSkillListController extends TmJobToSkillController {
             this.tmJobToSkillListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.tmJobToSkillListData,
-            paginate: false
+            "store":    this.tmJobToSkillListData,
+            "paginate": false
         });
         this.tmJobToSkillGridConfig = this.getListGridConfig(this);
     }
@@ -60,14 +60,14 @@ class TmJobToSkillListController extends TmJobToSkillController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -86,7 +86,7 @@ class TmJobToSkillListController extends TmJobToSkillController {
                     e.component.selectRowsByIndexes(0);
                     self.tmJobToSkillRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.tmJobToSkillRowData) {
-                        this.domain.currentSelectedRecord = self.tmJobToSkillRowData
+                        this.domain.currentSelectedRecord = self.tmJobToSkillRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
