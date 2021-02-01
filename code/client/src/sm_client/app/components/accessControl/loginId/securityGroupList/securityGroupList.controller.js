@@ -1,4 +1,4 @@
-// LINT_TAG 1B16D4DCDEC5EBCB3835FF38C8F4AF0C69289527A989DA6B977AA10EA8BD82B
+// LINT_TAG FBE4D9F098C909C8AD1C0EE6D958A6E312077DDD3029E8B03DC888B93EEF2676
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -63,12 +63,12 @@ class securityGroupListController extends LoginIdController {
         $scope.$on('REFRESH_SECURITY_GROUP_DATA', () => {
             this.unChangedSecurityGroupList = [];
             this.deletedSecurityGroups = [];
-            this.securityGroupGridData = [];
+            this.domain.securityGroupGridData = [];
             this.loadData();
         });
 
         this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.securityGroupGridData.slice(),
+            "store":    this.domain.securityGroupGridData ? this.domain.securityGroupGridData.slice() : [],
             "paginate": false
         });
     }
@@ -107,7 +107,9 @@ class securityGroupListController extends LoginIdController {
             });
         }
 
-        this.securityGroupListGridConfig = this.listGetGridConfig(this);
+        if (!this.securityGroupListGridConfig) {
+            this.securityGroupListGridConfig = this.listGetGridConfig(this);
+        }
     }
 
     saveSecurityGroupList() {
@@ -233,7 +235,7 @@ class securityGroupListController extends LoginIdController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+            if (e.data && e.rowType == 'data') {
                 this.currentSelectedSecurityGroupRecord = e.data;
                 this.currentRecordIndex = this.domain.securityGroupGridData.indexOf(e.data);
             }
@@ -247,19 +249,21 @@ class securityGroupListController extends LoginIdController {
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            e.editorOptions.onValueChanged = function (args) {
-                if (e.dataField == "primarySecGroup") {
-                    $log.info('onValueChanged', args);
-                    for (let row of self.domain.securityGroupGridData) {
-                        row.primarySecGroup = 'F';
+            if (e.row && e.row.rowType == 'data') {
+                e.editorOptions.onValueChanged = function (args) {
+                    if (e.dataField == "primarySecGroup") {
+                        $log.info('onValueChanged', args);
+                        for (let row of self.domain.securityGroupGridData) {
+                            row.primarySecGroup = 'F';
+                        }
+                        e.row.data.primarySecGroup = 'T';
+                        self.domain.isEditMode = true;
+                    } else if (e.dataField == 'allowMaintainPublicGrids') {
+                        e.row.data.allowMaintainPublicGrids = args.value;
+                        self.domain.isEditMode = true;
                     }
-                    e.row.data.primarySecGroup = 'T';
-                    self.domain.isEditMode = true;
-                } else if (e.dataField == 'allowMaintainPublicGrids') {
-                    e.row.data.allowMaintainPublicGrids = args.value;
-                    self.domain.isEditMode = true;
-                }
-            };
+                };
+            }
         };
 
         gridConfig.onRowUpdated = (row) => {
