@@ -1,4 +1,4 @@
-// LINT_TAG 45415D013514012F0280F2BF05E625C0781C7927CBD4CEF77FEDA121A248B81C
+// LINT_TAG AED3F9F5308EB226C621EE2A444492BF5C1733C9F35482FEE4C9337A49B8F169
 'use strict';
 import $log from 'hlog';
 import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
@@ -98,12 +98,14 @@ class SupplierGridViewController extends ViewMonthlyResultsController {
         };
 
         gridConfig['onRowClick'] = (e) =>{
-            if (gridDoubleClick(e)) {
-                this.supplierGridViewService.getSelectedSupplierMonthlyResults(e.data.supplier);
-                this.$state.go('app.suppliermanagement.viewmonthlyresults.bysupplier');
-            } else {
-                this.supplierGridViewService.resultsFilters.supplierHeader = e.data.supplier;
-                this.supplierGridViewService.resultsFilters.supplierNameHeader = e.data.supplierName;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.supplierGridViewService.getSelectedSupplierMonthlyResults(e.data.supplier);
+                    this.$state.go('app.suppliermanagement.viewmonthlyresults.bysupplier');
+                } else {
+                    this.supplierGridViewService.resultsFilters.supplierHeader = e.data.supplier;
+                    this.supplierGridViewService.resultsFilters.supplierNameHeader = e.data.supplierName;
+                }
             }
         };
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierViewMonthListGenericName);

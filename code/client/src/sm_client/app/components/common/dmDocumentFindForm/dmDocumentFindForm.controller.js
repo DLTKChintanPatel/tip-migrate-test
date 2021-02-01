@@ -1,4 +1,4 @@
-// LINT_TAG 57BBD25080DEF952B57856F95860A4E35730F4D9A0E60BD735007384B6C89E62
+// LINT_TAG F2AA68C5C1597AA74F14031824049CDC7FABA6B2990EBB004C03635916DB7AA5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -202,6 +202,7 @@ class DmDocumentFindFormController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
+
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.dmDocumentRowData = e.data;
                 this.isOKDisabled = false;

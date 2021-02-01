@@ -1,7 +1,7 @@
-// LINT_TAG A921B858F649899A9E448FA374DF6B284DD99D8EED5423DE7B3DA427D44E1AB8
+// LINT_TAG 7EB7C9948D9D99450A9BAC0DEA76F97599E8DE0353BC0D430729C02A0CA9E493
 'use strict';
 import $log from 'hlog';
-import TmEscalationController from '../tmEscalation.controller'
+import TmEscalationController from '../tmEscalation.controller';
 import GridController from '../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -104,13 +104,15 @@ class TmEscalationListController extends TmEscalationController {
             getToolBarConfig(e, self, self.tmEscalationGridContainer, self.tmEscalationGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.tmescalation.tmescalationformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.tmescalation.tmescalationformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

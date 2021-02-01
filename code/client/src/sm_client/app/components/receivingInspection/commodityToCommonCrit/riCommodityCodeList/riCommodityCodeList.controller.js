@@ -1,9 +1,9 @@
-// LINT_TAG 5CE8BB9C640037C4138D47DD58337114B17D760F9C059166869931830A38533C
+// LINT_TAG 6C7CD1DCD3E8C7FE1FDA323C36C3736A0D1DFB73EAAD36A9AD9D27A11922FE7F
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 
 class RiCommodityCodeListController extends CommodityToCommonRelation {
     constructor(riCommodityCodeListService, dataService, $state, ricommoditytocommonrelationdomain, $stateParams, $q, $scope) {
@@ -96,11 +96,10 @@ class RiCommodityCodeListController extends CommodityToCommonRelation {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.changeState();
             }
-            
-        }
+        };
         gridConfig['onDisposing'] = (e) => {
             
             this.ricommoditytocommonrelationdomain.commodityGridState = e.component.state() ;

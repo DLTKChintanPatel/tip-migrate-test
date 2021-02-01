@@ -1,4 +1,4 @@
-// LINT_TAG 902ACB5157C82ACF5BF166BC36378B63D7DFB816E5ABF5241BF9EA6F77B18597
+// LINT_TAG 6371B6C9538FE3026E081AC842874EE6118CBFA86F3B303A26ADF3DF2AD44881
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -370,7 +370,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            if (!this.editedDateDetail) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.editedDateDetail) {
                 this.setDateDetail(e.data);
                 this.currentDateDetailIndex = e.rowIndex;
             }

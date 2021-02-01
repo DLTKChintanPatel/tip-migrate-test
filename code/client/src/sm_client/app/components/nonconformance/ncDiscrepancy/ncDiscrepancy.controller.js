@@ -1,4 +1,4 @@
-// LINT_TAG F720400682BA61646A0D8218F26C538B88502F8A357FE93EF9D6DBB392B68899
+// LINT_TAG 17E382A83BAEAE81A52E9A6A8E2F77AC9C7D3E05DC44208DBB2BC8DF598AE322
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1907,7 +1907,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.selectLlBom();
             }
         };
@@ -1943,7 +1943,7 @@ class ncDiscrepancyController extends NonconformanceController {
         // let parentScope = this.$scope.$parent.$parent.vm;
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs( this.ncTypeListGridContainerFailChain );
         this.ncTypeListGridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.createChildNc();
             }
         };
@@ -3031,7 +3031,9 @@ class ncDiscrepancyController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForTrace', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -3056,7 +3058,9 @@ class ncDiscrepancyController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForAssign', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -3410,7 +3414,9 @@ class ncDiscrepancyController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

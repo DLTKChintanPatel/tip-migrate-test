@@ -1,3 +1,4 @@
+// LINT_TAG 2D7AE6EA71AE7B827E33B8B3CB36B5AA8025DDA5F7DADC3E93D048D4C252D14E
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -87,19 +88,21 @@ class SmListController extends SupplierMasterController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            let defer = this.getSM(e.data);
-            defer.then(data => {
-                $log.info('Received Selected Row Data: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
-                } else {
-                    if (data) {
-                        this.domain.setDomainData(data);
-                        this.navigateToIdentificationTab(data.smResults);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let defer = this.getSM(e.data);
+                defer.then(data => {
+                    $log.info('Received Selected Row Data: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { "data": data.message });
+                    } else {
+                        if (data) {
+                            this.domain.setDomainData(data);
+                            this.navigateToIdentificationTab(data.smResults);
+                        }
                     }
-                }
-            });
-        }
+                });
+            }
+        };
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);
         }

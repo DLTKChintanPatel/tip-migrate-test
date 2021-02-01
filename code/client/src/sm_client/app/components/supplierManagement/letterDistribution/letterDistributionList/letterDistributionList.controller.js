@@ -1,4 +1,4 @@
-// LINT_TAG B3926E52929DEA8939CFEA1EFEFD90A113A022677E53437120FE7110297D404F
+// LINT_TAG 14C9F06E32A1903D576FAC95FA805E0DF283E86EAF9828BC559A67463570CF23
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -138,12 +138,14 @@ class LetterDistributionListController extends LetterDistributionController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.suppliermanagement.letterdistribution.letterdistributionformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.suppliermanagement.letterdistribution.letterdistributionformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

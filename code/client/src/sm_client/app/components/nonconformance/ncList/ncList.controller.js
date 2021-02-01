@@ -1,4 +1,4 @@
-// LINT_TAG 86EE87B1B3F7D02EB35AF6B24D8EF3FF014FBBC4C259ECA1FA84BED0C3466EBA
+// LINT_TAG 5E24D8ABD18E558D0FA147DF9E24D5378003D0BD6273E559F248B30C553F5797
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -466,24 +466,26 @@ class NcListController extends NonconformanceController {
             self.listGridSelect(e.currentSelectedRowKeys[0], false, true);
         };
         gridConfig.onRowClick = (e) => {
-            // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // the only difference is whether or not we navigate to the new page
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
-                this.lastRowCLickedId = e.rowIndex;
-                // console.log('double');
-                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                    self.listGridSelect(e.data, true);
-                }
-            } else {
-                this.clickTimer = setTimeout(function () {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                // standard gridDoubleClick doesn't work, as we need both single & double click.
+                // the only difference is whether or not we navigate to the new page
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    // console.log('double');
                     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                        self.listGridSelect(e.data, false, true);
+                        self.listGridSelect(e.data, true);
                     }
-                }, 350);
+                } else {
+                    this.clickTimer = setTimeout(function () {
+                        if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                            self.listGridSelect(e.data, false, true);
+                        }
+                    }, 350);
+                }
+                this.lastRowCLickedId = e.rowIndex;
             }
-            this.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);

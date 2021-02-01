@@ -1,4 +1,4 @@
-// LINT_TAG D139EB669A693996FB05A023B9DA3BB3521F95A3F50C6F7CF5113F8B26A3C731
+// LINT_TAG A5F20701A90207D9D607D86CC1AB6B5C2303E11615CCB836210CA41A3C88E025
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -374,17 +374,19 @@ class SupplierCategoryController extends ComponentController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('list onRowClick', e);
-            var dataGrid = getGridInstance(this.historyGridContainer);
-            this.historyGridData = [];
-            dataGrid.refresh();
-            if (this.categoryListGridData && e.data) {
-                this.domain.currentRecordIndex = this.domain.categoryListGridData.indexOf(e.data);
-                this.domain.currentSelectedCategoryRecord = e.data;
-                if (gridDoubleClick(e)) {
-                    this.getSrCategoryData(e.data);
-                    this.$timeout(()=> {
-                        angular.element('#genTab').trigger('click');
-                    }, 30);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                var dataGrid = getGridInstance(this.historyGridContainer);
+                this.historyGridData = [];
+                dataGrid.refresh();
+                if (this.categoryListGridData && e.data) {
+                    this.domain.currentRecordIndex = this.domain.categoryListGridData.indexOf(e.data);
+                    this.domain.currentSelectedCategoryRecord = e.data;
+                    if (gridDoubleClick(e)) {
+                        this.getSrCategoryData(e.data);
+                        this.$timeout(()=> {
+                            angular.element('#genTab').trigger('click');
+                        }, 30);
+                    }
                 }
             }
         };
@@ -781,8 +783,10 @@ class SupplierCategoryController extends ComponentController {
         };
         historyGridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.historyAttachSettings.attachmentGrp = e.data.attachmentGrp;
-            this.getHistoryComments(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.historyAttachSettings.attachmentGrp = e.data.attachmentGrp;
+                this.getHistoryComments(e.data);
+            }
         };
 
         return historyGridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG F41C6C0C6FE80E6EF81604855A34B2E639CE3E33AA8812B2871C8D960960691B
+// LINT_TAG 5DCB324C04FC254FA377FFCCC65E4C39655D6845D669C31CC1FB0244A74EB7F1
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -215,13 +215,15 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.navigateToDetailPage();
-            } else {
-                this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex];
-                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navigateToDetailPage();
+                } else {
+                    this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex];
+                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.tmPersonnelToSkillRelationListGridContainer, self.tmPersonnelToSkillRelationListGenericName );

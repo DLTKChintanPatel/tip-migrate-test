@@ -1,4 +1,4 @@
-// LINT_TAG 777AB4B6AB7BB76C40A2DA9D8B09BEF78539E9610D3115D86572D26666CB0584
+// LINT_TAG 438CAA7C40632C537C2FFE60D4FE0ACBDC7C079DF9A25F65F5926BD9421BB455
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -89,7 +89,7 @@ class ExpiredSkillSearchFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.timeout(() => {
                     this.clickExpiredSkillSearchOkFunction();
                 }, 0);

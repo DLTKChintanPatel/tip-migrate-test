@@ -1,4 +1,4 @@
-// LINT_TAG C232863011C710942E4B35CD1A8972AEED6E415CE5B3F59E7BF0C9F36548F1CC
+// LINT_TAG B1C88AA76ED53C2DA8215B7647FBC6363F6717747143D1B12656FA9CD7878B2A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1181,7 +1181,9 @@ class ncClosureController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForTrace', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -1209,7 +1211,9 @@ class ncClosureController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForAssign', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -1558,7 +1562,9 @@ class ncClosureController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

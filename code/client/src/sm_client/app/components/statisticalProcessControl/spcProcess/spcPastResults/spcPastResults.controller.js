@@ -1,4 +1,4 @@
-// LINT_TAG BC6F6321FDEDB7FBBA709CC0BABA96517F45F6FC7DD1F87A724E484CA1248B79
+// LINT_TAG C86E54827FE11F1232021A9D04B1261F36624C300A3AB7728672D4B6A3FE7492
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -381,7 +381,9 @@ class SpcPastResultsController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            e.component.selectRows(e.key, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, false);
+            }
         };
         return gridConfig;
     }

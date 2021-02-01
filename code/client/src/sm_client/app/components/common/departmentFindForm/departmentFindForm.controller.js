@@ -1,4 +1,4 @@
-// LINT_TAG FD39B7ECA063A7B0EE2B3CFB805B7DD512EF89BF3E3663BB6C7EF8D8BA64EF33
+// LINT_TAG 9C51EF300152E98D483A5B1BA299B19320C823BEDF22BD785D1630C405CFCD30
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -81,11 +81,13 @@ class DepartmentFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.departmentRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickDepartmentOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.departmentRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickDepartmentOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

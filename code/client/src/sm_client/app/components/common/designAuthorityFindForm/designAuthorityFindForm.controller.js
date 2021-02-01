@@ -1,4 +1,4 @@
-// LINT_TAG 2E40765840F0A2F82965B402AA54A0FB362B5C30FE0FDCCB71270ED7E3F381FE
+// LINT_TAG 1ED0463DCE6489D48A91A1A43B8A68222FFE127CA20CFD9163CE2C3D6431DD86
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -75,7 +75,7 @@ class DesignAuthorityFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.timeout(() => {
                     this.designAuthorityGridClickOK();
                 }, 0);

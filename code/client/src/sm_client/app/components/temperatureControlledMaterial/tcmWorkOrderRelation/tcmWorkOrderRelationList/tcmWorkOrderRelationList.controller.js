@@ -1,4 +1,4 @@
-// LINT_TAG 87C263E7FCD3FDCA9D80DCA54E470F6B2D5AA107846FB204E41071DFA910B7E
+// LINT_TAG 1318B3E90EC3D9B5293BB88D9F2A4C1F1C6D21AE3C06663FD7B241948B0FEA4B
 'use strict';
 
 import $log from 'hlog';
@@ -216,21 +216,23 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (this.domain.mode == this.enums.FROM_MODE_NEW || this.domain.mode == this.enums.FROM_MODE_EDIT) {
-                return;
-            }
-            this.domain.currentSelectedRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.currentTcmWorkOrderGridResults.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (this.domain.mode == this.enums.FROM_MODE_NEW || this.domain.mode == this.enums.FROM_MODE_EDIT) {
+                    return;
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.currentTcmWorkOrderGridResults.indexOf(e.data);
 
-            // update input field here because onSelectionChanged is fired before onRowClick.
-            this.updateInputField();
-            // selection change. So, update browse mode button state
-            if (this.domain.mode == this.enums.FROM_MODE_BROWSE) {
-                this.domain.setBrowseModeButtonState();
-            }
+                // update input field here because onSelectionChanged is fired before onRowClick.
+                this.updateInputField();
+                // selection change. So, update browse mode button state
+                if (this.domain.mode == this.enums.FROM_MODE_BROWSE) {
+                    this.domain.setBrowseModeButtonState();
+                }
 
-            if (gridDoubleClick(e)) {
-                $log.info(e);
+                if (gridDoubleClick(e)) {
+                    $log.info(e);
+                }
             }
         };
 

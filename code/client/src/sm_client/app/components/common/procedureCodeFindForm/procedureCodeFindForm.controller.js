@@ -1,4 +1,4 @@
-// LINT_TAG 659E788BBEBFDDF5246E0FC8B2A09616AF931AEDCAB4C4A9BDE56107CCE176B8
+// LINT_TAG 820803305526F170535B429C1971FD41A642962C9D45B7814681530FD47FDB2F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -108,11 +108,13 @@ class ProcedureCodeFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             //this.loginIdRowData = e.data;
-            this.procedureCodeRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickProcedureCodeOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.procedureCodeRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickProcedureCodeOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

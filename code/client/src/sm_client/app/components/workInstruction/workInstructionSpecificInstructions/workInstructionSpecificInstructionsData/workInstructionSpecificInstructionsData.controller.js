@@ -1,4 +1,4 @@
-// LINT_TAG E0B0624D6B93FB52EF67AE0FEB7D0D33C3AB32888AA3177AA26B1D1FF1AE0126
+// LINT_TAG CE88088B8C3CC4187BB46DA64018F7CB48C20F92CA14B02AF62938F0403E284B
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -1151,11 +1151,13 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.specificInstructionAuditTrailSelectedRecord = e.data;
-            this.currentRecordIndex = this.currentSpecificInstructionAuditTrailGridResults.indexOf(e.data);
-            this.auditTrailVisibleAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrpViewable;
-            this.specificInstructionAuditTrailAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrp;
-            this.loadSpecificInstrucionForAuditTrail();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.specificInstructionAuditTrailSelectedRecord = e.data;
+                this.currentRecordIndex = this.currentSpecificInstructionAuditTrailGridResults.indexOf(e.data);
+                this.auditTrailVisibleAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrpViewable;
+                this.specificInstructionAuditTrailAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrp;
+                this.loadSpecificInstrucionForAuditTrail();
+            }
         };
 
         return gridConfig;
@@ -1533,7 +1535,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         };
 
         gridConfig.onRowClick = (e) => {
-            if (e.rowIndex != null) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.rowIndex != null) {
                 e.component.selectRowsByIndexes(e.rowIndex);
             }
         };

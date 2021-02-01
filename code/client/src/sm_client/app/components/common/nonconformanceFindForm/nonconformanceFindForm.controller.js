@@ -1,4 +1,4 @@
-// LINT_TAG 433386B5442571B8B17DF63389FBD4C754D667F8CA42CC5D075BA2BC31A2C4E4
+// LINT_TAG 3F34B25A8C4BCBB89870C784C874E7BA7A03264A5BA696135ED0CD918848ADDA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -128,11 +128,13 @@ class NonconformanceFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.nonconformanceRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.nonconformanceGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.nonconformanceRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.nonconformanceGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG AC4103F9741927867D00AA6A6ECDE0E39E08D3FD36D1834577F123B65A343F41
+// LINT_TAG AB96E07256EC403224285FA5BB04D350E0B8A91EC68EFE1C8405167D93957884
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -1041,9 +1041,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             });
         };
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedKeyData = e.data;
-            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
-            this.changeSelectedKeyData();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedKeyData = e.data;
+                this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
+                this.changeSelectedKeyData();
+            }
         };
         gridConfig.onRowUpdated = (e) => {
             this.keyDataModified = true;
@@ -1311,7 +1313,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            this.loadClauseIdNotes(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.loadClauseIdNotes(e.data);
+            }
         };
         gridConfig.height = 200;
         return gridConfig;

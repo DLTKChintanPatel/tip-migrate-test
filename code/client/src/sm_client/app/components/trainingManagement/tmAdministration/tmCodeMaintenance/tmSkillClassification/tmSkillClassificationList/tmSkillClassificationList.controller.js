@@ -1,4 +1,4 @@
-// LINT_TAG D2D5FC9C602F654EB14E6A71ECBBF3817ED0F64663ECEED50D323C6AEFB9AD54
+// LINT_TAG 2C9D7EC35CB86CD38871A8AAC2D9A05364EE5027C44B11EBF470298B3DE9FF9
 'use strict';
 import $log from 'hlog';
 import TmSkillClassificationController from '../tmSkillClassification.controller';
@@ -113,11 +113,13 @@ class TmSkillClassificationListController extends TmSkillClassificationControlle
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

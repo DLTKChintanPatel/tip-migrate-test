@@ -1,4 +1,4 @@
-// LINT_TAG D3281558AFEB6EDF6F4BB51A1123A64A7AB226E3C78CC7F9EB716E2E3ECEF4DC
+// LINT_TAG 204EF1C3658AAB52F489E04EC48B93BEFA58D4F69566268E8B3C079F5DABB32D
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -477,20 +477,22 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             e.toolbarOptions.items.unshift(mr);
         };
         gridConfig.onRowClick = (e) => {
-            self.doubleClicked = false;
-            if (gridDoubleClick(e)) {
-                self.doubleClicked = true;
-                self.domain.modifiedRiIdentRec = {};
-                self.$state.go('app.receivinginspection.receivinginspectionidentification');
-            } else {
-                self.domain.currentSelectedRI = e.data;
-                self.domain.currentRIIndex = self.domain.receivingInspectionListData.indexOf(e.data);
-                self.changeSelectedRow();
-                self.timeout(() => {
-                    if (!self.doubleClicked) {
-                        self.initializeRiIdentificationFields();
-                    }
-                }, 350);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.doubleClicked = false;
+                if (gridDoubleClick(e)) {
+                    self.doubleClicked = true;
+                    self.domain.modifiedRiIdentRec = {};
+                    self.$state.go('app.receivinginspection.receivinginspectionidentification');
+                } else {
+                    self.domain.currentSelectedRI = e.data;
+                    self.domain.currentRIIndex = self.domain.receivingInspectionListData.indexOf(e.data);
+                    self.changeSelectedRow();
+                    self.timeout(() => {
+                        if (!self.doubleClicked) {
+                            self.initializeRiIdentificationFields();
+                        }
+                    }, 350);
+                }
             }
         };
 

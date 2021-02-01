@@ -1,4 +1,4 @@
-// LINT_TAG C6E99702AE14BE660FC630E8778B1A6127AE2DDC6A29BF7E626BCC075CEE91B6
+// LINT_TAG EABE0B62A6FAEDA03E74FEEEF0B12FC8DF292F3BB58332AA9DF5D539506273
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -149,10 +149,12 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (!this.relationDataEdited) {
-                this.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!this.relationDataEdited) {
+                    this.currentSelectedRecord = e.data;
+                }
+                this.changeSelectedRow();
             }
-            this.changeSelectedRow();
         };
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('rowPrepared', e);

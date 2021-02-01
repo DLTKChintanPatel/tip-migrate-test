@@ -1,4 +1,4 @@
-// LINT_TAG 9FA77511E06840DEF1EFCD054A5C7D22D727863F24C5CC6E1A7447E17AABEFB1
+// LINT_TAG 47F5E5463AD8B944B2EE2472B50F81E4F23A55E2437BCAEAD286E35DCFB4862E
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -134,15 +134,17 @@ class NonTraceableResultController extends RIResultController {
             getToolBarConfig(e, self, self.RINonTraceableResultGridContainer, self.RINonTraceableResultGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                let rowData = e.data;
-                if (rowData && rowData.ncsn) {
-                    this.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn });
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    let rowData = e.data;
+                    if (rowData && rowData.ncsn) {
+                        this.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn });
+                    }
+                } else {
+                    this.domain.currentRINonTraceableResultRecord = e.data;
+                    this.domain.currentRINonTraceableResultIndex = this.domain.RINonTraceableResultData.indexOf(e.data);
+                    this.changeSelectedRow();
                 }
-            } else {
-                this.domain.currentRINonTraceableResultRecord = e.data;
-                this.domain.currentRINonTraceableResultIndex = this.domain.RINonTraceableResultData.indexOf(e.data);
-                this.changeSelectedRow();
             }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;

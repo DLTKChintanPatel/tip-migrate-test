@@ -1,7 +1,7 @@
-// LINT_TAG 37A0D95BA9BD3C290E1D464D3D86860C4EB9B8E8706E1D47E840B4AA1418048A
+// LINT_TAG 7DC20F5E7671ECE2E5DBAD3FCF6D735CF495AF97E533711A62B67403A809F83C
 'use strict';
 import $log from 'hlog';
-import RiSkipLotGeneralController from '../riSkipLotGeneral.controller'
+import RiSkipLotGeneralController from '../riSkipLotGeneral.controller';
 import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -105,13 +105,15 @@ class RiSkipLotGeneralListController extends RiSkipLotGeneralController {
             getToolBarConfig(e, self, self.riSkipLotGeneralGridContainer, self.riSkipLotGeneralListGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.riskiplotgeneral.riskiplotgeneralformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.riskiplotgeneral.riskiplotgeneralformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

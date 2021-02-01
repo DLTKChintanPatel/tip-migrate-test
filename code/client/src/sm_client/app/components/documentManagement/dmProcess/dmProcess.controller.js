@@ -1,4 +1,4 @@
-// LINT_TAG 43310D4C397BD6AB284CA40FEAD467F724007AC6B46704F980E6D3D6F06A1B7D
+// LINT_TAG E369EAA1E3EB12278B65F5AF72B421A46EDF7A88930493390CDE35F3FF04EA21
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -141,9 +141,11 @@ class dmProcessController extends ComponentController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.departmentRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.dmTypeSelectOkClick();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.departmentRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.dmTypeSelectOkClick();
+                }
             }
         };
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 66C0C906AD3457680E3CFA5AF8EBB7CCDCF4B32DC1ECE8CD54CFA99AD58B8BD
+// LINT_TAG BB8880C3AFF1FBA8070D72E1BB4B26C2C0585A0219C75D8DC26A66DB474F98D9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -79,7 +79,7 @@ class WorkOrderOperationStepsFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.timeout(() => {
                     this.workOrderOperationStepsGridClickOK();
                 }, 0);

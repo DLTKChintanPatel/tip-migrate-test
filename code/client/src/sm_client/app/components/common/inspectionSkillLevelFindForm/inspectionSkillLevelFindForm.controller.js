@@ -1,4 +1,4 @@
-// LINT_TAG 4CC3498CA899D1BDB1B30876609AD2FE023D9E735746275F2212E24DE669D8F9
+// LINT_TAG 4AFF3A545C8266614DA423B18FBF0CCB0AD79906E0DE2D8269E24E42B79A4FCD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -91,11 +91,13 @@ class InspectionSkillLevelFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.skillLevelRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickSkillLevelOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.skillLevelRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickSkillLevelOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

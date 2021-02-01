@@ -1,4 +1,4 @@
-// LINT_TAG 2D7ACF61DC8B38A8B440780D54E38574C69FB179DA2B44C9F3C28F88F6674494
+// LINT_TAG D74FBAFE9A4CE02B73A9EB5CC0643B07B5C792DFB64677C21EEC89FD298F46D1
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -266,12 +266,14 @@ class InventoryMasterListController extends InventoryMasterController {
             e.toolbarOptions.items.unshift(settings);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                self.$state.go('app.inventorymaster.inventory');
-            } else {
-                self.domain.currentSelectedIM = e.data;
-                self.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(e.data);
-                self.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.$state.go('app.inventorymaster.inventory');
+                } else {
+                    self.domain.currentSelectedIM = e.data;
+                    self.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(e.data);
+                    self.changeSelectedRow();
+                }
             }
         };
 

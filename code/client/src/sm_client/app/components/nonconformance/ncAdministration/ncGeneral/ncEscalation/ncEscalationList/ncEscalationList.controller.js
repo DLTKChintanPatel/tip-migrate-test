@@ -1,4 +1,4 @@
-// LINT_TAG 80C87F3A384CE34FF939ED68477577BD6EDE4D939471B6F9AD6CF91AEF7B6EB2
+// LINT_TAG 8D8EE542AD3A06DC13B7B632D8ABBB8C130B9926497A9E5371D54707B4966E74
 'use strict';
 import $log from 'hlog';
 import ncEscalationController from '../ncEscalation.controller';
@@ -89,11 +89,13 @@ class ncEscalationListController extends ncEscalationController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.ncescalation.ncescalationresult');
-            } else {
-                self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
-                self.domain.selectedEscalation = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.ncescalation.ncescalationresult');
+                } else {
+                    self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
+                    self.domain.selectedEscalation = e.data;
+                }
             }
         };
         return gridConfig;

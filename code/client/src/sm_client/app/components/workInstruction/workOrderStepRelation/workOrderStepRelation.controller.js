@@ -1,4 +1,4 @@
-// LINT_TAG 4FBA17092D1D5C9CB87CA1E028631E8044F689C109161A350FA528A4390A9B88
+// LINT_TAG D13E8A90E4D6FAEB40F12EDF55CE2A19EB587452DDB62C381C7E94C997E6F784
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -733,10 +733,12 @@ class WOOpStepRelController extends WorkInstructionController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.getSpecificInstructionList(self.selectedStep, true);
-            } else {
-                this.getSpecificInstructionList(self.selectedStep, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.getSpecificInstructionList(self.selectedStep, true);
+                } else {
+                    this.getSpecificInstructionList(self.selectedStep, false);
+                }
             }
         };
 

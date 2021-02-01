@@ -1,4 +1,4 @@
-// LINT_TAG 9E19EB6B11BB5C9575AA773BA5CCFF03DDA50559A3B4FC738BF43F555996BBB6
+// LINT_TAG 60F6F41D2D90C5AF1340A920B2BE90AB9521DCBC55342BC6DC4E47325A8E932F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -349,8 +349,10 @@ class RITraceabilityController extends ReceivingInspectionController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedTrace = e.data;
-            this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedTrace = e.data;
+                this.changeSelectedRow();
+            }
         };
         gridConfig.onEditingStart = (row) => {
             this.currentSelectedTrace = row.data;

@@ -1,4 +1,4 @@
-// LINT_TAG F95E7F7813F643787A2D2224836C70341774AF56724B775A411FF803D28F34B
+// LINT_TAG FE298AE1402A21E87C913FAF625BDC92A68A032A87C1EF514EECD16940830C95
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -514,7 +514,7 @@ class TmPersonnelMasterController extends ComponentController {
             superOnContentReady(e);
         };
         gridConfig.onRowClick = (e) =>{
-            if (fromScreen == "TM_PM") {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && fromScreen == "TM_PM") {
                 this.loadCommentText(e);
             }
         };

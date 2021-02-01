@@ -1,9 +1,9 @@
-// LINT_TAG 1D02913ABF9EECC7EF1DC117E0B571183BF60EEA5A0D2E0F7FF75F1FDBCC5521
+// LINT_TAG D079FEEF4694E7C6FA2096E01CCE88228FA0435682FA58F84E5FCAB1A7F5FBF1
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 
 class RiPartGroupListController extends PartGroupToCommonRelationController {
     constructor(riPartGroupListService, dataService, $state, ripartgrouptocommonrelationdomain, $stateParams, $q, $scope) {
@@ -88,10 +88,10 @@ class RiPartGroupListController extends PartGroupToCommonRelationController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.changeState();
             }
-        }
+        };
         gridConfig['onDisposing'] = (e) => {
             
             this.domain.partGroupGridState = e.component.state() ;

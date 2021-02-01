@@ -1,7 +1,7 @@
-// LINT_TAG 9921F47B780E136A68B79DE6BA8D2FDE45DC2C7552E433E75B50345401C785F0
+// LINT_TAG 1639E8B3AE25730DC1AE5CA8CD678B0AF5DB4A1D5846A6EF590FBCEC4E4A4FAD
 'use strict';
 import $log from 'hlog';
-import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller'
+import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller';
 import GridController from './../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -105,13 +105,15 @@ class RiPriorityByPoLineNumberListController extends RiPriorityByPoLineNumberCon
             getToolBarConfig(e, self, self.riPriorityByPoLineNumberGridContainer, self.riPriorityByPoLineNumberGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.riprioritybypolinenumber.riprioritybypolinenumberformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.riprioritybypolinenumber.riprioritybypolinenumberformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

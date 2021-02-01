@@ -1,4 +1,4 @@
-// LINT_TAG 17DF7D9EEFFFEA04EBE8AA26A57B4FD4823EBCCA38CE2DCB5D84AACE77C921EC
+// LINT_TAG 1CC8B4EA0710B7AD76824B0D8FE1CC5312C697C1DCA7FE793C063E33A01138CE
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -123,10 +123,12 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info( 'onRowClick', e );
-            if (this.lastRowCLickedId == e.rowIndex) {
-                this.$state.go("app.accesscontrol.businessunitsetup.businessunitactivation");
-            } else {
-                this.lastRowCLickedId = e.rowIndex;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (this.lastRowCLickedId == e.rowIndex) {
+                    this.$state.go("app.accesscontrol.businessunitsetup.businessunitactivation");
+                } else {
+                    this.lastRowCLickedId = e.rowIndex;
+                }
             }
         };
 

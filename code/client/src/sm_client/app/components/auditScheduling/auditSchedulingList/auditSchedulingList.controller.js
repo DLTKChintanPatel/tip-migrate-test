@@ -1,4 +1,4 @@
-// LINT_TAG 610C2452BEDAC8D58504950C5A6C847CC0E8B6EA4CFD26037E934D95B312672D
+// LINT_TAG 101B1A7CC3F5E58B9CBB94977B4B1C7E5E207C2A4597ADFE6B616FE4679FA2EE
 'use strict';
 import $log from 'hlog';
 import AuditSchedulingController from '../auditScheduling.controller';
@@ -39,7 +39,9 @@ class AuditSchedulingListController extends AuditSchedulingController {
         this.gridConfig['columnResizingMode'] = 'widget';
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
-            this.navigateBasedOnStatus(e.data, this.fromState);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.navigateBasedOnStatus(e.data, this.fromState);
+            }
         };
 
         let superOnContentReady = this.gridConfig['onContentReady'];
@@ -97,7 +99,7 @@ class AuditSchedulingListController extends AuditSchedulingController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig['onRowClick'] = (e) => {
-            if ( gridDoubleClick(e) ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.amTypeSelectOkClick();
             }
         };

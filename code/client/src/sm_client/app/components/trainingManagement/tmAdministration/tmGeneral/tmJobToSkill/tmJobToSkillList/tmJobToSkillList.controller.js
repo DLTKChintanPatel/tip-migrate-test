@@ -1,7 +1,7 @@
-// LINT_TAG F08B010761342DB9A28ECF1877B9949B7D2DB7B8D21CC8EE3E6ADF6EE0B0B97E
+// LINT_TAG 5917EB68C0F52F12626D03D3B1B4DA05538FA2B8D9AC7C527F27D0535EC1F55
 'use strict';
 import $log from 'hlog';
-import TmJobToSkillController from '../tmJobToSkill.controller'
+import TmJobToSkillController from '../tmJobToSkill.controller';
 import GridController from './../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -117,12 +117,14 @@ class TmJobToSkillListController extends TmJobToSkillController {
             getToolBarConfig(e, self, self.tmJobToSkillGridContainer, self.tmJobToSkillGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.trainingmanagement.tmjobtoskill.tmjobtoskillrelation');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.trainingmanagement.tmjobtoskill.tmjobtoskillrelation');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.currentTmJobToSkillGridResults.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.currentTmJobToSkillGridResults.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

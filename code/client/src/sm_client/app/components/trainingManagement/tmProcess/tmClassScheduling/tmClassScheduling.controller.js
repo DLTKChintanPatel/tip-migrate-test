@@ -1,4 +1,4 @@
-// LINT_TAG 62DDAF220EB70C250664C3850666EAAA5997C0A2B3E9F4C6BB930F8489C23E19
+// LINT_TAG 47F276A8BA4C3A312CD3E596DB4F9B2F61A0BDDF2AF8DAA33D05C616A5588531
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -517,7 +517,9 @@ class TmClassSchedulingController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.setAuditMemo( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setAuditMemo( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

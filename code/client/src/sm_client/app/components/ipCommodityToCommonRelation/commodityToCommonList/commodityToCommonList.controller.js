@@ -1,4 +1,4 @@
-// LINT_TAG 7032D1B609E7D16B629326622A9596F805F5CAD2C7331FC0E5448948EC38B3
+// LINT_TAG 332CD7D86C9377E297A48598678EA59F4170D26F1C7CE674BADBB15296DFEF3A
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -130,25 +130,26 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
                     dataGrid.repaint();
                 }
             }
-        }
+        };
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.ipcommoditytocommonrelation.commoditytocommoncriteria");
-            } else {
-                this.domain.currentCommodityRecordIndex = this.domain.currentCommodityCodeGridResults.indexOf( e.data );
-                this.domain.currentSelectedCommodityRecord = this.domain.currentCommodityCodeGridResults[this.domain.currentCommodityRecordIndex];
-                this.changeSelectedRow()
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.ipcommoditytocommonrelation.commoditytocommoncriteria");
+                } else {
+                    this.domain.currentCommodityRecordIndex = this.domain.currentCommodityCodeGridResults.indexOf( e.data );
+                    this.domain.currentSelectedCommodityRecord = this.domain.currentCommodityCodeGridResults[this.domain.currentCommodityRecordIndex];
+                    this.changeSelectedRow();
+                }
             }
-        }
+        };
         return gridConfig;
     }
 
-    changeSelectedRow(){
+    changeSelectedRow() {
         let dataGrid = getGridInstance(this.commodityListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedCommodityRecord, false);
         this.scrollToSelectedListRow( dataGrid, this.domain.currentCommodityRecordIndex );

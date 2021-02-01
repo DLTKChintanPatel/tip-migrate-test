@@ -1,4 +1,4 @@
-// LINT_TAG 34ECA33E9BBF66AB4F2D05F2FFE34CAB208FCBBFA9726FF0BBA252DF0FC94AF6
+// LINT_TAG E877E18EF722A4CDB2A87AEFCB80E1F7FECB06CE30BFB660262A5EAE67BEF09C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1925,8 +1925,10 @@ class ncDispositionController extends NonconformanceController {
         gridConfig.height = 250;
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
-            this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
+                this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
+            }
         };
         return gridConfig;
     }
@@ -1951,8 +1953,10 @@ class ncDispositionController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let ncTaskCodeRowData = e.data;
-            this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let ncTaskCodeRowData = e.data;
+                this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged Template', e );
@@ -2257,7 +2261,7 @@ class ncDispositionController extends NonconformanceController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.selectLlBom();
             }
         };
@@ -2293,7 +2297,7 @@ class ncDispositionController extends NonconformanceController {
         // let parentScope = this.$scope.$parent.$parent.vm;
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs( this.ncTypeListGridContainerFailChain );
         this.ncTypeListGridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.createChildNc();
             }
         };
@@ -3786,12 +3790,14 @@ class ncDispositionController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForTrace', e );
-            this.setDataToGlobalVar( e );
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length > 0) {
-                this.enableDisableSplitButton(keys[0]);
-            } else {
-                this.isSplitDisabled = true;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+                var keys = e.component.getSelectedRowKeys();
+                if (keys.length > 0) {
+                    this.enableDisableSplitButton(keys[0]);
+                } else {
+                    this.isSplitDisabled = true;
+                }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -3823,7 +3829,9 @@ class ncDispositionController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForAssign', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -4929,7 +4937,9 @@ class ncDispositionController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

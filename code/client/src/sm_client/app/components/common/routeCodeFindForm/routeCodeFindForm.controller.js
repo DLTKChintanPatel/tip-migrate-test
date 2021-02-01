@@ -1,4 +1,4 @@
-// LINT_TAG 13652A8C70D1B2BA0B0332BB9A2AA0607F39526C1D524B5B3BA56549E9C0429F
+// LINT_TAG 885F0DCC386049E65C14A952A3F6BBEF883AE6822471593FC9A03B8F3406915F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -158,12 +158,14 @@ class RouteCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.routeCodeRowData = e.data;
-            this.loadRouteCodeStepOperations();
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.routeCodeGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.routeCodeRowData = e.data;
+                this.loadRouteCodeStepOperations();
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.routeCodeGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 32B62256E5DF6A4162D3C1FD1EEE326F3817DBFA863464C2E95DB24A1B58E65A
+// LINT_TAG CB07CA8D50D470093E151CA8271D2C9E9EFAD757D5E9AEC51A3F2E8212A3AC36
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -86,10 +86,10 @@ class AmAuditTypeListController extends AuditTypeToCommonRelationController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.changeState();
             }
-        }
+        };
         gridConfig['onDisposing'] = (e) => {
             
             this.domain.auditTypeGridState = e.component.state() ;

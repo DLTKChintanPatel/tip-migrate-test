@@ -1,4 +1,4 @@
-// LINT_TAG 85E06C5AAD71AEDEB20B6AA2294761184AC4BC9FB43F7A73F03DAED2AC818D25
+// LINT_TAG 5E8062819FEA74629C878866E3F3BBD4F627C2C7901209B3D3E8C8A42B082743
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -166,15 +166,17 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             //     this.showDocument( e.data );
             // }
             $log.info( 'onRowClick', e );
-            this.DMListRowSelectedData = e.data;
-            var dmsn = e.data.dmsn;
-            this.parentDmNumber = dmsn;
-            if (dmsn === undefined) {
-                e.cancel = true;
-                return;
-            }
-            if (gridDoubleClick(e)) {
-                this.validationBeforeDownload(e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.DMListRowSelectedData = e.data;
+                var dmsn = e.data.dmsn;
+                this.parentDmNumber = dmsn;
+                if (dmsn === undefined) {
+                    e.cancel = true;
+                    return;
+                }
+                if (gridDoubleClick(e)) {
+                    this.validationBeforeDownload(e);
+                }
             }
         };
 

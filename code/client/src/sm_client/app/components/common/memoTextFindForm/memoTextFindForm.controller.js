@@ -1,4 +1,4 @@
-// LINT_TAG EA1EBA2504415D27A00DBD17A651E3776F6653FF5D4DD99D615DBB335B33DAD9
+// LINT_TAG 90F20B01D9F01D4D4F5FB7166AE5C18E6F72B69E3DFC25B5AB78A0F00E2DAA2E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -131,12 +131,14 @@ class MemoTextFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.memoTextRowData = e.data;
-            this.getMemoText();
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.memoTextGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.memoTextRowData = e.data;
+                this.getMemoText();
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.memoTextGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

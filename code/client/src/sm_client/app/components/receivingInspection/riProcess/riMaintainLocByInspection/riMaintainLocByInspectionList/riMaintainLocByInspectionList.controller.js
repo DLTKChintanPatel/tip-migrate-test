@@ -1,4 +1,4 @@
-// LINT_TAG 84635231D52702234D08AA00D63056199FF23ECF45BD8C0A71B404E3ED9482F4
+// LINT_TAG 1E7DA1465CE9D5D6552B6D3B0A237B783F367409FC715F4FEB784E375BACF2B3
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -106,15 +106,17 @@ class RiMaintainLocByInspectionListController extends RiMaintainLocByInspectionC
         }
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.rimaintainlocbyinspection.rimaintainlocbyinspectiondetail");
-            } else {
-                this.domain.originalSelectedRecord = e.data;
-                this.domain.currentSelectedRecord = angular.copy(e.data);
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.updateReadOnly();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.rimaintainlocbyinspection.rimaintainlocbyinspectiondetail");
+                } else {
+                    this.domain.originalSelectedRecord = e.data;
+                    this.domain.currentSelectedRecord = angular.copy(e.data);
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.updateReadOnly();
+                }
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.riMaintainLocByInspectionListGridContainer, self.riMaintainLocByInspectionListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.riMaintainLocByInspectionListGridContainer, self.riMaintainLocByInspectionListGenericName, self.gridConfigList, self.vari[0]);

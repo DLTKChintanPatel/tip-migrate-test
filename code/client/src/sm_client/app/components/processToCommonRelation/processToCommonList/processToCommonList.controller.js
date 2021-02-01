@@ -1,4 +1,4 @@
-// LINT_TAG B38B33DFBD71D95A6332826B6FCEA8C96FC1FF82F78E60002C7D8E17862068D5
+// LINT_TAG D4F8EE0364ECB2A05F85603AB652C8222F5AA877FD6C1B00FF5D21848B4C7B71
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -122,11 +122,13 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.$state.go( "app.processtocommonrelation.processtocommoncriteria" );
-            } else {
-                this.domain.currentSelectedProcessRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.currentProcessToCommonGridResults.indexOf( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go( "app.processtocommonrelation.processtocommoncriteria" );
+                } else {
+                    this.domain.currentSelectedProcessRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.currentProcessToCommonGridResults.indexOf( e.data );
+                }
             }
         };
         return gridConfig;

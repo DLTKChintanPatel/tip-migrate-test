@@ -1,4 +1,4 @@
-// LINT_TAG 114BD88C68E7A3260CFE2A21B182BC02C1B39EE775BDA16EDF85A4E14B26EA77
+// LINT_TAG 8F441622AF0D7C062C9D9CDB383DCE62299F4FD54BB965DE6A5E942FB906488C
 'use strict';
 import $log from 'hlog';
 import ImSetupController from '../imSetup.controller';
@@ -60,19 +60,20 @@ class RevisionHistoryController extends ImSetupController {
                     this.domain.currentSelectedRecord = {};
                 }
             } else {
-                dataGrid.selectRows([this.domain.currentSelectedRecord]);
+                dataGrid.selectRows([ this.domain.currentSelectedRecord ]);
             }
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.imsetup.validation');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.imsetup.validation');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;
     }
-
 }
 
 export default RevisionHistoryController;

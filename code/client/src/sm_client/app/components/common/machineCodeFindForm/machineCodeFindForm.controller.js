@@ -1,4 +1,4 @@
-// LINT_TAG D61A9555D9EAA2894AB43BC3526FD5D36CD4690E315BA12C69BB737D5720CCAA
+// LINT_TAG B45BFACD81918547AFD3CABA813471669AEECA105BAE75848094D4ADD7579689
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -97,11 +97,13 @@ class MachineCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.machineRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickMachineOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.machineRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickMachineOkFunction();
+                    }, 0);
+                }
             }
         };
         // gridConfig.stateStoring = initGridStateStoring(self, self.findMachineListGridContainer, self.findMachineListGenericName);

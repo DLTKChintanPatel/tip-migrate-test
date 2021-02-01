@@ -1,4 +1,4 @@
-// LINT_TAG 9C192AE668E2C70BE7D89C97BDE42FDE07E6FC098E6F4E580350FD85B885D4AB
+// LINT_TAG 43045618011619E839A7FE9BA4BF8CF16041B7A9FBA5969CB0DD87CE39DE8011
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1392,8 +1392,10 @@ class DmParentDocumentController extends dmEvaluationController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            let dmsn = e.data.dmsn;
-            this.parentDmNumber = dmsn;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let dmsn = e.data.dmsn;
+                this.parentDmNumber = dmsn;
+            }
         };
 
         return gridConfig;

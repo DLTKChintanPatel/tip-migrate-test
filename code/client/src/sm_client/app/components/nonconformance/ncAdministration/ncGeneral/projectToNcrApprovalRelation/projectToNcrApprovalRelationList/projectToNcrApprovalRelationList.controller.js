@@ -1,4 +1,4 @@
-// LINT_TAG 1900EBC7998848723C71FC1250EA229EC69D3A217666160074694DC44CB01970
+// LINT_TAG 58D4E47FBC6F09F26456AB177A78BCB14AD90319E77E26DF48DA8B633A25EB76
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -85,12 +85,14 @@ class projectToNcrApprovalRelationListController extends projectToNcrApprovalRel
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navigateToResultRelTab();
-                // self.getProjectData(self.domain.selectedProject, true);
-            } else {
-                self.domain.selectedProjectIndex = self.domain.projectList.indexOf(e.data);
-                self.domain.selectedProject = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navigateToResultRelTab();
+                    // self.getProjectData(self.domain.selectedProject, true);
+                } else {
+                    self.domain.selectedProjectIndex = self.domain.projectList.indexOf(e.data);
+                    self.domain.selectedProject = e.data;
+                }
             }
         };
         return gridConfig;

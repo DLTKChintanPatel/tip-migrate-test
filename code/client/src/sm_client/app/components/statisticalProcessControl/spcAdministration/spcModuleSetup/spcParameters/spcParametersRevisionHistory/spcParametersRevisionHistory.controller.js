@@ -1,7 +1,7 @@
-// LINT_TAG 259C2A66D6AE381285D3A2AF67BC1E221508D9DB81DF38735410CEFAF9450E8A
+// LINT_TAG 72F2F53F8949E854845338B5B9AF82DB035B478C64F8D9E8186F65B27AC8FD8A
 'use strict';
 import $log from 'hlog';
-import SpcParametersController from '../spcParameters.controller'
+import SpcParametersController from '../spcParameters.controller';
 import GridController from './../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -128,12 +128,14 @@ class SpcParametersRevisionHistoryController extends SpcParametersController {
             getToolBarConfig(e, self, self.spcParametersRevisionHistoryGridContainer, self.spcParametersRevisionHistoryGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.statisticalprocesscontrol.spcparameters.spcparametersgeneral');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.gridDataResults.findIndex(item => item.spcSetupPk == e.data.spcSetupPk);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.statisticalprocesscontrol.spcparameters.spcparametersgeneral');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.gridDataResults.findIndex(item => item.spcSetupPk == e.data.spcSetupPk);
+                    this.changeSelectedRow();
+                }
             }
         };
 

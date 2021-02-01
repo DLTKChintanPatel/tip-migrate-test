@@ -1,4 +1,4 @@
-// LINT_TAG C25A6A02F6DD426F5C4C72AD75B28A9E4B12314633D8A8C727E94F8BEE3BBBE5
+// LINT_TAG 5F9E9950DCE06C9670FEDDDC97FEAFE15FF9937680950A55A2EDD663976B4B40
 'use strict';
 import $log from 'hlog';
 import SnProcReportTypeController from '../snProcReportType.controller';
@@ -191,16 +191,16 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navigateToDetailPage();
                 } else {
                     this.domain.currentSnProcReportTypeRecordIndex = this.domain.currentGridResults.indexOf( e.data );
                     this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentSnProcReportTypeRecordIndex];
                     this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                    this.changeSelectedRow()
+                    this.changeSelectedRow();
                 }
-            
-
+            }
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );

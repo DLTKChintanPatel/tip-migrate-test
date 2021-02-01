@@ -1,4 +1,4 @@
-// LINT_TAG 62EF647952C6CC6B2C619EFFFD7E02CB0DCBCD0FC0F43B01EAC6C1A1934478F2
+// LINT_TAG A189235BEE13C561951E526DE7BEF07DE63198A63ED2E939DB51C4462C339790
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -224,7 +224,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             e.toolbarOptions.items.unshift(mr);
         };
         gridConfig.onRowClick = (e) => {
-            if (e.key) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (this.doubleClickDelay) {
                     this.doubleClickDelay = false;
                     this.domain.currentSelectedRI = e.data;

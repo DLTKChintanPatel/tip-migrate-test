@@ -1,4 +1,4 @@
-// LINT_TAG 1BAE54332D340F54B566BA36AB163FC4591C47A2B6C63F21BC8A0602679CC45A
+// LINT_TAG 4AEC0D0044102C60B4385A506A1BA67D68258C1F18BFE192B46FA9502FD70FEE
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -127,8 +127,10 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            this.setClauseCode(e.data);
-            this.currentClauseCodeIndex = e.rowIndex;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setClauseCode(e.data);
+                this.currentClauseCodeIndex = e.rowIndex;
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

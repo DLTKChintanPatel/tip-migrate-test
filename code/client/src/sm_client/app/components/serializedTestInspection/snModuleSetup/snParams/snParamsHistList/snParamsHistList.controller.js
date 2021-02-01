@@ -1,4 +1,4 @@
-// LINT_TAG 5A12FB2EB9938A33A9C9B06979E076035E31EBA9B53822E68412957D72E16732
+// LINT_TAG C792844AE6CC2F8FA629DBDD2A502C79C79F042CA2DC048CD5CFB6E64B3F855E
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -154,13 +154,15 @@ class SnParamsHistListController extends SnParamsController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.navigateToValidationPage();
-            } else {
-                this.domain.currentSnParamsRecordIndex = this.domain.snParamsGridData.indexOf( e.data );
-                this.domain.selectedListRow = this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
-                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navigateToValidationPage();
+                } else {
+                    this.domain.currentSnParamsRecordIndex = this.domain.snParamsGridData.indexOf( e.data );
+                    this.domain.selectedListRow = this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
+                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.snParamsHistListGridContainer, self.snParamsHistListGenericName );

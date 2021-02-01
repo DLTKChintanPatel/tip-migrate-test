@@ -1,4 +1,4 @@
-// LINT_TAG 6DA1010B9AC1DBEEFF4B59DE863B00EBFEA41C2C387337AA7E90408FF3E09D7A
+// LINT_TAG AFE53185DF77B142BBFF71CBA7816FA94CA7CABAFCB41152E93AD4EF2E663D8C
 'use strict';
 import $log from 'hlog';
 import TmRoomSetupController from '../tmRoomSetup.controller';
@@ -113,11 +113,13 @@ class TmRoomSetupListController extends TmRoomSetupController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

@@ -1,7 +1,7 @@
-// LINT_TAG C6CE016E89D4AC982BF88EB5E58D404DDF6F0B0A7FCE02A08D03B0E9EA2B339B
+// LINT_TAG BE5F7297BF24BEA5F8170F5F38C037F87DBEBB9B90C244F73C185304C5172AF3
 'use strict';
 import $log from 'hlog';
-import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
+import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller';
 import GridController from './../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -105,13 +105,15 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
             getToolBarConfig(e, self, self.riPriorityByPartNumberGridContainer, self.riPriorityByPartNumberGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.riprioritybypartnumber.riprioritybypartnumberformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.riprioritybypartnumber.riprioritybypartnumberformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

@@ -1,4 +1,4 @@
-// LINT_TAG CFFBF91E8658AB584F30643FCEA27CD5CE7346FA08F4BCE84E5816A30C042EB3
+// LINT_TAG 7847B7087D3EFF9EA20D8E3CB386391FC5BC0CD711E8F3C43F3780E9A9ECA8AA
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -84,11 +84,13 @@ class factoryToDispositionRelationListController extends factoryToDispositionRel
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.getFactoryData(self.domain.selectedFactory, true);
-            } else {
-                self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(e.data);
-                self.domain.selectedFactory = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.getFactoryData(self.domain.selectedFactory, true);
+                } else {
+                    self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(e.data);
+                    self.domain.selectedFactory = e.data;
+                }
             }
         };
         return gridConfig;

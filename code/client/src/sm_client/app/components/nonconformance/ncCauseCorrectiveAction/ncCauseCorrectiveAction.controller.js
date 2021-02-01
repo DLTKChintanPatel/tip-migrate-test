@@ -1,4 +1,4 @@
-// LINT_TAG 70CC1F6411927C9625E76648372AD328622BDBA33706A6C72C3BB75F5A2B9391
+// LINT_TAG D3E3C8683C815EFF748101BF133C570852EF98191329CD8C958A6E308F78A5FF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1313,7 +1313,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

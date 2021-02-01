@@ -1,4 +1,4 @@
-// LINT_TAG 80B2273BAB1E1CA3628FC25C0F7682CFBDF80D309FE98D4ED6A08039BAC8A156
+// LINT_TAG A1F330BED440CBE2A5608F7D7076E6456A10FF86C2716475A5CE72CDF76331A5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -94,11 +94,13 @@ class FedSupplyCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.fedSupplyCodeRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickfedSupplyCodeOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.fedSupplyCodeRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickfedSupplyCodeOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

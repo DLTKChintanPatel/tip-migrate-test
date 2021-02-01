@@ -1,4 +1,4 @@
-// LINT_TAG AF6BF3DA8F55927DADB3162AA25F44E6C67A93A3CBF610455BDAFCAF5EC63F97
+// LINT_TAG 1AD2368AA2437A1F49BCAEF1FBF455290D8194C85826F2792EBF493EFB3C8C2F
 'use strict';
 import $log from 'hlog';
 import ncProcessReportTypeController from '../ncProcessReportType.controller';
@@ -78,11 +78,13 @@ class ncProcessReportTypeListController extends ncProcessReportTypeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToGeneralTab(); 
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToGeneralTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;

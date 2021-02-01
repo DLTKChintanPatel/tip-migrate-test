@@ -1,4 +1,4 @@
-// LINT_TAG 9FDA1EE7DF7DFC3F1A71324B44EE7DC8A9AAF1D0A96761A5AB992C5D304A8DEA
+// LINT_TAG F21FFE06735DB35DC8BEC674DC5EB47711ACFBC60621FF9E0339C782845C0434
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -214,10 +214,7 @@ class DashboardController extends ComponentController {
         gridConfig.onRowClick = ( e ) => {
             if (e.rowType === "data" && e.data ) {
                 self.currentSelectedActionCountGridRow = e.data;
-                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                    self.changeLabelOfuserSupervisedBy(self.currentSelectedActionCountGridRow.loginid);
-                    
-                }
+                self.changeLabelOfuserSupervisedBy(self.currentSelectedActionCountGridRow.loginid);
             }
         };
         gridConfig.height = 200;
