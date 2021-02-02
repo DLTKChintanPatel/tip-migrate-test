@@ -1,4 +1,4 @@
-// LINT_TAG F243CD02D4B701AB8C07ACE22CF74B51972AD1CDFA9B9A47B4D1A82D39376E9B
+// LINT_TAG 3EDC0E898F37A0A09D94D21576CF46774E20676B3E2C5B8E5DF834E66F3CFFDC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpSampLevel;
+import com.tiptech.tipqadatamodel.domain.IpSampLevelHist;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
@@ -42,7 +43,9 @@ import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -3689,5 +3692,170 @@ public class InspectionDAO extends BaseDAO {
         return resultList;
     }
 
+    @Transactional
+    public List<IpSampLevelHist> getIpSampLevelHistList(long ipMasterPk, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
 
+        Criteria cr = session.createCriteria(IpSampLevelHist.class);
+        cr.add(Restrictions.in("ipMasterPk", ipMasterPk));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<IpSampLevelHist> response = cr.list();
+        return response;
+    }
+
+    @Transactional
+    public List<IpSampLevel> getIpSampLevel(IpSampLevelQueryRequestDTO request) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpSampLevel.class);
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.add(Restrictions.eq("ipMasterPk", request.getIpMasterPk()));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        List<IpSampLevel> ipSampLevels = cr.list();
+        return ipSampLevels;
+    }
+
+    public List<IpMaster> getIpMasterList(IpMasterRelationQueryDTO request) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT DISTINCT IP_MASTER.IP_MASTER_PK, PART_NUMBER, OPERATION_CODE, IP_MASTER.R_STATUS, IP_MASTER.BUSINESS_UNIT ");
+        sql.append(" FROM IP_MASTER LEFT JOIN IP_SAMP_LEVEL ");
+        sql.append(" ON IP_MASTER.IP_MASTER_PK = IP_SAMP_LEVEL.IP_MASTER_PK ");
+        sql.append(" WHERE IP_MASTER.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND IP_MASTER.R_STATUS = :rStatus ");
+
+
+        if(!isNullorEmpty(request.getPartNumber())) {
+            if(request.getPartNumber().contains("%") || request.getPartNumber().contains("_")) {
+                sql.append(" AND IP_MASTER.PART_NUMBER LIKE :partNumber ");
+            } else {
+                sql.append(" AND IP_MASTER.PART_NUMBER = :partNumber ");
+            }
+
+        }
+        if(!isNullorEmpty(request.getOperationCode())) {
+            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")) {
+                sql.append(" AND IP_MASTER.OPERATION_CODE LIKE :operationCode ");
+            } else {
+                sql.append(" AND IP_MASTER.OPERATION_CODE = :operationCode ");
+            }
+
+        }
+        if(!isNullorEmpty(request.getCurrLevel())) {
+            if(request.getCurrLevel().contains("%") || request.getCurrLevel().contains("_")) {
+                sql.append(" AND IP_SAMP_LEVEL.CURR_LEVEL LIKE :currLevel ");
+            } else {
+                sql.append(" AND IP_SAMP_LEVEL.CURR_LEVEL = :currLevel ");
+            }
+        }
+        if(!isNullorEmpty(request.getPrevLevel())) {
+            if(request.getPrevLevel().contains("%") || request.getPrevLevel().contains("_")) {
+                sql.append(" AND IP_SAMP_LEVEL.PREV_LEVEL LIKE :prevLevel ");
+            } else {
+                sql.append(" AND IP_SAMP_LEVEL.PREV_LEVEL = :prevLevel ");
+            }
+        }
+        if(!isNullorEmpty(request.getChangeDirection())) {
+            sql.append(" AND IP_SAMP_LEVEL.CHANGE_DIRECTION = :changeDirection ");
+        }
+        if(!isNullorEmpty(request.getChangeId())) {
+            if(request.getChangeId().contains("%") || request.getChangeId().contains("_")) {
+                sql.append(" AND IP_SAMP_LEVEL.CHANGE_ID LIKE :changeId");
+            } else {
+                sql.append(" AND IP_SAMP_LEVEL.CHANGE_ID = :changeId");
+            }
+
+        }
+        if(!isNullorEmpty(request.getChangeSource())) {
+            if(request.getChangeSource().contains("%") || request.getChangeSource().contains("_")) {
+                sql.append(" AND IP_SAMP_LEVEL.CHANGE_SOURCE LIKE :changeSource ");
+            } else {
+                sql.append(" AND IP_SAMP_LEVEL.CHANGE_SOURCE = :changeSource ");
+            }
+        }
+        if(!isNullorEmpty(request.getChangeReason())) {
+            if(request.getChangeReason().contains("%") || request.getChangeReason().contains("_")) {
+                sql.append(" AND IP_SAMP_LEVEL.CHANGE_REASON LIKE :changeReason ");
+            } else {
+                sql.append(" AND IP_SAMP_LEVEL.CHANGE_REASON = :changeReason ");
+            }
+        }
+        if(!isNull(request.getCurrentLevelRevision())) {
+            sql.append(" AND IP_SAMP_LEVEL.CURR_LVL_REV = :currentLevelRevision ");
+        }
+        if(!isNull(request.getChangeDateFrom())) {
+            sql.append(" AND IP_SAMP_LEVEL.CHANGE_DATE > :changeDateFrom ");
+        }
+        if(!isNull(request.getChangeDateTo())) {
+            sql.append("AND IP_SAMP_LEVEL.CHANGE_DATE < :changeDateTo ");
+        }
+
+        if(!isNullorEmpty(request.getDiscontinue())) {
+            sql.append(" AND IP_SAMP_LEVEL.DISCONTINUE = :discontinue ");
+        }
+
+        if(!isNullorEmpty(request.getUseAsSamp())) {
+            sql.append(" AND IP_SAMP_LEVEL.USER_AS_SAMP = :useAsSamp ");
+        }
+        sql.append(" AND (IP_SAMP_LEVEL.R_STATUS IS NULL OR IP_SAMP_LEVEL.R_STATUS = :rStatus)  ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if(!isNullorEmpty(request.getPartNumber())) {
+            query.setParameter("partNumber", request.getPartNumber());
+        }
+        if(!isNullorEmpty(request.getOperationCode())) {
+            query.setParameter("operationCode", request.getOperationCode());
+
+        }
+        if(!isNullorEmpty(request.getCurrLevel())) {
+            query.setParameter("currLevel", request.getCurrLevel());
+        }
+        if(!isNullorEmpty(request.getPrevLevel())) {
+            query.setParameter("prevLevel", request.getPrevLevel());
+        }
+        if(!isNullorEmpty(request.getChangeDirection())) {
+            query.setParameter("changeDirection", request.getChangeDirection());
+        }
+        if(!isNullorEmpty(request.getChangeId())) {
+            query.setParameter("changeId", request.getChangeId());
+        }
+        if(!isNullorEmpty(request.getChangeSource())) {
+            query.setParameter("changeSource", request.getChangeSource());
+        }
+        if(!isNullorEmpty(request.getChangeReason())) {
+            query.setParameter("changeReason", request.getChangeReason());
+        }
+        if(!isNull(request.getCurrentLevelRevision())) {
+            query.setParameter("currentLevelRevision", request.getCurrentLevelRevision());
+        }
+
+        if(!isNull(request.getChangeDateFrom())) {
+            query.setParameter("changeDateFrom", request.getChangeDateFrom());
+        }
+
+        if(!isNull(request.getChangeDateTo())) {
+            query.setParameter("changeDateTo", request.getChangeDateTo());
+        }
+
+        if(!isNullorEmpty(request.getDiscontinue())) {
+            query.setParameter("discontinue", request.getDiscontinue());
+        }
+
+        if(!isNullorEmpty(request.getUseAsSamp())) {
+            query.setParameter("useAsSamp", request.getUseAsSamp());
+        }
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        query.setParameter("rStatus", request.getrStatus());
+        List<IpMaster> response = new ArrayList<>();
+        List<Object []> queryList = query.list();
+        for(Object [] queryObject : queryList) {
+            IpMaster ipMaster = new IpMaster();
+            ipMaster.setIpMasterPk(Long.valueOf(queryObject[0].toString())); /// Index Add
+            ipMaster.setPartNumber((String) queryObject[1]);
+            ipMaster.setOperationCode((String) queryObject[2]);
+            ipMaster.setrStatus((String) queryObject[3]);
+            ipMaster.setBusinessUnit((String) queryObject[4]);
+            response.add(ipMaster);
+        }
+        return response;
+     }
 }
