@@ -1,4 +1,4 @@
-// LINT_TAG 2BD17BDD768EEFB339A45A8DDEF0296116CC1556F579E2D68AB88836BD215ACE
+// LINT_TAG CCE2769D3C88CB8C9F1CAFA7F0A6480FE4A5F2764D1984F727F7720480FDA132
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,15 +35,6 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded, pivotGridCon
                     var chartInstance = $("#pivotgridchartcontainer").dxChart("instance");
                     if (chartInstance) {
                         chartInstance.render();
-                        //pivotGridInstance._refresh();
-                        //let dataSource = pivotGridInstance.getDataSource();
-                        //Hold execution until pivot grid popup open completely
-                        // setTimeout( function () {
-                        //     if ( dataSource._data.rows.length == 0 ) {
-                        //         //load grid to proper size
-
-                        //     }
-                        // }, 250 );
                     }
                 }, 0);
             }
@@ -52,13 +43,18 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded, pivotGridCon
     thisGrid.toolbarOptions.items.unshift( pivotbutton );
 }
 
-export function updatePivotGridConfig ( listGridData, pivotGridContainer, pageScope, globalConfigList, pivotGridContainerGeneric ) {
+export function updatePivotGridConfig ( listGridData, pivotGridContainer, pageScope, globalConfigList, pivotGridContainerGeneric, columns ) {
     pivotGridConfig = new PivotGridController().getPivotGridDefaultConfig(pivotGridContainer, pageScope, globalConfigList, pivotGridContainerGeneric);
     var pivotGridDataSource = new DevExpress.data.PivotGridDataSource({
-        "store": listGridData
+        "store":  listGridData,
+        "fields": columns
     });
     pivotGridConfig.gridConfig.dataSource = pivotGridDataSource;
     pivotGridConfig.fieldChooserOptions.dataSource = pivotGridDataSource;
+    var fieldchooser = $("#pivotgridfieldchoosercontainer").dxPivotGridFieldChooser("instance");
+    if (fieldchooser) {
+        fieldchooser.option("dataSource", pivotGridDataSource);
+    }
     return pivotGridConfig;
 }
 
