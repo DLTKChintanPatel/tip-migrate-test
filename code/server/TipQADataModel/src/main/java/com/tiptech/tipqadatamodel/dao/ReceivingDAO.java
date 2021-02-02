@@ -1,4 +1,4 @@
-// LINT_TAG C6DB625B998E5031B993A32220355FA587218402A91A10DA7364DEDC59FC9B04
+// LINT_TAG 75B45F88D5BFAEC7B0D487AA84011AA63513F4F706A5CA7F8E356A57E414C808
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4001,4 +4001,38 @@ public class ReceivingDAO extends BaseDAO {
 
         return list;
     }
+
+    @Transactional
+    public void updateReceiverRelatedTablesForCombinedReceiver(String tableName, String receiptNum, String receiverNum, String businessUnit) {
+        Session session = null;
+        Transaction tx = null;
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" UPDATE  ").append(tableName);
+        sql.append(" SET RECEIVER_NUM = :receiverNum ");
+        sql.append(" WHERE  RECEIVER_NUM LIKE :receiptNum ");
+        sql.append(" AND BUSINESS_UNIT = :businessUnit ");
+        try{
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("receiverNum", receiverNum);
+            query.setParameter("receiptNum", receiptNum + "-%");
+            query.setParameter("businessUnit", businessUnit);
+            query.executeUpdate();
+            tx.commit();
+        }catch(Exception ex){
+            if(tx != null){
+                tx.rollback();
+            }
+            throw ex;
+        }
+        finally{
+            if(session != null) {
+                session.close();
+            }
+        }
+    }
+
+
 }

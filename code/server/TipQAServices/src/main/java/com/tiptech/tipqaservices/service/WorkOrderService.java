@@ -1,4 +1,4 @@
-// LINT_TAG 2A430E0CCCF5DDFEB427170A4D6F94E335D4DB970D5AD718BB65D949378A6BE
+// LINT_TAG 43E6131798C726D6E6591542FAE0FC1F0FB09B20DA6FA0CFD0C41560450963DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,6 +100,7 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
@@ -351,14 +352,14 @@ public class WorkOrderService {
                                 && nc.getReworkOperationCode().equals(item.getOperationCode())
                                 && nc.getReworkStepOrder() == item.getStepOrder()
                                 && nc.getReworkStepOrderSub() == item.getStepOrderSub()) {
-                            reworkCloseCnt++;
+                            reworkCloseCnt = isStepTheLastInNcWorkFlow(nc, item) ? reworkCloseCnt + 1 : reworkCloseCnt;
                             continue nextNc;
                         }
                         if(StringUtils.isNotEmpty(nc.getHoldOperationCode())
                                 && nc.getHoldOperationCode().equals(item.getOperationCode())
                                 && nc.getHoldStepOrder() == item.getStepOrder()
                                 && nc.getHoldStepOrderSub() == item.getStepOrderSub()) {
-                            holdCloseCnt++;
+                            holdCloseCnt = isStepTheLastInNcWorkFlow(nc, item) ? holdCloseCnt + 1 : holdCloseCnt;
                             continue nextNc;
                         }
                     }
@@ -396,7 +397,7 @@ public class WorkOrderService {
                         && nc.getOperationCode().equals(item.getOperationCode())
                         && nc.getStepOrder() == item.getStepOrder()
                         && nc.getStepOrderSub() == item.getStepOrderSub()) {
-                    closeCnt++;
+                    closeCnt = isStepTheLastInNcWorkFlow(nc, item) ? closeCnt + 1 : closeCnt;
                     continue nextNc;
                 }
 
@@ -1441,23 +1442,13 @@ public class WorkOrderService {
             activateSkillLevelWoClose = true;
         }
 
-        // per Jim Wright, if UsePrvntWoDfltInInt == 'T' then user the gItemMaster settings (if they exist) else use the busUnit settings
-        boolean prvntWoCloseOpenNc = "T".equals(gBusinessUnit.getPrvntWoCloseOpenNc());
-        boolean prvntWoCloseOpenIp = "T".equals(gBusinessUnit.getPrvntWoCloseOpenIp());
-        boolean prvntWoCloseMissingConfig = "T".equals(gBusinessUnit.getPrvntWoCloseMissingConfig());
-        boolean prvntWoCloseIncompConfig = "T".equals(gBusinessUnit.getPrvntWoCloseIncompConfig());
-        boolean prvntWoCloseDeviceConfig = "T".equals(gBusinessUnit.getPrvntWoCloseDeviceConfig());
-        boolean prvntWoCloseRoutedQty = "T".equals(gBusinessUnit.getPrvntWoCloseRoutedQty());
+        boolean prvntWoCloseOpenNc = "T".equals(gItemMaster.getPrvntWoCloseOpenNc());
+        boolean prvntWoCloseOpenIp = "T".equals(gItemMaster.getPrvntWoCloseOpenIp());
+        boolean prvntWoCloseMissingConfig = "T".equals(gItemMaster.getPrvntWoCloseMissingConfig());
+        boolean prvntWoCloseIncompConfig = "T".equals(gItemMaster.getPrvntWoCloseIncompConfig());
+        boolean prvntWoCloseDeviceConfig = "T".equals(gItemMaster.getPrvntWoCloseDeviceConfig());
+        boolean prvntWoCloseRoutedQty = "T".equals(gItemMaster.getPrvntWoCloseRoutedQty());
         boolean configurationRequired = "T".equals(gItemMaster.getConfigurationRequired());
-        if (TRUE_FLAG.equals(gBusinessUnit.getUsePrvntWoDfltInInt())) {
-            // use gItemMaster settings if they exist
-            prvntWoCloseOpenNc = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseOpenNc()) ? "T".equals(gItemMaster.getPrvntWoCloseOpenNc()) : "T".equals(gBusinessUnit.getPrvntWoCloseOpenNc()));
-            prvntWoCloseOpenIp = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseOpenIp()) ? "T".equals(gItemMaster.getPrvntWoCloseOpenIp()) : "T".equals(gBusinessUnit.getPrvntWoCloseOpenIp()));
-            prvntWoCloseMissingConfig = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseMissingConfig()) ? "T".equals(gItemMaster.getPrvntWoCloseMissingConfig()) : "T".equals(gBusinessUnit.getPrvntWoCloseMissingConfig()));
-            prvntWoCloseIncompConfig = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseIncompConfig()) ? "T".equals(gItemMaster.getPrvntWoCloseIncompConfig()) : "T".equals(gBusinessUnit.getPrvntWoCloseIncompConfig()));
-            prvntWoCloseDeviceConfig = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseDeviceConfig()) ? "T".equals(gItemMaster.getPrvntWoCloseDeviceConfig()) : "T".equals(gBusinessUnit.getPrvntWoCloseDeviceConfig()));
-            prvntWoCloseRoutedQty = (StringUtils.isNotBlank(gItemMaster.getPrvntWoCloseRoutedQty()) ? "T".equals(gItemMaster.getPrvntWoCloseRoutedQty()) : "T".equals(gBusinessUnit.getPrvntWoCloseRoutedQty()));
-        }
 
         // Check for Skill Level
         if (activateSkillLevelWoClose) {
@@ -1949,4 +1940,15 @@ public class WorkOrderService {
         return gRoutingList.isEmpty() ?  null : gRoutingList.get(0);
     }
 
+    private boolean isStepTheLastInNcWorkFlow(Nonconform ncRecord, WorkOrderOperationsResponseDTO item) {
+        boolean response = false;
+        Long maxStep = TipUtils.nullSafeMax(ncRecord.getStepOrder(),
+                TipUtils.nullSafeMax(ncRecord.getHoldStepOrder(), ncRecord.getReworkStepOrder()));
+        Long maxStepOrderSub = TipUtils.nullSafeMax(ncRecord.getStepOrderSub(),
+                TipUtils.nullSafeMax(ncRecord.getHoldStepOrderSub(), ncRecord.getReworkStepOrderSub()));
+        if (maxStep != null && maxStepOrderSub != null && maxStep.equals(item.getStepOrder()) && maxStepOrderSub.equals(item.getStepOrderSub())){
+            response = true;
+        }
+        return response;
+    }
 }

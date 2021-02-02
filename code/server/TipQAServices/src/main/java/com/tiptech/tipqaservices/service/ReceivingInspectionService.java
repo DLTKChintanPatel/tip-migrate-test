@@ -1,4 +1,4 @@
-// LINT_TAG A53A2CC3A06FCBB8C21DC90D867CA9AD42E69D797F1099979510FFF323D105F
+// LINT_TAG 8DC3979C3D545245BBE71F4EAADED52DC28D82FF7C7F59AD2B6CBB595A3FD0B2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7036,8 +7036,13 @@ public class ReceivingInspectionService {
                 gHostTransDisp = new GHostTransDisp();
                 //}
                 logger.log(Level.DEBUG, "set gHostTransDisp data");
+
+                if("T".equals(bu.getReceiverAsLotCode())) {
+                    riTransact.setLotCode(riTransact.getReceiverNum());
+                }
+
                 if(isOracleInterface) {
-                    if("T".equals(bu.getOraMaterialLotTransaction())) {
+                    if("T".equals(bu.getOraMaterialLotTransaction()) || "T".equals(bu.getOraRiSerialTrans())) {
                         if(!(!isNullorEmpty(riTransact.getLotCode()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceByLotCode())) &&
                                 !(!isNullorEmpty(riTransact.getBeginningSn()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceBySerialNumber()))) {
                             continue;

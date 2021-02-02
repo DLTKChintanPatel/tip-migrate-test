@@ -1,4 +1,4 @@
-// LINT_TAG 33371F68CC8126F6FDA047DD2AF3DED54C45A26E7F805FC966459FDA1DF5E9E2
+// LINT_TAG 82B1974ACBFE278859B7B60EA42309A37A67F38AE60900384DF6BFDB1F9E3CB5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1043,6 +1043,10 @@ public class OperationDAO extends BaseDAO {
                 extensionProperties.setAppliesToMfg("T");
             }
 
+            if (StringHelper.isNullorEmpty(extensionProperties.getCloneAssociatedSpecInst())) {
+                extensionProperties.setCloneAssociatedSpecInst("T");
+            }
+
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
             session.save(gOperationHist);
             if(requiredToolList != null && requiredToolList.size() > 0) {
@@ -1462,11 +1466,14 @@ public class OperationDAO extends BaseDAO {
                 gOp.setCommonOperation("F");
                 GOperationExt ext = new GOperationExt();
                 BeanUtils.copyProperties(gOp, ext);
-                if(isNull(ext.getAppliesToTc())) {
+                if(StringHelper.isNullorEmpty(ext.getAppliesToTc())) {
                     ext.setAppliesToTc("T");
                 }
-                if(isNull(ext.getAppliesToMfg())) {
+                if(StringHelper.isNullorEmpty(ext.getAppliesToMfg())) {
                     ext.setAppliesToMfg("T");
+                }
+                if (StringHelper.isNullorEmpty(ext.getCloneAssociatedSpecInst())) {
+                    ext.setCloneAssociatedSpecInst("T");
                 }
                 session.saveOrUpdate(gOp);
                 

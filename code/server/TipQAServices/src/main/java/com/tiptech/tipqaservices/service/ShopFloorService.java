@@ -1,4 +1,4 @@
-// LINT_TAG 4E026EB490CF5B28564BDA819CE7E481CF16E37F48221AAA8D035E4B4FDD3F70
+// LINT_TAG CC0BCDE9F14D5E75E8A2E23B6D42535032B7BFD2A390210017EBCD71EB27E23D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1180,7 +1180,10 @@ public class ShopFloorService {
             }
         }
 
-        GOperation operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
+        GOperation operationCode = null;
+        if(req.getOpcodeRevision()!=null) {
+            operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
+        }
 
         if (!instructions.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())
                 && !includeSpecInstWithPlanZeroForCommonOperation(operationCode)) {
@@ -3747,7 +3750,7 @@ public class ShopFloorService {
                         }
                     }
                     //Capture the incomplete operation for a serial
-                    if(!isPriorOperationCompleteForSerial) {
+                    if(!isPriorOperationCompleteForSerial && isIncompletePriorStepOrder(woOpStepRelList.get(i))) {
                         SerialNumberListDTO serialNumberListDTO = new SerialNumberListDTO(req.getSerialNumbers().get(k));
                         serialNumberList.add(serialNumberListDTO);
 //                        compPriorSerial.add(woOpStepRelList.get(i).getOperationCode());
@@ -3776,6 +3779,11 @@ public class ShopFloorService {
         response.setFailedOpList(failedOpList);
 //        response.setCompPriorSerial(compPriorSerial);
         return response;
+    }
+
+    private Boolean isIncompletePriorStepOrder(WoOpStepResultDTO woOpStep) {
+        return (!("T".equals(woOpStep.getPreventIfPriorIncomplete()) && "A".equals(woOpStep.getOperationStatus()))
+                && (!"C".equals(woOpStep.getOperationStatus()) && !"A".equals(woOpStep.getOperationStatus()) && !"P".equals(woOpStep.getLaunchExternalType())));
     }
     
     public SerialListResponseDTO getNotWitnessedAssignedSNForOperation(SFEWitnessTransRequestDTO req){
@@ -3929,7 +3937,11 @@ public class ShopFloorService {
            }
        }
 
-        GOperation operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), businessUnitList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
+        GOperation operationCode = null;
+
+        if(req.getOpcodeRevision() != null) {
+            operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), businessUnitList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
+        }
 
         if (!instructionList.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())
                 && !includeSpecInstWithPlanZeroForCommonOperation(operationCode)) {

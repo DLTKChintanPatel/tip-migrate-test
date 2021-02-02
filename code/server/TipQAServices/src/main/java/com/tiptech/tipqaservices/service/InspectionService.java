@@ -1,4 +1,4 @@
-// LINT_TAG BC5A3A09674FE49B1472373CC94B6579742EA0700908D75E62D3E78D046CD252
+// LINT_TAG 430E95EF6B977EC1A310DAB280A5E0C44BC1B32CDFC32E344DC4C873054EBB21
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -673,7 +673,7 @@ public class InspectionService {
         }
         List<String> buList = businessUnitService.getBusinessUnitList( busUnit );
         Set<String> sset = new HashSet();
-        List<Long> ipsnList = inspectionDAO.getWorkOrderIpsnList( busUnit, req.getWorkOrder() );
+        List<Long> ipsnList = inspectionDAO.getWorkOrderIpsnList( busUnit, req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
         if ( ipsnList.size() > 0 ) {
             List<IpTransact> list = transactionDAO.getIpTransactList( busUnit, ipsnList );
             for ( IpTransact t : list ) {
@@ -1926,6 +1926,12 @@ public class InspectionService {
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
         BeanUtils.copyProperties( gHostTrans, inspectionResponseDTO );
+        if (isNullorEmpty(gHostTrans.getHostOrganization()) && !isNullorEmpty(inspectionResponseDTO.getWorkOrder())) {
+            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(inspectionResponseDTO.getWorkOrder(), inspectionResponseDTO.getBusinessUnit());
+            if (gWorkOrders != null && !isNullorEmpty(gWorkOrders.getHostOrganization())) {
+                gHostTrans.setHostOrganization(gWorkOrders.getHostOrganization());
+            }
+        }
         logger.log( Level.DEBUG, "set gHostTrans data" );
         gHostTrans.setTranstat( "R" );
         gHostTrans.setModuleCode( "IP" );
@@ -6208,13 +6214,13 @@ public class InspectionService {
     private ipDuplicateDTO checkForDuplicateIP(IPInspectionResponseDTO req) {
         ipDuplicateDTO warning = new ipDuplicateDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getIpRec().getBusinessUnit());
-        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), null, null, req.getIpRec().getPartNumber(), null);
+        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), null);
         if (ipList.isEmpty()) {
             return warning;
         }
 
         for(SerialDTO serial : req.getSerialList()) {
-            List<IPInspectRecord> ipTranceList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), null, null, req.getIpRec().getPartNumber(), serial.getDateCode(), serial.getLotCode(), serial.getHeatCode());
+            List<IPInspectRecord> ipTranceList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), serial.getDateCode(), serial.getLotCode(), serial.getHeatCode());
 
             boolean open = false;
             for (IPInspectRecord exRec : ipTranceList) {

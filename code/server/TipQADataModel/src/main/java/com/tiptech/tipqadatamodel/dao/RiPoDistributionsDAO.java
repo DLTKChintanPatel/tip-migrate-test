@@ -1,4 +1,4 @@
-// LINT_TAG 34A5FA25876DECBE308479C0C6F7BB740275FCECBAE04D33203B9E731853C6D8
+// LINT_TAG 1F1A2B9CF27B1F7802154D08064DD1F700661E217C9C927D0D7EC581E0988168
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiPoDistributions;
@@ -25,11 +25,12 @@ public class RiPoDistributionsDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public RiPoDistributions getRiPodistributions(String receiverNum, String businessUnit) {
+    public RiPoDistributions getRiPodistributions(String receiverNum, String businessUnit, long poDistribuionId) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiPoDistributions.class);
         cr.add(Restrictions.eq("receiverNum", receiverNum));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("poDistributionId", poDistribuionId));
         return (RiPoDistributions) cr.uniqueResult();
     }
 
@@ -85,6 +86,16 @@ public class RiPoDistributionsDAO {
         }
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         return session.createQuery(criteria).list();
+    }
+
+    public RiPoDistributions getRiPoDistributionsByPoDistIdAndHostOrderNum(String receiverNum, String hostOrderNum, String businessUnit, long poDistribuionId) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPoDistributions.class);
+        cr.add(Restrictions.eq("receiverNum", receiverNum));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("poDistributionId", poDistribuionId));
+        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNum));
+        return (RiPoDistributions) cr.uniqueResult();
     }
 
 }

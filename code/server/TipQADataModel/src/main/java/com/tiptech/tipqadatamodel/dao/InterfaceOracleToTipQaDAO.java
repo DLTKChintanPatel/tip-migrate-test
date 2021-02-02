@@ -4594,14 +4594,21 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     return false;
                 }
 
-                String poDistributionViewName = "TIPQA_PO_DISTRIBUTIONS_V";
-                boolean poDistributionViewPresent = isViewPresent(sessionFactoryORA, poDistributionViewName, agentInfo);
-                if(!poDistributionViewPresent) {
+//                String poDistributionViewName = "TIPQA_PO_DISTRIBUTIONS_V";
+//                boolean poDistributionViewPresent = isViewPresent(sessionFactoryORA, poDistributionViewName, agentInfo);
+//                if(!poDistributionViewPresent) {
+//                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+//                            "Receiver Subagent Error: Po Distribution  view " + poDistributionViewName + " not found");
+//                    return false;
+//                }
+
+                String rcvDistributionViewName = "TIPQA_RECEIVER_DIST_V";
+                boolean rcvDistributionViewPresent = isViewPresent(sessionFactoryORA, rcvDistributionViewName, agentInfo);
+                if(!rcvDistributionViewPresent) {
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            "Receiver Subagent Error: Po Distribution  view " + poDistributionViewName + " not found");
+                            "Receiver Subagent Error: Receiver Distribution  view " + rcvDistributionViewName + " not found");
                     return false;
                 }
-
 
                 List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                 if(orgIds.isEmpty()){
@@ -4760,8 +4767,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                     if("RECEIVE".equals(transactionType)) {
                         processSubAgentSerialNum(stgReceiver, agentInfo, sessionFactoryORA, agentOptions, logId, isSalesOrder, logs);
-                        if( !isNull(agentOptions.activateReceiverDistributions) && agentOptions.activateReceiverDistributions && poDistributionViewPresent) {
-                            processSubAgentPoDistribution(stgReceiver, agentInfo, sessionFactoryORA, logId, logs, poDistributionViewName);
+                        if( !isNull(agentOptions.activateReceiverDistributions) && agentOptions.activateReceiverDistributions && rcvDistributionViewPresent) {
+                            processSubAgentPoDistribution(stgReceiver, agentInfo, sessionFactoryORA, logId, logs, rcvDistributionViewName);
                         }
                     }
                     if(hostRecordDate.after(currentDate)) {
@@ -5159,14 +5166,22 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent PO Distribution", logs);
             StringBuilder sql = new StringBuilder(1024);
-            sql.append("select R.HOST_ORDER_NUMBER, R.RECEIPT_NUM, R.RECEIVER_NUM, R.ORDER_NUMBER, ");
-            sql.append("R.RELEASE_NUM AS RNUM, R.ORDER_LINE, R.SHIPMENT_NUM AS SNUM, PD.* ");
-            sql.append("from ").append(viewName).append(" PD, TIPQA_RECEIVER_V R ");
-            sql.append("where PD.ORGANIZATION_ID  = R.ORGANIZATION_ID ");
-            sql.append("and PD.po_number = r.order_number ");
-            sql.append("and pd.po_line = r.order_line ");
-            sql.append("and pd.shipment_num = r.shipment_num ");
-            sql.append("and R.HOST_ORDER_NUMBER = :hostOrderNumber ");
+//            sql.append("select R.HOST_ORDER_NUMBER, R.RECEIPT_NUM, R.RECEIVER_NUM, R.ORDER_NUMBER, ");
+//            sql.append("R.RELEASE_NUM AS RNUM, R.ORDER_LINE, R.SHIPMENT_NUM AS SNUM, PD.* ");
+//            sql.append("from ").append(viewName).append(" PD, TIPQA_RECEIVER_V R ");
+//            sql.append("where PD.ORGANIZATION_ID  = R.ORGANIZATION_ID ");
+//            sql.append("and PD.po_number = r.order_number ");
+//            sql.append("and pd.po_line = r.order_line ");
+//            sql.append("and pd.shipment_num = r.shipment_num ");
+//            sql.append("and R.HOST_ORDER_NUMBER = :hostOrderNumber ");
+
+            sql.append("select LAST_UPDATE_DATE, ORGANIZATION_ID, HOST_ORDER_NUMBER, RECEIPT_NUM, ");
+            sql.append("RECEIVER_NUM, ORDER_NUMBER, RELEASE_NUM, ORDER_LINE,");
+            sql.append("SHIPMENT_NUM, PO_DISTRIBUTION_ID, PROJECT_ID, TASK_ID,");
+            sql.append("PROJECT, DISTRIBUTION_QTY, QUANTITY_DELIVERED ");
+            sql.append("from ").append(viewName);
+            sql.append(" where HOST_ORDER_NUMBER = :hostOrderNumber ");
+
 
             session = sessionFactoryORA.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
@@ -5175,25 +5190,25 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             for(Object[] queryResult : hostPoDistributions) {
                 StgPoDistributions stgPoDistribution = new StgPoDistributions();
                 stgPoDistribution.setBusinessUnit(agentInfo.getBusinessUnit());
-                Date hostRecordDate  =  (Date) queryResult[7];
+                Date hostRecordDate  =  (Date) queryResult[0];
                 stgPoDistribution.setHostLastModifiedDate(hostRecordDate);
-                BigDecimal hostOrganization = (BigDecimal) queryResult[8];
+                BigDecimal hostOrganization = (BigDecimal) queryResult[1];
                 stgPoDistribution.setHostOrganization(hostOrganization.toString());
-                BigDecimal poDistributionId = (BigDecimal) queryResult[25];
+                BigDecimal poDistributionId = (BigDecimal) queryResult[9];
                 stgPoDistribution.setPoDistributionId(poDistributionId.longValue()); // required
-                BigDecimal poLine = (BigDecimal) queryResult[11];
+                BigDecimal poLine = (BigDecimal) queryResult[7];
                 stgPoDistribution.setPoLine( isNull(poLine) ? null :  poLine.longValue());
-                stgPoDistribution.setPoNumber((String) queryResult[9]);
-                stgPoDistribution.setProject((String)queryResult[19]);
-                BigDecimal projectId = (BigDecimal) queryResult[21];
+                stgPoDistribution.setPoNumber((String) queryResult[5]);
+                stgPoDistribution.setProject((String)queryResult[12]);
+                BigDecimal projectId = (BigDecimal) queryResult[10];
                 stgPoDistribution.setProjectId(isNull(projectId) ? null : projectId.longValue());
-                BigDecimal quantityOrdered = (BigDecimal) queryResult[15];
+                BigDecimal quantityOrdered = (BigDecimal) queryResult[13];
                 stgPoDistribution.setQuantityOrdered(quantityOrdered);
                 stgPoDistribution.setrStatus("A");
                 stgPoDistribution.setTransType("A");
                 stgPoDistribution.setReceiverNum(receiver.getReceiverNum());
                 stgPoDistribution.setHostLastImportDate(dateUtils.getCurrentDBDate());
-                BigDecimal taskId = (BigDecimal) queryResult[20];
+                BigDecimal taskId = (BigDecimal) queryResult[11];
                 stgPoDistribution.setTaskId(isNull(taskId) ? null : taskId.longValue());
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "PO Distribution Record: " + poDistributionId , logs);
                 stgPoDistributionsDAO.savePoDistributions(stgPoDistribution, true, logId,agentInfo, logs);

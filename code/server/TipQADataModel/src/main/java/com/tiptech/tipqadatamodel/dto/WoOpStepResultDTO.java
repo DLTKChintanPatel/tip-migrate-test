@@ -1,4 +1,4 @@
-// LINT_TAG 3330100364913A2AD76954F0BD1F6F565022579254D4F137A54F9650B1B29732
+// LINT_TAG 1C49086DB9AEFE15AA582A1FF8897239A178D2D7E44AFC43887055A0F4EE0DCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -130,7 +130,7 @@ public class WoOpStepResultDTO {
         this.changeEventNum = element[43] == null ? 0L : ((BigDecimal) element[43]).longValue();
         this.alternateGrp = element[44] == null ? null : ((BigDecimal) element[44]).longValue();
         this.operationDesc = (String) element[45];
-        this.preventIfPriorIncomplete = ((element[46] != null) ? ((String)element[45]) : "F");
+        this.preventIfPriorIncomplete = ((element[46] != null) ? ((String)element[46]) : "F");
     }
 
     public long getGWorkOrderOperStepsPk() {

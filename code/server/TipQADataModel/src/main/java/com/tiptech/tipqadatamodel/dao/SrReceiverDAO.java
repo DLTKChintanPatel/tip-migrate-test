@@ -1,4 +1,4 @@
-// LINT_TAG B9FD1C3D8389D345B0FDB8431FA62B368AAFBDFD4449C930C5B89C42936D8312
+// LINT_TAG F049605B3AEB56F7A3090941D9223C62957E9F75FA4753AEA6AC3E8978D1C9DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +18,6 @@ import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
@@ -122,6 +121,16 @@ public class SrReceiverDAO extends BaseDAO {
         return (SrReceiver) cr.uniqueResult();
     }
 
+    public SrReceiver getSrReciverRecordbyHostOrderNumber(String receiverNum, String hostOrderNumber, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrReceiver.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("receiverNum",receiverNum));
+        if(hostOrderNumber != null){
+            cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
+        }
+        return (SrReceiver) cr.uniqueResult();
+    }
 
 //    public Boolean deleteSrReceiver(String receiverNum, String businessUnit) throws Exception {
 //        StringBuilder sql = new StringBuilder(2048);
@@ -135,33 +144,6 @@ public class SrReceiverDAO extends BaseDAO {
 //        query.executeUpdate();
 //        return true;
 //    }
-    public void updateSrReceiverRecordWithReceiptNum(String receiptNum, String receiverNum, String businessUnit) {
-        Session session = sessionFactory.openSession();
-        Transaction tx = null;
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("UPDATE  SR_RECEIVER ");
-        sql.append(" SET RECEIVER_NUM = :receiverNum ");
-        sql.append("  WHERE  RECEIVER_NUM LIKE :receiptNum ");
-        sql.append(" AND BUSINESS_UNIT = :businessUnit ");
-        try{
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            SQLQuery query = session.createSQLQuery(sql.toString());
-            query.setParameter("receiverNum", receiverNum);
-            query.setParameter("receiptNum", receiptNum+"-%");
-            query.setParameter("businessUnit", businessUnit);
-            query.executeUpdate();
-            tx.commit();
-        }catch(Exception e){
-            if(tx != null){
-                tx.rollback();
-            }
-            throw e;
-        }
-        finally{
-            session.close();
-        }
-    }
 
     public SrReceiver getSrReceiverByPk(long srReceiverPk) {
         Session session = sessionFactory.getCurrentSession();

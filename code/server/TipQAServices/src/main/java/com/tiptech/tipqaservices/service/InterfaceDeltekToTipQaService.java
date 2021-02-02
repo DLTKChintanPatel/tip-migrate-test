@@ -1,4 +1,4 @@
-// LINT_TAG A714336C0F19CCEA4DAFA88EC9DA0C58C153A780AA3866B1094E609BD6459E0D
+// LINT_TAG 707B2CF857D9B35CEEAA048D255D21491AD08E29AAD1E18FAE5E87C332C1D229
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2039,6 +2039,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgPoLineItem.setPoLineStatus(poLineStatus);
         stgPoLineItem.setInspRequired(Objects.toString(queryResult[15], null));
         stgPoLineItem.setPurchaseType(Objects.toString(queryResult[18], null));
+        stgPoLineItem.setPurchaseHeaderText(Objects.toString(queryResult[16], null));
+        stgPoLineItem.setPurchaseText(Objects.toString(queryResult[17], null));
+        stgPoLineItem.setContractHeader(Objects.toString(queryResult[19], null));
+        stgPoLineItem.setContractLineItem((Long)queryResult[20]);
+        stgPoLineItem.setPriorityRating(Objects.toString(queryResult[21], null));
+        stgPoLineItem.setMfgPartNumber(Objects.toString(queryResult[24], null));
         stgPoLineItem.setTransType("A");
         stgPoLineItem.setBusinessUnit(agentInfo.getBusinessUnit());
         stgPoLineItem.setHostLastImportDate(dateUtils.getCurrentDBDate());

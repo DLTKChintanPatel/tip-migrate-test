@@ -421,8 +421,11 @@ public class MainWindowController {
     }
 
     private String makeSourceDirectory(String interfaceType, String mrpVersion, String databaseType){
-        return getSourceDirectory() + File.separator + "interface_setup" + File.separator + interfaceType + File.separator + mrpVersion + File.separator +
-                (databaseType.equals("ORACLE") ? "ORACLE" : "SQL Server");
+        // Updated directory names with case match
+        interfaceType = interfaceType.equals("ORACLE") ? "Oracle" : "Deltek";
+        databaseType = databaseType.equals("ORACLE") ? "Oracle" : "SQL Server";
+
+        return getSourceDirectory() + File.separator + "interface_setup" + File.separator + interfaceType + File.separator + mrpVersion + File.separator + databaseType;
     }
 
     public void copyViewsFromResource() throws IOException, URISyntaxException {

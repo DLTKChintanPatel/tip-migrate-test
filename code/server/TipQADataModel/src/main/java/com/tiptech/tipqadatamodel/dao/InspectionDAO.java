@@ -1,4 +1,4 @@
-// LINT_TAG 3CA59A84A8474818ABD37AA0729CBEE422B3943CEE2B232A9B7F65009414BE64
+// LINT_TAG 3EDC0E898F37A0A09D94D21576CF46774E20676B3E2C5B8E5DF834E66F3CFFDC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -1280,7 +1280,7 @@ public class InspectionDAO extends BaseDAO {
         return records;
     }
 
-    public List<Long> getWorkOrderIpsnList ( String businessUnit, String workOrder ) {
+    public List<Long> getWorkOrderIpsnList ( String businessUnit, String workOrder, String operationCode, Long stepOrder, Long stepOrderSub ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpRecord.class );
 
@@ -1288,6 +1288,19 @@ public class InspectionDAO extends BaseDAO {
         cr.add( Restrictions.eq( "workOrder", workOrder ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );
+        if(!isNull(operationCode)) { // should not be null as the column is not nullable
+            cr.add( Restrictions.eq( "operationCode", operationCode ) );
+        }
+        if (isNull(stepOrder)) {
+            cr.add( Restrictions.isNull( "stepOrder" ) );
+        } else {
+            cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
+        }
+        if (isNull(stepOrderSub)) {
+            cr.add( Restrictions.isNull( "stepOrderSub" ) );
+        } else {
+            cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
+        }
 
         List<Long> inspections = cr.list();
         if ( inspections == null ) {

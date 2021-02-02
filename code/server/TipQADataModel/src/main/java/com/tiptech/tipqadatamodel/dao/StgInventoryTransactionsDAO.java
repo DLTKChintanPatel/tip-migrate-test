@@ -1,3 +1,4 @@
+// LINT_TAG 2833C98A1C9144ABD365AF8AA67FFBA085F1E940580429AEB2BCA0A7FDDE1286
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
@@ -47,7 +48,7 @@ public class StgInventoryTransactionsDAO {
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
         cr.addOrder(Order.asc("createTransactionId"));
-        cr.addOrder(Order.asc("updateTransactionId"));
+        cr.addOrder(Order.asc("lastUpdateTransactionId"));
         return (List<STGInventoryTransaction>) cr.list();
     }
 

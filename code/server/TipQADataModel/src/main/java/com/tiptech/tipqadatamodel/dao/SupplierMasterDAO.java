@@ -290,7 +290,7 @@ public class SupplierMasterDAO {
         }
         sql.append(" \n");
 
-        sql.append("FROM G_VENDOR \n");
+        sql.append("FROM G_VENDOR G_VENDOR\n");
         sql.append("LEFT JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) \n");
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
@@ -299,63 +299,33 @@ public class SupplierMasterDAO {
         sql.append(" LEFT JOIN sr_vendor_rate vr  \n");
         sql.append(" ON vr.v_number = G_VENDOR.V_NUMBER  \n");
         sql.append(" and vr.business_unit = G_VENDOR.BUSINESS_UNIT  \n");
-//        sql.append(" and vr.R_YR = (select MAX(R_YR) from sr_vendor_rate where v_number = vr.V_NUMBER and BUSINESS_UNIT = vr.BUSINESS_UNIT)  \n");
-//        sql.append(" and vr.R_MNT = (select MAX(R_MNT) from sr_vendor_rate where v_number = vr.V_NUMBER and BUSINESS_UNIT = vr.BUSINESS_UNIT and r_yr = vr.r_yr)  \n");
+        sql.append(" and vr.R_YR = (select MAX(R_YR) from sr_vendor_rate where v_number = vr.V_NUMBER and BUSINESS_UNIT = vr.BUSINESS_UNIT)  \n");
+        sql.append(" and vr.R_MNT = (select MAX(R_MNT) from sr_vendor_rate where v_number = vr.V_NUMBER and BUSINESS_UNIT = vr.BUSINESS_UNIT and r_yr = vr.r_yr)  \n");
         if ( "T".equals(buInfo.getActivateSupplierBySiteCode()) ) {
             sql.append("and vr.site_code = G_VENDOR_SITES.SITE_CODE \n");
         }
         sql.append(" LEFT JOIN SR_VENDOR_RATE_QM vrqm on vrqm.RATE_FK = vr.SR_VENDOR_RATE_PK  \n");
 
-        sql.append(" LEFT JOIN G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR.V_NUMBER AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
+        sql.append(" LEFT JOIN G_VENDOR_SURVEY G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR.V_NUMBER AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
             sql.append(" AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
-        sql.append("OUTER APPLY \n");
-        sql.append("(SELECT \n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            sql.append("SR_INNER.SUPPLIER_STATUS AS SUPPLIER_STATUS, \n");
-            sql.append("SR_INNER.NEW_STATUS AS NEW_STATUS \n");
-        }else{
-            sql.append("ISNULL(MIN(SR_INNER.SUPPLIER_STATUS), G_VENDOR.SUPPLIER_STATUS) AS SUPPLIER_STATUS, \n");
-            sql.append("ISNULL(MIN(SR_INNER.NEW_STATUS), G_VENDOR.V_STATUS) AS NEW_STATUS \n");
-        }
-        sql.append("FROM \n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            sql.append("(SELECT \n");
-        }else{
-            sql.append("(SELECT TOP(1) \n");
-        }
-        sql.append("SC.SUPPLIER_STATUS, \n");
-        sql.append("SC.NEW_STATUS \n");
-        sql.append("FROM SR_STAT_CHANGE SC \n");
-        sql.append("WHERE SC.V_NUMBER = G_VENDOR.V_NUMBER \n");
+
+        sql.append(" LEFT JOIN SR_STAT_CHANGE SR_STAT ON SR_STAT.SR_STAT_CHANGE_PK = (SELECT ss1.SR_STAT_CHANGE_PK FROM SR_STAT_CHANGE ss1 WHERE ss1.V_NUMBER = G_VENDOR.V_NUMBER AND ss1.BUSINESS_UNIT IN ( :buList ) ");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
-            sql.append("AND SC.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+            sql.append(" AND ss1.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
-        sql.append("AND SC.BUSINESS_UNIT IN ( :buList ) \n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            sql.append("AND ROWNUM <= 1 \n ");
+        sql.append("        AND ss1.C_DATETIME = (SELECT MAX(ss2.C_DATETIME) FROM SR_STAT_CHANGE ss2 WHERE ss2.V_NUMBER = G_VENDOR.V_NUMBER ");
+        if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
+            sql.append(" AND ss2.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
-        sql.append("ORDER BY SC.C_DATETIME DESC) SR_INNER \n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sql.append("UNION ALL \n");
-            sql.append("SELECT \n");
-            sql.append("G_VENDOR.SUPPLIER_STATUS AS SUPPLIER_STATUS, \n");
-            sql.append("G_VENDOR.V_STATUS AS NEW_STATUS \n");
-            sql.append("FROM dual \n");
-            sql.append("WHERE NOT EXISTS (SELECT * \n");
-            sql.append("FROM SR_STAT_CHANGE SC \n");
-            sql.append("WHERE SC.V_NUMBER = G_VENDOR.V_NUMBER \n");
-            if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
-                sql.append("AND SC.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
-            }
-            sql.append("AND SC.BUSINESS_UNIT IN ( :buList ) \n");
-            sql.append("AND ROWNUM <= 1) \n ");
-        }
-        sql.append(") SR_STAT \n");
+        sql.append(" AND ss2.BUSINESS_UNIT IN ( :buList )))  \n");
 
         if (qOptions.getJoins() != null) {
             for (String join : qOptions.getJoins()) {
+                if(join.contains("AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE")) {
+                    continue;
+                }
                 sql.append(join);
                 sql.append("\n");
             }
@@ -370,8 +340,7 @@ public class SupplierMasterDAO {
                 sql.append("\n");
             }
         }
-        sql.append(" and (vr.SR_VENDOR_RATE_PK IS NULL or (vr.R_YR = (select MAX(r_yr) from sr_vendor_rate where v_number = vr.V_NUMBER and BUSINESS_UNIT = vr.BUSINESS_UNIT) \n");
-        sql.append(" and vr.R_MNT = (select MAX(R_MNT) from sr_vendor_rate where v_number = vr.V_NUMBER and BUSINESS_UNIT = vr.BUSINESS_UNIT and r_yr = vr.r_yr))) \n");
+
         sql.append("ORDER BY G_VENDOR.V_NUMBER \n");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
             sql.append(", G_VENDOR_SITES.SITE_CODE \n");
