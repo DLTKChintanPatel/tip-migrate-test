@@ -1,4 +1,4 @@
-// LINT_TAG C9C6388EEB3CEB672217FE50017AC4AF38DFBDC6E421B4DA76667DB3B13FDCAF
+// LINT_TAG C30688D8AA01DA8947299B8E4E2379DC2781F14B60AF10C424BCDBA4D50DE962
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -138,7 +138,7 @@ class GridViewController extends PurchasingDetailController {
 
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (self.selectMode == 'single') {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && self.selectMode == 'single') {
                 // this.gridViewService.currentRecordIndex = this.gridViewService.poLineList.indexOf(e.selectedRowsData[0]);
                 if (gridDoubleClick(e)) {
                     $log.info("onRowClick gridDoubleClick: ", e);

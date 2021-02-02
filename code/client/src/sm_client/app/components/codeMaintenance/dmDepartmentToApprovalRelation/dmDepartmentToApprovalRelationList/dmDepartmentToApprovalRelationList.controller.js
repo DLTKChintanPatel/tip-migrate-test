@@ -1,4 +1,4 @@
-// LINT_TAG C3231B76487A6894F2EA5F725E2E9ED2ED58F1DE9E6319AE9093F754DE11127C
+// LINT_TAG CE9A86F2D792469EA1704F87AE73D15FDAF88B57348EBF6FAA1C6623928E6F72
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
@@ -39,8 +39,8 @@ class dmDepartmentToApprovalRelationListController extends dmDepartmentToApprova
             this.gridListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.gridListData.slice(),
-            paginate: false
+            "store":    this.gridListData.slice(),
+            "paginate": false
         });
         this.gridConfig = this.getListGridConfig(this);
     }
@@ -56,14 +56,14 @@ class dmDepartmentToApprovalRelationListController extends dmDepartmentToApprova
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -113,12 +113,14 @@ class dmDepartmentToApprovalRelationListController extends dmDepartmentToApprova
             getToolBarConfig(e, self, self.gridContainer, self.genericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationformview');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationformview');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

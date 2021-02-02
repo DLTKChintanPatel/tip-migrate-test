@@ -1,4 +1,4 @@
-// LINT_TAG 13FAF02C175C4835193A705EAA481A94CA3FB7850F9E98DAB4C05B1E019934AF
+// LINT_TAG 426373D73F8E54F4BE68DB2DD5A213964A4788AC837AC479745848543B25404B
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -104,11 +104,13 @@ class caEscalationListController extends caEscalationController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.caescalation.caescalationresult');
-            } else {
-                self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
-                self.domain.selectedEscalation = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.caescalation.caescalationresult');
+                } else {
+                    self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
+                    self.domain.selectedEscalation = e.data;
+                }
             }
         };
 

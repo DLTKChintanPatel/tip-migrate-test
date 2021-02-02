@@ -1,4 +1,4 @@
-// LINT_TAG 787BFEA622D5F32ABE6E2DED95C958C92089925C2AD8CE56E9D0D11CCD2626E2
+// LINT_TAG B8A1347C83A1887E5F183450EAE5D4A4B06347AC94B9E230E581CDEB629B938D
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -168,12 +168,14 @@ class CommonCalibrationListController extends CommonCalibrationController {
             // this.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.commoncalibration.commoncalibrationdetail');
-            } else {
-                this.commoncalibrationdomain.currentCritRecordIndex = this.commoncalibrationdomain.currentGridResults.indexOf( e.data );
-                this.commoncalibrationdomain.selectedListRow = this.commoncalibrationdomain.currentGridResults[this.commoncalibrationdomain.currentCritRecordIndex];
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.commoncalibration.commoncalibrationdetail');
+                } else {
+                    this.commoncalibrationdomain.currentCritRecordIndex = this.commoncalibrationdomain.currentGridResults.indexOf( e.data );
+                    this.commoncalibrationdomain.selectedListRow = this.commoncalibrationdomain.currentGridResults[this.commoncalibrationdomain.currentCritRecordIndex];
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {

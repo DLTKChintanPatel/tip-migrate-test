@@ -1,7 +1,7 @@
-// LINT_TAG 2135C633CE0095D5D18B688620D879C7ADDCD9F1202F89D694E8231F23F6A3B7
+// LINT_TAG 8F75FFA31AC940BF2AD9B8256FEB6EFA5A503DEA0A99EFDBE83090B2922E5E39
 'use strict';
 import $log from 'hlog';
-import PlanningTypeController from '../planningType.controller'
+import PlanningTypeController from '../planningType.controller';
 import GridController from './../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class PlanningTypeListController extends PlanningTypeController {
     constructor(planningTypeListService, dataService, $state, planningTypeDomain, $stateParams, $q, $scope, $location, $timeout, planningTypeService, messageDialogBoxService) {
-        super("planningTypeList", planningTypeService, dataService, $state, planningTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("planningTypeList", planningTypeService, dataService, $state, planningTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.planningTypeListService = planningTypeListService;
@@ -44,14 +44,14 @@ class PlanningTypeListController extends PlanningTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -70,7 +70,7 @@ class PlanningTypeListController extends PlanningTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.planningTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.planningTypeRowData) {
-                        this.domain.currentSelectedRecord = self.planningTypeRowData
+                        this.domain.currentSelectedRecord = self.planningTypeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -109,13 +109,15 @@ class PlanningTypeListController extends PlanningTypeController {
             getToolBarConfig(e, self, self.planningTypeGridContainer, self.planningTypeGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.masterdata.planningtype.planningtypeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.masterdata.planningtype.planningtypeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

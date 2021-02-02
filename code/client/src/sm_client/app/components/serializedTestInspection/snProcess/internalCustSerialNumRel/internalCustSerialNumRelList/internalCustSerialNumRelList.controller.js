@@ -1,4 +1,4 @@
-// LINT_TAG 5CF4EF115D39679786F0B2254544BB5DA4FCE0884BB345B8EA1B72DACF21520C
+// LINT_TAG 92D7530F324A57F1699550FF0FBF59ED36DA8543F6572B14E0D63C7BDF3BB8D2
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRelController from '../internalCustSerialNumRel.controller';
@@ -162,13 +162,15 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.navigateToDetailPage();
-            } else {
-                this.domain.currentInternalCustSerialNumRelRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentInternalCustSerialNumRelRecordIndex];
-                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navigateToDetailPage();
+                } else {
+                    this.domain.currentInternalCustSerialNumRelRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentInternalCustSerialNumRelRecordIndex];
+                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {

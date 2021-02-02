@@ -1,4 +1,4 @@
-// LINT_TAG C5039340B1EFFFED8DE97763DE8DD77A635014CA36EF3A8BBC0C5AF94103DD51
+// LINT_TAG 1EB5AF0CA5CA618EEC9357ADF276BD784B403EF53D4A9CE3137E8437EBB5C929
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -40,7 +40,7 @@ class TcManageIndentureIpController extends TcManageIndentureController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 self.rowClicked(e.data);
             }
         };

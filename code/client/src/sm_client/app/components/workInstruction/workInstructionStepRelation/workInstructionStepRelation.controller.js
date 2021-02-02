@@ -1,4 +1,4 @@
-// LINT_TAG D190418F9668AD5F4AF1212DF93B2A4FED4FB8FEAF5751F51D1DF07A9EB9B271
+// LINT_TAG 23745852F837E28BCEAC3717C361377DE9047885ACAFAB4FF1D6878A47C02F4A
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController, { gridDoubleClick } from '../../grid/grid.controller';
@@ -90,12 +90,14 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep, true);
-            } else {
-                this.$timeout(() => {
-                    this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
-                }, 302); // since double click count if diff between consecutive click is less than 300ms
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep, true);
+                } else {
+                    this.$timeout(() => {
+                        this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
+                    }, 302); // since double click count if diff between consecutive click is less than 300ms
+                }
             }
         };
         return gridConfig;

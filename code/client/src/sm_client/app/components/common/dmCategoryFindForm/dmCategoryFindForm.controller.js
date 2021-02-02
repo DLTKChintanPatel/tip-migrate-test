@@ -1,4 +1,4 @@
-// LINT_TAG 67C6DB5CACED955E30BD2B2FE968B85CC944CC3057013AC09344084038559AAA
+// LINT_TAG 30B383B395E7FD7280FC87687DF9F35D40DA963D981079CBC9273E35F5F10DCB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -92,11 +92,13 @@ class DMCategoryFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.dmCategoryRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickDMCategoryOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.dmCategoryRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickDMCategoryOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

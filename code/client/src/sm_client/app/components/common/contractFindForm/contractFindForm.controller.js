@@ -1,4 +1,4 @@
-// LINT_TAG 6BA20D40A77748C0561D3ADA4CE7603D78C85B171A08FCBC90499B1CBC90E08C
+// LINT_TAG 692E351E5B96C64021CFAD1D54C08D59C0E389B2274FB1CB306A228652764723
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -90,11 +90,13 @@ class ContractFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.contractRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickContractOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.contractRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickContractOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 81065CB8A0BCED749A722AE2B88FDAD71A5586FB0A668175A853AD5F3E8ACEC1
+// LINT_TAG B9C7AA1F8243A23A823F58750B18EFF370CBEE6A6FCE7F19BBF99D154F307C7E
 'use strict';
 import $log from 'hlog';
 import AssetClassificationController from '../AssetClassification.controller';
@@ -90,11 +90,13 @@ class AssetClassificationListController extends AssetClassificationController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

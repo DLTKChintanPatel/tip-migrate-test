@@ -1,4 +1,4 @@
-// LINT_TAG CA6896DF6ADF97C65406C11B3AEF95D28FA289831E68CC74FA44F942238B1693
+// LINT_TAG 10D9F1A7C1A795F8151FACD6CE78D4CF27F5E672389CF993C18A623C704D8944
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -143,9 +143,11 @@ class globalProductParametersHistoryController extends globalProductParametersCo
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.setCurrentSelected(e.data);
-            this.domain.currentRecordIndex = this.domain.historyGridData.indexOf(e.data);
-            console.log(this.domain);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.setCurrentSelected(e.data);
+                this.domain.currentRecordIndex = this.domain.historyGridData.indexOf(e.data);
+                console.log(this.domain);
+            }
         };
 
         return gridConfig;

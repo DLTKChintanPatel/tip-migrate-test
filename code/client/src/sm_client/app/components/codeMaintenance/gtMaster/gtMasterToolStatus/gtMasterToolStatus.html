@@ -71,8 +71,10 @@
     </div>
 </div>
 
-<tipcriticalitycodefindform lang="vm.vari[0]" pagescope="vm"></tipcriticalitycodefindform>
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tipassetlimitaionfindform lang="vm.vari[0]" pagescope="vm"></tipassetlimitaionfindform>
+<tipcriticalitycodefindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.criticalityCodeFindForm" pagescope="vm"></tipcriticalitycodefindform>
+<tiplocationfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.locationFindForm" pagescope="vm"></tiplocationfindform>
+<tipassetlimitaionfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.assetLimitationFindForm" pagescope="vm"></tipassetlimitaionfindform>
+<tipdepartmentfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.departmentFindForm" pagescope="vm"></tipdepartmentfindform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 <tipzoommemoform lang="vm.vari[0]" pagescope="vm"></tipzoommemoform>
-<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>
+<tipdatasegmentfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.dataSegmentFindForm" pagescope='vm'></tipdatasegmentfindform>

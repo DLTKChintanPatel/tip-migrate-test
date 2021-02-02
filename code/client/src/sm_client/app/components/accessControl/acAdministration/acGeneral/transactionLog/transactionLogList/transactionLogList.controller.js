@@ -1,4 +1,4 @@
-// LINT_TAG 6B2844A09DD762736CD772B9650ABD86F2F530C15B8D0931DC061D24450FCFB
+// LINT_TAG 72B726E6B306BAB0739C5D8D1C9EC1D72E1D14A51B45540332F54538DAF3035A
 'use strict';
 import $log from 'hlog';
 import transactionLogController from '../transactionLog.controller';
@@ -21,10 +21,10 @@ class transactionLogListController extends transactionLogController {
         this.securityGroupList = this.domain.securityGroupList;
         this.activate();
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.securityGroupList,
-            paginate: false
+            "store":    this.domain.securityGroupList,
+            "paginate": false
         });
-        $scope.$on('RECORD_CHANGED', function(){
+        $scope.$on('RECORD_CHANGED', function() {
             self.changeSelectedRow();
         });
     }
@@ -33,72 +33,72 @@ class transactionLogListController extends transactionLogController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = self.transactionLogListService.getTransactionLogListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
-            mode: 'virtual'
-        }
+            "mode": 'virtual'
+        };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {   
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = getGridInstance(self.gridSecurityGroupListContainer);
 
-            if(this.domain.securityGroupList.length > 0) {
+            if (this.domain.securityGroupList.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
-                    if(rowData){
+                    if (rowData) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = rowData;
                         this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
-
                     }
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
                 self.domain.originalGridData = self.mapSource.store()._array;
 
                 let self_ = this;
-                if (filter || sortOptions){
+                if (filter || sortOptions) {
                     self_.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self_.domain.originalGridData = items;
-                        if(!self_.domain.firstLoad){
-                            self_.domain.currentRecordIndex = 0;
-                            self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
-                            self_.changeSelectedRow();
-                        }
-                        else{
-                            self_.domain.firstLoad = false;
-                        }
-                    });
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self_.domain.originalGridData = items;
+                            if (!self_.domain.firstLoad) {
+                                self_.domain.currentRecordIndex = 0;
+                                self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
+                                self_.changeSelectedRow();
+                            } else {
+                                self_.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
-        }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.accesscontrol.transactionlog.transactionlogsecurityview");
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.accesscontrol.transactionlog.transactionlogsecurityview");
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
+                }
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridSecurityGroupListContainer, self.gridSecurityGroupGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridSecurityGroupListContainer, self.gridSecurityGroupGenericName, self.gridConfigList, self.vari[0]);
-        }
+        };
         return gridConfig;
     }
 
@@ -106,7 +106,6 @@ class transactionLogListController extends transactionLogController {
         let dataGrid = getGridInstance(this.gridSecurityGroupListContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
-
 }
 
 export default transactionLogListController;

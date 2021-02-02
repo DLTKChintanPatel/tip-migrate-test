@@ -1,4 +1,4 @@
-// LINT_TAG 6AE21E427E5ECD76D13E1496983BCE2379353C82DB4189B02D98C3456EACDFDC
+// LINT_TAG 80522171A5CCB2665E7E3CB755A7E705DA2EA0B769DD0FD68AC417F3D0749943
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -121,10 +121,12 @@ class CaCodeFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.caCodeGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.caCodeGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

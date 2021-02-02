@@ -1,4 +1,4 @@
-// LINT_TAG 1900EBC7998848723C71FC1250EA229EC69D3A217666160074694DC44CB01970
+// LINT_TAG A7ED887DCC587B47D17386A5238839AF91FC933589B1DEDBAD31986E0B880FEC
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -41,7 +41,6 @@ class projectToNcrApprovalRelationListController extends projectToNcrApprovalRel
         this.activate();
     }
 
-
     activate() {
         if (this.domain.projectList) {
             this.projectListGridData = this.domain.projectList;
@@ -70,12 +69,11 @@ class projectToNcrApprovalRelationListController extends projectToNcrApprovalRel
                 self.domain.selectedProject = (self.domain.projectList && self.domain.projectList.length > 0) ? self.domain.projectList[0] : {};
                 self.getProjectData(self.domain.selectedProject, false);
             } else {
-               // if (self.domain.projectList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.projectList.indexOf(self.domain.selectedProject));
-                    self.domain.selectedProjectIndex = self.domain.projectList.indexOf(self.domain.selectedProject);
-                    self.domain.selectedProject = self.domain.projectList[self.domain.projectList.indexOf(self.domain.selectedProject)];
+                // if (self.domain.projectList.length > 0) {
+                e.component.selectRowsByIndexes(self.domain.projectList.indexOf(self.domain.selectedProject));
+                self.domain.selectedProjectIndex = self.domain.projectList.indexOf(self.domain.selectedProject);
+                self.domain.selectedProject = self.domain.projectList[self.domain.projectList.indexOf(self.domain.selectedProject)];
                 //}
-
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -85,12 +83,14 @@ class projectToNcrApprovalRelationListController extends projectToNcrApprovalRel
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navigateToResultRelTab();
-                // self.getProjectData(self.domain.selectedProject, true);
-            } else {
-                self.domain.selectedProjectIndex = self.domain.projectList.indexOf(e.data);
-                self.domain.selectedProject = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navigateToResultRelTab();
+                    // self.getProjectData(self.domain.selectedProject, true);
+                } else {
+                    self.domain.selectedProjectIndex = self.domain.projectList.indexOf(e.data);
+                    self.domain.selectedProject = e.data;
+                }
             }
         };
         return gridConfig;
@@ -99,24 +99,24 @@ class projectToNcrApprovalRelationListController extends projectToNcrApprovalRel
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'project',
-                caption: lang.PROJECT
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT
             },
-			{
-                alignment: 'center',
-                dataField: 'contract',
-                caption: lang.CONTRACT
-            },
-			{
-                alignment: 'center',
-                dataField: 'priorityRating',
-                caption: lang.PRIORITY_RATING
-            }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang.CONTRACT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'priorityRating',
+                "caption":   lang.PRIORITY_RATING
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;

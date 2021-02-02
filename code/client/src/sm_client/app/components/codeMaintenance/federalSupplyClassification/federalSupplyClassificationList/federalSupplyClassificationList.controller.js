@@ -1,4 +1,4 @@
-// LINT_TAG FBE1135D80096C944A7A395E0E74FA11E2E57D8B5475432ED77699174F148C13
+// LINT_TAG 75C942E9341A39483E23B6FA70683841B56C75FFD383647F0A67EA74DB9AAE8E
 'use strict';
 import $log from 'hlog';
 import FederalSupplyClassificationController from '../federalSupplyClassification.controller';
@@ -74,11 +74,13 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

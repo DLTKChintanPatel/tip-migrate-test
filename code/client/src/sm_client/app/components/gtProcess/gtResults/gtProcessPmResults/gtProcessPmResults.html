@@ -79,14 +79,16 @@
     </div>
 </div>
 
-<tiplinkednccreationprompt lang='vm.vari[0]' pagescope='vm'></tiplinkednccreationprompt>
+<tiplinkednccreationprompt lang='vm.vari[0]' ng-if="vm.findFormLoaded.linkedNcCreationPrompt" pagescope='vm'></tiplinkednccreationprompt>
 <tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
-<tipstandardtextfindform lang='vm.vari[0]' pagescope='vm'></tipstandardtextfindform>
-<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
-<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
-<maintenancedetails lang="vm.vari[0]" pagescope="vm"></maintenancedetails>
+<tipstandardtextfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.standardTextFindForm" pagescope='vm'></tipstandardtextfindform>
+<tipassetnumberfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.assetNumberFindForm" pagescope='vm'></tipassetnumberfindform>
+<tiplocationfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.locationFindForm" pagescope='vm'></tiplocationfindform>
+<tipsupplierfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.supplierFindForm" pagescope="vm"></tipsupplierfindform>
+<maintenancedetails lang="vm.vari[0]" ng-if="vm.findFormLoaded.maintenanceDetails" pagescope="vm"></maintenancedetails>
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm"></tipinfodrilldownform>
 <!-- Reassign and Find Assignee model -->
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.reassign"></tipreassigneefindform>
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.reassigneeFindForm"></tipreassigneefindform>
 
 
 <!-- General warning modal -->

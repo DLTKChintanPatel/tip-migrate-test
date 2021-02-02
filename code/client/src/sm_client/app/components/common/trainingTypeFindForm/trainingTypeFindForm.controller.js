@@ -1,4 +1,4 @@
-// LINT_TAG 9030D7E7F92E3BD0653136ED9569F3F3F085C605A1E730D430E061AA36C3E059
+// LINT_TAG 87324CDC8FF9354CAE223AA143B06E9E7FE3C72241B9DB555BB34602267DE8D8
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -89,13 +89,15 @@ class TrainingTypeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (!multipleSelect) {
-                this.trainingTypeRowData = e.data;
-            }
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.trainingTypeGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!multipleSelect) {
+                    this.trainingTypeRowData = e.data;
+                }
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.trainingTypeGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

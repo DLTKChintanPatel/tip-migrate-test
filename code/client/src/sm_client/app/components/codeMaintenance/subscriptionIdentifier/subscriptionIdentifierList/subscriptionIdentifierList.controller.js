@@ -1,4 +1,4 @@
-// LINT_TAG D083790B68DB28DC58DE06B96FF49604CDDDAB9F84E5F6C6F9144C7C36F5D395
+// LINT_TAG 79683315E8601EFAAEFE81C69B201A6214EAD336CEE74816BE65AA8FEBAFD55F
 'use strict';
 import $log from 'hlog';
 import SubscriptionIdentifierController from '../subscriptionIdentifier.controller';
@@ -128,12 +128,14 @@ class SubscriptionIdentifierListController extends SubscriptionIdentifierControl
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

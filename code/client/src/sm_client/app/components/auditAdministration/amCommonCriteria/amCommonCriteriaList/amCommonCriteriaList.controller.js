@@ -1,4 +1,4 @@
-// LINT_TAG 395B85E3758C9433D3F9A19FC3E886FE8717CF168500A8FD899A2CF0D146E76A
+// LINT_TAG 8A31C1BC1F8782E75473629365BF1A0C819CE3440AA457179EF661AC9ACF9373
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -26,11 +26,10 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.repaintGrid = false;
         this.firstLoad = true;
         this.domain.deleteDisable = true;
-        if(this.domain.accessType != "E"){
+        if (this.domain.accessType != "E") {
             this.domain.createNewDisable = true;
             this.domain.deleteDisable = true;
-        }
-        else{
+        } else {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
         }
@@ -82,7 +81,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             this.domain.newQueryExecuted = false;
             this.domain.currentRecordIndex = 0;
         }
-        if(!this.amCommonCriteriaList || this.amCommonCriteriaList.length == 0){
+        if (!this.amCommonCriteriaList || this.amCommonCriteriaList.length == 0) {
             this.domain.deleteDisable = true;
         }
     }
@@ -167,11 +166,13 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             // this.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-            this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
-                
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.amcommoncriteria.amcommoncriteriadetail');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
+
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.amcommoncriteria.amcommoncriteriadetail');
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {
@@ -181,7 +182,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             $log.info( 'onInitNewRow', e );
         };
         gridConfig.onRowPrepared = (e) => {
-            $(e.rowElement).attr({'data-row-index': e.rowIndex + 1});
+            $(e.rowElement).attr({ 'data-row-index': e.rowIndex + 1 });
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.amCommonCriteriaListGridContainer, this.amCommonCriteriaListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {

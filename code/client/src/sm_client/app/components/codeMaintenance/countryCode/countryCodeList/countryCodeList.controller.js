@@ -1,7 +1,7 @@
-// LINT_TAG 69B499C818B2D620BF0D5620EA9037676B3855E02CA2E17E3C265E2651FC2DF5
+// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 import $log from 'hlog';
-import CountryCodeController from '../countryCode.controller'
+import CountryCodeController from '../countryCode.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class CountryCodeListController extends CountryCodeController {
     constructor(countryCodeListService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("countryCodeList",countryCodeListService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, messageDialogBoxService)
+        super("countryCodeList", countryCodeListService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -37,8 +37,8 @@ class CountryCodeListController extends CountryCodeController {
         } );
 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.originalGridData.slice(),
-            paginate: false
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
         });
         this.loadData();
     }
@@ -63,14 +63,14 @@ class CountryCodeListController extends CountryCodeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -89,7 +89,7 @@ class CountryCodeListController extends CountryCodeController {
                     e.component.selectRowsByIndexes(0);
                     self.countryCodeRowData = e.component.getSelectedRowsData()[0];
                     if (self.countryCodeRowData) {
-                        this.domain.currentSelectedRecord = self.countryCodeRowData
+                        this.domain.currentSelectedRecord = self.countryCodeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -128,15 +128,17 @@ class CountryCodeListController extends CountryCodeController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.clearDomainFlags();
-                this.$state.go('app.codemaintenance.countrycode.countrycodeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.clearDomainFlags();
+                    this.$state.go('app.codemaintenance.countrycode.countrycodeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
-        }
+        };
 
         return gridConfig;
     }

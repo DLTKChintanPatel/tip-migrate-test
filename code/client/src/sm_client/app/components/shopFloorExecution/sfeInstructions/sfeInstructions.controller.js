@@ -1,4 +1,4 @@
-// LINT_TAG 89A23860C7390517EF5DCCABD7A0555CC93DA1DFF15A1B194DD63EC247612260
+// LINT_TAG F16F5CFF15ECB6200085714511FFC326D88301378817C7735E038B17AC68C858
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -2273,7 +2273,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         gridConfig.width = "100%";
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, false);
+            }
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;

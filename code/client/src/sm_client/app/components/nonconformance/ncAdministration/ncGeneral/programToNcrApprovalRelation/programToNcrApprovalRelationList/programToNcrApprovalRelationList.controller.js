@@ -1,4 +1,4 @@
-// LINT_TAG AF82B17B1076619876873FFF31781AB81E51A405D958E3FDDC5E22D1C1D3F4FB
+// LINT_TAG 2F4C423FABEB07BDBED63559D666A0EE8A3BBD4A4C1535C7B8212A50B8CBA53
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -83,12 +83,14 @@ class programToNcrApprovalRelationListController extends programToNcrApprovalRel
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navigateToResultRelTab();
-                // self.getProgramData(self.domain.selectedProgram, true);
-            } else {
-                self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.data);
-                self.domain.selectedProgram = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navigateToResultRelTab();
+                    // self.getProgramData(self.domain.selectedProgram, true);
+                } else {
+                    self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.data);
+                    self.domain.selectedProgram = e.data;
+                }
             }
         };
         return gridConfig;

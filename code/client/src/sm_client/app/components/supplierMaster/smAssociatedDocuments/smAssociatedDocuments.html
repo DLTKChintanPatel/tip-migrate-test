@@ -107,6 +107,6 @@
     </div>
 </div>
 
-<tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
-<tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
-<tipdmtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipdmtemplatefindform>
+<tipreceiverfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.receiverFindForm" pagescope="vm"></tipreceiverfindform>
+<tipponumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.poNumberFindForm" pagescope="vm"></tipponumberfindform>
+<tipdmtemplatefindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.dmTemplateFindForm" pagescope="vm"></tipdmtemplatefindform>

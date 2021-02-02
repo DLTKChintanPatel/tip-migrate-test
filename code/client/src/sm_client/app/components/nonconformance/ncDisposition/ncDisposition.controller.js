@@ -1,4 +1,4 @@
-// LINT_TAG 34ECA33E9BBF66AB4F2D05F2FFE34CAB208FCBBFA9726FF0BBA252DF0FC94AF6
+// LINT_TAG DE9109B6A8AE243469F0AE36F7DB45740937DDB1BC321722A8B7A48FF442E117
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -60,7 +60,7 @@ class ncDispositionController extends NonconformanceController {
         this.investTextLoadedSet = new Set();
         this.hasDependency = true;
         this.messageDialogBoxService = messageDialogBoxService;
-        
+
         // BEGIN FROM DISPOSITION MANAGER
         this.domain.isNcUpdating = false;
 
@@ -1043,7 +1043,7 @@ class ncDispositionController extends NonconformanceController {
                 "isRequired":     false,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "splitToNcnumber",
-                "helpdoc_key": "SPLIT_FROM_NC_NUMBER"
+                "helpdoc_key":    "SPLIT_FROM_NC_NUMBER"
 
             },
         ];
@@ -1925,8 +1925,10 @@ class ncDispositionController extends NonconformanceController {
         gridConfig.height = 250;
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
-            this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
+                this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
+            }
         };
         return gridConfig;
     }
@@ -1951,8 +1953,10 @@ class ncDispositionController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let ncTaskCodeRowData = e.data;
-            this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let ncTaskCodeRowData = e.data;
+                this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged Template', e );
@@ -2257,7 +2261,7 @@ class ncDispositionController extends NonconformanceController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.selectLlBom();
             }
         };
@@ -2293,7 +2297,7 @@ class ncDispositionController extends NonconformanceController {
         // let parentScope = this.$scope.$parent.$parent.vm;
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs( this.ncTypeListGridContainerFailChain );
         this.ncTypeListGridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.createChildNc();
             }
         };
@@ -3786,12 +3790,14 @@ class ncDispositionController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForTrace', e );
-            this.setDataToGlobalVar( e );
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length > 0) {
-                this.enableDisableSplitButton(keys[0]);
-            } else {
-                this.isSplitDisabled = true;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+                var keys = e.component.getSelectedRowKeys();
+                if (keys.length > 0) {
+                    this.enableDisableSplitButton(keys[0]);
+                } else {
+                    this.isSplitDisabled = true;
+                }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -3823,7 +3829,9 @@ class ncDispositionController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForAssign', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -4702,7 +4710,7 @@ class ncDispositionController extends NonconformanceController {
     insertNcSerialDisp ( moveData ) {
         let ncSerailDispList = [];
         let self = this;
-        if(moveData) {
+        if (moveData) {
             for ( var i = 0; i < moveData.length; i++ ) {
                 let element = {
                     "ncsn":         moveData[i].ncsn,
@@ -4730,14 +4738,14 @@ class ncDispositionController extends NonconformanceController {
                         //     this.closeAllocateDeallocate ();
                         // }
                     }
-            });
+                });
         }
     }
 
     deleteNcSerialDisp ( moveData ) {
         let ncSerailDispList = [];
         let self = this;
-        if(moveData) {
+        if (moveData) {
             for ( var i = 0; i < moveData.length; i++ ) {
                 let element = {
                     "ncsn":         moveData[i].ncsn,
@@ -4761,7 +4769,7 @@ class ncDispositionController extends NonconformanceController {
                         self.getAllocatedBasedOnLetter( true );
                         self.moveData = [];
                     }
-            });
+                });
         }
     }
 
@@ -4929,7 +4937,9 @@ class ncDispositionController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -6133,7 +6143,7 @@ class ncDispositionController extends NonconformanceController {
         let ncsn = this.getSnFromNumber(row.ncnumber);
         if (ncsn && ncsn != this.ncRecord.ncsn) {
             angular.element('#NcTraceableHistory').modal('hide');
-            this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name, "parentncsn": this.ncRecord.ncsn});
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name, "parentncsn": this.ncRecord.ncsn });
         }
     }
 

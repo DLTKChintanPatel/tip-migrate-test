@@ -1,4 +1,4 @@
-// LINT_TAG 5427E7FAB3AACF3C0375D7456F0C3FC57D667F392A3AB29D06D8E5A1C24E544F
+// LINT_TAG 2E77661EE2249EA0375DC0FA52A5FB309C9EFB33CD68A021D124790AD2AE25F1
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -178,14 +178,16 @@ class traceableElementTransactionsListController extends traceableElementTransac
             $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.navigateToFormViewTab();
-            } else {
-                this.domain.currentRecordIndex = this.domain.transDataGridResults.indexOf( e.data );
-                this.selectedGridRow = e.data;
-                this.setSelectedGridRow( this.domain.transDataGridResults[this.domain.currentRecordIndex]);
-                this.domain.originalRecord = angular.copy(this.domain.selectedGridRow);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navigateToFormViewTab();
+                } else {
+                    this.domain.currentRecordIndex = this.domain.transDataGridResults.indexOf( e.data );
+                    this.selectedGridRow = e.data;
+                    this.setSelectedGridRow( this.domain.transDataGridResults[this.domain.currentRecordIndex]);
+                    this.domain.originalRecord = angular.copy(this.domain.selectedGridRow);
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.transGridContainer, self.transGenericName );

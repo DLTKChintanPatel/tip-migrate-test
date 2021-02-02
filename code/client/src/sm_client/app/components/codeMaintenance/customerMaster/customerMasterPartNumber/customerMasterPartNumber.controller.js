@@ -1,4 +1,4 @@
-// LINT_TAG A11FA89BD58C53FED6CC0B465C976D5F522CA322578B464AA270E544624A9EE4
+// LINT_TAG A09884B6DDA8CC8869D969333EF5D42C936BB9B50012E715F3F1CDAD0FC40A3
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -514,8 +514,10 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.dispCustPartInfo(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.dispCustPartInfo(e.data);
+                }
             }
         };
 

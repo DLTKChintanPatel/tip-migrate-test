@@ -1,4 +1,4 @@
-// LINT_TAG 4BECBC3BC985F94E5B4BFF039F31436D6C6FA15DEA562CF51BF63A333D82F5C5
+// LINT_TAG 14C53B943FF7FF2572894A397C7D8CCFF44795185C65C0B0AAAC9F2FC6221559
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -92,11 +92,13 @@ class CustomerFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.customerRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickCustomerOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.customerRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickCustomerOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

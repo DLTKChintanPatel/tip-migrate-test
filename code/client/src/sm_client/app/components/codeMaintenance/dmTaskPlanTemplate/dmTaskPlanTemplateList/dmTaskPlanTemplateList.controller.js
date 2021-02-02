@@ -1,4 +1,4 @@
-// LINT_TAG 2B28E86E87724749E4E3DDC0AFE5C08BB4DE3FAC27B00635DBB255098FBEDFAA
+// LINT_TAG 9A20D3AF104ADEAF5C6033192D2B11158A9FD31E65486BF73EA60F3B5AC65395
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -120,12 +120,14 @@ class dmTaskPlanTemplateListController extends dmTaskPlanTemplateController {
             getToolBarConfig(e, self, self.gridContainer, self.genericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.dmtaskplantemplate.dmtaskplantemplateresult');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.dmtaskplantemplate.dmtaskplantemplateresult');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

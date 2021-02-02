@@ -1,4 +1,4 @@
-// LINT_TAG 9A871DD96BF4F49D4E0AE59BDA830C2D46307769B6D7DEFFBC912F86BCFD5B79
+// LINT_TAG CC5D155459E37AAF53A3F6F4E3CFD645B516FBB8C9D53ECEAE296A83D0B297A6
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -280,9 +280,11 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (e.data) {
-                self.currentSelecteAuditExportLicenseRecord = e.data;
-                self.loadExpoLicenseData();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (e.data) {
+                    self.currentSelecteAuditExportLicenseRecord = e.data;
+                    self.loadExpoLicenseData();
+                }
             }
         };
 

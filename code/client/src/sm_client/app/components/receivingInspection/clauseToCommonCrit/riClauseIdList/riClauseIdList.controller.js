@@ -1,4 +1,4 @@
-// LINT_TAG 4A98D37F8D898E55972A8CBAADAD607B9419D892A964C07B5575672A4177D6E6
+// LINT_TAG C2500D410BBFF8D31550190ED9461467EB2721E69B10614370BE7541ED84D2A0
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -94,7 +94,7 @@ class RiClauseIdListController extends ClauseToCommonRelation {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.changeState();
             }
         };

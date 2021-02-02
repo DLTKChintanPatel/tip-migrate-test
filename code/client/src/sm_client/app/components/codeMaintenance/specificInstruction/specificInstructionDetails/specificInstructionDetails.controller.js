@@ -1,4 +1,4 @@
-// LINT_TAG A9C1CA849DDA495B6C79B96F2F91A90FAEA7B5530A0392AF0ADEF678DE4B6365
+// LINT_TAG F6731D5E82868A701A9105CB4B42B0FDB0F2981DC6B8FB1F8D88C2A6B02C48E6
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -405,11 +405,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             || manufacturingPlansPlanNumber != specificInstructionsPlanNumber
             || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
             this.screenIsViewOnly |= condition;
-
-            if (this.domain.selectedStep && this.domain.selectedStep.operationCode &&
-                this.domain.selectedStep.commonOperation == 'T' && this.domain.selectedStep.cloneAssociatedSpecInst == 'F') {
-                this.screenIsViewOnly = true;
-            }
         }
         this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly;
         this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly;
@@ -518,11 +513,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.specificInstructionAuditTrailSelectedRecord = e.data;
-            this.currentRecordIndex = this.currentSpecificInstructionAuditTrailGridResults.indexOf( e.data );
-            this.auditTrailVisibleAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrpViewable;
-            this.specificInstructionAuditTrailAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrp;
-            this.loadSpecificInstrucionForAuditTrail();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.specificInstructionAuditTrailSelectedRecord = e.data;
+                this.currentRecordIndex = this.currentSpecificInstructionAuditTrailGridResults.indexOf( e.data );
+                this.auditTrailVisibleAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrpViewable;
+                this.specificInstructionAuditTrailAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrp;
+                this.loadSpecificInstrucionForAuditTrail();
+            }
         };
 
         return gridConfig;
@@ -1090,8 +1087,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     addDataSegment() {
-        let htmlCode = '<span style="display:none">%&@&%</span>';
-        $('#summernote').summernote('pasteHTML', htmlCode);
         let findFormParams = {
             "appliesTo": "OPERATION"
         };
@@ -1206,10 +1201,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         }
     }
 
-    dataSegmentFindFormClickCancel() {
-        this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '' );
-    }
-
     prepareElementToDisplay( elementToView ) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
@@ -1267,7 +1258,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if (!existsInCapture) {
                 this.customDataCaptureView.push(elementToView);
             }
-            this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
+            let htmlCode = '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp';
+            $('#summernote').summernote('pasteHTML', htmlCode);
             this.timeout(() => {
                 let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
@@ -1280,7 +1272,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 self.$scope.$digest();
             }, 500);
         } else {
-            this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '' );
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
         }
@@ -1946,7 +1937,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         };
 
         gridConfig.onRowClick = (e) => {
-            if (e.rowIndex != null) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.rowIndex != null) {
                 e.component.selectRowsByIndexes(e.rowIndex);
             }
         };

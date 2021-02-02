@@ -1,4 +1,4 @@
-// LINT_TAG 20D3E251782C66EC4855261596646ECAAFD63B7A34246EC4775BC9735F17D98F
+// LINT_TAG 965375BE17943F254206282182770056FC700F6E4172767F78333C9F6F2799FA
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -12,6 +12,7 @@ class ItemMasterSnControl extends ItemMasterController {
         super( 'itemMasterSnControl', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.itemmasterdomain = itemmasterdomain;
         this.itemMasterSnControlService = itemMasterSnControlService;
@@ -19,6 +20,7 @@ class ItemMasterSnControl extends ItemMasterController {
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
         this.$state = $state;
+        this.findFormLoaded = {};
 
         var self = this;
 
@@ -140,7 +142,10 @@ class ItemMasterSnControl extends ItemMasterController {
         if (this.isScreenReadOnly || this.itemMasterRecord.serialNumberUniqueness != 'F') {
             return;
         }
-        openPartNumberFindForm( this, true );
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm( this, true );
+        }, 0);
     }
 
     partNumberFindFormGridClickOK ( rowData ) {

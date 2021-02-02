@@ -1,4 +1,4 @@
-// LINT_TAG A252156098ECC8D574468D8008295126ED47788A764BFB3188CBAD126B558C3
+// LINT_TAG C44203FAA14C71ADFC0167DFBC84AC4B4632720047D583CDDE60693FB873D953
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2182,7 +2182,9 @@ class TcDetailController extends TraceableConfigurationController {
             self.selectedRow = e.component.getSelectedRowsData()[0];
         };
         gridConfig.onRowClick = (e) => {
-            e.component.selectRows(e.key, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, false);
+            }
         };
         return gridConfig;
     }
@@ -4068,9 +4070,11 @@ class TcDetailController extends TraceableConfigurationController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let BOMPartRevRowSelectedData = e.data;
-            if ( BOMPartRevRowSelectedData ) {
-                this.newTcRecord.traceBomPartRev = BOMPartRevRowSelectedData.ulPartRev;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let BOMPartRevRowSelectedData = e.data;
+                if ( BOMPartRevRowSelectedData ) {
+                    this.newTcRecord.traceBomPartRev = BOMPartRevRowSelectedData.ulPartRev;
+                }
             }
         };
         return gridConfig;

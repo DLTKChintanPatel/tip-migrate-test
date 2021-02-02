@@ -1,4 +1,4 @@
-// LINT_TAG EFB3F0C7AE6B9948EC492EFC3905F928DDB0176D2DC808468AD183B92E408B2E
+// LINT_TAG DF429B2A0039E0C6DF07D33613B41D10C253BBF02E1DAA39C33974FBCDFA305B
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -1413,7 +1413,9 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.selectedProcessCodeIndex = self.domain.inspectDetails.processCodeRel.indexOf(e.key);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.selectedProcessCodeIndex = self.domain.inspectDetails.processCodeRel.indexOf(e.key);
+            }
         };
 
         gridConfig['onRowPrepared'] = (e) => {

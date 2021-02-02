@@ -1,4 +1,4 @@
-// LINT_TAG 9A5D2D04A24FE23C1717D355E58683367154BFF87707DB53FFBB40AD207ABE25
+// LINT_TAG 88EF8E03E0F9A6540C841C9CB8B3A0E734DBBDA8D9BB7E7284BB17B70462A864
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -26,6 +26,8 @@ class TraceableBOMController extends ComponentController {
         this.stateParams = $stateParams;
         this.location = $location;
         this.Scope = $scope;
+        this.timeout = $timeout;
+        this.findFormLoaded = {};
         this.traceableBOMService = traceableBOMService;
         this.traceableBOMUpperHistoryGridContainer = this.enums.TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER;
         this.traceableBOMUpperHistoryGenericName = this.enums.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME;
@@ -165,7 +167,10 @@ class TraceableBOMController extends ComponentController {
     }
 
     openPartNumberFind() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK ( row ) {
@@ -204,8 +209,11 @@ class TraceableBOMController extends ComponentController {
     }
 
     openWorkOrderFind() {
-        angular.element( '#WorkOrderFind' ).modal( 'show' );
-        openWorkOrderFindForm( this, null, null );
+        this.findFormLoaded.workOrderFindForm = true;
+        this.timeout(() => {
+            angular.element( '#WorkOrderFind' ).modal( 'show' );
+            openWorkOrderFindForm( this, null, null );
+        }, 0);
     }
 
     selectWorkOrderFind ( rowData ) {

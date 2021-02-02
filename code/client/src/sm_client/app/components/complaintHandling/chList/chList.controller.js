@@ -1,4 +1,4 @@
-// LINT_TAG 5C89A8E35EE67EB014091B40FB91BA779746B8AD4517365A954025A75EA0943C
+// LINT_TAG 4FF54CB4AB11C802C267B6B463A9A3D37E9F1883F934DFB09A947F803572F39
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -111,7 +111,10 @@ class ChListController extends ComplaintHandlingController {
             this.passedQuery = null;
         } else if (this.domain.getChList().length > 0) {
             this.chListGridData = this.domain.getChList();
-            this.pivotGridConfig = updatePivotGridConfig(this.chListGridData);
+            this.pivotGridConfig = updatePivotGridConfig(this.chListGridData, 'chListPivot', this, this.gridConfigList, 'chListPivotGeneric');
+            this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'chListPivot', 'chListPivotGeneric');
+            this.pivotGridConfig.pivotgridcontainer = "chListPivot";
+            this.pivotGridConfig.stategenericname = 'chListPivotGeneric';
             this.mapSource = new DevExpress.data.DataSource({
                 "store":    this.chListGridData,
                 "paginate": false
@@ -397,21 +400,23 @@ class ChListController extends ComplaintHandlingController {
             self.domain.rowCount = (self.domain.selectedRows ? self.domain.selectedRows.length : 0);
         };
         gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
-                this.lastRowCLickedId = e.rowIndex;
-                // console.log('double');
-                self.listGridSelect(e.data, true);
-            } else {
-                this.clickTimer = setTimeout(function () {
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    // console.log('double');
+                    self.listGridSelect(e.data, true);
+                } else {
+                    this.clickTimer = setTimeout(function () {
                     // console.log('single');
-                    self.listGridSelect(e.data, false);
-                }, 350);
+                        self.listGridSelect(e.data, false);
+                    }, 350);
+                }
+                this.lastRowCLickedId = e.rowIndex;
             }
-            this.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);
@@ -437,7 +442,7 @@ class ChListController extends ComplaintHandlingController {
             };
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.chListGridData);
+            activatePivotGrid(e, self.vari[0], true, 'chListPivot');
             e.component.endUpdate();
             $log.info(`onToolbarPreparing end: ${new Date().getTime() - this.domain.startMs}`);
         };
@@ -489,7 +494,10 @@ class ChListController extends ComplaintHandlingController {
                         }
                         self.chListGridData = data.data.chList ? data.data.chList : [];
                         self.buildAdditionalGridColumns(self);
-                        self.pivotGridConfig = updatePivotGridConfig(self.chListGridData);
+                        self.pivotGridConfig = updatePivotGridConfig(self.chListGridData, 'chListPivot', self, self.gridConfigList, 'chListPivotGeneric');
+                        self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'chListPivot', 'chListPivotGeneric');
+                        self.pivotGridConfig.pivotgridcontainer = "chListPivot";
+                        self.pivotGridConfig.stategenericname = 'chListPivotGeneric';
                         self.mapSource = new DevExpress.data.DataSource({
                             "store":    self.chListGridData,
                             "paginate": false

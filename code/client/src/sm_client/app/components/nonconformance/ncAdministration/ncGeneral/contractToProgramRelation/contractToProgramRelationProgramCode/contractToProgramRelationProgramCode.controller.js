@@ -1,4 +1,4 @@
-// LINT_TAG A1B8BC7935CCA8E9209326496DCC04BD2226EF012732FC52F9DC9AB9F36BB745
+// LINT_TAG B90F92EE03E17133220DCDA3F4B4F0DEA957A91820100670FBC318D2BB3508F1
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -206,15 +206,17 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (self.relationDataEdited == false) {
-                self.selectedRelation = e.data;
-            }
-            let dataGrid = getGridInstance(self.gridListContainer);
-            dataGrid.selectRows(self.selectedRelation, false);
-            if ((self.selectedRelation.businessUnit != self.userData.businessUnit)) {
-                self.disableDeleteButton = true;
-            } else {
-                self.disableDeleteButton = false;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (self.relationDataEdited == false) {
+                    self.selectedRelation = e.data;
+                }
+                let dataGrid = getGridInstance(self.gridListContainer);
+                dataGrid.selectRows(self.selectedRelation, false);
+                if ((self.selectedRelation.businessUnit != self.userData.businessUnit)) {
+                    self.disableDeleteButton = true;
+                } else {
+                    self.disableDeleteButton = false;
+                }
             }
         };
 

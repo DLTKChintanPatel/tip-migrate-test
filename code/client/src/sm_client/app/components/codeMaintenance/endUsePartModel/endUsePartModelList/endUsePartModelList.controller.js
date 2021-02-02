@@ -1,4 +1,4 @@
-// LINT_TAG 1D7D28AC4E44166D2817A9D2AE48BD94F0D60F52FA64C5DA21F51577973E84A0
+// LINT_TAG 5C8E7E9BBF7D37326CE752FEA83C8B4D49532B491FF2D67AC89C6C088B366685
 'use strict';
 import $log from 'hlog';
 import EndUsePartModelController from '../endUsePartModel.controller';
@@ -125,12 +125,14 @@ class EndUsePartModelListController extends EndUsePartModelController {
             getToolBarConfig(e, self, self.endUsePartModelGridContainer, self.endUsePartModelGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.endusepartmodel.endusepartmodelformview');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.endusepartmodel.endusepartmodelformview');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

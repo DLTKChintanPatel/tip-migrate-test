@@ -1,4 +1,4 @@
-// LINT_TAG A8E24157C24712A502A55EB1BADD8CC091B00CBE4A6F57196E53613E835E3896
+// LINT_TAG 2B2BAC135D5CB584579083C2B97B09A0A408CFDA40E7B0B561B5875D786CB2E1
 'use strict';
 import $log from 'hlog';
 import WorkOrderTypeController from '../workOrderType.controller';
@@ -74,11 +74,13 @@ class WorkOrderTypeListController extends WorkOrderTypeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridContainerGenericName);

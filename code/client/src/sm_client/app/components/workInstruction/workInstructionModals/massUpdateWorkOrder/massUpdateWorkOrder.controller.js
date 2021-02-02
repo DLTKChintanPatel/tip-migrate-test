@@ -1,4 +1,4 @@
-// LINT_TAG 298BA6FE8368BBEEDCB43750785C616A0DB1A790394E6C5B60C532801BA92514
+// LINT_TAG B07F675DFA07FDD24B60ED9AE9D8F2C86A23A3FA6C2D300661475094B95668A0
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -25,15 +25,16 @@ class MassUpdateWorkOrderController {
     getSpecificInstructions(request, initializing) {
         if (!request) {
             request = {
-                "operationCode": this.currentStep.operationCode,
-                "partNumber":    this.currentWorkOrder.partNumber,
-                "partRevision":  this.currentWorkOrder.partRevision,
-                "workOrder":     this.currentStep.workOrder,
-                "stepOrder":     this.currentStep.stepOrder,
-                "subStepOrder":  this.currentStep.stepOrderSub,
-                "routeCode":     this.currentWorkOrder.templateRouteCodeUsed,
-                "routeNumber":   this.currentWorkOrder.templateRouteNumberUsed,
-                "businessUnit":  this.userData.businessUnit
+                "operationCode":  this.currentStep.operationCode,
+                "partNumber":     this.currentWorkOrder.partNumber,
+                "partRevision":   this.currentWorkOrder.partRevision,
+                "workOrder":      this.currentStep.workOrder,
+                "stepOrder":      this.currentStep.stepOrder,
+                "subStepOrder":   this.currentStep.stepOrderSub,
+                "opcodeRevision": this.currentStep.opcodeRevision ? this.currentStep.opcodeRevision : 0,
+                "routeCode":      this.currentWorkOrder.templateRouteCodeUsed,
+                "routeNumber":    this.currentWorkOrder.templateRouteNumberUsed,
+                "businessUnit":   this.userData.businessUnit
             };
         }
 
@@ -144,8 +145,10 @@ class MassUpdateWorkOrderController {
         };
 
         gridConfig.onRowClick = (e) => {
-            this.currentWorkOrder = e.data;
-            this.loadWorkOrderStepOperations();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentWorkOrder = e.data;
+                this.loadWorkOrderStepOperations();
+            }
         };
         return gridConfig;
     }
@@ -231,9 +234,11 @@ class MassUpdateWorkOrderController {
             superContentReady(e);
         };
         gridConfig.onRowClick = (e) => {
-            this.currentStepSn = e.data.stepSn;
-            this.currentStep = e.data;
-            this.getSpecificInstructions();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentStepSn = e.data.stepSn;
+                this.currentStep = e.data;
+                this.getSpecificInstructions();
+            }
         };
         return gridConfig;
     }

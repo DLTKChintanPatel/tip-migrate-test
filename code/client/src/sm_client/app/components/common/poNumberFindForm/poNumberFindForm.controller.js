@@ -1,4 +1,4 @@
-// LINT_TAG DBFAB51BEDD281AAA9E15B5B810215C2F4EFB6E152A8BF91615EC2CEBAC773B5
+// LINT_TAG CF03FBF5871E28D6B480EFFD4C60B190268718D64A8EC4C44632C40E6F29A27E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -129,11 +129,13 @@ class PoNumberFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.poNumberRowData = e.data;
-            if (!self.multi && gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickPoNumberOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.poNumberRowData = e.data;
+                if (!self.multi && gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickPoNumberOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

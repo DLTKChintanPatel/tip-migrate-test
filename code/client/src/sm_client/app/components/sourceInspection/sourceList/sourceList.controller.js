@@ -1,4 +1,4 @@
-// LINT_TAG 3603C3FDDF4193BF7AD85DD74A64CB0E17751F16ED98CE42409A8A8BC71E033F
+// LINT_TAG 700598A30FE22927FBAA4A4B7FB7049BE5CEF33CC471501EC40F51D5B36AA6F2
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -97,7 +97,7 @@ class SourceListController extends SourceInspectionController {
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             let defer = this.getSiIdentification(e.data, true);
             defer.then(data => {
                 $log.info('Received Selected Row Data: ', data);
@@ -112,6 +112,7 @@ class SourceListController extends SourceInspectionController {
                     this.navigateBasedOnStatus(e.data, this.fromState);
                 }
             });
+            }
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);
@@ -189,7 +190,7 @@ class SourceListController extends SourceInspectionController {
             };
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.ncListGridData);
+            activatePivotGrid(e, self.vari[0], true );
         };
         // if(this.internalUser){
         //     gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
@@ -266,7 +267,10 @@ class SourceListController extends SourceInspectionController {
                 } else {
                     this.siListGridData = data.data.siRecords;
                     this.buildAdditionalGridColumns(this);
-                    this.pivotGridConfig = updatePivotGridConfig(this.siListGridData);
+                    this.pivotGridConfig = updatePivotGridConfig(this.siListGridData, 'siListPivot', this, this.gridConfigList, 'siListPivotGeneric');
+                    this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'siListPivot', 'siListPivotGeneric');
+                    this.pivotGridConfig.pivotgridcontainer = "siListPivot";
+                    this.pivotGridConfig.stategenericname = 'siListPivotGeneric';
                     this.riPwadmin = data.data.riPwadmin;
                     this.domain.setSIAuth(this.riPwadmin);
                     this.domain.setSiConfig(data.data.riSetup);

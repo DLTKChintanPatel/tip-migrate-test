@@ -1,4 +1,4 @@
-// LINT_TAG 75D1D10AFE021B816749847B765C7A04BD266B32CAB9C985A394A0373DFE9450
+// LINT_TAG 80E1085BDC6F1E4439E6C8F7E5D58F13B71EB6874629371CD3A6B60A3C9C6CD0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -85,11 +85,13 @@ class SurveyApprovalFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.surveyApprovalRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.surveyApprovalGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.surveyApprovalRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.surveyApprovalGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

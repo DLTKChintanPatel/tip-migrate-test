@@ -1,7 +1,7 @@
-// LINT_TAG F537DB6E9479038CF0AB7197572262C8CF6F35E46394B5D0D292A492446ECB28
+// LINT_TAG 8A4D2EB646588CB0BE372487BA31D99A2EE98F74035F297E36322A57CE43E67E
 'use strict';
 import $log from 'hlog';
-import SourceCodeController from '../sourceCode.controller'
+import SourceCodeController from '../sourceCode.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class SourceCodeListController extends SourceCodeController {
     constructor(sourceCodeListService, dataService, $state, sourceCodeDomain, $stateParams, $q, $scope, $location, $timeout, sourceCodeService, messageDialogBoxService) {
-        super("sourceCodeList", sourceCodeService, dataService, $state, sourceCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("sourceCodeList", sourceCodeService, dataService, $state, sourceCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.sourceCodeListService = sourceCodeListService;
@@ -44,14 +44,14 @@ class SourceCodeListController extends SourceCodeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -70,7 +70,7 @@ class SourceCodeListController extends SourceCodeController {
                     e.component.selectRowsByIndexes(0);
                     self.sourceCodeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.sourceCodeRowData) {
-                        this.domain.currentSelectedRecord = self.sourceCodeRowData
+                        this.domain.currentSelectedRecord = self.sourceCodeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -104,13 +104,15 @@ class SourceCodeListController extends SourceCodeController {
             getToolBarConfig(e, self, self.sourceCodeGridContainer, self.sourceCodeGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.sourcecode.sourcecodeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.sourcecode.sourcecodeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

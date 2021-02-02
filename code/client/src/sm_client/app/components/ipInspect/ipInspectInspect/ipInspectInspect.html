@@ -448,12 +448,12 @@
 
 
 <!-- Common Criteria Find Form -->
-<tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>
+<tipcommoncriteriafindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.commonCriteriaFindForm" pagescope='vm'></tipcommoncriteriafindform>
 
 <!-- MemoText Find Form -->
 <tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-<tipskillvalidation lang='vm.vari[0]' pagescope='vm'></tipskillvalidation>
-<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
-<tipskillleveloverridemodal lang='vm.vari[0]' pagescope='vm'></tipskillleveloverridemodal>
+<tipskillvalidation lang='vm.vari[0]' ng-if="vm.findFormLoaded.skillValidation" pagescope='vm'></tipskillvalidation>
+<tipassetnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.assetNumberFindForm" pagescope="vm"></tipassetnumberfindform>
+<tipskillleveloverridemodal lang='vm.vari[0]' ng-if="vm.findFormLoaded.skillLevelOverrideModal" pagescope='vm'></tipskillleveloverridemodal>

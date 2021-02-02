@@ -1,4 +1,4 @@
-// LINT_TAG 2D73178FFA968D38A8BC02A590975B704EDAE3ACCE7C742967F481A54EAF45EC
+// LINT_TAG 55CB61060B46C2AA2F7AFA707C933AA83B6944C3DA0C309D52FFD40270D5F138
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -126,11 +126,13 @@ class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.getTemplateNameData(self.domain.selectedTemplateName, true);
-            } else {
-                self.domain.selectedTemplateNameIndex = self.domain.templateNameList.indexOf(e.data);
-                self.domain.selectedTemplateName = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.getTemplateNameData(self.domain.selectedTemplateName, true);
+                } else {
+                    self.domain.selectedTemplateNameIndex = self.domain.templateNameList.indexOf(e.data);
+                    self.domain.selectedTemplateName = e.data;
+                }
             }
         };
         return gridConfig;

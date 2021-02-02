@@ -1,4 +1,4 @@
-// LINT_TAG 4DD3E51DD6358920FC96FAD69097F4EDB700DEB3A6E3E690239F9C75C52525F5
+// LINT_TAG 1F7FBBD24E656FC294A2282CDABEBE58FAEC4EBE40FC45D115B8D0259F1CB
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -22,6 +22,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.timeout = $timeout;
         this.$stateParams = $stateParams;
         this.dataObject = {};
+        this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.dataObject.defectCodeList = [];
@@ -213,8 +214,11 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     queryWorkOrder() {
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this);
+        this.findFormLoaded.workOrderFindForm = true;
+        this.timeout(() => {
+            angular.element('#WorkOrderFind').modal('show');
+            openWorkOrderFindForm(this);
+        }, 0);
     }
 
     selectWorkOrderFind (data) {
@@ -1581,8 +1585,11 @@ class TetsInspectionCreateController extends TestInspectController {
 
     openAssetNumberFindForm() {
         if (!this.toolNumEntry.toolBeingValidated) {
-            angular.element('#assetNumberQuery').modal('show');
-            openAssetNumberFindForm(this, false, null, null);
+            this.findFormLoaded.assetNumberFindForm = true;
+            this.timeout(() => {
+                angular.element('#assetNumberQuery').modal('show');
+                openAssetNumberFindForm(this, false, null, null);
+            }, 0);
         }
     }
 
@@ -2034,11 +2041,14 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     openOperationCodeFindForm() {
-        let findFormParams = {};
-        findFormParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
-        openOperationFindForm(this, findFormParams);
-        setTimeout(() => {
-            angular.element("#OperationFind").modal("show");
+        this.findFormLoaded.operationFindForm = true;
+        this.timeout(() => {
+            let findFormParams = {};
+            findFormParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
+            openOperationFindForm(this, findFormParams);
+            this.timeout(() => {
+                angular.element("#OperationFind").modal("show");
+            }, 0);
         }, 0);
     }
 
@@ -2056,11 +2066,14 @@ class TetsInspectionCreateController extends TestInspectController {
 
     openWorkOrderOperationStepFindForm() {
         if (this.dataObject.workOrder) {
-            angular.element('#workOrderOperationStepsQuery').modal('show');
-            let lookUpParams = {
-                'workOrder': this.dataObject.workOrder
-            };
-            openWorkOrderOperationStepsFindForm(this, false, lookUpParams);
+            this.findFormLoaded.workOrderOperationStepsFindForm = true;
+            this.timeout(() => {
+                angular.element('#workOrderOperationStepsQuery').modal('show');
+                let lookUpParams = {
+                    'workOrder': this.dataObject.workOrder
+                };
+                openWorkOrderOperationStepsFindForm(this, false, lookUpParams);
+            }, 0);
         }
     }
 
@@ -2122,7 +2135,10 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     openPartFindForm () {
-        openPartNumberFindForm( this, true );
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm( this, true );
+        }, 0);
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
@@ -2217,7 +2233,10 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     openWorkCenterFindFormModal() {
-        openWorkCenterFindForm(this);
+        this.findFormLoaded.workCenterFindForm = true;
+        this.timeout(() => {
+            openWorkCenterFindForm(this);
+        }, 0);
     }
 
     workCenterFindFormGridClickOK(selectedRow) {
@@ -2292,7 +2311,10 @@ class TetsInspectionCreateController extends TestInspectController {
             "moduleType":    "TI",
             "businessUnit":  this.userData.businessUnit
         };
-        openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        this.findFormLoaded.ncWorkflowHoldlStatusPrompt = true;
+        this.timeout(() => {
+            openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        }, 0);
         return deferred.promise;
     }
 }

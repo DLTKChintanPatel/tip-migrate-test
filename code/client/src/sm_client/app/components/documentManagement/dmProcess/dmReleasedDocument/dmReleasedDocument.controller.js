@@ -1,4 +1,4 @@
-// LINT_TAG C51DBB4D440239130BA2DA5349D8BB6CAE28A327F692B294ACC37F7D656481D8
+// LINT_TAG F5C986DB05EA72CCA1BFF7EE0BF7E23B6CDCDFDE7814AF5E1D9AB193E5A6659
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -121,7 +121,9 @@ class DmReleasedDocumentController extends dmProcessController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            self.releasedRow = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.releasedRow = e.data;
+            }
         };
         gridConfig['onCellClick'] = (e) =>{
             $log.info('onCellClick', e);

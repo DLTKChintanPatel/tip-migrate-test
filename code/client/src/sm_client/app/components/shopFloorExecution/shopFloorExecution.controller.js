@@ -1,4 +1,4 @@
-// LINT_TAG 4C37825C874257D861DA5E63CE29983FEAEEA1F6472558C9C09FFF78CF9E1685
+// LINT_TAG 90FE40C623616AB470C6125D89CD504830119DB13E6D710673342BF32F499A9D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -903,7 +903,7 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (e.rowType == 'data') {
+            if (e.rowType == 'data' && e.data) {
                 let selectedRow = e.data;
                 this.setCurrentOperation(selectedRow, this);
                 this.changeSelectedOpRow(selectedRow);
@@ -2211,7 +2211,7 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (e.key) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 let rowData = e.key;
                 // this.domain.currentClockedRecordIndex = this.domain.clockedGridResults.indexOf(e.data);
                 // this.domain.selectedClockedListRow = this.domain.clockedGridResults[this.domain.currentClockedRecordIndex];
@@ -3200,17 +3200,19 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (this.domain.customElementsUpdated) {
-                e.cancel = true;
-                e.component.selectRowsByIndexes(this.domain.opResIndex);
-                let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
-                this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (e.rowType == 'data') {
-                $log.info('onRowClick', e);
-                let selectedRow = e.data;
-                this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
-                this.setCurrentOperation(selectedRow, this);
-                this.changeSelectedOpRow(selectedRow);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (this.domain.customElementsUpdated) {
+                    e.cancel = true;
+                    e.component.selectRowsByIndexes(this.domain.opResIndex);
+                    let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
+                    this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (e.rowType == 'data') {
+                    $log.info('onRowClick', e);
+                    let selectedRow = e.data;
+                    this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
+                    this.setCurrentOperation(selectedRow, this);
+                    this.changeSelectedOpRow(selectedRow);
+                }
             }
         };
 
@@ -5462,7 +5464,9 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.width = "100%";
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, false);
+            }
         };
         gridConfig.onRowUpdating = (e) => {
             e.newData.whoModified = this.userData.loginId;
@@ -8016,15 +8020,19 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.tcDetailService.onRowClick(e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.tcDetailService.onRowClick(e);
+            }
         };
 
         gridConfig.onCellClick = (e) => {
-            if (self.traceabilityEdited == false && !e.component.hasEditData()) {
-                let index = self.tcLowerLevelList.indexOf(e.data);
-                e.component.selectRowsByIndexes(index, false);
-            } else {
-                e.cancel = true;
+            if (e.column && !self.isNullOrEmptyString(e.column.dataField)) {
+                if (self.traceabilityEdited == false && !e.component.hasEditData()) {
+                    let index = e.component.getVisibleRows().map(x => x.data).indexOf(e.data);
+                    e.component.selectRowsByIndexes(index, false);
+                } else {
+                    e.cancel = true;
+                }
             }
         };
 
@@ -8690,9 +8698,11 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.BOMPartRevRowSelectedData = e.data;
-            if ( this.multipleTCBom ) {
-                this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.BOMPartRevRowSelectedData = e.data;
+                if ( this.multipleTCBom ) {
+                    this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+                }
             }
         };
         return gridConfig;
@@ -10480,6 +10490,8 @@ class ShopFloorExecutionController extends ComponentController {
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
             } else if (this.currentLowerRecord.traceByLotCode == 'T') {
+                this.openTransactMaterialLotCodePrompt();
+            } else if (this.currentLowerRecord.traceByLotCode == 'F' && this.currentLowerRecord.traceByInventoryItemNumber == 'F' && this.currentLowerRecord.traceBySerialNumber == 'F') {
                 this.openTransactMaterialLotCodePrompt();
             } else {
                 this.appliedThroughInventoryItemNumber = false;
@@ -13128,7 +13140,7 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 self.domain.currentlySelectedGroupManagementRow = e.data;
                 self.domain.currentlySelectedGroupManagementRowIndex = self.domain.groupListingGridData.indexOf(e.data);
                 self.domain.customElementDtoList = [];
@@ -13287,7 +13299,9 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         gridConfig.onRowClick = (e) => {
-            e.component.selectRowsByIndexes(e.rowIndex);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRowsByIndexes(e.rowIndex);
+            }
         };
 
         return gridConfig;
@@ -15386,7 +15400,9 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         gridConfig.onRowClick = (e) => {
-            e.component.selectRowsByIndexes(e.rowIndex);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRowsByIndexes(e.rowIndex);
+            }
         };
 
         gridConfig.onSelectionChanged = (e) => {
@@ -15944,7 +15960,7 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if ( e.data ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.loadMemoText (  e.data, self );
                 self.witnessHistCommentAttachSettings.attachmentGrp = e.data.attachmentGrp || 0;
             }

@@ -1,7 +1,7 @@
-// LINT_TAG E3A2AE8BF57AACDD6DEB15FCE51F3994BFADD9E9A2824B58B87503D79A10CECE
+// LINT_TAG 40C61A4E572E7596C0B268B4CA38E4E63D6E2D1E53E0512B6105087D95D67F22
 'use strict';
 import $log from 'hlog';
-import CustomerTypeController from '../customerType.controller'
+import CustomerTypeController from '../customerType.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class CustomerTypeListController extends CustomerTypeController {
     constructor(customerTypeListService, dataService, $state, customerTypeDomain, $stateParams, $q, $scope, $location, $timeout, customerTypeService, messageDialogBoxService) {
-        super("customerTypeList", customerTypeService, dataService, $state, customerTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("customerTypeList", customerTypeService, dataService, $state, customerTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.customerTypeListService = customerTypeListService;
@@ -43,14 +43,14 @@ class CustomerTypeListController extends CustomerTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -69,7 +69,7 @@ class CustomerTypeListController extends CustomerTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.customerTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.customerTypeRowData) {
-                        this.domain.currentSelectedRecord = self.customerTypeRowData
+                        this.domain.currentSelectedRecord = self.customerTypeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -103,13 +103,15 @@ class CustomerTypeListController extends CustomerTypeController {
             getToolBarConfig(e, self, self.customerTypeGridContainer, self.customerTypeGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.customertype.customertypeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.customertype.customertypeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 
