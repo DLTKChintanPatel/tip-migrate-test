@@ -10138,3 +10138,5 @@ PIVOT_GRID = Pivot Grid
 ACTIVE_IP_MASTER_EXIST = A Duplicate Active IP Master record already exist in the database. Please re-enter.
 DEACTIVE_IP_MASTER_EXIST = A Duplicate Deactive IP Master record already exist in the database. Please re-enter.
 IP_SAMPLING_HISTORY = Ip Sampling History
+YES_NO_OP_CODE =This Operation Code is invalid. Would you like to continue?
+YES_NO_PART_NUMBER = This Part number is invalid. Would you like to continue?

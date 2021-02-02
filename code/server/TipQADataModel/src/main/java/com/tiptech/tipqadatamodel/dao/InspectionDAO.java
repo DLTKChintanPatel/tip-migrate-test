@@ -1,4 +1,4 @@
-// LINT_TAG 8CB12DBE0096BA7BD5A680CE287B004ECA0E12A0C388FFA5DC3757830C82604C
+// LINT_TAG 3CA59A84A8474818ABD37AA0729CBEE422B3943CEE2B232A9B7F65009414BE64
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -3680,11 +3680,11 @@ public class InspectionDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<IpSampLevelHist> getIpSampLevelHistList(long riMasterPk, String businessUnit) {
+    public List<IpSampLevelHist> getIpSampLevelHistList(long ipMasterPk, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(IpSampLevelHist.class);
-        cr.add(Restrictions.in("ipMasterPk", riMasterPk));
+        cr.add(Restrictions.in("ipMasterPk", ipMasterPk));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         List<IpSampLevelHist> response = cr.list();
         return response;
@@ -3696,6 +3696,7 @@ public class InspectionDAO extends BaseDAO {
         Criteria cr = session.createCriteria(IpSampLevel.class);
         cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
         cr.add(Restrictions.eq("ipMasterPk", request.getIpMasterPk()));
+        cr.add(Restrictions.eq("rStatus", "A"));
         List<IpSampLevel> ipSampLevels = cr.list();
         return ipSampLevels;
     }
@@ -3708,6 +3709,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append(" WHERE IP_MASTER.BUSINESS_UNIT = :businessUnit ");
         sql.append(" AND IP_MASTER.R_STATUS = :rStatus ");
 
+
         if(!isNullorEmpty(request.getPartNumber())) {
             if(request.getPartNumber().contains("%") || request.getPartNumber().contains("_")) {
                 sql.append(" AND IP_MASTER.PART_NUMBER LIKE :partNumber ");
@@ -3717,7 +3719,7 @@ public class InspectionDAO extends BaseDAO {
 
         }
         if(!isNullorEmpty(request.getOperationCode())) {
-            if(request.getOperationCode().contains("%") | request.getOperationCode().contains("_")) {
+            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")) {
                 sql.append(" AND IP_MASTER.OPERATION_CODE LIKE :operationCode ");
             } else {
                 sql.append(" AND IP_MASTER.OPERATION_CODE = :operationCode ");
@@ -3760,7 +3762,7 @@ public class InspectionDAO extends BaseDAO {
             if(request.getChangeReason().contains("%") || request.getChangeReason().contains("_")) {
                 sql.append(" AND IP_SAMP_LEVEL.CHANGE_REASON LIKE :changeReason ");
             } else {
-                sql.append(" AND IP_SAMP_LEVEL.CHANGE_REASON LIKE :changeReason ");
+                sql.append(" AND IP_SAMP_LEVEL.CHANGE_REASON = :changeReason ");
             }
         }
         if(!isNull(request.getCurrentLevelRevision())) {
@@ -3780,6 +3782,7 @@ public class InspectionDAO extends BaseDAO {
         if(!isNullorEmpty(request.getUseAsSamp())) {
             sql.append(" AND IP_SAMP_LEVEL.USER_AS_SAMP = :useAsSamp ");
         }
+        sql.append(" AND (IP_SAMP_LEVEL.R_STATUS IS NULL OR IP_SAMP_LEVEL.R_STATUS = :rStatus)  ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -3833,7 +3836,7 @@ public class InspectionDAO extends BaseDAO {
         List<Object []> queryList = query.list();
         for(Object [] queryObject : queryList) {
             IpMaster ipMaster = new IpMaster();
-            ipMaster.setIpMasterPk(Long.valueOf(queryObject[0].toString()));
+            ipMaster.setIpMasterPk(Long.valueOf(queryObject[0].toString())); /// Index Add
             ipMaster.setPartNumber((String) queryObject[1]);
             ipMaster.setOperationCode((String) queryObject[2]);
             ipMaster.setrStatus((String) queryObject[3]);

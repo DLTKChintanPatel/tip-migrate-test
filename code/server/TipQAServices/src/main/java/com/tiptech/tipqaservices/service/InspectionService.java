@@ -1,4 +1,4 @@
-// LINT_TAG 73B7C75ACFCBA00AF20E0BD023D1E861DBD8B0A11F28ECEC384B2AF0E3AAA266
+// LINT_TAG BC5A3A09674FE49B1472373CC94B6579742EA0700908D75E62D3E78D046CD252
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6797,7 +6797,7 @@ public class InspectionService {
         return response;
     }
 
-    public IpSampleLevelListResponseDTO getIpSampleLevelHistList(IpSampLevelQueryRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
+    public IpSampleLevelListResponseDTO getIpSampleLevelHistList(IpSampLevelQueryRequestDTO req) throws Exception{
         IpSampleLevelListResponseDTO response = new IpSampleLevelListResponseDTO();
         List<IpSampLevelHist> resultList =  inspectionDAO.getIpSampLevelHistList(req.getIpMasterPk(), req.getBusinessUnit());
         response.setIpSampleLevelHistList(resultList);
@@ -6826,22 +6826,31 @@ public class InspectionService {
         return response;
     }
 
-    public IpSampLevelSaveUpdateRequestDTO deleteUpdateIpMaster(IpSampLevelSaveUpdateRequestDTO request) {
+    public IpSampLevelSaveUpdateRequestDTO deleteOrReactiveIpMasterRecord(IpSampLevelSaveUpdateRequestDTO request) {
         IpSampLevelSaveUpdateRequestDTO response = new IpSampLevelSaveUpdateRequestDTO();
         if(request.getIsDeleting()) {
             request.getIpMaster().setrStatus("I");
-            response = deleteOrReactiveIpMaster(request);
         } else if(request.getIsReactivating()){
             request.getIpMaster().setrStatus("A");
-            response = deleteOrReactiveIpMaster(request);
         }
+        response = deleteOrReactiveIpMaster(request);
         return response;
     }
 
-    void populateDefaultValues(IpSampLevel ipSampLevel) {
-        ipSampLevel.setIpStartDate(dateUtils.getCurrentDBDate());
-        ipSampLevel.setNcStartDate(dateUtils.getCurrentDBDate());
-        ipSampLevel.setScrStartDate(dateUtils.getCurrentDBDate());
+    void populateDefaultValues(IpSampLevel ipSampLevel, long ipMasterPk) {
+        Date currentDate = dateUtils.getCurrentDBDate();
+        if(ipSampLevel.getIpStartDate() == null) {
+            ipSampLevel.setIpStartDate(currentDate);
+        }
+        if(ipSampLevel.getNcStartDate() == null) {
+            ipSampLevel.setNcStartDate(currentDate);
+        }
+        if(ipSampLevel.getScrStartDate() == null) {
+            ipSampLevel.setScrStartDate(currentDate);
+        }
+        ipSampLevel.setChangeId(userInfo.getLoginId());
+        ipSampLevel.setChangeDate(currentDate);
+        ipSampLevel.setIpMasterPk(ipMasterPk);
     }
 
     public void saveOrUpdateIpSampLevels (List<IpSampLevel> ipSampLevels , long ipMasterPk) {
@@ -6855,10 +6864,9 @@ public class InspectionService {
             } else {
                 ipSampLevel.setIpMasterPk(ipMasterPk);
                 ipSampLevel.setCurrLvlRev(1L);
-                populateDefaultValues(ipSampLevel);
             }
-            ipSampLevel.setChangeId(userInfo.getLoginId());
-            ipSampLevel.setChangeDate(dateUtils.getCurrentDBDate());
+            populateDefaultValues(ipSampLevel, ipMasterPk);
+
             inspectionDAO.saveOrUpdate(ipSampLevel);
             IpSampLevelHist ipSampLevelHist = new IpSampLevelHist();
             copyProperties(ipSampLevel, ipSampLevelHist);

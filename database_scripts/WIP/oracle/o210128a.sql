@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
-       date: 01/28/2021
+       date: 02/02/2021
    versions: WEB
       issue: TWJ-3560
        desc: Insert menu item for IP Master Relation.
@@ -13,8 +13,8 @@ DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o210128a';
-  res := update_begin_step(filename, '10.0.0.15');
+  filename := 'o210202a';
+  res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));

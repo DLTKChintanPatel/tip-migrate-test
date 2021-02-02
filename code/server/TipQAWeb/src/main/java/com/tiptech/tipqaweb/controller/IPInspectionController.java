@@ -1,4 +1,4 @@
-// LINT_TAG DCD655A58A2CD208EEFDF51F79E7026179B5DC12DA3A5971DEEE161E79E23783
+// LINT_TAG D5B91FB40F735E0D67D40831E2D32753C336EF12F83D82B33EE6F3ED47A78A8A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -1351,10 +1351,10 @@ public class IPInspectionController {
         IpSampleLevelListResponseDTO response = null;
         try {
             response = inspectionService.getIpSampleLevelHistList(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
             response = new IpSampleLevelListResponseDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessage("Service failed due to unexpected exception : \n"+ ex.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -1367,7 +1367,7 @@ public class IPInspectionController {
             if (request != null && request.validate()) {
                 response = inspectionService.getIpSampLevel(request);
             }
-        } catch (Throwable ex) {
+        } catch (Exception ex) {
             System.out.println(request.toString());
             logger.error("Exception Occured : " + ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
@@ -1392,12 +1392,12 @@ public class IPInspectionController {
         return response;
     }
 
-    @RequestMapping(value = "ip/saveUpdateDeleteIpMasterRecord", method = RequestMethod.PUT)
-    public @ResponseBody IpSampLevelSaveUpdateRequestDTO saveDeleteIpSampleLevelList(@RequestBody IpSampLevelSaveUpdateRequestDTO request) {
+    @RequestMapping(value = "ip/deleteOrReactiveIpMasterRecord", method = RequestMethod.PUT) // Change naming Endpoint
+    public @ResponseBody IpSampLevelSaveUpdateRequestDTO deleteOrReactiveIpMasterRecord(@RequestBody IpSampLevelSaveUpdateRequestDTO request) {
         IpSampLevelSaveUpdateRequestDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = inspectionService.deleteUpdateIpMaster(request);
+                response = inspectionService.deleteOrReactiveIpMasterRecord(request);
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
