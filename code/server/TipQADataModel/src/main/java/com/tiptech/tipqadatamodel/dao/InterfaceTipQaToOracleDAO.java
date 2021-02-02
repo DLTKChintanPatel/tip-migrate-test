@@ -1831,6 +1831,27 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
        return sql;
     }
 
+    private String getSubSQLForRestrictedSubInventories(String fieldName, String alias) {
+        String sql = " (select fieldName " +
+                "from APPS.MTL_ITEM_SUB_INVENTORIES SI, APPS.MTL_ITEM_LOCATIONS IL, APPS.MTL_SECONDARY_LOCATORS SL " +
+                "where SI.ORGANIZATION_ID = IM.ORGANIZATION_ID " +
+                "and SI.INVENTORY_ITEM_ID = IM.INVENTORY_ITEM_ID " +
+                "and SI.ORGANIZATION_ID = SL.ORGANIZATION_ID " +
+                "and SI.INVENTORY_ITEM_ID = SL.INVENTORY_ITEM_ID " +
+                "and SI.SECONDARY_INVENTORY = SL.SUBINVENTORY_CODE " +
+                "and SL.SECONDARY_LOCATOR = IL.INVENTORY_LOCATION_ID " +
+                "and SL.ORGANIZATION_ID = IL.ORGANIZATION_ID " +
+                "and SI.INVENTORY_PLANNING_CODE = 2 " +
+                "and SI.CREATION_DATE = (Select MAX(CREATION_DATE) From APPS.MTL_ITEM_SUB_INVENTORIES SI2 " +
+                "where SI.ORGANIZATION_ID = SI2.ORGANIZATION_ID " +
+                "and SI.INVENTORY_ITEM_ID = SI2.INVENTORY_ITEM_ID " +
+                "and SI2.INVENTORY_PLANNING_CODE = 2) " +
+                "and (IL.DISABLE_DATE is null or IL.DISABLE_DATE > :now)) as alias ";
+        sql = sql.replace("fieldName", fieldName);
+        sql = sql.replace("alias", alias);
+        return sql;
+    }
+
     private List<Object[]> getLocationControlCode(Session session, GHostTrans gHostTrans, Date now, Long orgId) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select  IM.LOCATION_CONTROL_CODE,  " +
@@ -1843,7 +1864,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         sql.append(getSubSQLForLocationControlCode("IL.SEGMENT2","SEGMENT2")).append(", ");
         sql.append(getSubSQLForLocationControlCode("IL.SEGMENT3","SEGMENT3")).append(", ");
         sql.append(getSubSQLForLocationControlCode("IL.SEGMENT4","SEGMENT4")).append(", ");
-        sql.append(getSubSQLForLocationControlCode("IL.SEGMENT5","SEGMENT5"));
+        sql.append(getSubSQLForLocationControlCode("IL.SEGMENT5","SEGMENT5")).append(", ");
+        sql.append(getSubSQLForRestrictedSubInventories("IL.INVENTORY_LOCATION_ID", "RESTRICT_LOCATOR_ID")).append(", ");
+        sql.append(getSubSQLForRestrictedSubInventories("SI.SECONDARY_INVENTORY", "SECONDARY_INVENTORY")).append(", ");
+        sql.append(getSubSQLForRestrictedSubInventories("IL.SEGMENT1", "RESTRICT_SEGMENT1")).append(", ");
+        sql.append(getSubSQLForRestrictedSubInventories("IL.SEGMENT2", "RESTRICT_SEGMENT2")).append(", ");
+        sql.append(getSubSQLForRestrictedSubInventories("IL.SEGMENT3", "RESTRICT_SEGMENT3")).append(", ");
+        sql.append(getSubSQLForRestrictedSubInventories("IL.SEGMENT4", "RESTRICT_SEGMENT4")).append(", ");
+        sql.append(getSubSQLForRestrictedSubInventories("IL.SEGMENT5", "RESTRICT_SEGMENT5"));
         sql.append(" from APPS.MTL_SYSTEM_ITEMS_B IM " +
                 " where IM.ORGANIZATION_ID = :orgId " +
                 " and IM.SEGMENT1 = :partNumber ");
@@ -1917,6 +1945,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         String subInvLoc = null;
         Object [] locationControlRecord = null;
         Object[] baseSubInv = null;
+        Boolean restrictedSubInventoryExists = false;
 
         //getting subinventoryList
         //object[0] = SECONDARY_INVENTORY_NAME
@@ -1933,8 +1962,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         String subInventoryLocBin = getSubInventoryLoc(gHostTrans, iteratorNo);
 
         // Validating Locations and Bin Locations
-        if(     isNullorEmpty(gHostTrans.getLocationAccept()) ||
-                isNullorEmpty(gHostTrans.getLocationReject()) ||
+        if(     isNullorEmpty(gHostTrans.getLocationReject()) ||
                 isNullorEmpty(gHostTrans.getLocationScrap()) ||
                 isNullorEmpty(gHostTrans.getLocationDit())
         ) {
@@ -1947,10 +1975,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         boolean locationEnteredInWarehouse = "ACCEPT".equalsIgnoreCase(acceptRejectType) && !isNullorEmpty(gHostTrans.getLocationAccept());
         String dfltSubInvAcceptLoc = null;
 
-        if("ACCEPT".equalsIgnoreCase(acceptRejectType) && !locationEnteredInWarehouse) {
+        if("ACCEPT".equalsIgnoreCase(acceptRejectType)) {
+            restrictedSubInventoryExists = checkForRestrictedSubInventory(session, orgId, gHostTrans.getPartNumber(), now);
+        }
+
+        if(("ACCEPT".equalsIgnoreCase(acceptRejectType) && !locationEnteredInWarehouse) || restrictedSubInventoryExists) {
             List<Object[]> locationControlList = getLocationControlCode(session, gHostTrans, now, orgId);
             if(locationControlList.isEmpty()) {
-                String logTrace = "The Default Subinventory and/or Locator could not be found in Oracle ERP for Part Number "+ gHostTrans.getPartNumber() +
+                String logTrace = "The Subinventory and/or Locator could not be found in Oracle ERP for Part Number "+ gHostTrans.getPartNumber() +
                         " and Organization ID "+ orgId +".";
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         logTrace , logs);
@@ -1960,22 +1992,35 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             Long locationControlCode = ((BigDecimal) locationControlRecord[0]).longValue();
             locator = "";
             StringBuilder locatorBuilder = new StringBuilder(1024);
-            for(int segmentField = 4 ; segmentField <=8; segmentField++) {
-                if(locationControlRecord[segmentField] != null) {
-                    locatorBuilder.append((String) locationControlRecord[segmentField] + locatorDelimiter);
+            if (locationControlRecord[10] == null) {
+                for(int segmentField = 4 ; segmentField <=8; segmentField++) {
+                    if(locationControlRecord[segmentField] != null) {
+                        locatorBuilder.append((String) locationControlRecord[segmentField] + locatorDelimiter);
+                    }
+                }
+            } else {
+                for(int segmentField = 11 ; segmentField <=15; segmentField++) {
+                    if(locationControlRecord[segmentField] != null) {
+                        locatorBuilder.append((String) locationControlRecord[segmentField] + locatorDelimiter);
+                    }
                 }
             }
             locator = locatorBuilder.toString();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Part Number :" + gHostTrans.getPartNumber() +"; Location Control Code"+ locationControlCode +
                             "Sub Inventory Code Sub" + locationControlRecord[1] + "Sub Inventory Code Df" + locationControlRecord[3]  +
-                            "Locator" + locator +" OrganizationId :" + gHostTrans.getHostOrganization(), logs);
+                            "Locator" + locator +" OrganizationId :" + gHostTrans.getHostOrganization() + "Secondary Inventory : " + locationControlRecord[10], logs);
 
             if(locationControlCode == 1) {
                 dfltSubInvAcceptLoc = (String) locationControlRecord[1];
             } else if(locationControlCode > 1) {
-                dfltSubInvAcceptLoc = (String) locationControlRecord[3];
-                locatorId = locationControlRecord[2] == null ? null : ((BigDecimal) locationControlRecord[2]).longValue();
+                if (locationControlRecord[10] != null) {
+                    dfltSubInvAcceptLoc = (String) locationControlRecord[3];
+                    locatorId = locationControlRecord[2] == null ? null : ((BigDecimal) locationControlRecord[2]).longValue();
+                } else {
+                    dfltSubInvAcceptLoc = (String) locationControlRecord[10];
+                    locatorId = locationControlRecord[9] == null ? null : ((BigDecimal) locationControlRecord[9]).longValue();
+                }
                 if(locatorId == null || locatorId == 0) {
                     String logTrace = "LocatorId ID is Null or 0";
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -1997,7 +2042,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 throw new Exception(logTrace);
             }
 
-            if(locationControlCode > 1 && !isNullorEmpty(subInvLoc)) {
+            if(locationControlCode > 1 && !isNullorEmpty(subInvLoc) && !restrictedSubInventoryExists) {
                 String logTrace = "In Oracle, Part Number "+ gHostTrans.getPartNumber() +" has Locator Control setup in the Item Master. " +
                         " Either remove Locator Control for the material or remove the Accept Location in Warehouse Setup in TIPQA.";
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -2005,7 +2050,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 throw new Exception(logTrace);
             }
 
-            if(isNullorEmpty(subInvLoc)) {
+            if(isNullorEmpty(subInvLoc) || restrictedSubInventoryExists) {
                 subInvLoc = dfltSubInvAcceptLoc;
                 subInventoryLocBin = locator.replace(locatorDelimiter, ";");
             }
@@ -2030,7 +2075,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
 
         if(gHostTrans.getProjectId() == null || gHostTrans.getTaskId() == null || gHostTrans.getProjectId() == 0 || gHostTrans.getTaskId() == 0) {
-            if("ACCEPT".equals(acceptRejectType) && !locationEnteredInWarehouse) {
+            if(("ACCEPT".equals(acceptRejectType) && !locationEnteredInWarehouse) || restrictedSubInventoryExists) {
                 if(isNullorEmpty(dfltSubInvAcceptLoc)) {
                     String option;
                     if(locationEnteredInWarehouse) {
@@ -2062,6 +2107,51 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         responseObject[1] = locator;
         responseObject[2] = subInventory;
         return responseObject;
+    }
+
+    private boolean checkForRestrictedSubInventory(Session session, Long organizationId, String partNumber, Date now) {
+        StringBuilder sql = new StringBuilder(1024);
+
+        boolean response = false;
+
+        sql.append(" select IM.LOCATION_CONTROL_CODE, ");
+        sql.append(" (select SI.SECONDARY_INVENTORY ");
+        sql.append(" from APPS.MTL_ITEM_SUB_INVENTORIES SI, APPS.MTL_ITEM_LOCATIONS IL, APPS.MTL_SECONDARY_LOCATORS SL ");
+        sql.append(" where SI.ORGANIZATION_ID = IM.ORGANIZATION_ID ");
+        sql.append(" and SI.INVENTORY_ITEM_ID = IM.INVENTORY_ITEM_ID ");
+        sql.append(" and SI.ORGANIZATION_ID = SL.ORGANIZATION_ID ");
+        sql.append(" and SI.INVENTORY_ITEM_ID = SL.INVENTORY_ITEM_ID ");
+        sql.append(" and SI.SECONDARY_INVENTORY = SL.SUBINVENTORY_CODE ");
+        sql.append(" and SL.SECONDARY_LOCATOR = IL.INVENTORY_LOCATION_ID ");
+        sql.append(" and SL.ORGANIZATION_ID = IL.ORGANIZATION_ID ");
+        sql.append(" and SI.INVENTORY_PLANNING_CODE = 2 ");
+        sql.append(" and SI.CREATION_DATE = (Select MAX(CREATION_DATE) From APPS.MTL_ITEM_SUB_INVENTORIES SI2 ");
+        sql.append(" where SI.ORGANIZATION_ID = SI2.ORGANIZATION_ID ");
+        sql.append(" and SI.INVENTORY_ITEM_ID = SI2.INVENTORY_ITEM_ID ");
+        sql.append(" and SI2.INVENTORY_PLANNING_CODE = 2) ");
+        sql.append(" and (IL.DISABLE_DATE is null or IL.DISABLE_DATE > :now)) as SECONDARY_INVENTORY ");
+        sql.append(" from INV.MTL_SYSTEM_ITEMS_B IM ");
+        sql.append(" where IM.ORGANIZATION_ID = :organizationId ");
+        sql.append(" and IM.SEGMENT1 = :partNumber ");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("organizationId", organizationId);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("now", now);
+
+        List<Object[]> queryResults = query.list();
+
+        if (queryResults.size() > 0) {
+            Object[] result = queryResults.get(0);
+            if (result[0] != null) {
+                response = true;
+            } else {
+                response = false;
+            }
+        } else {
+            response = false;
+        }
+
+        return response;
     }
 
     private List<Object[]> getSpecificSubInvList(Session session, Object[] locationControlRecord, GHostTrans gHostTrans, Date now, Long orgId, String subInvLoc) {
