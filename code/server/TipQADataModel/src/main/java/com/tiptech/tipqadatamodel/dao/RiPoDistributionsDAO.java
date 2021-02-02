@@ -1,4 +1,4 @@
-// LINT_TAG 84ED85714D5DF2A78FC089581F6595030DDDD0DFDD6C0E1FE86AC39586AEB254
+// LINT_TAG 75C59826F6C7CCBA05D84BB8DF4B0A8E07684E3D3FBD544A6CD916AC2C088E46
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiPoDistributions;
@@ -86,6 +86,16 @@ public class RiPoDistributionsDAO {
         }
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         return session.createQuery(criteria).list();
+    }
+
+    public RiPoDistributions getRiPoDistributionsByPoDistIdAndHostOrderNum(String receiverNum, String hostOrderNum, String businessUnit, long poDistribuionId) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPoDistributions.class);
+        cr.add(Restrictions.eq("receiverNum", receiverNum));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("poDistributionId", poDistribuionId));
+        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNum));
+        return (RiPoDistributions) cr.uniqueResult();
     }
 
 }

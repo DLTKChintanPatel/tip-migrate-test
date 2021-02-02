@@ -8,109 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tiptech.tipqadatamodel.dao.AcIdsAuditDAO;
-import com.tiptech.tipqadatamodel.dao.AcIdsBumAuditDAO;
-import com.tiptech.tipqadatamodel.dao.AcIdsBumDAO;
-import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
-import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
-import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
-import com.tiptech.tipqadatamodel.dao.BaseDAO;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.CustomerDAO;
-import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
-import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
-import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
-import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GSnTransactionsDAO;
-import com.tiptech.tipqadatamodel.dao.GVendorDAO;
-import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
-import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
-import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
-import com.tiptech.tipqadatamodel.dao.GWarehouseToItemRelDAO;
-import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
-import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
-import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
-import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
-import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
-import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
-import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
-import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
-import com.tiptech.tipqadatamodel.dao.InspectionDAO;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
-import com.tiptech.tipqadatamodel.dao.MemosDAO;
-import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
-import com.tiptech.tipqadatamodel.dao.OperationDAO;
-import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
-import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
-import com.tiptech.tipqadatamodel.dao.RepairOrderDAO;
-import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
-import com.tiptech.tipqadatamodel.dao.RiPoDistributionsDAO;
-import com.tiptech.tipqadatamodel.dao.RiPoLineItemClauseDAO;
-import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
-import com.tiptech.tipqadatamodel.dao.RiPoLineShipmentDAO;
-import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
-import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
-import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
-import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
-import com.tiptech.tipqadatamodel.dao.SnProcDAO;
-import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
-import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
-import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
-import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
-import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
-import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
-import com.tiptech.tipqadatamodel.dao.StgAltItemDAO;
-import com.tiptech.tipqadatamodel.dao.StgAslDAO;
-import com.tiptech.tipqadatamodel.dao.StgAslStatusDAO;
-import com.tiptech.tipqadatamodel.dao.StgBomDAO;
-import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
-import com.tiptech.tipqadatamodel.dao.StgCustomerDAO;
-import com.tiptech.tipqadatamodel.dao.StgDao;
-import com.tiptech.tipqadatamodel.dao.StgDepartmentDAO;
-import com.tiptech.tipqadatamodel.dao.StgGageMasterDAO;
-import com.tiptech.tipqadatamodel.dao.StgGtCalRecordDAO;
-import com.tiptech.tipqadatamodel.dao.StgGtCalResultDAO;
-import com.tiptech.tipqadatamodel.dao.StgGtCalStdUsedDAO;
-import com.tiptech.tipqadatamodel.dao.StgGtTstStationDAO;
-import com.tiptech.tipqadatamodel.dao.StgInventoryTransactionsDAO;
-import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
-import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
-import com.tiptech.tipqadatamodel.dao.StgNonconformDAO;
-import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
-import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
-import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
-import com.tiptech.tipqadatamodel.dao.StgPoDistributionsDAO;
-import com.tiptech.tipqadatamodel.dao.StgPoLineDAO;
-import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
-import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
-import com.tiptech.tipqadatamodel.dao.StgReceiverStockDAO;
-import com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO;
-import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
-import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
-import com.tiptech.tipqadatamodel.dao.StgSnConfigDAO;
-import com.tiptech.tipqadatamodel.dao.StgSpecificCriteriaDAO;
-import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
-import com.tiptech.tipqadatamodel.dao.StgWoCustomerDAO;
-import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
-import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
-import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
-import com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO;
-import com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO;
-import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
-import com.tiptech.tipqadatamodel.dao.SupplierTypeDAO;
-import com.tiptech.tipqadatamodel.dao.TmPersonnelAuditDAO;
-import com.tiptech.tipqadatamodel.dao.TmPersonnelBumAuditDAO;
-import com.tiptech.tipqadatamodel.dao.TmPersonnelBumDAO;
-import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
-import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
-import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
-import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
-import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
-import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.*;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
@@ -587,6 +485,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private StgInventoryTransactionsDAO stgInventoryTransactionsDAO;
+
+    @Autowired
+    private InterfaceTipQaToOracleDAO interfaceTipQaToOracleDAO;
 
     /*@Autowired
     private StgSnTransactionsDAO stgSnTransactionsDAO;
@@ -6429,50 +6330,97 @@ public class InterfaceToTipQaDataService {
     private void processTransactionTypeReturnToReceiving(StgReceiver stgReceiver, AgentInfoDTO agentInfo,
                                                          long logId, List<AgentLogDTO> logs) throws Exception {
 
-        List<RiPoDistributions> riPoDistributionsList = riPoDistributionsDAO.getRiPoDistributionList(stgReceiver.getHostOrderNumber(),
-                stgReceiver.getProjectId(), stgReceiver.getTaskId(),
-                stgReceiver.getHostOrganization(), agentInfo.getBusinessUnit());
+        Session session = sessionFactory.openSession();
 
-        String logTrace = "HOST_ORDER_NUMBER: "+ stgReceiver.getHostOrderNumber() +"; BUSINESS_UNIT: "+ agentInfo.getBusinessUnit() +
+        String hostOrderNumber = interfaceTipQaToOracleDAO.getOriginalHostOrderNumber(session, stgReceiver.getHostOrderNumber());
+
+        //get the receiver number and host order number from SR_RECEIVER
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select SR.RECEIVER_NUM, SR.HOST_ORDER_NUMBER ");
+        sql.append("from SR_RECEIVER SR, RI_RECORD RI ");
+        sql.append("where SR.HOST_ORDER_NUMBER = :parentTransactionId ");
+        sql.append("and SR.BUSINESS_UNIT = :businessUnit ");
+        sql.append("and RI.RECEIVER_NUM = SR.RECEIVER_NUM and RI.BUSINESS_UNIT = SR.BUSINESS_UNIT ");
+        sql.append("and RI.HOST_ORGANIZATION = :hostOrganization ");
+
+        NativeQuery srQuery = session.createNativeQuery(sql.toString());
+        srQuery.setParameter("parentTransactionId", hostOrderNumber);
+        srQuery.setParameter("businessUnit", agentInfo.getBusinessUnit());
+        srQuery.setParameter("hostOrganization", stgReceiver.getHostOrganization());
+        List<Object[]> records = srQuery.list();
+
+        String logTrace = "HOST_ORDER_NUMBER: "+ hostOrderNumber +"; BUSINESS_UNIT: "+ agentInfo.getBusinessUnit() +
                             "Original HOST_ORDER_NUMBER: "+ stgReceiver.getParentTransactionId();
-        if(riPoDistributionsList.isEmpty()) {
+
+        if(records.isEmpty()) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "RETURN sent for "+ logTrace +" no matching RI_PO_DISTRIBUTIONS found, could not adjust Quantity Retuned.",
+                    "RETURN sent for "+ logTrace +" no matching SR_RECEIVER found, could not adjust Quantity Retuned.",
                     logs);
             return;
         }
 
-        for(RiPoDistributions riPoDistributions: riPoDistributionsList) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "RETURN sent for "+ logTrace +" adjusting QTY_RETURNED by "+ stgReceiver.getLotQty(),
-                    logs);
+        Object[] srQueryResult = records.get(0);
+        String srReceiverNumber = (String) srQueryResult[0];
+        String srHostOrderNumber = (String) srQueryResult[1];
 
-            RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(riPoDistributions.getReceiverNum(), riPoDistributions.getBusinessUnit());
+        //Query the TIPQA_RECEIVER_DIST_V to get the list of records that need to be processed
+        StringBuilder receiverDistSql = new StringBuilder(1024);
+        receiverDistSql.append("select PO_DISTRIBUTION_ID, SHIPMENT_LINE_ID ");
+        receiverDistSql.append("from TIPQA_RECEIVER_DIST_V ");
+        receiverDistSql.append("where HOST_ORDER_NUMBER = :hostOrderNumber ");
+        NativeQuery receiverDistQuery = session.createNativeQuery(receiverDistSql.toString());
+        receiverDistQuery.setParameter("hostOrderNumber", stgReceiver.getHostOrderNumber());
 
-            if(riRecord == null || (riRecord != null && "W".equals(riRecord.getInspStatus()))) {
-                BigDecimal logQty = stgReceiver.getLotQty();
-                if(logQty != null) {
-                    BigDecimal qtyReturned = riPoDistributions.getQtyReturned();
-                    BigDecimal newValue = qtyReturned == null ? logQty : qtyReturned.add(logQty);
-                    riPoDistributions.setQtyReturned(newValue);
+        List<Object[]> receiverDistRecords = receiverDistQuery.list();
+
+        for (Object[] receiverDistRecord : receiverDistRecords) {
+            //get the lot quantity related to this distribution
+            StringBuilder lotQtySql = new StringBuilder(1024);
+            lotQtySql.append("select QUANTITY ");
+            lotQtySql.append("from APPS.RCV_TRANSACTIONS ");
+            lotQtySql.append("where PO_DISTRIBUTION_ID = :poDistributionId ");
+            lotQtySql.append("and TRANSACTION_ID = :transactionId ");
+            lotQtySql.append("and SHIPMENT_LINE_ID = :shipmentLineId ");
+            lotQtySql.append("and DESTINATION_TYPE_CODE = :destinationTypeCode ");
+            lotQtySql.append(" and TRANSACTION_TYPE = :transactionType ");
+            NativeQuery lotQtyQuery = session.createNativeQuery(lotQtySql.toString());
+            lotQtyQuery.setParameter("poDistributionId", receiverDistRecord[0]);
+            lotQtyQuery.setParameter("transactionId", stgReceiver.getHostOrderNumber());
+            lotQtyQuery.setParameter("shipmentLineId", receiverDistRecord[1]);
+            lotQtyQuery.setParameter("destinationTypeCode", "INVENTORY");
+            lotQtyQuery.setParameter("transactionType", "RETURN TO RECEIVING");
+
+            List<Object[]> lotQtyRecords = lotQtyQuery.list();
+            Object[] lotQtyRecord = lotQtyRecords.get(0);
+
+            long poDistributionId = (long) receiverDistRecord[0];
+
+            RiPoDistributions riPoDistribution = riPoDistributionsDAO.getRiPoDistributionsByPoDistIdAndHostOrderNum(srReceiverNumber,srHostOrderNumber,
+                    agentInfo.getBusinessUnit(), poDistributionId);
+
+            if(riPoDistribution == null) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "RETURN sent for "+ logTrace +" no matching RI_PO_DISTRIBUTIONS found, could not adjust Quantity Retuned.",
+                        logs);
+                return;
+            } else {
+                if(lotQtyRecord[0] != null) {
+                    BigDecimal lotQty = (BigDecimal) lotQtyRecord[0];
+                    BigDecimal qtyReturned = riPoDistribution.getQtyReturned();
+                    BigDecimal newValue = qtyReturned == null ? lotQty : qtyReturned.add(lotQty);
+                    riPoDistribution.setQtyReturned(newValue);
                 }
-
                 try {
-                    riPoDistributionsDAO.savePoDistribution(riPoDistributions);
+                    riPoDistributionsDAO.savePoDistribution(riPoDistribution);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                            "RETURN sent for "+ logTrace +"  adjusted QTY_RETURNED by "+ stgReceiver.getLotQty(),
+                            "RETURN sent for "+ logTrace +"  adjusted QTY_RETURNED by "+ lotQtyRecord[0],
                             logs);
                 } catch (Exception e) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                            "RETURN adjustment failed for "+ logTrace +" QTY_RETURNED by "+ stgReceiver.getLotQty(),
+                            "RETURN adjustment failed for "+ logTrace +" QTY_RETURNED by "+ lotQtyRecord[0],
                             logs);
                     throw e;
                 }
-            } else {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "RETURN sent for "+ logTrace +". Unable to process since the receiving inspection has already been started.",
-                        logs);
-                return;
             }
         }
     }
