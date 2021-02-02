@@ -1,4 +1,4 @@
-// LINT_TAG BF5DB29A7FDF4EACEB4852661D9E2932FA934CB662810E50848C3130311496D9
+// LINT_TAG 2FE920B1DAF90BBB7BF8EC5F42132027C4733E2FE7B67D9477A64DC52EBEBCBE
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -94,6 +94,9 @@ class DocumentViewerListController extends DocumentViewerController {
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
+                if (this.domain.dmViewerListGridData && this.domain.dmViewerListGridData.length > 0) {
+                    this.parentDmNumber = this.domain.dmViewerListGridData[0].dmsn;
+                }
             }
             e.component.endUpdate();
         };
