@@ -1,4 +1,4 @@
-// LINT_TAG 813B779116C9BF9CD6E249ECA2EA1C5DED39EAF744CE30F5562F82497EE1EAB8
+// LINT_TAG C4377C8965B5630037F9AD9F0BE17A7376154218A24CA4B31AE38FDAE5CC3549
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -398,7 +398,7 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
         };
         let self = this;
         this.ipMasterRelationSamplingService.findOperationList(paramForOpCode).then((data) => {
-            let opCodeList = data.operationCodeList;
+            let opCodeList = data.data.operationCodeList;
             if (opCodeList && opCodeList.length > 0) {
                 self.saveToDatabase();
             } else {
