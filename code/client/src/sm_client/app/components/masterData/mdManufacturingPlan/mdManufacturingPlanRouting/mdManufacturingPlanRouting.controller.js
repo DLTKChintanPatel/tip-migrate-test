@@ -1,4 +1,4 @@
-// LINT_TAG E1AD2AB61C40AC830EF3F2706F7AA84180C22E669D981C91A8D7FA4BCB83D3D7
+// LINT_TAG A49189C0C0BF3B401D2AEF2430EA42C5699B27041D014F824E73B58E7A585FFD
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -759,6 +759,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     doCopy(routeSteps) {
         let self = this;
+        routeSteps.forEach(routeStep => {
+            routeStep.operationCode = routeStep.operationCode.toUpperCase();
+        });
+
         let params = {
             "businessUnit":   this.userData.businessUnit,
             "routeCode":      this.domain.routingData.gRouteCode,
