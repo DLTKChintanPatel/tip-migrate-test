@@ -53,6 +53,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -1584,7 +1585,15 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             boolean inspectOrigin = "I".equals(record.getInspOrigin());
 
             queryResult = getRiPoDistributions(agentInfo, record, logId, logs);
+            RiPoDistributions riPoDistribFromEBS = getRIPODistribFromInterface(session, record.getHostOrderNumber());
             riPoDistributions = convertToRiPoDistributions(agentInfo, queryResult, logId, logs);
+            if(riPoDistributions == null ||
+                    (riPoDistributions.getPoDistributionId() != riPoDistribFromEBS.getPoDistributionId())) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "PO Distribution ID in TIP is different from the one in Oracle EBS. In TIP : " +
+                                ((riPoDistributions != null) ?(riPoDistributions.getPoDistributionId()+"") :"NULL")+ " and in Oracle is :" +riPoDistribFromEBS.getPoDistributionId(), logs);
+
+            }
 
             Long nextSequence = getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
             StringBuilder sql = new StringBuilder(3000);
@@ -1654,9 +1663,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 addSqlValue(sql, locatorFields[0], true);
                 addSqlValue(sql, locatorFields[1], true);
                 addSqlValue(sql, locatorFields[2], true);
-                addSqlValue(sql, riPoDistributions.getProjectId() != null ? riPoDistributions.getProjectId() : 0, true);
-                addSqlValue(sql, riPoDistributions.getTaskId() != null ? riPoDistributions.getTaskId() : 0, true);
-                addSqlValue(sql, riPoDistributions.getPoDistributionId() == 0? null : riPoDistributions.getPoDistributionId(), true);
+                addSqlValue(sql, riPoDistribFromEBS.getProjectId() != null ? riPoDistribFromEBS.getProjectId() : 0, true);
+                addSqlValue(sql, riPoDistribFromEBS.getTaskId() != null ? riPoDistribFromEBS.getTaskId() : 0, true);
+                addSqlValue(sql, riPoDistribFromEBS.getPoDistributionId() == 0 ? null : riPoDistribFromEBS.getPoDistributionId(), true);
                 addSqlValue(sql, receiverData == null ? null : (inspectOrigin ? receiverData[2] : receiverData[3]), false);
                 sql.append(" )");
 
@@ -3652,5 +3661,29 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
         }
         return hostOrderNumber;
+    }
+
+    private RiPoDistributions getRIPODistribFromInterface(Session session, String hostOrderNumber) {
+        RiPoDistributions riPoDistrib = new RiPoDistributions();
+
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" select PO_DISTRIBUTION_ID, SHIPMENT_LINE_ID, NVL(PROJECT_ID, 0), NVL(TASK_ID,0) ");
+        sb.append(" from TIPQA_RECEIVER_DIST_V ");
+        sb.append(" where HOST_ORDER_NUMBER = :hostOrderNumber ");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("hostOrderNumber", hostOrderNumber);
+        Object[] results = (Object[]) query.uniqueResult();
+
+        if(results != null) {
+            riPoDistrib.setHostOrderNumber(hostOrderNumber);
+            Number poDistributionId = ((Number)results[0]);
+            riPoDistrib.setPoDistributionId(poDistributionId != null ? poDistributionId.longValue() :0L);
+            Number shipmenntId = ((Number)results[1]);
+            Number projectID = ((Number)results[2]);
+            riPoDistrib.setProjectId(projectID != null ? projectID.longValue() :0L);
+            Number taskID = ((Number)results[3]);
+            riPoDistrib.setTaskId(taskID != null ? taskID.longValue() :0L);
+        }
+        return riPoDistrib;
     }
 }
