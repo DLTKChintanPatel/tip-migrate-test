@@ -204,6 +204,7 @@ import org.apache.commons.lang.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -6154,6 +6155,8 @@ public class InterfaceToTipQaDataService {
     private void processTransactionTypeCorrect(AgentInfoDTO agentInfo, StgReceiver stgReceiver, String businessUnit,
                                                long logId, List<AgentLogDTO> logs) throws Exception {
 
+        Session session = sessionFactory.openSession();
+        String hostOrderNumber = interfaceTipQaToOracleDAO.getOriginalHostOrderNumber(session, stgReceiver.getHostOrderNumber());
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select SR.*, RI.RI_RECORD_PK, RI.HOST_ORGANIZATION, RI.INSP_STATUS, RI.R_STATUS as RI_R_STATUS, ");
         sql.append("RI.LOT_QTY as RI_LOT_QTY from SR_RECEIVER SR, RI_RECORD RI ");
@@ -6161,17 +6164,16 @@ public class InterfaceToTipQaDataService {
         sql.append("and SR.BUSINESS_UNIT = :businessUnit ");
         sql.append("and RI.RECEIVER_NUM = SR.RECEIVER_NUM and RI.BUSINESS_UNIT = SR.BUSINESS_UNIT ");
         sql.append("and RI.HOST_ORGANIZATION = :hostOraganization ");
-        Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         try {
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("parentTransactionId", stgReceiver.getParentTransactionId());
             query.setParameter("businessUnit", businessUnit);
-            query.setParameter("hostOraganization", stgReceiver.getHostOrganization());
+            query.setParameter("hostOraganization", hostOrderNumber);
             List<Object[]> records = query.list();
             if (records.isEmpty()) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Correction sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
+                        "Correction sent for HOST_ORDER_NUMBER: " + hostOrderNumber + ", " +
  "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ", no matching " +
                           "SR_RECEIVER found. Possible cause is CORRECT " + "to a TRANSFER (unsupported)",
                         logs);
@@ -6183,27 +6185,48 @@ public class InterfaceToTipQaDataService {
             String riRstatus = (String) queryResult[22];
             if (!Objects.equals("A", riRstatus) || !Objects.equals("A", rStatus)) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Correction sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + "," + " " +
+                        "Correction sent for HOST_ORDER_NUMBER: " + hostOrderNumber + "," + " " +
  "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ", " + "SR_RECEIVER or " +
                           "RI_RECORD record not (A)ctive",
                         logs);
                 return;
             }
             String inspStatus = (String) queryResult[21];
-            if (!Objects.equals("W", inspStatus)) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Correction sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
- "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ". Unable to process since the receiving inspection has already been started.",
-                        logs);
-                return;
-            }
             BigDecimal lotQty = (BigDecimal) queryResult[1];
             BigDecimal srReceiverPk = (BigDecimal) queryResult[10];
             BigDecimal riRecordPk = (BigDecimal) queryResult[19];
             BigDecimal riLotQty = (BigDecimal) queryResult[23];
             RiRecord riRecord = riRecordDAO.getRiRecordByPk(riRecordPk.longValue());
-            if(riRecord != null && "W".equals(riRecord.getInspStatus())) {
-                SrReceiver srReceiver = srReceiverDAO.getSrReceiverByPk(srReceiverPk.longValue());
+            SrReceiver srReceiver = srReceiverDAO.getSrReceiverByPk(srReceiverPk.longValue());
+            if (!Objects.equals("W", inspStatus) && ("ACCEPTED".equals(stgReceiver.getInspectionStatusCode()) || "REJECTED".equals(stgReceiver.getInspectionStatusCode()))) {
+                if (riRecord != null && !"W".equals(riRecord.getInspStatus())) {
+                    StringBuilder sb = new StringBuilder(1024);
+                    sb.append("select PO_DISTRIBUTION_ID, SHIPMENT_LINE_ID ");
+                    sb.append("from TIPQA_RECEIVER_DIST_V ");
+                    sb.append("where HOST_ORDER_NUMBER = :hostOrderNumber ");
+                    SQLQuery query1 = session.createSQLQuery(sb.toString());
+                    query1.setParameter("hostOrderNumber", hostOrderNumber);
+                    List<Object[]> resultList = query1.list();
+
+                    for (Object[] result : resultList) {
+                        long poDistributionId = (long) queryResult[0];
+                        long shipmentlineId = (long) queryResult[0];
+                        BigDecimal quantity = getQuantity(session, poDistributionId, stgReceiver.getHostOrderNumber(), shipmentlineId);
+                        RiPoDistributions riPoDistributions = riPoDistributionsDAO.getRiPoDistributionsByPoDistIdAndHostOrderNum(srReceiver.getReceiverNum(), srReceiver.getHostOrderNumber(),
+                                srReceiver.getBusinessUnit(), poDistributionId);
+                        if (riPoDistributions != null) {
+                            riPoDistributions.setQtyCorrected(riPoDistributions.getQtyCorrected().add(quantity));
+                            riPoDistributionsDAO.savePoDistribution(riPoDistributions);
+                        }
+                    }
+                }
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Correction sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
+                                "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId(),
+                        logs);
+                return;
+            } else if (riRecord != null && "W".equals(riRecord.getInspStatus())) {
+//                SrReceiver srReceiver = srReceiverDAO.getSrReceiverByPk(srReceiverPk.longValue());
                 BigDecimal lotToAdd = stgReceiver.getLotQty();
                 srReceiver.setLotQty(lotQty == null ? null : lotQty.add(lotToAdd));
                 if (BigDecimal.ZERO.compareTo(srReceiver.getLotQty()) == 0) {
@@ -9875,4 +9898,20 @@ stgSpecificCriteria.getSiteCode() : null,
         return !isNull(value1) && !isNull(value2) && value1.longValue() == value2.longValue();
     }
 
+    private BigDecimal getQuantity(Session session, long poDistributionId, String hostOrderNumber, long shipmentlineId) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("select QUANTITY ");
+        sb.append("from APPS.RCV_TRANSACTIONS ");
+        sb.append("where PO_DISTRIBUTION_ID = :poDistributionId AND ");
+        sb.append("TRANSACTION_ID = : transactionID AND ");
+        sb.append("SHIPMENT_LINE_ID = :shipmentlineId AND ");
+        sb.append("DESTINATION_TYPE_CODE = 'INVENTORY' AND ");
+        sb.append("TRANSACTION_TYPE = 'CORRECT'");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("poDistributionId", poDistributionId);
+        query.setParameter("transactionID", hostOrderNumber);
+        query.setParameter("shipmentlineId", shipmentlineId);
+        BigDecimal result = (BigDecimal) query.uniqueResult();
+        return result;
+    }
 }
