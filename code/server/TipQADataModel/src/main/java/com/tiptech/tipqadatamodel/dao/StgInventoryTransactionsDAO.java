@@ -1,3 +1,4 @@
+// LINT_TAG 2833C98A1C9144ABD365AF8AA67FFBA085F1E940580429AEB2BCA0A7FDDE1286
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;

@@ -1,4 +1,4 @@
-// LINT_TAG 29B3D58665E06F95821BD900881D178AEF8491C99448974D438492EEF29D8B9B
+// LINT_TAG D5B91FB40F735E0D67D40831E2D32753C336EF12F83D82B33EE6F3ED47A78A8A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -13,11 +13,15 @@ import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
+import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryResultDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpSkipLotAuditTrailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSkipLotListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
@@ -65,6 +69,8 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
 import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
+import com.tiptech.tipqaservices.dto.IpSampLevelSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.IpSampleLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSkipLotAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSkipLotListResponseDTO;
@@ -1320,6 +1326,85 @@ public class IPInspectionController {
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 		}
+        return response;
+    }
+
+    @RequestMapping(value = "ip/ipMasterRelationQuery", method = RequestMethod.PUT)
+    public IpMasterRelationQueryResultDTO getIpMasterRelation(@RequestBody IpMasterRelationQueryDTO request) {
+        IpMasterRelationQueryResultDTO response = new IpMasterRelationQueryResultDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = inspectionService.getIpMaster(request);
+            }
+        } catch (Exception ex) {
+            System.out.println(request.toString());
+            logger.error("Exception Occured : " + ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ip/getIpSampleLevelHistoryList", method = RequestMethod.PUT)
+    public @ResponseBody
+    IpSampleLevelListResponseDTO getIpSampleLevelHistoryList(@RequestBody IpSampLevelQueryRequestDTO request) {
+        IpSampleLevelListResponseDTO response = null;
+        try {
+            response = inspectionService.getIpSampleLevelHistList(request);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new IpSampleLevelListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ip/ipSampLevelQuery", method = RequestMethod.PUT)
+    public IpSampLevelQueryResponseDTO getIpSampLevel(@RequestBody IpSampLevelQueryRequestDTO request) {
+        IpSampLevelQueryResponseDTO response = new IpSampLevelQueryResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = inspectionService.getIpSampLevel(request);
+            }
+        } catch (Exception ex) {
+            System.out.println(request.toString());
+            logger.error("Exception Occured : " + ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ip/saveUpdateIpSampleLevelList", method = RequestMethod.PUT)
+    public @ResponseBody IpSampLevelSaveUpdateRequestDTO saveUpdateIpSampleLevelList(@RequestBody IpSampLevelSaveUpdateRequestDTO request) {
+        IpSampLevelSaveUpdateRequestDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = inspectionService.saveUpdateIpSampLevel(request);
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new IpSampLevelSaveUpdateRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ip/deleteOrReactiveIpMasterRecord", method = RequestMethod.PUT) // Change naming Endpoint
+    public @ResponseBody IpSampLevelSaveUpdateRequestDTO deleteOrReactiveIpMasterRecord(@RequestBody IpSampLevelSaveUpdateRequestDTO request) {
+        IpSampLevelSaveUpdateRequestDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = inspectionService.deleteOrReactiveIpMasterRecord(request);
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new IpSampLevelSaveUpdateRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
 
