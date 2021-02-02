@@ -1,4 +1,4 @@
-// LINT_TAG 2D59D60B5C0B32BEF90BA985D7C9658308520F7FE917695E1EF7031609F36B71
+// LINT_TAG 6B70900121CFA3CB7D064D6F742BAA18AC4489513B17E4344E5DD4030600C361
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -167,6 +167,18 @@ class TraceableResultController extends RIResultController {
             this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus == 'C'));
     }
 
+    updateGrid () {
+        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+        let enableTraceFields = this.enableTraceFieldsToEdit();
+        dataGrid.beginUpdate();
+        let columns = [ 'beginningSn', 'lotCode', 'dateCode', 'heatCode', 'traceCode', 'shelfLifeExpire' ];
+        for (let column of columns) {
+            dataGrid.columnOption(column, 'allowEditing', enableTraceFields);
+            dataGrid.columnOption(column, 'cssClass', enableTraceFields ? '' : 'readonly');
+        }
+        dataGrid.endUpdate();
+    }
+
     getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.editing = {
@@ -280,6 +292,21 @@ class TraceableResultController extends RIResultController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
+            if (!e.row || e.row.rowType != 'data') {
+                return;
+            }
+            if ( e.dataField == "beginningSn" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    for (let data of self.domain.RITraceableResultData) {
+                        if (data.beginningSn == args.value) {
+                            return;
+                        }
+                    }
+                    e.row.data.beginningSn = args.value;
+                    self.valueChanged();
+                };
+            }
             if ( e.dataField == "heatCode" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
@@ -311,6 +338,7 @@ class TraceableResultController extends RIResultController {
             if ( e.dataField == "shelfLifeExpire" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
+                    e.row.data.shelfLifeExpire = args.value;
                     self.valueChanged();
                 };
             }

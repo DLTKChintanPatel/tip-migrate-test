@@ -1,4 +1,4 @@
-// LINT_TAG 42EB148E07EDAD2244C9327EEA237BCE8500A5E99704628374442C3AB61B5947
+// LINT_TAG DF8846822833CCB954558FB61F8A987E9445CA6290A3A8B0F485F7FA38C19149
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -146,6 +146,7 @@ class RIResultController extends ReceivingInspectionController {
                         this.$state.go('app.receivinginspection.nontraceableresult');
                     }
                 }
+                this.updateGrid();
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();
