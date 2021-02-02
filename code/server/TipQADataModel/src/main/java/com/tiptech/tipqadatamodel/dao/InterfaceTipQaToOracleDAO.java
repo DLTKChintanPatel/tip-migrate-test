@@ -1,4 +1,4 @@
-// LINT_TAG 6C30E3178A65B05943EB36D0F423E93382E04023931DAF47E84EE97134CD348D
+// LINT_TAG 5C9C4B0C69FBA140955418204A54F9337804366CA181C688978EFCF5894C63E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1657,7 +1657,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 addSqlValue(sql, riPoDistributions.getProjectId() != null ? riPoDistributions.getProjectId() : 0, true);
                 addSqlValue(sql, riPoDistributions.getTaskId() != null ? riPoDistributions.getTaskId() : 0, true);
                 addSqlValue(sql, riPoDistributions.getPoDistributionId() == 0? null : riPoDistributions.getPoDistributionId(), true);
-                addSqlValue(sql, receiverData[3], false);
+                addSqlValue(sql, receiverData == null ? null : (inspectOrigin ? receiverData[2] : receiverData[3]), false);
                 sql.append(" )");
 
                 SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
