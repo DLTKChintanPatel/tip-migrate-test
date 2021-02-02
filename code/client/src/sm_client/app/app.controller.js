@@ -1,4 +1,4 @@
-// LINT_TAG AFB05D14305D77151ABEA04BDF7327CE2388B9AB656E1CBBDC1CA3B084875ACA
+// LINT_TAG F14D482A38F2273D78F98114410DB2E35403790593570006740E44BA5251A7B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2895,6 +2895,13 @@ class AppController extends ComponentController {
                                     //     "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpRecord121 ? this.userData.menuAccessMap.IPfrmIpRecord121.accessType : "N"
                                     // },
                                     {
+                                        "isVisible":  this.userCanViewPage('IPfrmIPCurrAutoLevel121'),
+                                        "name":       lang.IP_MASTER_RELATION,
+                                        "url":        "app.ipmasterrelation.ipmasterrelationquery",
+                                        "parentName": "app.ipmasterrelation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIPCurrAutoLevel121 ? this.userData.menuAccessMap.IPfrmIPCurrAutoLevel121.accessType : "N"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('IPfrmIpRecord121'),
                                         "name":       lang.INPROCESS_INSPECTION_MAINTENANCE,
                                         "url":        "app.ipmain.ipmainlist",
@@ -5078,7 +5085,7 @@ class AppController extends ComponentController {
                                         "parentName": "app.codemaintenance.workcenter",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
                                     },
-                                   {
+                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmGTaskCodes953'),
                                         "name":       lang.TASK_CODE,
                                         "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
