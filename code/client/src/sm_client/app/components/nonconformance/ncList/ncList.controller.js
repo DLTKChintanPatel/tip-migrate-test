@@ -1,4 +1,4 @@
-// LINT_TAG AF77C37551E0AAE7960E12B33AFB0C95264A3E6C664D0118C94D0A3A7D89BFCE
+// LINT_TAG F1084551545AA38C746BF5C972D40607F867B8AF7A6B44DA8073ACF023A9BFCF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -129,10 +129,6 @@ class NcListController extends NonconformanceController {
             this.passedQuery = null;
         } else if (this.domain.getNcList().length > 0) {
             this.ncListGridData = this.domain.getNcList();
-            this.pivotGridConfig = updatePivotGridConfig(self.ncListGridData, 'ncListPivot', this, self.gridConfigList, 'ncListPivotGeneric');
-            this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'ncListPivot', 'ncListPivotGeneric');
-            this.pivotGridConfig.pivotgridcontainer = "ncListPivot";
-            this.pivotGridConfig.stategenericname = 'ncListPivotGeneric';
             this.mapSource = new DevExpress.data.DataSource({
                 "store":    this.ncListGridData,
                 "paginate": false,
@@ -140,7 +136,11 @@ class NcListController extends NonconformanceController {
             });
             setTimeout(() => {
                 //add data segments in the grid columns
-                self.buildAdditionalGridColumns(self);
+                var columns = self.buildAdditionalGridColumns(self);
+                self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData, 'ncListPivot', self, self.gridConfigList, 'ncListPivotGeneric', columns);
+                self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'ncListPivot', 'ncListPivotGeneric');
+                self.pivotGridConfig.pivotgridcontainer = "ncListPivot";
+                self.pivotGridConfig.stategenericname = 'ncListPivotGeneric';
             }, 0);
         } else {
             var params;
@@ -330,6 +330,7 @@ class NcListController extends NonconformanceController {
                 dataGrid.columnOption(index, 'dataField', field);
             }
         }
+        return columns;
         // dataGrid.endUpdate();
     }
 
@@ -470,22 +471,22 @@ class NcListController extends NonconformanceController {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
-                this.lastRowCLickedId = e.rowIndex;
-                // console.log('double');
-                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                    self.listGridSelect(e.data, true);
-                }
-            } else {
-                this.clickTimer = setTimeout(function () {
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    // console.log('double');
                     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                        self.listGridSelect(e.data, false, true);
+                        self.listGridSelect(e.data, true);
                     }
-                }, 350);
-            }
-            this.lastRowCLickedId = e.rowIndex;
+                } else {
+                    this.clickTimer = setTimeout(function () {
+                        if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                            self.listGridSelect(e.data, false, true);
+                        }
+                    }, 350);
+                }
+                this.lastRowCLickedId = e.rowIndex;
             }
         };
         gridConfig.onRowRemoving = (e) => {
@@ -601,10 +602,9 @@ class NcListController extends NonconformanceController {
                     datagrid.beginUpdate();
                     self.ncListGridData = data.ncList ? data.ncList : [];
 
-                    self.buildAdditionalGridColumns(self);
+                    var columns = self.buildAdditionalGridColumns(self);
                     self.updateDateGridColumnsToMapSource(self);
-
-                    self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData, 'ncListPivot', this, self.gridConfigList, 'ncListPivotGeneric');
+                    self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData, 'ncListPivot', this, self.gridConfigList, 'ncListPivotGeneric', columns);
                     self.pivotGridConfig.pivotgridcontainer = "ncListPivot";
                     self.pivotGridConfig.stategenericname = 'ncListPivotGeneric';
                     self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'ncListPivot', 'ncListPivotGeneric');

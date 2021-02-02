@@ -1,4 +1,4 @@
-// LINT_TAG 21BA63AA1E4BA8EF337EC9E9E01CA082A683D1B644C6B5DCCDBE8C7883D90ECB
+// LINT_TAG E3009B42B509026B0763708B5CB781EEF72BC9E4D02FBC5EC293352A7258F702
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -70,7 +70,7 @@ class ItemMasterListController extends ItemMasterController {
 
     loadListData() {
         this.itemMasterList = this.itemmasterdomain.itemMasterGridData ? this.itemmasterdomain.itemMasterGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig(self.itemMasterList, 'imListPivot', this, self.gridConfigList, 'imListPivotGeneric');
+        this.pivotGridConfig = updatePivotGridConfig(this.itemMasterList, 'imListPivot', this, this.gridConfigList, 'imListPivotGeneric');
         this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'imListPivot', 'imListPivotGeneric');
         this.pivotGridConfig.pivotgridcontainer = "imListPivot";
         this.pivotGridConfig.stategenericname = 'imListPivotGeneric';
@@ -197,17 +197,17 @@ class ItemMasterListController extends ItemMasterController {
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    self.loadClickedRowData(e, true);
+                } else {
+                    this.clickTimer = setTimeout(function () {
+                        self.loadClickedRowData(e, false);
+                    }, 350);
+                }
                 this.lastRowCLickedId = e.rowIndex;
-                self.loadClickedRowData(e, true);
-            } else {
-                this.clickTimer = setTimeout(function () {
-                    self.loadClickedRowData(e, false);
-                }, 350);
-            }
-            this.lastRowCLickedId = e.rowIndex;
             }
         };
         gridConfig.onRowRemoving = ( e ) => {
@@ -220,7 +220,8 @@ class ItemMasterListController extends ItemMasterController {
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.itemMasterListGridContainer, self.itemMasterListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], true, 'imListPivot');
+            self.findFormLoaded = {};
+            activatePivotGrid(e, self.vari[0], self.findFormLoaded, 'imListPivot');
         };
         return gridConfig;
     }
