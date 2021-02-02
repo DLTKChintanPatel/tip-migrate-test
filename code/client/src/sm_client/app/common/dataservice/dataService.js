@@ -1,5 +1,5 @@
 
-// LINT_TAG BF991ECD27536D7F6D90E1C8EF400B1DCBE2B9542A4553FFBFC419BA747BF29F
+// LINT_TAG AD9B0E1E1B07ACAB8255F7C7D4482A119B7B4BEF82ED326358136A02F0CF8611
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5988,8 +5988,8 @@ class DataService {
         return this.doPut("ri/saveUpdateDeleteRiMasterRecord", params);
     }
 
-    saveUpdateDeleteIpMasterRecord(params) {
-        return this.doPut("ip/saveUpdateDeleteIpMasterRecord", params);
+    deleteOrReactiveIpMasterRecord(params) {
+        return this.doPut("ip/deleteOrReactiveIpMasterRecord", params);
     }
 
     riMasterMassUpdate(params) {

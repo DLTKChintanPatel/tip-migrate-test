@@ -1,4 +1,4 @@
-// LINT_TAG 9EE00D966042CD00B36298293BB495BE483DA4ED0F24F85E69579D41F85D9069
+// LINT_TAG 8676ADC09107E4E4F6B99064E85E0F0BDE959736E6CBF738255615F95DEE084A
 'use strict';
 import $log from 'hlog';
 
@@ -14,13 +14,10 @@ class IpTypeParamsDomain {
         this.newQueryExecuted = false;
         this.saveDataDisable = true;
         this.dataChanged = false;
-        // this.isDefaultListsLoaded = false;
-        // this.isAqlListDataLoaded = false
-        // this.showIpTypeHistory = false;
         this.queryObject = {};
         this.mapSource = [];
         this.ipMasterRelGridData = [];
-        this.selectedListRow = null;
+        this.selectedIpMasterRec = null;
         this.originalRecord = null;
         this.currentRiMasterRelRecordIndex = 0;
         this.currentRecordIndex = 0;
@@ -28,10 +25,7 @@ class IpTypeParamsDomain {
         this.ipSetup = null;
 
         this.partNumberDisabled = true;
-        this.supplierSiteCodeDisabled = true;
         this.partFamilyDisabled = true;
-        this.manufacturerDisabled = true;
-        // this.criteriaStatusList = [];
         this.partInformationList = [];
         this.ipPwAdmin = {};
     }
@@ -39,7 +33,7 @@ class IpTypeParamsDomain {
     clear () {
         this.mapSource = [];
         this.ipMasterRelGridData = [];
-        this.selectedListRow = null;
+        this.selectedIpMasterRec = null;
         this.originalRecord = null;
         this.currentRiMasterRelRecordIndex = 0;
         this.currentRecordIndex = 0;
@@ -49,18 +43,16 @@ class IpTypeParamsDomain {
 
     headerFlagsReset() {
         this.partNumberDisabled = false;
-        this.supplierSiteCodeDisabled = false;
-        this.partFamilyDisabled = false;
-        this.manufacturerDisabled = false;
+        this.operationCodeDisabled = false;
     }
 
     getSelectedListRow() {
-        return this.selectedListRow;
+        return this.selectedIpMasterRec;
     }
 
-    setSelectedListRow(selectedListRow) {
-        this.originalRecord = angular.copy(selectedListRow);
-        this.selectedListRow = selectedListRow;
+    setSelectedListRow(selectedIpMasterRec) {
+        this.originalRecord = angular.copy(selectedIpMasterRec);
+        this.selectedIpMasterRec = selectedIpMasterRec;
     }
 
     getCurrentGridResults() {

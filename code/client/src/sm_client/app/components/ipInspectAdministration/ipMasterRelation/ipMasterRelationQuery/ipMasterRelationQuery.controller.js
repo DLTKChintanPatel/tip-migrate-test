@@ -1,4 +1,4 @@
-// LINT_TAG 8AF98B2AD097F02FA670DDC869607E038C80F0A6BB281FD9B0BB075E70725EF9
+// LINT_TAG 42A366FE0F696EF86BB4B7CC4D65527C91A1214B016B81F422AD4048B41F030D
 'use strict';
 import $log from 'hlog';
 import IpMasterRelationController from '../ipMasterRelation.controller';
@@ -18,7 +18,7 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
         this.ipMasterRelationQueryService = ipMasterRelationQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         if ($stateParams && $stateParams.accessType) {
-            this.domain.accessType = $stateParams.accessType;
+            this.domain.accessType = $stateParams.accessType; // Verify Whether it
         }
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
@@ -42,7 +42,7 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
             this.vari = this.dataService.returnLanguage();
         }, this);
 
-        this.directionArray = [ '', 'T', 'R' ];
+        this.directionArray = [ '', 'T', 'R' ]; // ChangeDirection
         this.sourceArray = [ '', 'I', 'N', 'R', 'U' ];
         this.siteCodeArray = [];
 
@@ -55,7 +55,6 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
 
     initializeVariables() {
         this.domain.queryObject.rstatus = "T";
-        // this.activeDeactive = true;
         this.domain.queryObject.partNumber = "";
         this.domain.queryObject.operationCode = "";
 
@@ -69,10 +68,6 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
         this.domain.queryObject.dateRevised = null;
         this.domain.queryObject.disContSampl = undefined;
         this.domain.queryObject.recordUsedInSampling = undefined;
-
-        // this.domain.deleteDisable = true;
-        // this.domain.createNewDisable = true;
-        // this.domain.saveDataDisable = true;
     }
 
     performQuery() {
@@ -90,20 +85,18 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
             "changeDateFrom":       this.domain.queryObject.changeDateFrom ? this.dateToFrmtDate(this.domain.queryObject.changeDateFrom) : this.domain.queryObject.changeDateFrom,
             "changeDateTo":         this.domain.queryObject.changeDateTo ? this.dateToFrmtDate(this.domain.queryObject.changeDateTo) : this.domain.queryObject.changeDateTo,
             "discontinue":          this.domain.queryObject.discontinue ? (this.domain.queryObject.discontinue == true ? "T" : "F") : null,
-            "useAsSamp":            this.domain.queryObject.recordUsedInSampling ? (this.domain.queryObject.useAsSamp == true ? "T" : "F") : null,
+            "useAsSamp":            this.domain.queryObject.useAsSamp ? (this.domain.queryObject.useAsSamp == true ? "T" : "F") : null,
             "rStatus":              this.domain.queryObject.rstatus == "T" ? "A" : "I"
         };
         this.ipMasterRelationQueryService.getIpMasterRelationQueryResult(params).then(data =>{
             if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#riMasterRelationQueryWarningModal").modal("show");
+                angular.element("#ipMasterRelationQueryWarningModal").modal("show");
             } else {
                 this.domain.clear();
                 this.domain.headerFlagsReset();
                 this.domain.ipMasterRelGridData = data.ipMasterList;
                 this.domain.newQueryExecuted = true;
-                this.domain.modifiedCritRecord = null;
-                // this.domain.clear();
                 this.$state.go( 'app.ipmasterrelation.ipmasterrelationlist' );
             }
         });
@@ -113,20 +106,14 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
         this.initializeVariables();
     }
 
-    openPartFindForQuery () {
-        this.findPartFamily = false;
+    openPartFindFormForQuery () {
         openPartNumberFindForm( this, true );
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if (rowData && rowData[0].partNumber) {
-            if (this.findPartFamily) {
-                this.domain.queryObject.partFamily = rowData[0].partNumber;
-            } else {
-                this.domain.queryObject.partNumber = rowData[0].partNumber;
-                this.domain.queryObject.partCriticalityCode = rowData[0].partCriticalityCode;
-            }
+            this.domain.queryObject.partNumber = rowData[0].partNumber;
         }
     }
 
@@ -135,9 +122,10 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
     }
 
     openOperationFindFormForQuery() {
-        let findFormParams = {};
-        findFormParams.appliesTo = [];
-        findFormParams.disableAllAppliesToFields = "T";
+        let findFormParams = {
+            "appliesTo":                 [],
+            "disableAllAppliesToFields": 'T'
+        };
         openOperationFindForm(this, findFormParams);
         setTimeout(() => {
             angular.element("#OperationFind").modal("show");

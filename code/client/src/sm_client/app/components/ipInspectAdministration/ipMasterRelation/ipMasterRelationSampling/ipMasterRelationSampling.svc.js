@@ -1,4 +1,4 @@
-// LINT_TAG F8B393876526EA5673590F46E9B6F4E0C16FE16E08514CED1175A8DFA35DBD2C
+// LINT_TAG 12069AF1E8FD239FE503A9149382DB8EEC67A944E21ACEF6A9B72C1F8B01E349
 'use strict';
 
 class ipMasterRelationSamplingService {
@@ -20,6 +20,14 @@ class ipMasterRelationSamplingService {
 
     getIpSampleLevelHistoryList(request) {
         return this.dataService.getIpSampleLevelHistoryList(request).then(result => result.data);
+    }
+
+    getPartNumberList(params) {
+        return this.dataService.getPartNumberList(params).then( data => data);
+    }
+
+    findOperationList(params) {
+        return this.dataService.getOperationCodeQueryResult(params).then( data => data);
     }
 
     getIpSampleLevelColumnsList(lang) {

@@ -1,4 +1,4 @@
-// LINT_TAG 17A9016DDDE33B71259BCF5609507B6196E32FDE604A3DDC2AE660047112A6D
+// LINT_TAG AE6D62D725787F79067790BCD28974C0066B9FBA4BF01900AB0A11128DED1011
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,12 +9,10 @@ import * as dx from 'DevExpress/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ipMasterRelationQueryComponent from './ipMasterRelationQuery.component';
 import ipMasterRelationQueryService from './ipMasterRelationQuery.svc';
-import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 
 let ipMasterRelationQuery = angular.module('ipMasterRelationQuery', [
     'ui.router', 'dx', 'ngSanitize', 'app.common',
     'grid',
-    'partnumberfindform',
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

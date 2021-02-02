@@ -1,4 +1,4 @@
-// LINT_TAG 33C62E4E76A3AC4DC6C1600DD6FC9B7D1C640C542E1A61D80466BA47FC89ED2A
+// LINT_TAG FA4DC4C9014ADE18056C528B447A7BB19306659DF7A459294BC8E6FC2FF87036
 'use strict';
 
 class IpMasterRelationService {
@@ -13,6 +13,10 @@ class IpMasterRelationService {
 
     getPartInformationforCurrentBU(params) {
         return this.dataService.getPartNumberList( params ).then(result => result.data);
+    }
+
+    deleteOrReactiveIpMasterRecord(params) {
+        return this.dataService.deleteOrReactiveIpMasterRecord( params ).then(result => result);
     }
 }
 

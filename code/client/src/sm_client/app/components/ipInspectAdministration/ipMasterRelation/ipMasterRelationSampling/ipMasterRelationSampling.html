@@ -4,23 +4,23 @@
             <div class="row margin-btn-rows" style="margin-bottom: 5px">
                 <div class=" col-md-12 col-sm-12">
                     <div class="pull-right">
-                        <button class="btn btn-default" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-attr-title="{{vm.vari[0].AUDIT_TRIAL}}" ng-disabled="!vm.domain.selectedListRow"
+                        <button class="btn btn-default" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-attr-title="{{vm.vari[0].AUDIT_TRIAL}}" ng-disabled="!vm.domain.selectedIpMasterRec"
                             ng-click="vm.getSamplingHistory()">
                             {{ vm.vari[0].AUDIT_TRAIL }}
                         </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I'"
+                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedIpMasterRec || vm.domain.selectedIpMasterRec.rstatus == 'I'"
                             ng-click="vm.addRow()">
                             <i class="glyphicon glyphicon-plus noMargin"></i>
                         </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I' || vm.selectedRelationIndex > vm.riMasterRelationSamplingList.length"
+                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedIpMasterRec || vm.domain.selectedIpMasterRec.rstatus == 'I' || vm.selectedRelationIndex > vm.riMasterRelationSamplingList.length"
                             ng-click="vm.deleteRow()">
                             <i class="glyphicon glyphicon-minus noMargin"></i>
                         </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I'"
+                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedIpMasterRec || vm.domain.selectedIpMasterRec.rstatus == 'I'"
                             ng-click="vm.saveData()">
                             <i class="glyphicon glyphicon-ok noMargin"></i>
                         </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I'"
+                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedIpMasterRec || vm.domain.selectedIpMasterRec.rstatus == 'I'"
                             ng-mousedown="vm.cancelChange()">
                             <i class="glyphicon glyphicon-remove noMargin"></i>
                         </button>
@@ -57,20 +57,20 @@
                         <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.partNumber" readonly name="none" autocomplete="off" >
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedIpMasterRec.partNumber" readonly name="none" autocomplete="off" >
                     </div>
                     <div class="col-md-2 col-sm-2">
                         <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{ vm.vari[0].OPERATION_CODE }}</label>
                     </div>
                     <div class="col-md-3 col-sm-4">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.operationCode" readonly name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedIpMasterRec.operationCode" readonly name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <tipgrid 
                             gridcontainer= "vm.samplingHistoryListGridContainer" 
-                            gridconfig= "vm.ipMasterRelationSamplingListGridConfig" 
+                            gridconfig= "vm.ipMasterRelationSamplingHistListGridConfig" 
                             results= "vm.samplingHistoryList" 
                             gridcanedit= "vm.gridCanEdit"
                             stategenericname= "vm.samplingHistoryListGenericName"
@@ -92,7 +92,7 @@
 </div>
     
 <!-- Warning Modal -->
-<div class="modal" id="riMasterRelationSamplingWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="ipMasterRelationSamplingWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
