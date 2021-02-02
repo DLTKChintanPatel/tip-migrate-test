@@ -178,6 +178,9 @@
                 <comment> Custom data segment field</comment>
             </column>
         </property>
+        <property name="inspectionStatusCode" type="string">
+            <column name="INSPECTION_STATUS_CODE" length="25"  default="'NOT INSPECTED'" />
+        </property>
     </class>
 
   <database-object>
