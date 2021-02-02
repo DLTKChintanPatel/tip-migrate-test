@@ -1,5 +1,5 @@
 
-// LINT_TAG E2F342B41DF365CD82297FB84D8D20F33295E8C0146F274D9C0D322215D204F4
+// LINT_TAG 192873396CA3C525C398772582B7C7FB20B99A13ED648DD8DB96530D1E1CC6CA
 'use strict';
 
 class Enums {
@@ -1343,6 +1343,14 @@ class Enums {
 
         this.ASSET_TYPE_STOCK_ROOM_LIST_GRID_CONTAINER = 'assetTypeStockRoomListGridContainer';
         this.ASSET_TYPE_STOCK_ROOM_LIST_GENERIC_NAME = 'assetTypeStockRoomListGenericName';
+
+        this.IP_MASTER_RELATION_LIST_GRID_CONTAINER = "ipMasterRelationListGridContainer";
+        this.IP_MASTER_RELATION_LIST_GENERIC_NAME = "ipMasterRelationListGenericName";
+        this.IP_MASTER_SAMPLING_LIST_GRID_CONTAINER = "ipMasterRelationSamplingListGridContainer";
+        this.IP_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME = "ipMasterRelationSamplingListGeneraicName";
+
+        this.IP_MASTER_SAMPLING_HISTORY_LIST_GRID_CONTAINER = "ipSamplingHistoryListContainer";
+        this.IP_MASTER_SAMPLING_HISTORY_LIST_GENERIC_NAME = "ipSamplingHistoryListGenericName";
 
         // Specific Calibration Copy Wizard Grids
         this.SPECIFIC_CALIBRATION_COPY_WIZ_LIST_GRID_CONTAINER = 'specificCalibrationCopyWizListGridContainer';
