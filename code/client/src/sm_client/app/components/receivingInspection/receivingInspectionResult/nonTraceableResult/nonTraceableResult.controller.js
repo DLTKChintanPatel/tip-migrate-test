@@ -1,4 +1,4 @@
-// LINT_TAG AE66314BD7B5B7F5903750F2659F0814A195F511C78F5E4EDEC13A7E81566800
+// LINT_TAG 4E5CAD17EAFADC28FFF2421178B7299B788DDF956136830BD4664862C4BEEE52
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -68,6 +68,10 @@ class NonTraceableResultController extends RIResultController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.RINonTraceableResultGridContainer);
         dataGrid.selectRows(this.domain.currentRINonTraceableResultRecord, false);
+    }
+
+    updateGrid () {
+        // Do nothing here
     }
 
     getListGridConfig(self) {
