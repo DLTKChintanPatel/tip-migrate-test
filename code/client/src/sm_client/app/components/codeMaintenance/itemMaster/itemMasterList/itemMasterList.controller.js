@@ -70,7 +70,7 @@ class ItemMasterListController extends ItemMasterController {
 
     loadListData() {
         this.itemMasterList = this.itemmasterdomain.itemMasterGridData ? this.itemmasterdomain.itemMasterGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig(self.itemMasterList, 'imListPivot', this, self.gridConfigList, 'imListPivotGeneric');
+        this.pivotGridConfig = updatePivotGridConfig(this.itemMasterList, 'imListPivot', this, this.gridConfigList, 'imListPivotGeneric');
         this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'imListPivot', 'imListPivotGeneric');
         this.pivotGridConfig.pivotgridcontainer = "imListPivot";
         this.pivotGridConfig.stategenericname = 'imListPivotGeneric';
