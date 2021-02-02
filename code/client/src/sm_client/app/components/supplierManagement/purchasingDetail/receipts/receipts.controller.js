@@ -1,9 +1,9 @@
-// LINT_TAG 3298F864D514B5F74C4266DDDA4AFBF3D0DAD27FBA90535F8705742383918DB0
+// LINT_TAG 29BEAD510245BBF47E6F0D26F011BD816A7F63111AA340E88C37A607BF77B66F
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
 import GridController from '../../../grid/grid.controller';
-import { getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class ReceiptsController extends PurchasingDetailController {
     constructor(receiptsService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -29,6 +29,15 @@ class ReceiptsController extends PurchasingDetailController {
         this.gridcanedit = false;
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
+        });
+        $scope.$on('PO_RECORD_CHANGED', (event, arg) => {
+            $scope.$apply(() => {
+                this.receiptsList = this.receiptsService.currentPOLine.receipts;
+                let dataGrid = getGridInstance(this.gridContainer);
+                if (dataGrid) {
+                    dataGrid.refresh();
+                }
+            });
         });
     }
 
