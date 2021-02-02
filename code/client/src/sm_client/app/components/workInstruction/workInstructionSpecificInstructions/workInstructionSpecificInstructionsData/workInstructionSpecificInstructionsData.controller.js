@@ -1,4 +1,4 @@
-// LINT_TAG 526CAC4D5945065A16FB8325A6537B5AE7479464A9F7BA5975798112CAED9DB
+// LINT_TAG C2F61258DDEE4DDD3F246ADF545C4128C9815E8201AD6D2BE88CAA0E6E986D9F
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -851,8 +851,6 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
     }
 
     addDataSegment() {
-        let htmlCode = '<span style="display:none">%&@&%</span>';
-        $('#summernote').summernote('pasteHTML', htmlCode);
         let findFormParams = {
             "appliesTo": "OPERATION"
         };
@@ -881,10 +879,6 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             this.prepareElementToDisplay(newElementToAdd);
             self.createHtml(newElementToAdd);
         }
-    }
-
-    dataSegmentFindFormClickCancel() {
-        this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText.replace( '<span style="display:none">%&amp;@&amp;%</span>', '' );
     }
 
     prepareElementToDisplay( elementToView ) {
@@ -936,7 +930,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             if (!existsInCapture) {
                 this.customDataCaptureView.push(elementToView);
             }
-            this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
+            let htmlCode = '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp';
+            $('#summernote').summernote('pasteHTML', htmlCode);
             setTimeout(() => {
                 let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
@@ -949,7 +944,6 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 self.$scope.$digest();
             }, 500);
         } else {
-            this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText.replace( '<span style="display:none">%&amp;@&amp;%</span>', '' );
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             angular.element( '#generalWorkInstructionDataWarningModal' ).modal( 'show' );
         }

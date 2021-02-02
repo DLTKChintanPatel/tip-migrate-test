@@ -1,4 +1,4 @@
-// LINT_TAG B33847788F61C3E50B512862D24ED7EF07474B307D5E9CEB71D69D5FC6719E07
+// LINT_TAG F6731D5E82868A701A9105CB4B42B0FDB0F2981DC6B8FB1F8D88C2A6B02C48E6
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1087,8 +1087,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     addDataSegment() {
-        let htmlCode = '<span style="display:none">%&@&%</span>';
-        $('#summernote').summernote('pasteHTML', htmlCode);
         let findFormParams = {
             "appliesTo": "OPERATION"
         };
@@ -1203,10 +1201,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         }
     }
 
-    dataSegmentFindFormClickCancel() {
-        this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '' );
-    }
-
     prepareElementToDisplay( elementToView ) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
@@ -1264,7 +1258,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if (!existsInCapture) {
                 this.customDataCaptureView.push(elementToView);
             }
-            this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
+            let htmlCode = '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp';
+            $('#summernote').summernote('pasteHTML', htmlCode);
             this.timeout(() => {
                 let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
@@ -1277,7 +1272,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 self.$scope.$digest();
             }, 500);
         } else {
-            this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '' );
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
         }
