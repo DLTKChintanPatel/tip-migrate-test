@@ -129,10 +129,6 @@ class NcListController extends NonconformanceController {
             this.passedQuery = null;
         } else if (this.domain.getNcList().length > 0) {
             this.ncListGridData = this.domain.getNcList();
-            this.pivotGridConfig = updatePivotGridConfig(self.ncListGridData, 'ncListPivot', this, self.gridConfigList, 'ncListPivotGeneric');
-            this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'ncListPivot', 'ncListPivotGeneric');
-            this.pivotGridConfig.pivotgridcontainer = "ncListPivot";
-            this.pivotGridConfig.stategenericname = 'ncListPivotGeneric';
             this.mapSource = new DevExpress.data.DataSource({
                 "store":    this.ncListGridData,
                 "paginate": false,
@@ -140,7 +136,11 @@ class NcListController extends NonconformanceController {
             });
             setTimeout(() => {
                 //add data segments in the grid columns
-                self.buildAdditionalGridColumns(self);
+                var columns = self.buildAdditionalGridColumns(self);
+                self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData, 'ncListPivot', self, self.gridConfigList, 'ncListPivotGeneric', columns);
+                self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'ncListPivot', 'ncListPivotGeneric');
+                self.pivotGridConfig.pivotgridcontainer = "ncListPivot";
+                self.pivotGridConfig.stategenericname = 'ncListPivotGeneric';
             }, 0);
         } else {
             var params;
@@ -330,6 +330,7 @@ class NcListController extends NonconformanceController {
                 dataGrid.columnOption(index, 'dataField', field);
             }
         }
+        return columns;
         // dataGrid.endUpdate();
     }
 
@@ -599,10 +600,9 @@ class NcListController extends NonconformanceController {
                     datagrid.beginUpdate();
                     self.ncListGridData = data.ncList ? data.ncList : [];
 
-                    self.buildAdditionalGridColumns(self);
+                    var columns = self.buildAdditionalGridColumns(self);
                     self.updateDateGridColumnsToMapSource(self);
-
-                    self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData, 'ncListPivot', this, self.gridConfigList, 'ncListPivotGeneric');
+                    self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData, 'ncListPivot', this, self.gridConfigList, 'ncListPivotGeneric', columns);
                     self.pivotGridConfig.pivotgridcontainer = "ncListPivot";
                     self.pivotGridConfig.stategenericname = 'ncListPivotGeneric';
                     self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'ncListPivot', 'ncListPivotGeneric');

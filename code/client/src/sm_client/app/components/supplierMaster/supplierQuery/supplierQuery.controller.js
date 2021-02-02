@@ -1,4 +1,4 @@
-// LINT_TAG BA7B5EDDD184FD343D4E7D95FC178D8F2C891A6409E182AA66B9DA897896FA71
+// LINT_TAG 14317BE9049FE593A574817CBD818363F8E96DD05C5FB37968E356D88A45C1F7
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -229,7 +229,8 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.smListGridContainer, self.smListGenericName, self.gridConfigList, self.vari[0]);
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], true);
+            self.findFormLoaded = {};
+            activatePivotGrid(e, self.vari[0], self.findFormLoaded);
         };
         return gridConfig;
     }
@@ -285,6 +286,7 @@ class SupplierQueryController extends SupplierMasterController {
             }
         }
         dataGrid.endUpdate();
+        return columns;
     }
 
     //**Get all the data to process CA and store into domain for use in another tabs*/
@@ -441,8 +443,8 @@ class SupplierQueryController extends SupplierMasterController {
                             "store":    this.smListGridData,
                             "paginate": false
                         });
-                        self.buildAdditionalGridColumns(self);
-                        self.pivotGridConfig = updatePivotGridConfig(self.smListGridData, 'smListPivot', self, self.gridConfigList, 'smListPivotGeneric');
+                        var columns = self.buildAdditionalGridColumns(self);
+                        self.pivotGridConfig = updatePivotGridConfig(self.smListGridData, 'smListPivot', self, self.gridConfigList, 'smListPivotGeneric', columns);
                         self.pivotGridConfig.pivotgridcontainer = "smListPivot";
                         self.pivotGridConfig.stategenericname = 'smListPivotGeneric';
                         self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'smListPivot', 'smListPivotGeneric');

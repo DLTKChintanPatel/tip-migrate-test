@@ -218,7 +218,8 @@ class ItemMasterListController extends ItemMasterController {
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.itemMasterListGridContainer, self.itemMasterListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], true, 'imListPivot');
+            self.findFormLoaded = {};
+            activatePivotGrid(e, self.vari[0], self.findFormLoaded, 'imListPivot');
         };
         return gridConfig;
     }

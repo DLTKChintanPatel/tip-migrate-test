@@ -36,6 +36,15 @@ class PivotGridController {
                         var chartInstance = $("#pivotgridchartcontainer").dxChart("instance");
                         e.component.bindChart(chartInstance);
                     }
+
+                    var baseComponentHeight = $("#pivotGridDiv").height();
+                    var rowCount = e.element.find(".dx-pivotgrid-vertical-headers").find("table")[0].rows.length;
+                    var heightBasedOnRowCount = (((rowCount == 0) ? (rowCount + 3) : rowCount + 2) * 40);
+                    if (heightBasedOnRowCount >= baseComponentHeight) {
+                        e.component.option("height", baseComponentHeight);
+                    } else {
+                        e.component.option("height", 'auto');
+                    }
                 },
                 "allowSortingBySummary": true,
                 "allowFiltering":        true,
@@ -80,7 +89,7 @@ class PivotGridController {
             "deletePivConfig": {
                 "icon":    "trash",
                 "onClick": function ( e ) {
-                    self.onGridConfigDeleteClick( pivotGridContainer, false, pageScope );
+                    pageScope.onGridConfigDeleteClick( pivotGridContainer, false, pageScope );
                 }
             },
             "savePivConfig": {

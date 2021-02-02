@@ -189,7 +189,8 @@ class SourceListController extends SourceInspectionController {
             };
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], true );
+            self.findFormLoaded = {};
+            activatePivotGrid(e, self.vari[0], self.findFormLoaded );
         };
         // if(this.internalUser){
         //     gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
@@ -248,6 +249,7 @@ class SourceListController extends SourceInspectionController {
             }
         }
         dataGrid.endUpdate();
+        return columns;
     }
 
     loadSIListGrid(params, qsource) {
@@ -265,8 +267,8 @@ class SourceListController extends SourceInspectionController {
                     //this.$state.go('error', { data: data.data.message });
                 } else {
                     this.siListGridData = data.data.siRecords;
-                    this.buildAdditionalGridColumns(this);
-                    this.pivotGridConfig = updatePivotGridConfig(this.siListGridData, 'siListPivot', this, this.gridConfigList, 'siListPivotGeneric');
+                    var columns = this.buildAdditionalGridColumns(this);
+                    this.pivotGridConfig = updatePivotGridConfig(this.siListGridData, 'siListPivot', this, this.gridConfigList, 'siListPivotGeneric', columns);
                     this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'siListPivot', 'siListPivotGeneric');
                     this.pivotGridConfig.pivotgridcontainer = "siListPivot";
                     this.pivotGridConfig.stategenericname = 'siListPivotGeneric';

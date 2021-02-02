@@ -33,7 +33,7 @@ class CaListController extends CorrectiveActionController {
         this.formattingConditions = [];
         this.domain.setProcessEnabled( false );
         this.domain.sName = $state.current.name;
-
+        this.findFormLoaded = {};
         this.autoload = ((this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) || this.passedQuery) ? false : true;
         $log.info("autoload: ", this.autoload);
         this.addCol = {};
@@ -94,10 +94,6 @@ class CaListController extends CorrectiveActionController {
             this.passedQuery = null;
         } else if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
             this.caListGridData = this.domain.getGridResults();
-            this.pivotGridConfig = updatePivotGridConfig(this.caListGridData, 'caListPivot', this, this.gridConfigList, 'caListPivotGeneric');
-            this.pivotGridConfig.pivotgridcontainer = "caListPivot";
-            this.pivotGridConfig.stategenericname = 'caListPivotGeneric';
-            this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'caListPivot', 'caListPivotGeneric');
             this.mapSource = new DevExpress.data.DataSource( {
                 "store":    this.caListGridData,
                 "paginate": false,
@@ -105,7 +101,11 @@ class CaListController extends CorrectiveActionController {
             } );
             setTimeout(() => {
                 //add data segments in the grid columns
-                self.buildAdditionalGridColumns(self);
+                var columns = self.buildAdditionalGridColumns(self);
+                self.pivotGridConfig = updatePivotGridConfig(self.caListGridData, 'caListPivot', self, self.gridConfigList, 'caListPivotGeneric', columns);
+                self.pivotGridConfig.pivotgridcontainer = "caListPivot";
+                self.pivotGridConfig.stategenericname = 'caListPivotGeneric';
+                self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'caListPivot', 'caListPivotGeneric');
             }, 0);
         } else {
             this.refreshData();
@@ -379,7 +379,7 @@ class CaListController extends CorrectiveActionController {
             e.toolbarOptions.items.unshift(settings);
 
             //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], true );
+            activatePivotGrid( e, this.vari[0], this.findFormLoaded );
         };
         return gridConfig;
     }
@@ -425,9 +425,9 @@ class CaListController extends CorrectiveActionController {
                     }
                     $log.info( "loadCAList.messageType: " + data.data.messageType );
                     this.caListGridData = data.data.caresponseDTO ? data.data.caresponseDTO : [];
-                    this.buildAdditionalGridColumns(this);
+                    var columns = this.buildAdditionalGridColumns(this);
                     this.updateDateGridColumnsToMapSource();
-                    this.pivotGridConfig = updatePivotGridConfig(this.caListGridData, 'caListPivot', this, this.gridConfigList, 'caListPivotGeneric');
+                    this.pivotGridConfig = updatePivotGridConfig(this.caListGridData, 'caListPivot', this, this.gridConfigList, 'caListPivotGeneric', columns);
                     this.pivotGridConfig.pivotgridcontainer = "caListPivot";
                     this.pivotGridConfig.stategenericname = 'caListPivotGeneric';
                     this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'caListPivot', 'caListPivotGeneric');
@@ -512,6 +512,7 @@ class CaListController extends CorrectiveActionController {
             }
         }
         dataGrid.endUpdate();
+        return columns;
     }
 
     refreshData () {
