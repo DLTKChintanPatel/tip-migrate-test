@@ -1,4 +1,4 @@
-// LINT_TAG 44AD51688FD491F6F97DA30B5D43C3B0DE4ED6BB6DAF4B2488B78F1A52A7794D
+// LINT_TAG 8AF28319F22A01FAFE234C643E5D12CF66F29B98AD58EA0BBED858F2DB994C42
 
 'use strict';
 import $log from 'hlog';
@@ -24,6 +24,7 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
         this.getRoomSetupList();
         this.getFollowupFrequencyList();
         this.getTmParameters();
+        this.getSkillLevelDesc();
 
         let self = this;
 
@@ -43,6 +44,7 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
 
         $scope.$on('RECORD_CHANGED', function (event, arg) {
             self.loadInstructionMemoText();
+            self.getSkillLevelDesc();
         });
     }
 
@@ -137,6 +139,25 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
             });
     }
 
+    getSkillLevelDesc() {
+        let params = {
+            "skillLevel":       this.domain.currentSelectedRecord.skillLevel,
+            "skillDesc":        null,
+            "trainingTypeCode": null,
+            "trainingType":     null,
+            "skillClass":       null,
+            "moduleType":       null,
+            "businessUnit":     this.userData.businessUnit
+        };
+        this.dataService.findSkillLevelList(params).then(data =>{
+            if (!data.data.message && data.data.skillLevelList && data.data.skillLevelList.length == 1) {
+                this.domain.currentSelectedRecord.skillLevelDesc = data.data.skillLevelList[0].skillDesc;
+            } else {
+                this.domain.currentSelectedRecord.skillLevelDesc = "";
+            }
+        });
+    }
+
     openSkillLevelFind() {
         angular.element("#skillLevelQuery").modal("show");
         openSkillLevelFindForm(this);
@@ -145,6 +166,7 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
     skillLevelFindFormGridClickOK(selectedRowData) {
         if (selectedRowData) {
             this.domain.currentSelectedRecord.skillLevel = selectedRowData.skillLevel;
+            this.domain.currentSelectedRecord.skillLevelDesc = selectedRowData.skillDesc;
             this.dataChanged();
         }
     }
