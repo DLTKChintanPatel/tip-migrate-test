@@ -1,4 +1,4 @@
-// LINT_TAG FE15B5D1E1E351322589002436081E6948DBD8853F1FA86EC585F4A366EF4D4B
+// LINT_TAG 99A12DD4332776CE53A067D9697E6192186A21E27177E42811C7D31F8F6FDAB1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1919,6 +1919,12 @@ public class InspectionService {
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
         BeanUtils.copyProperties( gHostTrans, inspectionResponseDTO );
+        if (isNullorEmpty(gHostTrans.getHostOrganization()) && !isNullorEmpty(inspectionResponseDTO.getWorkOrder())) {
+            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(inspectionResponseDTO.getWorkOrder(), inspectionResponseDTO.getBusinessUnit());
+            if (gWorkOrders != null && !isNullorEmpty(gWorkOrders.getHostOrganization())) {
+                gHostTrans.setHostOrganization(gWorkOrders.getHostOrganization());
+            }
+        }
         logger.log( Level.DEBUG, "set gHostTrans data" );
         gHostTrans.setTranstat( "R" );
         gHostTrans.setModuleCode( "IP" );

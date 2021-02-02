@@ -1,4 +1,4 @@
-// LINT_TAG 37C85FD5DD84B2FAB73E78C822B8A0DD256D852D3396B079D5666AF01B1F774E
+// LINT_TAG DBD26A18D9207ECDF1CBA2E6F376D141E333B725004F8A223C75081BAAA96DAA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
@@ -1073,17 +1074,17 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
     }
 
-    public List<GHostTrans> getGHostTransRecords(AgentInfoDTO agentInfo, String moduleCode, String transStat, long logId, List<AgentLogDTO> logs) throws Exception {
+    public List<GHostTrans> getGHostTransRecords(AgentInfoDTO agentInfo, List<String> moduleCodeList, String transStat, long logId, List<AgentLogDTO> logs) throws Exception {
         List<GHostTrans> gHostTrans = new ArrayList<>();
         Session session = null;
         try {
             session = sessionFactory.getCurrentSession();
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT * FROM G_HOST_TRANS ");
-            sql.append(" WHERE (MODULE_CODE = :moduleCode AND TRANSTAT = :transtat AND BUSINESS_UNIT = :businessUnit)");
+            sql.append(" WHERE (MODULE_CODE IN :moduleCodeList AND TRANSTAT = :transtat AND BUSINESS_UNIT = :businessUnit)");
             sql.append(" ORDER BY TRANS_ID ");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-            sqlQuery.setParameter("moduleCode", moduleCode);
+            sqlQuery.setParameterList("moduleCodeList", moduleCodeList);
             sqlQuery.setParameter("transtat", transStat);
             sqlQuery.setParameter("businessUnit", agentInfo.getBusinessUnit());
             sqlQuery.addEntity(GHostTrans.class);
@@ -3487,6 +3488,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
         return highestStepOrder;
     }
+
+    private boolean canSendToHost(GHostTrans record) {
+        return !isNullorEmpty(record.getQaOrderNumber()) && !isNull(record.getStepOrder()) &&
+                ("SFE".equals(record.getModuleCode()) || (!isNull(record.getQtyAccepted()) && record.getQtyAccepted().compareTo(BigDecimal.ZERO) > 0 && !isNull(record.getDateCompleted())));
+    }
+
     public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -3498,8 +3505,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         try {
             sessionOra = sessionFactoryORA.openSession();
             session = sessionFactory.openSession();
-            List<GHostTrans> gHostTrans = getGHostTransRecords(agentInfo, "SFE", "R", logId, logs);
-            
+            List<GHostTrans> gHostTrans = getGHostTransRecords(agentInfo, Arrays.asList("SFE", "IP", "SN"), "R", logId, logs);
             Map<String,Integer> hishestStepOrder = getHighestStepOrder(agentInfo.getBusinessUnit());
             Boolean isHighest = false;
             
@@ -3507,25 +3513,29 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 agentRecordProcessCount = gHostTrans.size();
             }
             for (GHostTrans record: gHostTrans) {
-                isHighest = hishestStepOrder.get((String)record.getQaOrderNumber())==record.getStepOrder().intValue();
-                Long interfaceTransId = insertIntoWipMoveTransInterface(agentInfo, sessionOra, record, logId, logs, isHighest);
-
-                record.setTranstat(notNull(interfaceTransId) ? "C" : "E");
+                if (canSendToHost(record)) {
+                    isHighest = hishestStepOrder.get((String)record.getQaOrderNumber())==record.getStepOrder().intValue();
+                    Long interfaceTransId = insertIntoWipMoveTransInterface(agentInfo, sessionOra, record, logId, logs, isHighest);
+                    record.setTranstat(notNull(interfaceTransId) ? "C" : "E");
+                    if (notNull(interfaceTransId)) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Processed " + record.getModuleCode() + " Operation Completion Record: Interface Transaction ID " + record.getTransId()
+                                        + " for Work Order " + record.getQaOrderNumber()+ " Step Order " + record.getStepOrder(), logs);
+                    } else {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                record.getModuleCode() + "Operation Completion Record Failed: Interface Transaction ID " + record.getTransId()
+                                        + " for Work Order " + record.getQaOrderNumber() + " Step Order " + record.getStepOrder(), logs);
+                    }
+                } else if (!isNull(record.getDateCompleted())) {
+                   record.setTranstat("C");
+                } else {
+                    continue;
+                }
                 record.setDateModified(now);
                 gHostTransDAO.saveOrUpdateGHostTrans(record, false);
-
-                if (notNull(interfaceTransId)) {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Processed SFE Operation Completion Record: Interface Transaction ID " + record.getTransId()
-                    + " for Work Order " + record.getQaOrderNumber()+ " Step Order " + record.getStepOrder(), logs);
-                } else {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "SFE Operation Completion Record Failed: Interface Transaction ID " + record.getTransId()
-                    + " for Work Order " + record.getQaOrderNumber() + " Step Order " + record.getStepOrder(), logs);
-                }
             }
 
-            gHostTrans = getGHostTransRecords(agentInfo, "WO", "R", logId, logs);
+            gHostTrans = getGHostTransRecords(agentInfo, Arrays.asList("WO"), "R", logId, logs);
             for (GHostTrans record: gHostTrans) {
                 GWorkOrders gWorkOrders = gWorkOrderDAO.getWorkOrder(record.getQaOrderNumber(), record.getBusinessUnit());
 
