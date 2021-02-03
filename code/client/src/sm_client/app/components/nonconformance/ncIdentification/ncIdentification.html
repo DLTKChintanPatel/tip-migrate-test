@@ -514,7 +514,7 @@
     </div>
 </div>
 
-<!--Trace by Serial model -->
+<!--Trace by Serial modal -->
 <div class="modal" id="traceBySerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
@@ -523,12 +523,12 @@
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-md-7 col-sm-7">
-                        <div class="row">
-                            <div class="col-sm-4">
+                    <div class="col-md-8 col-sm-8">
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
                                 <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
-                            <div class="col-sm-8">
+                            <div class="col-md-8">
                                 <input type="text" id="partNumberInput" list="partNumberMRUList"  class="form-control input-width" ng-model="vm.ncPn" readonly name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:18')" >
                                 <datalist id="partNumberMRUList">
@@ -536,47 +536,47 @@
                                 </datalist>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-sm-3">
-                                <label ng-attr-title="{{vm.vari[0].QTY_NC}}">{{vm.vari[0].QTY_NC}}</label>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].LOT_QTY}}">{{vm.vari[0].LOT_QTY}}</label>
                             </div>
-                            <div class="col-sm-3">
+                            <div class="col-md-3">
                                 <input type="text" class="form-control input-width" readonly ng-model="vm.ncRecord.ncQtyNc" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].QTY_NC, 'Quantity_Nonconforming', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:19')" >
                             </div>
-                            <div class="col-sm-3">
+                            <div class="col-md-2 text-right">
                                 <label ng-attr-title="{{vm.vari[0].TOTAL_SNS}}">{{vm.vari[0].TOTAL_SNS}}</label>
                             </div>
-                            <div class="col-sm-3">
+                            <div class="col-md-3">
                                 <input type="text" class="form-control input-width" readonly ng-model="vm.numberOfSn" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_SNS, 'TOTAL_SNS', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:20')" >
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-sm-4">
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
                                 <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                             </div>
-                            <div class="col-sm-8">
+                            <div class="col-md-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.serialPattern"
                                     capitalize="true" name="none" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:21')" >
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-sm-4">
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
                                 <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
                             </div>
-                            <div class="col-sm-8">
+                            <div class="col-md-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.startSerialNum"
                                     capitalize="true" name="none" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:22')">
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-sm-4">
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
                                 <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
                             </div>
-                            <div class="col-sm-8">
+                            <div class="col-md-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.endSerialNum"
                                     capitalize="true" name="none" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:23')" >
@@ -613,7 +613,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-5 col-sm-5">
+                    <div class="col-md-4 col-sm-4">
                         <tipgrid gridcontainer="vm.traceBySerialGridContainer" gridconfig="vm.traceBySerialGridConfig"
                             results="vm.traceBySerialGridData" gridcanedit="vm.traceBySerialGridCanEdit"></tipgrid>
                     </div>
