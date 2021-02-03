@@ -1,4 +1,4 @@
-// LINT_TAG B397C08E92C0D6ACF3696B2C85887BBA98483715B227E65D4A2746E1EFA73F59
+// LINT_TAG 483D56585E87B5388AAF5CCBC7AC61198F600997A9C0113BF02DA8886B8A872F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2838,7 +2838,7 @@ public class ShopFloorService {
         WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(workOrder, userInfo.getBusinessUnit(), businessUnitList, routeRev, false);
         int totalIncompleteSteps = 0;
         for(WorkOrderOperationsResponseDTO operation : operationList.getWorkOrderOperationsList()){
-            if(!operation.getOperationStatus().equals("C")){
+            if(!operation.getOperationStatus().equals("C") && !"P".equals(operation.getLaunchExternalType())){
                 totalIncompleteSteps++;
             }
         }

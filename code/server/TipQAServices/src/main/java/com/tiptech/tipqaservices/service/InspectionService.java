@@ -1,4 +1,4 @@
-// LINT_TAG F5271ACFD5EAAEDF147CC346A7A55C8AD0A9EE748BB87DA55A3C097DB8D25118
+// LINT_TAG 430E95EF6B977EC1A310DAB280A5E0C44BC1B32CDFC32E344DC4C873054EBB21
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -69,6 +69,7 @@ import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpSampLevel;
+import com.tiptech.tipqadatamodel.domain.IpSampLevelHist;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpSkipLot;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -102,11 +103,15 @@ import com.tiptech.tipqadatamodel.dto.IpCriteriaSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
+import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryResultDTO;
 import com.tiptech.tipqadatamodel.dto.IpMeasurementDetailSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpSkipLotAuditTrailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSkipLotListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
@@ -178,6 +183,8 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
 import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
+import com.tiptech.tipqaservices.dto.IpSampLevelSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.IpSampleLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSkipLotAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSkipLotListResponseDTO;
@@ -666,7 +673,7 @@ public class InspectionService {
         }
         List<String> buList = businessUnitService.getBusinessUnitList( busUnit );
         Set<String> sset = new HashSet();
-        List<Long> ipsnList = inspectionDAO.getWorkOrderIpsnList( busUnit, req.getWorkOrder() );
+        List<Long> ipsnList = inspectionDAO.getWorkOrderIpsnList( busUnit, req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
         if ( ipsnList.size() > 0 ) {
             List<IpTransact> list = transactionDAO.getIpTransactList( busUnit, ipsnList );
             for ( IpTransact t : list ) {
@@ -1919,6 +1926,12 @@ public class InspectionService {
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
         BeanUtils.copyProperties( gHostTrans, inspectionResponseDTO );
+        if (isNullorEmpty(gHostTrans.getHostOrganization()) && !isNullorEmpty(inspectionResponseDTO.getWorkOrder())) {
+            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(inspectionResponseDTO.getWorkOrder(), inspectionResponseDTO.getBusinessUnit());
+            if (gWorkOrders != null && !isNullorEmpty(gWorkOrders.getHostOrganization())) {
+                gHostTrans.setHostOrganization(gWorkOrders.getHostOrganization());
+            }
+        }
         logger.log( Level.DEBUG, "set gHostTrans data" );
         gHostTrans.setTranstat( "R" );
         gHostTrans.setModuleCode( "IP" );
@@ -6201,13 +6214,13 @@ public class InspectionService {
     private ipDuplicateDTO checkForDuplicateIP(IPInspectionResponseDTO req) {
         ipDuplicateDTO warning = new ipDuplicateDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getIpRec().getBusinessUnit());
-        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), null, null, req.getIpRec().getPartNumber(), null);
+        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), null);
         if (ipList.isEmpty()) {
             return warning;
         }
 
         for(SerialDTO serial : req.getSerialList()) {
-            List<IPInspectRecord> ipTranceList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), null, null, req.getIpRec().getPartNumber(), serial.getDateCode(), serial.getLotCode(), serial.getHeatCode());
+            List<IPInspectRecord> ipTranceList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), serial.getDateCode(), serial.getLotCode(), serial.getHeatCode());
 
             boolean open = false;
             for (IPInspectRecord exRec : ipTranceList) {
@@ -6781,6 +6794,118 @@ public class InspectionService {
 
         ReportResponseDTO response = reportService.triplesToReportResponse(tempName, zipName, reports);
 
+        return response;
+    }
+
+    public IpMasterRelationQueryResultDTO getIpMaster (IpMasterRelationQueryDTO request) {
+        IpMasterRelationQueryResultDTO response = new IpMasterRelationQueryResultDTO();
+        response.setIpMasterList(inspectionDAO.getIpMasterList(request));
+        return response;
+    }
+
+    public IpSampleLevelListResponseDTO getIpSampleLevelHistList(IpSampLevelQueryRequestDTO req) throws Exception{
+        IpSampleLevelListResponseDTO response = new IpSampleLevelListResponseDTO();
+        List<IpSampLevelHist> resultList =  inspectionDAO.getIpSampLevelHistList(req.getIpMasterPk(), req.getBusinessUnit());
+        response.setIpSampleLevelHistList(resultList);
+        return response;
+    }
+
+    public IpSampLevelQueryResponseDTO getIpSampLevel(IpSampLevelQueryRequestDTO request) {
+        IpSampLevelQueryResponseDTO response = new IpSampLevelQueryResponseDTO();
+        response.setIpSampLevelList(inspectionDAO.getIpSampLevel(request));
+        return response;
+    }
+
+    public IpSampLevelSaveUpdateRequestDTO saveUpdateIpSampLevel(IpSampLevelSaveUpdateRequestDTO request) {
+        IpSampLevelSaveUpdateRequestDTO response = new IpSampLevelSaveUpdateRequestDTO();
+        long ipMasterPk = 0;
+        if(request.getIsCreating()) {
+            response = createIpMaster(request);
+            ipMasterPk = response.getIpMaster().getIpMasterPk();
+        } else {
+            ipMasterPk = request.getIpMaster().getIpMasterPk();
+        }
+        List<IpSampLevel> ipSampLevels = request.getIpSampLevelList();
+        if(!isNull(ipSampLevels) && ipSampLevels.size() > 0) {
+            saveOrUpdateIpSampLevels(ipSampLevels, ipMasterPk);
+        }
+        return response;
+    }
+
+    public IpSampLevelSaveUpdateRequestDTO deleteOrReactiveIpMasterRecord(IpSampLevelSaveUpdateRequestDTO request) {
+        IpSampLevelSaveUpdateRequestDTO response = new IpSampLevelSaveUpdateRequestDTO();
+        if(request.getIsDeleting()) {
+            request.getIpMaster().setrStatus("I");
+        } else if(request.getIsReactivating()){
+            request.getIpMaster().setrStatus("A");
+        }
+        response = deleteOrReactiveIpMaster(request);
+        return response;
+    }
+
+    void populateDefaultValues(IpSampLevel ipSampLevel, long ipMasterPk) {
+        Date currentDate = dateUtils.getCurrentDBDate();
+        if(ipSampLevel.getIpStartDate() == null) {
+            ipSampLevel.setIpStartDate(currentDate);
+        }
+        if(ipSampLevel.getNcStartDate() == null) {
+            ipSampLevel.setNcStartDate(currentDate);
+        }
+        if(ipSampLevel.getScrStartDate() == null) {
+            ipSampLevel.setScrStartDate(currentDate);
+        }
+        ipSampLevel.setChangeId(userInfo.getLoginId());
+        ipSampLevel.setChangeDate(currentDate);
+        ipSampLevel.setIpMasterPk(ipMasterPk);
+    }
+
+    public void saveOrUpdateIpSampLevels (List<IpSampLevel> ipSampLevels , long ipMasterPk) {
+        for(IpSampLevel ipSampLevel : ipSampLevels) {
+            IpSampLevel existingIpSampLevel = inspectionDAO.getIpSampLevel(ipMasterPk, ipSampLevel.getPlanCode(), ipSampLevel.getBusinessUnit());
+            if(!isNull(existingIpSampLevel)) {
+                long currentRevision = existingIpSampLevel.getCurrLvlRev();
+                copyProperties(ipSampLevel, existingIpSampLevel);
+                existingIpSampLevel.setCurrLvlRev(currentRevision + 1L);
+                ipSampLevel = existingIpSampLevel;
+            } else {
+                ipSampLevel.setIpMasterPk(ipMasterPk);
+                ipSampLevel.setCurrLvlRev(1L);
+            }
+            populateDefaultValues(ipSampLevel, ipMasterPk);
+
+            inspectionDAO.saveOrUpdate(ipSampLevel);
+            IpSampLevelHist ipSampLevelHist = new IpSampLevelHist();
+            copyProperties(ipSampLevel, ipSampLevelHist);
+            inspectionDAO.saveOrUpdate(ipSampLevelHist);
+        }
+    }
+
+    private IpSampLevelSaveUpdateRequestDTO deleteOrReactiveIpMaster(IpSampLevelSaveUpdateRequestDTO request) {
+        IpSampLevelSaveUpdateRequestDTO response = new IpSampLevelSaveUpdateRequestDTO();
+        IpMaster ipMaster = request.getIpMaster();
+        inspectionDAO.saveOrUpdate(ipMaster);
+        ipMaster = inspectionDAO.getIpMasterRecord(ipMaster.getPartNumber(), ipMaster.getOperationCode(),
+                ipMaster.getBusinessUnit());
+        response.setIpMaster(ipMaster);
+        return response;
+    }
+
+    private IpSampLevelSaveUpdateRequestDTO createIpMaster(IpSampLevelSaveUpdateRequestDTO request) {
+        IpSampLevelSaveUpdateRequestDTO response = new IpSampLevelSaveUpdateRequestDTO();
+        IpMaster ipMaster = request.getIpMaster();
+        IpMaster ipMasterFromDb = inspectionDAO.getIpMasterRecord(ipMaster.getPartNumber(), ipMaster.getOperationCode(),
+                ipMaster.getBusinessUnit());
+        if(!isNull(ipMasterFromDb)) {
+            boolean isActive = ipMasterFromDb.getrStatus().equals("A");
+            request.setMessage(isActive ? "ACTIVE_IP_MASTER_EXIST" : "DEACTIVE_IP_MASTER_EXIST");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setIpMaster(ipMasterFromDb);
+            return response;
+        }
+        inspectionDAO.saveOrUpdate(ipMaster);
+        ipMaster = inspectionDAO.getIpMasterRecord(ipMaster.getPartNumber(), ipMaster.getOperationCode(),
+                ipMaster.getBusinessUnit());
+        response.setIpMaster(ipMaster);
         return response;
     }
 

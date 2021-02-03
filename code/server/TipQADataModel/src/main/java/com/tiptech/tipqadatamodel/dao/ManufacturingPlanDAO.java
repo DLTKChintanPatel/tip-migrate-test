@@ -1,4 +1,4 @@
-// LINT_TAG 479A4FE2C289915550D2247AAD1A9497AC5D142760BC7ACD83934F5DB2D3AEEA
+// LINT_TAG 74ECA298683484840D041E4CB9D95CA0BA78149C27D68CFC58488302FA89FCD1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1481,7 +1481,6 @@ public class ManufacturingPlanDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         SnSpecInstructions snSpecInstructionRecord = querySingle(session, SnSpecInstructions.class, conditions);
 
         if(!isNull(snSpecInstructionRecord)) {

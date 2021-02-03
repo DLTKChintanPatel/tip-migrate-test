@@ -45,8 +45,8 @@ select
     when 'Y' then 'T'
     when 'N' then 'F'
   end) as INSP_REQUIRED,
-  PO_NOTES.PO_HDR_TX as PURCHASE_HEADER_TEXT,
-  PL_NOTES.PO_LN_TX as PURCHASE_TEXT,
+  cast(PO_NOTES.PO_HDR_TX as text) as PURCHASE_HEADER_TEXT,
+  cast(PL_NOTES.PO_LN_TX as text) as PURCHASE_TEXT,
   (case
 	when PO.S_PO_TYPE = 'P' then 'O'
 	when PO.S_PO_TYPE = 'R' then 'S'

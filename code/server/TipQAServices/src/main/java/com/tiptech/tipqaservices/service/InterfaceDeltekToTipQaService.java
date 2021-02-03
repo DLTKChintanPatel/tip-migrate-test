@@ -1,4 +1,4 @@
-// LINT_TAG A714336C0F19CCEA4DAFA88EC9DA0C58C153A780AA3866B1094E609BD6459E0D
+// LINT_TAG 33CD9C1B19513CAD520CA296FC116272F5FE6E49AFB77ADFDE9A5F427D7AA46D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1143,7 +1143,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         if("F".equals(itemMaster.getSerialNumberUniqueness())) {
             itemMasterForGeneration = itemFamily;
         }
-        List<String> autoAssignSerials = autoGenerateSerialNumber(itemMasterForGeneration, orderQty, totalSn,
+        List<String> autoAssignSerials = autoGenerateSerialNumber(itemMasterForGeneration, orderQty - totalSn,
                 workOrder.getWorkOrder(), logId, agentInfo);
 
         List<IntSnTransTmp> newSnList = new ArrayList<>();
@@ -2039,6 +2039,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgPoLineItem.setPoLineStatus(poLineStatus);
         stgPoLineItem.setInspRequired(Objects.toString(queryResult[15], null));
         stgPoLineItem.setPurchaseType(Objects.toString(queryResult[18], null));
+        stgPoLineItem.setPurchaseHeaderText(Objects.toString(queryResult[16], null));
+        stgPoLineItem.setPurchaseText(Objects.toString(queryResult[17], null));
+        stgPoLineItem.setContractHeader(Objects.toString(queryResult[19], null));
+        stgPoLineItem.setContractLineItem((Long)queryResult[20]);
+        stgPoLineItem.setPriorityRating(Objects.toString(queryResult[21], null));
+        stgPoLineItem.setMfgPartNumber(Objects.toString(queryResult[24], null));
         stgPoLineItem.setTransType("A");
         stgPoLineItem.setBusinessUnit(agentInfo.getBusinessUnit());
         stgPoLineItem.setHostLastImportDate(dateUtils.getCurrentDBDate());
@@ -3279,19 +3285,34 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    private List<String> autoGenerateSerialNumber(GItemMaster itemMasterForGeneration, int orderQty, int totalSn,
+    private List<String> autoGenerateSerialNumber(GItemMaster itemMasterForGeneration, int targetNumberOfSerials,
                                                   String workOrder, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
         List<String> serialList = new ArrayList<>();
+        boolean removeStarting = false;
+        String startingSerial = "";
+
+        if (!StringHelper.isNullorEmpty(itemMasterForGeneration.getLastSerialNumberUsed())) {
+            startingSerial = itemMasterForGeneration.getLastSerialNumberUsed();
+            removeStarting = true;
+            targetNumberOfSerials += 1;
+        } else if (!StringHelper.isNullorEmpty(itemMasterForGeneration.getStartingSerialNumber())) {
+            startingSerial = itemMasterForGeneration.getStartingSerialNumber();
+        }
+
         if(serialNumberRangeService.serialPatternMatch(itemMasterForGeneration.getPatternNumber(), itemMasterForGeneration.getStartingSerialNumber())){
             SerialNumberRangeRequestDTO serialNumberRangeRequestDTO = new SerialNumberRangeRequestDTO();
-            serialNumberRangeRequestDTO.setStartingSerial(itemMasterForGeneration.getStartingSerialNumber());
+            serialNumberRangeRequestDTO.setStartingSerial(startingSerial);
             serialNumberRangeRequestDTO.setEndingSerial(itemMasterForGeneration.getEndingSerialNumber());
             serialNumberRangeRequestDTO.setBusinessUnit(itemMasterForGeneration.getBusinessUnit());
             serialNumberRangeRequestDTO.setPartNumber(itemMasterForGeneration.getPartNumber());
             serialNumberRangeRequestDTO.setSerialPattern(itemMasterForGeneration.getPatternNumber());
-            serialNumberRangeRequestDTO.setQuantity(orderQty - totalSn);
+            serialNumberRangeRequestDTO.setQuantity(targetNumberOfSerials);
+            serialNumberRangeRequestDTO.setRemoveStarting(removeStarting);
+            serialNumberRangeRequestDTO.setCheckDupPnSn("P");
+            serialNumberRangeRequestDTO.setModuleType("G");
+            serialNumberRangeRequestDTO.setSnUniqueOrSnPn("P");
 
-            SerialNumberRangeResponseDTO responseDTO = serialNumberRangeService.getSerialNumberRange(serialNumberRangeRequestDTO);
+            SerialNumberRangeResponseDTO responseDTO = serialNumberRangeService.getSerialNumberRangeAuto(serialNumberRangeRequestDTO);
             if(!StringHelper.isNullorEmpty(responseDTO.getMessage())){
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         String.format("(Work Order: %s) Unable to auto assign work order serial numbers because %s",

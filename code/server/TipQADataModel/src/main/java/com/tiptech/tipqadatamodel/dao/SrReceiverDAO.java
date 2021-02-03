@@ -1,4 +1,4 @@
-// LINT_TAG B8F4B681D9108E7B4FAF7D31FD07FC25630BDFB7CED35C75FF4A895931BF8FE
+// LINT_TAG F049605B3AEB56F7A3090941D9223C62957E9F75FA4753AEA6AC3E8978D1C9DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,6 +121,16 @@ public class SrReceiverDAO extends BaseDAO {
         return (SrReceiver) cr.uniqueResult();
     }
 
+    public SrReceiver getSrReciverRecordbyHostOrderNumber(String receiverNum, String hostOrderNumber, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrReceiver.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("receiverNum",receiverNum));
+        if(hostOrderNumber != null){
+            cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
+        }
+        return (SrReceiver) cr.uniqueResult();
+    }
 
 //    public Boolean deleteSrReceiver(String receiverNum, String businessUnit) throws Exception {
 //        StringBuilder sql = new StringBuilder(2048);
