@@ -1,4 +1,4 @@
-// LINT_TAG 733962B5E7F61CFBFBCEC39DBAC2D5EB8F69C7EC5E7889DD13F4BD0C5CA73133
+// LINT_TAG FA81A85AE57E78B04EE043AD4874594A3A023C3FFC889638BBBBD0FDB37A02AC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -70,6 +70,8 @@ class LocationFindFormController {
                 this.locationListGridData = data.data.locationCodesList;
                 if (!this.locationListGridData || !(this.locationListGridData.length > 0) ) {
                     this.isOKDisabled = true;
+                } else {
+                    this.isOKDisabled = false;
                 }
             }
         });

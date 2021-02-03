@@ -1,4 +1,4 @@
-// LINT_TAG EEF2510AFE1E9CF283AC40F78F2C097994D4C4BEC10637A50D10AAFE01AD0CD7
+// LINT_TAG CCD43A988ADCB9B9CDAA80BEDD5B1201A7C748C43BA2C41E6B82DB63C62F06A7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2889,7 +2889,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     locationFindFormGridClickOK(RowData) {
         angular.element('#locationQuery').modal('hide');
-        if (this.caRecord) {
+        if (this.caRecord && RowData) {
             this.caRecord.caLocation = RowData[0].locateCode;
             this.dataModified();
             this.focusId = "caLocation";
@@ -2946,7 +2946,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     selectWorkOrderFind(selectedRow) {
         angular.element('#WorkOrderFind').modal('hide');
-        if (this.caRecord) {
+        if (this.caRecord && selectedRow) {
             this.caRecord.workOrder = selectedRow.workOrder;
             this.caRecord.caPn = selectedRow.partNumber;
             this.caRecord.caProject = selectedRow.project;
@@ -3021,7 +3021,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     workCenterFindFormGridClickOK(selectedRow) {
         angular.element('#workCenterQuery').modal('hide');
-        if (this.caRecord) {
+        if (this.caRecord && selectedRow) {
             this.caRecord.workCenter = selectedRow.workCenter;
             this.caRecord.workCenterDesc = selectedRow.wcDesc;
             this.dataModified();
@@ -3050,7 +3050,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     alternatePartGridClickOK(selectedRow) {
         angular.element('#alternatePartQuery').modal('hide');
-        if (this.caRecord) {
+        if (this.caRecord && selectedRow) {
             if (this.focusId == 'caSupPn') {
                 this.caRecord.caSupPn = selectedRow.supplierPartNumber;
                 this.dataModified();
