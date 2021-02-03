@@ -1,4 +1,4 @@
-// LINT_TAG EC4C572FE46CC08C3A24EAF5541A9C1484DE722CC9DE4E929F056E21BAB9C860
+// LINT_TAG AD24412EFD06779E258012129B49BF7593ACD707F1C0D2B7FC60348665808ED1
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -2277,6 +2277,29 @@ class CorrectiveActionController extends ComponentController {
         } else {
             this.lookUpUIElementById[element.id].drawRedBorder = false;
         }
+    }
+
+    isCustomElementValidReturn(element, chLetter) {
+        $log.info("isElementValid --> " + element);
+        let warningMess = "";
+        let customElementData = this.customElementDataByLetter[chLetter];
+        if (element.isRequired && element.isCustomElement && customElementData && (this.isNullOrEmpty(customElementData[element.bindValue]) ||  (element.elementType == "checkbox" && customElementData[element.bindValue] == "F"))) {
+            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.validData = false;
+            if (element.elementType == 'number') {
+                warningMess = this.vari[0].ENTER_VALID_QUANTITY;
+            } else {
+                warningMess = this.vari[0].ENTER_VALID_VARIABLE;
+            }
+            if (element.isCustomElement) {
+                warningMess = warningMess.replace("%1%", element.label) + " for letter:" + chLetter;
+            } else {
+                warningMess = warningMess.replace("%1%", this.vari[0][element.displayLabelID]);
+            }
+        } else {
+            this.lookUpUIElementById[element.id].drawRedBorder = false;
+        }
+        return warningMess;
     }
 
     // Return memotext for mtsn from other modules
