@@ -1,4 +1,4 @@
-// LINT_TAG 8428FE206AA442B35CB79DE40A5D432B75A8EB5316E35BF0806BD9762D40D59C
+// LINT_TAG 602202DA09009BBD687EC190DAB6D13E265AFDE5BC9A362B32CEF6A5053804DF
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -239,7 +239,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
         || (this.domain.workInstructions.queryType == 'workOrder'
         && (record.workOrder == header.workOrder))
-        && (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'W' && this.domain.canEditCurrentOperationStep)
+        && (this.domain.workInstructions.selectedOperationStep && ((this.domain.workInstructions.selectedOperationStep.operationStatus == 'W' || this.domain.workInstructions.selectedOperationStep.operationStatus == 'A') && this.domain.canEditCurrentOperationStep)
         && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         ) && (this.domain.workInstructions.queryType != 'routing' || !this.domain.workInstructions.selectedRouting ||
         this.domain.workInstructions.selectedRouting.planNumber === 0)
