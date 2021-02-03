@@ -1,4 +1,4 @@
-// LINT_TAG 5E3FE0EF72E051E4A7FDEF3470B4CF7A9C1D04948B128C8222757730EE215E14
+// LINT_TAG 9EBAA5A46E93F3B6CAE5E65DAF5CDEF56F83AE127C4822FC8CFA1A62FBEA0E86
 /**
  * Base controller class
  */
@@ -1046,7 +1046,7 @@ class ComponentController {
         return out;
     }
 
-    saveGridConfigOkClick(confirm, gridContainer, genericConfigName, pageScope, pivot) {
+    saveGridConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {
         angular.element('#' + gridContainer + 'Config').modal('hide');
         angular.element('#' + gridContainer + 'SavePrompt').modal('hide');
         let self = pageScope;
@@ -1065,12 +1065,8 @@ class ComponentController {
                 }
             }
         }
-        let gridSetting = {};
-        if (pivot) {
-            gridSetting = pivot.pivotgridfieldchooser.dataSource.state();
-        } else {
-            gridSetting = getGridInstance(gridContainer).state();
-        }
+
+        let gridSetting = getGridInstance(gridContainer).state();
         //Create list of security group in which grid config is set as public
         let securityGroups = [];
         for (var element in self.securityGroups[gridContainer]) {

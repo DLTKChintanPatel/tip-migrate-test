@@ -1,4 +1,4 @@
-// LINT_TAG 6A829CBF75C5DAF50A06A42EA4B3821465F96C84F01CF0D9D2D0E6E26C1CEE2F
+// LINT_TAG 180ED31AAD9D4C063AD81C470847F05650E44C9214F94B0FD4B8D44078C03466
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -94,10 +94,7 @@ class CaListController extends CorrectiveActionController {
             this.passedQuery = null;
         } else if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
             this.caListGridData = this.domain.getGridResults();
-            this.pivotGridConfig = updatePivotGridConfig(this.caListGridData, 'caListPivot', this, this.gridConfigList, 'caListPivotGeneric');
-            this.pivotGridConfig.pivotgridcontainer = "caListPivot";
-            this.pivotGridConfig.stategenericname = 'caListPivotGeneric';
-            this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'caListPivot', 'caListPivotGeneric');
+            this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
             this.mapSource = new DevExpress.data.DataSource( {
                 "store":    this.caListGridData,
                 "paginate": false,
@@ -381,7 +378,7 @@ class CaListController extends CorrectiveActionController {
             e.toolbarOptions.items.unshift(settings);
 
             //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], true );
+            activatePivotGrid( e, this.vari[0], this.findFormLoaded );
         };
         return gridConfig;
     }
@@ -429,10 +426,7 @@ class CaListController extends CorrectiveActionController {
                     this.caListGridData = data.data.caresponseDTO ? data.data.caresponseDTO : [];
                     this.buildAdditionalGridColumns(this);
                     this.updateDateGridColumnsToMapSource();
-                    this.pivotGridConfig = updatePivotGridConfig(this.caListGridData, 'caListPivot', this, this.gridConfigList, 'caListPivotGeneric');
-                    this.pivotGridConfig.pivotgridcontainer = "caListPivot";
-                    this.pivotGridConfig.stategenericname = 'caListPivotGeneric';
-                    this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'caListPivot', 'caListPivotGeneric');
+                    this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
                     this.domain.setSelectedListRow( null );
                     this.caPwadmin = data.data.caPwadmin;
                     this.domain.setCaPwadmin( this.caPwadmin );

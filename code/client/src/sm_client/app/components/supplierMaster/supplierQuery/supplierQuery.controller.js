@@ -1,4 +1,4 @@
-// LINT_TAG B31D4A24E21EF1A8231AFA41263E9B71C6C5B75D15AC41D72793FFDB0B8D8CC7
+// LINT_TAG 42866687756D305F996AD894E062781E2E2C410DC5788020AF8561683F6902BA
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -231,7 +231,7 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.smListGridContainer, self.smListGenericName, self.gridConfigList, self.vari[0]);
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], true);
+            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.smListGridData);
         };
         return gridConfig;
     }
@@ -444,10 +444,7 @@ class SupplierQueryController extends SupplierMasterController {
                             "paginate": false
                         });
                         self.buildAdditionalGridColumns(self);
-                        self.pivotGridConfig = updatePivotGridConfig(self.smListGridData, 'smListPivot', self, self.gridConfigList, 'smListPivotGeneric');
-                        self.pivotGridConfig.pivotgridcontainer = "smListPivot";
-                        self.pivotGridConfig.stategenericname = 'smListPivotGeneric';
-                        self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'smListPivot', 'smListPivotGeneric');
+                        self.pivotGridConfig = updatePivotGridConfig(self.smListGridData);
                         // this.domain.currentRecordIndex = 0;
                         if (self.smListGridData) {
                             for (var i = 0; i < self.smListGridData.length; i++) {
@@ -532,10 +529,7 @@ class SupplierQueryController extends SupplierMasterController {
                 }
                 //this.loadUILayout();
                 this.domain.setSupplierList(this.smListGridData);
-                this.pivotGridConfig = updatePivotGridConfig(this.smListGridData, 'smListPivot', this, this.gridConfigList, 'smListPivotGeneric');
-                this.pivotGridConfig.pivotgridcontainer = "smListPivot";
-                this.pivotGridConfig.stategenericname = 'smListPivotGeneric';
-                this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'smListPivot', 'smListPivotGeneric');
+                this.pivotGridConfig = updatePivotGridConfig(this.smListGridData);
                 if (this.smListGridData.length) {
                     this.domain.setCurrentSupplier(this.domain.supplierList[0]);
                     this.domain.setSupplierSelected(true);

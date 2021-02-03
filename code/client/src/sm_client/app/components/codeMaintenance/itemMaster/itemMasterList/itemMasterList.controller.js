@@ -1,4 +1,4 @@
-// LINT_TAG 21BA63AA1E4BA8EF337EC9E9E01CA082A683D1B644C6B5DCCDBE8C7883D90ECB
+// LINT_TAG 8939DC80EEA5FB0E6CA57A371339CF3BD4E5BA7B0F50F1C8DA2D222D0780F8D6
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -70,10 +70,7 @@ class ItemMasterListController extends ItemMasterController {
 
     loadListData() {
         this.itemMasterList = this.itemmasterdomain.itemMasterGridData ? this.itemmasterdomain.itemMasterGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig(self.itemMasterList, 'imListPivot', this, self.gridConfigList, 'imListPivotGeneric');
-        this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'imListPivot', 'imListPivotGeneric');
-        this.pivotGridConfig.pivotgridcontainer = "imListPivot";
-        this.pivotGridConfig.stategenericname = 'imListPivotGeneric';
+        this.pivotGridConfig = updatePivotGridConfig( this.itemMasterList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.itemMasterList,
@@ -220,7 +217,7 @@ class ItemMasterListController extends ItemMasterController {
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.itemMasterListGridContainer, self.itemMasterListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], true, 'imListPivot');
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig );
         };
         return gridConfig;
     }

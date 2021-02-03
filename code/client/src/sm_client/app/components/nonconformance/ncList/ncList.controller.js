@@ -1,4 +1,4 @@
-// LINT_TAG AF77C37551E0AAE7960E12B33AFB0C95264A3E6C664D0118C94D0A3A7D89BFCE
+// LINT_TAG 86EE87B1B3F7D02EB35AF6B24D8EF3FF014FBBC4C259ECA1FA84BED0C3466EBA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -95,9 +95,11 @@ class NcListController extends NonconformanceController {
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
-            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
+            {
                 this.samlUserLogout();
-            } else if (doLogout) {
+            }
+            else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -129,10 +131,7 @@ class NcListController extends NonconformanceController {
             this.passedQuery = null;
         } else if (this.domain.getNcList().length > 0) {
             this.ncListGridData = this.domain.getNcList();
-            this.pivotGridConfig = updatePivotGridConfig(self.ncListGridData, 'ncListPivot', this, self.gridConfigList, 'ncListPivotGeneric');
-            this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'ncListPivot', 'ncListPivotGeneric');
-            this.pivotGridConfig.pivotgridcontainer = "ncListPivot";
-            this.pivotGridConfig.stategenericname = 'ncListPivotGeneric';
+            this.pivotGridConfig = updatePivotGridConfig(this.ncListGridData);
             this.mapSource = new DevExpress.data.DataSource({
                 "store":    this.ncListGridData,
                 "paginate": false,
@@ -533,7 +532,7 @@ class NcListController extends NonconformanceController {
             e.toolbarOptions.items.unshift(settings);
 
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.domain.findFormLoaded, 'ncListPivot');
+            activatePivotGrid(e, self.vari[0], self.domain.findFormLoaded);
         };
         gridConfig.customizeExportData = (columns, rows) => {
             // this is a deprecated method, but continuing with this as system does not have ExcelJS package
@@ -604,10 +603,7 @@ class NcListController extends NonconformanceController {
                     self.buildAdditionalGridColumns(self);
                     self.updateDateGridColumnsToMapSource(self);
 
-                    self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData, 'ncListPivot', this, self.gridConfigList, 'ncListPivotGeneric');
-                    self.pivotGridConfig.pivotgridcontainer = "ncListPivot";
-                    self.pivotGridConfig.stategenericname = 'ncListPivotGeneric';
-                    self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'ncListPivot', 'ncListPivotGeneric');
+                    self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData);
                     self.mapSource = new DevExpress.data.DataSource({
                         "store":    self.ncListGridData,
                         "paginate": false,

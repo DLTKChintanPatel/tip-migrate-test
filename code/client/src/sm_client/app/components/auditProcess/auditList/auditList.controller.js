@@ -1,4 +1,4 @@
-// LINT_TAG 893CD8A3DC30AD18116855CCD7238974E019D3B80A0D9C985A6BC575E737A6B9
+// LINT_TAG 78241E8AFDB175F40AD9C6F07D99C46F0C5C068DB959A0388F39E2D53B11F631
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -63,11 +63,7 @@ class AuditListController extends AuditProcessController {
         } else if (this.domain.getAuditList().length > 0) {
             this.auditListGridData = this.domain.getAuditList();
             if (this.auditListGridData && this.auditListGridData.length > 0) {
-                //this.pivotGridConfig = updatePivotGridConfig(this.auditListGridData);
-                this.pivotGridConfig = updatePivotGridConfig(this.auditListGridData, 'amListPivot', this, self.gridConfigList, 'amListPivotGeneric');
-                this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'amListPivot', 'amListPivotGeneric');
-                this.pivotGridConfig.pivotgridcontainer = "amListPivot";
-                this.pivotGridConfig.stategenericname = 'amListPivotGeneric';
+                this.pivotGridConfig = updatePivotGridConfig(this.auditListGridData);
             }
             this.mapSource = new DevExpress.data.DataSource({
                 "store":    this.auditListGridData,
@@ -326,8 +322,7 @@ class AuditListController extends AuditProcessController {
             };
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
-            //activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.auditListGridData);
-            activatePivotGrid(e, this.vari[0], true, 'amListPivot');
+            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.auditListGridData);
         };
 
         // this.gridConfig['filter'] = ['auditStatus', '!=', 'C'];
@@ -356,10 +351,7 @@ class AuditListController extends AuditProcessController {
                     self.domain.setQuery(params);
                     self.auditListGridData = data.auditResponseDTO;
                     self.buildAdditionalGridColumns(self);
-                    this.pivotGridConfig = updatePivotGridConfig(this.auditListGridData, 'amListPivot', this, self.gridConfigList, 'amListPivotGeneric');
-                    this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'amListPivot', 'amListPivotGeneric');
-                    this.pivotGridConfig.pivotgridcontainer = "amListPivot";
-                    this.pivotGridConfig.stategenericname = 'amListPivotGeneric';
+                    self.pivotGridConfig = updatePivotGridConfig(self.auditListGridData);
                     self.mapSource = new DevExpress.data.DataSource({
                         "store":    self.auditListGridData,
                         "paginate": false
