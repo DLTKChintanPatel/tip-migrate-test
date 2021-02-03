@@ -643,7 +643,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                 insertIntoQuery.setParameter("lastUpdatedBy", 0L);
                                 insertIntoQuery.setParameter("comments", "TIPQA Added");
                                 insertIntoQuery.setParameter("disableFlag", status.getTransType() != "D" ? "N" : "Y");
-                                
+                                           
                                            
                                 insertIntoQuery.executeUpdate();
                                 
@@ -1595,10 +1595,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             riPoDistributions = convertToRiPoDistributions(agentInfo, queryResult, logId, logs);
 
                 for (int i = 0; i < riPoDistribFromEBS.size() && i < 1; i++) {
-                    if((riPoDistributions.get(i).getPoDistributionId() != riPoDistribFromEBS.get(i).getPoDistributionId())) {
+                    if(riPoDistributions.size() == 0 ||
+                            ( riPoDistributions.size() > 0 && riPoDistribFromEBS.size() > 0 && (riPoDistributions.get(i).getPoDistributionId() != riPoDistribFromEBS.get(i).getPoDistributionId()))) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "PO Distribution ID in TIP is different from the one in Oracle EBS. In TIP : " +
-                                        ((riPoDistributions != null) ?(riPoDistributions.get(i).getPoDistributionId()+"") :"NULL")+ " and in Oracle is :" +riPoDistribFromEBS.get(i).getPoDistributionId(), logs);
+                                        ((riPoDistributions.size() > 0) ?(riPoDistributions.get(i).getPoDistributionId()+"") :"NULL")+ " and in Oracle is :" +riPoDistribFromEBS.get(i).getPoDistributionId(), logs);
                     }
                     Long nextSequence = getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
                     StringBuilder sql = new StringBuilder(3000);
@@ -2035,6 +2036,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     throw new Exception(logTrace);
                 }
             }
+
+            if (isNullorEmpty(dfltSubInvAcceptLoc)) {
+                dfltSubInvAcceptLoc = warehouse.getLocationAccept();
+            }
+
             if(isNullorEmpty(dfltSubInvAcceptLoc)) {
                 String option;
                 if(locationEnteredInWarehouse) {
