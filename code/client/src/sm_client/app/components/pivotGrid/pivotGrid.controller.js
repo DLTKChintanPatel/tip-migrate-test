@@ -1,4 +1,4 @@
-// LINT_TAG F063F0AD41B6FA89369A729981561CB94D75C36617BF54620D4EA8BC38FF89F4
+// LINT_TAG 870413830C6FD155F7D10E180BCC87893714C2D5EC5F6A92499943A1534CB49E
 'use strict';
 import $log from 'hlog';
 
@@ -35,15 +35,6 @@ class PivotGridController {
                     if (e.component.NAME != 'dxPivotGridFieldChooser') {
                         var chartInstance = $("#pivotgridchartcontainer").dxChart("instance");
                         e.component.bindChart(chartInstance);
-                    }
-
-                    var baseComponentHeight = $("#pivotGridDiv").height();
-                    var rowCount = e.element.find(".dx-pivotgrid-vertical-headers").find("table")[0].rows.length;
-                    var heightBasedOnRowCount = (((rowCount == 0) ? (rowCount + 3) : rowCount + 2) * 40);
-                    if (heightBasedOnRowCount >= baseComponentHeight) {
-                        e.component.option("height", baseComponentHeight);
-                    } else {
-                        e.component.option("height", 'auto');
                     }
                 },
                 "allowSortingBySummary": true,
@@ -89,7 +80,7 @@ class PivotGridController {
             "deletePivConfig": {
                 "icon":    "trash",
                 "onClick": function ( e ) {
-                    pageScope.onGridConfigDeleteClick( pivotGridContainer, false, pageScope );
+                    self.onGridConfigDeleteClick( pivotGridContainer, false, pageScope );
                 }
             },
             "savePivConfig": {

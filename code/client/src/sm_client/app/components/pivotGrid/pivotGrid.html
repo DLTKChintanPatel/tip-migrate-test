@@ -12,15 +12,15 @@
                         <div dx-button="vm.closepivotmodel"></div>
                     </div>
                     <div class="col-md-4" style="height: 100%;">
-                        <div id="pivotgridfieldchoosercontainer" dx-pivot-grid-field-chooser="vm.pivotgridfieldchooser"></div>
+                        <div dx-pivot-grid-field-chooser="vm.pivotgridfieldchooser"></div>
                     </div>
                     <div class="col-md-8" style="height: inherit;">
                         <div class="row" style="width: 100%; height: inherit;">
-                            <div style="height: 45%;">
+                            <div style="height: 50%;">
                                 <div id="pivotgridchartcontainer" dx-chart="vm.pivotchartconfig" style="width: 100%;"></div>
                             </div>
                             <div id="pivotGridDiv" style="height: 49%;">
-                                <div id="{{vm.pivotgridcontainer}}" dx-pivot-grid="vm.pivotgridconfig" style="width: 100%;"></div>
+                                <div id="vm.pivotgridcontainer" dx-pivot-grid="vm.pivotgridconfig" style="width: 100%;"></div>
                             </div>
                         </div>
                     </div>
