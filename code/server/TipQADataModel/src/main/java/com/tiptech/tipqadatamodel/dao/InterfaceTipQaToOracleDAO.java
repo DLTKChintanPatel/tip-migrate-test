@@ -1499,14 +1499,16 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return queryResult;
     }
 
-    public RiPoDistributions convertToRiPoDistributions(AgentInfoDTO agentInfo, List<Object[]> queryResult, Long logId, List<AgentLogDTO> logs) throws Exception {
-        RiPoDistributions riPoDistributions = new RiPoDistributions();
+    public List<RiPoDistributions> convertToRiPoDistributions(AgentInfoDTO agentInfo, List<Object[]> queryResult, Long logId, List<AgentLogDTO> logs) throws Exception {
+        List<RiPoDistributions> riPoDistributions = new ArrayList<>();
         try {
             if (queryResult.size() > 0) {
-                Object[] result = queryResult.get(0);
-                riPoDistributions.setProjectId(((BigDecimal) result[0]).longValue());
-                riPoDistributions.setTaskId(((BigDecimal) result[1]).longValue());
-                riPoDistributions.setPoDistributionId(((BigDecimal) result[2]).longValue());
+                for(Object[] result : queryResult) {
+                    RiPoDistributions riPoDistribution = new RiPoDistributions();
+                    riPoDistribution.setProjectId(((BigDecimal) result[0]).longValue());
+                    riPoDistribution.setTaskId(((BigDecimal) result[1]).longValue());
+                    riPoDistribution.setPoDistributionId(((BigDecimal) result[2]).longValue());
+                }
             }
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.convertToRiPoDistributions Exception[1427] ", e);
@@ -1567,7 +1569,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Long response = null;
         List<Object[]> queryResult;
         GWarehouse gWarehouse;
-        RiPoDistributions riPoDistributions;
+        List<RiPoDistributions> riPoDistributions;
         Session session = null;
         Transaction tx = null;
         try {
@@ -1589,95 +1591,96 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             boolean inspectOrigin = "I".equals(record.getInspOrigin());
 
             queryResult = getRiPoDistributions(agentInfo, record, logId, logs);
-            RiPoDistributions riPoDistribFromEBS = getRIPODistribFromInterface(session, record.getHostOrderNumber());
+            List<RiPoDistributions> riPoDistribFromEBS = getRIPODistribFromInterface(session, record.getHostOrderNumber());
             riPoDistributions = convertToRiPoDistributions(agentInfo, queryResult, logId, logs);
-            if(riPoDistributions == null ||
-                    (riPoDistributions.getPoDistributionId() != riPoDistribFromEBS.getPoDistributionId())) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "PO Distribution ID in TIP is different from the one in Oracle EBS. In TIP : " +
-                                ((riPoDistributions != null) ?(riPoDistributions.getPoDistributionId()+"") :"NULL")+ " and in Oracle is :" +riPoDistribFromEBS.getPoDistributionId(), logs);
 
-            }
+                for (int i = 0; i < riPoDistribFromEBS.size() && i < 1; i++) {
+                    if((riPoDistributions.get(i).getPoDistributionId() != riPoDistribFromEBS.get(i).getPoDistributionId())) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "PO Distribution ID in TIP is different from the one in Oracle EBS. In TIP : " +
+                                        ((riPoDistributions != null) ?(riPoDistributions.get(i).getPoDistributionId()+"") :"NULL")+ " and in Oracle is :" +riPoDistribFromEBS.get(i).getPoDistributionId(), logs);
+                    }
+                    Long nextSequence = getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
+                    StringBuilder sql = new StringBuilder(3000);
+                    sql.append(" INSERT INTO APPS.RCV_TRANSACTIONS_INTERFACE ( ");
+                    sql.append(" INTERFACE_TRANSACTION_ID, " +
+                            "PARENT_INTERFACE_TXN_ID, " +
+                            "GROUP_ID, " +
+                            "TRANSACTION_TYPE, " +
+                            "INSPECTION_STATUS_CODE,"+
+                            " LAST_UPDATE_DATE, " + //5
+                            "LAST_UPDATED_BY, " +
+                            "CREATION_DATE, " +
+                            "CREATED_BY, " +
+                            "LAST_UPDATE_LOGIN, " +
+                            "TRANSACTION_DATE, "+  //10
+                            "PROCESSING_STATUS_CODE, " +
+                            "PROCESSING_MODE_CODE, " +
+                            "TRANSACTION_STATUS_CODE, " +
+                            "INTERFACE_SOURCE_CODE, "+
+                            "AUTO_TRANSACT_CODE, " +  //15
+                            "TO_ORGANIZATION_ID ," +
+                            "RECEIPT_SOURCE_CODE," +
+                            "SOURCE_DOCUMENT_CODE, " +
+                            "PO_HEADER_ID, "+
+                            "PO_LINE_ID, " +  //20
+                            "PO_LINE_LOCATION_ID, " +
+                            "REQUISITION_LINE_ID, "+
+                            "REQ_DISTRIBUTION_ID ,"+
+                            "DESTINATION_TYPE_CODE, " +
+                            "VALIDATION_FLAG, " +  //25
+                            "QUANTITY," +
+                            " LOCATOR_ID, "+
+                            "LOCATOR,"+
+                            "SUBINVENTORY, " +
+                            "PROJECT_ID, " +
+                            "TASK_ID, " +
+                            "PO_DISTRIBUTION_ID, " +
+                            "UNIT_OF_MEASURE) ");
 
-            Long nextSequence = getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
-            StringBuilder sql = new StringBuilder(3000);
-            sql.append(" INSERT INTO APPS.RCV_TRANSACTIONS_INTERFACE ( ");
-            sql.append(" INTERFACE_TRANSACTION_ID, " +
-                    "PARENT_INTERFACE_TXN_ID, " +
-                    "GROUP_ID, " +
-                    "TRANSACTION_TYPE, " +
-                    "INSPECTION_STATUS_CODE,"+
-                    " LAST_UPDATE_DATE, " + //5
-                    "LAST_UPDATED_BY, " +
-                    "CREATION_DATE, " +
-                    "CREATED_BY, " +
-                    "LAST_UPDATE_LOGIN, " +
-                    "TRANSACTION_DATE, "+  //10
-                    "PROCESSING_STATUS_CODE, " +
-                    "PROCESSING_MODE_CODE, " +
-                    "TRANSACTION_STATUS_CODE, " +
-                    "INTERFACE_SOURCE_CODE, "+
-                    "AUTO_TRANSACT_CODE, " +  //15
-                    "TO_ORGANIZATION_ID ," +
-                    "RECEIPT_SOURCE_CODE," +
-                    "SOURCE_DOCUMENT_CODE, " +
-                    "PO_HEADER_ID, "+
-                    "PO_LINE_ID, " +  //20
-                    "PO_LINE_LOCATION_ID, " +
-                    "REQUISITION_LINE_ID, "+
-                    "REQ_DISTRIBUTION_ID ,"+
-                    "DESTINATION_TYPE_CODE, " +
-                    "VALIDATION_FLAG, " +  //25
-                    "QUANTITY," +
-                    " LOCATOR_ID, "+
-                    "LOCATOR,"+
-                    "SUBINVENTORY, " +
-                    "PROJECT_ID, " +
-                    "TASK_ID, " +
-                    "PO_DISTRIBUTION_ID, " +
-                    "UNIT_OF_MEASURE) ");
+                    sql.append(" VALUES( " +
+                            nextSequence + ", " +
+                            interfaceTransId + ", " +
+                            groupId + ", " +
+                            " 'DELIVER', " +
+                            "'DELIVER', " +
+                            " SYSDATE, " +  //5
+                            "-1, " +
+                            "SYSDATE, " +
+                            "-1, " +
+                            "-1, " +
+                            "SYSDATE, " +  //10
+                            "'PENDING', " +
+                            "'BATCH', " +
+                            "'PENDING', " +
+                            "'RCV', " +
+                            "'DELIVER', ");
+                    addSqlValue(sql, orgId, true);
+                    addSqlValue(sql, inspectOrigin ? "INTERNAL ORDER" : "VENDOR", true);
+                    addSqlValue(sql, inspectOrigin ? "REQ" : "PO", true);
+                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[0] ,true);
+                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[1] ,true);  //20
+                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[2] ,true);
+                    addSqlValue(sql, inspectOrigin && receiverData != null ?  receiverData[0] : null ,true);
+                    addSqlValue(sql, inspectOrigin && receiverData != null ? receiverData[1] : null,true);
+                    sql.append(" 'INVENTORY', 'Y', ");
+                    addSqlValue(sql, deliveryQty, true); //26
+                    addSqlValue(sql, locatorFields[0], true);
+                    addSqlValue(sql, locatorFields[1], true);
+                    addSqlValue(sql, locatorFields[2], true);
+                    addSqlValue(sql, riPoDistribFromEBS.get(i).getProjectId() != null ? riPoDistribFromEBS.get(i).getProjectId() : 0, true);
+                    addSqlValue(sql, riPoDistribFromEBS.get(i).getTaskId() != null ? riPoDistribFromEBS.get(i).getTaskId() : 0, true);
+                    addSqlValue(sql, riPoDistribFromEBS.get(i).getPoDistributionId() == 0 ? null : riPoDistribFromEBS.get(i).getPoDistributionId(), true);
+                    addSqlValue(sql, receiverData == null ? null : (inspectOrigin ? receiverData[2] : receiverData[3]), false);
+                    sql.append(" )");
 
-                sql.append(" VALUES( " +
-                        nextSequence + ", " +
-                        interfaceTransId + ", " +
-                        groupId + ", " +
-                        " 'DELIVER', " +
-                        "'DELIVER', " +
-                        " SYSDATE, " +  //5
-                        "-1, " +
-                        "SYSDATE, " +
-                        "-1, " +
-                        "-1, " +
-                        "SYSDATE, " +  //10
-                        "'PENDING', " +
-                        "'BATCH', " +
-                        "'PENDING', " +
-                        "'RCV', " +
-                        "'DELIVER', ");
-                addSqlValue(sql, orgId, true);
-                addSqlValue(sql, inspectOrigin ? "INTERNAL ORDER" : "VENDOR", true);
-                addSqlValue(sql, inspectOrigin ? "REQ" : "PO", true);
-                addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[0] ,true);
-                addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[1] ,true);  //20
-                addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[2] ,true);
-                addSqlValue(sql, inspectOrigin && receiverData != null ?  receiverData[0] : null ,true);
-                addSqlValue(sql, inspectOrigin && receiverData != null ? receiverData[1] : null,true);
-                sql.append(" 'INVENTORY', 'Y', ");
-                addSqlValue(sql, deliveryQty, true); //26
-                addSqlValue(sql, locatorFields[0], true);
-                addSqlValue(sql, locatorFields[1], true);
-                addSqlValue(sql, locatorFields[2], true);
-                addSqlValue(sql, riPoDistribFromEBS.getProjectId() != null ? riPoDistribFromEBS.getProjectId() : 0, true);
-                addSqlValue(sql, riPoDistribFromEBS.getTaskId() != null ? riPoDistribFromEBS.getTaskId() : 0, true);
-                addSqlValue(sql, riPoDistribFromEBS.getPoDistributionId() == 0 ? null : riPoDistribFromEBS.getPoDistributionId(), true);
-                addSqlValue(sql, receiverData == null ? null : (inspectOrigin ? receiverData[2] : receiverData[3]), false);
-                sql.append(" )");
+                    SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+                    sqlQuery.executeUpdate();
 
-                SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-                sqlQuery.executeUpdate();
+                    tx.commit();
+                    response = nextSequence;
+                }
 
-                tx.commit();
-                response = nextSequence;
             }
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.insertIntoRcvTransInterfaceForDeliveryEnable Exception[1543] ", e);
@@ -2258,17 +2261,20 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     }
                 }
                 List<Object[]> queryResult = getRiPoDistributions(agentInfo, gHostTrans, logId, logs);
-                RiPoDistributions riPoDistributions = convertToRiPoDistributions(agentInfo, queryResult, logId, logs);
-                if(useProjecTask) {
-                    concatSegments.append(riPoDistributions.getProjectId());
-                    concatSegments.append(pLocDelimiter);
-                    concatSegments.append(riPoDistributions.getTaskId());
-                } else {
-                    int lastOccurance = concatSegments.lastIndexOf(pLocDelimiter);
-                    concatSegments = concatSegments.replace(lastOccurance, lastOccurance + pLocDelimiter.length(), "");
-                }
+                List<RiPoDistributions> riPoDistributionList = convertToRiPoDistributions(agentInfo, queryResult, logId, logs);
+                if (!riPoDistributionList.isEmpty()) {
+                    RiPoDistributions riPoDistributions = riPoDistributionList.get(0);
+                    if(useProjecTask) {
+                        concatSegments.append(riPoDistributions.getProjectId());
+                        concatSegments.append(pLocDelimiter);
+                        concatSegments.append(riPoDistributions.getTaskId());
+                    } else {
+                        int lastOccurance = concatSegments.lastIndexOf(pLocDelimiter);
+                        concatSegments = concatSegments.replace(lastOccurance, lastOccurance + pLocDelimiter.length(), "");
+                    }
 
-                createNewLocator(session, concatSegments.toString(), subInvLoc, locationControlRecord, riPoDistributions.getTaskId(), riPoDistributions.getProjectId(), baseSubInv, agentInfo, logId, logs, orgId);
+                    createNewLocator(session, concatSegments.toString(), subInvLoc, locationControlRecord, riPoDistributions.getTaskId(), riPoDistributions.getProjectId(), baseSubInv, agentInfo, logId, logs, orgId);
+                }
             }
         }
 
@@ -3757,27 +3763,27 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return hostOrderNumber;
     }
 
-    private RiPoDistributions getRIPODistribFromInterface(Session session, String hostOrderNumber) {
-        RiPoDistributions riPoDistrib = new RiPoDistributions();
-
+    private List<RiPoDistributions> getRIPODistribFromInterface(Session session, String hostOrderNumber) {
+        List<RiPoDistributions> poDistList = new ArrayList<>();
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" select PO_DISTRIBUTION_ID, SHIPMENT_LINE_ID, NVL(PROJECT_ID, 0), NVL(TASK_ID,0) ");
         sb.append(" from TIPQA_RECEIVER_DIST_V ");
         sb.append(" where HOST_ORDER_NUMBER = :hostOrderNumber ");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("hostOrderNumber", hostOrderNumber);
-        Object[] results = (Object[]) query.uniqueResult();
-
-        if(results != null) {
+        List<Object[]> queryResult = query.list();
+        for(Object[] result : queryResult) {
+            RiPoDistributions riPoDistrib = new RiPoDistributions();
             riPoDistrib.setHostOrderNumber(hostOrderNumber);
-            Number poDistributionId = ((Number)results[0]);
+            Number poDistributionId = ((Number)result[0]);
             riPoDistrib.setPoDistributionId(poDistributionId != null ? poDistributionId.longValue() :0L);
-            Number shipmenntId = ((Number)results[1]);
-            Number projectID = ((Number)results[2]);
+            Number shipmenntId = ((Number)result[1]);
+            Number projectID = ((Number)result[2]);
             riPoDistrib.setProjectId(projectID != null ? projectID.longValue() :0L);
-            Number taskID = ((Number)results[3]);
+            Number taskID = ((Number)result[3]);
             riPoDistrib.setTaskId(taskID != null ? taskID.longValue() :0L);
+            poDistList.add(riPoDistrib);
         }
-        return riPoDistrib;
+        return poDistList;
     }
 }
