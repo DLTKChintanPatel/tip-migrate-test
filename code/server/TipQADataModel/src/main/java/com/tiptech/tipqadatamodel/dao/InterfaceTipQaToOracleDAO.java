@@ -3745,10 +3745,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         sql.append(" WHERE TRANSACTION_ID = :TRANSID ");
         SQLQuery query = session.createSQLQuery(sql.toString());
 
+        Object parentTransactionResult;
+
         while (findNextParent) {
             query.setParameter("TRANSID", hostOrderNumber);
 
-            Object parentTransactionResult = query.uniqueResult();
+            parentTransactionResult = query.uniqueResult();
             if (parentTransactionResult != null) {
                 parentTransactionID = parentTransactionResult.toString();
                 if ("-1".equals(parentTransactionID)) {

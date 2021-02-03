@@ -170,15 +170,7 @@ import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
-import com.tiptech.tipqadatamodel.util.AgentLog;
-import com.tiptech.tipqadatamodel.util.AgentUtil;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.ErrorHandler;
-import com.tiptech.tipqadatamodel.util.Pair;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.*;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -6155,8 +6147,10 @@ public class InterfaceToTipQaDataService {
     private void processTransactionTypeCorrect(AgentInfoDTO agentInfo, StgReceiver stgReceiver, String businessUnit,
                                                long logId, List<AgentLogDTO> logs) throws Exception {
 
+        SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+        Session sessionOra = sessionFactoryORA.openSession();
         Session session = sessionFactory.openSession();
-        String hostOrderNumber = interfaceTipQaToOracleDAO.getOriginalHostOrderNumber(session, stgReceiver.getHostOrderNumber());
+        String hostOrderNumber = interfaceTipQaToOracleDAO.getOriginalHostOrderNumber(sessionOra, stgReceiver.getHostOrderNumber());
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select SR.*, RI.RI_RECORD_PK, RI.HOST_ORGANIZATION, RI.INSP_STATUS, RI.R_STATUS as RI_R_STATUS, ");
         sql.append("RI.LOT_QTY as RI_LOT_QTY from SR_RECEIVER SR, RI_RECORD RI ");
@@ -6353,9 +6347,11 @@ public class InterfaceToTipQaDataService {
     private void processTransactionTypeReturnToReceiving(StgReceiver stgReceiver, AgentInfoDTO agentInfo,
                                                          long logId, List<AgentLogDTO> logs) throws Exception {
 
+        SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+        Session sessionOra = sessionFactoryORA.openSession();
         Session session = sessionFactory.openSession();
 
-        String hostOrderNumber = interfaceTipQaToOracleDAO.getOriginalHostOrderNumber(session, stgReceiver.getHostOrderNumber());
+        String hostOrderNumber = interfaceTipQaToOracleDAO.getOriginalHostOrderNumber(sessionOra, stgReceiver.getHostOrderNumber());
 
         //get the receiver number and host order number from SR_RECEIVER
         StringBuilder sql = new StringBuilder(1024);
@@ -6391,7 +6387,7 @@ public class InterfaceToTipQaDataService {
         receiverDistSql.append("select PO_DISTRIBUTION_ID, SHIPMENT_LINE_ID ");
         receiverDistSql.append("from TIPQA_RECEIVER_DIST_V ");
         receiverDistSql.append("where HOST_ORDER_NUMBER = :hostOrderNumber ");
-        NativeQuery receiverDistQuery = session.createNativeQuery(receiverDistSql.toString());
+        NativeQuery receiverDistQuery = sessionOra.createNativeQuery(receiverDistSql.toString());
         receiverDistQuery.setParameter("hostOrderNumber", stgReceiver.getHostOrderNumber());
 
         List<Object[]> receiverDistRecords = receiverDistQuery.list();
@@ -6406,7 +6402,7 @@ public class InterfaceToTipQaDataService {
             lotQtySql.append("and SHIPMENT_LINE_ID = :shipmentLineId ");
             lotQtySql.append("and DESTINATION_TYPE_CODE = :destinationTypeCode ");
             lotQtySql.append(" and TRANSACTION_TYPE = :transactionType ");
-            NativeQuery lotQtyQuery = session.createNativeQuery(lotQtySql.toString());
+            NativeQuery lotQtyQuery = sessionOra.createNativeQuery(lotQtySql.toString());
             lotQtyQuery.setParameter("poDistributionId", receiverDistRecord[0]);
             lotQtyQuery.setParameter("transactionId", stgReceiver.getHostOrderNumber());
             lotQtyQuery.setParameter("shipmentLineId", receiverDistRecord[1]);
