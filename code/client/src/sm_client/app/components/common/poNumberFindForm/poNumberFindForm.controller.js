@@ -1,4 +1,4 @@
-// LINT_TAG CF03FBF5871E28D6B480EFFD4C60B190268718D64A8EC4C44632C40E6F29A27E
+// LINT_TAG 9535253EA669F9EE7B28A6ED1A11E9DA65CEB918B7201405DC1BC0CC1DD582BE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -229,7 +229,8 @@ export function openPoNumberFindForm ( pageScope, multi ) {
             modalScope.findForm.supplier = parentScope.userData.restrictSupplier;
         }
     }
-    modalScope.setGridMulti(multi);
+    // no set grid multi in this controller
+    //modalScope.setGridMulti(multi);
 }
 
 export default PoNumberFindFormController;
