@@ -2022,11 +2022,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 dfltSubInvAcceptLoc = (String) locationControlRecord[1];
             } else if(locationControlCode > 1) {
                 if (locationControlRecord[10] != null) {
-                    dfltSubInvAcceptLoc = (String) locationControlRecord[3];
-                    locatorId = locationControlRecord[2] == null ? null : ((BigDecimal) locationControlRecord[2]).longValue();
-                } else {
                     dfltSubInvAcceptLoc = (String) locationControlRecord[10];
                     locatorId = locationControlRecord[9] == null ? null : ((BigDecimal) locationControlRecord[9]).longValue();
+                } else {
+                    dfltSubInvAcceptLoc = (String) locationControlRecord[3];
+                    locatorId = locationControlRecord[2] == null ? null : ((BigDecimal) locationControlRecord[2]).longValue();
                 }
                 if(locatorId == null || locatorId == 0) {
                     String logTrace = "LocatorId ID is Null or 0";
