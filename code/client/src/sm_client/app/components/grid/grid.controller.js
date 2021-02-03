@@ -44,18 +44,20 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded, pivotGridCon
 }
 
 export function updatePivotGridConfig ( listGridData, pivotGridContainer, pageScope, globalConfigList, pivotGridContainerGeneric, columns ) {
-    pivotGridConfig = new PivotGridController().getPivotGridDefaultConfig(pivotGridContainer, pageScope, globalConfigList, pivotGridContainerGeneric);
-    var pivotGridDataSource = new DevExpress.data.PivotGridDataSource({
-        "store":  listGridData,
-        "fields": columns
-    });
-    pivotGridConfig.gridConfig.dataSource = pivotGridDataSource;
-    pivotGridConfig.fieldChooserOptions.dataSource = pivotGridDataSource;
-    var fieldchooser = $("#pivotgridfieldchoosercontainer").dxPivotGridFieldChooser("instance");
-    if (fieldchooser) {
-        fieldchooser.option("dataSource", pivotGridDataSource);
+    if (listGridData && pivotGridContainer && pageScope && globalConfigList && pivotGridContainerGeneric ) {
+        pivotGridConfig = new PivotGridController().getPivotGridDefaultConfig(pivotGridContainer, pageScope, globalConfigList, pivotGridContainerGeneric);
+        var pivotGridDataSource = new DevExpress.data.PivotGridDataSource({
+            "store":  listGridData,
+            "fields": columns
+        });
+        pivotGridConfig.gridConfig.dataSource = pivotGridDataSource;
+        pivotGridConfig.fieldChooserOptions.dataSource = pivotGridDataSource;
+        var fieldchooser = $("#pivotgridfieldchoosercontainer").dxPivotGridFieldChooser("instance");
+        if (fieldchooser) {
+            fieldchooser.option("dataSource", pivotGridDataSource);
+        }
+        return pivotGridConfig;
     }
-    return pivotGridConfig;
 }
 
 export function getQueryConfig ( thisGrid, pageScope, lang ) {
