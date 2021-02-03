@@ -1,4 +1,4 @@
-// LINT_TAG E856080B9833E0D8239C2FFD62F7DBC03C9DC8ED5250F4476406757B88DED0FF
+// LINT_TAG 42C00C3090E2DF180373CD8E2F99649EF0828A3DBBFD18D3654E6932D7861A23
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -458,15 +458,22 @@ class CaClosureController extends CorrectiveActionController {
 
     drilldownRevisedBy () {
         this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
         }, 0);
     }
 
     drilldownTeamRecognizedBy () {
         this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].RECOGNITION_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
+    }
+
+    drilldownEffectVerifiedBy () {
+        this.findFormLoaded.infoDrillDown = true;
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.caRecord.effectVerifiedBy, this.vari[0].EFFECTIVENESS_VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
         }, 0);
     }
 
@@ -614,6 +621,7 @@ class CaClosureController extends CorrectiveActionController {
                         this.domain.setIsCaCreating( false );
                         this.domain.setIsCaUpdating( false );
                         this.caRecord = this.caData.caResults = angular.copy( data.caRecord );
+                        this.formatDatesUX(this.caRecord);
                         this.domain.setCaRecord( this.caRecord );
                         if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                             this.unlockCa(this.domain.getCaRecord().casn);

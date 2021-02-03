@@ -29,7 +29,7 @@
                 <input type="text" maxlength="10" class="form-control uppercase"
                     ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" 
                     ng-model="vm.domain.currentSelectedRecord.skillLevel" 
-                    ng-change="vm.dataChanged()" 
+                    ng-blur="vm.getSkillLevelDesc(); vm.dataChanged()" 
                     capitalize="true"
                  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:2')">
                 <span ng-click="!vm.domain.isScreenReadOnly &&  vm.domain.currentSelectedRecord.rstatus == 'A' && vm.openSkillLevelFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
@@ -42,7 +42,6 @@
                 <input type="text" maxlength="60" class="form-control"
                     ng-disabled="true"
                     ng-model="vm.domain.currentSelectedRecord.skillLevelDesc"
-                    ng-change="vm.dataChanged()"
                  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:3')">
             </div>
         </div>
