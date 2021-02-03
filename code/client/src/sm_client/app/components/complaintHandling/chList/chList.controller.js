@@ -403,19 +403,19 @@ class ChListController extends ComplaintHandlingController {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
-                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                    clearTimeout(this.clickTimer);
-                    this.clickTimer = null;
-                    this.lastRowCLickedId = e.rowIndex;
-                    // console.log('double');
-                    self.listGridSelect(e.data, true);
-                } else {
-                    this.clickTimer = setTimeout(function () {
-                    // console.log('single');
-                        self.listGridSelect(e.data, false);
-                    }, 350);
-                }
+            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                clearTimeout(this.clickTimer);
+                this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
+                // console.log('double');
+                self.listGridSelect(e.data, true);
+            } else {
+                this.clickTimer = setTimeout(function () {
+                    // console.log('single');
+                    self.listGridSelect(e.data, false);
+                }, 350);
+            }
+            this.lastRowCLickedId = e.rowIndex;
             }
         };
         gridConfig.onRowRemoving = (e) => {
