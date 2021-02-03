@@ -10135,4 +10135,7 @@ PO_LINE_STATUS=PO Line Status
 
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 PIVOT_GRID = Pivot Grid
-
+WARN_RISK_ASSESSMENT_COMPLETE_LETTER=The 'Risk Assessment Completed' checkbox must be checked before processing this Corrective Action for letter
+WARN_CONTAINMENT_IMPLEMENTED_LETTER=The 'Containment Implemented' checkbox must be checked before processing this Corrective Action for letter
+WARN_ERA_IMPLEMENTED_LETTER=The 'ERA Implemented' checkbox must be checked before processing this Corrective Action for letter
+WARN_D2_PROBLEM_DEFINED_LETTER=The 'D2 Discrepancy Defined' checkbox must be checked before processing this Corrective Action for letter
