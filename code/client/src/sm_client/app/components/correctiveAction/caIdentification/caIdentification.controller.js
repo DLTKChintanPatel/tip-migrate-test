@@ -1,4 +1,4 @@
-// LINT_TAG CCD43A988ADCB9B9CDAA80BEDD5B1201A7C748C43BA2C41E6B82DB63C62F06A7
+// LINT_TAG EA8B3D2709A770F662FC2C232FD0742D7C7DF4DBC2746EEB22C03C90A4E50279
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2740,7 +2740,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.findFormLoaded.poNumber = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#poNumberQuery').modal('show');
-            openPoNumberFindForm(this, true);
+            openPoNumberFindForm(this, false);
         }, 0);
     }
 
