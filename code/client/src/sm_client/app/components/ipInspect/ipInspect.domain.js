@@ -23,7 +23,7 @@ class IpInspectDomain {
         this.clearQueryCheckBoxData();
         this.allSelectedListRows = [];
         this.ncHoldStatusWorkflow = false;
-        // this.validationMap = new Map();
+        this.validationMap = new Map();
 
         this.displayLabelID = {
             "workOrder":         'WORK_ORDER',
