@@ -1,4 +1,4 @@
-// LINT_TAG 2FF779FD472966FEB45D35BFC90007682EEE7A067F0E1DE93EB941AE83A9CBEC
+// LINT_TAG 92A5DA1877630AC256320C08E15C1E17C5C1B32A6836789DDEF1D8226FDED23A
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -476,7 +476,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "LETTER"
+                "helpdoc_key":             "LETTER"
             },
             {
                 "id":                      "letterHighest",
@@ -492,7 +492,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "HIGHEST_LETTER"
+                "helpdoc_key":             "HIGHEST_LETTER"
             },
             {
                 "id":                      "revisedBy",
@@ -509,7 +509,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "revisedDate",
@@ -524,7 +524,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "actionDueDate",
@@ -540,7 +540,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ACTION_DUE"
+                "helpdoc_key":             "ACTION_DUE"
             },
             {
                 "id":                      "causeCode",
@@ -563,7 +563,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "drawRedBorder":           false,
-                "helpdoc_key": "CAUSE_CODE"
+                "helpdoc_key":             "CAUSE_CODE"
             },
             {
                 "id":                      "correctCode",
@@ -586,7 +586,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "drawRedBorder":           false,
-                "helpdoc_key": "CORRECTIVE_ACTION_CODE"
+                "helpdoc_key":             "CORRECTIVE_ACTION_CODE"
             },
             {
                 "id":                      "costOfQuality",
@@ -602,14 +602,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COST_OF_QUALITY"
+                "helpdoc_key":             "COST_OF_QUALITY"
             },
             {
                 "id":                      "preventiveAction",
                 "elementType":             "checkbox",
                 "displayLabelID":          "PREVENTIVE_ACTION",
                 "isVisible":               true,
-                "isReadOnly":              this.isViewOnlyUIConfig(),
+                "isReadOnly":              false,
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "preventiveAction",
                 "ngChangeEventName":       "dataModified",
@@ -618,14 +618,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PREVENTATIVE_ACTION"
+                "helpdoc_key":             "PREVENTATIVE_ACTION"
             },
             {
                 "id":                      "correctiveAction",
                 "elementType":             "checkbox",
                 "displayLabelID":          "CORRECTIVE_ACTION",
                 "isVisible":               true,
-                "isReadOnly":              this.isViewOnlyUIConfig(),
+                "isReadOnly":              false,
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "correctiveAction",
                 "ngChangeEventName":       "dataModified",
@@ -634,7 +634,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CORRECTIVE_ACTION"
+                "helpdoc_key":             "CORRECTIVE_ACTION"
             },
             {
                 "id":                      "detailTaskPlanReq",
@@ -650,7 +650,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DETAIL_TASK_PLANNING_REQUIRED_FOR_THIS_LINE_ITEM"
+                "helpdoc_key":             "DETAIL_TASK_PLANNING_REQUIRED_FOR_THIS_LINE_ITEM"
             },
 
         ];
@@ -670,7 +670,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SUB_TIER_SUPPLIER"
+                "helpdoc_key":             "SUB_TIER_SUPPLIER"
             }
 
         ];
@@ -732,7 +732,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ROOT_CAUSE_TEXT_BUTTON"
+                "helpdoc_key":             "ROOT_CAUSE_TEXT_BUTTON"
             },
 
         ];
@@ -757,7 +757,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CORRECTIVE_ACTION_DESCRIPTION"
+                "helpdoc_key":             "CORRECTIVE_ACTION_DESCRIPTION"
             },
 
         ];
@@ -782,7 +782,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PREVENTATIVE_ACTION_DESCRIPTION"
+                "helpdoc_key":             "PREVENTATIVE_ACTION_DESCRIPTION"
             },
 
         ];
@@ -1068,6 +1068,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.setElementState( "firstPassApprovalDate", this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", this.caType.activateFirstPass == "F" ? "D" : "O", "F");
         }
         this.setElementState( "actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", "F" );
+        if (this.isFromCaUIConfig) {
+            this.lookUpUIElementById["rcaDefined"].isReadOnly = true;
+            this.lookUpUIElementById["humanFactorContribution"].isReadOnly = true;
+            this.lookUpUIElementById["pcaDefined"].isReadOnly = true;
+            this.lookUpUIElementById["correctiveAction"].isReadOnly = true;
+            this.lookUpUIElementById["preventiveAction"].isReadOnly = true;
+        }
         setTimeout(() =>{
             $('#causeDescription').attr('contenteditable', !this.lookUpUIElementById["causeDescription"].isReadOnly);
             $('#correctiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["correctiveActionDescription"].isReadOnly);
