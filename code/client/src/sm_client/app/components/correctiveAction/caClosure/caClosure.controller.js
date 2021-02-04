@@ -1,4 +1,4 @@
-// LINT_TAG CCA56D10A858CD7208E0D9086A91BD0227AF8EA7E510B61CEFAB93D106F4DBEA
+// LINT_TAG 1C3A43767DF272C5FA240907038F378DA815C7472A8FE031BF863F678A575B8F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -306,7 +306,7 @@ class CaClosureController extends CorrectiveActionController {
                 "ngChangeEventName":       "updateEffectivenessText",
                 "bindValue":               "effectivenessText",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -398,7 +398,7 @@ class CaClosureController extends CorrectiveActionController {
                 "width":                   "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
                 "ngChangeEventName":       "updateClosureComment",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -457,28 +457,34 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     drilldownRevisedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord && this.caLineItem) {
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     drilldownTeamRecognizedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].RECOGNITION_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord && this.caLineItem) {
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].RECOGNITION_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     drilldownEffectVerifiedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caRecord.effectVerifiedBy, this.vari[0].EFFECTIVENESS_VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord) {
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caRecord.effectVerifiedBy, this.vari[0].EFFECTIVENESS_VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     initAttachmentBars () {
-        let isViewOnly = this.isViewOnlyUIConfig();
+        let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig();
         this.closureAttachSettings = {
             "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
@@ -702,11 +708,15 @@ class CaClosureController extends CorrectiveActionController {
     updateViews () {
         $log.info( 'updateViews' );
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
-        this.effectivenessAttachSettings.attachmentGrp = this.caRecord.effectAttachmentGrp;
-        this.loadCustomElementsData(this.caLineItem.caLetter);
-        this.closureAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
-        this.resetMemoTextFlags();
-        this.loadMemoTextForLetter();
+        this.effectivenessAttachSettings.attachmentGrp = this.caRecord ? this.caRecord.effectAttachmentGrp : 0;
+        if (this.caRecord && this.caLineItem) {
+            this.loadCustomElementsData(this.caLineItem.caLetter);
+        }
+        this.closureAttachSettings.attachmentGrp = this.caRecord ? this.caLineItem.attachmentGrp : 0;
+        if (this.caRecord && this.caLineItem) {
+            this.resetMemoTextFlags();
+            this.loadMemoTextForLetter();
+        }
         this.assingViewDataSources( this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView);
     }
 
@@ -1388,9 +1398,11 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     openZoomMemoForm ( element ) {
-        this.zoomElement = element;
-        angular.element( "#zoomMemo" ).modal( "show" );
-        openZoomMemoForm( this );
+        if (this.caRecord) {
+            this.zoomElement = element;
+            angular.element( "#zoomMemo" ).modal( "show" );
+            openZoomMemoForm( this );
+        }
     }
 
     displayErrorMessage ( message ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 92A5DA1877630AC256320C08E15C1E17C5C1B32A6836789DDEF1D8226FDED23A
+// LINT_TAG 7E87AAF2BD34F34CDAF599F7E220ECBA760EFB46B2DB797272D2A2490B6635C8
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -341,7 +341,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     initAttachmentBars () {
-        let isViewOnly = this.isViewOnlyUIConfig();
+        let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig();
         this.causeAttachSettings = {
             "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
@@ -726,7 +726,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "attachmentSaveEventName": "saveCauseAttachments",
                 "ngChangeEventName":       "updateCauseDescription",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -751,7 +751,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "attachmentSaveEventName": "saveCorrectiveActionAttachments",
                 "ngChangeEventName":       "updateCorrectiveActionDescription",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -776,7 +776,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "attachmentSaveEventName": "savePreventiveActionAttachments",
                 "ngChangeEventName":       "updatePreventiveActionDescription",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -813,7 +813,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "rcaPerformedBy",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownRCAPerformedBy",
+                "drilldownClickEventName": "drilldownRcaPerformedBy",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -930,24 +930,30 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     drilldownRevisedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord && this.caLineItem) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     drilldownRcaPerformedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].RCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord && this.caLineItem) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].RCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     drilldownPcaPerformedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].PCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord && this.caLineItem) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].PCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     loadCaData () {
@@ -2223,10 +2229,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     openZoomMemoForm ( element ) {
-        $log.info( 'this.openZoomMemoForm' );
-        this.zoomElement = element;
-        angular.element( "#zoomMemo" ).modal( "show" );
-        openZoomMemoForm( this );
+        if (this.caRecord) {
+            $log.info( 'this.openZoomMemoForm' );
+            this.zoomElement = element;
+            angular.element( "#zoomMemo" ).modal( "show" );
+            openZoomMemoForm( this );
+        }
     }
 
     displayErrorMessage ( message ) {
@@ -2267,7 +2275,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     shouldDisableRootCauseTextButton() {
         //root cause text button should not be editable when caStatus is passed WCA state
-        return !(this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'WCA');
+        return !this.caRecord || !(this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'WCA');
     }
 
     getEditorConfigContent() {
