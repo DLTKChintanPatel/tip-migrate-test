@@ -1,4 +1,4 @@
-// LINT_TAG AABDF93BF006ABA7A1FDDEAB8CD9F82CA21506DAAA716CE19AF1B3C2DDC19C37
+// LINT_TAG E19F39C356CAB884CDCE7D9EF2E9B8747AB8B6B13228163FA17F9052717C207D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7828,7 +7828,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -8194,6 +8194,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     actuallyUpdateRows(upperLevels) {
         if (upperLevels.length > 0) {
+            this.serializeDateBeforeUpdatingLowerLevel(upperLevels[0].lowerConfigurationList);
             this.tcDetailService.updateTcLowerLevel(upperLevels[0]).then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -11037,7 +11038,9 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
         this.updateTotalIssuedQuantities();
-        this.savedInventoryItemData = null;
+        if (applyRowChanges) {
+            this.savedInventoryItemData = null;
+        }
     }
 
     updateLowerRecordTransactionRelatedField(lowerRecord, addCurrentTransaction) {
@@ -16176,6 +16179,15 @@ class ShopFloorExecutionController extends ComponentController {
         savedDataObject[timeLapseDataSavedValue.elementId] = endDate;
         if (timeLapseElement.dateTimeRow && timeLapseElement.dateTimeRow.completionDate) {
             this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[timeLapseDataSavedValue.elementId], endDate, timeLapseElement.dateTimeRow.completionDate);
+        }
+    }
+
+    serializeDateBeforeUpdatingLowerLevel(lowerLevels) {
+        if (lowerLevels && lowerLevels.length > 0) {
+            lowerLevels.forEach(lower => {
+                lower.shelfLifeExpiration = this.dateToFrmtDateDetailedWithoutAmPm(lower.shelfLifeExpiration);
+                lower.shelfLifeWipExpiration = this.dateToFrmtDateDetailedWithoutAmPm(lower.shelfLifeWipExpiration);
+            });
         }
     }
 }
