@@ -1952,7 +1952,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         String subInventory = null;
         String locator = null;
         String subInvLoc = null;
-        Object [] locationControlRecord = null;
+
         Object[] baseSubInv = null;
         Boolean restrictedSubInventoryExists = false;
 
@@ -1987,9 +1987,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         if("ACCEPT".equalsIgnoreCase(acceptRejectType)) {
             restrictedSubInventoryExists = checkForRestrictedSubInventory(session, orgId, gHostTrans.getPartNumber(), now);
         }
+        List<Object[]> locationControlList = getLocationControlCode(session, gHostTrans, now, orgId);
+        Object [] locationControlRecord = locationControlList.get(0);
+        Long locationControlCode = ((BigDecimal) locationControlRecord[0]).longValue();
+
 
         if(("ACCEPT".equalsIgnoreCase(acceptRejectType) && !locationEnteredInWarehouse) || restrictedSubInventoryExists) {
-            List<Object[]> locationControlList = getLocationControlCode(session, gHostTrans, now, orgId);
+            //List<Object[]> locationControlList = getLocationControlCode(session, gHostTrans, now, orgId);
             if(locationControlList.isEmpty()) {
                 String logTrace = "The Subinventory and/or Locator could not be found in Oracle ERP for Part Number "+ gHostTrans.getPartNumber() +
                         " and Organization ID "+ orgId +".";
@@ -1997,8 +2001,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         logTrace , logs);
                 throw new Exception(logTrace);
             }
-            locationControlRecord = locationControlList.get(0);
-            Long locationControlCode = ((BigDecimal) locationControlRecord[0]).longValue();
+
             locator = "";
             StringBuilder locatorBuilder = new StringBuilder(1024);
             if (locationControlRecord[10] == null) {
@@ -2124,7 +2127,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
         Object[]  responseObject = new Object[3];
         responseObject[0] = locatorId;
-        responseObject[1] = locator;
+        responseObject[1] = (locationControlCode == 1) ? null : locator;
         responseObject[2] = subInventory;
         return responseObject;
     }
