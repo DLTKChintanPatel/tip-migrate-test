@@ -1964,7 +1964,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         String wareHouseInvField = getSubInventory(warehouse, iteratorNo);
         for(Object[] subInventoryQueryResult : subInventoryList) {
             if(subInventoryQueryResult[0] != null && subInventoryQueryResult[0].toString().equalsIgnoreCase(wareHouseInvField)) {
-                subInvLoc = subInventoryQueryResult[0].toString().toUpperCase();
+                subInvLoc = subInventoryQueryResult[0].toString();
                 break;
             }
         }
