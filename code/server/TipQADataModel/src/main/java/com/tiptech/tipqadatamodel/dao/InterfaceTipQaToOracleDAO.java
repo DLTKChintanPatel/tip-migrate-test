@@ -2126,7 +2126,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             subInventory = subInvLoc;
         }
         Object[]  responseObject = new Object[3];
-        responseObject[0] = locatorId;
+        responseObject[0] = (locationControlCode == 1) ? null : locatorId;
         responseObject[1] = (locationControlCode == 1) ? null : locator;
         responseObject[2] = subInventory;
         return responseObject;
