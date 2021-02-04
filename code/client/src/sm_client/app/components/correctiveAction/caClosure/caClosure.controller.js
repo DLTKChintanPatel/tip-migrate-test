@@ -1,4 +1,4 @@
-// LINT_TAG 42C00C3090E2DF180373CD8E2F99649EF0828A3DBBFD18D3654E6932D7861A23
+// LINT_TAG CCA56D10A858CD7208E0D9086A91BD0227AF8EA7E510B61CEFAB93D106F4DBEA
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -390,7 +390,7 @@ class CaClosureController extends CorrectiveActionController {
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "CLOSURE_COMMENTS",
                 "isVisible":               true,
-                "isReadOnly":              this.isViewOnlyUIConfig(),
+                "isReadOnly":              false,
                 "attachmentSettingsName":  "closureAttachSettings",
                 "attachmentSaveEventName": "saveClosureAttachments",
                 "dataSourceName":          "caLineItem",
@@ -1086,7 +1086,7 @@ class CaClosureController extends CorrectiveActionController {
                     });
                 }
                 let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
-                let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
+                let canEditWithoutReverse = this.caRecord && this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
                 this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCL" || canEditWithoutReverse);
 
@@ -1155,10 +1155,21 @@ class CaClosureController extends CorrectiveActionController {
         if (this.caType) {
             this.caType.typeStyle === 'T' ? this.lookUpUIElementById.effectivenessText.displayLabelID = "D7_EFFECTIVENESS_COMMENTS" : this.lookUpUIElementById.effectivenessText.displayLabelID = "EFFECTIVENESS_COMMENTS";
             this.setElementState( "effectivenessText", "F", "O", this.caType.mustEnterEffectivenessText, "F");
-            setTimeout(() =>{
-                $('#effectivenessText').attr('contenteditable', !this.lookUpUIElementById["effectivenessText"].isReadOnly);
-            });
+        } else {
+            this.lookUpUIElementById["effectivenessText"].isReadOnly = true;
+            this.lookUpUIElementById["closureComment"].isReadOnly = true;
         }
+        if (this.isFromCaUIConfig) {
+            this.lookUpUIElementById["effectVerified"].isReadOnly = true;
+            this.lookUpUIElementById["teamRecognized"].isReadOnly = true;
+            this.lookUpUIElementById["dateEffectivenessDue"].isReadOnly = true;
+            this.lookUpUIElementById["effectivenessText"].isReadOnly = true;
+            this.lookUpUIElementById["closureComment"].isReadOnly = true;
+        }
+        setTimeout(() =>{
+            $('#effectivenessText').attr('contenteditable', !this.lookUpUIElementById["effectivenessText"].isReadOnly);
+            $('#closureComment').attr('contenteditable', !this.lookUpUIElementById["closureComment"].isReadOnly);
+        });
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */

@@ -1,4 +1,4 @@
-// LINT_TAG 829895872770F43534B14F3BD521B4F96193AC26FA9AE6957376A5E627614FFC
+// LINT_TAG E875B6B738B8E43B220F0C0D950B7BF3B7B55E998D65AE07DBDF61B2ADD28AAB
 
 'use strict';
 import $log from 'hlog';
@@ -851,12 +851,12 @@ class caDiscrepancyController extends CorrectiveActionController {
             });
         }
         if (this.isFromCaUIConfig) {
-            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaType416)) {
-                if (!super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAfrmCaType416)) {
-                    this.lookUpUIElementById["eraImplemented"].isReadOnly = true;
-                    this.lookUpUIElementById["containImplemented"].isReadOnly = true;
-                }
-            }
+            // if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaType416)) {
+            //     if (!super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAfrmCaType416)) {
+            this.lookUpUIElementById["eraImplemented"].isReadOnly = true;
+            this.lookUpUIElementById["containImplemented"].isReadOnly = true;
+            //     }
+            // }
         }
         this.setElementState( "eraText", "F", "O", "F" );
         this.setElementState( "riskAssessmentText", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F" );
