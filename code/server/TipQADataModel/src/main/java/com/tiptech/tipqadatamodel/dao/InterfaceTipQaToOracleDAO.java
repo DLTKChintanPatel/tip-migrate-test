@@ -1669,8 +1669,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     addSqlValue(sql, locatorFields[0], true);
                     addSqlValue(sql, locatorFields[1], true);
                     addSqlValue(sql, locatorFields[2], true);
-                    addSqlValue(sql, riPoDistribFromEBS.get(i).getProjectId() != null ? riPoDistribFromEBS.get(i).getProjectId() : 0, true);
-                    addSqlValue(sql, riPoDistribFromEBS.get(i).getTaskId() != null ? riPoDistribFromEBS.get(i).getTaskId() : 0, true);
+                    addSqlValue(sql, riPoDistribFromEBS.get(i).getProjectId() != null && riPoDistribFromEBS.get(i).getProjectId() != 0 ? riPoDistribFromEBS.get(i).getProjectId() : null, true);
+                    addSqlValue(sql, riPoDistribFromEBS.get(i).getTaskId() != null && riPoDistribFromEBS.get(i).getTaskId() != 0 ? riPoDistribFromEBS.get(i).getTaskId() : null, true);
                     addSqlValue(sql, riPoDistribFromEBS.get(i).getPoDistributionId() == 0 ? null : riPoDistribFromEBS.get(i).getPoDistributionId(), true);
                     addSqlValue(sql, receiverData == null ? null : (inspectOrigin ? receiverData[2] : receiverData[3]), false);
                     sql.append(" )");
@@ -2115,6 +2115,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
             locator = "";
             subInventory = dfltSubInvAcceptLoc;
+        }
+        if (restrictedSubInventoryExists) {
+            locator = null;
         }
         Object[]  responseObject = new Object[3];
         responseObject[0] = locatorId;
