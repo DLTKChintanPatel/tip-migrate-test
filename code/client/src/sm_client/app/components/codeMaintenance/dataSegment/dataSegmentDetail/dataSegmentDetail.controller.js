@@ -1,4 +1,4 @@
-// LINT_TAG 1BDEEC2C1F2A59C832512EDFB9A04EDAF9D0A5F2C3F3F36644B7EB837DC9E674
+// LINT_TAG 4F6673ABFF665A5DF29B3097C479770F17FDC3F70117FF86454EE18C7CFEB27
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -320,7 +320,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     });
                     for (let i = 0; i < groupsToShow.length; i++) {
                         let elem = angular.copy(this.previewElement);
-                        elem.required = groupsToShow[i].isRequired == 'T' || this.segmentRecord.required == 'T';
+                        elem.required = groupsToShow[i].isRequired == 'T';
                         elem.drawRedBorder = elem.required;
                         let label;
                         if (this.segmentRecord.assetInputType == 'assetNumber') {
@@ -334,7 +334,6 @@ class DataSegmentDetailController extends DataSegmentController {
                     }
                 } else if (this.segmentRecord.assetInputType == "undefined") {
                     let elem = angular.copy(this.previewElement);
-                    elem.required = this.segmentRecord.required == 'T';
                     elem.label = '""';
                     subElements.push(this.previewElement);
                 }
@@ -845,7 +844,6 @@ class DataSegmentDetailController extends DataSegmentController {
                 return;
             }
             customAttributes.assetInputType = this.segmentRecord.assetInputType;
-            customAttributes.required = this.segmentRecord.required;
             customAttributes.recordAssetGroupsGrid = this.domain.recordAssetGroupsGridData;
         }
 
