@@ -39,6 +39,7 @@ class IpInspectInspectController extends IpInspectController {
         this.zoom = 1;
         this.showInspectionText = true;
         this.validationData = null;
+        this.validationMap = new Map();
         this.validatingSkillLevel = false;
         this.validatingSkillLevelValue = null;
         this.validatingSkillLevelValueSn = null;
@@ -825,7 +826,7 @@ class IpInspectInspectController extends IpInspectController {
             "pk":        this.validationData.pk,
             "validated": this.validatedCriteria
         };
-        this.domain.validationMap.set(key, mapEntry);
+        this.validationMap.set(key, mapEntry);
         if (validation) {
             getGridInstance(this.ipInspectInspectionGridContainer).selectRows([ this.validationData ], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
@@ -857,11 +858,11 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     hasTriedValidation (critCode, pk) {
-        return this.domain.validationMap.has(`${critCode}:${pk}`);
+        return this.validationMap.has(`${critCode}:${pk}`);
     }
 
     hasValidationPassed (critCode, pk) {
-        let entry = this.domain.validationMap.get(`${critCode}:${pk}`);
+        let entry = this.validationMap.get(`${critCode}:${pk}`);
         if (entry) {
             return entry.validated;
         } else {
@@ -870,7 +871,7 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     hasValidationFailed (critCode, pk) {
-        let entry = this.domain.validationMap.get(`${critCode}:${pk}`);
+        let entry = this.validationMap.get(`${critCode}:${pk}`);
         if (entry) {
             return !entry.validated;
         } else {
