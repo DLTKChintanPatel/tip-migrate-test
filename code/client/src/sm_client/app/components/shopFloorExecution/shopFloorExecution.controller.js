@@ -1,4 +1,4 @@
-// LINT_TAG AABDF93BF006ABA7A1FDDEAB8CD9F82CA21506DAAA716CE19AF1B3C2DDC19C37
+// LINT_TAG B1021775FA366F998CCA85F5D8AA48A691D2F0902C957D68CC3134545B5064B9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11037,7 +11037,9 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
         this.updateTotalIssuedQuantities();
-        this.savedInventoryItemData = null;
+        if (applyRowChanges) {
+            this.savedInventoryItemData = null;
+        }
     }
 
     updateLowerRecordTransactionRelatedField(lowerRecord, addCurrentTransaction) {
