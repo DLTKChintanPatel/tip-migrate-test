@@ -1,4 +1,4 @@
-// LINT_TAG DA01D34577C2F7D894F90D863F49C26ECE1801F95198346EC4D42E79DB1CD1DB
+// LINT_TAG 67F2A544304B2A37B0954AFD8B31E57C1A0102AE61D99A1869FE097A5EE3F9B5
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -2545,7 +2545,7 @@ class GTMasterIdentificationController extends GTMasterController {
 
     constructDownloadForm (rows) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + '/gt/downloadTransactionOutPDF';
+        var url = this.API_BASE_URL + 'gt/downloadTransactionOutPDF';
         var form = document.createElement( "form" );
         form.target = '_blank';
         form.method = "POST";
