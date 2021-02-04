@@ -42,7 +42,7 @@ class SkillValidationController {
         this.supervisorAuthenticateSuccess = false;
         this.resultsAttachSettings.isViewOnly = true;
         this.resultsAttachSettings.attachmentGrp = 0;
-        // this.screenIsViewOnly = lookupParams.screenIsViewOnly;
+        this.screenIsViewOnly = lookupParams.screenIsViewOnly;
         this.checkSkill();
     }
 
