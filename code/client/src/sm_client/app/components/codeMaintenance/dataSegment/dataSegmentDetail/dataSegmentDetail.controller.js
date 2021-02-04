@@ -1,4 +1,4 @@
-// LINT_TAG 4F6673ABFF665A5DF29B3097C479770F17FDC3F70117FF86454EE18C7CFEB27
+// LINT_TAG 8B003C964CC4D8CAC847F827A67565301AB7FF7BA48089791A0F3A8106245B8D
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1937,8 +1937,8 @@ class DataSegmentDetailController extends DataSegmentController {
                     e.editorOptions.onValueChanged = (args) => {
                         let idx = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == e.row.data.rowId);
                         let updatedRow = this.domain.recordAssetGroupsGridData[idx];
-                        let previousRecordsOfThisGroup = this.domain.recordAssetGroupsGridData.filter(row => row.groupNo == args.value && row.groupName != updatedRow.groupName);
-                        if (previousRecordsOfThisGroup && previousRecordsOfThisGroup.length == 1 && previousRecordsOfThisGroup[0].isRequired == "T") {
+                        let previousRecordsOfThisGroup = this.domain.recordAssetGroupsGridData.filter(row => row.groupNo == args.value && row.rowId != updatedRow.rowId);
+                        if (previousRecordsOfThisGroup.length > 0 && (previousRecordsOfThisGroup[0].isRequired == "T" || updatedRow.isRequired == "T")) {
                             updatedRow.groupNo = args.previousValue;
                         } else {
                             self.domain.recordAssetGroupsGridData[idx].groupNo = args.value;
@@ -1952,7 +1952,7 @@ class DataSegmentDetailController extends DataSegmentController {
                         let updatedRow = self.domain.recordAssetGroupsGridData[idx];
                         let otherRowsWithSameGroup = self.domain.recordAssetGroupsGridData.filter(row => row.groupNo == updatedRow.groupNo);
                         if (otherRowsWithSameGroup && otherRowsWithSameGroup.length > 1 && args.value) {
-                            updatedRow.isRequired = args.previousValue ? "T" : "F";
+                            e.setValue(args.previousValue);
                         } else {
                             self.domain.recordAssetGroupsGridData[idx].isRequired = args.value ? "T" : "F";
                             self.updateCorrespondingRecordAssetGroupsGridRows("isRequired", idx);
