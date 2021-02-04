@@ -248,16 +248,11 @@
                         <label>{{vm.vari[0].UNDEFINED}}</label>
                     </div>
                 </fieldset>
+                <br>
             <!-- </div> -->
-            <div class="row">
-                <div class="col-sm-12">
-                    <input type="checkbox" ng-model="vm.segmentRecord.required" ng-disabled="vm.domain.viewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();"/>
-                    <label>{{vm.vari[0].REQUIRED}}</label>
-                </div>
-            </div>
             <div class="row" ng-hide="!vm.showRecordAssetGroupGrid">
-                <div class="col-sm-10"></div>
-                <div class="col-sm-2 pull-right">
+                <div class="col-sm-9"></div>
+                <div class="col-sm-3 pull-right">
                     <button class="btn" title="New" ng-disabled="vm.domain.viewOnly" ng-click="vm.addNewRecordAssetGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                     <button class="btn" title="Delete" ng-disabled="vm.domain.viewOnly" ng-click="vm.deleteRecordAssetGroup()"><i class="glyphicon glyphicon-minus noMargin"></i></button>    
                 </div>

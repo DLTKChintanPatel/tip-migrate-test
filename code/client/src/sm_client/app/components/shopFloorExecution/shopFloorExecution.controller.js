@@ -1,4 +1,4 @@
-// LINT_TAG 90FE40C623616AB470C6125D89CD504830119DB13E6D710673342BF32F499A9D
+// LINT_TAG AABDF93BF006ABA7A1FDDEAB8CD9F82CA21506DAAA716CE19AF1B3C2DDC19C37
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -124,7 +124,6 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.woNumber = "";
         this.orderQty = "";
-        this.domain.orderQty = "";
         this.partNumber = "";
         this.partIsOnHold = false;
         this.partHoldChecks = [ this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION, this.enums.ITEM_MASTER_HOLD.COMPLETESFEOPERATION ];
@@ -5353,10 +5352,13 @@ class ShopFloorExecutionController extends ComponentController {
                                             this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
                                         }
                                     });
+                                    //TWJ-3721: For record asset segment, only group level required checkbox will be applicable
+                                    //therefore element isRequired needs to be derived from group level checkboxes
+                                    this.customDataCaptureView[i].isRequired = false;
                                     for (let j = 0; j < groupsToShow.length; j++) {
                                         let elem = angular.copy(this.customDataCaptureView[i]);
                                         elem.required = groupsToShow[j].isRequired == 'T' ? true : false;
-                                        this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired;
+                                        this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired || elem.required;
                                         elem.drawRedBorder = elem.required;
                                         let label;
                                         if (this.customDataCaptureView[i].assetInputType == 'assetNumber') {
@@ -6003,7 +6005,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     let allSubElementsHaveVal = true;
                                     if (element.subElements && element.subElements.length > 0) {
                                         element.subElements.forEach(subElement => {
-                                            if (this.isNullOrEmpty(this.customElementData[subElement.bindValue])) {
+                                            if (this.isNullOrEmpty(this.customElementData[subElement.bindValue]) && subElement.required) {
                                                 allSubElementsHaveVal = false;
                                             }
                                         });
@@ -6057,7 +6059,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 let allSubElementsHaveVal = true;
                                 if (element.subElements && element.subElements.length > 0) {
                                     element.subElements.forEach(subElement => {
-                                        if (this.isNullOrEmpty(this.customElementData[subElement.bindValue])) {
+                                        if (this.isNullOrEmpty(this.customElementData[subElement.bindValue]) && subElement.required) {
                                             allSubElementsHaveVal = false;
                                         }
                                     });
@@ -14634,6 +14636,9 @@ class ShopFloorExecutionController extends ComponentController {
                                         this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
                                     }
                                 });
+                                //TWJ-3721: For record asset segment, only group level required checkbox will be applicable
+                                //therefore element isRequired needs to be derived from group level checkboxes
+                                element.isRequired = false;
                                 for (let j = 0; j < groupsToShow.length; j++) {
                                     let elem = angular.copy(element);
                                     elem.required = groupsToShow[j].isRequired == 'T' ? true : false;

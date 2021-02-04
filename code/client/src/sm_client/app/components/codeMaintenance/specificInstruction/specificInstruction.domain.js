@@ -1,5 +1,5 @@
 
-// LINT_TAG 2DBF3418970371E75ED811B6D51B15EE4E1085F81CAF2A505C03371992389587
+// LINT_TAG A6CA9D6C879183EA66F9C53F03D860BF801D8329AC0F601EA7B4EF20A3375779
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -31,7 +31,8 @@ class SpecificInstructionDomain {
         this.reloadOpSteps = true;
         this.goToFormViewWithSingleInst = true;
         this.activeRecords = true;
-
+        this.syncSpecificInstructionSelection = false;
+        this.syncOperationStepSelection = false;
         this.hideField = {
             "routeCode":      true,
             "routingNumber":  true,

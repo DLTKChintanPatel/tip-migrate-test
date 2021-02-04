@@ -1,4 +1,4 @@
-// LINT_TAG F6731D5E82868A701A9105CB4B42B0FDB0F2981DC6B8FB1F8D88C2A6B02C48E6
+// LINT_TAG 34FB0285C3E5454C1D83D1FF4066B8F0F0A7C35080DAA09BC45FDD9E02332595
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -738,7 +738,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     if (element.elementType == "recordAsset") {
                         elementSpecData.recordAssetGroupsGrid = element.recordAssetGroupsGrid;
                         elementSpecData.recordAssetGroupsGrid.forEach(item => {
-                            item.screenName = "shopData";
+                            item.screenName = "specificInstructions";
                             item.GUiElementsId = element.elementId;
                         });
                     }

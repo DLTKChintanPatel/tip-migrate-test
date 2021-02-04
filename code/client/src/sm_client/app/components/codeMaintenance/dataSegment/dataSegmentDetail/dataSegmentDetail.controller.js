@@ -1,4 +1,4 @@
-// LINT_TAG 1BDEEC2C1F2A59C832512EDFB9A04EDAF9D0A5F2C3F3F36644B7EB837DC9E674
+// LINT_TAG 8B003C964CC4D8CAC847F827A67565301AB7FF7BA48089791A0F3A8106245B8D
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -320,7 +320,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     });
                     for (let i = 0; i < groupsToShow.length; i++) {
                         let elem = angular.copy(this.previewElement);
-                        elem.required = groupsToShow[i].isRequired == 'T' || this.segmentRecord.required == 'T';
+                        elem.required = groupsToShow[i].isRequired == 'T';
                         elem.drawRedBorder = elem.required;
                         let label;
                         if (this.segmentRecord.assetInputType == 'assetNumber') {
@@ -334,7 +334,6 @@ class DataSegmentDetailController extends DataSegmentController {
                     }
                 } else if (this.segmentRecord.assetInputType == "undefined") {
                     let elem = angular.copy(this.previewElement);
-                    elem.required = this.segmentRecord.required == 'T';
                     elem.label = '""';
                     subElements.push(this.previewElement);
                 }
@@ -845,7 +844,6 @@ class DataSegmentDetailController extends DataSegmentController {
                 return;
             }
             customAttributes.assetInputType = this.segmentRecord.assetInputType;
-            customAttributes.required = this.segmentRecord.required;
             customAttributes.recordAssetGroupsGrid = this.domain.recordAssetGroupsGridData;
         }
 
@@ -1939,8 +1937,8 @@ class DataSegmentDetailController extends DataSegmentController {
                     e.editorOptions.onValueChanged = (args) => {
                         let idx = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == e.row.data.rowId);
                         let updatedRow = this.domain.recordAssetGroupsGridData[idx];
-                        let previousRecordsOfThisGroup = this.domain.recordAssetGroupsGridData.filter(row => row.groupNo == args.value && row.groupName != updatedRow.groupName);
-                        if (previousRecordsOfThisGroup && previousRecordsOfThisGroup.length == 1 && previousRecordsOfThisGroup[0].isRequired == "T") {
+                        let previousRecordsOfThisGroup = this.domain.recordAssetGroupsGridData.filter(row => row.groupNo == args.value && row.rowId != updatedRow.rowId);
+                        if (previousRecordsOfThisGroup.length > 0 && (previousRecordsOfThisGroup[0].isRequired == "T" || updatedRow.isRequired == "T")) {
                             updatedRow.groupNo = args.previousValue;
                         } else {
                             self.domain.recordAssetGroupsGridData[idx].groupNo = args.value;
@@ -1954,7 +1952,7 @@ class DataSegmentDetailController extends DataSegmentController {
                         let updatedRow = self.domain.recordAssetGroupsGridData[idx];
                         let otherRowsWithSameGroup = self.domain.recordAssetGroupsGridData.filter(row => row.groupNo == updatedRow.groupNo);
                         if (otherRowsWithSameGroup && otherRowsWithSameGroup.length > 1 && args.value) {
-                            updatedRow.isRequired = args.previousValue ? "T" : "F";
+                            e.setValue(args.previousValue);
                         } else {
                             self.domain.recordAssetGroupsGridData[idx].isRequired = args.value ? "T" : "F";
                             self.updateCorrespondingRecordAssetGroupsGridRows("isRequired", idx);
