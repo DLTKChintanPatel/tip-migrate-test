@@ -2016,9 +2016,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
             locator = locatorBuilder.toString();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Part Number :" + gHostTrans.getPartNumber() +"; Location Control Code"+ locationControlCode +
-                            "Sub Inventory Code Sub" + locationControlRecord[1] + "Sub Inventory Code Df" + locationControlRecord[3]  +
-                            "Locator" + locator +" OrganizationId :" + gHostTrans.getHostOrganization() + "Secondary Inventory : " + locationControlRecord[10], logs);
+                    "Part Number : " + gHostTrans.getPartNumber() +"; Location Control Code : "+ locationControlCode +
+                            "; Sub Inventory Code Sub : " + locationControlRecord[1] + "; Sub Inventory Code of : " + locationControlRecord[3]  +
+                            "; Locator : " + locator +"; Organization Id : " + gHostTrans.getHostOrganization() + "; Secondary Inventory : " + locationControlRecord[10], logs);
 
             if(locationControlCode == 1) {
                 dfltSubInvAcceptLoc = (String) locationControlRecord[1];
@@ -3716,8 +3716,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     
     private boolean checkWarehouseValidity(GWarehouse gWareHouse){
         boolean response = true;
-        response &= !isNullorEmpty(gWareHouse.getLocationAccept());
-        response &= !isNullorEmpty(gWareHouse.getLocationAcceptBin());
+//        response &= !isNullorEmpty(gWareHouse.getLocationAccept());
+//        response &= !isNullorEmpty(gWareHouse.getLocationAcceptBin());
         response &= !isNullorEmpty(gWareHouse.getLocationReject());
         response &= !isNullorEmpty(gWareHouse.getLocationRejectBin());
         response &= !isNullorEmpty(gWareHouse.getLocationMrb());
