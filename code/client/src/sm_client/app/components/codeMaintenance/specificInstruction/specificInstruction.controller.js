@@ -1,4 +1,4 @@
-// LINT_TAG 1F85179C5DF331EB22A5466983B61C4AB1D2A6EC738F62834AF3D9548F52B16B
+// LINT_TAG 5EE3170AB9D70FB05FD78E686196C5DE8EA239D9831737723505851632107E0A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -129,6 +129,9 @@ class SpecificInstructionController extends ComponentController {
                 this.specificInstructionScope.$broadcast('SPECIFIC_INSTRUCTION_RECORD_CHANGED');
             });
         }, 0);
+        if (this.domain.syncOperationStepSelection) {
+            this.selectOperationStepBasedOnSelectedInstructionRecord();
+        }
     }
 
     auditTrail() {
@@ -159,6 +162,7 @@ class SpecificInstructionController extends ComponentController {
     prevRecord() {
         if (this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
+            this.domain.syncOperationStepSelection = (this.isInMfgPlanSpecificInstruction() && !this.domain.showCurrentOperationSelected);
             this.setRecord(this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex], this.Scope);
         }
     }
@@ -166,6 +170,7 @@ class SpecificInstructionController extends ComponentController {
     nextRecord() {
         if (this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentSpecificInstructionGridResults.length - 1) {
             this.domain.currentRecordIndex++;
+            this.domain.syncOperationStepSelection = (this.isInMfgPlanSpecificInstruction() && !this.domain.showCurrentOperationSelected);
             this.setRecord(this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex], this.Scope);
         }
     }
@@ -173,6 +178,7 @@ class SpecificInstructionController extends ComponentController {
     firstRecord() {
         if (this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
+            this.domain.syncOperationStepSelection = (this.isInMfgPlanSpecificInstruction() && !this.domain.showCurrentOperationSelected);
             this.setRecord(this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex], this.Scope);
         }
     }
@@ -180,6 +186,7 @@ class SpecificInstructionController extends ComponentController {
     lastRecord() {
         if (this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.length - 1;
+            this.domain.syncOperationStepSelection = (this.isInMfgPlanSpecificInstruction() && !this.domain.showCurrentOperationSelected);
             this.setRecord(this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex], this.Scope);
         }
     }
@@ -415,7 +422,11 @@ class SpecificInstructionController extends ComponentController {
             let selectedIndex = self.domain.operationStepsGridData.indexOf(e.selectedRowsData[0]);
             self.domain.selectedStep = self.domain.operationStepsGridData[selectedIndex];
             // e.component.selectRowsByIndexes([selectedIndex]);
+            self.domain.syncSpecificInstructionSelection = (self.isInMfgPlanSpecificInstruction()
+                && !self.domain.showCurrentOperationSelected
+                && !self.domain.syncOperationStepSelection);
             self.specificInstructionScope.$broadcast('OPERATION_STEP_SELECTION_CHANGED');
+            self.domain.syncOperationStepSelection = false;
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -448,6 +459,38 @@ class SpecificInstructionController extends ComponentController {
 
     toggleHeader() {
         this.displayDetail = !this.displayDetail;
+    }
+
+    selectOperationStepBasedOnSelectedInstructionRecord() {
+        let curSpecificInst = this.domain.currentSelectedSpecificInstructionRecord;
+        let selectedRowsData = this.getMatchedOperationStepRows(curSpecificInst);
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            let selectedIndex = this.domain.operationStepsGridData.indexOf(selectedRowsData[0]);
+            this.domain.selectedStep = this.domain.operationStepsGridData[selectedIndex];
+            let dataGrid = getGridInstance(this.operationStepsGridContainer);
+            dataGrid.selectRows(this.domain.selectedStep, false);
+        } else {
+            this.domain.selectedStep = {};
+            this.deselectAllOperationStepRows();
+        }
+        this.domain.syncOperationStepSelection = false;
+    }
+
+    getMatchedOperationStepRows(curSpecificInst) {
+        let selectedRowsData = this.domain.operationStepsGridData.filter(item => item.operationCode == curSpecificInst.operationCode
+            && item.stepOrder == curSpecificInst.stepOrder
+            && item.stepOrderSub == curSpecificInst.stepOrderSub);
+
+        if (this.isNullOrEmpty(curSpecificInst.stepOrder) && this.isNullOrEmpty(curSpecificInst.stepOrderSub) && selectedRowsData.length == 0) {
+            selectedRowsData = this.domain.operationStepsGridData.filter(item => item.operationCode == curSpecificInst.operationCode);
+        }
+        return selectedRowsData;
+    }
+
+    deselectAllOperationStepRows() {
+        let dataGrid = getGridInstance(this.operationStepsGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        dataGrid.deselectRows(keys);
     }
 }
 
