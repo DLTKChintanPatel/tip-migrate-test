@@ -667,7 +667,7 @@ public class GRouteCodeDAO extends BaseDAO{
         cr.add(Restrictions.eq("routeRev", routeRev));
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         cr.add(Restrictions.eq("routeNumber", routeNumber)); 
-        if (!StringHelper.isNullorEmpty(mrpRouteRev)) {
+        if (mrpRouteRev != null) {
             cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));
         } else {
             cr.add(Restrictions.isNull("mrpRouteRev"));
