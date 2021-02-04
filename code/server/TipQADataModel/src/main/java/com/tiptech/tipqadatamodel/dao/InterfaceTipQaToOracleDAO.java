@@ -2038,9 +2038,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 }
             }
 
-            //if (isNullorEmpty(dfltSubInvAcceptLoc)) {
-            //    dfltSubInvAcceptLoc = warehouse.getLocationAccept();
-            //}
+            if (isNullorEmpty(dfltSubInvAcceptLoc)) {
+                dfltSubInvAcceptLoc = warehouse.getLocationAccept();
+            }
 
             if(isNullorEmpty(dfltSubInvAcceptLoc)) {
                 String option;
@@ -2118,6 +2118,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
         if (restrictedSubInventoryExists) {
             locator = null;
+        }
+        if (isNullorEmpty(subInventory)) {
+            subInventory = subInvLoc;
         }
         Object[]  responseObject = new Object[3];
         responseObject[0] = locatorId;
