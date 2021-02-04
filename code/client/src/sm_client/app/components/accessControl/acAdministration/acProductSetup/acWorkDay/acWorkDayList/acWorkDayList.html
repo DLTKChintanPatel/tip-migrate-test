@@ -2,9 +2,9 @@
     <div id="" class="white-bk" ng-keyup="$event.keyCode == 13 && vm.runQuery()">
         <div id="QueryParentId" class="white-bk">
             <label for="start">{{vm.vari[0].DATE_FROM}}</label>
-            <input type="date" id="start" ng-model="vm.dateStart">
+            <input type="date" id="start" max="9999-01-01" ng-model="vm.dateStart">
             <label for="end">{{vm.vari[0].DATE_TO}}</label>
-            <input type="date" id="end" ng-model="vm.dateEnd">
+            <input type="date" id="end" max="9999-01-01" ng-model="vm.dateEnd">
             <button class="btn btn-primary btn-md" type="button" name="query" ng-click="vm.runQuery()">{{vm.vari[0].QUERY}}</button>
         </div>
     </div>  

@@ -54,13 +54,13 @@
                             <label for="sdate" ng-attr-title="{{vm.vari[0].DATE_FROM}}">{{vm.vari[0].DATE_FROM}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="date" id="sdate" class="form-control input-sm" ng-model="vm.newStart"/>
+                            <input type="date" id="sdate" class="form-control input-sm" ng-model="vm.newStart" max="9999-01-01"/>
                         </div>
                         <div class="col-md-4">
                             <label for="edate" ng-attr-title="{{vm.vari[0].DATE_TO}}">{{vm.vari[0].DATE_TO}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="date" id="edate" class="form-control input-sm" ng-model="vm.newEnd"/>
+                            <input type="date" id="edate" class="form-control input-sm" ng-model="vm.newEnd" max="9999-01-01"/>
                         </div>
                     </div>
                     <fieldset class="scheduler-border"> 
@@ -98,8 +98,8 @@
                 </fieldset>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.addRangeClickOk()">{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-default" ng-click="vm.addRangeClickOk()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

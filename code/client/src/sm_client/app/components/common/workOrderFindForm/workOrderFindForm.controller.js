@@ -1,4 +1,4 @@
-// LINT_TAG 9A020FBFD022D9EED03FF52C4DBC5DE824F8CBE29FC29D9140EDDAA765266B31
+// LINT_TAG 6C21A8F017B4973F48A46C9BA0EC1B5426871D34AA741004329E623D1A5E0BC5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -151,6 +151,8 @@ class WorkOrderFindFormController extends ComponentController {
                     this.workOrderListGridData = data.data.list;
                     if ( !this.workOrderListGridData || !( this.workOrderListGridData.length > 0 ) ) {
                         this.isOKDisabled = true;
+                    } else {
+                        this.isOKDisabled = false;
                     }
                     let dataGrid = getGridInstance( this.workOrderListGridContainer );
                     dataGrid.repaint();
@@ -159,6 +161,8 @@ class WorkOrderFindFormController extends ComponentController {
                 this.workOrderListGridData = data.data.list;
                 if ( !this.workOrderListGridData || !( this.workOrderListGridData.length > 0 ) ) {
                     this.isOKDisabled = true;
+                } else {
+                    this.isOKDisabled = false;
                 }
                 let dataGrid = getGridInstance( this.workOrderListGridContainer );
                 dataGrid.repaint();
@@ -190,7 +194,11 @@ class WorkOrderFindFormController extends ComponentController {
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
                 this.workOrderRowData = e.component.getSelectedRowsData( 0 )[0];
-                this.isOKDisabled = false;
+                if (this.workOrderRowData) {
+                    this.isOKDisabled = false;
+                } else {
+                    this.isOKDisabled = true;
+                }
             }
         };
         gridConfig.onRowClick = (e) => {

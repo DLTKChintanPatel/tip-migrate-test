@@ -1,4 +1,4 @@
-// LINT_TAG E871B3FE5A8F63DF8EF6EDCF62208916150D8F27D9F87254F8314EFE8767C7BD
+// LINT_TAG 5F17868CB80152B8995BD4E448EE692EE35B6DE8A36C8826E3B34591E8A8E9C2
 'use strict';
 
 import $log from 'hlog';
@@ -18,9 +18,10 @@ class AssetFamilyQueryController extends AssetFamilyController {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        if (!this.$state.previousState.name.includes("app.codemaintenance.assetfamily")) {
-            this.queryData(0);
-        }
+        // if (!this.$state.previousState.name.includes("app.codemaintenance.assetfamily")) {
+        //     this.queryData(0);
+        // }
+        //Not consistant with application to have a query ran before they ran one.
     }
 
     clearQuery() {

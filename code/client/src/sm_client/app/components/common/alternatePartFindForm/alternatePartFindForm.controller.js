@@ -1,4 +1,4 @@
-// LINT_TAG 4405163932E588970A643729DD6C6074F017A01BC489AF70CF2193E5ED98B410
+// LINT_TAG DB48EDB698ABFF4E757C443FF7B90E128C9405775AC6FA49EA3FBCB43C76C91D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -74,6 +74,7 @@ class AlternatePartFindFormController {
         this.manufacturerPartNumberMRUValues = this.dataService.getMRUList("manufacturerPartNumberMRU");
         this.manufacturerPartRevisionMRUValues = this.dataService.getMRUList("manufacturerPartRevisionMRU");
         this.alternatePartRowData = {};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field) {
@@ -144,6 +145,11 @@ class AlternatePartFindFormController {
                 this.alternatePartListGridData = data.data.altItemList;
                 var dataGrid = getGridInstance(this.alternatePartListGridContainer);
                 dataGrid.refresh();
+                if (!this.alternatePartListGridData || !(this.alternatePartListGridData.length > 0)) {
+                    this.isOKDisabled = true;
+                } else {
+                    this.isOKDisabled = false;
+                }
             }
         });
     }

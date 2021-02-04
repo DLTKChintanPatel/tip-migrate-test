@@ -1,9 +1,9 @@
-// LINT_TAG 8077C92ABCC9DCD3A1F480EBBFA5BBDFFD940665566D778FBD755EEDD32F8D32
+// LINT_TAG B069B467C9D4E76F2EF1A15BC1930D5199A8496F7309E96DEAF45FD43D2632
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class caVoidListController extends caVoidController {
     constructor(caVoidListService, dataService, $state, cavoiddomain, $stateParams, $q, $scope, $timeout) {
@@ -11,7 +11,8 @@ class caVoidListController extends caVoidController {
         // super.activate();
         this.caVoidListService = caVoidListService;
 
-        this.caVoidGridContainer = "caVoidGridContainer";
+        this.caVoidGridContainer = this.enums.CA_VOID_GRID_CONTAINER;
+        this.caVoidGridGenericName = this.enums.CA_VOID_GRID_GENERIC_NAME;
         this.caVoidGridConfig = this.getCaVoidGridConfig(this);
 
         this.domain.mapSource = new DevExpress.data.DataSource({
@@ -97,6 +98,10 @@ class caVoidListController extends caVoidController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             superOnRowScroll(e);
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.caVoidGridContainer, self.caVoidGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.caVoidGridContainer, self.caVoidGridGenericName, self.gridConfigList, self.vari[0]);
         };
 
         return gridConfig;

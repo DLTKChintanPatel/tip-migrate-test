@@ -1,4 +1,4 @@
-// LINT_TAG C7E4208174631EA6955161D632C5529DC19F2B07CD988EC0F5B6EDDBCB00E18C
+// LINT_TAG 829895872770F43534B14F3BD521B4F96193AC26FA9AE6957376A5E627614FFC
 
 'use strict';
 import $log from 'hlog';
@@ -1721,6 +1721,16 @@ class caDiscrepancyController extends CorrectiveActionController {
         return deferred.promise;
     }
 
+    addWarningMessageToList(message) {
+        if (message) {
+            if (this.warningMessage) {
+                this.warningMessage = this.warningMessage + '\n\n' + message;
+            } else {
+                this.warningMessage = message;
+            }
+        }
+    }
+
     validateCaLines () {
         let self = this;
         self.warningMessage = '';
@@ -1729,47 +1739,52 @@ class caDiscrepancyController extends CorrectiveActionController {
         for ( let i = 0; i < self.caDiscrepancyData.calineD.length; i++ ) {
             if ( self.lookUpUIElementById.containmentText.isRequired && (self.isZeroNullOrEmpty( this.stripTagsAndWhitespaceFromHTML(self.caDiscrepancyData.calineD[i].containmentText) ) && self.isZeroNullOrEmpty(this.stripTagsAndWhitespaceFromHTML(self.caLineItem.containmentText)))) {
             // if(self.lookUpUIElementById["containmentText"].isRequired && self.isZeroNullOrEmpty(self.caLineItem.containmentText)){
-                self.warningMessage = self.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter;
-            } else if ( self.lookUpUIElementById.riskAssessmentLevel.isRequired && self.isZeroNullOrEmpty( self.caDiscrepancyData.calineD[i].riskAssessmentLevel ) ) {
-                self.warningMessage = self.vari[0].WARN_RISK_ASSESSMENT_LEVEL_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter ;
-            } else if ( self.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T' ) {
-                self.warningMessage = self.vari[0].WARN_RISK_ASSESSMENT_COMPLETE;
-            } else if ( self.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T' ) {
-                self.warningMessage = self.vari[0].WARN_CONTAINMENT_IMPLEMENTED;
-            } else if ( self.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T' ) {
-                self.warningMessage = self.vari[0].WARN_ERA_IMPLEMENTED;
-            } else if ( self.caDiscrepancyData.calineD[i].d2ProblemDefined === 'F' && caType.typeStyle === 'T' ) {
-                self.warningMessage = self.vari[0].WARN_D2_PROBLEM_DEFINED;
-            } else if ( !self.caDiscrepancyData.calineD[i].caCategory && self.lookUpUIElementById.caCategory.isRequired ) {
-                self.warningMessage = self.vari[0].CATEGORY_CODE_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter;
-            } else if ( !self.caDiscrepancyData.calineD[i].processCode && self.lookUpUIElementById.processCode.isRequired ) {
-                self.warningMessage = self.vari[0].PROCESS_CODE_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter;
-            } else if ( !self.caDiscrepancyData.calineD[i].defectLocation && self.lookUpUIElementById.defectLocation.isRequired ) {
-                self.warningMessage = self.vari[0].DEFECT_LOC_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter;
-            } else if ( !this.stripTagsAndWhitespaceFromHTML(self.caDiscrepancyData.calineD[i].descriptionText) && caType.mustEnterDiscrepancyDesc == "P" ) {
-                self.warningMessage = self.vari[0].CA_DESC_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter;
-            } else if ( !this.stripTagsAndWhitespaceFromHTML(self.caDiscrepancyData.calineD[i].descriptionText) && caType.mustEnterDiscrepancyDesc == "M" && (!self.acceptedDescFailLetterList || !(self.acceptedDescFailLetterList.indexOf(self.caDiscrepancyData.calineD[i].caLetter) > -1))) {
-                self.warningYesNoMessage = self.vari[0].CA_DESC_EMPTY_YES_NO;
-                self.warningYesNoMessage = self.warningYesNoMessage.replace("%1%", self.caDiscrepancyData.calineD[i].caLetter);
-                self.descValidFailedLetter = self.caDiscrepancyData.calineD[i].caLetter;
+                self.addWarningMessageToList(self.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( self.lookUpUIElementById.riskAssessmentLevel.isRequired && self.isZeroNullOrEmpty( self.caDiscrepancyData.calineD[i].riskAssessmentLevel ) ) {
+                self.addWarningMessageToList(self.vari[0].WARN_RISK_ASSESSMENT_LEVEL_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( self.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T' ) {
+                self.addWarningMessageToList(self.vari[0].WARN_RISK_ASSESSMENT_COMPLETE_LETTER + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( self.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T' ) {
+                self.addWarningMessageToList(self.vari[0].WARN_CONTAINMENT_IMPLEMENTED_LETTER + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( self.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T' ) {
+                self.addWarningMessageToList(self.vari[0].WARN_ERA_IMPLEMENTED_LETTER  + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( self.caDiscrepancyData.calineD[i].d2ProblemDefined === 'F' && caType.typeStyle === 'T' ) {
+                self.addWarningMessageToList(self.vari[0].WARN_D2_PROBLEM_DEFINED_LETTER  + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( !self.caDiscrepancyData.calineD[i].caCategory && self.lookUpUIElementById.caCategory.isRequired ) {
+                self.addWarningMessageToList(self.vari[0].CATEGORY_CODE_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( !self.caDiscrepancyData.calineD[i].processCode && self.lookUpUIElementById.processCode.isRequired ) {
+                self.addWarningMessageToList(self.vari[0].PROCESS_CODE_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( !self.caDiscrepancyData.calineD[i].defectLocation && self.lookUpUIElementById.defectLocation.isRequired ) {
+                self.addWarningMessageToList(self.vari[0].DEFECT_LOC_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( !this.stripTagsAndWhitespaceFromHTML(self.caDiscrepancyData.calineD[i].descriptionText) && caType.mustEnterDiscrepancyDesc == "P" ) {
+                self.addWarningMessageToList(self.vari[0].CA_DESC_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter);
             }
             self.validData = true;
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
             self.generalView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].caLetter);
+                self.addWarningMessageToList(self.isCustomElementValidReturn(element, self.caDiscrepancyData.calineD[i].caLetter));
             });
             self.responseActionView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].caLetter);
+                self.addWarningMessageToList(self.isCustomElementValidReturn(element, self.caDiscrepancyData.calineD[i].caLetter));
             });
             self.containmentActionView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].caLetter);
+                self.addWarningMessageToList(self.isCustomElementValidReturn(element, self.caDiscrepancyData.calineD[i].caLetter));
             });
             self.riskAssessmentView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].caLetter);
+                self.addWarningMessageToList(self.isCustomElementValidReturn(element, self.caDiscrepancyData.calineD[i].caLetter));
             });
             self.popupView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].caLetter);
+                self.addWarningMessageToList(self.isCustomElementValidReturn(element, self.caDiscrepancyData.calineD[i].caLetter));
             });
             if (!self.validData) {
                 //TODO - Navigate to letter where error is occurred
@@ -1778,9 +1793,6 @@ class caDiscrepancyController extends CorrectiveActionController {
                 // self.checkViewUpdate();
             }
             /* Custom Element validation ends */
-            if ( self.warningMessage || self.warningYesNoMessage) {
-                break;
-            }
             // self.caDescTextContinue = false;
         }
         if ( self.warningMessage && self.warningMessage.length > 0) {
@@ -1789,7 +1801,20 @@ class caDiscrepancyController extends CorrectiveActionController {
                 self.warningMessage = self.warningMessage + "";
             });
             return false;
-        } else if (self.warningYesNoMessage && self.warningYesNoMessage.length > 0) {
+        }
+
+        for ( let i = 0; i < self.caDiscrepancyData.calineD.length; i++ ) {
+            if ( !this.stripTagsAndWhitespaceFromHTML(self.caDiscrepancyData.calineD[i].descriptionText) && caType.mustEnterDiscrepancyDesc == "M" && (!self.acceptedDescFailLetterList || !(self.acceptedDescFailLetterList.indexOf(self.caDiscrepancyData.calineD[i].caLetter) > -1))) {
+                self.warningYesNoMessage = self.vari[0].CA_DESC_EMPTY_YES_NO;
+                self.warningYesNoMessage = self.warningYesNoMessage.replace("%1%", self.caDiscrepancyData.calineD[i].caLetter);
+                self.descValidFailedLetter = self.caDiscrepancyData.calineD[i].caLetter;
+            }
+            if (self.warningYesNoMessage) {
+                break;
+            }
+        }
+
+        if (self.warningYesNoMessage && self.warningYesNoMessage.length > 0) {
             angular.element( '#warningMessCaDisYesNo' ).modal( 'show' );
             self.cascope.$apply(function () {
                 self.warningYesNoMessage = self.warningYesNoMessage + "";

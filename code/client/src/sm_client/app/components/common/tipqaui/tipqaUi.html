@@ -1141,10 +1141,6 @@
 </span>
 <span ng-if="vm.element.elementType == 'recordAsset' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<br><br>
-	<span ng-if="vm.element.updateElement" class="req-span">
-		<input type="checkbox" ng-disabled="vm.element.isRequiredCheckboxDisabled" ng-model="vm.element.isRequired" />
-		<label>{{vm.lang.REQUIRED}}</label>
-	</span>
 	<br>
 	<span ng-repeat="subElement in vm.element.subElements">
 		<span>

@@ -1,4 +1,4 @@
-// LINT_TAG B1714652FEAFD091063DCC9CA98EB7DCFD53A4F93A273483CDA67887CD503829
+// LINT_TAG 770A0DFEF3EA2B8BC02140D8AA44ECFC186D6CBAFF6FC2E82C0C3E04A8002312
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -50,8 +50,10 @@ class caReportsActionPendingController extends caReportsController {
     includeInactiveChanged() {
         if (this.record.includeInactive == "T") {
             this.caTypes = this.domain.allCaTypes;
+            this.record.caType = this.domain.allCaTypes;
         } else {
             this.caTypes = this.domain.activeCaTypes;
+            this.record.caType = this.domain.activeCaTypes;
         }
     }
 
