@@ -1,4 +1,4 @@
-// LINT_TAG EA8B3D2709A770F662FC2C232FD0742D7C7DF4DBC2746EEB22C03C90A4E50279
+// LINT_TAG 50B1FE5A02DE4DB09E6634CBE3BA1B8A75F626F49BBAE10E220C162BFC9E2636
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1409,17 +1409,21 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     drilldownCaInspector() {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown(this.caRecord.caInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-        }, 0);
+        if (this.caRecord) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown(this.caRecord.caInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            }, 0);
+        }
     }
 
     drilldownWhoModified() {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown(this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-        }, 0);
+        if (this.caRecord) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown(this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            }, 0);
+        }
     }
 
     loadCAIdentificationData() {
@@ -3088,10 +3092,14 @@ class CaIdentificationController extends CorrectiveActionController {
         }
     }
     drilldownBuyer() {
-        this.viewInfoDrilldown(this.caRecord.caBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        if (this.caRecord) {
+            this.viewInfoDrilldown(this.caRecord.caBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        }
     }
     drilldownPlanner() {
-        this.viewInfoDrilldown(this.caRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        if (this.caRecord) {
+            this.viewInfoDrilldown(this.caRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        }
     }
 
     displayErrorMessage(message) {
@@ -4259,15 +4267,21 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     supplierDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.caRecord.caSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.caRecord.siteCode);
+        if (this.caRecord) {
+            this.showInfoDrilldownFrom(this.caRecord.caSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.caRecord.siteCode);
+        }
     }
 
     partNumberDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.caRecord.caPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+        if (this.caRecord) {
+            this.showInfoDrilldownFrom(this.caRecord.caPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+        }
     }
 
     ownerDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.caRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        if (this.caRecord) {
+            this.showInfoDrilldownFrom(this.caRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }
     }
 
     showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
