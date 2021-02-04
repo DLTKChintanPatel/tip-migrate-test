@@ -1,4 +1,4 @@
-// LINT_TAG B990537317B8F10E5C73EE091D0CFF656DECB35B40F1C25C42417B5702EDAB6A
+// LINT_TAG 1773E0B65BE3ACDE1BA2A66AC3DF623FB4635E61C791B645E23665F522C1F241
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -393,7 +393,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName, this.riMaintenanceDateDetailListGridConfig, this.vari[0], this.qyeryButton );
+            getToolBarConfig( e, this, this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton );
         };
         return gridConfig;
     }
