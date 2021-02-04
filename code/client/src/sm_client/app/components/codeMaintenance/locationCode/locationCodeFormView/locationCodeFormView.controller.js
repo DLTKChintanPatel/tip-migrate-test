@@ -110,6 +110,7 @@ class LocationCodeFormViewController extends LocationCodeController {
     loginIdFindFormGridClickOK(selectedRow) {
         angular.element('#loginIdQuery').modal('hide');
         if (selectedRow && selectedRow[0].loginId) {
+            this.domain.recordIsEdited();
             if (this.contactLoginFind == "primary") {
                 this.record.primaryLocationContact = selectedRow[0].loginId;
             }
