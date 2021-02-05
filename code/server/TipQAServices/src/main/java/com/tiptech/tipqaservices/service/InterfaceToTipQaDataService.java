@@ -7076,7 +7076,7 @@ public class InterfaceToTipQaDataService {
                  * [Using host order num, host org, project and task].
                  */
                 riPoDistributionsList = riPoDistributionsDAO.getRiPodistributionsByReceiptNum(
-                        receiver.getReceiptNum(), businessUnit);
+                        ( receiver.getWarehouse() + "-" + receiver.getReceiptNum() + "-" ), businessUnit);
                 for(RiPoDistributions riPoDistributionRecordsInDb : riPoDistributionsList) {
                     riPoDistributionRecordsInDb.setReceiverNum(receiver.getReceiverNum());
                 }
