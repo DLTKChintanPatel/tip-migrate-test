@@ -1785,7 +1785,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                 if((BigDecimal.ZERO.compareTo(currentQty) < 0) &&
                         (BigDecimal.ZERO.compareTo(riPoDistributions.getQtyOpen()) < 0)) { //Nothing to deliver if these conditions are false
-                    deliveryQty = riPoDistributions.getQtyOpen();
+                    deliveryQty = ((riPoDistributions.getQtyOpen().compareTo(currentQty) > 0) ? currentQty : riPoDistributions.getQtyOpen());
                     if(currentQty.compareTo(riPoDistributions.getQtyOpen()) > 0) {
                         currentQty = bigDecimalAddOrSubstract(currentQty, riPoDistributions.getQtyOpen(), false);
                     } else {
