@@ -1,4 +1,4 @@
-// LINT_TAG C58EDF03B8CB115ABA070C4BF08BE1D7258E593C08587727A2554B09872F8933
+// LINT_TAG 1722224554805025FFE68ACE9457E97CA01F8704CD8AB5B68C1ADEB62D254213
 'use strict';
 import $log from 'hlog';
 
@@ -1196,6 +1196,11 @@ class ShopFloorExecutionService {
                 "alignment": "center",
                 "dataField": 'planningGroup',
                 "caption":   lang.PLANNING_GROUP
+            },
+            {
+                "alignment": "center",
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
             }
 
         ];
