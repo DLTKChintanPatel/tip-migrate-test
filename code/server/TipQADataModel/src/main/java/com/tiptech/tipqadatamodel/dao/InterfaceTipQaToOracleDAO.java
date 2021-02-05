@@ -3832,7 +3832,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select LAST_UPDATE_DATE, ORGANIZATION_ID, HOST_ORDER_NUMBER, RECEIPT_NUM, ");
         sql.append("RECEIVER_NUM, ORDER_NUMBER, RELEASE_NUM, ORDER_LINE,");
-        sql.append("SHIPMENT_NUM, PO_DISTRIBUTION_ID, NVL(PROJECT_ID, 0), NVL(TASK_ID, 0),");
+        sql.append("SHIPMENT_NUM, PO_DISTRIBUTION_ID, PROJECT_ID, TASK_ID,");
         sql.append("PROJECT, DISTRIBUTION_QTY, QUANTITY_DELIVERED ");
         sql.append("from TIPQA_RECEIVER_DIST_V ");
         sql.append("where HOST_ORDER_NUMBER = :hostOrderNumber AND ");
