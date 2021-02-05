@@ -7065,7 +7065,7 @@ public class InterfaceToTipQaDataService {
             RiPoDistributions riPoDistributions = riPoDistributionsDAO.getRiPodistributions(
                     receiver.getReceiverNum(),
                     businessUnit, stgPoDistributions.getPoDistributionId());
-            List<RiPoDistributions> riPoDistributionsList = null;
+            List<RiPoDistributions> riPoDistributionsList = new ArrayList<>();
             if (isNull(riPoDistributions)) {
                 riPoDistributions = new RiPoDistributions();
                 newRecord = true;
@@ -7080,10 +7080,10 @@ public class InterfaceToTipQaDataService {
                 for(RiPoDistributions riPoDistributionRecordsInDb : riPoDistributionsList) {
                     riPoDistributionRecordsInDb.setReceiverNum(receiver.getReceiverNum());
                 }
-                riPoDistributionsList.add(riPoDistributions);
+
             }
             if ("A".equals(riPoDistributions.getrStatus())) {
-
+                riPoDistributionsList.add(riPoDistributions);
                 riPoDistributions.setQtyOpen(stgPoDistributions.getQuantityOrdered());
                 riPoDistributions.setHostOrderNumber(receiver.getHostOrderNumber());
                 riPoDistributions.setHostOrganization(receiver.getHostOrganization());
