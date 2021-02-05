@@ -109,6 +109,7 @@ public class StgReceiverDAO {
         cr.add(Restrictions.eq("rStatus", "A"));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
+        cr.addOrder(Order.asc("hostOrderNumber"));
         List<StgReceiver> response = (List<StgReceiver>) cr.list();
         return response;
     }
