@@ -1,4 +1,4 @@
-// LINT_TAG 1C3A43767DF272C5FA240907038F378DA815C7472A8FE031BF863F678A575B8F
+// LINT_TAG AE80CFF3814D97FCDD1EF503469039EAF67459075A5B0DC0FE2E6A1D260FB229
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -33,9 +33,15 @@ class CaClosureController extends CorrectiveActionController {
             this.caTypeDomain = caTypeDomain;
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
+            // this.caTypeOrig = angular.copy(this.caType);
 
             $scope.$on('CANCEL_CA_TYPE_CHANGES', () => {
+                // this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+            });
+
+            $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
+                // this.caTypeOrig = angular.copy(this.caTypeDomain.currentSelectedRecord);
             });
 
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
@@ -1325,7 +1331,9 @@ class CaClosureController extends CorrectiveActionController {
             this.$state.go(this.goingToStateWithoutSaving, {});
             this.domain.setIsCaCreating( false );
             this.domain.setIsCaUpdating( false );
-            this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+            if (this.caRecord) {
+                this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+            }
         }
     }
 
@@ -1336,13 +1344,17 @@ class CaClosureController extends CorrectiveActionController {
             case "stateChange":
                 if (event) {
                     //Warn user if leaving without saving
-                    if (!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) {
+                    if ((!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) ||
+                        (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
                         angular.element('#warnOnUnSavedData').modal('show');
                         break;
+                    } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {
+                        this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
+                        this.caTypeDomain.clearFlags();
                     }
                 }
                 super.cleanup();
