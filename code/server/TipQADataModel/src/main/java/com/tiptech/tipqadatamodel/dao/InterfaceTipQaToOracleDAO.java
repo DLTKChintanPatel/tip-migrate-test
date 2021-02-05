@@ -3834,6 +3834,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         sql.append("RECEIVER_NUM, ORDER_NUMBER, RELEASE_NUM, ORDER_LINE,");
         sql.append("SHIPMENT_NUM, PO_DISTRIBUTION_ID, NVL(PROJECT_ID, 0), NVL(TASK_ID, 0),");
         sql.append("PROJECT, DISTRIBUTION_QTY, QUANTITY_DELIVERED ");
+        sql.append("from TIPQA_RECEIVER_DIST_V ");
+        sql.append("where HOST_ORDER_NUMBER = :hostOrderNumber AND ");
+        sql.append("PO_DISTRIBUTION_ID = :poDistributionID ");
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("hostOrderNumber", hostOrderNumber);
         query.setParameter("poDistributionID", poDistributionID);
