@@ -1,4 +1,4 @@
-// LINT_TAG 83BF2308B747407DBD094CCD2170F816724761B5AE626593F6CF2C20D0B8A4F1
+// LINT_TAG 294C0A846CCCFAC93DCEAD4B835C89446DB348C5D9417969174B8C3E3F473924
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -849,7 +849,7 @@ class IpInspectInspectController extends IpInspectController {
             this.validatingSkillLevelValue = params.value;
             this.validatingSkillLevelValueSn = params.valueSn;
             params.screenIsViewOnly = this.domain.IPAccess != 'E';
-            // this.findFormLoaded.tipskillvalidation = true;
+            this.findFormLoaded.skillValidation = true;
             this.timeout(() => {
                 checkSkillValidation(this, params);
             }, 0);
