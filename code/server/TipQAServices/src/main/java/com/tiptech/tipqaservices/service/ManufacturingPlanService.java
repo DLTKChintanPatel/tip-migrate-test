@@ -1,4 +1,4 @@
-// LINT_TAG 212926052C2DF46CA7E9EA9F47399C2926ECEF5CEDA50A448663066391191D05
+// LINT_TAG 7228034CF936A2FD429AA558A3EFC0999677BAA8DF5F6BBB83FFE022A58F544
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.domain.GPlanningType;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
+import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -248,6 +249,9 @@ public class ManufacturingPlanService {
 
     @Autowired
     private WorkOrderService workOrderSerive;
+
+    @Autowired
+    private CustomElementDAO customElementDao;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -3058,6 +3062,11 @@ public class ManufacturingPlanService {
             ElementSpecificDataDTO spec = new ElementSpecificDataDTO();
             spec.setElementId(element.getElementId());
             spec.setIsRequired(element.getIsRequired());
+            if("recordAsset".equals(element.getElementType())) {
+                List<GUiAssetSpecData> assetSpecData = customElementDao.getGUiAssetSpecDataByCustomRecPkAndElementId(allElements.getCustomRecordDetail().getGUiCustomRecordsPk(), element.getElementId(),
+                        "specificInstructions");
+                spec.setRecordAssetGroupsGrid(assetSpecData);
+            }
             elementSpecData.add(spec);
         }
         dataCapture.setElementSpecData(elementSpecData);

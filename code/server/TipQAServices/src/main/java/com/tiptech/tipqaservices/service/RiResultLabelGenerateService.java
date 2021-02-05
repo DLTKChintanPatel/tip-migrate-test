@@ -1,4 +1,4 @@
-// LINT_TAG C3F2ACB5FE83136DEA0DE372F7362E542712200982B6C87133136FDA6EBDBED3
+// LINT_TAG 4F1F2C0BAC521D23402E7A5AAC20DB4655BA256BCF08E9774EA76BECD768D72B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,7 +54,7 @@ public class RiResultLabelGenerateService {
 
         GVendor vendor = null;
 
-        if(StringHelper.isNullorEmpty(request.getSupplier())) {
+        if(!StringHelper.isNullorEmpty(request.getSupplier())) {
             vendor = gVendorDAO.getGVendor(request.getSupplier(), userInfo.getBusinessUnit());
         }
 

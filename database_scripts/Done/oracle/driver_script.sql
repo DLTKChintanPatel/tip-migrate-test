@@ -180,7 +180,7 @@ whenever sqlerror exit sql.sqlcode
 @o190731e.sql
 @o190731f.sql
 @o190731g.sql
-@o190801.sql
+@o190801a.sql
 @o190801b.sql
 @o190801c.sql
 @o190801d.sql
@@ -379,6 +379,7 @@ whenever sqlerror exit sql.sqlcode
 @o191209a.sql
 @o191209b.sql
 @o191210a.sql
+@o191213a.sql
 @o191217a.sql
 @o191220a.sql
 @o191226a.sql
@@ -667,7 +668,9 @@ whenever sqlerror exit sql.sqlcode
 @o201001a.sql
 @o201001b.sql
 @o201001c.sql
+@o201001d.sql
 @o201002a.sql
+@o201002a1.sql
 @o201002b.sql
 @o201005a.sql
 @o201005b.sql
