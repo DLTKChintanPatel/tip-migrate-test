@@ -1712,6 +1712,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     }
 
     private Map<Long,BigDecimal> getDeliverQuantity(
+            Session session,
             List<RiPoDistributions> riPoDistributionsList,
             GHostTrans gHostTransRecord,
             int iteratorNo, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, Long logId) {
@@ -1751,7 +1752,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     break;
                 }
                 //
-                RiPoDistributions riPoDistribFromEBS = getRIPODistribFromInterface(riPoDistributions.getHostOrderNumber(), riPoDistributions.getPoDistributionId());
+                RiPoDistributions riPoDistribFromEBS = getRIPODistribFromInterface(session, riPoDistributions.getHostOrderNumber(), riPoDistributions.getPoDistributionId());
                 if (riPoDistribFromEBS == null) {
                     //Log that it doesnt exist in ERP
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -2520,7 +2521,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     if (deliveryDisable) {
                         insertIntoGHostTransDeliver(agentInfo, record, interfaceTransId, orgId, status, logId, logs);
                     } else {
-                        Map<Long, BigDecimal> deliveryQtyMap = getDeliverQuantity(riPoDistributionsList, record, iter, agentInfo, logs, logId);
+                        Map<Long, BigDecimal> deliveryQtyMap = getDeliverQuantity(session, riPoDistributionsList, record, iter, agentInfo, logs, logId);
                         if(riPoDistributionsList == null || riPoDistributionsList.isEmpty()) {
                             BigDecimal deliveryQty = ((iter == 0) ? deliveryQtyMap.get(Long.valueOf(0L)) : deliveryQtyMap.get(Long.valueOf(-iter)));
                             handleDelivery(agentInfo, iter, record, qtyValues, deliveryQty, acceptReject[iter],
@@ -3825,47 +3826,49 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return hostOrderNumber;
     }
 
-    private RiPoDistributions getRIPODistribFromInterface( String hostOrderNumber, Long poDistributionID) {
+    private RiPoDistributions getRIPODistribFromInterface( Session session, String hostOrderNumber, Long poDistributionID) {
         RiPoDistributions riPoDistrib = null;
 
-        Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("select LAST_UPDATE_DATE, ORGANIZATION_ID, HOST_ORDER_NUMBER, RECEIPT_NUM, ");
-        sql.append("RECEIVER_NUM, ORDER_NUMBER, RELEASE_NUM, ORDER_LINE,");
-        sql.append("SHIPMENT_NUM, PO_DISTRIBUTION_ID, PROJECT_ID, TASK_ID,");
-        sql.append("PROJECT, DISTRIBUTION_QTY, QUANTITY_DELIVERED ");
-        sql.append("from TIPQA_RECEIVER_DIST_V ");
-        sql.append("where HOST_ORDER_NUMBER = :hostOrderNumber AND ");
-        sql.append("PO_DISTRIBUTION_ID = :poDistributionID ");
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("hostOrderNumber", hostOrderNumber);
-        query.setParameter("poDistributionID", poDistributionID);
-        Object queryResult = query.uniqueResult();
-        if(queryResult != null) {
-            Object[] result = (Object[])queryResult;
+        if(!isNull(session)) {
 
-            riPoDistrib = new RiPoDistributions();
-            riPoDistrib.setPoDistributionId(poDistributionID);
-            riPoDistrib.setHostOrderNumber(hostOrderNumber);
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" select LAST_UPDATE_DATE, ORGANIZATION_ID, HOST_ORDER_NUMBER, RECEIPT_NUM, ");
+            sql.append(" RECEIVER_NUM, ORDER_NUMBER, RELEASE_NUM, ORDER_LINE,");
+            sql.append(" SHIPMENT_NUM, PO_DISTRIBUTION_ID, PROJECT_ID, TASK_ID,");
+            sql.append(" PROJECT, DISTRIBUTION_QTY, QUANTITY_DELIVERED ");
+            sql.append(" from TIPQA_RECEIVER_DIST_V ");
+            sql.append(" where HOST_ORDER_NUMBER = :hostOrderNumber ");
+            sql.append(" AND PO_DISTRIBUTION_ID = :poDistributionID ");
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("hostOrderNumber", hostOrderNumber);
+            query.setParameter("poDistributionID", poDistributionID);
+            Object queryResult = query.uniqueResult();
+            if (queryResult != null) {
+                Object[] result = (Object[]) queryResult;
 
-            BigDecimal hostOrganization = (BigDecimal) result[1];
-            riPoDistrib.setHostOrganization(hostOrganization.toString());
+                riPoDistrib = new RiPoDistributions();
+                riPoDistrib.setPoDistributionId(poDistributionID);
+                riPoDistrib.setHostOrderNumber(hostOrderNumber);
 
-            riPoDistrib.setPoNumber((String) result[5]);
-            riPoDistrib.setProject((String)result[12]);
-            BigDecimal quantityOrdered = (BigDecimal) result[13];
-            riPoDistrib.setQuantityOrdered(quantityOrdered);
-            riPoDistrib.setQtyOpen(riPoDistrib.getQuantityOrdered());
+                BigDecimal hostOrganization = (BigDecimal) result[1];
+                riPoDistrib.setHostOrganization(hostOrganization.toString());
 
-            Number numberValue = ((Number)result[7]);
-            riPoDistrib.setPoLine( isNull(numberValue) ? null :  numberValue.longValue());
+                riPoDistrib.setPoNumber((String) result[5]);
+                riPoDistrib.setProject((String) result[12]);
+                BigDecimal quantityOrdered = (BigDecimal) result[13];
+                riPoDistrib.setQuantityOrdered(quantityOrdered);
+                riPoDistrib.setQtyOpen(riPoDistrib.getQuantityOrdered());
 
-            numberValue = ((Number)result[10]);
-            riPoDistrib.setProjectId(isNull(numberValue) ? 0L :  numberValue.longValue());
+                Number numberValue = ((Number) result[7]);
+                riPoDistrib.setPoLine(isNull(numberValue) ? null : numberValue.longValue());
 
-            numberValue = ((Number)result[11]);
-            riPoDistrib.setTaskId(isNull(numberValue) ? 0L :  numberValue.longValue());
+                numberValue = ((Number) result[10]);
+                riPoDistrib.setProjectId(isNull(numberValue) ? 0L : numberValue.longValue());
 
+                numberValue = ((Number) result[11]);
+                riPoDistrib.setTaskId(isNull(numberValue) ? 0L : numberValue.longValue());
+
+            }
         }
         return riPoDistrib;
     }
