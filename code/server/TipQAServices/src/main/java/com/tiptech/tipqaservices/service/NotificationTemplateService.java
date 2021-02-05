@@ -1963,42 +1963,41 @@ public class NotificationTemplateService {
                 text = text.replace(generateKeyForFields("Record Link"), "");
             }
         }
-        text = text.replace(generateKeyForFields("DM Number"), String.valueOf(dmRecord.getDmsn()));
-        text = text.replace(generateKeyForFields("DM Type"), dmRecord.getDmTypeCode());
-        text = text.replace(generateKeyForFields("DM Status"), dmRecord.getDmStatus());
-        text = text.replace(generateKeyForFields("DM Title"), sanitizeString(dmRecord.getDocTitle()));
+        text = text.replace(generateKeyForFields(forSubject, "DM Number"), String.valueOf(dmRecord.getDmsn()));
+        text = text.replace(generateKeyForFields(forSubject, "DM Type"), dmRecord.getDmTypeCode());
+        text = text.replace(generateKeyForFields(forSubject, "DM Status"), dmRecord.getDmStatus());
+        text = text.replace(generateKeyForFields(forSubject, "DM Title"), sanitizeString(dmRecord.getDocTitle()));
 
-        if (!forSubject) {
-            // Extra fields to support default Notifications
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.DMSN"), String.valueOf(dmRecord.getDmsn()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.WHO_RESP"), sanitizeString(dmRecord.getWhoResp()));
-            text = text.replace(generateKeyForFields("DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL"),
-                    getLoginIdDetailsString(dmRecord.getWhoResp()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.DATE_MODIFIED"),
-                    getDateString(dmRecord.getDateModified()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.BUSINESS_UNIT"), dmRecord.getBusinessUnit());
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.OWNER"), sanitizeString(dmRecord.getOwner()));
-            text = text.replace(generateKeyForFields("DM_OWNER.FIRSTNAME_LASTNAME_EMAIL"),
-                    getLoginIdDetailsString(dmRecord.getOwner()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.DOC_AUTHOR"), sanitizeString(dmRecord.getDocAuthor()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.CHECKEDOUT_BY"), sanitizeString(dmRecord.getCheckedoutBy()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.DATE_CHECKEDOUT"),
-                    getDateString(dmRecord.getDateCheckedout()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.PROJECT"), sanitizeString(dmRecord.getProject()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.DM_CATEGORY"), sanitizeString(dmRecord.getDmCategory()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.DEPT_NUMBER"), sanitizeString(dmRecord.getDeptNumber()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.DM_WHO_RESP"), sanitizeString(dmRecord.getWhoResp()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.WHO_MODIFIED"),
-                    sanitizeString(dmRecord.getWhoModified()));
-            text = text.replace(generateKeyForFields("WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"),
-                    getLoginIdDetailsString(dmRecord.getWhoModified()));
+        // Extra fields to support default Notifications
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DMSN"), String.valueOf(dmRecord.getDmsn()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.WHO_RESP"), sanitizeString(dmRecord.getWhoResp()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL"),
+                getLoginIdDetailsString(dmRecord.getWhoResp()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DATE_MODIFIED"),
+                getDateString(dmRecord.getDateModified()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.BUSINESS_UNIT"), dmRecord.getBusinessUnit());
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.OWNER"), sanitizeString(dmRecord.getOwner()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_OWNER.FIRSTNAME_LASTNAME_EMAIL"),
+                getLoginIdDetailsString(dmRecord.getOwner()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DOC_AUTHOR"), sanitizeString(dmRecord.getDocAuthor()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.CHECKEDOUT_BY"), sanitizeString(dmRecord.getCheckedoutBy()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DATE_CHECKEDOUT"),
+                getDateString(dmRecord.getDateCheckedout()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.PROJECT"), sanitizeString(dmRecord.getProject()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DM_CATEGORY"), sanitizeString(dmRecord.getDmCategory()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DEPT_NUMBER"), sanitizeString(dmRecord.getDeptNumber()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DM_WHO_RESP"), sanitizeString(dmRecord.getWhoResp()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.WHO_MODIFIED"),
+                sanitizeString(dmRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields(forSubject, "WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"),
+                getLoginIdDetailsString(dmRecord.getWhoModified()));
 
-            if (StringHelper.isNullorEmpty(comments)) {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
-            } else {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
-            }
+        if (StringHelper.isNullorEmpty(comments)) {
+            text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "without comment");
+        } else {
+            text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "with comment: " + comments);
         }
+
         return text;
     }
 
