@@ -5167,14 +5167,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent PO Distribution", logs);
             StringBuilder sql = new StringBuilder(1024);
-//            sql.append("select R.HOST_ORDER_NUMBER, R.RECEIPT_NUM, R.RECEIVER_NUM, R.ORDER_NUMBER, ");
-//            sql.append("R.RELEASE_NUM AS RNUM, R.ORDER_LINE, R.SHIPMENT_NUM AS SNUM, PD.* ");
-//            sql.append("from ").append(viewName).append(" PD, TIPQA_RECEIVER_V R ");
-//            sql.append("where PD.ORGANIZATION_ID  = R.ORGANIZATION_ID ");
-//            sql.append("and PD.po_number = r.order_number ");
-//            sql.append("and pd.po_line = r.order_line ");
-//            sql.append("and pd.shipment_num = r.shipment_num ");
-//            sql.append("and R.HOST_ORDER_NUMBER = :hostOrderNumber ");
 
             sql.append("select LAST_UPDATE_DATE, ORGANIZATION_ID, HOST_ORDER_NUMBER, RECEIPT_NUM, ");
             sql.append("RECEIVER_NUM, ORDER_NUMBER, RELEASE_NUM, ORDER_LINE,");
