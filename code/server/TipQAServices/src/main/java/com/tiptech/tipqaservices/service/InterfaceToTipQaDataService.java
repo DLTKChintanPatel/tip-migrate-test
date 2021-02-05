@@ -6719,6 +6719,8 @@ public class InterfaceToTipQaDataService {
                 if(isCombined) {
                     receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("RI_TRANSACT", receiptNumParam, riRecord.getReceiverNum(),
                             businessUnit);
+                    receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("RI_PO_DISTRIBUTIONS", receiptNumParam, riRecord.getReceiverNum(),
+                            businessUnit);
                 }
 
                 boolean alreadyProcessedHostOrderNumber = isCombined && shouldSkipSrReceiver(stgReceiver.getHostOrderNumber(), receiptNumParam, businessUnits);
@@ -7065,25 +7067,13 @@ public class InterfaceToTipQaDataService {
             RiPoDistributions riPoDistributions = riPoDistributionsDAO.getRiPodistributions(
                     receiver.getReceiverNum(),
                     businessUnit, stgPoDistributions.getPoDistributionId());
-            List<RiPoDistributions> riPoDistributionsList = new ArrayList<>();
+
             if (isNull(riPoDistributions)) {
                 riPoDistributions = new RiPoDistributions();
                 newRecord = true;
                 riPoDistributions.setrStatus("A");
-
-                /**
-                 * One thought is to use the existing DAO method to get the list
-                 * [Using host order num, host org, project and task].
-                 */
-                riPoDistributionsList = riPoDistributionsDAO.getRiPodistributionsByReceiptNum(
-                        ( receiver.getWarehouse() + "-" + receiver.getReceiptNum() + "-%" ), businessUnit);
-                for(RiPoDistributions riPoDistributionRecordsInDb : riPoDistributionsList) {
-                    riPoDistributionRecordsInDb.setReceiverNum(receiver.getReceiverNum());
-                }
-
             }
             if ("A".equals(riPoDistributions.getrStatus())) {
-                riPoDistributionsList.add(riPoDistributions);
                 riPoDistributions.setQtyOpen(stgPoDistributions.getQuantityOrdered());
                 riPoDistributions.setHostOrderNumber(receiver.getHostOrderNumber());
                 riPoDistributions.setHostOrganization(receiver.getHostOrganization());
@@ -7099,10 +7089,8 @@ public class InterfaceToTipQaDataService {
                 Boolean saveResult = true;
                 String errorMessage = null;
                 try {
+                        riPoDistributionsDAO.savePoDistribution(riPoDistributions);
 
-                    for(RiPoDistributions riPoDistributionRecordToSave : riPoDistributionsList) {
-                        riPoDistributionsDAO.savePoDistribution(riPoDistributionRecordToSave);
-                    }
                 } catch (Exception e) {
                     saveResult = false;
                     errorMessage = e.getMessage();
