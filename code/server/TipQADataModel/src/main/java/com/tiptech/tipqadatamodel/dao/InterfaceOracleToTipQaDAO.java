@@ -5189,20 +5189,22 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 stgPoDistribution.setHostOrganization(hostOrganization.toString());
                 BigDecimal poDistributionId = (BigDecimal) queryResult[9];
                 stgPoDistribution.setPoDistributionId(poDistributionId.longValue()); // required
-                BigDecimal poLine = (BigDecimal) queryResult[7];
+                Number poLine = ((Number) queryResult[7]);
                 stgPoDistribution.setPoLine( isNull(poLine) ? null :  poLine.longValue());
                 stgPoDistribution.setPoNumber((String) queryResult[5]);
                 stgPoDistribution.setProject((String)queryResult[12]);
-                BigDecimal projectId = (BigDecimal) queryResult[10];
-                stgPoDistribution.setProjectId(isNull(projectId) ? null : projectId.longValue());
+
+                Number numberValue = ((Number) queryResult[10]);
+                stgPoDistribution.setProjectId(isNull(numberValue) ? 0L : numberValue.longValue());
                 BigDecimal quantityOrdered = (BigDecimal) queryResult[13];
                 stgPoDistribution.setQuantityOrdered(quantityOrdered);
                 stgPoDistribution.setrStatus("A");
                 stgPoDistribution.setTransType("A");
                 stgPoDistribution.setReceiverNum(receiver.getReceiverNum());
                 stgPoDistribution.setHostLastImportDate(dateUtils.getCurrentDBDate());
-                BigDecimal taskId = (BigDecimal) queryResult[11];
-                stgPoDistribution.setTaskId(isNull(taskId) ? null : taskId.longValue());
+                numberValue = ((Number) queryResult[11]);
+                stgPoDistribution.setTaskId(isNull(numberValue) ? 0L : numberValue.longValue());
+
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "PO Distribution Record: " + poDistributionId , logs);
                 stgPoDistributionsDAO.savePoDistributions(stgPoDistribution, true, logId,agentInfo, logs);
             }
