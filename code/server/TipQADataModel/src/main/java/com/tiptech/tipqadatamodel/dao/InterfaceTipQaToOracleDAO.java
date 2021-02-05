@@ -1758,8 +1758,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             "PO Distribution record does not exist in Oracle.PO Distribution ID : " +riPoDistributions.getPoDistributionId(), logs);
                 } else {
-                    if((riPoDistribFromEBS.getQuantityOrdered().compareTo(riPoDistributions.getQuantityOrdered()) != 0)
-                        || (riPoDistribFromEBS.getQuantityDelivered().compareTo(riPoDistributions.getQuantityDelivered()) != 0)) {
+                    if(
+                            (riPoDistribFromEBS.getQuantityOrdered() == null) ||
+                            (riPoDistribFromEBS.getQuantityOrdered().compareTo(riPoDistributions.getQuantityOrdered()) != 0) ||
+                            ( (riPoDistribFromEBS.getQuantityDelivered() != null) &&
+                                    (riPoDistribFromEBS.getQuantityDelivered().compareTo(riPoDistributions.getQuantityDelivered()) != 0))
+                    ) {
                         //Log that information mismatches
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                 "PO Distribution record in Oracle has different ordered and delivered quantity values.PO Distribution ID : " +riPoDistributions.getPoDistributionId(), logs);
