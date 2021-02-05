@@ -1752,9 +1752,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         if(riPoDistributionsList != null && !riPoDistributionsList.isEmpty()) {
             BigDecimal deliveryQty = null;
             for(RiPoDistributions riPoDistributions : riPoDistributionsList) {
+                if (BigDecimal.ZERO.compareTo(currentQty) >= 0) {
+                    break;
+                }
                 BigDecimal actualRemaining = bigDecimalAddOrSubstract(riPoDistributions.getQuantityOrdered(),
                         riPoDistributions.getQuantityDelivered(), false);
-                if (actualRemaining != null && actualRemaining.compareTo(riPoDistributions.getQtyOpen()) != 0) {
+                if (actualRemaining != null) {
                     BigDecimal deliveryQuantity = bigDecimalAddOrSubstract(riPoDistributions.getQtyRejected(), riPoDistributions.getQtyAccepted(), true);
                     deliveryQuantity = bigDecimalAddOrSubstract(deliveryQuantity, riPoDistributions.getQtyScrap(), true);
                     deliveryQuantity = bigDecimalAddOrSubstract(deliveryQuantity, riPoDistributions.getQtyMrb(), true);
@@ -1766,11 +1769,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 }
 
                 if((BigDecimal.ZERO.compareTo(currentQty) < 0) &&
-                        (BigDecimal.ZERO.compareTo(riPoDistributions.getQtyOpen()) >= 0)) { //Nothing to deliver if these conditions are false
+                        (BigDecimal.ZERO.compareTo(riPoDistributions.getQtyOpen()) < 0)) { //Nothing to deliver if these conditions are false
+                    deliveryQty = riPoDistributions.getQtyOpen();
                     if(currentQty.compareTo(riPoDistributions.getQtyOpen()) > 0) {
-                        deliveryQty = bigDecimalAddOrSubstract(currentQty, riPoDistributions.getQtyOpen(), false);
+                        currentQty = bigDecimalAddOrSubstract(currentQty, riPoDistributions.getQtyOpen(), false);
                     } else {
-                        deliveryQty = bigDecimalAddOrSubstract(riPoDistributions.getQtyOpen(), currentQty, false);
+                        currentQty = bigDecimalAddOrSubstract(riPoDistributions.getQtyOpen(), currentQty, false);
                     }
                     resultMap.put(riPoDistributions.getPoDistributionId(), deliveryQty);
                 }
@@ -2521,6 +2525,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 tx.rollback();
                 throw e;
             }
+
 
             if (deliveryDisable) {
                 record.setTranstat("C");
