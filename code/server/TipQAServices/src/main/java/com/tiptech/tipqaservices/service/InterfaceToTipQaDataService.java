@@ -7061,16 +7061,29 @@ public class InterfaceToTipQaDataService {
         }
         for (StgPoDistributions stgPoDistributions : stgPoDistributionsList) {
             Boolean newRecord = false;
-            RiPoDistributions riPoDistributions = riPoDistributionsDAO.getRiPodistributions(receiver.getReceiverNum(),
+            
+            RiPoDistributions riPoDistributions = riPoDistributionsDAO.getRiPodistributions(
+                    receiver.getReceiverNum(),
                     businessUnit, stgPoDistributions.getPoDistributionId());
-
+            List<RiPoDistributions> riPoDistributionsList = null;
             if (isNull(riPoDistributions)) {
                 riPoDistributions = new RiPoDistributions();
                 newRecord = true;
                 riPoDistributions.setrStatus("A");
+
+                /**
+                 * One thought is to use the existing DAO method to get the list
+                 * [Using host order num, host org, project and task].
+                 */
+                riPoDistributionsList = riPoDistributionsDAO.getRiPodistributionsByReceiptNum(
+                        receiver.getReceiptNum(), businessUnit);
+                for(RiPoDistributions riPoDistributionRecordsInDb : riPoDistributionsList) {
+                    riPoDistributionRecordsInDb.setReceiverNum(receiver.getReceiverNum());
+                }
+                riPoDistributionsList.add(riPoDistributions);
             }
             if ("A".equals(riPoDistributions.getrStatus())) {
-//                riPoDistributions.setQtyOpen(receiver.getLotQty());
+
                 riPoDistributions.setQtyOpen(stgPoDistributions.getQuantityOrdered());
                 riPoDistributions.setHostOrderNumber(receiver.getHostOrderNumber());
                 riPoDistributions.setHostOrganization(receiver.getHostOrganization());
@@ -7086,7 +7099,10 @@ public class InterfaceToTipQaDataService {
                 Boolean saveResult = true;
                 String errorMessage = null;
                 try {
-                    riPoDistributionsDAO.savePoDistribution(riPoDistributions);
+
+                    for(RiPoDistributions riPoDistributionRecordToSave : riPoDistributionsList) {
+                        riPoDistributionsDAO.savePoDistribution(riPoDistributionRecordToSave);
+                    }
                 } catch (Exception e) {
                     saveResult = false;
                     errorMessage = e.getMessage();
