@@ -1,4 +1,4 @@
-// LINT_TAG D3765984FB634D5C490993C628B9E78302E5F164685FEC30AB3D08A517B8A594
+// LINT_TAG A73E1DC3276A8A908931163F4577E5EC1E98F502286CAC1F70BAD77B8C0189CA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -191,7 +191,7 @@ class CaTypeController extends ComponentController {
                     this.useHistory = null;
                     this.domain.currentSelectedRecordOriginalData = data.caTypeRecord;
                     this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
-                    this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                    this.domain.currentSelectedRecord = angular.merge(this.domain.currentSelectedRecord, this.domain.currentSelectedRecordOriginalData);
                     this.domain.updateCaTypeGridData();
                     this.domain.clearFlags();
                     this.Scope.$broadcast("CA_TYPE_RECORD_CHANGED");
@@ -204,7 +204,7 @@ class CaTypeController extends ComponentController {
     }
 
     cancelChanges() {
-        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+        this.domain.currentSelectedRecord = angular.merge(this.domain.currentSelectedRecord, this.domain.currentSelectedRecordOriginalData);
         this.domain.clearFlags();
         this.Scope.$broadcast('CANCEL_CA_TYPE_CHANGES');
     }
