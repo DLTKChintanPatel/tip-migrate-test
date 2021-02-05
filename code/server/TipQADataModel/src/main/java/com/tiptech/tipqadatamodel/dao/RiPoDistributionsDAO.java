@@ -41,7 +41,7 @@ public class RiPoDistributionsDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("rStatus", "A"));
 
-        List<RiPoDistributions> poDistributionsList = session.createQuery(cr).list();
+        List<RiPoDistributions> poDistributionsList = cr.list();
         return poDistributionsList;
     }
 
