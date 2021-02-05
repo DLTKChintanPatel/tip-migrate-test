@@ -1,4 +1,4 @@
-// LINT_TAG 9A20D3AF104ADEAF5C6033192D2B11158A9FD31E65486BF73EA60F3B5AC65395
+// LINT_TAG E541CE12F2E7D9408E5C272CC1A873977E4F47A862E1CC36A7265F0793AE17B0
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -62,7 +62,8 @@ class dmTaskPlanTemplateListController extends dmTaskPlanTemplateController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            "enabled": true
+            "enabled":                 true,
+            "allowExportSelectedData": true
         };
         gridConfig.scrolling = {
             "mode": 'infinite'

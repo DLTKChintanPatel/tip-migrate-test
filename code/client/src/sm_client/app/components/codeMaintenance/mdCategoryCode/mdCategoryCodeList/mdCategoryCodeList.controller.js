@@ -1,4 +1,4 @@
-// LINT_TAG 509919D4ED4FA49E237B2E09584E7907A4C036066BAF825E7B00FEC5880EC690
+// LINT_TAG 666BF982A979E0F27E356490F7CB0E371756AC3C1ED6F6AFE3573D2FA0E10924
 'use strict';
 
 import $log from 'hlog';
@@ -118,7 +118,7 @@ class MDCategoryCodeListController extends MDCategoryCodeController {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.$state.go("app.codemaintenance.mdcategorycodeformview");
+                    this.$state.go("app.codemaintenance.mdcategorycode.mdcategorycodeformview");
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
