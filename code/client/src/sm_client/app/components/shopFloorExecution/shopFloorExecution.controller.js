@@ -1,4 +1,4 @@
-// LINT_TAG E19F39C356CAB884CDCE7D9EF2E9B8747AB8B6B13228163FA17F9052717C207D
+// LINT_TAG 847CAC43CB5A4C47225C06F29753DB8581B544E3DA94B044026A9D52B0BC2E60
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -122,17 +122,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.domain.sfeOperationsgridCanEdit = false;
 
-        this.woNumber = "";
-        this.orderQty = "";
-        this.partNumber = "";
-        this.partIsOnHold = false;
-        this.partHoldChecks = [ this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION, this.enums.ITEM_MASTER_HOLD.COMPLETESFEOPERATION ];
-        this.canInitiateOp = true;
-        this.canCompleteOp = true;
-        this.woIsActive = true;
-
-        this.planNumber = '';
-        this.planRevision = '';
+        this.initializeSfeHeaderInfo();
 
         this.allowQEPartFind = this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T';
         this.domain.sfeOperationsListGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
@@ -364,6 +354,20 @@ class ShopFloorExecutionController extends ComponentController {
         this.WORK_ORDER_FIND_FORM_CONTEXT = {
             "TRACEABILITY_MULTIPLE_WORK_ORDER": "TRACEABILITY_MULTIPLE_WORK_ORDER"
         };
+    }
+
+    initializeSfeHeaderInfo() {
+        this.woNumber = "";
+        this.orderQty = "";
+        this.partNumber = "";
+        this.partIsOnHold = false;
+        this.partHoldChecks = [ this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION, this.enums.ITEM_MASTER_HOLD.COMPLETESFEOPERATION ];
+        this.canInitiateOp = true;
+        this.canCompleteOp = true;
+        this.woIsActive = true;
+
+        this.planNumber = '';
+        this.planRevision = '';
     }
 
     disableTraceabilityModalDragging() {
@@ -1297,6 +1301,9 @@ class ShopFloorExecutionController extends ComponentController {
             thisScope.workOrderAttachSettings.attachmentGrp = rowData.attachmentGrp;
             thisScope.partIsOnHold = (rowData.partIsOnHold == "T");
             thisScope.woIsActive = (rowData.rstatus == "A");
+        } else {
+            //no selected work order, need to clear header info
+            this.initializeSfeHeaderInfo();
         }
     }
 
