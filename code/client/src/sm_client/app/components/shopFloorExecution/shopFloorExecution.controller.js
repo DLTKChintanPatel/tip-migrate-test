@@ -1,4 +1,4 @@
-// LINT_TAG 847CAC43CB5A4C47225C06F29753DB8581B544E3DA94B044026A9D52B0BC2E60
+// LINT_TAG C13404BB2C6934BD91229B463BF862659F36B0B48966DAC914629AA5619E5446
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -980,6 +980,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     clearQEValue() {
         this.QEValue = "";
+        this.clearScreen();
     }
 
     selectOperationFind(selectedRow) {
@@ -1212,6 +1213,7 @@ class ShopFloorExecutionController extends ComponentController {
                 });
             });
         } else {
+            self.domain.disableWOButtons = true;
             deferred.resolve();
         }
         return deferred.promise;
@@ -16195,6 +16197,22 @@ class ShopFloorExecutionController extends ComponentController {
                 lower.shelfLifeExpiration = this.dateToFrmtDateDetailedWithoutAmPm(lower.shelfLifeExpiration);
                 lower.shelfLifeWipExpiration = this.dateToFrmtDateDetailedWithoutAmPm(lower.shelfLifeWipExpiration);
             });
+        }
+    }
+
+    clearScreen() {
+        this.setHeaderInfo(null, this);
+        this.subMenuDisableAll(this);
+        this.sfeOperationQuickGridData = [];
+
+        this.domain.clear();
+        this.domain.clearDomainForClearScreen();
+
+        let goToState = 'app.shopfloorexecution.sfelist';
+        if (this.$state.current.name == goToState) {
+            this.$state.go(goToState, { 'reload': goToState });
+        } else {
+            this.$state.go(goToState);
         }
     }
 }
