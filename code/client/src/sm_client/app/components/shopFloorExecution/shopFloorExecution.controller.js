@@ -1,4 +1,4 @@
-// LINT_TAG E19F39C356CAB884CDCE7D9EF2E9B8747AB8B6B13228163FA17F9052717C207D
+// LINT_TAG C13404BB2C6934BD91229B463BF862659F36B0B48966DAC914629AA5619E5446
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -122,17 +122,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.domain.sfeOperationsgridCanEdit = false;
 
-        this.woNumber = "";
-        this.orderQty = "";
-        this.partNumber = "";
-        this.partIsOnHold = false;
-        this.partHoldChecks = [ this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION, this.enums.ITEM_MASTER_HOLD.COMPLETESFEOPERATION ];
-        this.canInitiateOp = true;
-        this.canCompleteOp = true;
-        this.woIsActive = true;
-
-        this.planNumber = '';
-        this.planRevision = '';
+        this.initializeSfeHeaderInfo();
 
         this.allowQEPartFind = this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T';
         this.domain.sfeOperationsListGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
@@ -364,6 +354,20 @@ class ShopFloorExecutionController extends ComponentController {
         this.WORK_ORDER_FIND_FORM_CONTEXT = {
             "TRACEABILITY_MULTIPLE_WORK_ORDER": "TRACEABILITY_MULTIPLE_WORK_ORDER"
         };
+    }
+
+    initializeSfeHeaderInfo() {
+        this.woNumber = "";
+        this.orderQty = "";
+        this.partNumber = "";
+        this.partIsOnHold = false;
+        this.partHoldChecks = [ this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION, this.enums.ITEM_MASTER_HOLD.COMPLETESFEOPERATION ];
+        this.canInitiateOp = true;
+        this.canCompleteOp = true;
+        this.woIsActive = true;
+
+        this.planNumber = '';
+        this.planRevision = '';
     }
 
     disableTraceabilityModalDragging() {
@@ -976,6 +980,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     clearQEValue() {
         this.QEValue = "";
+        this.clearScreen();
     }
 
     selectOperationFind(selectedRow) {
@@ -1208,6 +1213,7 @@ class ShopFloorExecutionController extends ComponentController {
                 });
             });
         } else {
+            self.domain.disableWOButtons = true;
             deferred.resolve();
         }
         return deferred.promise;
@@ -1297,6 +1303,9 @@ class ShopFloorExecutionController extends ComponentController {
             thisScope.workOrderAttachSettings.attachmentGrp = rowData.attachmentGrp;
             thisScope.partIsOnHold = (rowData.partIsOnHold == "T");
             thisScope.woIsActive = (rowData.rstatus == "A");
+        } else {
+            //no selected work order, need to clear header info
+            this.initializeSfeHeaderInfo();
         }
     }
 
@@ -16188,6 +16197,22 @@ class ShopFloorExecutionController extends ComponentController {
                 lower.shelfLifeExpiration = this.dateToFrmtDateDetailedWithoutAmPm(lower.shelfLifeExpiration);
                 lower.shelfLifeWipExpiration = this.dateToFrmtDateDetailedWithoutAmPm(lower.shelfLifeWipExpiration);
             });
+        }
+    }
+
+    clearScreen() {
+        this.setHeaderInfo(null, this);
+        this.subMenuDisableAll(this);
+        this.sfeOperationQuickGridData = [];
+
+        this.domain.clear();
+        this.domain.clearDomainForClearScreen();
+
+        let goToState = 'app.shopfloorexecution.sfelist';
+        if (this.$state.current.name == goToState) {
+            this.$state.go(goToState, { 'reload': goToState });
+        } else {
+            this.$state.go(goToState);
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 2C37C681539F760FB874C410AD5CF9A7FFEA403DCB5A793F1ADCFF2AEE7EE2C8
+// LINT_TAG 51A60FF5ED421CC8AA9701A0BDB36222911FDD1E1A920352D4061110BD88C3DA
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -342,6 +342,10 @@ class SfeListController extends ShopFloorExecutionController {
                 if (lastSelectedRow) {
                     e.component.selectRowsByIndexes(lastSelectedRow);
                 } else {
+                    //when there is no item in the grid and no selected row
+                    //headers field should be cleared
+                    self.sfeRowData = null;
+                    super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope, false, 0);
                     let columnCount = dataGrid.columnCount();
                     let hiddenColumns = [];
                     let i;
