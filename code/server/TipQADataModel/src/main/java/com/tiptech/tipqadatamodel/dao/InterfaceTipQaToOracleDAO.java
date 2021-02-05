@@ -1589,7 +1589,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                 boolean inspectOrigin = "I".equals(record.getInspOrigin());
 
-                if (riPoDistribution != null) {
+                //if (riPoDistribution != null) {
                     Long nextSequence = getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
                     StringBuilder sql = new StringBuilder(3000);
                     sql.append(" INSERT INTO APPS.RCV_TRANSACTIONS_INTERFACE ( ");
@@ -1658,9 +1658,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     addSqlValue(sql, locatorFields[0], true);
                     addSqlValue(sql, locatorFields[1], true);
                     addSqlValue(sql, locatorFields[2], true);
-                    addSqlValue(sql, riPoDistribution.getProjectId() != null ? riPoDistribution.getProjectId() : null, true);
-                    addSqlValue(sql, riPoDistribution.getTaskId() != null && riPoDistribution.getTaskId() != 0 ? riPoDistribution.getTaskId() : null, true);
-                    addSqlValue(sql, riPoDistribution.getPoDistributionId() == 0 ? null : riPoDistribution.getPoDistributionId(), true);
+                    addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getProjectId() != null) ? riPoDistribution.getProjectId() : null), true);
+                    addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getTaskId() != null && riPoDistribution.getTaskId() != 0) ? riPoDistribution.getTaskId() : null), true);
+                    addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getPoDistributionId() > 0) ? riPoDistribution.getPoDistributionId() : null), true);
                     addSqlValue(sql, receiverData == null ? null : (inspectOrigin ? receiverData[2] : receiverData[3]), false);
                     sql.append(" )");
 
@@ -1669,7 +1669,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                     tx.commit();
                     response = nextSequence;
-                }
+                //}
             }
 
 
@@ -2478,7 +2478,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     sql.append(" TRANSACTION_STATUS_CODE,INTERFACE_SOURCE_CODE,AUTO_TRANSACT_CODE,RECEIPT_SOURCE_CODE, ");
                     sql.append(" TO_ORGANIZATION_ID,SOURCE_DOCUMENT_CODE,PO_HEADER_ID,PO_LINE_ID, ");
                     sql.append(" PO_LINE_LOCATION_ID,DESTINATION_TYPE_CODE,VALIDATION_FLAG, GROUP_ID, QUANTITY, ");
-                    sql.append(" LOCATOR_ID, LOCATOR, SUBINVENTORY, UNIT_OF_MEASURE ");
+                    //sql.append(" LOCATOR_ID, LOCATOR, SUBINVENTORY, UNIT_OF_MEASURE ");
+                    sql.append(" UNIT_OF_MEASURE ");
 
                     if (deliveryDisable) {
                         sql.append(" ,COMMENTS ");
@@ -2500,9 +2501,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     sql.append(" 'RECEIVING', 'Y', ");
                     addSqlValue(sql, groupId, true);
                     addSqlValue(sql, quantity, true);
-                    addSqlValue(sql, locatorFields[0], true);
+                    /*addSqlValue(sql, locatorFields[0], true);
                     addSqlValue(sql, locatorFields[1], true);
-                    addSqlValue(sql, locatorFields[2], true);
+                    addSqlValue(sql, locatorFields[2], true);*/
                     if (inspectOrigin) {
                         addSqlValue(sql, receiverData == null ? null : receiverData[2], false);
                     } else {
