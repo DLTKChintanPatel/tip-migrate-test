@@ -2533,6 +2533,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                     orgId, interfaceTransId, sessionFactoryORA, logId, logs, now, lotCodeProcess, null, locatorFields);
                         } else {
                             for(RiPoDistributions riPoDistribution : riPoDistributionsList) {
+                                session.evict(riPoDistribution);
                                 handleDelivery(agentInfo, iter, record, qtyValues, deliveryQtyMap.get(riPoDistribution.getPoDistributionId()), acceptReject[iter],
                                         orgId, interfaceTransId, sessionFactoryORA, logId, logs, now, lotCodeProcess, riPoDistribution, locatorFields);
                             }
