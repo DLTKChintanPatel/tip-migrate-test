@@ -1,5 +1,5 @@
 
-// LINT_TAG A6B3A2D68C56C5751AA9F8CE0DC5E789DBC1989F74E183BA8664861135619710
+// LINT_TAG C567598FF05098D059A60374EB18C75D83F012EE8D20F1BA09BBDD59D67C9C0D
 'use strict';
 
 class Enums {
@@ -694,6 +694,9 @@ class Enums {
         // CA Type Cause Code Relation
         this.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_CONTAINER = "caTypeRelCauseCodeGridContainer";
         this.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_GENERIC_NAME = "caTypeRelCauseCodeGridGenericName";
+
+        this.CA_TYPE_REL_STANDARD_TEXT_LIST_GRID_CONTAINER = "caTypeRelStandardTextGridContainer";
+        this.CA_TYPE_REL_STANDARD_TEXT_LIST_GRID_GENERIC_NAME = "caTypeRelStandardTextGridGenericName";
 
         //CA Process Report Type
         this.CA_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "caProcessReportTypeListGridContainer";
