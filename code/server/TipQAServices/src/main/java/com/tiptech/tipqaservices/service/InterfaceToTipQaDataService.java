@@ -6420,7 +6420,7 @@ public class InterfaceToTipQaDataService {
 
             if(riPoDistribution == null) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "RETURN sent for "+ logTrace +" no matching RI_PO_DISTRIBUTIONS found, could not adjust Quantity Retuned.",
+                        "RETURN sent for "+ logTrace +" no matching RI_PO_DISTRIBUTIONS found, could not adjust Quantity Returned.",
                         logs);
                 return;
             } else {
