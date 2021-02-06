@@ -6195,10 +6195,10 @@ public class InterfaceToTipQaDataService {
             if (!Objects.equals("W", inspStatus) && ("ACCEPTED".equals(stgReceiver.getInspectionStatusCode()) || "REJECTED".equals(stgReceiver.getInspectionStatusCode()))) {
                 if (riRecord != null && !"W".equals(riRecord.getInspStatus())) {
                     StringBuilder sb = new StringBuilder(1024);
-                    sb.append("select PO_DISTRIBUTION_ID, SHIPMENT_LINE_ID ");
-                    sb.append("from TIPQA_RECEIVER_DIST_V ");
-                    sb.append("where HOST_ORDER_NUMBER = :hostOrderNumber ");
-                    SQLQuery query1 = session.createSQLQuery(sb.toString());
+                    sb.append(" select PO_DISTRIBUTION_ID, SHIPMENT_LINE_ID ");
+                    sb.append(" from TIPQA_RECEIVER_DIST_V ");
+                    sb.append(" where HOST_ORDER_NUMBER = :hostOrderNumber ");
+                    SQLQuery query1 = sessionOra.createSQLQuery(sb.toString());
                     query1.setParameter("hostOrderNumber", hostOrderNumber);
                     List<Object[]> resultList = query1.list();
 
