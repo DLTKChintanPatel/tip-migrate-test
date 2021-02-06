@@ -6409,8 +6409,8 @@ public class InterfaceToTipQaDataService {
             lotQtyQuery.setParameter("destinationTypeCode", "INVENTORY");
             lotQtyQuery.setParameter("transactionType", "RETURN TO RECEIVING");
 
-            List<Object[]> lotQtyRecords = lotQtyQuery.list();
-            Object[] lotQtyRecord = lotQtyRecords.get(0);
+            List<Object> lotQtyRecords = lotQtyQuery.list();
+            Number lotQtyRecord = ((Number)lotQtyRecords.get(0));
 
             long poDistributionId = (long) receiverDistRecord[0];
 
@@ -6423,8 +6423,8 @@ public class InterfaceToTipQaDataService {
                         logs);
                 return;
             } else {
-                if(lotQtyRecord[0] != null) {
-                    BigDecimal lotQty = (BigDecimal) lotQtyRecord[0];
+                if(lotQtyRecord != null) {
+                    BigDecimal lotQty = (BigDecimal) lotQtyRecord;
                     BigDecimal qtyReturned = riPoDistribution.getQtyReturned();
                     BigDecimal newValue = qtyReturned == null ? lotQty : qtyReturned.add(lotQty);
                     riPoDistribution.setQtyReturned(newValue);
@@ -6432,11 +6432,11 @@ public class InterfaceToTipQaDataService {
                 try {
                     riPoDistributionsDAO.savePoDistribution(riPoDistribution);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                            "RETURN sent for "+ logTrace +"  adjusted QTY_RETURNED by "+ lotQtyRecord[0],
+                            "RETURN sent for "+ logTrace +"  adjusted QTY_RETURNED by "+ lotQtyRecord,
                             logs);
                 } catch (Exception e) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                            "RETURN adjustment failed for "+ logTrace +" QTY_RETURNED by "+ lotQtyRecord[0],
+                            "RETURN adjustment failed for "+ logTrace +" QTY_RETURNED by "+ lotQtyRecord,
                             logs);
                     throw e;
                 }
