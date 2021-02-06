@@ -96,7 +96,11 @@ public class RiPoDistributionsDAO {
             predicates.add(builder.equal(root.get("hostOrderNumber"), hostOrderNum));
         }
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        return session.createQuery(criteria).list();
+        List<RiPoDistributions> riPoDistributionsList = session.createQuery(criteria).list();
+        for(RiPoDistributions riPO:riPoDistributionsList) {
+            session.evict(riPO);
+        }
+        return riPoDistributionsList;
     }
 
     public RiPoDistributions getRiPoDistributionsByPoDistIdAndHostOrderNum(String receiverNum, String hostOrderNum, String businessUnit, long poDistribuionId) {
