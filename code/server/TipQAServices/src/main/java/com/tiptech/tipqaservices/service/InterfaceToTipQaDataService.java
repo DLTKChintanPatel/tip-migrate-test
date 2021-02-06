@@ -6203,9 +6203,9 @@ public class InterfaceToTipQaDataService {
                     List<Object[]> resultList = query1.list();
 
                     for (Object[] result : resultList) {
-                        Number poDistID = (BigDecimal)result[0];
+                        Number poDistID = (Number)result[0];
                         long poDistributionId = (poDistID != null ? poDistID.longValue() : 0L);
-                        Number shipLineID = (BigDecimal)result[1];
+                        Number shipLineID = (Number)result[1];
                         long shipmentlineId = (shipLineID != null ? shipLineID.longValue() : 0L);
                         BigDecimal quantity = getQuantity(session, poDistributionId, stgReceiver.getHostOrderNumber(), shipmentlineId);
                         RiPoDistributions riPoDistributions = riPoDistributionsDAO.getRiPoDistributionsByPoDistIdAndHostOrderNum(srReceiver.getReceiverNum(), srReceiver.getHostOrderNumber(),
@@ -9904,13 +9904,13 @@ stgSpecificCriteria.getSiteCode() : null,
 
     private BigDecimal getQuantity(Session session, long poDistributionId, String hostOrderNumber, long shipmentlineId) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append("select QUANTITY ");
-        sb.append("from APPS.RCV_TRANSACTIONS ");
-        sb.append("where PO_DISTRIBUTION_ID = :poDistributionId AND ");
-        sb.append("TRANSACTION_ID = : transactionID AND ");
-        sb.append("SHIPMENT_LINE_ID = :shipmentlineId AND ");
-        sb.append("DESTINATION_TYPE_CODE = 'INVENTORY' AND ");
-        sb.append("TRANSACTION_TYPE = 'CORRECT'");
+        sb.append(" select QUANTITY ");
+        sb.append(" from APPS.RCV_TRANSACTIONS ");
+        sb.append(" where PO_DISTRIBUTION_ID = :poDistributionId AND ");
+        sb.append(" TRANSACTION_ID = :transactionID AND ");
+        sb.append(" SHIPMENT_LINE_ID = :shipmentlineId AND ");
+        sb.append(" DESTINATION_TYPE_CODE = 'INVENTORY' AND ");
+        sb.append(" TRANSACTION_TYPE = 'CORRECT'");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("poDistributionId", poDistributionId);
         query.setParameter("transactionID", hostOrderNumber);
