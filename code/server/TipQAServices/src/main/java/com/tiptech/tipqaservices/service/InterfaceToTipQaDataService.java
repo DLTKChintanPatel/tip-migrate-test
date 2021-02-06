@@ -6203,8 +6203,8 @@ public class InterfaceToTipQaDataService {
                     List<Object[]> resultList = query1.list();
 
                     for (Object[] result : resultList) {
-                        long poDistributionId = (long) queryResult[0];
-                        long shipmentlineId = (long) queryResult[1];
+                        long poDistributionId = (queryResult[0] != null ? Long.parseLong(((String) queryResult[0])) : 0L);
+                        long shipmentlineId = (queryResult[1] != null ? Long.parseLong(((String) queryResult[1])) : 0L);
                         BigDecimal quantity = getQuantity(session, poDistributionId, stgReceiver.getHostOrderNumber(), shipmentlineId);
                         RiPoDistributions riPoDistributions = riPoDistributionsDAO.getRiPoDistributionsByPoDistIdAndHostOrderNum(srReceiver.getReceiverNum(), srReceiver.getHostOrderNumber(),
                                 srReceiver.getBusinessUnit(), poDistributionId);
