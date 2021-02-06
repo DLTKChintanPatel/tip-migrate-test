@@ -4795,12 +4795,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Long projectId = hostTransactionRecord[2] == null ? null :((BigDecimal) hostTransactionRecord[2]).longValue();
         Long taskId =  hostTransactionRecord[3] == null ? null : ((BigDecimal) hostTransactionRecord[3]).longValue();
 
-        //if project id or task id is null then there is no Return process needed.
-        if(projectId == null || taskId == null || projectId == 0 || taskId == 0) {
-            stgReceiver.setrStatus("C");
-            return;
-        }
-        stgReceiver.setHostOrderNumber(hostOrderNumber);
+        //stgReceiver.setHostOrderNumber(hostOrderNumber);
         stgReceiver.setTaskId(taskId);
         stgReceiver.setProjectId(projectId);
 
