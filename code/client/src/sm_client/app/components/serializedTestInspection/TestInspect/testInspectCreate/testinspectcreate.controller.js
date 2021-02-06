@@ -2311,7 +2311,7 @@ class TetsInspectionCreateController extends TestInspectController {
             "moduleType":    "TI",
             "businessUnit":  this.userData.businessUnit
         };
-        this.findFormLoaded.ncWorkflowHoldlStatusPrompt = true;
+        this.findFormLoaded.ncWorkflowHoldStatusPrompt = true;
         this.timeout(() => {
             openNcWorkflowHoldStatusPrompt(this, params, deferred);
         }, 0);

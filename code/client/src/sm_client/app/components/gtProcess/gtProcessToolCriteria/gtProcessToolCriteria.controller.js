@@ -90,10 +90,6 @@ class GtProcessToolCriteriaController extends GtProcessController {
         }
     }
 
-    openSkillValidation(params) {
-
-    }
-
     hasTriedValidation (critCode, gtCalResultPk) {
         return this.validationMap.has(`${critCode}:${gtCalResultPk}`);
     }
