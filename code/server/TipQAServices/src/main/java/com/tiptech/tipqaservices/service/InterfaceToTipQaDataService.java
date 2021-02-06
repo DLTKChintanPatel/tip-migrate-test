@@ -6412,7 +6412,8 @@ public class InterfaceToTipQaDataService {
             List<Object> lotQtyRecords = lotQtyQuery.list();
             Number lotQtyRecord = ((Number)lotQtyRecords.get(0));
 
-            long poDistributionId = (long) receiverDistRecord[0];
+            Number poDistID = (Number)receiverDistRecord[0];
+            long poDistributionId = poDistID != null ? poDistID.longValue() : 0L;
 
             RiPoDistributions riPoDistribution = riPoDistributionsDAO.getRiPoDistributionsByPoDistIdAndHostOrderNum(srReceiverNumber,srHostOrderNumber,
                     agentInfo.getBusinessUnit(), poDistributionId);
