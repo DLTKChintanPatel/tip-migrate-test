@@ -6211,7 +6211,8 @@ public class InterfaceToTipQaDataService {
                         RiPoDistributions riPoDistributions = riPoDistributionsDAO.getRiPoDistributionsByPoDistIdAndHostOrderNum(srReceiver.getReceiverNum(), srReceiver.getHostOrderNumber(),
                                 srReceiver.getBusinessUnit(), poDistributionId);
                         if (riPoDistributions != null) {
-                            riPoDistributions.setQtyCorrected(riPoDistributions.getQtyCorrected().add(quantity));
+                            riPoDistributions.setQtyCorrected((
+                                    (riPoDistributions.getQtyCorrected() != null) ? riPoDistributions.getQtyCorrected().add(quantity) : quantity));
                             riPoDistributionsDAO.savePoDistribution(riPoDistributions);
                         }
                     }
