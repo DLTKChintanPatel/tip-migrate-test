@@ -6152,18 +6152,18 @@ public class InterfaceToTipQaDataService {
         Session session = sessionFactory.openSession();
         String hostOrderNumber = interfaceTipQaToOracleDAO.getOriginalHostOrderNumber(sessionOra, stgReceiver.getHostOrderNumber());
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("select SR.*, RI.RI_RECORD_PK, RI.HOST_ORGANIZATION, RI.INSP_STATUS, RI.R_STATUS as RI_R_STATUS, ");
-        sql.append("RI.LOT_QTY as RI_LOT_QTY from SR_RECEIVER SR, RI_RECORD RI ");
-        sql.append("where SR.HOST_ORDER_NUMBER = :parentTransactionId ");
-        sql.append("and SR.BUSINESS_UNIT = :businessUnit ");
-        sql.append("and RI.RECEIVER_NUM = SR.RECEIVER_NUM and RI.BUSINESS_UNIT = SR.BUSINESS_UNIT ");
-        sql.append("and RI.HOST_ORGANIZATION = :hostOraganization ");
+        sql.append(" select SR.*, RI.RI_RECORD_PK, RI.HOST_ORGANIZATION, RI.INSP_STATUS, RI.R_STATUS as RI_R_STATUS, ");
+        sql.append(" RI.LOT_QTY as RI_LOT_QTY from SR_RECEIVER SR, RI_RECORD RI ");
+        sql.append(" where SR.HOST_ORDER_NUMBER = :parentTransactionId ");
+        sql.append(" and SR.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" and RI.RECEIVER_NUM = SR.RECEIVER_NUM and RI.BUSINESS_UNIT = SR.BUSINESS_UNIT ");
+        sql.append(" and RI.HOST_ORGANIZATION = :hostOrganization ");
         Transaction tx = session.beginTransaction();
         try {
             NativeQuery query = session.createNativeQuery(sql.toString());
-            query.setParameter("parentTransactionId", stgReceiver.getParentTransactionId());
+            query.setParameter("parentTransactionId", hostOrderNumber);
             query.setParameter("businessUnit", businessUnit);
-            query.setParameter("hostOraganization", hostOrderNumber);
+            query.setParameter("hostOrganization", stgReceiver.getHostOrganization());
             List<Object[]> records = query.list();
             if (records.isEmpty()) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
