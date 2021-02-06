@@ -6719,8 +6719,7 @@ public class InterfaceToTipQaDataService {
                 if(isCombined) {
                     receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("RI_TRANSACT", receiptNumParam, riRecord.getReceiverNum(),
                             businessUnit);
-                    receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("RI_PO_DISTRIBUTIONS", receiptNumParam, riRecord.getReceiverNum(),
-                            businessUnit);
+
                 }
 
                 boolean alreadyProcessedHostOrderNumber = isCombined && shouldSkipSrReceiver(stgReceiver.getHostOrderNumber(), receiptNumParam, businessUnits);
@@ -6728,6 +6727,8 @@ public class InterfaceToTipQaDataService {
                     srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
                     if (isCombined) {
                         receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("SR_RECEIVER", receiptNumParam, riRecord.getReceiverNum(),
+                                businessUnit);
+                        receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("RI_PO_DISTRIBUTIONS", receiptNumParam, riRecord.getReceiverNum(),
                                 businessUnit);
                     }
                 }

@@ -1565,7 +1565,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     }
 
     public Long insertIntoRcvTransInterfaceForDeliveryEnable(AgentInfoDTO agentInfo, int iter, GHostTrans record, RiPoDistributions riPoDistribution, List<BigDecimal> qtyValues,BigDecimal deliveryQty, String status, Long orgId, Long interfaceTransId, SessionFactory sessionFactoryORA,
-                                                             Long logId, List<AgentLogDTO> logs, Date now, Object[] locatorFields) throws Exception {
+                                                             Long logId, List<AgentLogDTO> logs, Date now) throws Exception {
         Long response = null;
         List<Object[]> queryResult;
         GWarehouse gWarehouse;
@@ -1586,7 +1586,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 String hostOrderNumber = getOriginalHostOrderNumber(session, record.getHostOrderNumber());
                 Object[] receiverData = getReceiverRecordFromView(session, record.getInspOrigin(), hostOrderNumber);
                 Long groupId = getNextGroupIDForRcvInterface(agentInfo, session, logId, logs);
-
+                Object[] locatorFields = getLocatorFields(session, record, riPoDistribution, orgId, iter, status, now, logId, logs, agentInfo);
                 boolean inspectOrigin = "I".equals(record.getInspOrigin());
 
                 //if (riPoDistribution != null) {
@@ -1963,7 +1963,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return locatorInv;
     }
 
-    private Object[] getLocatorFields (Session session, GHostTrans gHostTrans, Long orgId, int iteratorNo, String acceptRejectType, Date now, long logId, List<AgentLogDTO> logs, AgentInfoDTO agentInfo) throws Exception {
+    private Object[] getLocatorFields (Session session, GHostTrans gHostTrans, RiPoDistributions riPoDistrbutions, Long orgId, int iteratorNo, String acceptRejectType, Date now, long logId, List<AgentLogDTO> logs, AgentInfoDTO agentInfo) throws Exception {
         String locationDelimeterSql = "select CONCATENATED_SEGMENT_DELIMITER  " +
                 " from APPS.FND_ID_FLEX_STRUCTURES_VL " +
                 "where ID_FLEX_STRUCTURE_CODE = 'STOCK_LOCATORS'";
@@ -2115,7 +2115,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
         }
 
-        if(gHostTrans.getProjectId() == null || gHostTrans.getTaskId() == null || gHostTrans.getProjectId() == 0 || gHostTrans.getTaskId() == 0) {
+        if(riPoDistrbutions.getProjectId() == null || riPoDistrbutions.getTaskId() == null || riPoDistrbutions.getProjectId() == 0 || riPoDistrbutions.getTaskId() == 0) {
             if(("ACCEPT".equals(acceptRejectType) && !locationEnteredInWarehouse) || restrictedSubInventoryExists) {
                 if(isNullorEmpty(dfltSubInvAcceptLoc)) {
                     String option;
@@ -2468,7 +2468,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     if(quantity.compareTo(zeroAsDecimal) ==0 ){
                         continue;
                     }
-                    Object[] locatorFields = getLocatorFields(session, record, orgId, iter, status, now, logId, logs, agentInfo);
+
                     sql.delete(0, sql.length());
 
                     sql.append("  INSERT INTO APPS.RCV_TRANSACTIONS_INTERFACE ( ");
@@ -2530,11 +2530,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         if(riPoDistributionsList == null || riPoDistributionsList.isEmpty()) {
                             BigDecimal deliveryQty = ((iter == 0) ? deliveryQtyMap.get(Long.valueOf(0L)) : deliveryQtyMap.get(Long.valueOf(-iter)));
                             handleDelivery(agentInfo, iter, record, qtyValues, deliveryQty, acceptReject[iter],
-                                    orgId, interfaceTransId, sessionFactoryORA, logId, logs, now, lotCodeProcess, null, locatorFields);
+                                    orgId, interfaceTransId, sessionFactoryORA, logId, logs, now, lotCodeProcess, null);
                         } else {
                             for(RiPoDistributions riPoDistribution : riPoDistributionsList) {
                                 handleDelivery(agentInfo, iter, record, qtyValues, deliveryQtyMap.get(riPoDistribution.getPoDistributionId()), acceptReject[iter],
-                                        orgId, interfaceTransId, sessionFactoryORA, logId, logs, now, lotCodeProcess, riPoDistribution, locatorFields);
+                                        orgId, interfaceTransId, sessionFactoryORA, logId, logs, now, lotCodeProcess, riPoDistribution);
                             }
                         }
                     }
@@ -2591,11 +2591,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
     private void handleDelivery(AgentInfoDTO agentInfo, int iter, GHostTrans record, List<BigDecimal> qtyValues,
                                 BigDecimal deliveryQty, String status, Long orgId, Long interfaceTransId, SessionFactory sessionFactoryORA,
-                                Long logId, List<AgentLogDTO> logs, Date now, Boolean lotCodeProcess, RiPoDistributions riPoDistribution, Object[] locatorFields) throws Exception {
+                                Long logId, List<AgentLogDTO> logs, Date now, Boolean lotCodeProcess, RiPoDistributions riPoDistribution) throws Exception {
         if(deliveryQty != null) {
             Boolean enableOkay = true;
             Long interfaceTransIdForLotCode = insertIntoRcvTransInterfaceForDeliveryEnable(agentInfo, iter, record, riPoDistribution, qtyValues, deliveryQty, status,
-                    orgId, interfaceTransId, sessionFactoryORA, logId, logs, now, locatorFields);
+                    orgId, interfaceTransId, sessionFactoryORA, logId, logs, now);
             enableOkay &= (notNull(interfaceTransIdForLotCode));
             if (lotCodeProcess) {
                 enableOkay &= processLotSnTraceableDeliveryEnabled(agentInfo, record, orgId, interfaceTransIdForLotCode, sessionFactoryORA, logId, logs, now);

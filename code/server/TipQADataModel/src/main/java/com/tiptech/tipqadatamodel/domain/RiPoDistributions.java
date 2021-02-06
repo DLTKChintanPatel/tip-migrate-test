@@ -80,6 +80,9 @@ public class RiPoDistributions extends DomainBase {
     }
 
     public void setProject(String project) {
+        if(String.valueOf(0).equals(project)) {
+            project = null;
+        }
         this.project = project;
     }
 

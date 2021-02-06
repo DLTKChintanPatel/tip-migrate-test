@@ -5192,7 +5192,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 Number poLine = ((Number) queryResult[7]);
                 stgPoDistribution.setPoLine( isNull(poLine) ? null :  poLine.longValue());
                 stgPoDistribution.setPoNumber((String) queryResult[5]);
-                stgPoDistribution.setProject((String)queryResult[12]);
+                String projectStr = (String)queryResult[12];
+
+                stgPoDistribution.setProject(StringHelper.isNullorEmpty(projectStr) ? String.valueOf(0):projectStr);
 
                 Number numberValue = ((Number) queryResult[10]);
                 stgPoDistribution.setProjectId(isNull(numberValue) ? 0L : numberValue.longValue());
