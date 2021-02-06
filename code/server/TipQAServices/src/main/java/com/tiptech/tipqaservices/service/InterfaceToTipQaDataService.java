@@ -6373,7 +6373,7 @@ public class InterfaceToTipQaDataService {
 
         if(records.isEmpty()) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "RETURN sent for "+ logTrace +" no matching SR_RECEIVER found, could not adjust Quantity Retuned.",
+                    "RETURN sent for "+ logTrace +" no matching SR_RECEIVER found, could not adjust Quantity Returned.",
                     logs);
             return;
         }
