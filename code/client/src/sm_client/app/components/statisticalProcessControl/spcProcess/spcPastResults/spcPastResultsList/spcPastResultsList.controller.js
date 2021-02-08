@@ -1,4 +1,4 @@
-// LINT_TAG EC4A933E98CAC7CE31232CF98A49AC71D7BD533447A2FB3CC57FAC6A3051852D
+// LINT_TAG E908A3375862C5CB630BEFC95A6BBB37D5607561D15B4F7E63EF9CB6D0AFF407
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller';
@@ -52,6 +52,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            e.component.beginUpdate();
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.spcPastResultsGridContainer);
 
@@ -86,6 +87,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
+                    e.component.option(0);
                     self.spcPastResultsRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.spcPastResultsRowData) {
                         this.domain.currentSelectedRecord = self.spcPastResultsRowData;
@@ -109,6 +111,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
                         });
                 }
             }
+            e.component.endUpdate();
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.spcPastResultsGridContainer, self.spcPastResultsGridGenericName);
@@ -138,7 +141,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
             'businessUnit': this.domain.currentSelectedRecord.businessUnit
         };
         dataGrid.selectRows(key, false);
-        dataGrid.option('focusedRowIndex', this.domain.currentRecordIndex);
+        dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
     }
 }
 
