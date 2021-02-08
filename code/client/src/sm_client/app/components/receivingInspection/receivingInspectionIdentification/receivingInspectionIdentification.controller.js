@@ -1822,6 +1822,24 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "drilldownClickEventName": "modelNumberDrillDownOpen",
                 "helpdoc_key":             "END_USE_PART_MODEL_NUMBER"
             },
+            {
+                "id":                      "inspRequired",
+                "elementType":             "uicheckbox",
+                "displayLabelID":          "INSPECTION_REQUIRED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":               255,
+                "bindValue":               "inspRequired",
+                "ngChangeEventName":       "valueChanged",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+            },
         ];
     }
 

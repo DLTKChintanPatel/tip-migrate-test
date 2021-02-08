@@ -211,18 +211,14 @@
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INCREASE_LEVEL_PROCESS_SCREEN_AUDIT_TRAIL_RECORDING}}">{{vm.vari[0].COMPLAINT_HANDLING_VERSION}}</legend>
                                 <div class="row">
-                                    <div class="col-md-4 col-sm-6">
-                                        <label style="float:right">{{vm.vari[0].MEDICAL_DEVICE_MFG}}</label>
-                                    </div>
-                                    <div class="col-md-1 col-sm-1">
+                                    <div class="col-md-12">
+                                        <label style="width: 200px;">{{vm.vari[0].MEDICAL_DEVICE_MFG}}</label>
                                         <input type="radio" ng-model="vm.domain.currentBuRecord.complaintHandlingType" value="MED" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].MEDICAL_DEVICE_MFG, 'Complaint_Handling_Version_GB', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:16')" >
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-4 col-sm-6">
-                                        <label style="float:right">{{vm.vari[0].STANDARD_COMPLAINT_HANDLING}}</label>
-                                    </div>
-                                    <div class="col-md-1 col-sm-1">
+                                    <div class="col-md-12">
+                                        <label style="width: 200px;">{{vm.vari[0].STANDARD_COMPLAINT_HANDLING}}</label>
                                         <input type="radio" ng-model="vm.domain.currentBuRecord.complaintHandlingType" value="STD" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].STANDARD_COMPLAINT_HANDLING, 'Complaint_Handling_Version_GB', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:17')" >
                                     </div>
                                 </div>

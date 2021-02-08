@@ -1,5 +1,5 @@
 
-// LINT_TAG C567598FF05098D059A60374EB18C75D83F012EE8D20F1BA09BBDD59D67C9C0D
+// LINT_TAG A0F5EB125D7E429B498761248F5CB36BA90A3BD3582D40E303BA7A0A79FFC05
 'use strict';
 
 class Enums {
@@ -752,7 +752,7 @@ class Enums {
         this.RI_MASTER_RELATION_LIST_GRID_CONTAINER = "riMasterRelationListGridContainer";
         this.RI_MASTER_RELATION_LIST_GENERIC_NAME = "riMasterRelationListGenericName";
         this.RI_MASTER_SAMPLING_LIST_GRID_CONTAINER = "riMasterRelationSamplingListGridContainer";
-        this.RI_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME = "riMasterRelationSamplingListGeneraicName";
+        this.RI_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME = "riMasterRelationSamplingListGenericName";
         this.SKIP_LOT_HISTORY_LIST_GRID_CONTAINER = "skipLotHistoryListGridContainer";
         this.SKIP_LOT_HISTORY_LIST_GENERIC_NAME = "skipLotHistoryListGenericName";
         this.FIRST_RECEIPT_HISTORY_LIST_GRID_CONTAINER = "firstReceiptHistoryListContainer";
