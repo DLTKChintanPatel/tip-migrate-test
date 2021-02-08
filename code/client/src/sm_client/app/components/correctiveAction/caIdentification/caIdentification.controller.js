@@ -1,4 +1,4 @@
-// LINT_TAG 6E42E82D5ED9863DD7844C0329E72D1B5D1CD089BF25F1EF39EBEFC1D1905E15
+// LINT_TAG 153D2077E515ECB4F441614BFC15EDD81DD57492AD18149324E35ECE0E6299C3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4581,7 +4581,7 @@ class CaIdentificationController extends CorrectiveActionController {
         };
         gridConfig.onEditingStart = (e) => {
             let index = this.associatedPartNumbersListResult.indexOf(e.data);
-            if (this.caRecord.caStatus != "NEW" || !this.domain.userHasEditAccess) {
+            if (!this.caRecord || (this.caRecord.caStatus !== 'NEW' && !((this.caRecord.caStatus == 'WA' || this.caRecord.caStatus == 'WCL' || this.caRecord.caStatus == 'CLS') && this.caType && this.caType.editAssocPartsWoReverse == 'T')) || !this.domain.userHasEditAccess) {
                 e.cancel = true;
             } else if (this.addingAssociatedPN && this.associatedPNRowIndex != index) {
                 e.cancel = true;
@@ -4601,7 +4601,7 @@ class CaIdentificationController extends CorrectiveActionController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.caRecord.caStatus == 'NEW' && self.domain.userHasEditAccess) {
+                        if ((self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS') && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPartNumberFindForm(${options.rowIndex})"></i>`)(self.identScope));
                         }
                     };
@@ -4622,7 +4622,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                 }
                             }
                         });
-                        if (self.caRecord.caStatus == 'NEW' && self.domain.userHasEditAccess) {
+                        if ((self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS') && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPartNumberFindForm(${options.rowIndex})">`;
