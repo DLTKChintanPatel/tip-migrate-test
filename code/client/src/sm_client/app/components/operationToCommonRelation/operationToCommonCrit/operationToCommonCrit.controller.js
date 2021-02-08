@@ -1,4 +1,4 @@
-// LINT_TAG 5350025F1D225F8A0BED2DC9FC3B890BC3279505DB7259B46B90D057B3D6AFFC
+// LINT_TAG 50FA4833312BA3E8C3EF0B0B13A5525016A0F98A631EB4EBEC02472DB8C2435E
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -215,6 +215,22 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                 }
             });
         };
+
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            if (!e.row) {
+                return;
+            }
+
+            if (e.dataField == 'critCodeOrder') {
+                e.editorOptions.maxLength = 10;
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.critCodeOrder = args.value;
+                    self.relationDataEdited = true;
+                };
+            }
+        };
+
         gridConfig.onEditingStart = (row) => {
             if (this.currentSelectedRecord != row.data && this.relationDataEdited) {
                 row.cancel = true;
