@@ -1,4 +1,4 @@
-// LINT_TAG A281A746137DBDFCC4D21008DBCB7D494E40CC28887786EE5F4F176BAF470528
+// LINT_TAG C94DCF172FC4D893FADA6552EA38C94545234B0C71B9B51095D8BE703A8F4C72
 'use strict';
 import $log from 'hlog';
 
@@ -25,9 +25,7 @@ class OperationToCommonCritService {
                 "alignment":    'center',
                 "dataField":    'critCodeOrder',
                 "caption":      lang.DISPLAY_ORDER,
-                "sortOrder":    'asc',
-                "visible":      false,
-                "allowEditing": false
+                "allowEditing": true
             },
             {
                 "alignment":    'center',
