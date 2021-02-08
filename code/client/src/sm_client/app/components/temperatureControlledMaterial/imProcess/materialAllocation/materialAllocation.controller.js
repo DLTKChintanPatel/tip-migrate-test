@@ -1,4 +1,4 @@
-// LINT_TAG C95793CF651AAC1B9BFC412F51A880B453F0D9BEC27A62D311CCFBCB45DAF9C4
+// LINT_TAG AB7596F63A8DCB8559EE01EE55D637BE8A9BAF18FE49F86D4A76CCB60FD3A5B0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -149,7 +149,8 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             $log.info('onContentReady');
-            this.domain.upperGridData = e.component.getVisibleRows().map(row => row.data);
+            // causing the filter to always remove other rows.
+            //this.domain.upperGridData = e.component.getVisibleRows().map(row => row.data);
             if (self.domain.upperGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.domain.currentUpperSelectedRecord;
@@ -203,7 +204,8 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            this.domain.lowerGridData = e.component.getVisibleRows().map(row => row.data);
+            //filter causing rows to disappear
+            //this.domain.lowerGridData = e.component.getVisibleRows().map(row => row.data);
             if (self.domain.lowerGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.domain.currentLowerSelectedRecord;
