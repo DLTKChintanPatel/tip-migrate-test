@@ -1,4 +1,4 @@
-// LINT_TAG DB61A152B93ED76DEDBF09FF36E95CEED7634CFE749BA06474636614BE778EF7
+// LINT_TAG 43F62C177A0749CCB7F6436ED0C33D2DDEC6C95125F90B9AA841BB52997A174E
 'use strict';
 import $log from 'hlog';
 
@@ -283,6 +283,16 @@ class OperationCodeListService {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
                 "caption":   lang.WITNESS_APPROVAL_GROUP
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'allowGroupOpCompletion',
+                "caption":            lang.ALLOW_GROUP_OPERATION_COMPLETION,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.allowGroupOpCompletion == 'T' || data.allowGroupOpCompletion == true) ? true : false;
+                    return cellvalue;
+                },
             }
         ];
         return columns;
