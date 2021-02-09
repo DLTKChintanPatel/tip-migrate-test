@@ -1,4 +1,4 @@
-// LINT_TAG 169ECDE2F758D5059B7895AE9442891FE84100715A9BFFFE73B7EC3DBCEC93AB
+// LINT_TAG E79C6009367FA5CD6F935F8F9F4F51886F5BD2402F3152CB7AB74A67F882A324
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1053,7 +1053,7 @@ class WOOpStepRelController extends WorkInstructionController {
     openOperationFindForm(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if ((self.opRecordedEdited && this.gridKey != this.selectedStep) || (this.gridKey && this.gridKey.fromHost == "T" && !this.allowEditRouteFromHost) || (this.gridKey && this.gridKey.operationStatus != 'W')) {
+        if ((self.opRecordedEdited && this.gridKey != this.selectedStep) || (this.gridKey && this.gridKey.fromHost == "T" && !this.allowEditRouteFromHost) || (this.gridKey && this.gridKey.operationStatus != 'W' && this.gridKey.operationStatus != 'A')) {
             return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
