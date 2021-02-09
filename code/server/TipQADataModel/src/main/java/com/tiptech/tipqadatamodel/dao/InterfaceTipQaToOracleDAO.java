@@ -2115,7 +2115,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
         }
 
-        if(riPoDistrbutions.getProjectId() == null || riPoDistrbutions.getTaskId() == null || riPoDistrbutions.getProjectId() == 0 || riPoDistrbutions.getTaskId() == 0) {
+        if(riPoDistrbutions == null ||
+                riPoDistrbutions.getProjectId() == null ||
+                riPoDistrbutions.getTaskId() == null ||
+                riPoDistrbutions.getProjectId() == 0L ||
+                riPoDistrbutions.getTaskId() == 0L) {
             if(("ACCEPT".equals(acceptRejectType) && !locationEnteredInWarehouse) || restrictedSubInventoryExists) {
                 if(isNullorEmpty(dfltSubInvAcceptLoc)) {
                     String option;
@@ -2223,7 +2227,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         if(locationControlRecord[8] != null) {
             sql.append(" and SEGMENT5 = :segment5 ");
         }
-        sql.append(" and PROJECT_ID = :projectId and TASK_ID = :taskId ");
+        if (gHostTrans != null && gHostTrans.getProjectId() != null && gHostTrans.getProjectId() > 0L) {
+            sql.append(" and PROJECT_ID = :projectId ");
+        }
+        if (gHostTrans != null &&  gHostTrans.getTaskId() != null && gHostTrans.getTaskId() > 0L) {
+            sql.append(" and TASK_ID = :taskId ");
+        }
 
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("orgId", orgId);
@@ -2243,9 +2252,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         if(locationControlRecord[8] != null) {
             query.setParameter("segment5", locationControlRecord[8]);
         }
-
-        query.setParameter("projectId", gHostTrans.getProjectId());
-        query.setParameter("taskId", gHostTrans.getTaskId());
+        if (gHostTrans != null && gHostTrans.getProjectId() != null && gHostTrans.getProjectId() > 0L) {
+            query.setParameter("projectId", gHostTrans.getProjectId());
+        }
+        if (gHostTrans != null &&  gHostTrans.getTaskId() != null && gHostTrans.getTaskId() > 0L) {
+            query.setParameter("taskId", gHostTrans.getTaskId());
+        }
         query.setParameter("subInvLoc", subInvLoc);
         return query.list();
 
@@ -2263,7 +2275,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         StringBuilder sql = new StringBuilder(1024);
         sql.append(" select a.APPLICATION_COLUMN_NAME  SEGMENT ");
         sql.append(" from APPS.FND_ID_FLEX_SEGMENTS_VL a");
-        sql.append(" where a.APPLICATION_ID = 401 AND a.id_flex_code = 'MTLL' ");
+        sql.append(" where a.APPLICATION_ID = 401 AND a.id_flex_code = 'MTLL' ");   //401 is Purchasing Category
         sql.append(" and a.ID_FLEX_NUM = (select ID_FLEX_NUM from APPS.FND_ID_FLEX_STRUCTURES where ID_FLEX_CODE = 'MTLL' ) ");
         sql.append(" and a.ENABLED_FLAG = 'Y' AND a.DISPLAY_FLAG = 'Y' ");
         sql.append(" order BY a.SEGMENT_NUM" );
