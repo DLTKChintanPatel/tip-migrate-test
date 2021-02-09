@@ -1,4 +1,4 @@
-// LINT_TAG F3D4BEA0BA53F773E6EF260E7589FBDECC60EAB3179099CD836373727F64AD7D
+// LINT_TAG 80FA07BBDC1CDD08FEB59BB6F8737351EF1A27F976872F09417AE7B07B18CBE4
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -58,6 +58,7 @@ class SnParamsDeviceApprController extends SnParamsController {
         angular.element("#skillLevelQuery").modal("hide");
         if (selectedRow && selectedRow.skillLevel) {
             this.domain.selectedListRow.deviceApprSkillLevel = selectedRow.skillLevel;
+            this.dataChanged();
         }
     }
 
