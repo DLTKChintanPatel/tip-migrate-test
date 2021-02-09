@@ -1,4 +1,4 @@
-// LINT_TAG C13404BB2C6934BD91229B463BF862659F36B0B48966DAC914629AA5619E5446
+// LINT_TAG A82640F271F05E7462D41D761ADC3D2F2D29C269FDF210EE77018B99733E2EE4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2233,7 +2233,7 @@ class ShopFloorExecutionController extends ComponentController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig.export = {
-            "enabled": false
+            "enabled": true
         };
         gridConfig.height = 200;
         return gridConfig;
@@ -12219,7 +12219,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completeAllOpenQtyValidation(completableQty) {
-        if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
+        if ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
             let openQty = 0;
             if (this.domain.batchList.length > 0) {
                 this.domain.batchList.forEach(batchRecord => {

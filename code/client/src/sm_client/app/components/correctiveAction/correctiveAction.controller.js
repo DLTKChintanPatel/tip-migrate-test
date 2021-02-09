@@ -1,4 +1,4 @@
-// LINT_TAG AD24412EFD06779E258012129B49BF7593ACD707F1C0D2B7FC60348665808ED1
+// LINT_TAG 66B6A8C68A4444834729820F72AC8DD601F227CB865403E311BFE5B164DFAFA6
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1321,7 +1321,7 @@ class CorrectiveActionController extends ComponentController {
             elementToView.isLockIconVisible = true;
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = this.isFromCaUIConfig || this.isStatusViewOnly || super.objectIsEmpty(this.caRecord);
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
