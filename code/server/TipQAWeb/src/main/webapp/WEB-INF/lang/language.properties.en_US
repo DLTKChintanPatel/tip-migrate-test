@@ -10144,3 +10144,4 @@ WARN_CONTAINMENT_IMPLEMENTED_LETTER=The 'Containment Implemented' checkbox must 
 WARN_ERA_IMPLEMENTED_LETTER=The 'ERA Implemented' checkbox must be checked before processing this Corrective Action for letter
 WARN_D2_PROBLEM_DEFINED_LETTER=The 'D2 Discrepancy Defined' checkbox must be checked before processing this Corrective Action for letter
 PLEASE_SET_THE_INITIAL_DOCUMENT_REVISION=Please set the Initial Document Revision
+THE_OPERATION_IS_ENABLED_FOR_CUSTOM_DATA_CAPTURE_BUT_NO_DATA_SEGMENT_HAS_BEEN_ASSOCIATED = The operation is enabled for custom data capture but no data segment has been associated. 
