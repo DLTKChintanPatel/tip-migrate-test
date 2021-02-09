@@ -1,4 +1,4 @@
-// LINT_TAG 7042BFE36E6AAC612F388F7EDF420C9179E5082BBC1F8DDC91CF3D0F73ACE080
+// LINT_TAG A82640F271F05E7462D41D761ADC3D2F2D29C269FDF210EE77018B99733E2EE4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2233,7 +2233,7 @@ class ShopFloorExecutionController extends ComponentController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig.export = {
-            "enabled": false
+            "enabled": true
         };
         gridConfig.height = 200;
         return gridConfig;
