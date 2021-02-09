@@ -1,4 +1,4 @@
-// LINT_TAG 67E304E8D0EB3F20331FF9663AA7CF77F0993842AD3AC9A620B3F4A4C16D5BA4
+// LINT_TAG B6012C7A08CA1293BA4F175F4334CB44CB12E82DC57373068E8351F9911F4844
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -19,6 +17,7 @@ import java.util.List;
 import static java.util.Objects.isNull;
 import com.tiptech.tipqadatamodel.dto.SFEClockAPIRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -79,7 +78,10 @@ public class SfeClockDAO extends BaseDAO {
                 " and G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV " +
                 " and G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = SFE_CLOCK.BUSINESS_UNIT ");
         sql.append(" where SFE_CLOCK.BUSINESS_UNIT = :businessUnit ");
-        sql.append(" and SFE_CLOCK.WORK_ORDER = :workOrder ");
+
+        if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
+            sql.append(" and SFE_CLOCK.WORK_ORDER = :workOrder ");
+        }
 
         sql.append(" and SFE_CLOCK.CLOCK_IN_OUT_TIME >= :startDate ");
 
@@ -91,7 +93,9 @@ public class SfeClockDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
-        query.setParameter("workOrder", req.getWorkOrder());
+        if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
+            query.setParameter("workOrder", req.getWorkOrder());
+        }
 
         if(req.getStartDate() != null) {
             query.setParameter("startDate", req.getStartDate());

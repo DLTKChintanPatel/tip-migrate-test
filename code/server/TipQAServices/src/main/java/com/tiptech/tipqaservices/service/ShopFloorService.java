@@ -1,4 +1,4 @@
-// LINT_TAG 483D56585E87B5388AAF5CCBC7AC61198F600997A9C0113BF02DA8886B8A872F
+// LINT_TAG 10AD1FF2644B78C668831A8315332823351287B17419B199C34636C3FC4BE954
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1468,11 +1468,16 @@ public class ShopFloorService {
 
     public SFEClockAPIResponseDTO getViewTimeForAPI (SFEClockAPIRequestDTO req ) throws Exception {
         SFEClockAPIResponseDTO response = new SFEClockAPIResponseDTO();
-        if(isNullorEmpty(req.getWorkOrder()) ) {
-            response.setMessage( "Work Order is Required" );
+        if( req.getStartDate() == null ) {
+            response.setMessage( "Starting date is Required" );
         } else if(isNullorEmpty(req.getBusinessUnit()) ) {
             response.setMessage( "Business Unit is Required" );
         }
+
+        if(req.getEndDate() == null) {
+            req.setEndDate(dateUtils.getCurrentDBDate());
+        }
+
         List<SfeClockApiDTO> sfeClockList = sfeClockDAO.getSfeClockApiData(req);
         response.setSfeClockList( sfeClockList );
         return response;
