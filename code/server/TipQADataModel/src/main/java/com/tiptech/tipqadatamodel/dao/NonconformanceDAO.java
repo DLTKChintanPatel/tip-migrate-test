@@ -1,4 +1,4 @@
-// LINT_TAG 3F9A1AA4A43AD291A538064440F0831352BDA9132CBF700892EC1BED017518B
+// LINT_TAG E461DFDE9C359FECAC3F2BBC17303015ECB4939C70D8EC1B8CA3E0EEA4F1185
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
@@ -159,7 +160,10 @@ public class NonconformanceDAO extends BaseDAO {
     
     @Autowired
     private ProjectAccess projectAccess;
-    
+
+    @Autowired
+    private RiSerialsDAO riSerialsDAO;
+
     //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
     
     public List<Nonconform> getPortalNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) throws Exception {
@@ -1165,9 +1169,12 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     //mwi 6/7/2016 #31965
-    
     public NcSerialMaster getNcSerialMaster(long ncsn, String serialNumber, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getNcSerialMaster(session, ncsn, serialNumber, aBusinessUnit);
+    }
+
+    public NcSerialMaster getNcSerialMaster(Session session, long ncsn, String serialNumber, String aBusinessUnit) {
         Criteria cr = session.createCriteria(NcSerialMaster.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("sn", serialNumber));
@@ -3703,6 +3710,13 @@ public class NonconformanceDAO extends BaseDAO {
                         BeanUtils.copyProperties(riTransact, riTransactHist);
                         session.save(riTransactHist);
                         session.update(riTransact);
+                        if (!StringHelper.isNullorEmpty(update.getOldSerialNum()) && !update.getNewSerialNum().equals(update.getOldSerialNum())) {
+                            inactivatePreviousRiSerial(session, riTransact.getReceiverNum(), riTransact.getPartNumber(),
+                                    update.getOldSerialNum(), riTransact.getBusinessUnit());
+                        }
+                        if (!StringHelper.isNullorEmpty(update.getNewSerialNum())) {
+                            createOrUpdateRiSerialFromRiTransact(session, riTransact);
+                        }
                     }
                 }
                 cr = session.createCriteria(SnTransHist.class);
@@ -6070,5 +6084,32 @@ public class NonconformanceDAO extends BaseDAO {
                 .collect(Collectors.toList());
 
         return ncWorkflowHoldSerialsList;
+    }
+
+    private void inactivatePreviousRiSerial(Session session, String receiverNum, String partNum, String serialNum, String businessUnit) {
+        try {
+            riSerialsDAO.inactivateRiSerial(session, receiverNum, partNum, serialNum, businessUnit);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
+    }
+
+    private void createOrUpdateRiSerialFromRiTransact(Session session, RiTransact riTransact) {
+        try {
+            List<RiSerial> riSerialList = riSerialsDAO.getRiSerialList(session, riTransact.getReceiverNum(), riTransact.getPartNumber(),
+                    riTransact.getBeginningSn(), riTransact.getBusinessUnit(), "");
+            if (riSerialList == null || riSerialList.size() == 0) {
+                RiSerial riSerial = riSerialsDAO.prepareNewRiSerialFromRiTransact(riTransact);
+                riSerialsDAO.saveSISerials(session, riSerial);
+            } else {
+                RiSerial riSerial = riSerialList.get(0);
+                if ("I".equals(riSerial.getRStatus())) {
+                    riSerial.setRStatus("A");
+                    riSerialsDAO.saveSISerials(session, riSerial);
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
     }
 }
