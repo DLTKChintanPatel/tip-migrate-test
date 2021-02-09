@@ -6,8 +6,8 @@ import java.util.List;
 
 public class DeltekToQAOptions {
     //Public properties only; don't generate getter/setters
-    @JsonProperty("AllowOrgFiltering")
-    public Boolean allowOrgFiltering;
+    @JsonProperty("AllowOrgIdFiltering")
+    public Boolean allowOrgIdFiltering;
 
     @JsonProperty("StartDate")
     public String startDate;
@@ -87,7 +87,7 @@ public class DeltekToQAOptions {
     @Override
     public String toString() {
         return "DeltekToQAOptions{" +
-                "allowOrgFiltering=" + allowOrgFiltering +
+                "allowOrgIdFiltering=" + allowOrgIdFiltering +
                 ", startDate='" + startDate + '\'' +
                 ", revisionControl=" + revisionControl +
                 ", unitOfMeasureControl=" + unitOfMeasureControl +

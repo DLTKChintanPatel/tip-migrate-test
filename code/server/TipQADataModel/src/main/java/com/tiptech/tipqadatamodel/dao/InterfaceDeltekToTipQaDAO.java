@@ -1100,7 +1100,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append(viewName);
         sql.append(" where 1=1 ");
         addHostOrganizationFilter(agentOptions, sql);
-        if (agentOptions.allowOrgFiltering) {
+        if (agentOptions.allowOrgIdFiltering) {
             addOrganizationIdFilter(agentOptions, sql, agentInfo);
         }
         sql = appendLastRun(sql);
