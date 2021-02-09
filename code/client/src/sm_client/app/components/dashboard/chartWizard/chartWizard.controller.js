@@ -1,4 +1,4 @@
-// LINT_TAG F3EE402BF56380206EBC589E9BEFAC5CE5626B89341C404544090D9453A5215
+// LINT_TAG 78EF139F453064F173B4F54CA8E06E198983D1435DCCD1F694F79011CDC4849D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -19,6 +19,7 @@ class ChartWizardController extends ComponentController {
         REST.set(this, dataService);
         this.vari;
         this.canSaveChart = false;
+        this.addingChart = false;
 
         super.activate();
 
@@ -189,6 +190,7 @@ class ChartWizardController extends ComponentController {
                                     // self.fieldsForYAxisDropDown = self.fieldsForQueryType.filter(function (item) {
                                     //     return queryDetails.columnList.indexOf(item.id) !== -1;
                                     // });
+                                    this.addingChart = false;
                                     angular.element('#AddChartWizardModal').modal('show');
                                 });
                         });
@@ -347,6 +349,7 @@ class ChartWizardController extends ComponentController {
         this.addChart.yAxis = 'Value';
         this.addChart.queryId = 0;
         this.addChart.chartPointsToPlot = 1;
+        this.addingChart = true;
     }
 
     chartModified() {
