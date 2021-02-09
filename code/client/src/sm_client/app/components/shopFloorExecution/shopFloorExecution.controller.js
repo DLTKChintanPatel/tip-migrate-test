@@ -1,4 +1,4 @@
-// LINT_TAG C13404BB2C6934BD91229B463BF862659F36B0B48966DAC914629AA5619E5446
+// LINT_TAG 7042BFE36E6AAC612F388F7EDF420C9179E5082BBC1F8DDC91CF3D0F73ACE080
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12219,7 +12219,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completeAllOpenQtyValidation(completableQty) {
-        if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
+        if ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
             let openQty = 0;
             if (this.domain.batchList.length > 0) {
                 this.domain.batchList.forEach(batchRecord => {
