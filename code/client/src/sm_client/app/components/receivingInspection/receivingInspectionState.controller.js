@@ -1,4 +1,4 @@
-// LINT_TAG 76D6299E630B63816032BB9260A941CD60FA24C5C39913605BE7007F9A6203BB
+// LINT_TAG B600A12A1085C87AD2709A76194330F61F5C59AAC1FC89DDA69B598B638BACEC
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -940,6 +940,18 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.unlockRecord(this.domain.currentSelectedRI.risn);
     }
 
+    createMapOfCorrespondingOldByNewSn() {
+        let correspondingOldSnBySn = [];
+        this.keyDataOriginalData.forEach(oldRow => {
+            this.keyDataCurrentData.forEach(newRow => {
+                if (oldRow.riTransactPk == newRow.riTransactPk && oldRow.beginningSn != newRow.beginningSn) {
+                    correspondingOldSnBySn.push({ "oldSerialNum": oldRow.beginningSn, "newSerialNum": newRow.beginningSn });
+                }
+            });
+        });
+        return correspondingOldSnBySn;
+    }
+
     modifyKeyDataClickOk() {
         let fromHost = false;
         for (let row of this.keyDataCurrentData) {
@@ -1126,7 +1138,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             "risn":         this.domain.currentSelectedRI.risn,
             "businessUnit": this.userData.businessUnit,
             "transactList": this.keyDataCurrentData,
-            "serialOnly":   false
+            "serialOnly":   false,
+            "riModifyKeyDataUpdateDTOList": this.createMapOfCorrespondingOldByNewSn()
         };
         this.receivingInspectionService.saveRITransactList(params).then(data => {
             if ( data.message ) {
