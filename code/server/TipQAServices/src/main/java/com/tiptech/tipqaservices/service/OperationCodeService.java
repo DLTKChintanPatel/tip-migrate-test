@@ -1,4 +1,4 @@
-// LINT_TAG 94EAE91AD159A0E1D656F8EB1D365616590BB042AD1A2651C65F73312D65427A
+// LINT_TAG 609F529ADCEFD3CC3D7E00F6D509C89651D4F73AF7D09E84DA409BBFB03D241A
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
@@ -819,6 +820,22 @@ public class OperationCodeService {
             }
         }
         return associatedRecords;
+    }
+
+    public List<SnSpecInstructions> getInstructionsAssociatedToTheRouteStepInactivated(List<GRouteOperationSteps> routeSteps, List<String> buList, GManufacturingPlan plan) {
+        List<SnSpecInstructions> instructionsInactivated = new ArrayList<>();
+        for(GRouteOperationSteps routeStep: routeSteps) {
+            List<SnSpecInstructions> instructions = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(routeStep.getOperationCode(), routeStep.getStepOrder(),
+                    routeStep.getStepOrderSub(), routeStep.getPlanNumber(),
+                    routeStep.getPlanRevision(), plan.getPartNumber(), plan.getPartRevision(), null, null, buList);
+            for (SnSpecInstructions instruction : instructions) {
+                SnSpecInstructions instructionInactivated = new SnSpecInstructions();
+                BeanUtils.copyProperties(instruction, instructionInactivated);
+                instructionInactivated.setRStatus("I"); // inactivating the record
+                instructionsInactivated.add(instructionInactivated);
+            }
+        }
+        return instructionsInactivated;
     }
 
     public GOperation getPlanSpecificOperation(String operationCode, Long planNumber, Long planRevision, List<String> businessUnitList) {
