@@ -1,4 +1,4 @@
-// LINT_TAG A2CBF22A7CCB923856663CA42D4BF0B5235A0405915974F5ACAD0105FAA81F0A
+// LINT_TAG 1E7E7A1214CACC6244F1791F18FF4BC7B92B126D726CCDB254BB6AC35FFD8195
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4784,9 +4784,37 @@ public class ReceivingInspectionService {
 
         Map<String, String> correspondingOldSnBySN = new HashMap<>();
         if (req.getRiModifyKeyDataUpdateDTOList() != null && req.getRiModifyKeyDataUpdateDTOList().size() > 0) {
+            Map<String, String> correspondingNewSnByOldSn = new HashMap<>();
+            Map<String, RiTransact> riTransactBySn = new HashMap<>();
             correspondingOldSnBySN = req.getRiModifyKeyDataUpdateDTOList().stream()
                     .collect(toMap(RiModifyKeyDataUpdateDTO::getNewSerialNum, RiModifyKeyDataUpdateDTO::getOldSerialNum));
+
+            correspondingNewSnByOldSn = req.getRiModifyKeyDataUpdateDTOList().stream()
+                    .collect(toMap(RiModifyKeyDataUpdateDTO::getOldSerialNum, RiModifyKeyDataUpdateDTO::getNewSerialNum));
+
+            riTransactBySn = req.getTransactList().stream()
+                    .collect(toMap(RiTransact::getBeginningSn, Function.identity()));
+
+            List <String> oldSerials = new ArrayList<>();
+            Set <String> newSerials = new HashSet<>();
+            for (RiModifyKeyDataUpdateDTO item : req.getRiModifyKeyDataUpdateDTOList()) {
+                if (!isNullorEmpty(item.getOldSerialNum())) {
+                    oldSerials.add(item.getOldSerialNum());
+                }
+                if (!isNullorEmpty(item.getNewSerialNum())) {
+                    newSerials.add(item.getNewSerialNum());
+                }
+            }
+            for(String oldSerial : oldSerials) {
+                if (!newSerials.contains(oldSerial)) {
+                    RiTransact riTransact = riTransactBySn.get(correspondingNewSnByOldSn.get(oldSerial));
+                    if (!isNull(riTransact)) {
+                        riSerialsDAO.inactivateRiSerial(session, riTransact.getReceiverNum(), riTransact.getPartNumber(), oldSerial, riTransact.getBusinessUnit());
+                    }
+                }
+            }
         }
+
         for(RiTransact rt : req.getTransactList()) {
             transactMinInfo(rt, riRecord);
             rt.setWhoResp(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
@@ -4797,7 +4825,6 @@ public class ReceivingInspectionService {
                 oldSerialNumber = correspondingOldSnBySN.get(rt.getBeginningSn());
             }
             if (!isNullorEmpty(oldSerialNumber)) {
-                riSerialsDAO.inactivateRiSerial(session, rt.getReceiverNum(), rt.getPartNumber(), oldSerialNumber, riRecord.getBusinessUnit());
                 createOrUpdateRiSerialFromRiTransact(session, rt);
                 if (rt.getRiNcsn() != null && rt.getRiNcsn() > 0) {
                     updateNcSerialMasterForModifyKeyData(session, rt, oldSerialNumber);
