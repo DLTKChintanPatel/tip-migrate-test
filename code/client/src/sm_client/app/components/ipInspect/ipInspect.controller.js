@@ -2201,42 +2201,44 @@ class IpInspectController extends ComponentController {
                 "typeCode":      self.newRec.typeCode
             };
             $log.info( "Get fai ip records if any" );
-            self.dataService.findFaiIpRecords( ipparam ).then ( res => {
-                $log.info( "faiFindIpRecords data: ", res );
-                self.faiRecs = res.data.faiDetailList ? res.data.faiDetailList : [];
-                let fai_complete = false;
-                for ( let i = 0; i < self.faiRecs.length; i++ ) {
-                    if ( self.faiRecs[i].faiComplete === 'T' ) {
-                        fai_complete = true;
+            if(ipparam.partNumber) {
+                self.dataService.findFaiIpRecords( ipparam ).then ( res => {
+                    $log.info( "faiFindIpRecords data: ", res );
+                    self.faiRecs = res.data.faiDetailList ? res.data.faiDetailList : [];
+                    let fai_complete = false;
+                    for ( let i = 0; i < self.faiRecs.length; i++ ) {
+                        if ( self.faiRecs[i].faiComplete === 'T' ) {
+                            fai_complete = true;
+                        }
                     }
-                }
-                if ( ipType.firstReceipt === 'T' && !fai_complete ) {
-                    self.newRec.iptype = 'F';
-                    self.iptypeSetFlag = true;
-                }
-                if ( ipType.forceFiIfFirst === 'T' && !fai_complete ) {
-                    self.newRec.enumTypes = [ { "id": 'F', "name": this.vari[0].INSP_FIRST_ARTICLE, "group": 1 } ];
-                    self.newRec.iptype = 'F';
-                } else {
-                    self.newRec.enumTypes = self.defaultIptype;
-                }
-                self.newRec.enumTypes.sort();
-                if (this.domain.locus == "SFE") {
-                    this.loadCreateUILayout ("faiCheckAdjust");
-                    this.headerText();
-                    angular.element ( "#ipCreateModal" ).modal( "show" );
-                }
-
-                if ( self.faiRecs.length > 0 && !fai_complete ) {
-                    let msg = self.vari[0].FAI_ON_FILE;
-                    self.setIpInspectYesNoMessage( msg );
-                    self.ynSelect = "faiNotComplete";
-                    angular.element ( "#warningMessYesNo" ).modal( "show" );
-                }
-                if (self.faiRecs.length == 0 && self.newRec.iptype == 'F' && !fai_complete) {
-                    this.banner = "** " + this.vari[0].FAI_REQUIRED + " **";
-                }
-            } );
+                    if ( ipType.firstReceipt === 'T' && !fai_complete ) {
+                        self.newRec.iptype = 'F';
+                        self.iptypeSetFlag = true;
+                    }
+                    if ( ipType.forceFiIfFirst === 'T' && !fai_complete ) {
+                        self.newRec.enumTypes = [ { "id": 'F', "name": this.vari[0].INSP_FIRST_ARTICLE, "group": 1 } ];
+                        self.newRec.iptype = 'F';
+                    } else {
+                        self.newRec.enumTypes = self.defaultIptype;
+                    }
+                    self.newRec.enumTypes.sort();
+                    if (this.domain.locus == "SFE") {
+                        this.loadCreateUILayout ("faiCheckAdjust");
+                        this.headerText();
+                        angular.element ( "#ipCreateModal" ).modal( "show" );
+                    }
+    
+                    if ( self.faiRecs.length > 0 && !fai_complete ) {
+                        let msg = self.vari[0].FAI_ON_FILE;
+                        self.setIpInspectYesNoMessage( msg );
+                        self.ynSelect = "faiNotComplete";
+                        angular.element ( "#warningMessYesNo" ).modal( "show" );
+                    }
+                    if (self.faiRecs.length == 0 && self.newRec.iptype == 'F' && !fai_complete) {
+                        this.banner = "** " + this.vari[0].FAI_REQUIRED + " **";
+                    }
+                } );
+            }
         } else {
             self.newRec.enumTypes = self.defaultIptype;
             self.newRec.enumTypes.sort();
