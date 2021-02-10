@@ -1,4 +1,4 @@
-// LINT_TAG 7228034CF936A2FD429AA558A3EFC0999677BAA8DF5F6BBB83FFE022A58F544
+// LINT_TAG FCF9399C8760A877C661A57AA8408B97BB0C5F7E261F23446A6796A8720633B1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -506,6 +506,20 @@ public class ManufacturingPlanService {
         return deletedOperations;
     }
 
+    private List<GRouteOperationSteps> findUnusedRouteSteps(List<GRouteOperationSteps> oldSteps, List<GRouteOperationSteps> newSteps, List<String> ignoringOperations) {
+        Set<String> stepOrderSet = new HashSet<>();
+        List<GRouteOperationSteps> unusedSteps = new ArrayList<>();
+        for(GRouteOperationSteps newStep: newSteps) {
+            stepOrderSet.add(newStep.getStepOrder() + "#" + newStep.getStepOrderSub());
+        }
+        for(GRouteOperationSteps oldStep: oldSteps) {
+            if(!stepOrderSet.contains(oldStep.getStepOrder() + "#" + oldStep.getStepOrderSub()) && !ignoringOperations.contains(oldStep.getOperationCode())) {
+                unusedSteps.add(oldStep);
+            }
+        }
+        return unusedSteps;
+    }
+
     public RoutingUpdateResponseDTO applyRoutingOperationSteps(MfgPlanApplyRoutingStepsRequestDTO req) throws SQLException {
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
         List<GRouteOperationSteps> opSteps = req.getOperationSteps();
@@ -517,16 +531,20 @@ public class ManufacturingPlanService {
         if(req.getForceCloneOperationList() == null) {
             req.setForceCloneOperationList(new ArrayList<>());
         }
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
 
         // Finding the operations that are not being used anymore under this plan and inactivating them and associated instructions
         List<GRouteOperationSteps> oldOperationSteps = routingCodeService.getOperationStepsForRoute(req.getRouteCode());
         List<String> unusedOperationList = findRemovedOperationsComparingRouteSteps(oldOperationSteps, opSteps);
         saveObjectList.addAll(operationCodeService.getRecordsAssociatedToTheOperationListAndPlanInactivatingParams(
                 unusedOperationList, req.getPlanNumber(), req.getPlanRevision(), req.getBusinessUnit(), true));
+        // Reference: TWJ-232
+        List<GRouteOperationSteps> unusedRouteSteps = findUnusedRouteSteps(oldOperationSteps, opSteps, unusedOperationList);
+        saveObjectList.addAll(operationCodeService.getInstructionsAssociatedToTheRouteStepInactivated(
+                unusedRouteSteps, businessUnitList, plan));
 
         List<SnSpecInstructions> instructionList = new ArrayList<>();
 
-        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
 
         List<GRouteOperationSteps> clonedSpecInstSteps = new ArrayList<>();
 
@@ -3508,9 +3526,17 @@ public class ManufacturingPlanService {
                                                                 Map<Long,SnSpecInstructions> instructionRelList,
                                                                 List<String> businessUnitList) {
         Date currentDBDate = dateUtils.getCurrentDBDate();
+        boolean isCommonOperation = origOperation != null && "T".equals(origOperation.getCommonOperation());
+        // 2 cases
+        // 1. Step is being cloned from another plan to the toPlan, in that case we should clone instruction specific to that step
+        // 2. Step is part of the toPlan and being added/edited by apply routes, in this case for common operation we should clone instruction associated to that operation's plan
+        // Edge case: In copy steps if user selects the same route code having same plan details as of the toPlan, (copying self to self), in that case the existingSpecInstForCurrentPlan check is resolving the issue of duplicating/inserting incorrect instructions
+        boolean usePlanNumberOfOperation = isCommonOperation && (step.getPlanNumber().equals(0L)
+                || (step.getPlanNumber().equals(toPlan.getPlanNumber()) && step.getPlanRevision().equals(toPlan.getPlanRevision()))
+        );
         List <SnSpecInstructions> instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(
-                step.getPlanNumber(),
-                step.getPlanRevision(),
+                usePlanNumberOfOperation ? origOperation.getPlanNumber(): step.getPlanNumber(),
+                usePlanNumberOfOperation ? origOperation.getPlanRevision(): step.getPlanRevision(),
                 businessUnitList,
                 step.getOperationCode(),
                 null);
