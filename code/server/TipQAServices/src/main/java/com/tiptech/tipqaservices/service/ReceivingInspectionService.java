@@ -586,10 +586,18 @@ public class ReceivingInspectionService {
             riClause.setBusinessUnit(businessUnit);
             riClause.setOrigBusinessUnit(srcBusinessUnit);
             riClause.setClauseCode(clauseCode);
-            long newMtsn = memosDAO.copyMemo(session, "RI", srcMtsn, srcBusinessUnit, "RI", businessUnit);
-            riClause.setClauseMtsn(newMtsn);
-            long newAttachmentGrp = attachmentsDAO.copyAttachmentGroup(session, "RI", srcAttachmentGrp, srcBusinessUnit, "RI", businessUnit);
-            riClause.setAttachmentGrp(newAttachmentGrp);
+            if(srcMtsn != null) {
+                long newMtsn = memosDAO.copyMemo(session, "RI", srcMtsn, srcBusinessUnit, "RI", businessUnit);
+                riClause.setClauseMtsn(newMtsn);
+            } else {
+                riClause.setClauseMtsn(0L);
+            }
+            if(srcAttachmentGrp != null) {
+                long newAttachmentGrp = attachmentsDAO.copyAttachmentGroup(session, "RI", srcAttachmentGrp, srcBusinessUnit, "RI", businessUnit);
+                riClause.setAttachmentGrp(newAttachmentGrp);
+            } else {
+                riClause.setAttachmentGrp(0L);
+            }
             session.saveOrUpdate(riClause);
         }
     }
