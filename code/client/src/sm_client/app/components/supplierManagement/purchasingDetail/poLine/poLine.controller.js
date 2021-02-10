@@ -1,4 +1,4 @@
-// LINT_TAG 6B093257928F2AD0373BE42C8331C5533919A3D556E8109C8A2CB9CA574AC8B2
+// LINT_TAG 7DB20055561D36553399BEED123EB1910C458450426651C43D68841634DA0A37
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -154,7 +154,7 @@ class PoLineController extends PurchasingDetailController {
 
         this.clauseNotesAttachSettings = {
             "isViewOnly":          true,
-            "moduleType":          "G", // since the data is from G_Clause_Code
+            "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -234,7 +234,7 @@ class PoLineController extends PurchasingDetailController {
 
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (!e.isNewRow) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !e.isNewRow) {
                 self.selectClauseRow();
             }
         };

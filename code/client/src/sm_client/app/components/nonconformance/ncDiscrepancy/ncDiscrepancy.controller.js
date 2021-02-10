@@ -1,6 +1,7 @@
-// LINT_TAG B60896C71230D02ED733CF17799C58D034146FBB6FD2BCA9C94CB166D93E6DF
+// LINT_TAG C568D9F1B9DA57904540B1BB82A1E3B8A90ACF420AF12FAC98FB1868EEE659FF
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import NonconformanceController from '../nonconformance.controller';
 import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -22,11 +23,11 @@ class ncDiscrepancyController extends NonconformanceController {
             this.siState = this.domain.getSiStateData();
         } else {
             this.siState = this.$state.previousState.name;
-            if ( this.$state.previousState.name.includes("sfetestinspectnccreate")) {
-                this.domain.stateToReturn = "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate";
-            } else if (this.$state.previousState.name.includes("testinspectnccreate")) {
-                this.domain.stateToReturn = "app.testinspect.testinspectcreate";
-            }
+        }
+        if ( this.$state.previousState.name.includes("sfetestinspectnccreate")) {
+            this.domain.stateToReturn = "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate";
+        } else if (this.$state.previousState.name.includes("testinspectnccreate")) {
+            this.domain.stateToReturn = "app.testinspect.testinspectcreate";
         }
 
         this.screenPermNew = (this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E');
@@ -86,6 +87,8 @@ class ncDiscrepancyController extends NonconformanceController {
             this.domain.selectedListRow.isNcViewOnly = false;
         } else if ( this.$state.previousState.name == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" || this.$state.previousState.name == "app.ipinspect.ipinspectresult") {
             this.domain.setNcData( this.$stateParams.ncData );
+            let ncType = lodash.get(this.$stateParams, 'ncData.ncTypeObject', this.domain.getNcType());
+            this.domain.setNcType(ncType);
             this.domain.setSelectedListRow( this.domain.getNcData().ncRecord );
             if (this.domain.selectedListRow) {
                 this.domain.selectedListRow.isNcViewOnly = false;
@@ -105,12 +108,10 @@ class ncDiscrepancyController extends NonconformanceController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
-                this.logout(true);
+            } else if (doLogout) {
+                this.logout( true );
             } else {
                 this.springlogout();
             }
@@ -577,10 +578,10 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dropdownselection":       "ncDefectLocations",
                 "drawRedBorder":           false,
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
+                "isRequiredIconVisible":   this.ncType.activateDispositionManager === 'F',
+                "isLookupIconVisible":     this.ncType.activateDispositionManager === 'F',
+                "isNullIconVisible":       this.ncType.activateDispositionManager === 'F',
+                "isValidationIconVisible": this.ncType.activateDispositionManager === 'F',
                 "helpdoc_key":             "DEFECT_LOCATION"
             },
             {
@@ -708,7 +709,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "cssClass":              'uppercase',
                 "bindValue":             "referenceDesignator",
                 "ngChangeEventName":     "dataModified",
-                "isRequiredIconVisible": true,
+                "isRequiredIconVisible": this.ncType.activateDispositionManager === 'F',
                 "helpdoc_key":           "REFERENCE_DESIGNATOR"
             },
         ];
@@ -765,7 +766,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isRequired":     false,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "splitToNcnumber",
-                "helpdoc_key": "SPLIT_FROM_NC_NUMBER"
+                "helpdoc_key":    "SPLIT_FROM_NC_NUMBER"
             },
         ];
     }
@@ -1906,7 +1907,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.selectLlBom();
             }
         };
@@ -1942,7 +1943,7 @@ class ncDiscrepancyController extends NonconformanceController {
         // let parentScope = this.$scope.$parent.$parent.vm;
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs( this.ncTypeListGridContainerFailChain );
         this.ncTypeListGridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.createChildNc();
             }
         };
@@ -3030,7 +3031,9 @@ class ncDiscrepancyController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForTrace', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -3055,7 +3058,9 @@ class ncDiscrepancyController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForAssign', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -3409,7 +3414,9 @@ class ncDiscrepancyController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -4657,12 +4664,12 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dataType":  'string',
                 "caption":   lang.FRACAS_IDENTIFIER
             },
-            {
-                "alignment": 'center',
-                "dataField": 'lotCode',
-                "dataType":  'string',
-                "caption":   lang.LOT_CODE
-            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'lotCode',
+            //     "dataType":  'string',
+            //     "caption":   lang.LOT_CODE
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'productGroup',
@@ -4889,7 +4896,7 @@ class ncDiscrepancyController extends NonconformanceController {
         let ncsn = this.getSnFromNumber(row.ncnumber);
         if (ncsn && ncsn != this.ncRecord.ncsn) {
             angular.element('#NcTraceableHistory').modal('hide');
-            this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name });
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name, "parentncsn": this.ncRecord.ncsn });
         }
     }
 

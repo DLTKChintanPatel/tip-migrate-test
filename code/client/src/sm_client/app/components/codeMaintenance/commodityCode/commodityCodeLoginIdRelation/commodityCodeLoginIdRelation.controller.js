@@ -1,4 +1,4 @@
-// LINT_TAG A52165EE52F74E46AAD6A5A808CC9DA27B2D0F60BC1AE2FE18EAE6393575DBDD
+// LINT_TAG 10DCB1BD6FBB03B1B7DFE227024639785B336F9A5C505B7DA79D27C6535774B0
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -150,7 +150,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
         gridConfig.onRowUpdating = (e) => {
             if (!self.domain.recordEditing) {
                 self.selectedRelationKey = e.key;
-                self.domain.recordIsEdited();
+                self.domain.relationIsEdited();
             }
         };
         gridConfig.onCellClick = (e) => {
@@ -220,7 +220,11 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
         if (selectedRow && selectedRow[0].loginId) {
             let grid = getGridInstance(this.commodityCodeLoginIdRelationListGridContainer);
             let rows = grid.getVisibleRows();
-            rows[grid.getRowIndexByKey(this.loginIdKey)].data.loginId = selectedRow[0].loginId;
+            let index = grid.getRowIndexByKey(this.loginIdKey);
+            rows[index].data.loginId = selectedRow[0].loginId;
+            rows[index].data.firstName = selectedRow[0].firstName;
+            rows[index].data.lastName = selectedRow[0].lastName;
+            this.domain.relationIsEdited();
         }
     }
 

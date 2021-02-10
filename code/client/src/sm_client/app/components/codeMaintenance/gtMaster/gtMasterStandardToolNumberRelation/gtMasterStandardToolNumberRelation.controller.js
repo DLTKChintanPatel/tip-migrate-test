@@ -1,4 +1,4 @@
-// LINT_TAG 5DE6931332F13579076F5B712753D7835244042C4CFA5364DF36B1FEEB255D51
+// LINT_TAG D5D51D4B51C3ED966BC50EE1D1E0C845EE084358D42182E613E725CA311511D0
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -11,12 +11,14 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         super(gtMasterStandardToolNumberRelationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
+        this.timeout = $timeout;
         this.$state = $state;
         this.$compile = $compile;
         this.fromState = $stateParams.fromState;
         this.gtMasterStandardToolNumberRelationService = gtMasterStandardToolNumberRelationService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = gtmasterdomain;
+        this.findFormLoaded = {};
 
         this.gridStandardListContainer = this.enums.GT_MASTER_STANDARD_GRID_CONTAINER;
         this.gridListGenericName = this.enums.GT_MASTER_STANDARD_GENERIC_NAME;
@@ -172,16 +174,18 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (self.relationDataEdited == false) {
-                self.stnCurrentSelectedRecord = e.data;
-                this.currentRecordIndex = this.standardToolNumListGridData.indexOf(e.data);
-            }
-            let dataGrid = getGridInstance(self.gridStandardListContainer);
-            dataGrid.selectRows(self.stnCurrentSelectedRecord, false);
-            if ((self.stnCurrentSelectedRecord.businessUnit != self.userData.businessUnit)) {
-                self.disableDeleteButton = true;
-            } else {
-                self.disableDeleteButton = false;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (self.relationDataEdited == false) {
+                    self.stnCurrentSelectedRecord = e.data;
+                    this.currentRecordIndex = this.standardToolNumListGridData.indexOf(e.data);
+                }
+                let dataGrid = getGridInstance(self.gridStandardListContainer);
+                dataGrid.selectRows(self.stnCurrentSelectedRecord, false);
+                if ((self.stnCurrentSelectedRecord.businessUnit != self.userData.businessUnit)) {
+                    self.disableDeleteButton = true;
+                } else {
+                    self.disableDeleteButton = false;
+                }
             }
         };
 
@@ -778,8 +782,11 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 };
 
                 datagrid.byKey(key).then(data => {
-                    angular.element('#assetNumberQuery').modal('show');
-                    openAssetNumberFindForm(this, false, gtData, null);
+                    this.findFormLoaded.assetNumberFindForm = true;
+                    this.timeout(() => {
+                        angular.element('#assetNumberQuery').modal('show');
+                        openAssetNumberFindForm(this, false, gtData, null);
+                    }, 0);
                 });
             }
         }
@@ -793,7 +800,10 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             "stockRoom": this.userData.gtData.stockRoom,
             "readOnly":  true
         };
-        openAssetNumberFindForm(this, true, gtData, null);
+        this.findFormLoaded.assetNumberFindForm = true;
+        this.timeout(() => {
+            openAssetNumberFindForm(this, true, gtData, null);
+        }, 0);
     }
 
     assetNumberFindFormGridClickOK(data) {

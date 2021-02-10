@@ -1,4 +1,4 @@
-// LINT_TAG 86E1E416038564A6C9DAAA0942525EFFB6E5CEA5ABC6C0CCFF1840F517AE2335
+// LINT_TAG 263CABFB7DE9CB98A20FDAB5267399C00AEA660362C0314241948EA00F994F57
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -395,7 +395,7 @@ class CheckOutTransactionController extends ComponentController {
             }
         };
         treeListConfig.onRowClick = (row) => {
-            if (!this.domain.recordEdited) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.recordEdited) {
                 this.currentSelectedKey = row.data.toolNum;
                 this.currentSelectedRecord = angular.copy(row.data);
 
@@ -746,9 +746,7 @@ class CheckOutTransactionController extends ComponentController {
                             this.domain.toolListForLabelPrinting.push(...tools);
                         }
                         this.removeTransactionFromCheckOut();
-                        if (this.domain.originalTreeListData.length <= 0) {
-                            this.resetScreenData();
-                        }
+                        this.resetScreenData(this.domain.originalTreeListData.length > 0);
                     }
                 });
             }
@@ -1078,11 +1076,11 @@ class CheckOutTransactionController extends ComponentController {
         this.resetScreenData();
     }
 
-    resetScreenData() {
-        this.domain.byEmpCommentEditable = false;
-        this.domain.bySuppCommentEditable = false;
-        this.domain.byCustCommentEditable = false;
-        this.domain.byTransCommentEditable = false;
+    resetScreenData(commentEditable = false) {
+        this.domain.byEmpCommentEditable = commentEditable;
+        this.domain.bySuppCommentEditable = commentEditable;
+        this.domain.byCustCommentEditable = commentEditable;
+        this.domain.byTransCommentEditable = commentEditable;
 
         this.domain.outByEmployeeInfo = {};
         this.domain.outByEmployeeInfo.dateTakenForUI = this.domain.transactionDate;
@@ -1103,6 +1101,7 @@ class CheckOutTransactionController extends ComponentController {
         this.domain.outToTransferInfo = {};
         this.domain.outToTransferInfo.commentsText = "";
         this.domain.outToTransferInfo.tranferOutDateForUI = this.domain.transactionDate;
+        this.$scope.$broadcast("GT_SCREEN_RESET");
     }
 
     getAssetStatusList() {

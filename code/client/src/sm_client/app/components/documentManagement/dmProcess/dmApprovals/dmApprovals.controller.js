@@ -1,4 +1,4 @@
-// LINT_TAG D10C9EC0F770F83697F921120CC0B0A13AB6A6D1004F19B02B24887D96E9458A
+// LINT_TAG BFB91E5FE59EA24915BF2846C5A62D004DCADFD34FC309218190F4B79E13E8B
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -144,8 +144,10 @@ class DmApprovalsController extends dmProcessController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.selectedRowData = e.data;
-            this.selectedRowIndex = e.rowIndex;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedRowData = e.data;
+                this.selectedRowIndex = e.rowIndex;
+            }
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

@@ -193,6 +193,7 @@ class ItemMasterListController extends ItemMasterController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
                 clearTimeout(this.clickTimer);
                 this.clickTimer = null;
@@ -204,6 +205,7 @@ class ItemMasterListController extends ItemMasterController {
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
+            }
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );

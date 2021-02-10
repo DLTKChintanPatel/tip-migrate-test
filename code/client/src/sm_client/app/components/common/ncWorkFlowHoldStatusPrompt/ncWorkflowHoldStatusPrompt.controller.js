@@ -1,4 +1,4 @@
-// LINT_TAG D360FFD7B0CD73C439CA1D67E1987A1C6ADE8E7C689D1B59EED79097383BF54F
+// LINT_TAG C862C9DB0BE0637D21842C51C2C0EEAB530AEF5D7D0211DD605B8735EAC7CBD5
 'use strict';
 var selfScope = {};
 var parentScope = {};
@@ -31,7 +31,7 @@ class NcWorkflowHoldStatusPromptController extends ComponentController {
                 selfScope.deferred.reject();
             } else if (data.data.serialList && data.data.serialList.length > 0) {
                 let showPrompt = true;
-                if (selfScope.parentInfo.moduleType == "SFE") {
+                if (selfScope.parentInfo.moduleType == "SFE" || selfScope.parentInfo.moduleType == "IP") {
                     let index = data.data.serialList.findIndex(row => row.hold == true);
                     if (index < 0) {
                         showPrompt = false;

@@ -669,7 +669,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SUPPLIER_NAME"
+                "helpdoc_key":             "NAME"
             },
             {
                 "id":                      "siteCode",
@@ -786,7 +786,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PART_CRITICALITY_DESCRIPTION"
+                "helpdoc_key":             "DESCRIPTION"
             },
             {
                 "id":                      "lineNumber",
@@ -976,7 +976,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "STEP_ORDER_DESCRIPTION"
+                "helpdoc_key":             "DESCRIPTION"
             },
             {
                 "id":                      "commRefNum",
@@ -1018,7 +1018,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isValidationIconVisible":  true,
                 "isAppliesToSiIconVisible": true,
                 "ngClickEventName":         "openProjectFindForm",
-                "helpdoc_key":              "PROJECT"
+                "helpdoc_key":              "PROJECT_NUMBER"
             },
             {
                 "id":                      "autoReceiver",
@@ -1177,7 +1177,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             {
                 "id":                      "dateInsp",
                 "elementType":             "datetime",
-                "displayLabelID":          "DATE_INSPECTION_STARTED",
+                "displayLabelID":          "DATE_INSP_STARTED",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.alwDtEntOnLot == 'F',
                 "isRequired":              false,
@@ -1191,7 +1191,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_INSPECTION_STARTED"
+                "helpdoc_key":             "DATE_STARTED"
             },
             {
                 "id":                      "startedBy",
@@ -1231,7 +1231,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_SOURCE_INSERTED"
+                "helpdoc_key":             "DATE_INSERTED"
             },
             {
                 "id":                      "srcsn",
@@ -1364,7 +1364,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CURRENT_OPERATION_DESCRIPTION"
+                "helpdoc_key":             "DESCRIPTION"
             },
             {
                 "id":                       "factoryCode",
@@ -1525,7 +1525,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PO_CONTRACT_HEADER"
+                "helpdoc_key":             "CONTRACT_HEADER"
             },
             {
                 "id":                      "contractLineItem",
@@ -1544,7 +1544,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PO_CONTRACT_LINE_ITEM"
+                "helpdoc_key":             "CONTRACT_LINE_NUMBER"
             },
             {
                 "id":                      "drawingNumber",
@@ -1620,7 +1620,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PO_PRIORITY_RATING"
+                "helpdoc_key":             "PRIORITY_RATING"
             },
             {
                 "id":                       "manufacturer",
@@ -1662,7 +1662,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "SALES_ORDER_LINE"
+                "helpdoc_key":             "SALES_ORDER_NUMBER"
             },
             {
                 "id":                      "salesOrderLineNumber",
@@ -1780,7 +1780,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isNullIconVisible":        true,
                 "isValidationIconVisible":  true,
                 "isAppliesToSiIconVisible": true,
-                "helpdoc_key":              "DATE_SOURCE_INSPECTION_DUE"
+                "helpdoc_key":              "DATE_DUE"
             },
             {
                 "id":                      "whoResp",
@@ -1821,6 +1821,24 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isDrilldown":             true,
                 "drilldownClickEventName": "modelNumberDrillDownOpen",
                 "helpdoc_key":             "END_USE_PART_MODEL_NUMBER"
+            },
+            {
+                "id":                      "inspRequired",
+                "elementType":             "uicheckbox",
+                "displayLabelID":          "INSPECTION_REQUIRED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":               255,
+                "bindValue":               "inspRequired",
+                "ngChangeEventName":       "valueChanged",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
             },
         ];
     }

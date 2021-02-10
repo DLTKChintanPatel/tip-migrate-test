@@ -1,5 +1,5 @@
 
-// LINT_TAG B9A9E749430A13810D2905F4228C8387A3040D4EF380DF822D1D81FC31464D4F
+// LINT_TAG A104F7FD9D6E11B4F94E581466AA22A27D1B2A84C5048244095325CF0B588608
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -30,6 +30,7 @@ class AssetNumberFindFormController {
         this.enums = new Enums();
         this.$scope = $scope;
         this.clearObject = {};
+        this.findFormLoaded = {};
         this.fixedStatusList = [];
         this.$compile = $compile;
         this.userData = this.dataService.getUser().getUserData();
@@ -198,9 +199,7 @@ class AssetNumberFindFormController {
                     }
                 }
                 getTreeListInstance(this.assetNumberListGridContainer).refresh();
-                this.timeout(() => {
-                    angular.element('#findAssetResult').trigger('click');
-                }, 0);
+                angular.element('#findAssetResult').trigger('click');
             }
         });
     }
@@ -253,10 +252,12 @@ class AssetNumberFindFormController {
         };
         treeListConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickAssetNumberOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickAssetNumberOkFunction();
+                    }, 0);
+                }
             }
         };
         return treeListConfig;
@@ -498,9 +499,12 @@ class AssetNumberFindFormController {
     }
 
     openPartNumberFind() {
-        openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show');
-        this.hideSubModalEvent('partNumberQuery');
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+            angular.element('#partNumberQuery').modal('show');
+            this.hideSubModalEvent('partNumberQuery');
+        }, 0);
     }
 
     partNumberFindFormGridClickOK ( row ) {
@@ -511,8 +515,11 @@ class AssetNumberFindFormController {
     }
 
     openAssetCategoryFindForm() {
-        openAssetCategoryFindForm(this);
-        this.hideSubModalEvent('assetCategoryQuery');
+        this.findFormLoaded.assetCategoryFindForm = true;
+        this.timeout(() => {
+            openAssetCategoryFindForm(this);
+            this.hideSubModalEvent('assetCategoryQuery');
+        }, 0);
     }
 
     assetCategoryFindFormGridClickOK(data) {
@@ -520,19 +527,26 @@ class AssetNumberFindFormController {
     }
 
     openSupplierFindForm () {
-        angular.element( '#supplierQuery' ).modal( 'show' );
-        openSupplierFindForm(this);
-        this.hideSubModalEvent('supplierQuery');
+        this.findFormLoaded.supplierFindForm = true;
+        this.timeout(() => {
+            angular.element( '#supplierQuery' ).modal( 'show' );
+            openSupplierFindForm(this);
+            this.hideSubModalEvent('supplierQuery');
+        }, 0);
     }
 
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
         this.findForm.supplier = selectedRow.supplierNumber;
     }
+
     openCustomerFindForm() {
-        angular.element("#customerQuery").modal("show");
-        openCustomerFindForm(this);
-        this.hideSubModalEvent('customerQuery');
+        this.findFormLoaded.customerFindForm = true;
+        this.timeout(() => {
+            angular.element("#customerQuery").modal("show");
+            openCustomerFindForm(this);
+            this.hideSubModalEvent('customerQuery');
+        }, 0);
     }
 
     customerFindFormGridClickOK(selectedRow) {
@@ -543,9 +557,12 @@ class AssetNumberFindFormController {
     }
 
     openAssetFamilyFindForm () {
-        angular.element( '#assetFamilyQuery' ).modal( 'show' );
-        openAssetFamilyFindForm(this);
-        this.hideSubModalEvent('assetFamilyQuery');
+        this.findFormLoaded.assetFamilyFindForm = true;
+        this.timeout(() => {
+            angular.element( '#assetFamilyQuery' ).modal( 'show' );
+            openAssetFamilyFindForm(this);
+            this.hideSubModalEvent('assetFamilyQuery');
+        }, 0);
     }
 
     assetFamilyFindFormGridClickOK(selectedRow) {
@@ -556,9 +573,12 @@ class AssetNumberFindFormController {
     }
 
     openStockRoomLocFindForm () {
-        angular.element( '#stockRoomFamilyQuery' ).modal( 'show' );
-        openStockRoomLocFindForm(this);
-        this.hideSubModalEvent('stockRoomFamilyQuery');
+        this.findFormLoaded.stockRoomLocFindForm = true;
+        this.timeout(() => {
+            angular.element( '#stockRoomFamilyQuery' ).modal( 'show' );
+            openStockRoomLocFindForm(this);
+            this.hideSubModalEvent('stockRoomFamilyQuery');
+        }, 0);
     }
 
     stockRoomLocFindFormGridClickOK(selectedRow) {

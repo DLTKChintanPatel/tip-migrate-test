@@ -1,4 +1,4 @@
-// LINT_TAG 72DAFB99EE5D6968980B5F46495EEDC4A26E34C44E1C47A50852D9F9AD11430C
+// LINT_TAG E908A3375862C5CB630BEFC95A6BBB37D5607561D15B4F7E63EF9CB6D0AFF407
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller';
@@ -52,6 +52,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            e.component.beginUpdate();
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.spcPastResultsGridContainer);
 
@@ -59,11 +60,34 @@ class SpcPastResultsListController extends SpcPastResultsController {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
+                //Override coloring based on refined sortOptions
+                //as sortOptions are getting additional garbage item even when no sorting is applied
+                sortOptions = sortOptions.filter(option => typeof (option.selector) === 'string');
+                sortOptions = sortOptions.length > 0 ? sortOptions : null;
+
+                var filteredIcons = e.element.find('.dx-header-row .dx-header-filter:not(.dx-header-filter-empty)');
+                $.each(filteredIcons, function(ind, item) {
+                    //$(item).closest('td').addClass('.filterApplied');
+                    $(item).closest('td').css('background-color', '#FAD6D3');   //Change to same color as filter-row
+                    $(item).closest('td').css('color', '#000000');  //tipweb-hex-dark-clr
+                });
+                var notFilteredIcons = e.element.find('.dx-header-row .dx-header-filter.dx-header-filter-empty');
+                $.each(notFilteredIcons, function(ind, item) {
+                    //$(item).closest('td').removeClass('.filterApplied');
+                    if ((filteredIcons && filteredIcons.length > 0) || sortOptions || filter) {
+                        $(item).closest('td').css('background-color', '#FAD6D3');   //Change to same color as filter-row
+                        $(item).closest('td').css('color', '#000000');  //tipweb-hex-dark-clr
+                    } else {
+                        $(item).closest('td').css('background-color', '#FFFFFF');   //tipweb-normal-clr
+                        $(item).closest('td').css('color', '#3178B9');
+                    }
+                });
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
+                    e.component.option(0);
                     self.spcPastResultsRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.spcPastResultsRowData) {
                         this.domain.currentSelectedRecord = self.spcPastResultsRowData;
@@ -83,10 +107,11 @@ class SpcPastResultsListController extends SpcPastResultsController {
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self.domain.gridDataResults = items;
-                            self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(this.domain.currentSelectedRecord);
+                            self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(self.domain.currentSelectedRecord);
                         });
                 }
             }
+            e.component.endUpdate();
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.spcPastResultsGridContainer, self.spcPastResultsGridGenericName);
@@ -94,13 +119,15 @@ class SpcPastResultsListController extends SpcPastResultsController {
             getToolBarConfig(e, self, self.spcPastResultsGridContainer, self.spcPastResultsGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
-                this.domain.sessionAvailable = true;
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
+                    this.domain.sessionAvailable = true;
+                    this.changeSelectedRow();
+                }
             }
         };
 
@@ -114,7 +141,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
             'businessUnit': this.domain.currentSelectedRecord.businessUnit
         };
         dataGrid.selectRows(key, false);
-        dataGrid.option('focusedRowIndex', this.domain.currentRecordIndex);
+        dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
     }
 }
 

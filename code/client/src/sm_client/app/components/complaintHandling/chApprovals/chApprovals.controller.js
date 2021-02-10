@@ -1,4 +1,4 @@
-// LINT_TAG 7153179879F6937D63C988FF2AB6571E2B3622104FB22E7B08629A403AC32E05
+// LINT_TAG BE78565238605FFFDA4441AA1784472E809F386EBFC934E2B76BDE6C39997951
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -212,7 +212,9 @@ class ChApprovalsController extends ComplaintHandlingController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.selectedRowData = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedRowData = e.data;
+            }
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -913,7 +915,7 @@ class ChApprovalsController extends ComplaintHandlingController {
     }
 
     drilldownApprovedBy(index) {
-        let datagrid = getGridInstance(this.chActionHistoryGridContainer);
+        let datagrid = getGridInstance(this.chApprovalsGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {

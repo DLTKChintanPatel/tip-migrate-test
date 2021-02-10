@@ -1,4 +1,4 @@
-// LINT_TAG 5722DCA8091C3D183D6D33ED33E1A7CABF96F6389BF208AD2C72CC17F2B9459D
+// LINT_TAG 284C354344175B53360622ADCB99F8277BFC048485DF11BB9CA3369F9C115CEA
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -90,12 +90,16 @@ class CaTypeListController extends CaTypeController {
         }
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
+        // gridConfig.scrolling = {
+        //     "mode": 'infinite'
+        // };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
@@ -152,13 +156,15 @@ class CaTypeListController extends CaTypeController {
             getToolBarConfig(e, self, self.caTypeListGridContainer, self.caTypeListGenericName, self.caTypeListCurrentGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.catype.activation');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.caTypeGridResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.catype.activation');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.caTypeGridResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 
@@ -168,6 +174,18 @@ class CaTypeListController extends CaTypeController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.caTypeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor( rowIndex / pgSize );
+            if ( pageIndex !== dataGrid.pageIndex() ) {
+                dataGrid.pageIndex( pageIndex );
+            }
+        }
     }
 
     caTypeFilter() {

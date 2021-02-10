@@ -1,4 +1,4 @@
-// LINT_TAG 89F5D00DEC6C8E0936DA459EFEDDBE30ABDE653134E38393561ECF47355EB14B
+// LINT_TAG 2883C73408C77A851E6958977F23CADB71B6AACCE7DF909BB62A7C170AC93EEF
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -76,6 +76,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
         }, 300 );
         if ( this.vari ) {
             this.riMasterRelationSamplingListGridConfig = this.riSampleLevelGetGridConfig( this );
+            this.samplingHistoryListGridConfig = this.samplingHistoryListGetGridConfig(this);
         }
     }
 
@@ -500,7 +501,6 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                     this.warningMessage = data.message;
                     angular.element('#riMasterRelationSamplingWarningMess').modal('show');
                 } else {
-                    this.riMasterRelationSamplingListGridConfig = this.samplingHistoryListGetGridConfig(this);
                     this.samplingHistoryList = data.riSampleLevelHistList;
                     angular.element('#samplingAuditModal').modal('show');
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG B95C7EAA2D749AB46AC1413AFA5E427129BBEB2C1213E9ADA46CE040BF4E66F7
+// LINT_TAG 6560087283782EBCC806BE714D2D285D90D6D49D88218B124B9187DC462B5F7E
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -289,6 +289,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.allowCreate = args.value == true ? 'T' : 'F';
+                    self.selectedRelation.allowCreate = e.row.data.allowCreate;
                     self.dataModified(true, false);
                 };
             }
@@ -296,6 +297,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.allowEdit = args.value == true ? 'T' : 'F';
+                    self.selectedRelation.allowEdit = e.row.data.allowEdit;
                     self.dataModified(true, false);
                 };
             }
@@ -303,6 +305,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.allowView = args.value == true ? 'T' : 'F';
+                    self.selectedRelation.allowView = e.row.data.allowView;
                     self.dataModified(true, false);
                 };
             }

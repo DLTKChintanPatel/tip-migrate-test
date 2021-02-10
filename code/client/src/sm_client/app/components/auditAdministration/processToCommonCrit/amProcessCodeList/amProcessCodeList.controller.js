@@ -1,4 +1,4 @@
-// LINT_TAG 75BCE8B26F425F3F8E090C098728E26550EABB4A5D55F4A6257BEE0681635162
+// LINT_TAG 3B572144072F1D3E6AB988EABEC267315BE7D3973B33745276A30857E043366F
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -33,11 +33,14 @@ class AmProcessCodeListController extends ProcessToCommonRelation {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.amProcessCodeListService.getProcessListGridColumns(this.vari[0]);
         gridConfig['paging'] = {
-            "pageSize": 10
+            "pageSize": 1000
         };
         gridConfig['height'] = 500;
         gridConfig['bindingOptions'] =  {
             "dataSource": 'vm.results',
+        };
+        gridConfig.scrolling = {
+            "mode": "standard"
         };
         gridConfig['onInitialized'] = (e) =>{
             if (!this.isEmpty(this.domain.processGridState)) {
@@ -76,16 +79,20 @@ class AmProcessCodeListController extends ProcessToCommonRelation {
                         self_.domain.processList = items;
                         self_.domain.setCurrentProcessCodeData(self_.domain.currentProcessCodeData);
                     });
+            } else {
+                this.domain.setCurrentProcessCodeData(this.domain.currentProcessCodeData);
             }
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
             this.domain.setCurrentProcessCodeData(e.selectedRowsData[0]);
             this.updateHeaderInfo(e.selectedRowsData[0]);
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.changeState();
             }
         };

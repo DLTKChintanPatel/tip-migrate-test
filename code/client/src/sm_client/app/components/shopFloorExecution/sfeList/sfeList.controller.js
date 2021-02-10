@@ -1,4 +1,4 @@
-// LINT_TAG 289C6C7688C2A3B8F2CBB68445BB73C7BBC4707CC206336AFC6772639FF56C03
+// LINT_TAG 51A60FF5ED421CC8AA9701A0BDB36222911FDD1E1A920352D4061110BD88C3DA
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -342,6 +342,10 @@ class SfeListController extends ShopFloorExecutionController {
                 if (lastSelectedRow) {
                     e.component.selectRowsByIndexes(lastSelectedRow);
                 } else {
+                    //when there is no item in the grid and no selected row
+                    //headers field should be cleared
+                    self.sfeRowData = null;
+                    super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope, false, 0);
                     let columnCount = dataGrid.columnCount();
                     let hiddenColumns = [];
                     let i;
@@ -420,32 +424,34 @@ class SfeListController extends ShopFloorExecutionController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('sfeList.onRowClick', e);
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
-                this.lastRowCLickedId = e.rowIndex;
-                console.log('double');
-                if (e.key && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                    let rowData = e.key;
-                    let promise1 = self.setSelectedWorkOrderData(rowData, self.parentScope, true, e.dataIndex);
-                    promise1.then(result => {
-                        // self.scope.$emit("SELECT_OPERATION_ROW", rowData);
-                        if (result != true) {
-                            self.navigateToInstructionTab(rowData);
-                        }
-                    });
-                }
-            } else {
-                this.clickTimer = setTimeout(function () {
-                    console.log('single');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    console.log('double');
                     if (e.key && e.rowType != 'group' && e.rowType != 'groupFooter') {
                         let rowData = e.key;
-                        // self.scope.$emit( "SELECT_OPERATION_ROW", rowData );
-                        self.setSelectedWorkOrderData(rowData, self.parentScope, true, e.dataIndex);
+                        let promise1 = self.setSelectedWorkOrderData(rowData, self.parentScope, true, e.dataIndex);
+                        promise1.then(result => {
+                            // self.scope.$emit("SELECT_OPERATION_ROW", rowData);
+                            if (result != true) {
+                                self.navigateToInstructionTab(rowData);
+                            }
+                        });
                     }
-                }, 350);
+                } else {
+                    this.clickTimer = setTimeout(function () {
+                        console.log('single');
+                        if (e.key && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                            let rowData = e.key;
+                            // self.scope.$emit( "SELECT_OPERATION_ROW", rowData );
+                            self.setSelectedWorkOrderData(rowData, self.parentScope, true, e.dataIndex);
+                        }
+                    }, 350);
+                }
+                this.lastRowCLickedId = e.rowIndex;
             }
-            this.lastRowCLickedId = e.rowIndex;
         };
 
         gridConfig.onRowRemoving = (e) => {

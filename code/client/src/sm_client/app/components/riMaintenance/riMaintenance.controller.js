@@ -217,7 +217,7 @@ class RiMaintenanceController extends ComponentController {
             };
             this.riMaintenanceService.saveRITransactList(params).then(data => {
                 if (data.message) {
-                    return this.handleTransactListValidation(data.message).then(res => {
+                    return this.handleTransactListValidation(data.message, serialOnly).then(res => {
                         res.yes = true;
                         resolve(res);
                     }).catch(err => reject(err));
@@ -289,7 +289,7 @@ class RiMaintenanceController extends ComponentController {
                 } else {
                     // If there are Warnings, user must accept them to continue
                     if (this.domain.savedDataConfirmMsgs != []) {
-                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
                     } else {
                         resolve();
                     }
@@ -314,11 +314,11 @@ class RiMaintenanceController extends ComponentController {
                         reject(response);
                     } else {
                         this.userAcceptedWarnings.push(this.domain.focusId);
-                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
                     }
                 });
             } else {
-                this.saveFunction(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+                this.saveFunction(serialOnly).then(res => resolve(res)).catch(err => reject(err));
             }
         });
     }
@@ -329,7 +329,7 @@ class RiMaintenanceController extends ComponentController {
     }
 
     initializeRiRecord() {
-        this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI));
+        this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || (this.objectIsEmpty(this.domain.riIdentRec) && this.objectIsEmpty(this.domain.riIdentRec.riRecord)));
         this.domain.recordNew = false;
         let params = {};
         params.risn = this.domain.currentSelectedRI.risn;

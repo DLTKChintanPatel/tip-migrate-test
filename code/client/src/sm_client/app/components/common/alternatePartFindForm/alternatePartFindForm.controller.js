@@ -1,4 +1,4 @@
-// LINT_TAG D4EEFB9BDBA59C0DF7D24BBC17DF6C8FD4AC66602C37B08E090DC86F882A27A1
+// LINT_TAG DB48EDB698ABFF4E757C443FF7B90E128C9405775AC6FA49EA3FBCB43C76C91D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -74,6 +74,7 @@ class AlternatePartFindFormController {
         this.manufacturerPartNumberMRUValues = this.dataService.getMRUList("manufacturerPartNumberMRU");
         this.manufacturerPartRevisionMRUValues = this.dataService.getMRUList("manufacturerPartRevisionMRU");
         this.alternatePartRowData = {};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field) {
@@ -144,6 +145,11 @@ class AlternatePartFindFormController {
                 this.alternatePartListGridData = data.data.altItemList;
                 var dataGrid = getGridInstance(this.alternatePartListGridContainer);
                 dataGrid.refresh();
+                if (!this.alternatePartListGridData || !(this.alternatePartListGridData.length > 0)) {
+                    this.isOKDisabled = true;
+                } else {
+                    this.isOKDisabled = false;
+                }
             }
         });
     }
@@ -170,9 +176,11 @@ class AlternatePartFindFormController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.alternatePartRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.alternatePartGridClickOK();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.alternatePartRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.alternatePartGridClickOK();
+                }
             }
         };
         return gridConfig;

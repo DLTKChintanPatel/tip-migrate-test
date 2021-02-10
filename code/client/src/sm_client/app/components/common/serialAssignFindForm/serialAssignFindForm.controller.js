@@ -1,4 +1,4 @@
-// LINT_TAG E94B1CBAE0856197DA90A041896EBD124E7634EA7C6A563D2E3FA4C3CC914D8E
+// LINT_TAG 12C534F10C6B4CECA770D0A12E3A625B2C4307F7D93E75090894DD1ECF9F5E95
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -92,11 +92,13 @@ class SerialAssignFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.serialAssignRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.serialAssignGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.serialAssignRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.serialAssignGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

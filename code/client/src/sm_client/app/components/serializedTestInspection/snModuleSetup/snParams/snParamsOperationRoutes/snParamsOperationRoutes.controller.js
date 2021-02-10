@@ -1,4 +1,4 @@
-// LINT_TAG F5AD599041A9617A62C3D5D0C78CEAA9C2C60D2068B30FB4F252EB978713CD1E
+// LINT_TAG 95C842208DDBF4AE33825E39C642A939CF58982A6F93AA6CF6CA23684B4CF271
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -51,7 +51,7 @@ class SnParamsOperationRoutesController extends SnParamsController {
     openOperationFindFormModal(opCodeFfFrom) {
         this.opCodeFfFrom = opCodeFfFrom;
         let params = {
-            "appliesTo": []
+            "appliesTo": [ 'APPLIES_TO_ROUTING' ]
         };
         openOperationFindForm(this, params, false);
     }

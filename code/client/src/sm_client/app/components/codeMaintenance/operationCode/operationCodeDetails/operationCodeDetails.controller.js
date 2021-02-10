@@ -1,4 +1,4 @@
-// LINT_TAG 46B787EAD0A4A0BB2DEF9DC5EA7033C6E463D6E9269A09F5592AAC455AD5875A
+// LINT_TAG 3FFDC9173A364891DF45F4799EF7594BD3B22D7496308C390EF2D1CFEF00AFC7
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -321,16 +321,18 @@ class OperationCodeDetailsController extends OperationCodeController {
 
         };
         gridConfig.onRowClick = (e) => {
-            this.reToolsEditRowIndex = e.rowIndex;
-            if (this.operationRecord.reqToolUsage === 'F') return;
-            if (gridDoubleClick(e)) {
-                this.requiredToolsEdit = true;
-                self.customEditField.assetName = e.data.assetName;
-                e.component.editRow(e.rowIndex);
-                this.toolNumberBtnDisable.add = true;
-                this.toolNumberBtnDisable.delete = true;
-                this.toolNumberBtnDisable.save = false;
-                this.toolNumberBtnDisable.cancel = false;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.reToolsEditRowIndex = e.rowIndex;
+                if (this.operationRecord.reqToolUsage === 'F') return;
+                if (gridDoubleClick(e)) {
+                    this.requiredToolsEdit = true;
+                    self.customEditField.assetName = e.data.assetName;
+                    e.component.editRow(e.rowIndex);
+                    this.toolNumberBtnDisable.add = true;
+                    this.toolNumberBtnDisable.delete = true;
+                    this.toolNumberBtnDisable.save = false;
+                    this.toolNumberBtnDisable.cancel = false;
+                }
             }
         };
 

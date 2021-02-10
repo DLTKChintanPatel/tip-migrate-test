@@ -1,4 +1,4 @@
-// LINT_TAG 995C1944DEE64CE814159287C3FFDD2846529DBF13983AF6E42E9D5D89AB4F45
+// LINT_TAG 1722224554805025FFE68ACE9457E97CA01F8704CD8AB5B68C1ADEB62D254213
 'use strict';
 import $log from 'hlog';
 
@@ -150,6 +150,11 @@ class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'opcodeRevision',
+                "caption":   lang.OPERATION_CODE_REVISION
             },
             {
                 "alignment": 'center',
@@ -1191,6 +1196,11 @@ class ShopFloorExecutionService {
                 "alignment": "center",
                 "dataField": 'planningGroup',
                 "caption":   lang.PLANNING_GROUP
+            },
+            {
+                "alignment": "center",
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
             }
 
         ];
@@ -1250,57 +1260,6 @@ class ShopFloorExecutionService {
         return columns;
     }
 
-    getTimeLapseNonSerializedBatchSelectGridColumns(lang) {
-        return [
-            {
-                "alignment": "center",
-                "dataField": 'status',
-                "caption":   lang.BATCH_STATUS
-            },
-            {
-                "alignment": "center",
-                "dataField": 'startDateTime',
-                "dataType":  'datetime',
-                "caption":   lang.START_DATE_TIME
-            },
-            {
-                "alignment": "center",
-                "dataField": 'quantity',
-                "caption":   lang.QUANTITY
-            },
-            {
-                "alignment": "center",
-                "dataField": 'batchNumber',
-                "caption":   lang.BATCH_NO
-            }
-        ];
-    }
-
-    getTimeLapseSerializedBatchSelectGridColumns(lang) {
-        return [
-            {
-                "alignment": "center",
-                "dataField": 'status',
-                "caption":   lang.BATCH_STATUS
-            },
-            {
-                "alignment": "center",
-                "dataField": 'startDateTime',
-                "dataType":  'datetime',
-                "caption":   lang.START_DATE_TIME
-            },
-            {
-                "alignment": "center",
-                "dataField": 'serialNumber',
-                "caption":   lang.SERIAL_NUMBER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'batchNumber',
-                "caption":   lang.BATCH_NO
-            }
-        ];
-    }
     getAllCustomElementsInBatch(params) {
         return this.dataService.getAllCustomElementsInBatch(params).then(result => result.data);
     }

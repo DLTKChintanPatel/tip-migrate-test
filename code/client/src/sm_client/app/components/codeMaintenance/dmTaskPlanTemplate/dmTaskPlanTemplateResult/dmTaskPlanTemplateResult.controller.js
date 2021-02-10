@@ -1,4 +1,4 @@
-// LINT_TAG F19A7305BA0D163A57397B1A4B55821B53BD498440F97AAFF2B2F2E783867F00
+// LINT_TAG CDB9DDCA0CB5500585618FADA37882F2CA4DDCAE32C7E0031BCFB640176EF4C4
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -276,11 +276,13 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            let data = e.data;
-            if (!this.domain.relationRecordEdited) {
-                this.domain.currentSelectedRelation = data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let data = e.data;
+                if (!this.domain.relationRecordEdited) {
+                    this.domain.currentSelectedRelation = data;
+                }
+                this.changeSelectedRow();
             }
-            this.changeSelectedRow();
         };
 
         gridConfig.onEditingStart = (row) => {

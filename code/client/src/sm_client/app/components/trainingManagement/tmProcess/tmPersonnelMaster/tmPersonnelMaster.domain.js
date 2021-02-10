@@ -13,6 +13,7 @@ class tmPersonnelMasterDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.lastQuery = null;
         this.currentGridResults = [];
         this.addCol = { "showLine": { 'val': true, 'display': 'ACTIVE' } };
     }

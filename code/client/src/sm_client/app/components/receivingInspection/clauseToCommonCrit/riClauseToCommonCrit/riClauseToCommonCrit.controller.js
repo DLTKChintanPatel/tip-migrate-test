@@ -1,4 +1,4 @@
-// LINT_TAG F9C33CA4F6975176AF849B9F6F35291A4560AF27C0D369FE632182D8ED305478
+// LINT_TAG 83745C78CD4D72E2CC201C22F216FE4E874B71ED392C2BA28795F42E048D4EEF
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -125,7 +125,7 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (!this.relationDataEdited) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.relationDataEdited) {
                 this.currentSelectedRecord = e.data;
             }
             this.changeSelectedRow();
@@ -142,6 +142,9 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                 e.cancel = false;
                 this.oldRecord.amCommToCritPk = e.data.amCommToCritPk;
                 this.gridDataCopyBeforeInserting = angular.copy(this.riClauseToCommonCritListGridData);
+                if (e.column && e.column.dataField && (e.column.dataField != 'critCode' && e.column.dataField != 'warehouse')) {
+                    e.cancel = true;
+                }
             }
         };
         gridConfig['onRowPrepared'] = (e) => {
@@ -177,9 +180,10 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
-                                // "onValueChanged": (e) => {
-                                //     options.setValue(e.value);
-                                // }
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    self.relationDataEdited = true;
+                                },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
                                     const currentCritCodes = this.riClauseToCommonCritListGridData.map(crit => crit.critCode);
@@ -187,8 +191,10 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                                         angular.element('#clauseCritWarningModal').modal('show');
                                     } else {
-                                        options.data.critCode = value;
-                                        self.relationDataEdited = true;
+                                        if (options.data.critCode != value && (options.data.critCode != null && value != "")) {
+                                            options.data.critCode = value;
+                                            self.relationDataEdited = true;
+                                        }
                                     }
                                 }
                             });
@@ -212,6 +218,27 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.warehouse,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.warehouse = e.value ? e.value.toUpperCase() : '';
+                                    self.relationDataEdited = true;
+                                },
+                                "onFocusOut": (e) => {
+                                    let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
+                                    if (options.data.warehouse != value && (options.data.warehouse != null && value != "")) {
+                                        options.data.warehouse = value;
+                                        self.relationDataEdited = true;
+                                    }
+                                }
+                            });
+
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 

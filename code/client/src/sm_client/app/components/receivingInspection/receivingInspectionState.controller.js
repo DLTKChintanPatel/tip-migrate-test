@@ -1,4 +1,4 @@
-// LINT_TAG A3393CE554A48DCFDB6B9BCC7C5FF0E448BDAFDACC550C817D7DA031BEAFB51B
+// LINT_TAG 76D6299E630B63816032BB9260A941CD60FA24C5C39913605BE7007F9A6203BB
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -739,6 +739,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             } else {
                 this.warningMessage = message;
             }
+            this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
             angular.element('#riinspwarningmodal').modal('show');
         } else {
             this.domain.focusId = "";
@@ -1040,9 +1041,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             });
         };
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedKeyData = e.data;
-            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
-            this.changeSelectedKeyData();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedKeyData = e.data;
+                this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
+                this.changeSelectedKeyData();
+            }
         };
         gridConfig.onRowUpdated = (e) => {
             this.keyDataModified = true;
@@ -1310,7 +1313,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            this.loadClauseIdNotes(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.loadClauseIdNotes(e.data);
+            }
         };
         gridConfig.height = 200;
         return gridConfig;

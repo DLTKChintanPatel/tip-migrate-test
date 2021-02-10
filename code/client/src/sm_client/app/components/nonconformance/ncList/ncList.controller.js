@@ -466,6 +466,7 @@ class NcListController extends NonconformanceController {
             self.listGridSelect(e.currentSelectedRowKeys[0], false, true);
         };
         gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
             if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
@@ -484,6 +485,7 @@ class NcListController extends NonconformanceController {
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
+            }
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);
@@ -530,7 +532,7 @@ class NcListController extends NonconformanceController {
             e.toolbarOptions.items.unshift(settings);
 
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.findFormLoaded);
+            activatePivotGrid(e, self.vari[0], self.domain.findFormLoaded);
         };
         gridConfig.customizeExportData = (columns, rows) => {
             // this is a deprecated method, but continuing with this as system does not have ExcelJS package

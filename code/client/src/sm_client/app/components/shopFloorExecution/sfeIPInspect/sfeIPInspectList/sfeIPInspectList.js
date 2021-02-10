@@ -7,6 +7,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ipInspectListService from '../../../ipInspect/ipInspectList/ipInspectList.svc';
+import itemMasterControlForm from '../../../common/itemMasterControlForm/itemMasterControlForm';
 
 import controller from '../../../ipInspect/ipInspectList/ipInspectList.controller';
 import template from '../../../ipInspect/ipInspectList/ipInspectList.html!text';
@@ -23,7 +24,7 @@ let ipInspectListComponent = function(){
 };
 
 let ipInspectList = angular.module('sfeipinspectlist', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'itemmastercontrolform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

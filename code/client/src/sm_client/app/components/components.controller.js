@@ -1,4 +1,4 @@
-// LINT_TAG 86233B3BA619B16C8EEB771CB55BAFA6AE9538DB00DCAB7BA144539D33286CD2
+// LINT_TAG AC093F35D3FCFB2A457EED8510F3ED4539441A2BDBEA481F3869ED05CE1379D
 /**
  * Base controller class
  */
@@ -447,6 +447,9 @@ class ComponentController {
         if (dologout) {
             this.dataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit(), true);
             this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
+            if (this && this.userData && this.userData.samlUser) {
+                this.samlUserLogout();
+            }
         }
         this.springlogout();
     }
@@ -933,18 +936,18 @@ class ComponentController {
     onGridConfigDeleteClick(gridContainer, confirm, pageScope) {
         let self = pageScope;
         angular.element('#' + gridContainer + 'DeletePrompt').modal('hide');
-        if (!confirm &&  self.gridConfigList[gridContainer].length > 0) {
+        if (!confirm &&  self.gridConfigList[gridContainer].length > 0 && self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk) {
             this.warningMessage = this.vari[0].DELETE_CONFIG_WARN;
             angular.element('#' + gridContainer + 'DeletePrompt').modal('show');
             return;
         }
-        if (!self.selectedGridLayoutConfig[gridContainer].canEdit && self.gridConfigList[gridContainer].length > 0) {
+        if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk && !self.selectedGridLayoutConfig[gridContainer].canEdit && self.gridConfigList[gridContainer].length > 0) {
             $log.warn('You can not delete this public config.');
             this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
             angular.element('#' + gridContainer + 'Warn').modal('show');
             return;
         }
-        if (self.selectedGridLayoutConfig[gridContainer].configPk) {
+        if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk) {
             self.dataService.deleteGridLayoutCofig(self.selectedGridLayoutConfig[gridContainer].configPk).then(result => {
                 if (!result.data.message) {
                     self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function (el) {

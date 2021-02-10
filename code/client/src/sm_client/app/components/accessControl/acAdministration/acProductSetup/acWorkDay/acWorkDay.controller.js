@@ -1,4 +1,4 @@
-// LINT_TAG E7348CF6A1AECF4ECEF3B8046DA12ABBAD1B33D9B127B8635AED7B3A706A9CF
+// LINT_TAG 3E8E4B61A94117C8F9C6FA0DF7B65D0CD7FDD7A8528684ADCAA6BB7FC91A82D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -126,8 +126,8 @@ class AcWorkDayController extends ComponentController {
         }
         let params = {};
         params.businessUnit = this.userData.businessUnit;
-        params.rangeStart = this.newStart;
-        params.rangeEnd = this.newEnd;
+        params.rangeStart = this.dateToFrmtDate(this.newStart);
+        params.rangeEnd = this.dateToFrmtDate(this.newEnd);
         params.sun = this.sun;
         params.mon = this.mon;
         params.tue = this.tue;

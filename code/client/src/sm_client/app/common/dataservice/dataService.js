@@ -1,5 +1,5 @@
 
-// LINT_TAG AFFD50F2C3FE5CE6DF6EDC039C60AF534D9B34659839E94FE475D20C66A84B58
+// LINT_TAG AD9B0E1E1B07ACAB8255F7C7D4482A119B7B4BEF82ED326358136A02F0CF8611
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5972,6 +5972,10 @@ class DataService {
         return this.doPut("ri/getRiSampleLevelListForRiMaster", params);
     }
 
+    getIpSampleLevelListForIpMaster(params) {
+        return this.doPut("ip/ipSampLevelQuery", params);
+    }
+
     getRiFirstReceiptHistoryList(params) {
         return this.doPut("ri/getRiFirstReceiptHistoryList", params);
     }
@@ -5984,6 +5988,10 @@ class DataService {
         return this.doPut("ri/saveUpdateDeleteRiMasterRecord", params);
     }
 
+    deleteOrReactiveIpMasterRecord(params) {
+        return this.doPut("ip/deleteOrReactiveIpMasterRecord", params);
+    }
+
     riMasterMassUpdate(params) {
         return this.doPut("ri/riMasterMassUpdate", params);
     }
@@ -5992,12 +6000,20 @@ class DataService {
         return this.doPut("ri/saveUpdateRiSampleLevelList", params);
     }
 
+    saveUpdateIpSampleLevelList(params) {
+        return this.doPut("ip/saveUpdateIpSampleLevelList", params);
+    }
+
     getPartFamilies(params) {
         return this.doPut("itemMaster/getPartFamilies", params);
     }
 
     getRiSampleLevelHistoryList(params) {
         return this.doPut("ri/getRiSampleLevelHistoryList", params);
+    }
+
+    getIpSampleLevelHistoryList(params) {
+        return this.doPut("ip/getIpSampleLevelHistoryList", params);
     }
 
     getTcmInventoryListForRiTransacts(params) {
@@ -9524,6 +9540,10 @@ class DataService {
         return this.doPut('ip/modifyBlankIpCrit', params);
     }
 
+    getIPMasterRelationQueryResult(params) {
+        return this.doPut('ip/ipMasterRelationQuery', params);
+    }
+
     getInventoryList(params) {
         return this.doPut('tcm/getInventoryList', params);
     }
@@ -9578,6 +9598,14 @@ class DataService {
 
     reverseOperationStatusFromStarted(params) {
         return this.doPut('sf/reverseWorkOrderOperation', params);
+    }
+
+    getSpecInstOperationInfo(params) {
+        return this.doPut('getSpecInstOperationInfo', params);
+    }
+
+    checkSerialsForNcHoldStatus(params) {
+        return this.doPut('nc/checkSerialsForNcHoldStatus', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7D47B546696AFD7FF2C38965CB209AE498BC6D44B32A7FF87F3C508F5A0FB0CD
+// LINT_TAG AE80CFF3814D97FCDD1EF503469039EAF67459075A5B0DC0FE2E6A1D260FB229
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -33,9 +33,15 @@ class CaClosureController extends CorrectiveActionController {
             this.caTypeDomain = caTypeDomain;
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
+            // this.caTypeOrig = angular.copy(this.caType);
 
             $scope.$on('CANCEL_CA_TYPE_CHANGES', () => {
+                // this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+            });
+
+            $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
+                // this.caTypeOrig = angular.copy(this.caTypeDomain.currentSelectedRecord);
             });
 
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
@@ -240,7 +246,8 @@ class CaClosureController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "VERIFIED"
             },
             {
                 "id":                      "dateEffectivenessDue",
@@ -255,7 +262,8 @@ class CaClosureController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "DATE_DUE"
             },
             {
                 "id":                      "effectVerifiedBy",
@@ -271,7 +279,8 @@ class CaClosureController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "VERIFIED_BY"
             },
             {
                 "id":                      "dateEffectVerified",
@@ -285,7 +294,8 @@ class CaClosureController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "DATE_VERIFIED"
             },
             {
                 "id":                      "effectivenessText",
@@ -302,12 +312,13 @@ class CaClosureController extends CorrectiveActionController {
                 "ngChangeEventName":       "updateEffectivenessText",
                 "bindValue":               "effectivenessText",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             },
 
         ];
@@ -327,7 +338,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "LETTER"
+                "helpdoc_key":             "LETTER"
             },
             {
                 "id":                      "letterHighest",
@@ -344,7 +355,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "HIGHEST_LETTER"
+                "helpdoc_key":             "HIGHEST_LETTER"
             },
             {
                 "id":                      "revisedBy",
@@ -362,7 +373,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "revisedDate",
@@ -378,14 +389,14 @@ class CaClosureController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "closureComment",
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "CLOSURE_COMMENTS",
                 "isVisible":               true,
-                "isReadOnly":              this.isViewOnlyUIConfig(),
+                "isReadOnly":              false,
                 "attachmentSettingsName":  "closureAttachSettings",
                 "attachmentSaveEventName": "saveClosureAttachments",
                 "dataSourceName":          "caLineItem",
@@ -393,13 +404,13 @@ class CaClosureController extends CorrectiveActionController {
                 "width":                   "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
                 "ngChangeEventName":       "updateClosureComment",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CLOSURE_COMMENTS"
+                "helpdoc_key":             "CLOSURE_COMMENTS"
             }
         ];
         this.teamRecognitionView = [
@@ -452,21 +463,34 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     drilldownRevisedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord && this.caLineItem) {
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     drilldownTeamRecognizedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].RECOGNITION_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord && this.caLineItem) {
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].RECOGNITION_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
+    }
+
+    drilldownEffectVerifiedBy () {
+        if (this.caRecord) {
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caRecord.effectVerifiedBy, this.vari[0].EFFECTIVENESS_VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     initAttachmentBars () {
-        let isViewOnly = this.isViewOnlyUIConfig();
+        let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig();
         this.closureAttachSettings = {
             "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
@@ -609,6 +633,7 @@ class CaClosureController extends CorrectiveActionController {
                         this.domain.setIsCaCreating( false );
                         this.domain.setIsCaUpdating( false );
                         this.caRecord = this.caData.caResults = angular.copy( data.caRecord );
+                        this.formatDatesUX(this.caRecord);
                         this.domain.setCaRecord( this.caRecord );
                         if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                             this.unlockCa(this.domain.getCaRecord().casn);
@@ -689,11 +714,15 @@ class CaClosureController extends CorrectiveActionController {
     updateViews () {
         $log.info( 'updateViews' );
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
-        this.effectivenessAttachSettings.attachmentGrp = this.caRecord.effectAttachmentGrp;
-        this.loadCustomElementsData(this.caLineItem.caLetter);
-        this.closureAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
-        this.resetMemoTextFlags();
-        this.loadMemoTextForLetter();
+        this.effectivenessAttachSettings.attachmentGrp = this.caRecord ? this.caRecord.effectAttachmentGrp : 0;
+        if (this.caRecord && this.caLineItem) {
+            this.loadCustomElementsData(this.caLineItem.caLetter);
+        }
+        this.closureAttachSettings.attachmentGrp = this.caRecord ? this.caLineItem.attachmentGrp : 0;
+        if (this.caRecord && this.caLineItem) {
+            this.resetMemoTextFlags();
+            this.loadMemoTextForLetter();
+        }
         this.assingViewDataSources( this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView);
     }
 
@@ -765,6 +794,14 @@ class CaClosureController extends CorrectiveActionController {
         let today = new Date();
         this.caLineItem.teamRecognized === 'T' ? this.caLineItem.dateTeamRecognized = this.dateToFrmtDate( today ) : this.caLineItem.dateTeamRecognized = null;
         this.caLineItem.teamRecognized === 'T' ? this.caLineItem.teamRecognizedBy = this.userData.loginId : this.caLineItem.teamRecognizedBy = null;
+        for (let i = 0; i < this.caData.caClosure.length; i++) {
+            if (this.caLineItem.calineClsPk === this.caData.caClosure[i].calineClsPk) {
+                this.caData.caClosure[i].teamRecognized = this.caLineItem.teamRecognized;
+                this.caData.caClosure[i].dateTeamRecognized = this.caLineItem.dateTeamRecognized;
+                this.caData.caClosure[i].teamRecognizedBy = this.caLineItem.teamRecognizedBy;
+                break;
+            }
+        }
         this.dataModified();
     }
 
@@ -1065,7 +1102,7 @@ class CaClosureController extends CorrectiveActionController {
                     });
                 }
                 let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
-                let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
+                let canEditWithoutReverse = this.caRecord && this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
                 this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCL" || canEditWithoutReverse);
 
@@ -1134,10 +1171,21 @@ class CaClosureController extends CorrectiveActionController {
         if (this.caType) {
             this.caType.typeStyle === 'T' ? this.lookUpUIElementById.effectivenessText.displayLabelID = "D7_EFFECTIVENESS_COMMENTS" : this.lookUpUIElementById.effectivenessText.displayLabelID = "EFFECTIVENESS_COMMENTS";
             this.setElementState( "effectivenessText", "F", "O", this.caType.mustEnterEffectivenessText, "F");
-            setTimeout(() =>{
-                $('#effectivenessText').attr('contenteditable', !this.lookUpUIElementById["effectivenessText"].isReadOnly);
-            });
+        } else {
+            this.lookUpUIElementById["effectivenessText"].isReadOnly = true;
+            this.lookUpUIElementById["closureComment"].isReadOnly = true;
         }
+        if (this.isFromCaUIConfig) {
+            this.lookUpUIElementById["effectVerified"].isReadOnly = true;
+            this.lookUpUIElementById["teamRecognized"].isReadOnly = true;
+            this.lookUpUIElementById["dateEffectivenessDue"].isReadOnly = true;
+            this.lookUpUIElementById["effectivenessText"].isReadOnly = true;
+            this.lookUpUIElementById["closureComment"].isReadOnly = true;
+        }
+        setTimeout(() =>{
+            $('#effectivenessText').attr('contenteditable', !this.lookUpUIElementById["effectivenessText"].isReadOnly);
+            $('#closureComment').attr('contenteditable', !this.lookUpUIElementById["closureComment"].isReadOnly);
+        });
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
@@ -1283,7 +1331,9 @@ class CaClosureController extends CorrectiveActionController {
             this.$state.go(this.goingToStateWithoutSaving, {});
             this.domain.setIsCaCreating( false );
             this.domain.setIsCaUpdating( false );
-            this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+            if (this.caRecord) {
+                this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+            }
         }
     }
 
@@ -1294,13 +1344,17 @@ class CaClosureController extends CorrectiveActionController {
             case "stateChange":
                 if (event) {
                     //Warn user if leaving without saving
-                    if (!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) {
+                    if ((!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) ||
+                        (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
                         angular.element('#warnOnUnSavedData').modal('show');
                         break;
+                    } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {
+                        this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
+                        this.caTypeDomain.clearFlags();
                     }
                 }
                 super.cleanup();
@@ -1356,9 +1410,11 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     openZoomMemoForm ( element ) {
-        this.zoomElement = element;
-        angular.element( "#zoomMemo" ).modal( "show" );
-        openZoomMemoForm( this );
+        if (this.caRecord) {
+            this.zoomElement = element;
+            angular.element( "#zoomMemo" ).modal( "show" );
+            openZoomMemoForm( this );
+        }
     }
 
     displayErrorMessage ( message ) {

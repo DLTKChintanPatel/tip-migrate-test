@@ -1,4 +1,4 @@
-// LINT_TAG B7F1BC27D6B7856DA6CD42E794E50ADD3AA229BC526A2182F951E879F385188
+// LINT_TAG 81C7354E33F9D8753EF0B04965472A7D6622EF7EE4550A778897623AD28DAFF8
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -14,6 +14,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         super( 'itemMasterOpportunityCount', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.itemmasterdomain = itemmasterdomain;
         this.itemMasterOpportunityCountService = itemMasterOpportunityCountService;
@@ -22,6 +23,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         this.dataService = dataService;
         this.$state = $state;
         this.$compile = $compile;
+        this.findFormLoaded = {};
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -208,7 +210,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    e.row.data.isModified = true;
+                                    options.key.isModified = true;
                                     self.dataChanged();
                                 }
                             });
@@ -243,7 +245,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    e.row.data.isModified = true;
+                                    options.key.isModified = true;
                                     self.dataChanged();
                                 }
                             });
@@ -274,8 +276,8 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                                 "value":          options.data.emailTo,
                                 "maxLength":      8,
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    e.row.data.isModified = true;
+                                    options.setValue(e.value);
+                                    options.key.isModified = true;
                                     self.dataChanged();
                                 }
                             });
@@ -700,8 +702,11 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         let datagrid = getGridInstance(this.opportunityCountListGridContainer);
         this.gridDataKey = datagrid.getKeyByRowIndex(index);
         if (this.gridDataKey.isNew) {
-            angular.element('#processCodeQuery').modal('show');
-            openProcessCodeFindForm(this);
+            this.findFormLoaded.processCodeFindForm = true;
+            this.timeout(() => {
+                angular.element('#processCodeQuery').modal('show');
+                openProcessCodeFindForm(this);
+            }, 0);
         }
     }
 
@@ -719,7 +724,10 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         if (this.gridDataKey.isNew) {
             let params = {};
             params.appliesTo = [ "APPLIES_TO_NC" ];
-            openOperationFindForm(this, params);
+            this.findFormLoaded.operationFindForm = true;
+            this.timeout(() => {
+                openOperationFindForm(this, params);
+            }, 0);
         }
     }
 
@@ -733,8 +741,11 @@ class ItemMasterOpportunityCount extends ItemMasterController {
     openLoginIdForm(index) {
         let datagrid = getGridInstance(this.opportunityCountListGridContainer);
         this.gridDataKey = datagrid.getKeyByRowIndex(index);
-        angular.element("#loginIdQuery").modal("show");
-        openLoginIdFindForm(this);
+        this.findFormLoaded.loginIdFindForm = true;
+        this.timeout(() => {
+            angular.element("#loginIdQuery").modal("show");
+            openLoginIdFindForm(this);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK(data) {

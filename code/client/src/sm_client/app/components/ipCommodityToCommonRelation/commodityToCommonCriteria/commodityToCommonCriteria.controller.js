@@ -1,4 +1,4 @@
-// LINT_TAG D47CB30D6C45A1D6A11C97C8723E7A4EE4A6D8AEF29C76EF6A59ADB5B3E67592
+// LINT_TAG B918480E7EFF30BB116BAB96B61452A9C40C727B3628F197533C881965F85AA8
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -257,12 +257,15 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.warehouse = e.value ? e.value.toUpperCase() : '';
                                     self.relationDataEdited = true;
                                 },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
-                                    options.data.warehouse = value;
-                                    self.relationDataEdited = true;
+                                    if (options.data.warehouse != value && (options.data.warehouse != null && value != "")) {
+                                        options.data.warehouse = value;
+                                        self.relationDataEdited = true;
+                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {

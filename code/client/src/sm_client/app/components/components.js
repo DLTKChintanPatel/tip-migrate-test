@@ -1,4 +1,4 @@
-// LINT_TAG 2825DADA12C2F1DE4ECBC9360B62328BD81B88FBB1E91EC160B4AE89F2A5ABF3
+// LINT_TAG E8E1D94A74980A95A4757D53B99042F9174EF6DAFB850B17BE85D2B251FCBD0A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -87,6 +87,7 @@ import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riDefaultCriteria/riDefaultCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './riAdministration/riMasterRelation/riMasterRelation';
+import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/keyword/keyword';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
@@ -332,6 +333,7 @@ export default angular.module('app.components', [
     'app.gtescalation',
     //'app.issuetoupdate',
     'app.rimasterrelation',
+    'app.ipmasterrelation',
     'app.rimaintenance',
     'app.chlettertype',
     'app.chreports',
@@ -374,7 +376,7 @@ export default angular.module('app.components', [
     "app.motd",
     "app.ipfai",
     "app.rifai",
-   // "rifaireport",
+    // "rifaireport",
     "app.rifaireport",
     testInspection.name,
     'app.advproductquality',

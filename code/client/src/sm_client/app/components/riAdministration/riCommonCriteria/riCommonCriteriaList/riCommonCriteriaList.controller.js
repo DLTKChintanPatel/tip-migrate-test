@@ -1,4 +1,4 @@
-// LINT_TAG A613B974DFF47159EEA507D9DE6DD9F3486CF942595B2CD4CA4941D33BC7ED5F
+// LINT_TAG F8769D83AEBDFEF2B4E88CB2618FDAFA0289F4D009161ACA074253127FF9725E
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riCommonCriteria.controller';
@@ -166,13 +166,15 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.navigateToDetailPage();
-            } else {
-                this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentCritRecordIndex];
-                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navigateToDetailPage();
+                } else {
+                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentCritRecordIndex];
+                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {

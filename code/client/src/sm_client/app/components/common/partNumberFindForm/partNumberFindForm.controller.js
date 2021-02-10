@@ -1,4 +1,4 @@
-// LINT_TAG 37952BC05F01B29F3AF33DB121079104A8E8E00CD16DFFC41CB0DCBAD9D49261
+// LINT_TAG 8A5C990C79D320A117CF46726072FB993004DBA71E32F40C303E8E0D23462585
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -144,10 +144,12 @@ class PartNumberFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickPartNumberOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickPartNumberOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

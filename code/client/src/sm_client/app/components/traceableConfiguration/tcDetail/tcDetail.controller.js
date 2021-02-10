@@ -1,4 +1,4 @@
-// LINT_TAG 82A94D82A586017608793767D75492D3B4D547EAE1B1159C43EE8F534C59EB65
+// LINT_TAG C44203FAA14C71ADFC0167DFBC84AC4B4632720047D583CDDE60693FB873D953
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1492,6 +1492,7 @@ class TcDetailController extends TraceableConfigurationController {
                     self.domain.partList.push({
                         "partNo":   self.snUpperLevel.ulPartNumber,
                         "ulsn":     self.snUpperLevel.ulsn,
+                        "ulRev":    self.snUpperLevel.ulRev,
                         "partDesc": self.snUpperLevel.partDescription
                     });
                 }
@@ -1500,10 +1501,13 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     getDrillUpData () {
-        if ( this.snUpperLevel ) {
+        let drillUpLevel = 2; // to move up one level
+        if (this.domain.partList && this.domain.partList.length >= drillUpLevel) {
+            let upperLevelData = this.domain.partList[this.domain.partList.length - drillUpLevel];
+
             let params = {
-                "ulsn":         this.snUpperLevel.ulsn,
-                "ulRev":        this.snUpperLevel.ulRev,
+                "ulsn":         upperLevelData.ulsn,
+                "ulRev":        upperLevelData.ulRev,
                 "businessUnit": this.userData.businessUnit
             };
             let self = this;
@@ -1589,7 +1593,7 @@ class TcDetailController extends TraceableConfigurationController {
                 dataGrid.refresh();
                 dataGrid.repaint();
             }
-
+            self.domain.tcSelectedRow = self.domain.snUpperLevel;
             // wait to apply filter so all is prepped before we do
             self.$timeout( self.filterChange, 1000, true, self );
             if (self.snUpperLevel && self.snUpperLevel.ulsn > 0) {
@@ -1717,6 +1721,7 @@ class TcDetailController extends TraceableConfigurationController {
                         this.snUpperLevel = data.data.snUpperLevel;
                         this.upperLevelComments = data.data.upperLevelComments;
                         this.configurationComplete = data.data.snUpperLevel.isConfigComplete === 'T';
+                        this.domain.tcSelectedRow.deviceApproved = data.data.snUpperLevel.deviceApproved;
                         this.uidUpperEnabled = data.data.snUpperLevel.ulSerialNumber ? true : false;
                         //$("#saveSFETcDetailFrom").attr('disabled', 'disabled');
                         this.isTcDetailFromChange = false;
@@ -2043,6 +2048,7 @@ class TcDetailController extends TraceableConfigurationController {
                                                     selectedUpperLevel.deviceApproved = "T";
                                                     this.domain.tcSelectedRow.deviceApproved = "T";
                                                     this.showWarningMessage("THE_TRACEABLE_CONFIGURATION_IS_APPROVED");
+                                                    this.snUpperLevel = angular.merge(this.snUpperLevel, response.snUpperLevel);
                                                     // this.clickSave(this.domain.tcSelectedRow);
                                                 }
                                             });
@@ -2176,7 +2182,9 @@ class TcDetailController extends TraceableConfigurationController {
             self.selectedRow = e.component.getSelectedRowsData()[0];
         };
         gridConfig.onRowClick = (e) => {
-            e.component.selectRows(e.key, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, false);
+            }
         };
         return gridConfig;
     }
@@ -3858,6 +3866,7 @@ class TcDetailController extends TraceableConfigurationController {
                     this.domain.partList.push({
                         "partNo":   data.snUpperLevelList[0].ulPartNumber,
                         "ulsn":     data.snUpperLevelList[0].ulsn,
+                        "ulRev":    data.snUpperLevelList[0].ulRev,
                         "partDesc": data.snUpperLevelList[0].partDescription
                     });
                     this.$timeout(() => {
@@ -4061,9 +4070,11 @@ class TcDetailController extends TraceableConfigurationController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let BOMPartRevRowSelectedData = e.data;
-            if ( BOMPartRevRowSelectedData ) {
-                this.newTcRecord.traceBomPartRev = BOMPartRevRowSelectedData.ulPartRev;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let BOMPartRevRowSelectedData = e.data;
+                if ( BOMPartRevRowSelectedData ) {
+                    this.newTcRecord.traceBomPartRev = BOMPartRevRowSelectedData.ulPartRev;
+                }
             }
         };
         return gridConfig;
@@ -4858,6 +4869,23 @@ class TcDetailController extends TraceableConfigurationController {
             this.shelfLifeUpdateModalData.toolNum = selectedRows[0].toolNum;
         }
         angular.element('#assetNumberQuery').modal('hide');
+    }
+
+    deviceApprovalStatusChange() {
+        if (this.modifyTcRecord
+            && this.modifyTcRecord.isConfigComplete && this.modifyTcRecord.isConfigComplete === 'F'
+            && this.modifyTcRecord.deviceApproved && this.modifyTcRecord.deviceApproved === 'T'
+            && this.snUpperLevel.isConfigComplete && this.snUpperLevel.isConfigComplete === 'T'
+            && this.snUpperLevel.deviceApproved && this.snUpperLevel.deviceApproved === 'T') {
+            this.messageDialogBoxService.show(this.getVariMessage('UNCHECKING_CONFIGURATION_COMPLETE_FLAG_WARNING'), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.modifyTcRecord.deviceApproved = 'F';
+                    } else {
+                        this.modifyTcRecord.isConfigComplete = 'T';
+                    }
+                });
+        }
     }
 }
 

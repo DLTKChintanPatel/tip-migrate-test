@@ -1,4 +1,4 @@
-// LINT_TAG 7ECED7D4F17B25A6B97DB018CC1F3D5ECA9B62962E644E8E87608FB387DB7E04
+// LINT_TAG 5B8E77E7FD77E3585DC8228D443ED24979D290DD93694A95B3703382AD6257EE
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -97,7 +97,9 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToSpecificInstructions();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.navToSpecificInstructions();
+            }
         };
         return gridConfig;
     }

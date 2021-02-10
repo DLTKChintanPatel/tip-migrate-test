@@ -1,4 +1,4 @@
-// LINT_TAG B22B401917D1930B4AB95FCFD2E81EEC7D54B4C37D0EA5016045331B85A4E73B
+// LINT_TAG 370BCD010AA9716E4706366A2C4F9D6B323754031813AD5FDEFB1BD256374D5D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22,7 +22,7 @@ import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFind
 import { openEmailReport } from '../common/emailReport/emailReport.controller';
 import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
-import { getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
+import { getGridInstance, gridGetRowIndexByKey, gridDeleteRow, gridSaveEditData } from '../grid/grid.controller';
 import { openNcWorkflowHoldStatusPrompt } from '../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 
@@ -2256,7 +2256,10 @@ class IpInspectController extends ComponentController {
         if ( row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" ) {
             let selectedRowIndex = gridData.indexOf( row );
             for ( let i = 0;i < selectedRowIndex;i++ ) {
-                if ( gridData[i].operationStatus != "C" ) {
+                if ( gridData[i].operationStatus != "C"
+                && (gridData[i].launchExternalType != "P"
+                || (gridData[i].launchExternalType == "P"  && gridData[i].stepOrder != row.stepOrder))
+                && (gridData[i].operationStatus != "A" || gridData[i].altOperation != "Y")) {
                     response = gridData[i].operationCode;
                     this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
                     // break;
@@ -3205,7 +3208,9 @@ class IpInspectController extends ComponentController {
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.canDeleteProcessCode( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.canDeleteProcessCode( e.data );
+            }
         };
         // gridConfig['onRowRemoving'] = (e) => {
         //     $log.info('onRowRemoving', e);
@@ -3670,6 +3675,7 @@ class IpInspectController extends ComponentController {
         let params = { "ncData": ncData };
         if (this.$state.current.name.includes("shopfloorexecution")) {
             this.$state.go( 'app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', params );
+            this.scope.$emit('UPDATE_STEP_NC_STATUS');
         } else {
             params.stateToReturn = this.$state.current.name;
             this.$state.go('app.nonconformance.ncdiscrepancy', params);
@@ -4185,7 +4191,7 @@ class IpInspectController extends ComponentController {
                     gridSaveEditData(this.traceBySerialGridContainer);
                     this.selectedRowIndex = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);
                 }
-                this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNumber;
+                this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNum;
             }
             if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
                 e.component.selectRowsByIndexes(this.selectedRowIndex);
@@ -4931,9 +4937,11 @@ class IpInspectController extends ComponentController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedKeyData = e.data;
-            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
-            this.changeSelectedKeyData();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedKeyData = e.data;
+                this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
+                this.changeSelectedKeyData();
+            }
         };
         gridConfig.onRowUpdated = () => {
             this.keyDataModified = true;

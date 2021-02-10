@@ -1,4 +1,4 @@
-// LINT_TAG C66C3762B768AB0EFFDF99BD4A182E23333D1F35C853476B67E5E99FD810529A
+// LINT_TAG 5D9811AEAC2BBC93C11BB6CD208B37228262D6FB20D99201B57DE955ECB316BE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -94,11 +94,13 @@ class ProductSubGroupFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.productSubGroupRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickProductSubGroupOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.productSubGroupRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickProductSubGroupOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

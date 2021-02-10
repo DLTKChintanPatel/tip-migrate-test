@@ -1,4 +1,4 @@
-// LINT_TAG 29C78A2C0F79DC4C7D1EA0C8F3F7D975F0619EDDF34BA66B2EDED59D89C66DCB
+// LINT_TAG 2AAC3456D383FA795A16A768F639E082D2BB75B960087190BB6E7089A267BDC4
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -96,8 +96,8 @@ class CommodityCodeController extends CodeMaintenanceController {
     }
 
     createNewSegment() {
-        this.domain.createRecord();
         this.navToFormViewTab();
+        this.domain.createRecord();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
@@ -221,11 +221,11 @@ class CommodityCodeController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.originalGridData && !this.domain.recordEdited && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.originalGridData && !this.domain.recordEdited && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {

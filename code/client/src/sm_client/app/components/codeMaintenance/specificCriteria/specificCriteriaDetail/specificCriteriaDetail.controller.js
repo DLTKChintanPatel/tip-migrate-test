@@ -1,4 +1,4 @@
-// LINT_TAG 3797514E238B89D959BE00A147D2052220F5DA64E4F507D7849E1B37D30A4466
+// LINT_TAG 9B82F20B69E8912977744FA47586A9EE6A5508EC8D780F00C0CD582276163626
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -549,7 +549,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     dependentListPopulateDefault () {
         // dependent on planCode and classification
         let cls = this.critRecord.classification;
-        let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
+        let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
         let pcode = this.critRecord.planCode;
         let tarr;
         switch ( pcode ) {
@@ -559,27 +559,27 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
 
-                if (!tarr.map(item => item.inspectionLevel).includes(this.critRecord.inspectionLevel)) {
-                    switch ( level ) {
-                        case 'Minor':
-                            this.critRecord.inspectionLevel = this.specificcriteriadomain.ipSetup.initMinorSampLvl1916;
-                            break;
-                        case 'Major':
-                            this.critRecord.inspectionLevel = this.specificcriteriadomain.ipSetup.initMajorSampLvl1916;
-                            break;
-                        case 'Critical':
-                            tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                            this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
-                            this.critRecord.inspectionLevel = "1916-VII";
-                            break;
-                        default:
-                            break;
-                    }
-                } else if (level == 'Critical') {
-                    tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
-                    this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
-                    this.critRecord.inspectionLevel = "1916-VII";
+                // if (!tarr.map(item => item.inspectionLevel).includes(this.critRecord.inspectionLevel)) {
+                switch (level) {
+                    case 'Minor':
+                        this.critRecord.inspectionLevel = this.specificcriteriadomain.ipSetup.initMinorSampLvl1916;
+                        break;
+                    case 'Major':
+                        this.critRecord.inspectionLevel = this.specificcriteriadomain.ipSetup.initMajorSampLvl1916;
+                        break;
+                    case 'Critical':
+                        tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
+                        this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
+                        this.critRecord.inspectionLevel = "1916-VII";
+                        break;
+                    default:
+                        break;
                 }
+                // } else if (level == 'Critical') {
+                //     tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
+                //     this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
+                //     this.critRecord.inspectionLevel = "1916-VII";
+                // }
                 break;
             }
             case "Z14":
@@ -1226,7 +1226,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( e.data ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.loadAuditInstructionMemoText(e.data);
             }
         };
@@ -1367,17 +1367,19 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
         };
         gridConfig.onRowClick = (e) => {
-            this.reToolsEditRowIndex = e.rowIndex;
-            if (this.critRecord.toolNumbersRequired === 'F') return;
-            if (gridDoubleClick(e)) {
-                this.requiredToolsEdit = true;
-                self.customEditField.assetName = e.data.assetName;
-                e.component.editRow(e.rowIndex);
-                this.toolNumberBtnDisable.add = true;
-                this.toolNumberBtnDisable.delete = true;
-                this.toolNumberBtnDisable.save = false;
-                this.toolNumberBtnDisable.cancel = false;
-                this.domain.requiredToolChanged = true;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.reToolsEditRowIndex = e.rowIndex;
+                if (this.critRecord.toolNumbersRequired === 'F') return;
+                if (gridDoubleClick(e)) {
+                    this.requiredToolsEdit = true;
+                    self.customEditField.assetName = e.data.assetName;
+                    e.component.editRow(e.rowIndex);
+                    this.toolNumberBtnDisable.add = true;
+                    this.toolNumberBtnDisable.delete = true;
+                    this.toolNumberBtnDisable.save = false;
+                    this.toolNumberBtnDisable.cancel = false;
+                    this.domain.requiredToolChanged = true;
+                }
             }
         };
         //**End */

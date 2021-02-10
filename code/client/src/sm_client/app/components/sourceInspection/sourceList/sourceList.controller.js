@@ -97,7 +97,7 @@ class SourceListController extends SourceInspectionController {
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             let defer = this.getSiIdentification(e.data, true);
             defer.then(data => {
                 $log.info('Received Selected Row Data: ', data);
@@ -112,6 +112,7 @@ class SourceListController extends SourceInspectionController {
                     this.navigateBasedOnStatus(e.data, this.fromState);
                 }
             });
+            }
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);

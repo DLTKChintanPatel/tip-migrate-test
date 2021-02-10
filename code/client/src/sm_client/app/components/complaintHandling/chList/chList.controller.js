@@ -397,6 +397,7 @@ class ChListController extends ComplaintHandlingController {
             self.domain.rowCount = (self.domain.selectedRows ? self.domain.selectedRows.length : 0);
         };
         gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
             if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
@@ -412,6 +413,7 @@ class ChListController extends ComplaintHandlingController {
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
+            }
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);

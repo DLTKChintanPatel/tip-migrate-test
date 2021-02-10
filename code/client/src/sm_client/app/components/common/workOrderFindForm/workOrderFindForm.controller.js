@@ -1,4 +1,4 @@
-// LINT_TAG E31969D2D855C704597F79778A97B194CD3C8C27AA9C456D3A4A0BB8311467C9
+// LINT_TAG 6C21A8F017B4973F48A46C9BA0EC1B5426871D34AA741004329E623D1A5E0BC5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -151,6 +151,8 @@ class WorkOrderFindFormController extends ComponentController {
                     this.workOrderListGridData = data.data.list;
                     if ( !this.workOrderListGridData || !( this.workOrderListGridData.length > 0 ) ) {
                         this.isOKDisabled = true;
+                    } else {
+                        this.isOKDisabled = false;
                     }
                     let dataGrid = getGridInstance( this.workOrderListGridContainer );
                     dataGrid.repaint();
@@ -159,6 +161,8 @@ class WorkOrderFindFormController extends ComponentController {
                 this.workOrderListGridData = data.data.list;
                 if ( !this.workOrderListGridData || !( this.workOrderListGridData.length > 0 ) ) {
                     this.isOKDisabled = true;
+                } else {
+                    this.isOKDisabled = false;
                 }
                 let dataGrid = getGridInstance( this.workOrderListGridContainer );
                 dataGrid.repaint();
@@ -190,40 +194,41 @@ class WorkOrderFindFormController extends ComponentController {
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
                 this.workOrderRowData = e.component.getSelectedRowsData( 0 )[0];
-                this.isOKDisabled = false;
+                if (this.workOrderRowData) {
+                    this.isOKDisabled = false;
+                } else {
+                    this.isOKDisabled = true;
+                }
             }
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-            this.workOrderRowData = e.data;
-            this.isOKDisabled = false;
         };
         gridConfig.onRowClick = (e) => {
-            this.isOKDisabled = false;
-            self.workOrderRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    self.clickWorkOrderOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.isOKDisabled = false;
+                self.workOrderRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        self.clickWorkOrderOkFunction();
+                    }, 0);
+                }
+                // // standard gridDoubleClick doesn't work, as we need both single & double click.
+                // // the only difference is whether or not we navigate to the new page
+                // if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                //     clearTimeout(this.clickTimer);
+                //     this.clickTimer = null;
+                //     this.lastRowCLickedId = e.rowIndex;
+                //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                //         self.workOrderRowData = e.data;
+                //         self.clickWorkOrderOkFunction();
+                //     }
+                // } else {
+                //     this.clickTimer = setTimeout(function () {
+                //         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                //             self.workOrderRowData = e.data;
+                //         }
+                //     }, 350);
+                // }
+                // this.lastRowCLickedId = e.rowIndex;
             }
-            // // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // // the only difference is whether or not we navigate to the new page
-            // if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-            //     clearTimeout(this.clickTimer);
-            //     this.clickTimer = null;
-            //     this.lastRowCLickedId = e.rowIndex;
-            //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-            //         self.workOrderRowData = e.data;
-            //         self.clickWorkOrderOkFunction();
-            //     }
-            // } else {
-            //     this.clickTimer = setTimeout(function () {
-            //         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-            //             self.workOrderRowData = e.data;
-            //         }
-            //     }, 350);
-            // }
-            // this.lastRowCLickedId = e.rowIndex;
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG A89DF38950D9166B23BC166144B5E566C81D7224E9BB4639F6D1B1085831E50F
+// LINT_TAG 404D93296F6BBEF8BA3BADB6FCEF4D3BEA48368A34139CDCB59B0D4853D5612C
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -172,11 +172,13 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             // this.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                self.$state.go('app.amspecificcriteria.amspecificcriteriadetail');
-            } else {
-                self.domain.currentCritRecordIndex = self.domain.currentGridResults.indexOf( e.data );
-                self.setRecord(self.domain.currentGridResults[self.domain.currentCritRecordIndex]);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.$state.go('app.amspecificcriteria.amspecificcriteriadetail');
+                } else {
+                    self.domain.currentCritRecordIndex = self.domain.currentGridResults.indexOf( e.data );
+                    self.setRecord(self.domain.currentGridResults[self.domain.currentCritRecordIndex]);
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {

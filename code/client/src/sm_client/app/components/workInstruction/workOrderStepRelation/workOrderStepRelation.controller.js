@@ -1,4 +1,4 @@
-// LINT_TAG 80410D365A59606C7B59BD780CA6024349C0C8B62C6B05C9968C0CB6DE7D34F8
+// LINT_TAG E79C6009367FA5CD6F935F8F9F4F51886F5BD2402F3152CB7AB74A67F882A324
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -479,7 +479,7 @@ class WOOpStepRelController extends WorkInstructionController {
         }
 
         if (this.domain.workInstructions.selectedWo.planNumber !== 0) {
-            response = this.opStepListValid(data, applyingStepList);
+            response = response && this.opStepListValid(data, applyingStepList);
         }
 
         return response;
@@ -733,10 +733,12 @@ class WOOpStepRelController extends WorkInstructionController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.getSpecificInstructionList(self.selectedStep, true);
-            } else {
-                this.getSpecificInstructionList(self.selectedStep, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.getSpecificInstructionList(self.selectedStep, true);
+                } else {
+                    this.getSpecificInstructionList(self.selectedStep, false);
+                }
             }
         };
 
@@ -1051,7 +1053,7 @@ class WOOpStepRelController extends WorkInstructionController {
     openOperationFindForm(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if ((self.opRecordedEdited && this.gridKey != this.selectedStep) || (this.gridKey && this.gridKey.fromHost == "T" && !this.allowEditRouteFromHost) || (this.gridKey && this.gridKey.operationStatus != 'W')) {
+        if ((self.opRecordedEdited && this.gridKey != this.selectedStep) || (this.gridKey && this.gridKey.fromHost == "T" && !this.allowEditRouteFromHost) || (this.gridKey && this.gridKey.operationStatus != 'W' && this.gridKey.operationStatus != 'A')) {
             return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);

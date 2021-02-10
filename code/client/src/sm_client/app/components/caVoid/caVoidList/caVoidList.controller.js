@@ -1,9 +1,9 @@
-// LINT_TAG BA93510BD619E762319C8281502E2FA41D0588B48F4EAF82F24EAD6BF3C05A6A
+// LINT_TAG E66F1262810A64C1B7957D637F559168FBC4FCA47DFC2FD1263A89D678941C13
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class caVoidListController extends caVoidController {
     constructor(caVoidListService, dataService, $state, cavoiddomain, $stateParams, $q, $scope, $timeout) {
@@ -11,7 +11,8 @@ class caVoidListController extends caVoidController {
         // super.activate();
         this.caVoidListService = caVoidListService;
 
-        this.caVoidGridContainer = "caVoidGridContainer";
+        this.caVoidGridContainer = this.enums.CA_VOID_GRID_CONTAINER;
+        this.caVoidGridGenericName = this.enums.CA_VOID_GRID_GENERIC_NAME;
         this.caVoidGridConfig = this.getCaVoidGridConfig(this);
 
         this.domain.mapSource = new DevExpress.data.DataSource({
@@ -41,11 +42,10 @@ class caVoidListController extends caVoidController {
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.scrolling = {
-            "mode": "standard"
-        };
+        // gridConfig.scrolling = {
+        //     "mode": "standard"
+        // };
         gridConfig.height = 500;
-        //gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -61,7 +61,7 @@ class caVoidListController extends caVoidController {
                 $log.info('filter', filter);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-                if (self.domain.currentVoidIndex < 0) {
+                if (!self.domain.currentVoidRecord || self.domain.currentVoidIndex < 0) {
                     e.component.selectRowsByIndexes([ 0 ]);
                     self.domain.currentVoidIndex = 0;
                     self.domain.currentVoidRecord = self.domain.voidGridData[0];
@@ -84,17 +84,23 @@ class caVoidListController extends caVoidController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab(e);
-            } else {
-                self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(e.data);
-                self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab(e);
+                } else {
+                    self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(e.data);
+                    self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
+                }
             }
         };
         let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             superOnRowScroll(e);
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.caVoidGridContainer, self.caVoidGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.caVoidGridContainer, self.caVoidGridGenericName, self.gridConfigList, self.vari[0]);
         };
 
         return gridConfig;
@@ -103,20 +109,20 @@ class caVoidListController extends caVoidController {
     changeSelectedRow() {
         $log.info("changeSelectedRow: ", this.domain.currentVoidIndex);
         let dataGrid = getGridInstance(this.caVoidGridContainer);
-        this.scrollToListRow(dataGrid, this.domain.currentVoidIndex);
-        dataGrid.selectRows([ this.domain.currentVoidRecord ]);
-        dataGrid.repaintRows([ this.domain.currentVoidIndex ]);
+        // if (dataGrid.pageSize() != 8) {
+        //     dataGrid.pageSize(8);
+        // }
+        dataGrid.selectRows([ this.domain.currentVoidRecord ], false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentVoidIndex);
+        // dataGrid.repaintRows([ this.domain.currentVoidIndex ]);
     }
 
-    scrollToListRow(dataGrid, rowIndex) {
-        $log.info("pageIndex:", dataGrid.pageIndex());
-        if (rowIndex >= 0) {
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if ( rowIndex >= 0 ) {
             let pgSize = dataGrid.pageSize();
-            $log.info("pgSize: ", pgSize);
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            $log.info("pageIndex:", pageIndex);
-            if (pageIndex !== dataGrid.pageIndex()) {
-                dataGrid.pageIndex(pageIndex);
+            let pageIndex = Math.floor( rowIndex / pgSize );
+            if ( pageIndex !== dataGrid.pageIndex() ) {
+                dataGrid.pageIndex( pageIndex );
             }
         }
     }

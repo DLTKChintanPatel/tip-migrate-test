@@ -179,14 +179,14 @@
                 <div class="row">
                     <div class="col-md-12">
                         <input type="radio" ng-model="vm.segmentRecord.dataCaptureLevel" value="O" 
-                                ng-disabled="!vm.canChangeDataCaptureLevel() || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();" ng-focus="vm.helpModalListener(OPERATION, 'Data_Capture_Level')" />
+                                ng-disabled="!vm.canChangeDataCaptureLevel() || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();" ng-focus="vm.helpModalListener(OPERATION, 'Data_Capture_Level', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:13')" />
                         <label>{{vm.vari[0].OPERATION}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <input type="radio" ng-model="vm.segmentRecord.dataCaptureLevel" value="P"
-                                ng-disabled="!vm.canChangeDataCaptureLevel() || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-focus="vm.helpModalListener(PIECE, 'Data_Capture_Level')" />
+                                ng-disabled="!vm.canChangeDataCaptureLevel() || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-focus="vm.helpModalListener(PIECE, 'Data_Capture_Level', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:14')" />
                         <label>{{vm.vari[0].PIECE}}</label>
                     </div>
                 </div>
@@ -236,7 +236,7 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSET_FAMILY_SELECT}}">{{vm.vari[0].ASSET_FAMILY_SELECT}}</legend>
                     <div class="col-sm-4">
                         <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetNumber" ng-disabled="vm.domain.viewOnly" ng-change="vm.assetInputTypeChanged()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:13')" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:15')" />
                         <label>{{vm.vari[0].ASSET_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4">
@@ -248,16 +248,11 @@
                         <label>{{vm.vari[0].UNDEFINED}}</label>
                     </div>
                 </fieldset>
+                <br>
             <!-- </div> -->
-            <div class="row">
-                <div class="col-sm-12">
-                    <input type="checkbox" ng-model="vm.segmentRecord.required" ng-disabled="vm.domain.viewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();"/>
-                    <label>{{vm.vari[0].REQUIRED}}</label>
-                </div>
-            </div>
             <div class="row" ng-hide="!vm.showRecordAssetGroupGrid">
-                <div class="col-sm-10"></div>
-                <div class="col-sm-2 pull-right">
+                <div class="col-sm-9"></div>
+                <div class="col-sm-3 pull-right">
                     <button class="btn" title="New" ng-disabled="vm.domain.viewOnly" ng-click="vm.addNewRecordAssetGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                     <button class="btn" title="Delete" ng-disabled="vm.domain.viewOnly" ng-click="vm.deleteRecordAssetGroup()"><i class="glyphicon glyphicon-minus noMargin"></i></button>    
                 </div>

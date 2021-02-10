@@ -1,4 +1,4 @@
-// LINT_TAG 3D86F3FE43AAC2D37EB961CB08FB6FF103938010947B930AE5B45CC40A6BD405
+// LINT_TAG 6B70900121CFA3CB7D064D6F742BAA18AC4489513B17E4344E5DD4030600C361
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -167,6 +167,18 @@ class TraceableResultController extends RIResultController {
             this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus == 'C'));
     }
 
+    updateGrid () {
+        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+        let enableTraceFields = this.enableTraceFieldsToEdit();
+        dataGrid.beginUpdate();
+        let columns = [ 'beginningSn', 'lotCode', 'dateCode', 'heatCode', 'traceCode', 'shelfLifeExpire' ];
+        for (let column of columns) {
+            dataGrid.columnOption(column, 'allowEditing', enableTraceFields);
+            dataGrid.columnOption(column, 'cssClass', enableTraceFields ? '' : 'readonly');
+        }
+        dataGrid.endUpdate();
+    }
+
     getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.editing = {
@@ -245,9 +257,11 @@ class TraceableResultController extends RIResultController {
             getToolBarConfig(e, self, self.RITraceableResultGridContainer, self.RITraceableResultGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            this.domain.currentRITraceableResultRecord = e.data;
-            this.domain.currentRITraceableResultIndex = this.domain.RITraceableResultData.indexOf(e.data);
-            this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.currentRITraceableResultRecord = e.data;
+                this.domain.currentRITraceableResultIndex = this.domain.RITraceableResultData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
         };
         // let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
@@ -278,6 +292,21 @@ class TraceableResultController extends RIResultController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
+            if (!e.row || e.row.rowType != 'data') {
+                return;
+            }
+            if ( e.dataField == "beginningSn" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    for (let data of self.domain.RITraceableResultData) {
+                        if (data.beginningSn == args.value) {
+                            return;
+                        }
+                    }
+                    e.row.data.beginningSn = args.value;
+                    self.valueChanged();
+                };
+            }
             if ( e.dataField == "heatCode" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
@@ -309,6 +338,7 @@ class TraceableResultController extends RIResultController {
             if ( e.dataField == "shelfLifeExpire" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
+                    e.row.data.shelfLifeExpire = args.value;
                     self.valueChanged();
                 };
             }
@@ -875,9 +905,11 @@ class TraceableResultController extends RIResultController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.BOMPartRevRowSelectedData = e.data;
-            if ( this.multipleTCBom ) {
-                this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.BOMPartRevRowSelectedData = e.data;
+                if ( this.multipleTCBom ) {
+                    this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+                }
             }
         };
         return gridConfig;

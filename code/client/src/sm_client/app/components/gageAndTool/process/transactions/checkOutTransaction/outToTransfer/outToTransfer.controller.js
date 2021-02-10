@@ -1,4 +1,4 @@
-// LINT_TAG DD373CB63522F4E6C3284801DE5DAD2863B227E3BA1E3DDA0450DE39047B1179
+// LINT_TAG 2D660062117C51BB1D824303DEF6A6373FAE849108DD1D1D88FBDBE5E5A307E5
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -38,6 +38,9 @@ class OutToTransferController extends CheckOutTransactionController {
         let self = this;
         $scope.$on('GT_CANCEL_TRANSACTION_CHECK_OUT', () => {
             self.loadToolTypeStockRoomCombination();
+        });
+        $scope.$on('GT_SCREEN_RESET', () => {
+            self.selectUserAssetType();
         });
     }
 
@@ -104,6 +107,13 @@ class OutToTransferController extends CheckOutTransactionController {
     updateSockRoomList() {
         this.domain.outToTransferInfo.newToolType = this.selectedAssetTypeAndStockRoom.gtype;
         this.domain.outToTransferInfo.newStockRoom = this.selectedAssetTypeAndStockRoom.stockRoom;
+    }
+
+    selectUserAssetType() {
+        let item = this.gtTypeStockRoomList.find(current => current.gtype == this.userData.gtData.gtype && current.stockRoom == this.userData.gtData.stockRoom);
+        this.selectedAssetTypeAndStockRoom = item;
+        this.domain.outToTransferInfo.newToolType = this.userData.gtData.gtype;
+        this.domain.outToTransferInfo.newStockRoom = this.userData.gtData.stockRoom;
     }
 
     getEditorConfig() {

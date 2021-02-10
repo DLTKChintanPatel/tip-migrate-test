@@ -1,4 +1,4 @@
-// LINT_TAG 2F0692645B74D2259F004E1381A9E21022609624FAF9F0BB205BF66CB07C5C8E
+// LINT_TAG 258A0649381199A9F3725DBFF175F51D510D2153B5BA065A1A6A548958356975
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -215,7 +215,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             angular.element('#generalRoutingOpWarningModal').modal('show');
         }
 
-        response = this.opStepListValid(data, applyingStepList);
+        response = response && this.opStepListValid(data, applyingStepList);
 
         return response;
     }

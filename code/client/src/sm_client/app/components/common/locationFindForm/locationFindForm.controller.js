@@ -1,4 +1,4 @@
-// LINT_TAG CDA431D3EAA0140039DCAD1C457457D371630DA9B50A79B7A94B12503014A9BD
+// LINT_TAG FA81A85AE57E78B04EE043AD4874594A3A023C3FFC889638BBBBD0FDB37A02AC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -70,6 +70,8 @@ class LocationFindFormController {
                 this.locationListGridData = data.data.locationCodesList;
                 if (!this.locationListGridData || !(this.locationListGridData.length > 0) ) {
                     this.isOKDisabled = true;
+                } else {
+                    this.isOKDisabled = false;
                 }
             }
         });
@@ -104,11 +106,13 @@ class LocationFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.locationRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickLocationOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.locationRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickLocationOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

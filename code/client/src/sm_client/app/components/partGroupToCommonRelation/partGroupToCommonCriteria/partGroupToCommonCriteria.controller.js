@@ -1,4 +1,4 @@
-// LINT_TAG FA1C687117BCD934C44EB4994D0775812ACD6DCB8E2DC3EF0657D35659898726
+// LINT_TAG B5DE5DF6BB742808067B673A87C41D327980C900A07D95ACF0C9BAE5C749BD31
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -215,8 +215,10 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                 // }
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
-                                    options.data.operationCode = value;
-                                    self.relationDataEdited = true;
+                                    if (options.data.operationCode != value && (options.data.operationCode != null && value != "")) {
+                                        options.data.operationCode = value;
+                                        self.relationDataEdited = true;
+                                    }
                                 }
                             });
                         if (!self.screenIsViewOnly) {
@@ -248,12 +250,15 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.warehouse = e.value ? e.value.toUpperCase() : '';
                                     self.relationDataEdited = true;
                                 },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
-                                    options.data.warehouse = value;
-                                    self.relationDataEdited = true;
+                                    if (options.data.warehouse != value && (options.data.warehouse != null && value != "")) {
+                                        options.data.warehouse = value;
+                                        self.relationDataEdited = true;
+                                    }
                                 }
                             });
 

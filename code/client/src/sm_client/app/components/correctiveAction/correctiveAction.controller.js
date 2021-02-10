@@ -1,4 +1,4 @@
-// LINT_TAG F5169CEF4E8B087189635A9F519D461D4A81A2C8D2CC5FC20AD374012279003B
+// LINT_TAG 66B6A8C68A4444834729820F72AC8DD601F227CB865403E311BFE5B164DFAFA6
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -997,8 +997,10 @@ class CorrectiveActionController extends ComponentController {
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
-                this.caTypeSelectOKClick();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( gridDoubleClick( e ) ) {
+                    this.caTypeSelectOKClick();
+                }
             }
         };
         gridConfig.onKeyDown = ( e ) => {
@@ -1319,7 +1321,7 @@ class CorrectiveActionController extends ComponentController {
             elementToView.isLockIconVisible = true;
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = this.isFromCaUIConfig || this.isStatusViewOnly || super.objectIsEmpty(this.caRecord);
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -2277,7 +2279,30 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
-    // Return memotext for mtsn from other modules 
+    isCustomElementValidReturn(element, chLetter) {
+        $log.info("isElementValid --> " + element);
+        let warningMess = "";
+        let customElementData = this.customElementDataByLetter[chLetter];
+        if (element.isRequired && element.isCustomElement && customElementData && (this.isNullOrEmpty(customElementData[element.bindValue]) ||  (element.elementType == "checkbox" && customElementData[element.bindValue] == "F"))) {
+            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.validData = false;
+            if (element.elementType == 'number') {
+                warningMess = this.vari[0].ENTER_VALID_QUANTITY;
+            } else {
+                warningMess = this.vari[0].ENTER_VALID_VARIABLE;
+            }
+            if (element.isCustomElement) {
+                warningMess = warningMess.replace("%1%", element.label) + " for letter:" + chLetter;
+            } else {
+                warningMess = warningMess.replace("%1%", this.vari[0][element.displayLabelID]);
+            }
+        } else {
+            this.lookUpUIElementById[element.id].drawRedBorder = false;
+        }
+        return warningMess;
+    }
+
+    // Return memotext for mtsn from other modules
     getMemoTextByMtsnFromOtheModule( mtsn, moduleName ) {
         let caParams = {
             "businessUnit": this.userData.businessUnit,
@@ -2306,7 +2331,7 @@ class CorrectiveActionController extends ComponentController {
             }
         } );
     }
-    
+
     /**Save custom element data in DB*/
     saveCustomElementsData ( caLetter ) {
         return this.$q((resolve, reject) => {
@@ -2441,7 +2466,9 @@ class CorrectiveActionController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

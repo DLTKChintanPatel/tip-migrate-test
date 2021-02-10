@@ -1,4 +1,4 @@
-// LINT_TAG 44F1F67B47D465895CDA571DBFE30224C1C2C9890A1FFB8EC4AE210CAC0403EA
+// LINT_TAG 80F94464492406B2AEC64FD6D467A6BEB0C54D61FE91AB65AF65DB056F2077C8
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -112,11 +112,13 @@ class DefectCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.defectCodeRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickDefectCodeOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.defectCodeRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickDefectCodeOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

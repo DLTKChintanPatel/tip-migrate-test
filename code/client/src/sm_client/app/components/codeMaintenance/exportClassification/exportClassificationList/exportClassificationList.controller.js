@@ -1,4 +1,4 @@
-// LINT_TAG F5FBBBEED2315AB3E82227CD92184F4B7D8D349ABA04CCDAD9337FEB3F997C87
+// LINT_TAG A7CF50B98C5B10E6E46FAA4FA725D644D466DF1D4AE54FCBDE7BA01331EC7189
 'use strict';
 import $log from 'hlog';
 import ExportClassificationController from '../exportClassification.controller';
@@ -122,12 +122,14 @@ class ExportClassificationListController extends ExportClassificationController 
             getToolBarConfig(e, self, self.exportClassificationGridContainer, self.exportClassificationGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.exportclassification.exportclassificationformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.exportclassification.exportclassificationformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

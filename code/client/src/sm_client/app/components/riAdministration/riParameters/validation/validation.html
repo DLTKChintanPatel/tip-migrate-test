@@ -134,7 +134,7 @@
                                 <div>
                                     <label>
                                         <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                            ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqApprPriorComplete"/>
+                                            ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqApprPriorComplete" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_APPROVAL_OF_AN_INSPECTION_PRIOR_TO_COMPLETION, 'Require_Approval_Of_An_Audit', '5a8500d279cbe38f95baf516751323adf1a0bbb122e09038ebc9ed667790fb75:12')"/>
                                         {{vm.vari[0].REQUIRE_APPROVAL_OF_AN_INSPECTION_PRIOR_TO_COMPLETION}}</label>
                                 </div>
                             </div>
@@ -148,7 +148,7 @@
                                     <label>{{vm.vari[0].TOOL_NUMBER}}</label>
                                     <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.gageValidate" class="form-control"
                                         ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.validateOptions"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].TOOL_NUMBER, 'Validation', '5a8500d279cbe38f95baf516751323adf1a0bbb122e09038ebc9ed667790fb75:12')" ></select>
+                                        ng-focus="vm.helpModalListener(vm.vari[0].TOOL_NUMBER, 'Validation', '5a8500d279cbe38f95baf516751323adf1a0bbb122e09038ebc9ed667790fb75:13')" ></select>
                                 </div>
                             </div>
 
@@ -157,7 +157,7 @@
                                     <label>{{vm.vari[0].VALIDATE_NUMBER_OF_TOOLS_ENTERED}}</label>
                                     <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.toolNumbersEntered" class="form-control"
                                         ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.nmpOptions"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].VALIDATE_NUMBER_OF_TOOLS_ENTERED, 'Requirement_Verification', '5a8500d279cbe38f95baf516751323adf1a0bbb122e09038ebc9ed667790fb75:13')" ></select>
+                                        ng-focus="vm.helpModalListener(vm.vari[0].VALIDATE_NUMBER_OF_TOOLS_ENTERED, 'Requirement_Verification', '5a8500d279cbe38f95baf516751323adf1a0bbb122e09038ebc9ed667790fb75:14')" ></select>
                                 </div>
                             </div>
                         </fieldset>

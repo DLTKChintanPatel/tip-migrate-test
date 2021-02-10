@@ -1,4 +1,4 @@
-// LINT_TAG 51867552D115FA03E59880CDE52A5E885422CB570D4D77C4C77709F3D957E8E4
+// LINT_TAG 417B12FF2CD6EF5CEC6E34D4C6D2E4B87B5FD61DBCD90BBA65C8856ADB17CA80
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -109,6 +109,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         isValidated = this.checkValidity(this.customDataCaptureView);
 
         if ( isValidated ) {
+            if (this.enableCustomDataCapture && (!this.customDataCaptureView || this.customDataCaptureView.length == 0)) {
+                this.messageDialogBoxService.show(this.getVariMessage("THE_OPERATION_IS_ENABLED_FOR_CUSTOM_DATA_CAPTURE_BUT_NO_DATA_SEGMENT_HAS_BEEN_ASSOCIATED"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
             let elementSpecData = [];
             let operationTimeLapseDataList = [];
             for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
@@ -1541,7 +1545,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (e.rowIndex != null) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.rowIndex != null) {
                 e.component.selectRowsByIndexes(e.rowIndex);
             }
         };

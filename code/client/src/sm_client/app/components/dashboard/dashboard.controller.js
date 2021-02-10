@@ -1,4 +1,4 @@
-// LINT_TAG 22D2B8115FF7BC8077E508C211707CEFFD1C465F33FE133405AAF253656DAD83
+// LINT_TAG A60C25ECAB30752B5D42541ECAA1AEC8A2395037FFF3B33487A1678E51CDD80C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -141,6 +141,7 @@ class DashboardController extends ComponentController {
             "businessUnit": this.userData.businessUnit
         };
         this.loadActionCountGrid(params);
+        this.loadApprovalGroupGirdData();
         this.loadTrendGrid(params);
         this.refreshTrendData();
         this.initUiSortableOptions();
@@ -201,7 +202,6 @@ class DashboardController extends ComponentController {
                 if (self.currentSelectedActionCountGridRow) {
                     self.changeLabelOfuserSupervisedBy(self.currentSelectedActionCountGridRow.loginid);
                 }
-                self.loadApprovalGroupGirdData(self.currentSelectedActionCountGridRow);
             } else {
                 self.approvalGroupAssginedGridData = [];
             }
@@ -215,7 +215,6 @@ class DashboardController extends ComponentController {
             if (e.rowType === "data" && e.data ) {
                 self.currentSelectedActionCountGridRow = e.data;
                 self.changeLabelOfuserSupervisedBy(self.currentSelectedActionCountGridRow.loginid);
-                self.loadApprovalGroupGirdData(self.currentSelectedActionCountGridRow);
             }
         };
         gridConfig.height = 200;
@@ -1244,6 +1243,7 @@ class DashboardController extends ComponentController {
             "businessUnit":   this.userData.businessUnit
         };
         this.loadActionCountGrid(actionCountGridParams);
+        this.loadApprovalGroupGirdData();
         let params = {
             "loginid": this.reqLoginId
         };
@@ -1313,13 +1313,10 @@ class DashboardController extends ComponentController {
         return gridConfig;
     }
 
-    loadApprovalGroupGirdData(rowData) {
-        if (this.isNullOrEmpty(rowData)) {
-            return;
-        }
+    loadApprovalGroupGirdData() {
         let params = {
-            "loginid":        rowData.loginid,
-            "businessUnit":   rowData.businessUnit,
+            "loginid":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
             "viewSupervised": false
         };
         this.dashboardService.getApprovalGroupGridData(params).then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG BB001DCFEB9B5104508AEBA4D520126B683F82BE5C47C0C77DA27A0693C4CD08
+// LINT_TAG 1F68F742507FB02357C1592E02FD0453C480E6289D03E952279E3766467941C7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -118,7 +118,7 @@ class RecordLockFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.timeout(() => {
                     this.recordLockGridClickOK();
                 }, 0);

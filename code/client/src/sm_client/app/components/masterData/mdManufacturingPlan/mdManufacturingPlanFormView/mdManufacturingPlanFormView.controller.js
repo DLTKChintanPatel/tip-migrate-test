@@ -1,4 +1,4 @@
-// LINT_TAG 3932072DC01BC7AAF0D4D91FFA5CF9E97BDD31B6683D060F7984936D7011048C
+// LINT_TAG C99F50C354DAC7A388B3818089F5F26C2E38664BB494FDC55B436A0042A7FC2A
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -352,6 +352,9 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                     this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else if (data.manufacturingPlan) {
+                if (this.isNullOrEmpty(this.domain.currentSelectedRecord.gManufacturingPlanPk)) {
+                    this.dataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
+                }
                 data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold === 'T' ? true : false;
                 this.domain.currentSelectedRecord = data.manufacturingPlan;
                 let index = this.domain.manufacturingPlanListGridData.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);

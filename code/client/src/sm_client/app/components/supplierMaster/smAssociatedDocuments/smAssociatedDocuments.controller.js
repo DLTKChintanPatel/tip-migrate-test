@@ -1,4 +1,4 @@
-// LINT_TAG 85E06C5AAD71AEDEB20B6AA2294761184AC4BC9FB43F7A73F03DAED2AC818D25
+// LINT_TAG 5E8062819FEA74629C878866E3F3BBD4F627C2C7901209B3D3E8C8A42B082743
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -17,11 +17,12 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
         this.location = $location;
         this.$compile = $compile;
+        this.timeout = $timeout;
         this.restService = restService;
         this.fromState = $stateParams.fromState;
         this.stateName = $state.current.name;
         this.smAssociatedDocumentsService = smAssociatedDocumentsService;
-        this.timeout = $timeout;
+        this.findFormLoaded = {};
         this.smAssociatedDocumentsGridContainer = 'smAssociatedDocumentsGridContainer';
         this.smDocumentsSubmittalGridContainer = 'smDocumentsSubmittalGridContainer';
         this.smAssociatedDocumentsGridConfig = this.getListGridConfig();
@@ -166,15 +167,17 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             //     this.showDocument( e.data );
             // }
             $log.info( 'onRowClick', e );
-            this.DMListRowSelectedData = e.data;
-            var dmsn = e.data.dmsn;
-            this.parentDmNumber = dmsn;
-            if (dmsn === undefined) {
-                e.cancel = true;
-                return;
-            }
-            if (gridDoubleClick(e)) {
-                this.validationBeforeDownload(e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.DMListRowSelectedData = e.data;
+                var dmsn = e.data.dmsn;
+                this.parentDmNumber = dmsn;
+                if (dmsn === undefined) {
+                    e.cancel = true;
+                    return;
+                }
+                if (gridDoubleClick(e)) {
+                    this.validationBeforeDownload(e);
+                }
             }
         };
 
@@ -422,8 +425,11 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     }
 
     openDmDocumentFindForm () {
-        angular.element('#dmDocumentFindFormModal').modal('show');
-        openDmDocumentFindForm(this, false);
+        this.findFormLoaded.dmTemplateFindForm = true;
+        this.timeout(() => {
+            angular.element('#dmDocumentFindFormModal').modal('show');
+            openDmDocumentFindForm(this, false);
+        }, 0);
     }
 
     selectDmDocumentFind (selectedRow) {
@@ -786,8 +792,11 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     }
 
     openReceiverFindForm () {
-        angular.element( '#receiverQuery' ).modal( 'show' );
-        openReceiverFindForm( this );
+        this.findFormLoaded.receiverFindForm = true;
+        this.timeout(() => {
+            angular.element( '#receiverQuery' ).modal( 'show' );
+            openReceiverFindForm( this );
+        }, 0);
     }
 
     receiverFindFormGridClickOK ( selectedRow ) {
@@ -798,8 +807,11 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     }
 
     insertPoNumber () {
-        angular.element( '#poNumberQuery' ).modal( 'show' );
-        openPoNumberFindForm( this, true );
+        this.findFormLoaded.poNumberFindForm = true;
+        this.timeout(() => {
+            angular.element( '#poNumberQuery' ).modal( 'show' );
+            openPoNumberFindForm( this, true );
+        }, 0);
     }
 
     poNumberFindFormGridClickOK ( selectedRow ) {
@@ -1025,7 +1037,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                 params.releaseNum = self.smDocumentsSubmittal.poReleaseNum;
                 params.receiverNum = self.smDocumentsSubmittal.receiverNum;
                 params.supplier = self.domain.currentSupplierNumber;
-                params.siteCode = self.domain.currentSiteCode;
+                params.siteCode = self.domain.currentSiteCode ? self.domain.currentSiteCode : (self.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? self.userData.businessUnitObj.defaultSiteCode : "");
                 self.dataService.addDmDocument( params )
                     .then( data => {
                         $log.info( 'attachmentDocs: ', data );

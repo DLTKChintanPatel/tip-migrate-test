@@ -1,4 +1,4 @@
-// LINT_TAG 9E09A0114B5862D22B575E3CC1C9B33ACF243479264183271BD47BEC8482E2B
+// LINT_TAG 882A58863369820DD66E30B402AC32744994C26C4C6A3A65D6C4075D5FD8155F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -159,11 +159,13 @@ class CommonCriteriaFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.commonCriteriaRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.commonCriteriaGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.commonCriteriaRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.commonCriteriaGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG A9BEF0AF877A71E321C232B914DB66D303B5918CF926B71DC83C86D5BE1A7F8C
+// LINT_TAG FBF1CBD3B98B9962CE90BB93C38A013D28520F4715D2046B6B7ADEBF2AF64422
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -20,6 +20,7 @@ class IpInspectResultController extends IpInspectController {
         this.state = $state;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.timeout = $timeout;
 
         this.ipInspectResultService = ipInspectResultService;
         this.tcDetailService = tcDetailService;
@@ -40,6 +41,7 @@ class IpInspectResultController extends IpInspectController {
         this.isCreateNcDisable = false;
         this.originalInspectorRemarks = "";
         this.currentInspectorRemarks = "";
+        this.findFormLoaded = {};
         this.totalNcQtyInLinkedNC = 0;
         this.quantities = {
             "openQuantity":       0,
@@ -257,15 +259,17 @@ class IpInspectResultController extends IpInspectController {
             self.multipleSelected = e.component.getSelectedRowsData().length;
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                let rowData = e.data;
-                if (rowData && rowData.childNcsn) {
-                    self.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.childNcsn, "stateToReturn": this.$state.current.name });
-                }
-            } else {
-                if ( e.key ) {
-                    self.ipResultTransRow = e.key;
-                    self.updateButtonStatus( self );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    let rowData = e.data;
+                    if (rowData && rowData.childNcsn) {
+                        self.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.childNcsn, "stateToReturn": this.$state.current.name });
+                    }
+                } else {
+                    if ( e.key ) {
+                        self.ipResultTransRow = e.key;
+                        self.updateButtonStatus( self );
+                    }
                 }
             }
         };
@@ -286,7 +290,7 @@ class IpInspectResultController extends IpInspectController {
         gridConfig.columns = this.ipInspectResultService.getIpResultLinkedNcGridColumns( lang );
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 let rowData = e.data;
                 if (rowData && rowData.ncsn) {
                     this.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn, "stateToReturn": this.$state.current.name });
@@ -344,9 +348,11 @@ class IpInspectResultController extends IpInspectController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.BOMPartRevRowSelectedData = e.data;
-            if ( this.multipleTCBom ) {
-                this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.BOMPartRevRowSelectedData = e.data;
+                if ( this.multipleTCBom ) {
+                    this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+                }
             }
         };
         return gridConfig;
@@ -1151,8 +1157,7 @@ class IpInspectResultController extends IpInspectController {
                             }
                         }
                         if (this.domain.locus == "SFE" && this.domain.externalDomain.currentOperationInfo.operation.allowProWOpennc == 'F' && ncsnList.length > 0) {
-                            this.warningMessage = this.vari[0].ONE_OR_MORE_OPEN_NC_EXIST_IN_INSPECTION;
-                            angular.element( '#warningMess' ).modal( 'show' );
+                            this.checkSerialsForNcHoldStatus(ncsnList);
                         } else {
                             if (ncsnList.length > 0) {
                                 if (this.inspectionData.ipTypeObj.checkForOpenNc == 'M' )  {
@@ -1187,6 +1192,29 @@ class IpInspectResultController extends IpInspectController {
         } else {
             this.inspectionCompletion();
         }
+    }
+
+    checkSerialsForNcHoldStatus(ncsnList) {
+        let params = {
+            "operationCode": this.inspectionData.ipRec.operationCode,
+            "stepOrder":     this.inspectionData.ipRec.stepOrder,
+            "stepOrderSub":  this.inspectionData.ipRec.stepOrderSub,
+            "businessUnit":  this.userData.businessUnit,
+            "ncsnList":      ncsnList
+        };
+        this.ipInspectResultService.checkSerialsForNcHoldStatus(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.serialList && data.serialList.length > 0) {
+                let index = data.serialList.findIndex(row => row.hold == true);
+                if (index < 0) {
+                    this.inspectionCompletion();
+                } else {
+                    let warningMessage = this.vari[0].ONE_OR_MORE_OPEN_NC_EXIST_IN_INSPECTION;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        });
     }
 
     continueWithOpenNc () {
@@ -2301,7 +2329,7 @@ class IpInspectResultController extends IpInspectController {
             $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.ncTypeSelectOkClick();
             }
         };
@@ -2322,7 +2350,7 @@ class IpInspectResultController extends IpInspectController {
     }
 
     onclickCreateNC () {
-        if ( this.ncTypeListGridData.length > 1 ) {
+        if ( this.ncTypeListGridData.length > 0 ) {
             let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
             this.selectedNcType = ncTypes[0];
         }
@@ -2371,7 +2399,7 @@ class IpInspectResultController extends IpInspectController {
     }
 
     generateNC () {
-        if ( this.ncTypeListGridData.length > 1 ) {
+        if ( this.ncTypeListGridData.length > 0 ) {
             let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
             this.selectedNcType = ncTypes[0];
         }
@@ -3237,12 +3265,15 @@ class IpInspectResultController extends IpInspectController {
     }
 
     actuallyViewSpcPastResults() {
-        let params = {
-            "partNumber":   this.inspectionData.ipRec.partNumber,
-            "machine":      'FROMIP',
-            "businessUnit": this.inspectionData.ipRec.businessUnit
-        };
-        openStandaloneSpcPastResultsDetails(params);
+        this.findFormLoaded.spcPastResultsDetails = true;
+        this.timeout(() => {
+            let params = {
+                "partNumber":   this.inspectionData.ipRec.partNumber,
+                "machine":      'FROMIP',
+                "businessUnit": this.inspectionData.ipRec.businessUnit
+            };
+            openStandaloneSpcPastResultsDetails(params);
+        }, 0);
     }
 
     openTraceableHistory() {
@@ -3399,7 +3430,10 @@ class IpInspectResultController extends IpInspectController {
             row.dateUidConfirmed = row.dateConfirmed;
             row.whoUidConfirmed = row.whoConfirmed;
         }
-        openUidForm(this, rows, true);
+        this.findFormLoaded.uidForm = true;
+        this.timeout(() => {
+            openUidForm(this, rows, true);
+        }, 0);
     }
 
     uidFormGridClickOK () {

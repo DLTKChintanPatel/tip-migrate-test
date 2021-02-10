@@ -1,4 +1,4 @@
-// LINT_TAG 72BD812012C01399063021B9FEA38CB7793C22059AF40B9BB1704C92C69AADE2
+// LINT_TAG DF8846822833CCB954558FB61F8A987E9445CA6290A3A8B0F485F7FA38C19149
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -146,6 +146,7 @@ class RIResultController extends ReceivingInspectionController {
                         this.$state.go('app.receivinginspection.nontraceableresult');
                     }
                 }
+                this.updateGrid();
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();
@@ -885,6 +886,9 @@ class RIResultController extends ReceivingInspectionController {
                 } else {
                     angular.element('#faiCompletionModal').modal('hide');
                     this.domain.setFlagChange(false);
+                    if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                        this.unlockRecord(this.domain.currentSelectedRI.risn);
+                    }
                     this.scope.$broadcast('RELOAD_RI_RESULT');
                 }
             });
@@ -1235,7 +1239,9 @@ class RIResultController extends ReceivingInspectionController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, true);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, true);
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.failedCriteriaListGridContainer, self.failedCriteriaGenericName);
         gridConfig.onToolbarPreparing = (e) => {

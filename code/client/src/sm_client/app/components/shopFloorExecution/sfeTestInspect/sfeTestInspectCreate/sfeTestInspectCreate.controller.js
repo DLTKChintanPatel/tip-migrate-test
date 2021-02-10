@@ -1,4 +1,4 @@
-// LINT_TAG B6C0AE1B54DFBCCC6490F45BAD26632F52309ECED325E6A5FC2C79AAE9A248DB
+// LINT_TAG B35D20F4D3B0840176167E08645AE9A7C8DD7649565DBB45B75B2B9744034549
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +17,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         // this.$compile = $compile;
         this.$scope = $scope;
         this.$state = $state;
+        this.timeout = $timeout;
         this.restService = restService;
         this.domain = shopfloorexecutiondomain;
         this.entryStateParams = $stateParams;
@@ -28,6 +29,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.standardTextGridContainer = 'standardTextGridContainer';
         this.domain.step = this.domain.currentOperationInfo.woOperationStepRecord;
         this.shopToolsGridData = [];
+        this.findFormLoaded = {};
         this.multiDefectGridCanEdit = true;
         this.initShowHideFlags();
         this.initEnableDisableFlags();
@@ -974,6 +976,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 this.warningMessage = validRtn.data.message + "\rDo you wish to continue?";
                 this.modalYesEvent = this.pre2DoTestInspectComplete;
                 angular.element('#warningMessYesNo').modal('show');
+            } else if (validRtn.data.failedField) {
+                this.handleComponentDetailsValidation(validRtn);
             } else if (!validRtn.data.validated) {
                 this.warningMessage = validRtn.data.message.includes("YES_NO") ? this.vari[0][validRtn.data.message] : validRtn.data.message;
                 if (this.warningMessage.includes("?")) {
@@ -990,6 +994,41 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             }
         });
     }
+
+    handleComponentDetailsValidation(validRtn) {
+        this.warningMessage = this.getVariMessage(validRtn.data.message);
+        let failedField = validRtn.data.failedField;
+        this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage(failedField));
+        if (validRtn.data.validationTypeOfFailure == "L") {
+            this.messageDialogBoxService
+                .show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(clickedButton => {
+                    if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        if (failedField == "PART_NUMBER") {
+                            this.skipPartValidation = true;
+                        } else if (failedField == "SUPPLIER_SITE_COMBINATION") {
+                            this.skipSupplierValidation = true;
+                        }
+                        this.preDoTestInspectComplete();
+                    } else {
+                        this.focusFailedField(failedField);
+                    }
+                });
+        } else {
+            this.messageDialogBoxService
+                .show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => this.focusFailedField(failedField));
+        }
+    }
+
+    focusFailedField(failedField) {
+        if (failedField == "PART_NUMBER") {
+            $("#partNumber").trigger("focus");
+        } else if (failedField == "SUPPLIER_SITE_COMBINATION") {
+            $("#supplier").trigger("focus");
+        }
+    }
+
     pre2DoTestInspectComplete() {
         if ((this.validRtn.data.createNc || this.getDefectsForceNC()) && !this.ncCreationDone) {
             if (this.validRtn.data.message && !this.validRtn.data.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
@@ -1275,7 +1314,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     let operationList = data.data.workOrderOperationsList;
                     for (let i = 0; i < operationList.length; i++) {
                         if (operationList[i].stepSn == this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
-                            let index = this.domain.originalOperationGridData.indexOf(this.domain.currentOperationInfo.woOperationStepRecord);
+                            let index = this.domain.originalOperationGridData.findIndex(step => step.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
+                                && step.stepOrderSub == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub);
                             if (index > -1) {
                                 this.domain.originalOperationGridData[index] = operationList[i];
                                 this.domain.currentOperationInfo.woOperationStepRecord =  this.domain.originalOperationGridData[index];
@@ -2330,7 +2370,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "moduleType":    "TI",
             "businessUnit":  this.userData.businessUnit
         };
-        openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        this.findFormLoaded.ncWorkflowHoldStatusPrompt = true;
+        this.timeout(() => {
+            openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        }, 0);
         return deferred.promise;
     }
 }

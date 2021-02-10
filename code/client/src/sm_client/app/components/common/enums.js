@@ -1,5 +1,5 @@
 
-// LINT_TAG E2F342B41DF365CD82297FB84D8D20F33295E8C0146F274D9C0D322215D204F4
+// LINT_TAG A0F5EB125D7E429B498761248F5CB36BA90A3BD3582D40E303BA7A0A79FFC05
 'use strict';
 
 class Enums {
@@ -695,9 +695,16 @@ class Enums {
         this.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_CONTAINER = "caTypeRelCauseCodeGridContainer";
         this.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_GENERIC_NAME = "caTypeRelCauseCodeGridGenericName";
 
+        this.CA_TYPE_REL_STANDARD_TEXT_LIST_GRID_CONTAINER = "caTypeRelStandardTextGridContainer";
+        this.CA_TYPE_REL_STANDARD_TEXT_LIST_GRID_GENERIC_NAME = "caTypeRelStandardTextGridGenericName";
+
         //CA Process Report Type
         this.CA_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "caProcessReportTypeListGridContainer";
         this.CA_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "caProcessReportTypeListGridGenericName";
+
+        //CA Void Grid
+        this.CA_VOID_GRID_CONTAINER = "caVoidGridContainer";
+        this.CA_VOID_GRID_GENERIC_NAME = "caVoidGridGenericName";
 
         //Am Type List
         this.AM_TYPE_LIST_GRID_CONTAINER = "amTypeListGridContainer";
@@ -745,7 +752,7 @@ class Enums {
         this.RI_MASTER_RELATION_LIST_GRID_CONTAINER = "riMasterRelationListGridContainer";
         this.RI_MASTER_RELATION_LIST_GENERIC_NAME = "riMasterRelationListGenericName";
         this.RI_MASTER_SAMPLING_LIST_GRID_CONTAINER = "riMasterRelationSamplingListGridContainer";
-        this.RI_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME = "riMasterRelationSamplingListGeneraicName";
+        this.RI_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME = "riMasterRelationSamplingListGenericName";
         this.SKIP_LOT_HISTORY_LIST_GRID_CONTAINER = "skipLotHistoryListGridContainer";
         this.SKIP_LOT_HISTORY_LIST_GENERIC_NAME = "skipLotHistoryListGenericName";
         this.FIRST_RECEIPT_HISTORY_LIST_GRID_CONTAINER = "firstReceiptHistoryListContainer";
@@ -1343,6 +1350,14 @@ class Enums {
 
         this.ASSET_TYPE_STOCK_ROOM_LIST_GRID_CONTAINER = 'assetTypeStockRoomListGridContainer';
         this.ASSET_TYPE_STOCK_ROOM_LIST_GENERIC_NAME = 'assetTypeStockRoomListGenericName';
+
+        this.IP_MASTER_RELATION_LIST_GRID_CONTAINER = "ipMasterRelationListGridContainer";
+        this.IP_MASTER_RELATION_LIST_GENERIC_NAME = "ipMasterRelationListGenericName";
+        this.IP_MASTER_SAMPLING_LIST_GRID_CONTAINER = "ipMasterRelationSamplingListGridContainer";
+        this.IP_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME = "ipMasterRelationSamplingListGeneraicName";
+
+        this.IP_MASTER_SAMPLING_HISTORY_LIST_GRID_CONTAINER = "ipSamplingHistoryListContainer";
+        this.IP_MASTER_SAMPLING_HISTORY_LIST_GENERIC_NAME = "ipSamplingHistoryListGenericName";
 
         // Specific Calibration Copy Wizard Grids
         this.SPECIFIC_CALIBRATION_COPY_WIZ_LIST_GRID_CONTAINER = 'specificCalibrationCopyWizListGridContainer';

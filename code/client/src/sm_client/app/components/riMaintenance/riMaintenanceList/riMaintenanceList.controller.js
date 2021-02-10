@@ -1,4 +1,4 @@
-// LINT_TAG 4C7337B19DA59CBF592595F21F8FC0A07B45824B65366451BA5B409E9464B20
+// LINT_TAG 9DD68D57B293954B452ECD0E5E5738CE9AB6439ACBABA14F70A70D9C3708C00
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -68,7 +68,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
 
     handleQuery(params) {
         if (params) {
-            params.skippable = "F";
+            //params.skippable = "F";
             if (this.domain && this.domain.queryCheckBoxData) {
                 params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
                 params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
@@ -224,7 +224,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             e.toolbarOptions.items.unshift(mr);
         };
         gridConfig.onRowClick = (e) => {
-            if (e.key) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (this.doubleClickDelay) {
                     this.doubleClickDelay = false;
                     this.domain.currentSelectedRI = e.data;

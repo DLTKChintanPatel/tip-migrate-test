@@ -122,9 +122,8 @@
         <div class="row">
             <div class="col-md-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPOSITION_TASK_INSTRUCTIONS}}">{{vm.vari[0].DISPOSITION_TASK_INSTRUCTIONS}}</label>
-                <div id="taskCodeMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
-                <attachmentbar class="dropup" settings="vm.taskCodeAttachSettings" save-parent="vm.saveTaskCodeAttachments(attachmentGrp)"
-                ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION_TASK_INSTRUCTIONS, 'Instructions', '50bfcaf5f112d743939823519f850e3706c07492f328457eac4ccbb2f2e97b81:13')" ></attachmentbar>
+                <div id="taskCodeMemoContainer" dx-html-editor="vm.getEditorConfig()" ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION_TASK_INSTRUCTIONS, 'Instructions', '50bfcaf5f112d743939823519f850e3706c07492f328457eac4ccbb2f2e97b81:13')"></div>
+                <attachmentbar class="dropup" settings="vm.taskCodeAttachSettings" save-parent="vm.saveTaskCodeAttachments(attachmentGrp)"></attachmentbar>
             </div>
         </div>
     </fieldset>

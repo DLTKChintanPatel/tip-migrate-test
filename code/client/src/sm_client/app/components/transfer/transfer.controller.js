@@ -498,28 +498,30 @@ class TransferController extends ComponentController {
         this.dataService.getNCApprovals( param )
             .then( data => {
                 $log.info( 'Received: ', data );
+                data = data.data;
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.ncApprovalsDataCount = data.approvalsResponseDTO;
                      this.getCurruntRevision( this.ncApprovalsDataCount );
                     //  this.changeSelection(this.ncApprovalsDataCount);
+
+                    for ( let i = 0; i < this.ncApprovalsDataCount.length; i++ ) {
+                        if (this.ncApprovalsDataCount[i].revision == localStorage.getItem('revision')) {
+                            approvedList.push( this.ncApprovalsDataCount[i].datetimeAppr );
+                        }
+                    }
+                    let count = 0;
+                    for ( let j = 0; j < approvedList.length; j++ ) {
+                        if ( approvedList[j] == null ) {
+                            count = count + 1;
+                        }
+                    }
+                    if ( count == 0 ) {
+                        this.processToNextNcStatus();
+                    }
                 }
             } );
-            for ( let i = 0; i < this.ncApprovalsDataCount.length; i++ ) {
-                if (this.ncApprovalsDataCount[i].revision == localStorage.getItem('revision')) {
-                    approvedList.push( this.ncApprovalsDataCount[i].datetimeAppr );
-                }
-            }
-            let count = 0;
-            for ( let j = 0; j < approvedList.length; j++ ) {
-                if ( approvedList[j] == null ) {
-                    count = count + 1;
-                }
-            }
-            if ( count == 0 ) {
-                this.processToNextNcStatus();
-            }
         }
     }   
 
@@ -708,45 +710,47 @@ class TransferController extends ComponentController {
     }
 
     caProcess (reassignTo, canAutoProcess) {
+        let approvedList = [];
         if (canAutoProcess) {
             let param = {
                 "casn":         localStorage.getItem('moduleSn'),
                 "businessUnit": localStorage.getItem('businessUnit'),
             };
-            this.caApprovalsDataCount = this.dataService.getCAApprovals( param )
+            this.dataService.getCAApprovals( param )
                 .then( data => {
                     $log.info( 'Received: ', data );
+                    data = data.data;
                     if ( data.message ) {
                         this.$state.go( 'error', { "data": data.message } );
                     } else {
                         this.caApprovalsDataCount = data.approvalsResponseDTO;
                         this.getCurruntRevision( this.caApprovalsDataCount );
+                        console.log('size this.caApprovalsDataCount: ', this.caApprovalsDataCount);
+                        for ( let i = 0; i < this.caApprovalsDataCount.length; i++ ) {
+                            if (this.caApprovalsDataCount[i].revision == localStorage.getItem('revision') ) {
+                                approvedList.push( this.caApprovalsDataCount[i].datetimeAppr );
+                            }
+                        }
+                        let count = 0;
+                        console.log('size approvedList: ', approvedList);
+                        for ( let j = 0; j < approvedList.length; j++ ) {
+                            if ( approvedList[j] == null ) {
+                                count = count + 1;
+                            }
+                        }
+                        if ( count == 0 ) {
+                            this.processToWFL(reassignTo);
+                        }
                     }
-                } );
-            let approvedList = [];
-            for ( let i = 0; i < this.caApprovalsDataCount.length; i++ ) {
-                if (this.caApprovalsDataCount[i].revision == this.curruntRevision ) {
-                    approvedList.push( this.caApprovalsDataCount[i].datetimeAppr );
-                }
-            }
-            let count = 0;
-            for ( let j = 0; j < approvedList.length; j++ ) {
-                if ( approvedList[j] == null ) {
-                    count = count + 1;
-                }
-            }
-            if ( count == 0 ) {
-                this.processToWFL(reassignTo);
-            }
+                } ); 
         }
     }
 
-    processToWFL (canAutoProcess) {
-        if(canAutoProcess) {
+    processToWFL (reassignTo) {
         let params = {
             "nextState":                  'WFL',
             "currentState":               'WA',
-            "casn":                       localStorage.removeItem('moduleSn'),
+            "casn":                       localStorage.getItem('moduleSn'),
             "caType":                     localStorage.getItem('caType'),
             "enableApprovalByLocateCode": false,
             "locateCode":                 "",
@@ -754,7 +758,7 @@ class TransferController extends ComponentController {
             "loginId":                    localStorage.getItem('loginId'),
             "isCreateApprovalGroup":      false,
             "isInternalUser":             true,
-            "reassignTo":                 null,
+            "reassignTo":                 reassignTo,
         };
         this.dataService.processCa( params ).then( data => {
             data = data.data;
@@ -767,15 +771,9 @@ class TransferController extends ComponentController {
                     this.warningMessage = data.message;
                     angular.element( '#warningMessCaAppr' ).modal( 'show' );
                 }
-            }
-            else {
-                    this.warningMessage = this.vari[0].WFL_MULTI_SELECT;
-                     //Process to Next state of CA Approval      
-                     angular.element( '#approvalSuccessfulModal' ).modal( 'show' );                   
-            }            
+            }           
            
         } );
-      }
     }
    
     chUpdateAppr() {
@@ -905,10 +903,12 @@ class TransferController extends ComponentController {
    
     getCurruntRevision ( data ) {
         let revisions = [];
+        console.log('size data: ', data);
         for ( let i = 0; i < data.length; i++ ) {
             revisions.push( data[i].revision );
         }
         revisions.sort();
+        console.log('size revisions: ', revisions);
         let result = revisions[revisions.length - 1];
         this.curruntRevision = result;
     }

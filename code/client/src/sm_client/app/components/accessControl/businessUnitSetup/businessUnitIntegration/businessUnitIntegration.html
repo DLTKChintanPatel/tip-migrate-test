@@ -74,12 +74,13 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EMAIL_SETTINGS}}">{{vm.vari[0].EMAIL_SETTINGS}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-4 col-xs-12 has-feedback">
-                        <label>{{vm.vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID }}  <span>
+                        <label>{{vm.vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID }} </label>
+                        <span>
                             <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
                             ng-model="vm.domain.currentBuRecord.adminEmailLoginid" maxlength="8" tolowercase="true"
                             ng-focus="vm.helpModalListener(vm.vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID, 'Allow_a_restricted_Login_ID', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:6')" >
-                            <span ng-click="!vm.screenIsViewOnly && vm.openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 85px); top: 20px"
-                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> </span></label>
+                            <span ng-click="!vm.screenIsViewOnly && vm.openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px); top: calc(100% - 33px);"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> </span>
                     </div>
                 </div>
             </fieldset>  
@@ -118,11 +119,9 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-11">
-                                        <div class="col-md-11">
-                                            <label style="float:right" > {{vm.vari[0].DEFAULT_TO_CODE_39_EXTENDED }} </label>
-                                        </div>
-                                        <div class="col-md-1">
+                                    <div class="col-md-12">
+                                        <div class="pull-right">
+                                            <label> {{vm.vari[0].DEFAULT_TO_CODE_39_EXTENDED }} </label>
                                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.printCsvLblFile != 'P'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useCode39Extended" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_TO_CODE_39_EXTENDED, 'Default_To_Code39_Extended', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:11')" ng-true-value="'T'" ng-false-value="'F'">
                                         </div>
                                     </div>
@@ -136,12 +135,12 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-11">
-                                        <div class="col-md-9" style="padding-right: 0;">
-                                            <label style="float:right" > {{vm.vari[0].PURGE_DATABASE_RECORDS_OLDER_THAN }} </label>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.printCsvLblFile != 'D'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.purgeDbRecordsOlderThan"  ng-focus="vm.helpModalListener(vm.vari[0].PURGE_DATABASE_RECORDS_OLDER_THAN, 'Purge_Database_Records_Older_Than', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:13')"/>
+                                    <div class="col-md-12">
+                                        <div class="pull-right" style="padding-right: 0;">
+                                            <label> {{vm.vari[0].PURGE_DATABASE_RECORDS_OLDER_THAN }} </label>
+                                            <div style="width: 150px; display: inline-block;">
+                                                <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.printCsvLblFile != 'D'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.purgeDbRecordsOlderThan"  ng-focus="vm.helpModalListener(vm.vari[0].PURGE_DATABASE_RECORDS_OLDER_THAN, 'Purge_Database_Records_Older_Than', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:13')"/>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

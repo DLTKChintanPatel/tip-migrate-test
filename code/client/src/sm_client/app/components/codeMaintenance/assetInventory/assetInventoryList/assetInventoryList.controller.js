@@ -1,4 +1,4 @@
-// LINT_TAG 2AAECD23F5C0D97C3BBAEE8BB45F1E862D6E10D60DE1DB04B9C5A5B29C0AE9A7
+// LINT_TAG E9BF2A13AF50186949DE088FE62A657FB11467DB93560087F85B725A5C85E712
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -382,11 +382,13 @@ class AssetInventoryListController extends AssetInventoryController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (this.domain.newRecord) {
-                self.updateGridRow();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (this.domain.newRecord) {
+                    self.updateGridRow();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                }
             }
         };
         gridConfig.onEditingStart = ( e ) => {

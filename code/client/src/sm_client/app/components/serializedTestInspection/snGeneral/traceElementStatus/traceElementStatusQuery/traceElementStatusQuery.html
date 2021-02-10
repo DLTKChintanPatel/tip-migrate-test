@@ -254,7 +254,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ROUTING_TEMPLATE_USED}}">{{vm.vari[0].ROUTING_TEMPLATE_USED}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
-                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.routeTempUsed" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openRouteCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.routeTempUsed" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_TEMPLATE_USED, 'Routing_Template_Used', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:29')"><span ng-click="vm.openRouteCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ><i class="fa fa-ellipsis-v"></i></span>
 
                             </div>
                         </div>
@@ -263,7 +263,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].HEAT_CODE}}">{{vm.vari[0].ROUTING_TEMPLATE_REVISION}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.routeTempRev" >
+                                <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.routeTempRev" ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_TEMPLATE_REVISION, 'Routing_Template_Revision', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:30')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -271,7 +271,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PLANNER}}" >{{vm.vari[0].PLANNER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.planner" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PLANNER, 'Planner', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:29')">
+                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.planner" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PLANNER, 'Planner', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:31')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -279,7 +279,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_RELEASED_FROM}}" >{{vm.vari[0].DATE_RELEASED_FROM}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateReleasedFrom" ng-focus="vm.helpModalListener(vm.vari[0].DATE_RELEASED_FROM, 'Date_Released', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:30')">
+                                <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateReleasedFrom" ng-focus="vm.helpModalListener(vm.vari[0].DATE_RELEASED_FROM, 'Date_Released', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:32')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -287,7 +287,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_RELEASED_TO}}" >{{vm.vari[0].DATE_RELEASED_TO}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateReleasedTo" ng-focus="vm.helpModalListener(vm.vari[0].DATE_RELEASED_TO, 'Date_Released', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:31')">
+                                <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateReleasedTo" ng-focus="vm.helpModalListener(vm.vari[0].DATE_RELEASED_TO, 'Date_Released', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:33')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -295,7 +295,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_COMP_SCHED_FROM}}" >{{vm.vari[0].DATE_COMP_SCHED_FROM}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateCompSchedFrom" ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMP_SCHED_FROM, 'Date_Completion_Scheduled', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:32')">
+                                <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateCompSchedFrom" ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMP_SCHED_FROM, 'Date_Completion_Scheduled', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:34')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -303,7 +303,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_COMP_SCHED_TO}}" >{{vm.vari[0].DATE_COMP_SCHED_TO}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateCompSchedTo" ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMP_SCHED_TO, 'Date_Completion_Scheduled', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:33')">
+                                <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateCompSchedTo" ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMP_SCHED_TO, 'Date_Completion_Scheduled', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:35')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -311,7 +311,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER_STATUS}}" >{{vm.vari[0].WORK_ORDER_STATUS}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <select class="form-control" ng-model="vm.domain.queryObject.workOrderStatus" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER_STATUS, 'Work_Order_Status', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:34')">
+                                <select class="form-control" ng-model="vm.domain.queryObject.workOrderStatus" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER_STATUS, 'Work_Order_Status', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:36')">
                                     <option ng-repeat="select in ['','PLN','REL','WIP','CLS']" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
@@ -321,7 +321,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PRIORITY}}" >{{vm.vari[0].PRIORITY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <select class="form-control" ng-model="vm.domain.queryObject.priority" ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:35')">
+                                <select class="form-control" ng-model="vm.domain.queryObject.priority" ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:37')">
                                     <option ng-repeat='select in ["1","2","3"]' value="{{select}}">{{select}}</option>
                                 </select>
                             </div>

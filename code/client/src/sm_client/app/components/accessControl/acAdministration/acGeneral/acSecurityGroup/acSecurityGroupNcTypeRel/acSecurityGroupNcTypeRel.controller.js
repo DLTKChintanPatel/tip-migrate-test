@@ -1,4 +1,4 @@
-// LINT_TAG ADAD83BF6BC91C433CD2C62D1C11E69DA0FB27D96275F4858C4FD6ED2298932B
+// LINT_TAG 62D08D3F2BBFBBDB1B829D72A5538FB684DA7FC491AE01FE9A35A2FC657FA493
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -290,6 +290,7 @@ class acSecurityGroupNcTypeRelController extends acSecurityGroupController {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.allowCreate = args.value == true ? 'T' : 'F';
+                    self.selectedRelation.allowCreate = e.row.data.allowCreate;
                     self.dataModified(true, false);
                 };
             }
@@ -297,6 +298,7 @@ class acSecurityGroupNcTypeRelController extends acSecurityGroupController {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.allowEdit = args.value == true ? 'T' : 'F';
+                    self.selectedRelation.allowEdit = e.row.data.allowEdit;
                     self.dataModified(true, false);
                 };
             }
@@ -304,6 +306,7 @@ class acSecurityGroupNcTypeRelController extends acSecurityGroupController {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.allowView = args.value == true ? 'T' : 'F';
+                    self.selectedRelation.allowView = e.row.data.allowView;
                     self.dataModified(true, false);
                 };
             }
@@ -311,6 +314,7 @@ class acSecurityGroupNcTypeRelController extends acSecurityGroupController {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.allowClose = args.value == true ? 'T' : 'F';
+                    self.selectedRelation.allowClose = e.row.data.allowClose;
                     self.dataModified(true, false);
                 };
             }

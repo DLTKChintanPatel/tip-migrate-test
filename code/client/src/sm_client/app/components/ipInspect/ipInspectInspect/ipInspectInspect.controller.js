@@ -1,4 +1,4 @@
-// LINT_TAG F25B0A30D526C97ADB80C51B0963D927FA248E25BE5AE04AB81E31E3E95469DC
+// LINT_TAG 294C0A846CCCFAC93DCEAD4B835C89446DB348C5D9417969174B8C3E3F473924
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -19,7 +19,7 @@ class IpInspectInspectController extends IpInspectController {
         super( 'ipInspectInspect', dataService, ipinspectdomain, ipInspectInspectService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService );
         this.$scope = $scope;
         this.$compile = $compile;
-        this.$timeout = $timeout;
+        this.timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
 
         this.state = $state;
@@ -42,6 +42,7 @@ class IpInspectInspectController extends IpInspectController {
         this.validatingSkillLevel = false;
         this.validatingSkillLevelValue = null;
         this.validatingSkillLevelValueSn = null;
+        this.findFormLoaded = {};
 
         this.isReload = false;
         this.domain.setFlagChange( false );
@@ -482,8 +483,8 @@ class IpInspectInspectController extends IpInspectController {
                             e.row.data.piece = args.value;
                             self.setHasChanged();
                             self.dataModified();
-                            for (let row of this.ipInspectInspectionGridData) {
-                                this.calculatePassFailQty(row);
+                            for (let row of self.ipInspectInspectionGridData) {
+                                self.calculatePassFailQty(row);
                             }
                         }
                     }
@@ -637,7 +638,7 @@ class IpInspectInspectController extends IpInspectController {
                     e.cancel = true;
                 }
             }
-            // this.$timeout(() => {
+            // this.timeout(() => {
             //     e.component.selectRows([ e.data ], false);
             // }, 100);
             if (e.cancel != true) {
@@ -795,7 +796,7 @@ class IpInspectInspectController extends IpInspectController {
         let result = true;
         if (this.inspectionData.ipRec.isSerialized === "T") {
             for (var i = 0; i < this.ipInspectInspectionGridData.length; i++) {
-                if (this.ipInspectInspectionGridData[i].piece == piece && this.ipInspectInspectionGridData[i].piece != null & this.ipInspectInspectionGridData[i].piece != "" && this.ipInspectInspectionGridData[i].critCode == critCode && this.ipInspectInspectionGridData[i].serialNumber == serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && this.ipInspectInspectionGridData[i].serialNumber != null && this.selectedRowIndex != i && critType != "X") {
+                if (this.ipInspectInspectionGridData[i].piece == piece && this.ipInspectInspectionGridData[i].piece != null & this.ipInspectInspectionGridData[i].piece != "" && this.ipInspectInspectionGridData[i].critCode == critCode && this.ipInspectInspectionGridData[i].serialNumber == serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && this.ipInspectInspectionGridData[i].serialNumber != null && this.selectedRowIndex != i && critType != "X" && critType != "I" && this.ipInspectInspectionGridData[i].critType != "X" && this.ipInspectInspectionGridData[i].critType != "I") {
                     result = false;
                     this.ipInspectInspectionGridData[i].serialNumber = "";
                     let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
@@ -848,7 +849,7 @@ class IpInspectInspectController extends IpInspectController {
             this.validatingSkillLevelValue = params.value;
             this.validatingSkillLevelValueSn = params.valueSn;
             params.screenIsViewOnly = this.domain.IPAccess != 'E';
-            // this.findFormLoaded.tipskillvalidation = true;
+            this.findFormLoaded.skillValidation = true;
             this.timeout(() => {
                 checkSkillValidation(this, params);
             }, 0);
@@ -1150,7 +1151,9 @@ class IpInspectInspectController extends IpInspectController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.getFaiTextArea( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.getFaiTextArea( e );
+            }
         };
         return gridConfig;
     }
@@ -1358,8 +1361,11 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     findFormCommonCrit () {
-        angular.element( '#commonCriteriaQuery' ).modal( 'show' );
-        openCommonCriteriaFindForm( this, "IP" );
+        this.findFormLoaded.commonCriteriaFindForm = true;
+        this.timeout(() => {
+            angular.element( '#commonCriteriaQuery' ).modal( 'show' );
+            openCommonCriteriaFindForm( this, "IP" );
+        }, 0);
     }
 
     commonCriteriaFindFormGridClickOK ( rowData ) {
@@ -2566,8 +2572,11 @@ class IpInspectInspectController extends IpInspectController {
 
     openAssetNumberFindForm() {
         if (!this.toolNumEntry.toolBeingValidated) {
-            angular.element('#assetNumberQuery').modal('show');
-            openAssetNumberFindForm(this, false, null, null);
+            this.findFormLoaded.assetNumberFindForm = true;
+            this.timeout(() => {
+                angular.element('#assetNumberQuery').modal('show');
+                openAssetNumberFindForm(this, false, null, null);
+            }, 0);
         }
     }
 
@@ -3223,7 +3232,7 @@ class IpInspectInspectController extends IpInspectController {
                         }
                     }
                     if (this.isInPollingMode) {
-                        this.$timeout(() => {
+                        this.timeout(() => {
                             if (this.isInPollingMode) {
                                 this.machineFunction(url, params, index);
                             }
@@ -3336,7 +3345,10 @@ class IpInspectInspectController extends IpInspectController {
 
     openSkillLevelOverride() {
         if (this.selectedCriteria) {
-            openSkillLevelOverride(this, 'IP_RESULT', 'IP', this.selectedCriteria.pk);
+            this.findFormLoaded.skillLevelOverrideModal = true;
+            this.timeout(() => {
+                openSkillLevelOverride(this, 'IP_RESULT', 'IP', this.selectedCriteria.pk);
+            }, 0);
         }
     }
 

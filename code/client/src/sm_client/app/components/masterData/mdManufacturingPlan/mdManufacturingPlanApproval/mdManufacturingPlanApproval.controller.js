@@ -1,4 +1,4 @@
-// LINT_TAG 8B8B5AC88F4F1669F5B7BBEA57077EDD3FC109D6414C183D405A3D560826F3E9
+// LINT_TAG E5958FD620880A12A9F56B5AA725A83BF4A3E9008671EC5EDE0241FB9C788F4C
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -70,6 +70,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
 
     activate(self) {
         super.activate();
+        this.ApprUserName = this.userData.loginId;
         if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
             this.planItem  = "PLAN HEADER";
             this.planNumber  = this.domain.currentSelectedRecord.planNumber;
@@ -187,6 +188,28 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         }
     }
 
+    setSelectedRowDataList(data) {
+        this.selectedRowDataList = data ? data : [];
+        for (var i = 0; i < this.selectedRowDataList.length; i++) {
+            if (!this.isAllApproved && this.selectedRowDataList[i].planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
+                this.isAllNotPlanItemSelected = true;
+            } else {
+                let selectedFilter = this.selectedRowDataList.filter(function(rec) {
+                    return rec.planApprovalStatus == null;
+                });
+                let remainigFilter = this.gaApprovalsGridData ? this.gaApprovalsGridData.filter(function(rec) {
+                    return rec.planApprovalStatus == null;
+                }) : [];
+                if (selectedFilter.length != remainigFilter.length) {
+                    this.isAllNotPlanItemSelected = false;
+                    return;
+                } else {
+                    this.isAllNotPlanItemSelected = true;
+                }
+            }
+        }
+    }
+
     getApprovalsGridConfig(vari) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.mdManufacturingPlanApprovalService.getApprovalsGridColumns(vari, this.$scope, this.$compile);
@@ -204,8 +227,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.selectedRowDataList = e.selectedRowsData;
-
+            this.setSelectedRowDataList(e.selectedRowsData);
             // this.selectedRowDataList.forEach(row => {
             //     if (!this.isAllApproved && row.planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
             //         this.isAllNotPlanItemSelected = true;
@@ -214,25 +236,6 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             //         this.isAllNotPlanItemSelected = false;
             //     }
             // });
-
-            for (var i = 0; i < this.selectedRowDataList.length; i++) {
-                if (!this.isAllApproved && this.selectedRowDataList[i].planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
-                    this.isAllNotPlanItemSelected = true;
-                } else {
-                    let selectedFilter = this.selectedRowDataList.filter(function(rec) {
-                        return rec.planApprovalStatus == null;
-                    });
-                    let remainigFilter = this.gaApprovalsGridData.filter(function(rec) {
-                        return rec.planApprovalStatus == null;
-                    });
-                    if (selectedFilter.length != remainigFilter.length) {
-                        this.isAllNotPlanItemSelected = false;
-                        return;
-                    } else {
-                        this.isAllNotPlanItemSelected = true;
-                    }
-                }
-            }
 
             // let deselectRows = [];
             // this.selectedRowDataList.forEach(row => {
@@ -249,6 +252,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             var dataGrid = getGridInstance(this.gaApprovalsGridContainer);
             if (dataGrid) {
                 var keys = dataGrid.getSelectedRowKeys();
+                this.setSelectedRowDataList(keys);
                 if (keys.length == 0) {
                     e.component.selectRowsByIndexes(0);
                     this.gaRowData = e.component.getSelectedRowsData(0)[0];

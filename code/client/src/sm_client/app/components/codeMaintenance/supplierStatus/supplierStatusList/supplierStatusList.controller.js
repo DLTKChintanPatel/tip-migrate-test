@@ -1,4 +1,4 @@
-// LINT_TAG 13A49BEF59D5D5D496CFBA3924A2B09E1CB5C3ADF4585BBCB07B7C5D7A50ED0F
+// LINT_TAG E9D93972A7AA51265EED9B550CA63D62C71B0AA8AAD8755AC4A7970E9E688BB2
 'use strict';
 import $log from 'hlog';
 import SupplierStatusController from '../supplierStatus.controller';
@@ -72,11 +72,13 @@ class SupplierStatusListController extends SupplierStatusController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;

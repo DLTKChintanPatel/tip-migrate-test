@@ -1,4 +1,4 @@
-// LINT_TAG 61688AB4350607E6137D399B495B92B7E2DAF7C91003565DF707324600D787E6
+// LINT_TAG C484A16305CCEAE29D9B9030999F337991E5FEC1626DC0ED6ACD1E2E759B7AA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../grid/grid.controller';
@@ -138,10 +138,12 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
             superOnContentReady(e);
         };
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedMsg = e.data;
-            this.currentSelectedMsg.createdDate = this.dateToFrmtDateDetailed(e.data.enteredDate);
-            this.currentSelectedMsg.sentMsgDate = this.dateToFrmtDateDetailed(e.data.sentDate);
-            this.emailModalShow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedMsg = e.data;
+                this.currentSelectedMsg.createdDate = this.dateToFrmtDateDetailed(e.data.enteredDate);
+                this.currentSelectedMsg.sentMsgDate = this.dateToFrmtDateDetailed(e.data.sentDate);
+                this.emailModalShow();
+            }
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.eventViewerEmailRecordGridContainer, self.eventViewerEmailRecordGenericName);

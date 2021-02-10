@@ -31,13 +31,15 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element( '#pivotGrid' ).modal( 'show' );
                     var pivotGridInstance = $( "#pivotgridcontainer" ).dxPivotGrid( "instance" );
-                    let dataSource = pivotGridInstance.getDataSource();
-                    //Hold execution until pivot grid popup open completely
-                    setTimeout( function () {
-                        if ( dataSource._data.rows.length == 0 ) {
-                            pivotGridInstance.getFieldChooserPopup().show();
-                        }
-                    }, 250 );
+                    if(pivotGridInstance) {
+                        let dataSource = pivotGridInstance.getDataSource();
+                        //Hold execution until pivot grid popup open completely
+                        setTimeout( function () {
+                            if ( dataSource._data.rows.length == 0 ) {
+                                pivotGridInstance.getFieldChooserPopup().show();
+                            }
+                        }, 250 );
+                }
                 }, 0);
             }
         }

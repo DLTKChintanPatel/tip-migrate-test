@@ -1,4 +1,4 @@
-// LINT_TAG 78CF50798DBE3E44CA5B6EDE77533F74D340311708DFE19449EAED30469EC699
+// LINT_TAG 4EEAF3DD61BA1D3C8CB3AAEE615B220F83D77965825BA9EB01AFD4FFADB27016
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -82,6 +82,8 @@ class NonconformanceController extends ComponentController {
 
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
+        this.ncWorkflowUpdated = false;
+        this.domain.isCustomDataLoading = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess(this);
 
@@ -641,8 +643,11 @@ class NonconformanceController extends ComponentController {
         };
         if (this.processReport.reportOption == "selectedCurNc") {
             params.ncsnList = [];
-            if (this.domain.selectedListRow && this.domain.selectedListRow.ncsn) {
-                params.ncsnList.push(this.domain.selectedListRow.ncsn);
+            // if (this.domain.selectedListRow && this.domain.selectedListRow.ncsn) {
+            //     params.ncsnList.push(this.domain.selectedListRow.ncsn);
+            // }
+            if (this.ncsn) {
+                params.ncsnList.push(this.ncsn);
             }
         } else if (this.processReport.reportOption == "selectedNc") {
             let selectedRows = this.domain.allSelectedListRows;
@@ -774,6 +779,7 @@ class NonconformanceController extends ComponentController {
             this.domain.isNcUpdating = false;
             this.domain.isNcCreating = false;
             this.domain.isNcCreateInit = false;
+            this.domain.dispositionManagerDispostionChanged = false;
             this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
             if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
                 this.unlockNc(this.domain.ncData.ncsn);
@@ -1081,7 +1087,7 @@ class NonconformanceController extends ComponentController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 self.ncTypeSelectOkClick(containerName);
             }
         };
@@ -1281,7 +1287,9 @@ class NonconformanceController extends ComponentController {
         let result = false;
         let pwa = this.domain.getPwadmin();
 
-        if ( pwa && (pwa.allowSplitNcFromCreate == 'T' || pwa.allowSplitNcFromDisp == 'T') && this.domain.selectedListRow && this.domain.selectedListRow.ncStatus && this.domain.selectedListRow.ncQtyNc > 1 ) {
+        if ( pwa && 
+                (pwa.allowSplitNcFromCreate == 'T' || pwa.allowSplitNcFromDisp == 'T') && 
+                this.domain.selectedListRow && this.domain.selectedListRow.ncStatus ) {
             switch (this.domain.selectedListRow.ncStatus) {
                 case 'WD':
                     result = (pwa.allowSplitNcFromDisp == 'T' ? true : false);
@@ -1302,11 +1310,15 @@ class NonconformanceController extends ComponentController {
                     result = false;
                 } else if (nc && nc.ncsn == this.domain.selectedListRow.ncsn) {
                     //multiple work orders?
-                    if (nc.workOrderList && nc.workOrderList.length > 0) {
+                    if (nc.workOrderList && nc.workOrderList.length > 1) {
                         result = false;
                     }
                     //multiple receivers?
-                    if (result && nc.receiverList && nc.receiverList.length > 0) {
+                    if (result && nc.receiverList && nc.receiverList.length > 1) {
+                        result = false;
+                    }
+                    //Mod linked NC
+                    if (result && nc.modLinkSn) {
                         result = false;
                     }
                     if (result) {
@@ -1329,7 +1341,7 @@ class NonconformanceController extends ComponentController {
         this.canSplitByLot = false;
         this.canSplitByLetter = false;
         let nc = this.domain.getNcData();
-        if (nc && nc.nclines && nc.nclines.length > 1 && (!nc.serialMaster || nc.serialMaster.length == 0) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
+        if (nc && nc.nclines && nc.nclines.length > 1 && (!nc.serialMaster || nc.serialMaster.length <= 1) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
             this.canSplitByLetter = true;
         }
         if (nc && nc.serialMaster && nc.serialMaster.length > 1) {
@@ -2028,7 +2040,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone() {
-        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && ((this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || this.domain.getNcData().ncRecord.modLinkFrom == 'RI' || this.domain.getNcData().ncRecord.modLinkFrom == 'IP' ||  this.domain.getNcData().ncRecord.modLinkFrom == 'GT') && this.domain.stateToReturn)) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult") || (this.domain.previousState.url == "/traceableelementtransactionsformview"))) || this.domain.stateToReturn) {
+        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult") || (this.domain.previousState.url == "/traceableelementtransactionsformview"))) || this.domain.stateToReturn) {
             return true;
         } else {
             return false;
@@ -2075,7 +2087,7 @@ class NonconformanceController extends ComponentController {
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
             this.domain.previousState = null;
-        } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
+        } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
             let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
             let stateToGo = this.domain.stateToReturn;
             this.$state.go(stateToGo, params);
@@ -2100,8 +2112,38 @@ class NonconformanceController extends ComponentController {
                 let params = { 'chsn': this.domain.getNcData().ncRecord.modLinkSn };
                 let stateToGo = 'app.complainthandling.chidentification';
                 this.$state.go(stateToGo, params);
+            } else if (this.domain.parentncsn != null) {
+                this.navigateToParentNc(this.domain.parentncsn);
             }
         }
+    }
+
+    navigateToParentNc(ncsn) {
+        let request = {
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "ncsn":           ncsn,
+            "isNcViewOnly":   false,
+            "securityGroups": this.userData.securityGroups,
+        };
+        this.nonconformanceservice.getNcRecord(request)
+            .then(data => {
+                if (!data.message || data.messageType === 'INFO') {
+                    this.domain.setNcData(data);
+                    this.domain.setNcType(this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType());
+                    this.domain.ncTypeObject = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
+                    this.setHeaderInfo( this.domain.getNcData().ncRecord, this );
+                    this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
+                    let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
+                    //let stateToGo = 'app.nonconformance.ncidentification';
+                    // let stateToGo = 'app.nonconformance.ncdisposition';
+                    let stateToGo = this.domain.stateToReturn;
+                    this.$state.go(stateToGo, params, { "reload": stateToGo });
+                    this.domain.stateToReturn = null;
+                    this.domain.previousState = null;
+                    this.domain.siState = null;
+                }
+            });
     }
 
     firstNcSubscription() {
@@ -2863,6 +2905,7 @@ class NonconformanceController extends ComponentController {
             };
             /** Clear the custom data element values before loading them from DB and setting them. */
             this.clearCustomDataElementValues(elementIdList);
+            this.domain.isCustomDataLoading = true;
             return this.nonconformanceservice.getSavedCustomElementDataForNc(params).then(data => {
                 let message = data.message;
                 if (message) {
@@ -2873,6 +2916,7 @@ class NonconformanceController extends ComponentController {
                         this.assignCustomDataToElement(data.customElementsData);
                     }
                 }
+                this.domain.isCustomDataLoading = false;
             });
         }
     }
@@ -3110,7 +3154,7 @@ class NonconformanceController extends ComponentController {
     saveCustomElementsData(ncLetter, ncLine) {
         let dataToSave = this.createCustomElemenetDataDto();
         return this.$q((resolve, reject) => {
-            if (this.ncRecord.ncsn) {
+            if (this.ncRecord.ncsn && this.domain.isCustomDataLoading != true) {
                 let params = {
                     "customElementsData": dataToSave,
                     "loginId":            this.userData.loginId,
@@ -3675,6 +3719,17 @@ class NonconformanceController extends ComponentController {
 
             let ncRecordParams = {};
             ncRecordParams.nonconformance = angular.copy(this.ncRecord);
+            if (this.ncRecord && this.ncRecord.ncLotControlled == "T" && this.domain &&  this.domain.ncData && this.domain.ncData.ncStatus != "NEW") {
+                ncRecordParams.isLotControlled = true;
+            } else {
+                ncRecordParams.isLotControlled = false;
+            }
+
+            if (this.ncRecord && this.ncRecord.ncSerials == "T" && this.domain &&  this.domain.ncData && this.domain.ncData.ncStatus != "NEW") {
+                ncRecordParams.isSerialized = true;
+            } else {
+                ncRecordParams.isSerialized = false;
+            }
             if (ncRecordParams.nonconformance.ncDateCreat) {
                 ncRecordParams.nonconformance.ncDateCreat = this.dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
             } else {
@@ -3706,9 +3761,17 @@ class NonconformanceController extends ComponentController {
                         this.handleValidationErrors(message);
                     } else {
                         this.domain.isNcUpdating = false;
+                        if (this.ncWorkflowUpdated) {
+                            this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
+                        }
                     }
                 });
         });
+    }
+
+    loadWoOperationsListIfWorkFlowUpdatedFromSFE() {
+        this.ncWorkflowUpdated = false;
+        this.scope.$emit("UPDATE_STEP_NC_STATUS");
     }
 
     workFlowActive() {
@@ -3776,6 +3839,8 @@ class NonconformanceController extends ComponentController {
                 if (this.ncRecord.operationCode != this.currentWorkflow.operationCode ||
                     this.ncRecord.stepOrder != this.currentWorkflow.stepOrder ||
                     this.ncRecord.holdOperationCode != this.currentWorkflow.holdOperationCode ||
+                    this.ncRecord.holdStepOrder != this.currentWorkflow.holdStepOrder ||
+                    this.ncRecord.holdStepOrderSub != this.currentWorkflow.holdStepOrderSub ||
                     this.ncRecord.reworkOperationCode != this.currentWorkflow.reworkOperationCode ||
                     this.ncRecord.reworkStepOrder != this.currentWorkflow.reworkStepOrder ||
                     this.ncRecord.reworkStepOrderSub != this.currentWorkflow.reworkStepOrderSub) {
@@ -3788,6 +3853,9 @@ class NonconformanceController extends ComponentController {
                     this.ncRecord.reworkStepOrder = this.currentWorkflow.reworkStepOrder;
                     this.ncRecord.reworkStepOrderSub = this.currentWorkflow.reworkStepOrderSub;
                     this.domain.isNcUpdating = true;
+                    if (this.domain.isShopFloorNc) {
+                        this.ncWorkflowUpdated = true;
+                    }
                     this.saveNcData(this.ncRecord);
                 }
             }
@@ -3806,7 +3874,7 @@ class NonconformanceController extends ComponentController {
         this.workFlowStepFind = "rework";
         this.domain.findFormLoaded.stepOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+            openStepOrderFindForm(this, this.ncRecord.workOrder);
         }, 0);
     }
 
@@ -4265,8 +4333,10 @@ class NonconformanceController extends ComponentController {
             self.currentSelectedNcLetter = self.ncLetterListGridData[self.ncLetterListGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = (e) => {
-            self.currentSelectedNcLetter = e.data;
-            self.getAllMemoTextForNcLetter();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.currentSelectedNcLetter = e.data;
+                self.getAllMemoTextForNcLetter();
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.ncLetterListGridContainer, self.ncLetterListGenericName);
         gridConfig.onToolbarPreparing = (e) => {

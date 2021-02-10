@@ -194,7 +194,7 @@
                     <div class="col-sm-8">
                         <div class="row">
                             <label>{{vm.vari[0].PART_NUMBER}}
-                                <input type="text" class="form-control" ng-model="vm.itemMaster.partNumber" readonly name="none" autocomplete="off"
+                                <input type="text" class="form-control" size="45" ng-model="vm.itemMaster.partNumber" readonly name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:3')" >
                             </label>
                         </div>
@@ -210,19 +210,19 @@
                         </div>
                         <div class="row">
                             <label>{{vm.vari[0].SN_PATTERN_FORMAT}}
-                                <input id="ARM_SnPattern" type="text" class="form-control" ng-disabled="vm.currentSerialPattern" ng-model="vm.rangePattern"
+                                <input id="ARM_SnPattern" type="text" size="45" class="form-control" ng-disabled="vm.currentSerialPattern" ng-model="vm.rangePattern"
                                     name="ARM_SnPattern" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:6')" >
                             </label>
                         </div>
                         <div class="row">
                             <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}
-                                <input id="ARM_StartSn" type="text" class="form-control" ng-model="vm.rangeStart" name="ARM_StartSn" autocomplete="off"
+                                <input id="ARM_StartSn" type="text" size="45" class="form-control" ng-model="vm.rangeStart" name="ARM_StartSn" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:7')" >
                             </label>
                         </div>
                         <div class="row">
                             <label>{{vm.vari[0].ENDING_SN}}
-                                <input id="ARM_EndSn" type="text" class="form-control" ng-model="vm.rangeEnd" name="ARM_EndSn" autocomplete="off"
+                                <input id="ARM_EndSn" type="text" size="45" class="form-control" ng-model="vm.rangeEnd" name="ARM_EndSn" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SN, 'Ending_Serial_Number', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:8')" >
                             </label>
                         </div>
@@ -489,12 +489,12 @@
     </div>
 </div>
 
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tipworkorderfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.workOrderFindForm" pagescope="vm"></tipworkorderfindform>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tippartnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partNumberFindForm" pagescope="vm"></tippartnumberfindform>
 
-<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+<tipcustomerfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.customerFindForm" pagescope="vm"></tipcustomerfindform>
 
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+<tipoperationfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.operationFindForm" pagescope="vm"></tipoperationfindform>
 
-<tipitemmastercontrolform lang="vm.vari[0]" pagescope="vm"></tipitemmastercontrolform>
+<tipitemmastercontrolform lang="vm.vari[0]" ng-if="vm.findFormLoaded.itemMasterControlForm" pagescope="vm"></tipitemmastercontrolform>

@@ -1,4 +1,4 @@
-// LINT_TAG C232863011C710942E4B35CD1A8972AEED6E415CE5B3F59E7BF0C9F36548F1CC
+// LINT_TAG A229964D470468072774F82E75C24B63A821D1019989FB1F56ECA1698E7BA363
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -59,11 +59,9 @@ class ncClosureController extends NonconformanceController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -320,7 +318,7 @@ class ncClosureController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "letterAndLine",
-                "helpdoc_key": "LETTER"
+                "helpdoc_key":    "LETTER"
             },
             {
                 "id":             "letterHighest",
@@ -331,7 +329,7 @@ class ncClosureController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "scope",
                 "bindValue":      "highestLine",
-                "helpdoc_key": "HIGHEST_LETTER"
+                "helpdoc_key":    "HIGHEST_LETTER"
             },
             {
                 "id":                      "loginId",
@@ -344,7 +342,7 @@ class ncClosureController extends NonconformanceController {
                 "bindValue":               "loginid",
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownRevisedBy",
-                "helpdoc_key": "REVISION_BY"
+                "helpdoc_key":             "REVISION_BY"
             },
             {
                 "id":             "ndate",
@@ -355,7 +353,7 @@ class ncClosureController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ndate",
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":             "lineQty",
@@ -367,7 +365,7 @@ class ncClosureController extends NonconformanceController {
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "lineQty",
                 "drawRedBorder":  false,
-                "helpdoc_key": "QUANTITY"
+                "helpdoc_key":    "QUANTITY"
             },
             {
                 "id":                "physicalQty",
@@ -380,7 +378,7 @@ class ncClosureController extends NonconformanceController {
                 "bindValue":         "physicalQty",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "PHYSICAL_QUANTITY"
+                "helpdoc_key":       "PHYSICAL_QUANTITY"
             }
         ];
 
@@ -399,7 +397,7 @@ class ncClosureController extends NonconformanceController {
                 "ngChangeEventName":       "updateClsCommentsText",
                 "drawRedBorder":           false,
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "helpdoc_key": "CLOSURE_COMMENTS"
+                "helpdoc_key":             "CLOSURE_COMMENTS"
             },
         ];
     }
@@ -668,10 +666,12 @@ class ncClosureController extends NonconformanceController {
                 if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" && !this.IsJsonString(data.message)) {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL);
-                        angular.element('#warningMess').modal('show');
+                        this.warningMessage = this.getVariMessage( data.message);
+                        angular.element('#warningMessNcClose').modal('show');
                     } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                         this.ncScope.$emit("SET_WARNING_MESS", data.message);
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        this.warningMessage = this.getVariMessage( data.message);
+                        angular.element('#warningMessNcClose').modal('show');
                     } else {
                         this.userAcceptedAllWarnings = false;
                         this.warningMessage = this.vari[0][data.message];
@@ -685,17 +685,14 @@ class ncClosureController extends NonconformanceController {
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
-                        angular.element('#warningMess').modal('show');
+                        this.warningMessage = this.getVariMessage( data.message);
+                        angular.element('#warningMessNcClose').modal('show');
                     }
                     this.domain.failedLinkedRecMessage = "";
                     if (this.IsJsonString(data.message)) {
                         // Need to handle IP Messages as well like this. For that need to make server side change whe we have nothing to do
                         this.domain.failedLinkedRecMessage = data.message;
                     }
-                    // if (data.message == "RI_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    //     this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].RI_MOD_LINK_CAN_NOT_BE_COMPLETED);
-                    //     angular.element('#warningMess').modal('show');
-                    // }
                     if (data.ncRecord) {
                         let reqParams = {
                             "ncnumber":       data.ncRecord.ncnumber,
@@ -710,7 +707,8 @@ class ncClosureController extends NonconformanceController {
                             .then( ncData => {
                                 if ( ncData.message ) {
                                     this.ncScope.$emit("SET_WARNING_MESS", ncData.message);
-                                    angular.element('#warningMess').modal('show');
+                                    this.warningMessage = this.getVariMessage( ncData.message);
+                                    angular.element('#warningMessNcClose').modal('show');
                                 } else {
                                     this.domain.setNcData( ncData );
                                     this.ncRecord = ncData.ncRecord;
@@ -1181,7 +1179,9 @@ class ncClosureController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForTrace', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -1209,7 +1209,9 @@ class ncClosureController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForAssign', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -1290,7 +1292,8 @@ class ncClosureController extends NonconformanceController {
                 .then( data => {
                     if ( data.message ) {
                         this.ncScope.$emit("SET_WARNING_MESS", data.message);
-                        angular.element('#warningMess').modal('show');
+                        this.warningMessage = this.getVariMessage( data.message);
+                        angular.element('#warningMessNcClose').modal('show');
                     } else {
                         if ( data.ncSerialMasterList || data.ncSerialMasterForUnassigned ) {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
@@ -1331,7 +1334,8 @@ class ncClosureController extends NonconformanceController {
             .then( data => {
                 if ( data.message ) {
                     this.ncScope.$emit("SET_WARNING_MESS", data.message);
-                    angular.element('#warningMess').modal('show');
+                    this.warningMessage = this.getVariMessage( data.message);
+                    angular.element('#warningMessNcClose').modal('show');
                 } else {
                     self.getAllocatedBasedOnLetter(self, true);
                     self.moveData = [];
@@ -1359,7 +1363,8 @@ class ncClosureController extends NonconformanceController {
             .then( data => {
                 if ( data.message ) {
                     this.ncScope.$emit("SET_WARNING_MESS", data.message);
-                    angular.element('#warningMess').modal('show');
+                    this.warningMessage = this.getVariMessage( data.message);
+                    angular.element('#warningMessNcClose').modal('show');
                 } else {
                     self.getAllocatedBasedOnLetter(self, true);
                     self.moveData = [];
@@ -1555,7 +1560,9 @@ class ncClosureController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

@@ -1,6 +1,6 @@
 <div id="reporting" class="white-bk">
     <div class="row">
-        <div class="col-sm-7 col-md-8">
+        <div class="col-sm-12 col-md-12 col-lg-8">
             <div>
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>
@@ -54,7 +54,7 @@
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
                             <div class="row">
                                 <div class="col-md-2 col-sm-2">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccess" ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_ACCESS_TO_ENTIRE_SYSTEM_EXCEPT_FOR_LOGIN_ID, 'Restrict_Access_to_Entire_System', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:4')" >
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccess" ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_ACCESS_TO_LOGIN_ID, 'Restrict_Access_to_Entire_System', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:4')" >
                                 </div>
                                 <div class="col-md-10 col-sm-10" ng-if="vm.domain.currentSelectedRecord.restrictAccess == 'T'">
                                     <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccessId" name="none" autocomplete="off">
@@ -134,10 +134,8 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DASHBOARD}}">{{vm.vari[0].DASHBOARD}}</legend>
                     <div class="row">
-                        <div class="col-sm-6 col-md-6 text-right">
+                        <div class="col-sm-12 col-md-12 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ALLOW_FREEFORM_DATASETS}}">{{vm.vari[0].ALLOW_FREEFORM_DATASETS}}</label>
-                        </div>
-                        <div class="col-sm-6 col-md-6" style="padding-left: 0;">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowFreeFormDataset">
                         </div>
                     </div>

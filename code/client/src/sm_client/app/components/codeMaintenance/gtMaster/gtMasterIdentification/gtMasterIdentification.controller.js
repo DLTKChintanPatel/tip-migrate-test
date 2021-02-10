@@ -1,4 +1,4 @@
-// LINT_TAG 4F6FE716169C080DD4A58908BBA7B93866A63F4C19088FFCDF622FE353AE8026
+// LINT_TAG 67F2A544304B2A37B0954AFD8B31E57C1A0102AE61D99A1869FE097A5EE3F9B5
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -20,6 +20,7 @@ class GTMasterIdentificationController extends GTMasterController {
         super(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
+        this.timeout = $timeout;
         this.$state = $state;
         this.stateName = $state.current.name;
         this.fromState = $stateParams.fromState;
@@ -729,6 +730,9 @@ class GTMasterIdentificationController extends GTMasterController {
 
     enableDisableFields() {
         let gtType = {};
+        let gtPwadmin =  this.userData.gtData.gtPwadmin || {};
+        let isContractFieldsReadonly = gtPwadmin.editContractFields == 'T' ? 'F' : 'T';
+        let isInventoryFieldsReadonly = gtPwadmin.editInventoryFields == 'T' ? 'F' : 'T';
         if (this.gttypedomain && this.$state.current.name.includes('gttypeuiconfig')) {
             gtType = this.gttypedomain.gtType;
         } else {
@@ -751,6 +755,19 @@ class GTMasterIdentificationController extends GTMasterController {
         this.setElementState("poNumber", "F", gtType.poValidate, "F");
         this.setElementState("lineNumber", "F", gtType.poValidate, "F");
         this.setElementState("partNumber", "F", gtType.pnValidate, "F");
+
+        this.setElementState("owningDepartment", isContractFieldsReadonly, "O", "F");
+        this.setElementState("contractAuthDoc", isContractFieldsReadonly, "O", "F");
+        this.setElementState("owningOrganization", isContractFieldsReadonly, "O", "F");
+        this.setElementState("contractPostDate", isContractFieldsReadonly, "O", "F");
+        this.setElementState("contractAuthDate", isContractFieldsReadonly, "O", "F");
+        this.setElementState("owningContract", (isContractFieldsReadonly == 'T' || gtType.editContract == 'F') ? 'T' : 'F', gtType.contractValidate, "F");
+        this.setElementState("invDate", isInventoryFieldsReadonly, "O", "F");
+        this.setElementState("invPostDate", isInventoryFieldsReadonly, "O", "F");
+        this.setElementState("invRefDoc", isInventoryFieldsReadonly, "O", "F");
+        this.setElementState("invRefDocDate", isInventoryFieldsReadonly, "O", "F");
+        // this.setElementState("invLastAccounted", isContractFieldsReadonly, "O", "F");
+        this.setElementState("invLastAccounted", gtPwadmin.allowEditInvLastAccounted == 'T' ? 'F' : 'T', "O", "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
@@ -1560,7 +1577,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "EXTENDED_COST"
+                "helpdoc_key":             "EXTENDED_COST"
             },
             {
                 "id":                      "unitOfMeasure",
@@ -1578,7 +1595,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "4",
-                "helpdoc_key": "UNIT_OF_MEASURE"
+                "helpdoc_key":             "UNIT_OF_MEASURE"
             },
             {
                 "id":                      "weight",
@@ -1596,7 +1613,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "10",
-                "helpdoc_key": "WEIGHT"
+                "helpdoc_key":             "WEIGHT"
             },
             {
                 "id":                      "toolClass",
@@ -1634,7 +1651,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "30",
-                "helpdoc_key": "UK_MD_LOAN_TYPE"
+                "helpdoc_key":             "UK_MD_LOAN_TYPE"
             },
             {
                 "id":                      "industrialSecClass",
@@ -1654,7 +1671,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "INDUSTRIAL_SECURITY_CLASSIFICATION"
+                "helpdoc_key":             "INDUSTRIAL_SECURITY_CLASSIFICATION"
             },
             {
                 "id":                      "storageType",
@@ -1752,7 +1769,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "130",
-                "helpdoc_key": "OWNING_CONTRACT"
+                "helpdoc_key":             "OWNING_CONTRACT"
             },
             {
                 "id":                      "owningDepartment",
@@ -1771,7 +1788,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "20",
-                "helpdoc_key": "OWNING_DEPARTMENT"
+                "helpdoc_key":             "OWNING_DEPARTMENT"
             },
             {
                 "id":                      "contractAuthDoc",
@@ -1789,7 +1806,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "20",
-                "helpdoc_key": "AUTHORIZING_DOCUMENT_NUMBER"
+                "helpdoc_key":             "AUTHORIZING_DOCUMENT_NUMBER"
             },
             {
                 "id":                      "owningOrganization",
@@ -1810,7 +1827,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isDrilldown":             true,
                 "drilldownClickEventName": "customerDrillDownOpen",
                 "maxlength":               "30",
-                "helpdoc_key": "CUSTOMER"
+                "helpdoc_key":             "CUSTOMER"
             },
             {
                 "id":                      "contractPostDate",
@@ -1827,7 +1844,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_CONTRACT_POSTED"
+                "helpdoc_key":             "DATE_CONTRACT_POSTED"
             },
             {
                 "id":                      "contractAuthDate",
@@ -1844,7 +1861,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_OF_AUTHORIZING_DOCUMENT"
+                "helpdoc_key":             "DATE_OF_AUTHORIZING_DOCUMENT"
             }
         ];
 
@@ -1865,7 +1882,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_OF_INVENTORY"
+                "helpdoc_key":             "DATE_OF_INVENTORY"
             },
             {
                 "id":                      "invPostDate",
@@ -1882,7 +1899,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_INVENTORY_POSTED"
+                "helpdoc_key":             "DATE_INVENTORY_POSTED"
             },
             {
                 "id":                      "invRefDoc",
@@ -1900,7 +1917,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "20",
-                "helpdoc_key": "INVENTORY_AUTHORIZING_DOCUMENT"
+                "helpdoc_key":             "INVENTORY_AUTHORIZING_DOCUMENT"
             },
             {
                 "id":                      "invRefDocDate",
@@ -1917,7 +1934,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_OF_AUTHORIZING_DOCUMENT"
+                "helpdoc_key":             "DATE_OF_AUTHORIZING_DOCUMENT"
             },
             {
                 "id":                      "invLastAccounted",
@@ -1934,7 +1951,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ACCOUNTED_FOR_DURING_LAST_INVENTORY"
+                "helpdoc_key":             "ACCOUNTED_FOR_DURING_LAST_INVENTORY"
             }
         ];
 
@@ -2228,7 +2245,10 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     openPartNumberFindForm() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -2238,8 +2258,11 @@ class GTMasterIdentificationController extends GTMasterController {
         this.dataModified();
     }
     openLoginIdFindForm() {
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this);
+        this.findFormLoaded.loginIdFindForm = true;
+        this.timeout(() => {
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK(rows) {
@@ -2249,8 +2272,11 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     openManufacturerFindForm() {
-        angular.element('#manufacturerQuery').modal('show');
-        openManufacturerFindForm(this);
+        this.findFormLoaded.manufacturerFindForm = true;
+        this.timeout(() => {
+            angular.element('#manufacturerQuery').modal('show');
+            openManufacturerFindForm(this);
+        }, 0);
     }
 
     manufacturerFindFormGridClickOK(selectedRow) {
@@ -2260,8 +2286,11 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     openPoNumberFindForm() {
-        angular.element('#poNumberQuery').modal('show');
-        openPoNumberFindForm(this);
+        this.findFormLoaded.poNumberFindForm = true;
+        this.timeout(() => {
+            angular.element('#poNumberQuery').modal('show');
+            openPoNumberFindForm(this);
+        }, 0);
     }
 
     poNumberFindFormGridClickOK(selectedRows) {
@@ -2274,8 +2303,11 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
+        this.findFormLoaded.contractFindForm = true;
+        this.timeout(() => {
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
     }
 
     contractFindFormGridClickOK(selectedRow) {
@@ -2285,8 +2317,11 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     openCustomerFindForm() {
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this);
+        this.findFormLoaded.customerFindForm = true;
+        this.timeout(() => {
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
     }
 
     customerFindFormGridClickOK(selectedRow) {
@@ -2296,8 +2331,11 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     openDepartmentFindForm() {
-        angular.element('#departmentQuery').modal('show');
-        openDepartmentFindForm(this);
+        this.findFormLoaded.departmentFindForm = true;
+        this.timeout(() => {
+            angular.element('#departmentQuery').modal('show');
+            openDepartmentFindForm(this);
+        }, 0);
     }
 
     departmentFindFormGridClickOK(selectedRows) {
@@ -2309,11 +2347,14 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     openLocationCodeFindForm() {
-        angular.element( '#locationQuery' ).modal( 'show' );
-        let lookupParams = {
-            "moduleType": "GT"
-        };
-        openLocationFindForm(this, lookupParams, false);
+        this.findFormLoaded.locationFindForm = true;
+        this.timeout(() => {
+            angular.element( '#locationQuery' ).modal( 'show' );
+            let lookupParams = {
+                "moduleType": "GT"
+            };
+            openLocationFindForm(this, lookupParams, false);
+        }, 0);
     }
 
     locationFindFormGridClickOK ( row ) {
@@ -2325,8 +2366,11 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     openSkillFindForm() {
-        angular.element( '#skillLevelQuery' ).modal( 'show' );
-        openSkillLevelFindForm(this, "GT");
+        this.findFormLoaded.skillLevelFindForm = true;
+        this.timeout(() => {
+            angular.element( '#skillLevelQuery' ).modal( 'show' );
+            openSkillLevelFindForm(this, "GT");
+        }, 0);
     }
 
     skillLevelFindFormGridClickOK(row) {
@@ -2377,8 +2421,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "businessUnit":    this.userData.businessUnit,
                 "drilldownType":   type
             };
-            // this.findFormLoaded.infoDrillDown = true;
-            // setTimeout(() => {
+            // this.findFormLoaded.infoDrillDownForm = true;
+            // this.timeout(() => {
             showInfoDrilldown(this, caption, params);
             // }, 0);
         }
@@ -2433,7 +2477,7 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     dateOfInventoryFieldClicked() {
-        if (this.domain.gtMaster.invDate == null || this.domain.gtMaster.invDate == undefined) {
+        if ((this.domain.gtMaster.invDate == null || this.domain.gtMaster.invDate == undefined) && this.userData.gtData.gtPwadmin.editInventoryFields == 'T') {
             this.domain.gtMaster.invDate = moment().milliseconds(0).seconds(0).toDate();
             this.dataModified();
         }
@@ -2501,7 +2545,7 @@ class GTMasterIdentificationController extends GTMasterController {
 
     constructDownloadForm (rows) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + '/gt/downloadTransactionOutPDF';
+        var url = this.API_BASE_URL + 'gt/downloadTransactionOutPDF';
         var form = document.createElement( "form" );
         form.target = '_blank';
         form.method = "POST";

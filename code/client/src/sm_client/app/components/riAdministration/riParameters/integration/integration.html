@@ -180,12 +180,12 @@
             <div class="col-sm-4">
                 <label>{{vm.vari[0].TRANSACT_GRID_CUSTOM1_LABEL}}</label>
                 <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                       maxlength="50" ng-model="vm.domain.currentSelectedRevision.custom1Label" ng-change="vm.valueChanged()"/>
+                       maxlength="50" ng-model="vm.domain.currentSelectedRevision.custom1Label" ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].TRANSACT_GRID_CUSTOM2_LABEL, 'Label', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:16')"/>
             </div>
             <div class="col-sm-4">
                 <label>
                     <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                           ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.custom1Lock"/>
+                           ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.custom1Lock" ng-focus="vm.helpModalListener(vm.vari[0].LOCK, 'Lock_Status', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:17')"/>
                     {{vm.vari[0].LOCK}}</label>
             </div>
         </div>
@@ -193,12 +193,12 @@
             <div class="col-sm-4">
                 <label>{{vm.vari[0].TRANSACT_GRID_CUSTOM2_LABEL}}</label>
                 <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                       maxlength="50" ng-model="vm.domain.currentSelectedRevision.custom2Label" ng-change="vm.valueChanged()"/>
+                       maxlength="50" ng-model="vm.domain.currentSelectedRevision.custom2Label" ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].TRANSACT_GRID_CUSTOM2_LABEL, 'Label', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:18')"/>
             </div>
             <div class="col-sm-4">
                 <label>
                     <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                           ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.custom2Lock"/>
+                           ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.custom2Lock" ng-focus="vm.helpModalListener(vm.vari[0].LOCK, 'Lock_Status', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:19')" />
                     {{vm.vari[0].LOCK}}</label>
             </div>
         </div>
@@ -206,12 +206,12 @@
             <div class="col-sm-4">
                 <label>{{vm.vari[0].TRANSACT_GRID_CUSTOM3_LABEL}}</label>
                 <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                       maxlength="50" ng-model="vm.domain.currentSelectedRevision.custom3Label" ng-change="vm.valueChanged()"/>
+                       maxlength="50" ng-model="vm.domain.currentSelectedRevision.custom3Label" ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].TRANSACT_GRID_CUSTOM2_LABEL, 'Label', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:20')"/>
             </div>
             <div class="col-sm-4">
                 <label>
                     <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                           ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.custom3Lock"/>
+                           ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.custom3Lock" ng-focus="vm.helpModalListener(vm.vari[0].LOCK, 'Lock_Status', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:21')"/>
                     {{vm.vari[0].LOCK}}</label>
             </div>
         </div>

@@ -1,4 +1,4 @@
-// LINT_TAG A3198A692C9692CE8E7BD4F6845A08D10C6E37EF05EB507BAB92C17209C8A77D
+// LINT_TAG E43DAF12D182BC5AAB43713F9D93242DAC2FFD077908B1A89E6C82D9F2C498A6
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -187,14 +187,14 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         let params = this.prepParamsForReport();
 
         Object.keys(params).forEach(function (key) {
-            var value = params[key];
-
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
-
-            form.appendChild(hiddenField);
+            if (params[key] != null) {
+                let value = params[key];
+                let hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", key);
+                hiddenField.setAttribute("value", value);
+                form.appendChild(hiddenField);
+            }
         });
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2FD477AD6DCCF91B56C7A542625D69B4880EB5BF84794577C008C01F51A573B
+// LINT_TAG 432EDBB318B46BC55DB299AC71A4BC8B71C62A4114DFC8E71347B1663852A01D
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -178,7 +178,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         }
 
         if (this.domain.routingData.routeCode.planNumber === 0) {
-            response = this.opStepListValid(data, applyingStepList);
+            response = response && this.opStepListValid(data, applyingStepList);
         }
 
         return response;

@@ -119,7 +119,7 @@
                     <label for="revisedBy">{{vm.vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="revisedBy" placeholder="" ng-value="vm.record.revisedBy" readonly name="revisedBy" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'RevisedBy', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:11')">
+                    <input type="text" class="form-control input-sm" id="revisedBy" placeholder="" ng-value="vm.record.revisedBy" readonly name="revisedBy" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_Or_Reviewed_By', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:11')">
                 </div>
             </div>
             <div class="col-sm-8">
@@ -127,7 +127,7 @@
                     <label for="dateRevised">{{vm.vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="dateRevised" placeholder="" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="dateRevised" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'RevisedBy', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:12')">
+                    <input type="text" class="form-control input-sm" id="dateRevised" placeholder="" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="dateRevised" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_Or_Date_Reviewed', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:12')">
                 </div>
             </div>
         </div>
@@ -138,7 +138,7 @@
                 <label for="supplier" style="float:right" >{{vm.vari[0].SUPPLIER}}</label>
             </div>
             <div class="col-sm-4">
-                <input type="text" class="form-control input-sm" id="supplier" placeholder="" maxlength="30" ng-model="vm.record.supplier" capitalize="true" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A' || vm.record.automateDistribution == 'T'" ng-blur="vm.updateSiteCode()" name="supplier" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:13')"><span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-if="!vm.domain.readOnly" ng-disabled="!vm.isScreenActive()"><i class="fa fa-ellipsis-v"/></span>
+                <input type="text" class="form-control input-sm" id="supplier" placeholder="" maxlength="30" ng-model="vm.record.supplier" capitalize="true" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A' || vm.record.automateDistribution == 'T'" ng-blur="vm.updateSiteCode()" name="supplier" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:13')"><span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-if="!vm.domain.readOnly && vm.domain.currentSelectedRecord.rStatus != 'I'" ng-disabled="!vm.isScreenActive()"><i class="fa fa-ellipsis-v"/></span>
             </div>
             <div class="col-sm-2" ng-if="vm.record.reportOption == 'siteCode'">
                 <label for="siteCode" style="float:right" >{{vm.vari[0].SITE_CODE}}</label>

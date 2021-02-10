@@ -1,4 +1,4 @@
-// LINT_TAG 3E37327BEA066CC07E185B83F993C3B0CFCDE130DA037A2421830329DCBAC23D
+// LINT_TAG 6417B456BF3F8B2367F5C152773428BFF31439C610ACEAE7827D4E5A0E938F0D
 'use strict';
 import $log from 'hlog';
 import ChVoidComplaintController from '../chVoidComplaint.controller';
@@ -127,12 +127,14 @@ class ChVoidComplaintListController extends ChVoidComplaintController {
             getToolBarConfig(e, self, self.chVoidComplaintGridContainer, self.chVoidComplaintGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.chvoidcomplaint.chvoidcomplaintformview');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.chvoidcomplaint.chvoidcomplaintformview');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.currentChVoidComplaintGridResults.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.currentChVoidComplaintGridResults.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

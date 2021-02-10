@@ -1,18 +1,18 @@
-// LINT_TAG F1AB286808F675F9C159441C433932FE3ED1C9787C0A68BEE56843AD4CE7B475
+// LINT_TAG E3ACFD9B7BB76CEC05BBDD9B972D5182190498FD68B848FF57FDCCA8875B1EFE
 'use strict';
 import $log from 'hlog';
-import MDTaskCodeController from '../mdTaskCode.controller'
+import MDTaskCodeController from '../mdTaskCode.controller';
 import GridController from './../../../grid/grid.controller';
-import { 
-    getGridInstance, 
+import {
+    getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
-    gridDoubleClick 
+    gridDoubleClick
 } from './../../../grid/grid.controller';
 
 class MDTaskCodeListController extends MDTaskCodeController {
     constructor(mdTaskCodeListService, dataService, $state, mdTaskCodeDomain, $stateParams, $q, $scope, $timeout, $location, mdTaskCodeService, messageDialogBoxService) {
-        super('mdTaskCodeList', dataService, mdTaskCodeDomain, mdTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super('mdTaskCodeList', dataService, mdTaskCodeDomain, mdTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -30,31 +30,31 @@ class MDTaskCodeListController extends MDTaskCodeController {
         });
         this.domain.createMapSource();
         this.loadData();
-    } 
+    }
 
-    loadData(){
+    loadData() {
         this.taskCodeGridConfig = this.getListGridConfigs(this);
     }
 
-    changeSelectedRow(){
+    changeSelectedRow() {
         let dataGrid = getGridInstance(this.taskCodeGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
-    getListGridConfigs(self){
+    getListGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.mdTaskCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -73,7 +73,7 @@ class MDTaskCodeListController extends MDTaskCodeController {
                     e.component.selectRowsByIndexes(0);
                     self.taskCodeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.taskCodeRowData) {
-                        this.domain.currentSelectedRecord = self.taskCodeRowData
+                        this.domain.currentSelectedRecord = self.taskCodeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -107,13 +107,15 @@ class MDTaskCodeListController extends MDTaskCodeController {
             getToolBarConfig(e, self, self.taskCodeGridContainer, self.taskCodeGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.mdtaskcode.mdtaskcodeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.mdtaskcode.mdtaskcodeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

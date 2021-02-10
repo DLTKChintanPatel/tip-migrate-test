@@ -1,4 +1,4 @@
-// LINT_TAG 121C89EB533339BB9D18419A5FB96EE52987DE0DB528C7723AFA1B76213974F4
+// LINT_TAG B752527B30E05B124871D1770B08184BFE0BDE3BD62572B2FE1211DD94F5B867
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -81,7 +81,7 @@ class FracasIdentifierFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.timeout(() => {
                     this.fracasIdentifierGridClickOK();
                 }, 0);

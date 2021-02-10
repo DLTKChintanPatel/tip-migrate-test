@@ -1,4 +1,4 @@
-// LINT_TAG 3B3B1C33A8306F81ED74C4431F65D7272169C1FA902F6036FA1F0C5FA7DF0D1F
+// LINT_TAG FC3DF683B7FF5C05FE6CB4BCAE8369C29738B89EAF3927D98E6E0829059E274A
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -354,6 +354,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
             "criteriaCode": row.criteriaCode,
             "businessUnit": row.businessUnit,
+            "warehouse":    row.warehouse,
             "loginId":      this.userData.loginId
         };
         this.processToCommonCriteriaService.deleteProcessToCommonCriteria( params ).then( data =>{
@@ -442,7 +443,9 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(self.selectedRelation, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(self.selectedRelation, false);
+            }
         };
 
         gridConfig.onEditingStart = (e) => {
@@ -526,12 +529,15 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                                 "value":          options.data.warehouse,
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.warehouse = e.value ? e.value.toUpperCase() : '';
                                     self.domain.relationDataEdited = true;
                                 },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
-                                    options.data.warehouse = value;
-                                    self.relationDataEdited = true;
+                                    if (options.data.warehouse != value && (options.data.warehouse != null && value != "")) {
+                                        options.data.warehouse = value;
+                                        self.relationDataEdited = true;
+                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {

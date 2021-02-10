@@ -56,7 +56,7 @@
                                                 <label style="float:right">{{ vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITHOUT_ACCEPT_RI_DISPOSITION}}</label>
                                             </div>
                                             <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.pvtDvaprSerialNoAcptRidis"/>
+                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.pvtDvaprSerialNoAcptRidis" ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITHOUT_ACCEPT_RI_DISPOSITION, 'Prevent_Device_Approval_For_Serial_Number_Without_Accept_RI_Disposition', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:4')"/>
                                             </div>
                                         </div>
                                         <div class="row margin-btn-rows" ng-if="vm.domain.selectedListRow.pvtDvaprSerialNoAcptRidis == 'T'">
@@ -64,7 +64,7 @@
                                                 <label style="float:right">{{ vm.vari[0].ALLOW_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITH_RTV_DISPOSITION_AND_SUBSEQUENCE_ACCEPT_RECEIPT}}</label>
                                             </div>
                                             <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.alwDvaprSerialAccept"/>
+                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.alwDvaprSerialAccept" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITH_RTV_DISPOSITION_AND_SUBSEQUENCE_ACCEPT_RECEIPT, 'Allow_Device_Approval_For_Serial_Number_With_RTV_Disposition_And_Subsequence_Accept_Receipt', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:5')"/>
                                             </div>
                                         </div>
                                     </fieldset>   
@@ -75,7 +75,7 @@
                                     <label style="float:right">{{ vm.vari[0].SHOW_ALL_NON_UNIQUE_RI_TRACE_BY_EXCEPTIONS_IN_DEVICE_APPROVAL}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.showAllNonUniqTraceByRi"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.showAllNonUniqTraceByRi" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ALL_NON_UNIQUE_RI_TRACE_BY_EXCEPTIONS_IN_DEVICE_APPROVAL, 'Show_All_Non_Unique_RI_Trace_By_Exceptions_In_Device_Approval', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:6')"/>
                                 </div>
                             </div>
                         </fieldset>
@@ -90,7 +90,7 @@
                                     <label style="float:right">{{ vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITHOUT_ACCEPT_IP_DISPOSITION}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.pvtDvaprSerialNoAcptIpdis"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.pvtDvaprSerialNoAcptIpdis" ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITHOUT_ACCEPT_IP_DISPOSITION, 'Prevent_Device_Approval_For_Serial_Number_Without_Accept_IP_Disposition', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:7')"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -98,7 +98,7 @@
                                     <label style="float:right">{{ vm.vari[0].SHOW_ALL_NON_UNIQUE_IP_TRACE_BY_EXCEPTIONS_IN_DEVICE_APPROVAL}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.showAllNonUniqTraceByIp"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.showAllNonUniqTraceByIp" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ALL_NON_UNIQUE_IP_TRACE_BY_EXCEPTIONS_IN_DEVICE_APPROVAL, 'Show_All_Non_Unique_IP_Trace_By_Exceptions_In_Device_Approval', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:8')"/>
                                 </div>
                             </div>
                         </fieldset>
@@ -116,7 +116,7 @@
                                                 <label style="float:right">{{ vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_INCOMPLETE_WO_ROUTING_INSPECTION_OPERATIONS}}</label>
                                             </div>
                                             <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.prvntDevApprIncompWoRoute"/>
+                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.prvntDevApprIncompWoRoute" ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_INCOMPLETE_WO_ROUTING_INSPECTION_OPERATIONS, 'Prevent_Device_Approval_For_Incomplete_WO_Routing_Inspection_Operations', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:9')"/>
                                             </div>
                                         </div>
                                         <div class="row margin-btn-rows" ng-if="vm.domain.selectedListRow.prvntDevApprIncompWoRoute == 'T'">
@@ -124,7 +124,7 @@
                                                 <label style="float:right" >{{ vm.vari[0].USE_ROUTING_ALTERNATE_OPERATION_INDICATOR_DURING_DEVICE_APPROVAL}}</label>
                                             </div>
                                             <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useAltOpDeviceApproval" ng-focus="vm.helpModalListener(vm.vari[0].USE_ROUTING_ALTERNATE_OPERATION_INDICATOR_DURING_DEVICE_APPROVAL, 'Use_Routing_Alt_Op', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:4')"/>
+                                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useAltOpDeviceApproval" ng-focus="vm.helpModalListener(vm.vari[0].USE_ROUTING_ALTERNATE_OPERATION_INDICATOR_DURING_DEVICE_APPROVAL, 'Use_Routing_Alt_Op', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:10')"/>
                                             </div>
                                         </div>
                                     </fieldset>   
@@ -135,7 +135,7 @@
                                     <label style="float:right">{{ vm.vari[0].EVALUATE_NON_ROUTING_SPECIFIC_INSPECTION_FAILURES_AS_EXCEPTION_IN_DEVICE_APPROVAL}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.evlNonroutSpcFailAsExcept"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.evlNonroutSpcFailAsExcept" ng-focus="vm.helpModalListener(vm.vari[0].EVALUATE_NON_ROUTING_SPECIFIC_INSPECTION_FAILURES_AS_EXCEPTION_IN_DEVICE_APPROVAL, 'Evaluate_Non_Routing_Specific_Inspection_Failures_As_Exception_In_Device_Approval', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:11')"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -143,7 +143,7 @@
                                     <label style="float:right">{{ vm.vari[0].EVALUATE_LOWER_LEVEL_LOT_CODE_AS_WORK_ORDER}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.evalLlLotCodeAsWo"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.evalLlLotCodeAsWo" ng-focus="vm.helpModalListener(vm.vari[0].EVALUATE_LOWER_LEVEL_LOT_CODE_AS_WORK_ORDER, 'Evaluate_Lower_Level_Lot_Code_As_Work_Order', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:12')"/>
                                 </div>
                             </div>
                         </fieldset>
@@ -158,7 +158,7 @@
                                     <label style="float:right">{{ vm.vari[0].SHOW_ALL_SERIALIZED_SN_TEST_INSPECTION_FAILURES_AS_EXCEPTIONS_IN_DEVICE_APPROVAL}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged() " ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.showSerialSntestInspFail"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged() " ng-disabled="!vm.domain.setScreenAccess() " ng-model="vm.domain.selectedListRow.showSerialSntestInspFail"  ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ALL_SERIALIZED_SN_TEST_INSPECTION_FAILURES_AS_EXCEPTIONS_IN_DEVICE_APPROVAL, 'Show_All_Serialized_SN_Test_Inspection_Failures_As_Exceptions_In_Device_Approval', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:13')"/>
                                 </div>
                             </div>
                         </fieldset>

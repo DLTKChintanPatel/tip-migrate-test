@@ -1,4 +1,4 @@
-// LINT_TAG D2A15956A6EEFE105EC67DE62F19C5DFA229033A3CD190293192098FFD2A32DD
+// LINT_TAG 8F61DF994468116F6938ACBB6CF3A1778C7AFDE028191569B6B08501945A084D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -18,6 +18,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.caApprovalsService = caApprovalsService;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.userData = this.dataService.getUser().getUserData();
         this.caApprovalsGridContainer = 'caApprovalsGridContainer';
         this.setIsStatusViewOnly( true );
         this.forceLoginIdApprAction = null;
@@ -114,7 +115,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.curruntRevision = "";
         this.getApprRejectReasons();
         this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
-
+        this.ApprUserName = this.userData.loginId;
         if ( this.caRecord ) {
             this.loadCAApprovalsGrid();
             this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
@@ -351,7 +352,9 @@ class CaApprovalsController extends CorrectiveActionController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.selectedRowData = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedRowData = e.data;
+            }
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -627,6 +630,8 @@ class CaApprovalsController extends CorrectiveActionController {
                     } else {
                         if ( data.isValid == true ) {
                             this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
+                            this.ApprUserName = this.userData.loginId;
+                            $log.info( 'ApprUserName: ', this.ApprUserName );
                             angular.element( '#markAsApproval' ).modal( 'show' );
                         } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
                             window.localStorage.setItem('moduleSn', this.caRecord.casn);
@@ -642,6 +647,7 @@ class CaApprovalsController extends CorrectiveActionController {
                             window.localStorage.setItem('moduleName', 'CA');
                             window.localStorage.setItem('userChanged', true);
 
+                            super.unlockCa( this.caRecord.casn );
                             window.open("../saml/login", '_blank');
                             $('#newuserDetectMessage').modal('show');
                         } else {
@@ -778,7 +784,9 @@ class CaApprovalsController extends CorrectiveActionController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -859,6 +867,7 @@ class CaApprovalsController extends CorrectiveActionController {
     yesMarkAsApproved (reassignTo) {
         var dataGrid = getGridInstance( this.caApprovalsGridContainer );
         let selectedRowData = dataGrid.getSelectedRowsData()[0];
+        $log.info( 'ApprUserName: ', this.ApprUserName );
         let params = {
             "casn":           this.caRecord.casn,
             "caType":         this.caType.type,
@@ -904,6 +913,7 @@ class CaApprovalsController extends CorrectiveActionController {
     //yesMarkAsReject () {
         var dataGrid = getGridInstance( this.caApprovalsGridContainer );
         let selectedRowData = dataGrid.getSelectedRowsData()[0];
+        $log.info( 'ApprUserName: ', this.ApprUserName );
         let params = {
             "casn":              this.caRecord.casn,
             "caType":            this.caType.type,

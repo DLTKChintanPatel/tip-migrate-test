@@ -1,4 +1,4 @@
-// LINT_TAG 15E18546C07630B8706BF9E7B183974A576D5FF9A8CD2F877C149BCBED75D74A
+// LINT_TAG 664BA98A293593D7B59A8A886825C999B8235974A8B3B39B8662626DAF5A1592
 'use strict';
 import $log from 'hlog';
 import AmEscalationController from '../amEscalation.controller';
@@ -88,10 +88,12 @@ class AmEscalationListController extends AmEscalationController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.domain.currentRecordIndex = e.rowIndex;
-            if (gridDoubleClick(e)) {
-                self.domain.setCurrentEsc(self.domain.amEscalationGridData[self.domain.currentRecordIndex], self.userData.businessUnit);
-                self.$state.go('app.amescalation.amescalationform', {}, { "reload": 'app.amescalation.amescalationform' });
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.domain.currentRecordIndex = e.rowIndex;
+                if (gridDoubleClick(e)) {
+                    self.domain.setCurrentEsc(self.domain.amEscalationGridData[self.domain.currentRecordIndex], self.userData.businessUnit);
+                    self.$state.go('app.amescalation.amescalationform', {}, { "reload": 'app.amescalation.amescalationform' });
+                }
             }
         };
         return gridConfig;

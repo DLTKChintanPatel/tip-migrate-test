@@ -1,4 +1,4 @@
-// LINT_TAG FEA51081CBC6A12A1F91A6AC7196C205757DC926D78BD6B824C1ED30AFC7BC03
+// LINT_TAG 34FB0285C3E5454C1D83D1FF4066B8F0F0A7C35080DAA09BC45FDD9E02332595
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -405,11 +405,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             || manufacturingPlansPlanNumber != specificInstructionsPlanNumber
             || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
             this.screenIsViewOnly |= condition;
-
-            if (this.domain.selectedStep && this.domain.selectedStep.operationCode &&
-                this.domain.selectedStep.commonOperation == 'T' && this.domain.selectedStep.cloneAssociatedSpecInst == 'F') {
-                this.screenIsViewOnly = true;
-            }
         }
         this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly;
         this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly;
@@ -518,11 +513,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.specificInstructionAuditTrailSelectedRecord = e.data;
-            this.currentRecordIndex = this.currentSpecificInstructionAuditTrailGridResults.indexOf( e.data );
-            this.auditTrailVisibleAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrpViewable;
-            this.specificInstructionAuditTrailAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrp;
-            this.loadSpecificInstrucionForAuditTrail();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.specificInstructionAuditTrailSelectedRecord = e.data;
+                this.currentRecordIndex = this.currentSpecificInstructionAuditTrailGridResults.indexOf( e.data );
+                this.auditTrailVisibleAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrpViewable;
+                this.specificInstructionAuditTrailAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrp;
+                this.loadSpecificInstrucionForAuditTrail();
+            }
         };
 
         return gridConfig;
@@ -683,7 +680,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     };
                 }
                 this.specificInstructionDetailsService.saveOrUpdateSpecificInstructionData( params ).then( data =>{
-                    if ( data.message == "DUPLICATE_SPECIFIC_INSTRUCTION" ) {
+                    if ( data.message == "DUPLICATE_ACTIVE_SPECIFIC_INSTRUCTION" ) {
                         this.warningMessage = this.vari[0][data.message];
                         angular.element( "#specificInstructionDetailsWarningModal" ).modal( "show" );
                     } else if ( data.message == "NO_DATA_CHANGES" ) {
@@ -741,7 +738,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     if (element.elementType == "recordAsset") {
                         elementSpecData.recordAssetGroupsGrid = element.recordAssetGroupsGrid;
                         elementSpecData.recordAssetGroupsGrid.forEach(item => {
-                            item.screenName = "shopData";
+                            item.screenName = "specificInstructions";
                             item.GUiElementsId = element.elementId;
                         });
                     }
@@ -927,13 +924,24 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.customRecordRev = data.customRecordDetail.revision;
                     }
                     if (data.elements && data.elements.length > 0) {
-                        data.elements.forEach( function(element, index) {
+                        data.elements.forEach( (element, index) => {
                             element.embeddedHtml = true;
                             element.isVisible = true;
                             element.isReadOnly = true;
                             element.updateElement = true;
                             element.isRequired = element.isRequired == 'T' ? true : false;
                             element.id = element.elementId;
+                            element.isViewOnlyUser = this.screenIsViewOnly;
+                            element.isRequiredCheckboxDisabled = this.screenIsViewOnly;
+                            if (element.elementType === 'attachmentbarWithTextarea') {
+                                if (element.attachmentSettings && element.attachmentSettings.isViewOnly) {
+                                    element.attachmentSettings.isViewOnly |= this.screenIsViewOnly;
+                                } else {
+                                    element.attachmentSettings = {
+                                        "isViewOnly": this.screenIsViewOnly
+                                    };
+                                }
+                            }
                             // if (element.elementType === 'timeLapseEvent') {
                             //     this.prepareTimeLapseEvent(element, false, index);
                             // }
@@ -1079,8 +1087,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     addDataSegment() {
-        let htmlCode = '<span style="display:none">%&@&%</span>';
-        $('#summernote').summernote('pasteHTML', htmlCode);
         let findFormParams = {
             "appliesTo": "OPERATION"
         };
@@ -1195,10 +1201,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         }
     }
 
-    dataSegmentFindFormClickCancel() {
-        this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '' );
-    }
-
     prepareElementToDisplay( elementToView ) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
@@ -1210,6 +1212,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         elementToView.embeddedHtml = true;
         elementToView.updateElement = true;
         elementToView.isReadOnly = true;
+        elementToView.isViewOnlyUser = this.screenIsViewOnly;
+        elementToView.isRequiredCheckboxDisabled = this.screenIsViewOnly;
         // if (elementToView.elementType === 'timeControlled') {
         //     elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         // } else if (elementToView.elementType === 'timeLapseEvent') {
@@ -1254,7 +1258,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if (!existsInCapture) {
                 this.customDataCaptureView.push(elementToView);
             }
-            this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
+            let htmlCode = '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp';
+            $('#summernote').summernote('pasteHTML', htmlCode);
             this.timeout(() => {
                 let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
@@ -1267,7 +1272,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 self.$scope.$digest();
             }, 500);
         } else {
-            this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '' );
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
         }
@@ -1282,7 +1286,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         <label > {{vm.vari[0].CUSTOM_DATA_CALCULATION}} </label>
                     </div>
                     <div class = "col-md-3">
-                        <input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="element.isRequired" />
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="element.isRequired" />
 		                <label>{{vm.vari[0].REQUIRED}}</label>
                     </div>
                     <div class='col-xs-12' >
@@ -1533,7 +1537,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     getOperationCodes() {
         let params = {
-            "businessUnit": this.userData.businessUnit
+            "businessUnit":  this.userData.businessUnit,
+            "operationCode": this.specificInstructionRecord.operationCode
         };
 
         // get plan related op codes
@@ -1543,18 +1548,23 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
         }
 
-        return this.dataService.getRoutingOpCodes(params).then(data => {
+        return this.dataService.getSpecInstOperationInfo(params).then(data => {
             $log.info('routingList: ', data);
             let temp = [];
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element('#specificInstructionDetailsWarningModal').modal('show');
             } else {
-                temp = data.data.operationList.map(item => {
+                temp = data.data.routingOpList.map(item => {
                     item.operationCodeCollectionPk = item.goperationPk;
                     delete item.goperationPk;
                     return item;
                 });
+                if (data.data.specInstOperation) {
+                    this.currentInstOperation = data.data.specInstOperation;
+                } else {
+                    this.currentInstOperation = null;
+                }
             }
             return temp;
         });
@@ -1595,22 +1605,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.getOperationCodes().then( data => {
                     this.operationCodeCollections = data;
 
-                    let selectedOperationRecord = this.operationCodeCollections.find(opRecord => opRecord.operationCode == this.specificInstructionRecord.operationCode);
-                    if (selectedOperationRecord) {
-                        this.currentInstOpPk = selectedOperationRecord.operationCodeCollectionPk;
-                        this.specificInstructionRecord.goperationPk = selectedOperationRecord.operationCodeCollectionPk;
-                        if (dataSegments.length > 1) {
-                            //TWJ-3121: Last time lapse row should have the current operation code
-                            dataSegments[dataSegments.length - 1].operationCodeCollectionPk = selectedOperationRecord.operationCodeCollectionPk;
-                        }
+                    if (this.currentInstOperation) {
+                        this.specificInstructionRecord.goperationPk = this.currentInstOperation.goperationPk;
                     }
 
-                    if (this.objectIsEmpty(this.mdManufacturingPlanDomain)
-                    || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
-                        this.operationCodeCollections.push({
-                            "operationCodeCollectionPk": this.specificInstructionRecord.goperationPk,
-                            "operationCode":             this.specificInstructionRecord.operationCode
-                        });
+                    if (dataSegments.length > 1) {
+                        //TWJ-3121: Last time lapse row should have the current operation code
+                        dataSegments[dataSegments.length - 1].operationCodeCollectionPk = this.specificInstructionRecord.goperationPk;
                     }
 
                     timeLapseEvent.attributes = dataSegments;
@@ -1686,7 +1687,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     getTimeLapseEventListGridConfig(selectedRow) {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.specificInstructionDetailsService.getTimeLapseEventListColumns(this.vari[0]);
+        gridConfig['columns'] = this.specificInstructionDetailsService.getTimeLapseEventListColumns(this.vari[0], this.screenIsViewOnly);
         gridConfig['filterRow'] = {
             "visible": false
         };
@@ -1695,7 +1696,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         };
         gridConfig.editing = {
             "mode":          'cell',
-            'allowUpdating': true,
+            'allowUpdating': '!vm.screenIsViewOnly',
         };
         gridConfig.sorting = {
             "mode": "none"
@@ -1936,7 +1937,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         };
 
         gridConfig.onRowClick = (e) => {
-            if (e.rowIndex != null) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.rowIndex != null) {
                 e.component.selectRowsByIndexes(e.rowIndex);
             }
         };

@@ -1,4 +1,4 @@
-// LINT_TAG 65AC38EC22358F4CB6E92167549DE13C7942D6AC37179F4EA184D4FB01556C6
+// LINT_TAG AE872CAC015CDE01CA412A7B34F8234F8947D0FAB5DA6973CE3E775E7F926683
 'use strict';
 import $log from 'hlog';
 import ProgramCodeController from '../programCode.controller';
@@ -72,11 +72,13 @@ class ProgramCodeListController extends ProgramCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;

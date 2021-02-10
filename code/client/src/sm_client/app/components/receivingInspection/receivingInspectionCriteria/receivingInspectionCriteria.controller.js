@@ -1,4 +1,4 @@
-// LINT_TAG FB42EB6EB2CFF3DF684C8633EBA262755B443AF64647723C6BE0E86BAD4267E2
+// LINT_TAG 3E2D4FD3FCCA59ADA2AC1FBF3A48513A4534408A05F6C37E14E8ECA4BED9BD48
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -443,7 +443,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "viewingDoc":          false
         };
         this.resultAttachSettings = {
-            "isViewOnly":          !this.validatedCriteria || (this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord.inspStatus != 'W'),
+            "isViewOnly":          !this.validatedCriteria || (this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.inspStatus != 'W'),
             "moduleType":          "RI",
             "canInsertAttachment": this.validatedCriteria,
             "maxAttachmentSize":   0,
@@ -454,7 +454,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "viewingDoc":          false
         };
         this.instructionEditAttachSettings = {
-            "isViewOnly":          !this.validatedCriteria || (this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord.inspStatus != 'W'),
+            "isViewOnly":          !this.validatedCriteria || (this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.inspStatus != 'W'),
             "moduleType":          "RI",
             "canInsertAttachment": this.validatedCriteria,
             "maxAttachmentSize":   0,
@@ -512,7 +512,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     getListGridConfig(self) {
         self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain, !(this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord.inspStatus != 'W'));
+        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain, !(this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.inspStatus != 'W'));
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
             "mode": 'infinite'
@@ -723,14 +723,18 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if (self.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
                         if (e.dataField == "serialNum") {
                             $log.info('onValueChanged', args);
-                            e.row.data.serialNum = args.value;
-                            self.dataModified();
+                            if (self.checkPieceSerialCombo(args.value, e.row.data.piece, e.row.data.critCode, e.row.data.critType)) {
+                                e.row.data.serialNum = args.value;
+                                self.dataModified();
+                            }
                         }
 
                         if (e.dataField == "piece") {
                             $log.info('onValueChanged', args);
-                            e.row.data.piece = args.value;
-                            self.dataModified();
+                            if (self.checkPieceSerialCombo(e.row.data.serialNum, args.value, e.row.data.critCode, e.row.data.critType)) {
+                                e.row.data.piece = args.value;
+                                self.dataModified();
+                            }
                         }
 
                         if (e.dataField == "faiComplete") {
@@ -936,6 +940,28 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     //     // }
 
     // }
+
+    checkPieceSerialCombo(serialNumber, piece, critCode, critType) {
+        let result = true;
+        if (this.inspectionData.riRecord.isSerialized === "T") {
+            for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
+                if (this.domain.RICriteriaListData[i].piece == piece && this.domain.RICriteriaListData[i].piece != null & this.domain.RICriteriaListData[i].piece != "" && this.domain.RICriteriaListData[i].critCode == critCode && this.domain.RICriteriaListData[i].serialNum == serialNumber && this.domain.RICriteriaListData[i].serialNum != "" && this.domain.RICriteriaListData[i].serialNum != null && this.domain.currentRICriteriaIndex != i && critType != "X" && critType != "I" && this.domain.RICriteriaListData[i].critType != "I" && this.domain.RICriteriaListData[i].critType != "X") {
+                    result = false;
+                    this.domain.RICriteriaListData[i].serialNum = "";
+                    let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    break;
+                }
+                if (this.domain.RICriteriaListData[i].piece == piece && this.domain.RICriteriaListData[i].piece != "" && this.domain.RICriteriaListData[i].piece != null && piece != "" && piece != null && this.domain.RICriteriaListData[i].serialNum != serialNumber && this.domain.RICriteriaListData[i].serialNum != "" && serialNumber != "") {
+                    result = false;
+                    let message = this.vari[0].INVALID_SN_PIECE_COMBO;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    break;
+                }
+            }
+        }
+        return result;
+    }
 
     handleSelection() {
         let dxdatagrid = getGridInstance(this.RICriteriaGridContainer);
@@ -1873,7 +1899,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         gridConfig.height = 200;
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.getFaiTextArea(e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.getFaiTextArea(e);
+            }
         };
         return gridConfig;
     }
@@ -3235,7 +3263,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             if (dataGrid && this.domain.currentSelectedRICriteria && (this.domain.currentSelectedRICriteria.toleranceType != 'C' || this.domain.currentSelectedRICriteria.measurementType != 'V')) {
                 let row = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
                 if (row && row.length > 0 && this.domain.currentSelectedRI) {
-                    return !(row[0].machineCapable == 'T' && this.domain.currentSelectedRI.inspStatus == 'S');
+                    return !(row[0].machineCapable == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.inspStatus == 'S');
                 } else {
                     return true;
                 }
@@ -3485,7 +3513,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     getResultRemarksEditingState() {
         let canEdit = true;
-        if (this.domain.riIdentRec.riRecord.inspStatus != 'W') {
+        if (this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.inspStatus != 'W') {
             canEdit = this.domain.riPwAdmin.insertCriteria == 'T';
         }
         return (this.getInspStatus() != 'C') && !this.fieldReadOnly && canEdit;
@@ -3493,7 +3521,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     getInsTextEditingState() {
         let canEdit = true;
-        if (this.domain.riIdentRec.riRecord.inspStatus != 'W') {
+        if (this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.inspStatus != 'W') {
             canEdit = this.domain.riPwAdmin.insertCriteria == 'T';
         }
         return (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly && canEdit;

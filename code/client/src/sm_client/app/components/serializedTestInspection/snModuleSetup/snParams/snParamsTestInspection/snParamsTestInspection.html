@@ -80,7 +80,7 @@
                         <label style="float:right">{{ vm.vari[0].MOVE_OPERATION_CODE_ABOVE_RETEST_REINSPECT_CHECKBOXES_ON_THE_TEST_INSPECTION_SCREEN}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.moveOpcodeAfterPart"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.moveOpcodeAfterPart" ng-focus="vm.helpModalListener(vm.vari[0].MOVE_OPERATION_CODE_ABOVE_RETEST_REINSPECT_CHECKBOXES_ON_THE_TEST_INSPECTION_SCREEN, 'Move_Operation_Code_Above_Retest_Reinspect_Checkboxes_On_The_Test_Inspection_Screen', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:9')"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -88,7 +88,7 @@
                         <label style="float:right">{{ vm.vari[0].LOCK_OP_CODE_ON_FAIL_CHAIN}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.lockOpcodeOnFailChain"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.lockOpcodeOnFailChain" ng-focus="vm.helpModalListener(vm.vari[0].LOCK_OP_CODE_ON_FAIL_CHAIN, 'Lock_Op_Code_On_Fail_Chain', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:10')"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -96,7 +96,7 @@
                         <label style="float:right">{{ vm.vari[0].SHOW_ITEM_MASTER_PART_REVISION}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.showItemMasterPartRev"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.showItemMasterPartRev" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ITEM_MASTER_PART_REVISION, 'Show_Item_Master_Part_Revision', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:11')"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -104,7 +104,7 @@
                         <label style="float:right" >{{ vm.vari[0].REQUIRE_INSPECTION_PART_REVISION}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.showInspectionPartRev" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_INSPECTION_PART_REVISION, 'Require_Inspection_Part_Revision', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:9')"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.showInspectionPartRev" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_INSPECTION_PART_REVISION, 'Require_Inspection_Part_Revision', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:12')"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -112,7 +112,7 @@
                         <label style="float:right">{{ vm.vari[0].SHOW_WORK_ORDER_AND_WORK_ORDER_PART_REVISION_FOR_TRACEABLE_TRANACTION_BASIS_SERIAL_ONLY}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.showWoInfoOnInspection"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.showWoInfoOnInspection" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_WORK_ORDER_AND_WORK_ORDER_PART_REVISION_FOR_TRACEABLE_TRANACTION_BASIS_SERIAL_ONLY, 'Show_Work_Order_And_Work_Order_Part_Revision_for_Traceable_Transaction_Basis_Serial_Only', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:13')"/>
                     </div>
                 </div>
 
@@ -125,7 +125,7 @@
                                     <label style="float:right" >{{ vm.vari[0].USE_SPECIFIC_INSTRUCTIONS}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useSpecInstructions" ng-focus="vm.helpModalListener(vm.vari[0].USE_SPECIFIC_INSTRUCTIONS, 'Use_Specific_Instructions', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:10')"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useSpecInstructions" ng-focus="vm.helpModalListener(vm.vari[0].USE_SPECIFIC_INSTRUCTIONS, 'Use_Specific_Instructions', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:14')"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -133,7 +133,7 @@
                                     <label style="float:right" >{{ vm.vari[0].TURN_OFF_USE_OF_PART_REVISION_FOR_SPECIFIC_INSTRUCTIONS}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.turnOffPartRevSpecInst" ng-focus="vm.helpModalListener(vm.vari[0].TURN_OFF_USE_OF_PART_REVISION_FOR_SPECIFIC_INSTRUCTIONS, 'Turn_On_Off_Use_of_Part_Revision', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:11')"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.turnOffPartRevSpecInst" ng-focus="vm.helpModalListener(vm.vari[0].TURN_OFF_USE_OF_PART_REVISION_FOR_SPECIFIC_INSTRUCTIONS, 'Turn_On_Off_Use_of_Part_Revision', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:15')"/>
                                 </div>
                             </div>
                         </fieldset>
@@ -148,7 +148,7 @@
                                     <label style="float:right" >{{ vm.vari[0].VALIDATE_OBTAIN_THE_COMPONEN_PART_NUMBER_AND_OR_REFERENCE_DESIGNATOR_USING_BOM}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged() ; vm.domain.selectedListRow.useRedesigCompFromBom == 'T' ? vm.domain.selectedListRow.forceCompDetailsByDefect = 'F' : vm.domain.selectedListRow.forceCompDetailsByDefect = 'T'" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useRedesigCompFromBom" ng-focus="vm.helpModalListener(vm.vari[0].VALIDATE_OBTAIN_THE_COMPONEN_PART_NUMBER_AND_OR_REFERENCE_DESIGNATOR_USING_BOM, 'Validate_Obtain_CompPN', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:12')"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged() ; vm.domain.selectedListRow.useRedesigCompFromBom == 'T' ? vm.domain.selectedListRow.forceCompDetailsByDefect = 'F' : vm.domain.selectedListRow.forceCompDetailsByDefect = 'T'" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useRedesigCompFromBom" ng-focus="vm.helpModalListener(vm.vari[0].VALIDATE_OBTAIN_THE_COMPONEN_PART_NUMBER_AND_OR_REFERENCE_DESIGNATOR_USING_BOM, 'Validate_Obtain_CompPN', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:16')"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -156,7 +156,7 @@
                                     <label style="float:right">{{ vm.vari[0].FORCE_COMPONENT_DETAILS_BY_DEFECT_CODE}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged();vm.domain.selectedListRow.forceCompDetailsByDefect == 'T' ? vm.domain.selectedListRow.useRedesigCompFromBom = 'F' : vm.domain.selectedListRow.useRedesigCompFromBom = 'T' " ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.forceCompDetailsByDefect"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged();vm.domain.selectedListRow.forceCompDetailsByDefect == 'T' ? vm.domain.selectedListRow.useRedesigCompFromBom = 'F' : vm.domain.selectedListRow.useRedesigCompFromBom = 'T' " ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.forceCompDetailsByDefect"  ng-focus="vm.helpModalListener(vm.vari[0].FORCE_COMPONENT_DETAILS_BY_DEFECT_CODE, 'Force_Component_Details_By_Defect_Code', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:17')"/>
                                 </div>
                             </div>
                         </fieldset>
@@ -171,7 +171,7 @@
                                     <label style="float:right" >{{ vm.vari[0].AUTO_MARK_RETEST_REINSP_IF_A_PREVIOUS_INSPECTION_TRANSACTION_EXISTS_FOR_A_GIVEN_OPERATION_SERIAL_NUM_AND_PART_NUM}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.setRetstReinspct" ng-focus="vm.helpModalListener(vm.vari[0].AUTO_MARK_RETEST_REINSP_IF_A_PREVIOUS_INSPECTION_TRANSACTION_EXISTS_FOR_A_GIVEN_OPERATION_SERIAL_NUM_AND_PART_NUM, 'Automatically_mark_retest', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:13')"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.setRetstReinspct" ng-focus="vm.helpModalListener(vm.vari[0].AUTO_MARK_RETEST_REINSP_IF_A_PREVIOUS_INSPECTION_TRANSACTION_EXISTS_FOR_A_GIVEN_OPERATION_SERIAL_NUM_AND_PART_NUM, 'Automatically_mark_retest', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:18')"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows" nf-if="vm.domain.selectedListRow.setRetestReinspct == 'T'">
@@ -179,7 +179,7 @@
                                     <label style="float:right" >{{ vm.vari[0].SET_RETEST_REINSP_FLD_TO_READ_ONLY_IF_FLD_WAS_MARKED_FOR_AUTOMATIC_RETEST_REINSP}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.alwRetstReinspct" ng-focus="vm.helpModalListener(vm.vari[0].SET_RETEST_REINSP_FLD_TO_READ_ONLY_IF_FLD_WAS_MARKED_FOR_AUTOMATIC_RETEST_REINSP, 'Set_Reset_Reinspect', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:14')"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.alwRetstReinspct" ng-focus="vm.helpModalListener(vm.vari[0].SET_RETEST_REINSP_FLD_TO_READ_ONLY_IF_FLD_WAS_MARKED_FOR_AUTOMATIC_RETEST_REINSP, 'Set_Reset_Reinspect', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:19')"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -187,7 +187,7 @@
                                     <label style="float:right">{{ vm.vari[0].PRESENT_WARNING_MESSAGE_IF_RETEST_IS_CHECKED_FOR_A_SERIAL_NUM_PAN_COMB}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.warnIfRetestInsp"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.warnIfRetestInsp" ng-focus="vm.helpModalListener(vm.vari[0].PRESENT_WARNING_MESSAGE_IF_RETEST_IS_CHECKED_FOR_A_SERIAL_NUM_PAN_COMB, 'Present_Warning_Message_If_Retest_Is_Checked_For_A_Serial_Num_Pan_Comb', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:20')"/>
                                 </div>
                             </div>
                         </fieldset>

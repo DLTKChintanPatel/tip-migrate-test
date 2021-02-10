@@ -1,4 +1,4 @@
-// LINT_TAG C95793CF651AAC1B9BFC412F51A880B453F0D9BEC27A62D311CCFBCB45DAF9C4
+// LINT_TAG C7227EEFFFD60F6619D3E6CA00DC640DB37BCE893E5B60FC608CA7CE76864734
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -144,17 +144,20 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
-
+        gridConfig.keyExpr = [ 'gworkOrdersPk', 'workOrder' ];
+        gridConfig.focusedRowEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             $log.info('onContentReady');
-            this.domain.upperGridData = e.component.getVisibleRows().map(row => row.data);
+            // causing the filter to always remove other rows.
+            //this.domain.upperGridData = e.component.getVisibleRows().map(row => row.data);
             if (self.domain.upperGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.domain.currentUpperSelectedRecord;
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
+                    e.component.option(0);
                     self.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
                     self.initWorkingQty();
                 } else {
@@ -182,6 +185,8 @@ class MaterialAllocationController extends ComponentController {
         };
 
         gridConfig.onRowClick = (e) => {
+            this.domain.currentUpperSelectedRecord = e.data;
+            this.setUpperRecord(e.data);
         };
         return gridConfig;
     }
@@ -203,7 +208,8 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            this.domain.lowerGridData = e.component.getVisibleRows().map(row => row.data);
+            //filter causing rows to disappear
+            //this.domain.lowerGridData = e.component.getVisibleRows().map(row => row.data);
             if (self.domain.lowerGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.domain.currentLowerSelectedRecord;
@@ -357,10 +363,16 @@ class MaterialAllocationController extends ComponentController {
                         result.workOrder.workingQty = result.workOrder.orderQty;
                     }
                     this.domain.upperGridData.push(result.workOrder);
-
-                    let dataGrid = getGridInstance(this.upperGridContainer);
-                    dataGrid.selectRows(result.workOrder);
-
+                    let self = this;
+                    this.$timeout(()=>{
+                        let dataGrid = getGridInstance(self.upperGridContainer);
+                        let key = {
+                            'gworkOrdersPk': result.workOrder.gworkOrdersPk,
+                            'workOrder':     result.workOrder.workOrder
+                        };
+                        dataGrid.selectRows(key, false);
+                        dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
+                    }, 300);
                     this.clearWorkOrder();
                     this.focusId('workOrderMetarialAllocation');
                 }
@@ -706,7 +718,12 @@ class MaterialAllocationController extends ComponentController {
         this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
         this.domain.canSubmit = false;
         let dataGrid = getGridInstance(this.upperGridContainer);
-        dataGrid.selectRows(this.domain.currentUpperSelectedRecord);
+        let key = {
+            'gworkOrdersPk': record.gworkOrdersPk,
+            'workOrder':     record.workOrder
+        };
+        dataGrid.selectRows(key, false);
+        dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
     }
 
     setLowerRecord(record) {

@@ -1,4 +1,4 @@
-// LINT_TAG C95EAF4BCF6419473025B68CCC4C164FF2F40B63FCA151395A862453341EFF9A
+// LINT_TAG 89A03BBA4314095E7321CAA556B08969E843BE33565A722532BDAC94CE23E96D
 
 'use strict';
 import $log from 'hlog';
@@ -73,11 +73,13 @@ class ExportClassificationFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.exportClassificationRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.exportClassificationGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.exportClassificationRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.exportClassificationGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

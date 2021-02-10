@@ -611,20 +611,6 @@ class SmAddressController extends SupplierMasterController {
                 "helpdoc_key": "ZIP"
             },
             {
-                "id":                "www",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "WWW",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "smRecord",
-                "bindValue":         "www",
-                "maxlength":         "80",
-                "ngChangeEventName": "dataModified",
-                "helpdoc_key": "WEB_SITE_ADDRESS"
-            },
-            {
                 "id":                "contact2Email",
                 "elementType":       "mixedcaseinput",
                 "displayLabelID":    "CONTACT2_EMAIL",
@@ -651,6 +637,34 @@ class SmAddressController extends SupplierMasterController {
                 "maxlength":         "25",
                 "ngChangeEventName": "dataModified",
                 "helpdoc_key": "PROVINCE"
+            },
+            {
+                "id":                "country",
+                "elementType":       "mixedcaseinput",
+                "displayLabelID":    "COUNTRY",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "smRecord",
+                "bindValue":         "country",
+                "maxlength":         "25",
+                "ngChangeEventName": "dataModified",
+                "helpdoc_key": "COUNTRY"
+            },
+            {
+                "id":                "www",
+                "elementType":       "mixedcaseinput",
+                "displayLabelID":    "WWW",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "smRecord",
+                "bindValue":         "www",
+                "maxlength":         "80",
+                "ngChangeEventName": "dataModified",
+                "helpdoc_key": "WEB_SITE_ADDRESS"
             },
             {
                 "id":                "useForReports",
@@ -1169,7 +1183,7 @@ class SmAddressController extends SupplierMasterController {
         this.lookUpUIElementById.zip.isReadOnly = !enable;
         this.lookUpUIElementById.province.isReadOnly = !enable;
         this.lookUpUIElementById.county.isReadOnly = !enable;
-        //this.lookUpUIElementById.country.isReadOnly = !enable;
+        this.lookUpUIElementById.country.isReadOnly = !enable;
         this.lookUpUIElementById.phone.isReadOnly = !enable;
         this.lookUpUIElementById.fax.isReadOnly = !enable;
         this.lookUpUIElementById.www.isReadOnly = !enable;

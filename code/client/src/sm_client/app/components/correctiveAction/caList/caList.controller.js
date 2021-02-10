@@ -302,6 +302,7 @@ class CaListController extends CorrectiveActionController {
         };
 
         gridConfig.onRowClick = ( e ) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             $log.info( 'onRowClick', e );
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
@@ -335,6 +336,7 @@ class CaListController extends CorrectiveActionController {
                 }, 400);
             }
             self.lastRowCLickedId = e.rowIndex;
+            }
         };
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);

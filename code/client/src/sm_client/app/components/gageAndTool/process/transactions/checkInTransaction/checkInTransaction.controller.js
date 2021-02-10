@@ -1,4 +1,4 @@
-// LINT_TAG 67F7F136B32D9067F6CBA414B44844E844E8F744225ACB90F2C40E3B5FD578DF
+// LINT_TAG E7D1B05D666465E18F73474DEEE2F50EB018BA67576B2AA746F37678DC04C0D5
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -379,7 +379,7 @@ class CheckInTransactionController extends ComponentController {
             }
         };
         treeListConfig.onRowClick = (row) => {
-            if (!this.domain.recordEdited) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.recordEdited) {
                 this.currentSelectedKey = row.data.toolNum;
                 this.currentSelectedRecord = angular.copy(row.data);
                 this.parentScope.scope.vm.commentsOutMemoText = "";

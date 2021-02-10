@@ -1,4 +1,4 @@
-// LINT_TAG 872228246C7BC4739DD8428B2BB77509A0CFC1DD1C113EDF8D0344D17DA151D3
+// LINT_TAG EEE09F6D340B62A175FCD93D00D7E597CFB7A0C7BB0A744ED60A3460286EED44
 'use strict';
 
 import $log from 'hlog';
@@ -546,8 +546,10 @@ class IpMainIdentController extends IpMainController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.canDeleteProcessCode(e.data);
-            this.selectedProcessCodeIndex = e.rowIndex;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.canDeleteProcessCode(e.data);
+                this.selectedProcessCodeIndex = e.rowIndex;
+            }
         };
         return gridConfig;
     }
@@ -728,7 +730,7 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.inspectDetails.ipRec",
                 "bindValue":      "ipsn",
-                "helpdoc_key":    "INSPECTION_SEQUENCE_NUMBER"
+                "helpdoc_key":    "SEQUENCE_NUMBER"
             },
             {
                 "id":                "inspStatus",
@@ -755,7 +757,7 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "iptype",
                 "ngChangeEventName": "valChanged",
                 "dropdownselection": [ 'F', 'L', 'P', 'E' ],
-                "helpdoc_key":       "IP_TYPE_USED_FOR_IP_INSP"
+                "helpdoc_key":       "INSPECTION_TYPE"
             },
             {
                 "id":                "typeCode",
@@ -877,7 +879,7 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "dateInsp",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key":       "DATE_INSPECTION_STARTED"
+                "helpdoc_key":       "DATE_STARTED"
             },
             {
                 "id":                    "lotQty",
@@ -956,7 +958,7 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "currentOperDesc",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key":       "OPERATION_DESCRIPTION"
+                "helpdoc_key":       "DESCRIPTION"
             },
             {
                 "id":                "drawingNumber",
@@ -1076,7 +1078,7 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "origLotQty",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key":       "ORIGINAL_LOT_QUANTITY"
+                "helpdoc_key":       "LOT_QUANTITY"
             },
             {
                 "id":                "location",
@@ -1183,7 +1185,7 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "project",
                 "ngClickEventName":  "openProjectFind",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key":       "PROJECT"
+                "helpdoc_key":       "PROJECT_NUMBER"
             },
             {
                 "id":                "operationCode",

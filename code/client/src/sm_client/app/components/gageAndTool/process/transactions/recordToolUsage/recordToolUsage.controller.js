@@ -1,4 +1,4 @@
-// LINT_TAG 20AC1E5AB600EDA05675D81B7A2B89558AF02B9E09C8DB821BBDF2B487D3C38C
+// LINT_TAG 826C417F595F3D7D30FF8D17F33A75BC8FE04EA8571D0AD037397EED09B83105
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -124,7 +124,9 @@ class RecordToolUsageController extends ComponentController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(self.selectedRecordTool, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(self.selectedRecordTool, false);
+            }
         };
 
         gridConfig.onEditingStart = (e) => {

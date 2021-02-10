@@ -669,6 +669,17 @@ input[type="button"].btn-block {
   .modal-lg {
     width: 900px; } }
 
+@media (min-width: 768px) {
+  .modal-xl {
+    height: 95%;
+  }
+}
+
+.dx-fieldchooser-popup .dx-popup-normal {
+  width: 40% !important;
+  height: 90% !important;
+}
+
 .modal-dialog-wide {
   width: 80%!important;
 }
@@ -4964,4 +4975,10 @@ a.title, a > span.title {
       color: $tipweb-normal-clr;
     }
   }
+}
+
+.spanDisabled {
+  cursor: not-allowed !important;
+  background-color: #eee;
+  opacity: 1;
 }

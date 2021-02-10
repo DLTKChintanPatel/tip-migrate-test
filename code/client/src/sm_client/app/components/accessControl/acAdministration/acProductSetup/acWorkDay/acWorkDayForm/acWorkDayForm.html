@@ -3,7 +3,7 @@
         <div id="" class="white-bk" style="margin: 20px">
             <div class="row">
                 <label for="start">{{vm.vari[0].DATE_CALENDAR}}</label>
-                <input type="date" readonly id="start" ng-model="vm.curRec.calendarDate" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CALENDAR, 'Date_Calendar', 'f9092b11f22c0c3e4d1896273e83a792fef6dcea70ae81cded24c91ee7409c7b:0')">
+                <input type="date" readonly id="start" ng-model="vm.curRec.calendarDate" max="9999-01-01" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CALENDAR, 'Date_Calendar', 'f9092b11f22c0c3e4d1896273e83a792fef6dcea70ae81cded24c91ee7409c7b:0')">
                 <span>&nbsp;&nbsp;{{vm.textDate}}</span>
             </div>
             <div class="row">

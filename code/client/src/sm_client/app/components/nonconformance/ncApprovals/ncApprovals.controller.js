@@ -1,4 +1,4 @@
-// LINT_TAG E009A24DDC7423DC38903CE1EBC87E823B6814C5C5A5E827008C594F53023F0E
+// LINT_TAG 1768F28B48265FB45A0B8C14E481EF172F555919B0CC25C4CEF3E4F446CAD6E8
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -52,11 +52,9 @@ class NcApprovalsController extends NonconformanceController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") 
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -231,7 +229,9 @@ class NcApprovalsController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.selectedRowData = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedRowData = e.data;
+            }
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -500,7 +500,9 @@ class NcApprovalsController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -592,6 +594,9 @@ class NcApprovalsController extends NonconformanceController {
         } else if ( this.ncRecord.ncStatus == 'WCA' ) {
             super.navigateToPage( 'nccausecorrectiveaction' );
             // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        }
+        if (this.domain.isShopFloorNc) {
+            this.scope.$emit('UPDATE_STEP_NC_STATUS');
         }
     }
 
@@ -794,8 +799,8 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('userChanged', true);
                                 window.localStorage.setItem('moduleName', 'NC');
                                 window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
-                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);                          
-                                
+                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
+
                                 window.open("../saml/login", '_blank');
                                 $('#newuserDetectMessage').modal('show');
                             } else {
@@ -1005,7 +1010,7 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('userChanged', true);
                                 window.localStorage.setItem('moduleName', 'NC');
                                 window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
-                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);                         
+                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
                                 window.open("../saml/login", '_blank');
                                 $('#newuserDetectMessage').modal('show');
                             } else {

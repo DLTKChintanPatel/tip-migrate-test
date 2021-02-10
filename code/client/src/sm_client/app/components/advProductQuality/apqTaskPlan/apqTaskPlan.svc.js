@@ -1,4 +1,4 @@
-// LINT_TAG DDE4D584C139C98A48D6D9FDD7791FEFCF3BDB045A28AD63F1AE9A33CE89CAF1
+// LINT_TAG C6EF74BC5588D107AE7E9AE2BAB7D03898A75FA25814831BF4E3306BB809F6DE
 'use strict';
 
 class ApqTaskPlanService {
@@ -138,10 +138,15 @@ class ApqTaskPlanService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'percentComplete',
-                "caption":      lang.PERCENT_COMPLETE,
-                "allowEditing": true
+                "alignment":     'center',
+                "dataField":     'percentComplete',
+                "caption":       lang.PERCENT_COMPLETE,
+                "allowEditing":  true,
+                "dataType":      "number",
+                "editorOptions": {
+                    "min": 0,
+                    "max": 100
+                }
             },
             {
                 "alignment":        'center',
@@ -170,7 +175,7 @@ class ApqTaskPlanService {
                     if (options.data.riskAssessmentLevel) {
                         container.append(`${options.data.riskAssessmentLevel} `);
                     }
-                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
+                    if (!self.isScreenReadOnly()) {
                         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRiskAssessmentModal(${options.rowIndex})"></i>`)($scope));
                     }
                 },
@@ -210,6 +215,7 @@ class ApqTaskPlanService {
                         .appendTo(cellElement)
                         .dxTextBox({
                             "value":          options.data.assignTo,
+                            "maxLength":      8,
                             "onValueChanged": (e) => {
                                 options.setValue(e.value);
                             }

@@ -1,4 +1,4 @@
-// LINT_TAG B7D42213063DCCD5D607EDF02084A5302CC3A24815E127A50A38A1D2ED2265CB
+// LINT_TAG 13A35B852893A596CC9F5C1CD1FCBF15CC045022DEFA91167E6544829BFF75AF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -80,11 +80,13 @@ class JobCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.jobCodeRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickJobCodeOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.jobCodeRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickJobCodeOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

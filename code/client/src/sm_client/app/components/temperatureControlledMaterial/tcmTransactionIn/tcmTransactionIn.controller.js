@@ -1,4 +1,4 @@
-// LINT_TAG E9783CEC561CDD108FC996D8D5573A71118A0461107587EE3918DAA0EF08AB5A
+// LINT_TAG EC46AE9C1797B6FFB921B2252E9C19B2D268D76BA415F0BCDE64E1E2C5B12222
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -171,7 +171,9 @@ class TcmTransactionInController extends ComponentController {
         gridConfig.height = 450;
 
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedRecord = e.data;
+            }
         };
 
         //Focus row in the grid, when visiting the tab
@@ -780,7 +782,7 @@ class TcmTransactionInController extends ComponentController {
                 "inventoryItemNumber":   this.tempInventoryGridData[0].inventoryItemNumber
             };
             let flag = true;
-            for (item of this.materialExpirSupOverrides) {
+            for (let item of this.materialExpirSupOverrides) {
                 if (item.inventoryItemNumber === params.inventoryItemNumber) {
                     item = params;
                     flag = false;

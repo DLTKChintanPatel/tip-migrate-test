@@ -1,4 +1,4 @@
-// LINT_TAG F77DF6114C090942B7A4285388CBD4DAD185B6FF0B6FB2F618BC5E8D1597CE5D
+// LINT_TAG B2D96590EF3A93248D25FDD00287BF0298613E787C6F0A1502F055F7A300C7A0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -136,12 +136,14 @@ class StandardDispositionFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.getDispositionDataNotesData();
-            this.dispositionDataRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickStandardDispositionOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.getDispositionDataNotesData();
+                this.dispositionDataRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickStandardDispositionOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;
