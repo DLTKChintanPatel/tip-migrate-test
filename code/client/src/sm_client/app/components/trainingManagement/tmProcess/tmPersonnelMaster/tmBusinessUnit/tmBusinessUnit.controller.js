@@ -1,4 +1,4 @@
-// LINT_TAG 7BB342031D4B7AB266AC5A076E2801252911E8A78A38A56AFCB8F6AB6102D9FE
+// LINT_TAG 5E901F2619946C05F2488BCE6EFE4350C412AB9F2C67ECA33E442DA33E3E6F5
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -40,6 +40,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
+            self.domain.currentRecord = angular.copy(self.domain.currentSelectedRecord);
             self.loadBusinessUnitData();
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
