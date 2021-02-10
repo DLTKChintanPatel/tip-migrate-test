@@ -51,9 +51,10 @@
         font-style: normal; }
     </style>
   <body>
-    <input type="file" onchange="fileChanged(this.value)"/>  
+    <input id="fileInput" type="file" onchange="fileChanged(this.value)"/>  
     <label style="font-family: verisurfgdt;" id="instruction" > Choose a pdf file. </label>
     <div style="margin-top: 10px;">
+        <button id="saveButton" onclick="reset()">Reset</button>
         <button id="saveButton" onclick="save()" style="visibility: hidden;">Save</button>
         <button id="restoreButton" onclick="restore()" style="visibility: hidden;">Restore</button>
     </div>
@@ -77,20 +78,21 @@
       </div>
     
     
-    <script>      
+    <script>   
+
         var update = true;
         var stage;
         var canvas = document.getElementById("demoCanvas");
         var scale = 1.25;
-        var balloons = [];
-        var balloonCnt = 0;
         var font = '17px "verisurfgdt"';
-        var fileName;
         var imgHeight;
         var imgWidth;
         var savedBlob;
         var span = document.getElementsByClassName("close")[0];
         var modal = document.getElementById("myModal");
+        var balloons = [];
+        var balloonCnt = 0;
+        var fileName = "";
         var currentBalloon = -1;
 
         const worker = Tesseract.createWorker({
@@ -118,8 +120,8 @@
 
         function prepareEaselCanvas() {
             var diagram = new Image();
-            let originalCanvas = document.getElementById('original');
             let stageCanvas = document.getElementById('demoCanvas');
+            let originalCanvas = document.getElementById('original');
             diagram.src = originalCanvas.toDataURL('image/png');
             stageCanvas.height = originalCanvas.height;
             stageCanvas.width = originalCanvas.width;
@@ -137,7 +139,7 @@
                     rectangle = new createjs.Shape();
                     stage.addChild(rectangle);
                     rectangle.graphics.beginStroke("black").setStrokeStyle(2);
-                    rectangle.alpha = .1;
+                    rectangle.alpha = .05;
                     rectangle.graphics.beginFill('#EBBB39');
                     selectCommand = rectangle.graphics.
                         drawRect(x-1, y-1, 0+1, 0+1).command;
@@ -296,20 +298,29 @@
 
         function fileChanged(value) {
             let files = value.split("\\");
-            fileName = files[files.length - 1];
-            renderPdf();
+            fileName = "test_images\\" + files[files.length - 1];
+            if (fileName.endsWith("pdf")) {
+                isPdf = true;
+                renderPdf();
+            } else {
+                isPdf = false;
+                renderImage();
+            }
+        }
 
-            // this commented code takes image not pdf
-            // var image = new Image();
-            // image.src = fileName;
-            // let originalCanvas = document.getElementById('original');
-            // let originalContext = originalCanvas.getContext('2d');
-            // image.onload = function(){
-            //     originalCanvas.height = image.height;
-            //     originalCanvas.width = image.width;
-            //     originalContext.drawImage(image, 0, 0);
-            // }
-            // prepareEaselCanvas();
+        function renderImage() {
+            var image = new Image();
+            image.src = fileName;
+            let originalCanvas = document.getElementById('original');
+            let originalContext = originalCanvas.getContext('2d');
+            image.onload = function(){
+                // originalCanvas.height = 1000;
+                // originalCanvas.width = 1200;
+                originalCanvas.height = image.height;
+                originalCanvas.width = image.width;
+                originalContext.drawImage(image, 0, 0, originalCanvas.width, originalCanvas.height);
+                prepareEaselCanvas();
+            }
         }
 
         function renderPdf() {
@@ -412,6 +423,28 @@
             text.font = font;
             textHandler.apply(this, [text]);
             return text;
+        }
+    
+        function reset() {
+            update = true;
+            stage.clear();
+            savedBlob = {};
+            balloons = [];
+            balloonCnt = 0;
+            fileName = "";
+            currentBalloon = -1;
+            let canvas = document.getElementById("demoCanvas");
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvas = document.getElementById("cropped");
+            const ctx2 = canvas.getContext('2d');
+            ctx2.clearRect(0, 0, canvas.width, canvas.height);
+            canvas = document.getElementById("original");
+            const ctx3 = canvas.getContext('2d');
+            ctx3.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById("fileInput").value = "";
+            var instruction = document.getElementById("instruction");
+            instruction.innerHTML = "Choose a pdf file."; 
         }
 
       </script>
