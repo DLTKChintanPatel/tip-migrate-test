@@ -1,4 +1,4 @@
-// LINT_TAG 7105B5C6C20BD5B0116102543174B9E1CA6647E5F5812F6D79192EFD3C2122DB
+// LINT_TAG 61EF5EA5713A6F0061901E1BEB9DB54E70DBDD55D74DA44B4427C7B854E07CEA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1491,7 +1491,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (operationsList && operationsList.length > 0) {
             let rowToBeSelected = {};
             for (let i = 0; i < operationsList.length; i++) {
-                if (operationsList[i].operationStatus != "C") {
+                if (operationsList[i].operationStatus != "C" && operationsList[i].launchExternalType != "P") {
                     rowToBeSelected = operationsList[i];
                     break;
                 }
