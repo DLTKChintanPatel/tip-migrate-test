@@ -1,4 +1,4 @@
-// LINT_TAG 7105B5C6C20BD5B0116102543174B9E1CA6647E5F5812F6D79192EFD3C2122DB
+// LINT_TAG F07A2860C797DC1B8254AD2D899DFB3E9594B4EED47A3A423630DEB95ED2838D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1491,7 +1491,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (operationsList && operationsList.length > 0) {
             let rowToBeSelected = {};
             for (let i = 0; i < operationsList.length; i++) {
-                if (operationsList[i].operationStatus != "C") {
+                if (operationsList[i].operationStatus != "C" && operationsList[i].launchExternalType != "P") {
                     rowToBeSelected = operationsList[i];
                     break;
                 }
@@ -14538,7 +14538,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings();
                 }
-                if (element.elementType === 'spcDataEntry' || element.elementType === 'number') {
+                if (element.elementType === 'spcDataEntry') {
                     this.customElementData[element.bindValue] = true;
                     element.startSessionEventName = 'startSessionEvent';
                     element.viewPastResultsEventName = 'viewPastResultsEvent';
