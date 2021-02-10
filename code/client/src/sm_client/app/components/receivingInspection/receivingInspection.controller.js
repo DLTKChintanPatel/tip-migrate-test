@@ -1,4 +1,4 @@
-// LINT_TAG 56EB39161CE140ED86528F7C7B036B67FE46EB3BBA32A376B9AF0E554DD4DE89
+// LINT_TAG DBB67306A39F44D8920644C082AE729AF9E5054D13E37E1559CF4215178EDFA7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -969,6 +969,7 @@ class ReceivingInspectionController extends ComponentController {
                     // If there are Errors, user cannot continue.
                     this.domain.savedDataConfirmMsgs = [];
                     this.warningMessage = errorMsg;
+                    this.isModifyKeyDataOkClicked = false;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                             reject(response);
@@ -979,6 +980,7 @@ class ReceivingInspectionController extends ComponentController {
                     if (this.domain.savedDataConfirmMsgs != []) {
                         this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
                     } else {
+                        this.isModifyKeyDataOkClicked = false;
                         resolve();
                     }
                 }
@@ -1021,6 +1023,8 @@ class ReceivingInspectionController extends ComponentController {
                         this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
                     }
                 });
+            } else if (this.isModifyKeyDataOkClicked) {
+                this.saveKeyDataToDbFunction();
             } else {
                 this.saveFunction(serialOnly, true).then(res => resolve(res)).catch(err => reject(err));
             }
