@@ -5,7 +5,7 @@
    date: 02/09/2021
    versions: 10.0.0.16
    issue: TWJ-3588
-   desc: Add new parameter AllowOrgIdFiltering in Json Field data FOR DELTEK
+   desc: Add new parameter AllowOrgIdFilteringWorkCenter in Json Field data FOR DELTEK
 */
 
 
@@ -28,8 +28,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 		Execute Immediate
-		'UPDATE G_AGENT_OPTIONS SET AGENT_OPTIONS = REPLACE(AGENT_OPTIONS,''"TDeltekToQAOptions.Data":{'',''"TDeltekToQAOptions.Data":{"AllowOrgIdFiltering":true,'') 
-		 where AGENT_OPTIONS_PK in(SELECT INTERFACE_OPTIONS_PK FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = ''DELTEK'' OR SERVICE_TYPE = ''TIPQA'')';
+		'UPDATE G_AGENT_OPTIONS SET AGENT_OPTIONS = REPLACE(AGENT_OPTIONS,''"TDeltekToQAOptions.Data":{'',''"TDeltekToQAOptions.Data":{"AllowOrgIdFilteringWorkCenter":true,'') 
+		 where AGENT_OPTIONS_PK in(SELECT INTERFACE_OPTIONS_PK FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = ''DELTEK'')';
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
