@@ -4331,24 +4331,13 @@ public class InspectionService {
         }
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
-        //Session session = sessionFactory.getCurrentSession();
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-        try {
-            if ( req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0 ) {
-                response = createFirstReceipt( req, ipSetup, session );
-            } else {
-                response = updateFirstReceipt( req, ipSetup, session );
-            }
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            tx.rollback();
-            session.close();
-            throw e;
+        Session session = sessionFactory.getCurrentSession();
+
+        if (req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0) {
+            response = createFirstReceipt(req, ipSetup, session);
+        } else {
+            response = updateFirstReceipt(req, ipSetup, session);
         }
-        
         return response;
     }
     
