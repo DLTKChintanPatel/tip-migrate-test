@@ -6209,7 +6209,14 @@ public class InspectionService {
     private ipDuplicateDTO checkForDuplicateIP(IPInspectionResponseDTO req) {
         ipDuplicateDTO warning = new ipDuplicateDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getIpRec().getBusinessUnit());
-        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), null);
+        List<IPInspectRecord> ipListTemp = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), null);
+        List<IPInspectRecord> ipList = new ArrayList<>();
+        for(IPInspectRecord ipRecord : ipListTemp) {
+            if(!ipRecord.getIpsn().equals(req.getIpRec().getIpsn())) {
+                ipList.add(ipRecord);
+            }
+        }
+
         if (ipList.isEmpty()) {
             return warning;
         }
