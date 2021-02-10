@@ -1,4 +1,4 @@
-// LINT_TAG 8722D72270FB34A6FA921444061FD3147EEF58F65F413D992DD5F9F63D9C540B
+// LINT_TAG E6433B4C16FBB5A6F20922A110B2A350B66B4C431FEE07AB06E11CD532E8AF0B
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -44,7 +44,7 @@ public class RiSerialsDAO extends BaseDAO {
         }
     }
 
-    public void saveSISerials(Session session, RiSerial riSerial) throws Exception {
+    public void saveSISerials(Session session, RiSerial riSerial) {
         session.saveOrUpdate(riSerial);
     }
     
@@ -76,11 +76,6 @@ public class RiSerialsDAO extends BaseDAO {
         return response;
     }
 
-    public List<RiSerial> getRiSerialList(String receiver, String partNumber, String riSerialSn, String businessUnit, String rStatus) {
-        Session session = sessionFactory.getCurrentSession();
-        return getRiSerialList(session, receiver, partNumber, riSerialSn, businessUnit, rStatus);
-    }
-
     public List<RiSerial> getRiSerialList(Session session, String receiver, String partNumber, String riSerialSn, String businessUnit, String rStatus) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiver));
@@ -93,7 +88,7 @@ public class RiSerialsDAO extends BaseDAO {
         return queryList(RiSerial.class, conditions, session);
     }
 
-    public void inactivateRiSerial(Session session, String receiverNum, String partNum, String serialNum, String businessUnit) throws Exception {
+    public void inactivateRiSerial(Session session, String receiverNum, String partNum, String serialNum, String businessUnit) {
         List <RiSerial> riSerialList = getRiSerialList(session, receiverNum, partNum, serialNum, businessUnit, "A");
         if (riSerialList != null && riSerialList.size() > 0) {
             RiSerial riSerial = riSerialList.get(0);
