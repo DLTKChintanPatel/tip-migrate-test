@@ -6,6 +6,9 @@ import java.util.List;
 
 public class DeltekToQAOptions {
     //Public properties only; don't generate getter/setters
+    @JsonProperty("AllowOrgIdFilteringWorkCenter")
+    public Boolean allowOrgIdFilteringWorkCenter;
+
     @JsonProperty("StartDate")
     public String startDate;
     
@@ -83,6 +86,33 @@ public class DeltekToQAOptions {
 
     @Override
     public String toString() {
-        return "DeltekToQAOptions{" + "startDate=" + startDate + ", revisionControl=" + revisionControl + ", unitOfMeasureControl=" + unitOfMeasureControl + ", siteCodeUFR=" + siteCodeUFR + ", substitutePartNumber=" + substitutePartNumber + ", pOLineTypes=" + pOLineTypes + ", hostProfileName=" + hostProfileName + ", companyID=" + companyID + ", overwriteSettings=" + overwriteSettings + ", scheduleInterval=" + scheduleInterval + ", scheduleType=" + scheduleType + ", logFileSize=" + logFileSize + ", adminLoginId=" + adminLoginId + ", errorLoggingName=" + errorLoggingName + '}';
+        return "DeltekToQAOptions{" +
+                "allowOrgIdFilteringWorkCenter=" + allowOrgIdFilteringWorkCenter +
+                ", startDate='" + startDate + '\'' +
+                ", revisionControl=" + revisionControl +
+                ", unitOfMeasureControl=" + unitOfMeasureControl +
+                ", siteCodeUFR='" + siteCodeUFR + '\'' +
+                ", substitutePartNumber='" + substitutePartNumber + '\'' +
+                ", pOLineTypes='" + pOLineTypes + '\'' +
+                ", hostProfileName='" + hostProfileName + '\'' +
+                ", companyID='" + companyID + '\'' +
+                ", overwriteSettings=" + overwriteSettings +
+                ", scheduleInterval='" + scheduleInterval + '\'' +
+                ", scheduleType='" + scheduleType + '\'' +
+                ", logFileSize=" + logFileSize +
+                ", adminLoginId='" + adminLoginId + '\'' +
+                ", errorLoggingName='" + errorLoggingName + '\'' +
+                ", activateWorkOrderPickList=" + activateWorkOrderPickList +
+                ", organizationID='" + organizationID + '\'' +
+                ", warehouseID='" + warehouseID + '\'' +
+                ", numberOfLeftMostCharacters=" + numberOfLeftMostCharacters +
+                ", organizations=" + organizations +
+                ", warehouses=" + warehouses +
+                ", NLCharsForOrgFilter=" + NLCharsForOrgFilter +
+                ", loginIDLength=" + loginIDLength +
+                ", activateSecurityGroup=" + activateSecurityGroup +
+                ", activateLoginCP=" + activateLoginCP +
+                ", activateCPADMIN=" + activateCPADMIN +
+                '}';
     }
 }

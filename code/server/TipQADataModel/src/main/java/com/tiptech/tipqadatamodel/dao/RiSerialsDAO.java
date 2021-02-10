@@ -1,10 +1,12 @@
-// LINT_TAG B047A3814227AC81B6578AA789BC97A08C4256CB0368DC9C40B5A50074E0CEA3
+// LINT_TAG E6433B4C16FBB5A6F20922A110B2A350B66B4C431FEE07AB06E11CD532E8AF0B
 package com.tiptech.tipqadatamodel.dao;
 
 
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import java.util.ArrayList;
 import java.util.List;
+import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -41,6 +43,10 @@ public class RiSerialsDAO extends BaseDAO {
             session.close();
         }
     }
+
+    public void saveSISerials(Session session, RiSerial riSerial) {
+        session.saveOrUpdate(riSerial);
+    }
     
     public  List<RiSerial> getRiSerialsByBU(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
@@ -69,6 +75,37 @@ public class RiSerialsDAO extends BaseDAO {
         response = (List<RiSerial>)cr.list();
         return response;
     }
-    
+
+    public List<RiSerial> getRiSerialList(Session session, String receiver, String partNumber, String riSerialSn, String businessUnit, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiver));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "riSerialSn", riSerialSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(RiSerial.class, conditions, session);
+    }
+
+    public void inactivateRiSerial(Session session, String receiverNum, String partNum, String serialNum, String businessUnit) {
+        List <RiSerial> riSerialList = getRiSerialList(session, receiverNum, partNum, serialNum, businessUnit, "A");
+        if (riSerialList != null && riSerialList.size() > 0) {
+            RiSerial riSerial = riSerialList.get(0);
+            riSerial.setRStatus("I");
+            saveSISerials(session, riSerial);
+        }
+    }
+
+    public RiSerial prepareNewRiSerialFromRiTransact(RiTransact riTransact) {
+        RiSerial riSerial = new RiSerial();
+        riSerial.setReceiverNum(riTransact.getReceiverNum());
+        riSerial.setPartNumber(riTransact.getPartNumber());
+        riSerial.setRiSerialSn(riTransact.getBeginningSn());
+        riSerial.setRiStatus("O");
+        riSerial.setRStatus("A");
+        riSerial.setBusinessUnit(riTransact.getBusinessUnit());
+        return riSerial;
+    }
     
 }
