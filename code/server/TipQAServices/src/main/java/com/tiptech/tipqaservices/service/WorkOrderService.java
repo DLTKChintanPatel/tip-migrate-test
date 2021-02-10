@@ -1,4 +1,4 @@
-// LINT_TAG 77C003EC2B676244AB5F4DAD9A1B19807CFBFD99890ECCDAEA130C61C38409B
+// LINT_TAG 6472D5E3D87F1A899F233FBFFAE25DBB00EE7B58FE7AB84CFA1FDF86A9180C27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1275,7 +1275,10 @@ public class WorkOrderService {
             List<SnSpecInstructionsDTO> specialList = new ArrayList<>();
 
             for (SnSpecInstructions instruction : instructionList) {
-
+                // We are skipping the deletion changes that were done outside a changeEvent (changes made in MFG plan) which is when changeEventNum is equal to 0
+                if (instruction.getChangeEventNum() == 0 && "I".equals(instruction.getRStatus())) {
+                    continue;
+                }
                 MemoRequestDTO memoReq = new MemoRequestDTO();
                 memoReq.setModuleType("SN");
                 memoReq.setBusinessUnit(req.getBusinessUnit());

@@ -1,9 +1,10 @@
-// LINT_TAG B8E3B55274C4C350FC4D9782DB12153BCBFDB74A78A41DB1BCF9635CAFC17E3C
+// LINT_TAG 652ED642CC860BF8B2B6AB256651A93D80805046CEC6CBBAD76815F2496AF35A
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
 import java.util.List;
+import com.tiptech.tipqadatamodel.dto.RiModifyKeyDataUpdateDTO;
 import org.apache.commons.lang3.StringUtils;
 
 /**
@@ -18,6 +19,7 @@ public class RITransactListRequestDTO extends RequestDTO {
     private List<String> userAcceptedWarnings;
     boolean serialOnly;
     private boolean deleteMissing;
+    private List<RiModifyKeyDataUpdateDTO> riModifyKeyDataUpdateDTOList;
 
     //For Skip RI
     private Boolean userAcceptedAllWarnings;
@@ -79,6 +81,14 @@ public class RITransactListRequestDTO extends RequestDTO {
 
     public void setUserAcceptedAllWarnings(Boolean userAcceptedAllWarnings) {
         this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+
+    public List<RiModifyKeyDataUpdateDTO> getRiModifyKeyDataUpdateDTOList() {
+        return riModifyKeyDataUpdateDTOList;
+    }
+
+    public void setRiModifyKeyDataUpdateDTOList(List<RiModifyKeyDataUpdateDTO> riModifyKeyDataUpdateDTOList) {
+        this.riModifyKeyDataUpdateDTOList = riModifyKeyDataUpdateDTOList;
     }
 
     @Override
