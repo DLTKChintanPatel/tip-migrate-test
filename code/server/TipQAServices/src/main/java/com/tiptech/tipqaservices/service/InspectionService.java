@@ -3898,7 +3898,13 @@ public class InspectionService {
         ipRec.setBusinessUnit( userInfo.getBusinessUnit() );
         List<String> businessUnits = businessUnitService.getBusinessUnitList( req.getIpRec().getBusinessUnit() );
         
-        List<IPInspectRecord> ipListData = inspectionDAO.getIPInspectList( businessUnits, ipRec.getWorkOrder(), ipRec.getOperationCode(), ipRec.getStepOrder(), ipRec.getStepOrderSub(), ipRec.getPartNumber(), userInfo.getRestrictCustomer() );
+        List<IPInspectRecord> ipListDataTemp = inspectionDAO.getIPInspectList( businessUnits, ipRec.getWorkOrder(), ipRec.getOperationCode(), ipRec.getStepOrder(), ipRec.getStepOrderSub(), ipRec.getPartNumber(), userInfo.getRestrictCustomer() );
+        List<IPInspectRecord> ipListData = new ArrayList<>();
+        for(IPInspectRecord ipRecord : ipListDataTemp) {
+            if(!ipRecord.getIpsn().equals(req.getIpRec().getIpsn())) {
+                ipListData.add(ipRecord);
+            }
+        }
         List<Long> ipsnList = new ArrayList<>();
         for ( IPInspectRecord ipListData1 : ipListData ) {
             ipsnList.add( ipListData1.getIpsn() );
