@@ -1,4 +1,4 @@
-// LINT_TAG 25020139C30AAA184A46CB6FF0E09054BE5763580ABC7A02E69E973C869A1300
+// LINT_TAG CB95A0C9957518CB5CB7928CB1CD922755033B6DCB9014FCABE6151FD3920A31
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -2904,6 +2904,10 @@ public class WorkOrderDAO extends BaseDAO {
                 resultList.addAll(opStepResultListMapByPlanRevIter.next().getValue());
             }
         }
+
+        //sorting the list with STEP_ORDER and STEP_ORDER_SUB
+        resultList.sort(Comparator.comparing(WoOpStepResultDTO::getStepOrder).thenComparing(WoOpStepResultDTO::getStepOrderSub));
+
         return resultList;
     }
     
