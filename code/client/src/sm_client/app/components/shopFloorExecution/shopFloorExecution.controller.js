@@ -1,4 +1,4 @@
-// LINT_TAG 7105B5C6C20BD5B0116102543174B9E1CA6647E5F5812F6D79192EFD3C2122DB
+// LINT_TAG A374D446810B962A1D6FCBF733971349C1DED28A1C3DF2B4AA45CC51447975B0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -165,6 +165,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.hasSelectedLotCode = false;
         this.selectedLotCode = null;
         this.domain.opQuickGridDoNotSelectRow = false;
+        this.productIdentReport = {};
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -2073,6 +2074,13 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onSelectionChanged = ( selectedRows ) => {
             this.canCreateConfig = this.canCreateConfiguration( selectedRows.selectedRowsData );
+            if (selectedRows.length > 0) {
+                this.productIdentReport.labelOption = "S";
+                this.productIdentReport.optionDisabled = false;
+            } else {
+                this.productIdentReport.labelOption = "Q";
+                this.productIdentReport.optionDisabled = true;
+            }
         };
         return gridConfig;
     }
@@ -16214,6 +16222,80 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.$state.go(goToState);
         }
+    }
+
+    productIdentReportDisabled() {
+        if (!this.domain.selectedWorkOrderData && !this.domain.selectedWorkOrderData.workOrder) {
+            return true;
+        }
+        return false;
+    }
+
+    triggerProductIdentReport() {
+        let dataGrid = getGridInstance( this.serialNumbersGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+
+        this.productIdentReport.barcodeLabelOption = "C";
+        if (selectedRows.length > 0) {
+            this.productIdentReport.labelOption = "S";
+            this.productIdentReport.optionDisabled = false;
+        } else {
+            this.productIdentReport.labelOption = "Q";
+            this.productIdentReport.optionDisabled = true;
+        }
+        angular.element('#productIdentReportModal').modal('show');
+    }
+
+    prepProductIdentReportFunction () {
+        let form = this.downloadProductIdentReport();
+        form.submit();
+        document.body.removeChild(form);
+    }
+
+    downloadProductIdentReport () {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + "sfeProductIdentReport";
+        var form = document.createElement( "form" );
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadProductIndentForm( form );
+
+        document.body.appendChild( form );
+
+        return form;
+    }
+    addFieldsToDownloadProductIndentForm ( form ) {
+        let params = this.prepParamsForProductIdentReport();
+
+        Object.keys( params ).forEach( function ( key ) {
+            var value = params[key];
+
+            var hiddenField = document.createElement( "input" );
+            hiddenField.setAttribute( "type", "hidden" );
+            hiddenField.setAttribute( "name", key );
+            hiddenField.setAttribute( "value", value );
+
+            form.appendChild( hiddenField );
+        } );
+    }
+
+    prepParamsForProductIdentReport () {
+        let params = {};
+        params.workOrder = this.domain.selectedWorkOrderData.workOrder ? this.domain.selectedWorkOrderData.workOrder : "";
+        params.businessUnit = this.domain.selectedWorkOrderData.businessUnit;
+        params.partNumber = this.domain.selectedWorkOrderData.partNumber ? this.domain.selectedWorkOrderData.partNumber : "";
+        params.barcodeLabelOption = this.productIdentReport.barcodeLabelOption;
+        params.labelOption = this.productIdentReport.labelOption;
+        let dataGrid = getGridInstance( this.serialNumbersGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        var serialList = [];
+        for (var i = 0; i < selectedRows.length; i++) {
+            serialList.push(selectedRows[i].serialNum);
+        }
+        params.serialNumbers = serialList;
+        return params;
     }
 }
 
