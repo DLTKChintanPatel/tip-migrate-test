@@ -1,4 +1,4 @@
-// LINT_TAG 33CD9C1B19513CAD520CA296FC116272F5FE6E49AFB77ADFDE9A5F427D7AA46D
+// LINT_TAG DEFF2691601647C210291AFEE6C5E4EDB59C0B2CC5184C38390D69D9055C07ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3302,7 +3302,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         if(serialNumberRangeService.serialPatternMatch(itemMasterForGeneration.getPatternNumber(), itemMasterForGeneration.getStartingSerialNumber())){
             SerialNumberRangeRequestDTO serialNumberRangeRequestDTO = new SerialNumberRangeRequestDTO();
             serialNumberRangeRequestDTO.setStartingSerial(startingSerial);
-            serialNumberRangeRequestDTO.setEndingSerial(itemMasterForGeneration.getEndingSerialNumber());
+            if(!StringHelper.isNullorEmpty(itemMasterForGeneration.getEndingSerialNumber())) {
+                serialNumberRangeRequestDTO.setEndingSerial(itemMasterForGeneration.getEndingSerialNumber());
+            }
             serialNumberRangeRequestDTO.setBusinessUnit(itemMasterForGeneration.getBusinessUnit());
             serialNumberRangeRequestDTO.setPartNumber(itemMasterForGeneration.getPartNumber());
             serialNumberRangeRequestDTO.setSerialPattern(itemMasterForGeneration.getPatternNumber());
