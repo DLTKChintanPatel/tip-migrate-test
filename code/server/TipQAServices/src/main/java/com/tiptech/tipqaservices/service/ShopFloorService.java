@@ -1,4 +1,4 @@
-// LINT_TAG B7828529B34F4C8E76F25AF4F38731518B513E410FE675B799D5796C56539BF7
+// LINT_TAG 9FC76433EA22E8F0EFDCD1353E2ED418BCC7CBEA9153FA6B3F028778A0593EAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -150,6 +150,8 @@ import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
 import com.tiptech.tipqadatamodel.dto.SfeGroupCreateDTO;
+import com.tiptech.tipqadatamodel.dto.SfeProductIdentDTO;
+import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistParamsFromSfeDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
@@ -216,6 +218,7 @@ import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.RecordAssetNumberValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingOpRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingOpResponseDTO;
@@ -280,6 +283,11 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -294,8 +302,13 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.servlet.ServletContext;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.math.BigDecimal;
+import java.nio.file.Files;
 import java.security.InvalidParameterException;
 import java.sql.Clob;
 import java.sql.SQLException;
@@ -315,6 +328,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
+import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -502,6 +516,12 @@ public class ShopFloorService {
 
     @Autowired
     private OperationCodeService operationCodeService;
+
+    @Autowired
+    private ServletContext context;
+
+    @Autowired
+    private ReportService reportService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -5740,6 +5760,97 @@ public class ShopFloorService {
             specInstOperation = operationCodeService.getPlanSpecificOperation(req.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
         }
         response.setSpecInstOperation(specInstOperation);
+
+        return response;
+    }
+
+    private void writePdf(String filePath, byte[] pdfData) throws IOException {
+        OutputStream pdfOutStream = new FileOutputStream(filePath);
+        pdfOutStream.write(pdfData);
+        pdfOutStream.close();
+    }
+
+    public ReportResponseDTO generateProductIdentFunction(SfeProductIdentRequestDTO req) throws JRException, IOException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        if("Q".equals(req.getLabelOption())) {
+            response = generateProductIdentReport(req, null);
+        } else if (req.getSerialNumbers() != null && req.getSerialNumbers().size() == 1) {
+            response = generateProductIdentReport(req, req.getSerialNumbers().get(0));
+        } else if(req.getSerialNumbers() != null && req.getSerialNumbers().size() > 1){
+            try {
+                String topLevelFolderName = req.getWorkOrder();
+                String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "generatedReports" + File.separator + "workOrderProductInfo";
+                String topLevelTempFolderPath = compiledReportFilePath + File.separator + topLevelFolderName;
+                File file = new File(topLevelTempFolderPath);
+                if (!file.mkdirs()){
+                    return response;
+                }
+                for(String sn : req.getSerialNumbers()){
+                    ReportResponseDTO pdfReport = generateProductIdentReport(req, sn);
+                    writePdf(topLevelTempFolderPath + File.separator + pdfReport.getFilename(), pdfReport.getAttachment());
+                }
+                File topLevelDir = new File(topLevelTempFolderPath);
+                ZipOutputStream configZip = new ZipOutputStream(new FileOutputStream(topLevelTempFolderPath+".zip"));
+                reportService.convertToZipIncludingSubFolders(topLevelDir, configZip, topLevelTempFolderPath);
+                configZip.close();
+                File zipFile = new File(topLevelTempFolderPath+".zip");
+                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                response.setAttachment(zipByteArr);
+                response.setFilename(topLevelFolderName+".zip");
+                if (topLevelDir.exists()) {
+                    FileUtils.forceDelete(topLevelDir);
+                    System.out.println("Traceable reports folder structure deleted.");
+                }
+                if (zipFile.exists()) {
+                    FileUtils.forceDelete(zipFile);
+                    System.out.println("Traceable reports zip file deleted.");
+                }
+            } catch (Exception e) {
+                throw e;
+            }
+        }
+        return response;
+    }
+
+    public ReportResponseDTO generateProductIdentReport(SfeProductIdentRequestDTO req, String serialNumber) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String fileName;
+        if("C".equals(req.getBarcodeLabelOption())) {
+            fileName = "productInfo.jasper";
+        } else {
+            fileName = "productInfoMatrix.jasper";
+        }
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "sfeProductInfo" + File.separator + fileName;
+        List<SfeProductIdentDTO> productIdentList = new ArrayList<>();
+        SfeProductIdentDTO productIdent = new SfeProductIdentDTO(req.getWorkOrder(), req.getPartNumber());
+        GWorkOrders wo = workOrderDAO.getGWorkOrder(req.getWorkOrder(), req.getBusinessUnit());
+        GItemMaster item = itemDAO.getGItemMaster(req.getPartNumber(), req.getBusinessUnit());
+        if(!isNullorEmpty(serialNumber)) {
+            productIdent.setSerialNum(serialNumber);
+        } else {
+            productIdent.setSerialNum(wo.getOrderQty().toString());
+        }
+        productIdent.setPartNumberDesc(item.getPartDesc());
+        productIdentList.add(productIdent);
+        JRBeanCollectionDataSource prodIdentDataSource = new JRBeanCollectionDataSource(productIdentList);
+        Map parameters = new HashMap();
+        if(!isNullorEmpty(serialNumber)) {
+            parameters.put("option", "Serial Number");
+        } else {
+            parameters.put("option", "Quantity");
+        }
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, prodIdentDataSource);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        String filename = req.getWorkOrder();
+        if(!isNullorEmpty(serialNumber)) {
+            filename = fileName + "_" + serialNumber;
+        }
+
+        reportService.exportToPdf(jasperPrint, response, filename + ".pdf");
 
         return response;
     }
