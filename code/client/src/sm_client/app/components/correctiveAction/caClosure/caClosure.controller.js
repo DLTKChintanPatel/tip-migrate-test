@@ -588,6 +588,7 @@ class CaClosureController extends CorrectiveActionController {
                                 reject('unable to save CA Closure');
                             } else {
                                 this.caData.caClosure = data.calineClsList;
+                                this.caLineItem = this.getCALineItem( this.getLetterFromNumber( this.scope.currentNumber ) );
                                 this.domain.setIsCaCreating(false);
                                 this.domain.setIsCaUpdating(false);
                                 if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
@@ -709,6 +710,34 @@ class CaClosureController extends CorrectiveActionController {
         this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
         this.domain.clearMemoText();
         this.updateViews();
+    }
+
+    getCALineItem ( currentLetter ) {
+        if ( currentLetter != '' ) {
+            if ( this.caData.caClosure && this.caData.caClosure.length > 0 ) {
+                for ( let i = 0; i < this.caData.caClosure.length; i++ ) {
+                    if ( this.caData.caClosure[i].caLetter === currentLetter ) {
+                        return this.caData.caClosure[i];
+                    }
+                }
+            }
+        }
+        return {};
+    }
+
+    getLetterFromNumber ( currentNumber ) {
+        if ( currentNumber < 0 ) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if ( currentNumber / 26 < 1 ) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode( ( currentNumber / 26 ) + 64 );
+        }
+        secondLetter = String.fromCharCode( ( currentNumber % 26 ) + 65 );
+        return firstLetter + secondLetter;
     }
 
     updateViews () {
