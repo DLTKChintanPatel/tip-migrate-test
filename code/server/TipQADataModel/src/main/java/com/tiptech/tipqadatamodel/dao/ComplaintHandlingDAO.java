@@ -404,7 +404,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         Root<ChAging> root = criteria.from(ChAging.class);
         criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
                 builder.equal(root.get("businessUnit"), businessUnit));
-//        criteria.orderBy(Order.asc("actionDate"));
+        criteria.orderBy(builder.desc(root.get("actionDate")));
         List<ChAging> actionHistory = session.createQuery(criteria).getResultList();
         return actionHistory;
     }
