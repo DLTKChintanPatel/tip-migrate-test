@@ -1,4 +1,4 @@
-// LINT_TAG 34FB0285C3E5454C1D83D1FF4066B8F0F0A7C35080DAA09BC45FDD9E02332595
+// LINT_TAG 3C9F6BCD24DD5C029DA60DE71B9D1C11B20E4C0B999B1F2C8B8C1AA53664A1A7
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -993,9 +993,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         for (var n = 0; n < fillElements.length; n++) {
             let elemId = this.getElementIdFromID(fillElements[n].id);
             if (elemId != 0) {
-                let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><div class="row"><span class="form-control-feedback glyphicon glyphicon-remove" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></div><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></div></span>`);
                 if (isNaN(fillElements[n].id)) {
-                    html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                    html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><span class="form-control-feedback glyphicon glyphicon-remove" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 }
                 let element = document.getElementById(fillElements[n].id);
                 element = angular.element(element);
@@ -1261,9 +1261,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             let htmlCode = '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp';
             $('#summernote').summernote('pasteHTML', htmlCode);
             this.timeout(() => {
-                let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><div class="row"><div class="col-sm-12"><span class="form-control-feedback glyphicon glyphicon-remove" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></div></div><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
-                    html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                    html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}'}:true"><tipqaui element="element" lang="vm.vari[0]"><span class="form-control-feedback glyphicon glyphicon-remove" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></tipqaui>${this.extraElementArguments()}</span></span>`);
                 }
                 let element = document.getElementById(elementToView.id);
                 element = angular.element(element);
@@ -2027,6 +2027,33 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.domain.recordAssetGroupsGridData[actualIndex].assetValue = value;
             datagrid.selectRowsByIndexes(this.selectedRecordAssetRowIndex);
         }
+    }
+
+    deleteElement ( element ) {
+        this.messageDialogBoxService.show(this.getVariMessage("CONFIRM_CUSTOM_ELEMENT_DELETE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let toBeDeletedElem = this.customDataCaptureView.find(elem => elem.elementId === element.elementId);
+                    if (toBeDeletedElem) {
+                        this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(toBeDeletedElem), 1);
+                        // $($("#summernote").summernote("code")).text()
+                        $('#summernote').summernote("code").replace('&nbsp;<span id="' + toBeDeletedElem.elementId + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp;', '');
+                    // this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace('&nbsp;<span id="' + toBeDeletedElem.elementId + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp;', '');
+                    }
+                    let tempTimeLapseEvent = this.originalTimeLapseEvents.find(x => x.elementId === element.elementId);
+                    if ( tempTimeLapseEvent ) {
+                        this.originalTimeLapseEvents.splice( this.originalTimeLapseEvents.indexOf(tempTimeLapseEvent), 1 );
+                    }
+                    //Update the Piece Level grid
+                    //TODO: Need to investigate whether we can add piece level element to spec inst
+                    // let updatedColumns = this.generateColumnsFromElements();
+                    // let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+                    // if (dataGrid) {
+                    //     dataGrid.option("columns", updatedColumns);
+                    // }
+                    this.domain.dataModified();
+                }
+            });
     }
 }
 
