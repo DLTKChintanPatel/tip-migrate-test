@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
@@ -937,7 +938,11 @@ public class DeviceApprovalService {
         } else {
             workOrder = snUpperLevel.getWorkOrder();
         }
-        List<GWorkOrderStepRoutingDTO> gWoRoutingStepList = deviceApprovalDAO.getWoOperationRoutingSteps(snUpperLevel.getBusinessUnit(), workOrder, snSetup);
+        GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(workOrder, snUpperLevel.getBusinessUnit());
+        List<GWorkOrderStepRoutingDTO> gWoRoutingStepList = null;
+        if(workOrderObj != null && StringHelper.areEqual(snUpperLevel.getUlPartNumber(), workOrderObj.getPartNumber())) {
+            gWoRoutingStepList = deviceApprovalDAO.getWoOperationRoutingSteps(snUpperLevel.getBusinessUnit(), workOrder, snSetup);
+        }
         if (!isNull(gWoRoutingStepList) && !gWoRoutingStepList.isEmpty()) {
             gWoRoutingStepList = gWoRoutingStepList.stream()
                     .sorted(Comparator.comparingLong(GWorkOrderStepRoutingDTO::getStepOrder)
