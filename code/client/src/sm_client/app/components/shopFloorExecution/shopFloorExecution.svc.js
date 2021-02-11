@@ -1,4 +1,4 @@
-// LINT_TAG 1722224554805025FFE68ACE9457E97CA01F8704CD8AB5B68C1ADEB62D254213
+// LINT_TAG EB2A8046AD669378469D2AA7A518EE623DDE160EFE09BAB1F8ED5B20B7146658
 'use strict';
 import $log from 'hlog';
 
@@ -359,7 +359,7 @@ class ShopFloorExecutionService {
     }
 
     // merge problem?
-    getLowerLevelGridColumns(self, userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked) {
+    getLowerLevelGridColumns(self, userCanEdit, isSerialized, sendWoMaterialTransactToOracle) {
         let lang = self.vari[0];
         $log.info("getLowerLevelGridColumns: ", userCanEdit);
         let businessUnitObj = this.dataService.getUser().getUserData().businessUnitObj;
@@ -441,7 +441,7 @@ class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataField":    'llSerialNumber',
-                "allowEditing": userCanEdit,
+                "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang.LOWER_LEVEL_SERIAL_NUMBER,
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined,
                 "cellTemplate": function (container, options) {
@@ -454,7 +454,7 @@ class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataField":    'lotCode',
-                "allowEditing": userCanEdit && !areInventoryItemAndLotCodeLocked,
+                "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang.LOT_CODE,
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined,
                 "cellTemplate": function (container, options) {
@@ -468,7 +468,7 @@ class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'issuedQuantity',
                 "dataType":     'number',
-                "allowEditing": userCanEdit && !areInventoryItemAndLotCodeLocked,
+                "allowEditing": userCanEdit,
                 "caption":      lang.ISSUED_QUANTITY
             },
             {
@@ -613,7 +613,7 @@ class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataType":     'date',
-                "allowEditing": userCanEdit,
+                "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "dataField":    'shelfLifeExpiration',
                 "caption":      lang.SHELF_LIFE_EXPIRATION
             },
@@ -627,7 +627,7 @@ class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataField":    'inventoryItemNumber',
-                "allowEditing": userCanEdit && !areInventoryItemAndLotCodeLocked,
+                "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang.INVENTORY_ITEM_NUMBER,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.inventoryItemNumber;
@@ -639,7 +639,7 @@ class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataField":    'container',
-                "allowEditing": userCanEdit,
+                "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang.CONTAINER,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.container;

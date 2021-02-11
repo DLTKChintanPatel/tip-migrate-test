@@ -1,4 +1,4 @@
-// LINT_TAG F07A2860C797DC1B8254AD2D899DFB3E9594B4EED47A3A423630DEB95ED2838D
+// LINT_TAG 3E8602DD43C3D9B882B6C273347CBCAC107896C0A34ADB20469BFCF5A589F917
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -33,9 +33,6 @@ class ShopFloorExecutionController extends ComponentController {
         let nextDate = new Date(someDate.toJSON());
         $log.info("nextDate:", nextDate);
 
-        // Whether the Business Unit Interface Oracle parameter "Send Work Order Material Transactions to Oracle" is checked
-        this.sendWoMaterialTransactToOracle = false;
-
         if (this.domain.sfeClockState) {
             if (this.domain.sfeClockState.transactType == "O") {
                 this.clockOnActive = false;
@@ -48,6 +45,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+
+        this.sendWoMaterialTransactToOracle = this.userData.businessUnitObj.materialTransaction === "T";
+
         this.shopFloorExecutionService = shopfloorexecutionservice;
         this.tcDetailService = tcDetailService;
         // dropdown values for software types in TC for shop data
@@ -7743,10 +7743,10 @@ class ShopFloorExecutionController extends ComponentController {
         };
     }
 
-    getLowerLevelGridConfig(userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked) {
+    getLowerLevelGridConfig(userCanEdit, isSerialized, sendWoMaterialTransactToOracle) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(self, userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked);
+        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(self, userCanEdit, isSerialized, sendWoMaterialTransactToOracle);
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
         gridConfig.editing = {
@@ -7821,7 +7821,7 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.sendWoMaterialTransactToOracle) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openItemNumberFindForm('${options.rowIndex}')"></i>`)(self.scope));
                         }
                         if (options.data.traceByInventoryItemNumber === 'T') {
@@ -7840,7 +7840,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.sendWoMaterialTransactToOracle) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openItemNumberFindForm(${options.rowIndex})">`;
