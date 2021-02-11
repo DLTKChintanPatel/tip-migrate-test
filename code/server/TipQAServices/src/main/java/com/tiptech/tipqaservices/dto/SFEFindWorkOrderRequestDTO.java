@@ -1,4 +1,4 @@
-// LINT_TAG A8167215748467CB8F61433A9B647598A169C234C9858F7ED5D03D7AF16CC5A9
+// LINT_TAG BBF2345C76652F123B83FE0EB5D42655840ADB9A411952AA8FEBC104216DAA57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,8 @@ public class SFEFindWorkOrderRequestDTO {
     private String warehouse;
     private String hostOrganization;
     private List<String> parametersNeedToBeChecked;
+    private String mrpRouteRev;
+    private boolean checkMrpRouteRev;
 
     public SFEFindWorkOrderRequestDTO () {
     }
@@ -341,5 +343,21 @@ public class SFEFindWorkOrderRequestDTO {
 
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
+    }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
+    }
+
+    public boolean isCheckMrpRouteRev() {
+        return checkMrpRouteRev;
+    }
+
+    public void setCheckMrpRouteRev(boolean checkMrpRouteRev) {
+        this.checkMrpRouteRev = checkMrpRouteRev;
     }
 }
