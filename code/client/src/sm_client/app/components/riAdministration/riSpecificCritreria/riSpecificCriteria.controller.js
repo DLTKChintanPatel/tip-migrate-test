@@ -868,7 +868,7 @@ class RiSpecificCriteriaController extends ComponentController {
             "mode":               'multiple',
             "showCheckBoxesMode": 'none'
         };
-        gridConfig.height = 300;
+        gridConfig.height = 350;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -895,7 +895,7 @@ class RiSpecificCriteriaController extends ComponentController {
     getNewSpecCritWizListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(this.vari[0], this.showError);
-        gridConfig.height = 200;
+        gridConfig.height = 350;
         gridConfig.stateStoring = initGridStateStoring(this, this.newSpecCritGridContainer, this.newSpecCritGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.newSpecCritGridContainer, this.newSpecCritGenericName, this.gridConfigList, this.vari[0], false);
@@ -909,7 +909,7 @@ class RiSpecificCriteriaController extends ComponentController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.stateStoring = initGridStateStoring(this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName);
-        gridConfig.height = 200;
+        gridConfig.height = 350;
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName, this.gridConfigList, this.vari[0], false);
             //Add pivot grid button

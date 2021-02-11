@@ -1,4 +1,4 @@
-// LINT_TAG A374D446810B962A1D6FCBF733971349C1DED28A1C3DF2B4AA45CC51447975B0
+// LINT_TAG AC4D09F43DCA5A72B2D6D166452A276AA305EBC55270D24F04F5F804CDE2BA03
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -33,9 +33,6 @@ class ShopFloorExecutionController extends ComponentController {
         let nextDate = new Date(someDate.toJSON());
         $log.info("nextDate:", nextDate);
 
-        // Whether the Business Unit Interface Oracle parameter "Send Work Order Material Transactions to Oracle" is checked
-        this.sendWoMaterialTransactToOracle = false;
-
         if (this.domain.sfeClockState) {
             if (this.domain.sfeClockState.transactType == "O") {
                 this.clockOnActive = false;
@@ -48,6 +45,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+
+        this.sendWoMaterialTransactToOracle = this.userData.businessUnitObj.materialTransaction === "T";
+
         this.shopFloorExecutionService = shopfloorexecutionservice;
         this.tcDetailService = tcDetailService;
         // dropdown values for software types in TC for shop data
@@ -164,6 +164,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.readonlyOpSteps = false;
         this.hasSelectedLotCode = false;
         this.selectedLotCode = null;
+        this.selectedSerialNumber = null;
+        this.selectedLotCodeDisabled = true;
+        this.hasSelectedSerialNumberChanged = false;
         this.domain.opQuickGridDoNotSelectRow = false;
         this.productIdentReport = {};
 
@@ -1492,7 +1495,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (operationsList && operationsList.length > 0) {
             let rowToBeSelected = {};
             for (let i = 0; i < operationsList.length; i++) {
-                if (operationsList[i].operationStatus != "C") {
+                if (operationsList[i].operationStatus != "C" && operationsList[i].launchExternalType != "P") {
                     rowToBeSelected = operationsList[i];
                     break;
                 }
@@ -7751,10 +7754,10 @@ class ShopFloorExecutionController extends ComponentController {
         };
     }
 
-    getLowerLevelGridConfig(userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked) {
+    getLowerLevelGridConfig(userCanEdit, isSerialized, sendWoMaterialTransactToOracle) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(self, userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked);
+        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(self, userCanEdit, isSerialized, sendWoMaterialTransactToOracle);
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
         gridConfig.editing = {
@@ -7829,7 +7832,7 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.sendWoMaterialTransactToOracle) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openItemNumberFindForm('${options.rowIndex}')"></i>`)(self.scope));
                         }
                         if (options.data.traceByInventoryItemNumber === 'T') {
@@ -7848,7 +7851,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.sendWoMaterialTransactToOracle) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openItemNumberFindForm(${options.rowIndex})">`;
@@ -10509,6 +10512,12 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.currentLowerRecord.traceByInventoryItemNumber == 'T') { // TODO: what will happen for multiple traceable record with trace by inventory = checked and unchecked
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
+            } else if (gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer).filter(item => item.traceBySerialNumber == 'T').length >= 1 && this.userData.businessUnitObj.materialTransaction == 'T') {
+                if (gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer).length == 1) {
+                    this.openTransactMaterialSerialLotCodePrompt();
+                } else {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage('ONLY_A_SINGLE_LOWER_LEVEL_CONFIGURATION_CAN_BE_SELECTED_FOR_TRANSACT_MATERIAL_WITH_TRACE_BY_SERIAL'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             } else if (this.currentLowerRecord.traceByLotCode == 'T') {
                 this.openTransactMaterialLotCodePrompt();
             } else if (this.currentLowerRecord.traceByLotCode == 'F' && this.currentLowerRecord.traceByInventoryItemNumber == 'F' && this.currentLowerRecord.traceBySerialNumber == 'F') {
@@ -10564,7 +10573,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.suppressingMatAllocForInventory) {
             this.getLowerLevelTransactMaterialGridData({
                 "lotNumber": inventoryItemLotCode || this.hasSelectedLotCode ? inventoryItemLotCode : this.currentLowerRecord.lotCode,
-                "serialnum": this.currentLowerRecord.llSerialNumber
+                "serialnum": this.selectedSerialNumber ? this.selectedSerialNumber : this.currentLowerRecord.llSerialNumber
             })
                 .then(data => {
                     this.initialDataForTransactMaterialModal();
@@ -11082,6 +11091,9 @@ class ShopFloorExecutionController extends ComponentController {
             lowerRecord.llPartRevision =  this.currentSelectedTransactionModalRecord ? this.currentSelectedTransactionModalRecord.partRevision
                 : lowerRecord.llPartRevision;
         }
+        if (this.selectedSerialNumber) {
+            lowerRecord.llSerialNumber = this.selectedSerialNumber;
+        }
         if (!lowerRecord.isInserted) {
             lowerRecord.isModified = true;
         }
@@ -11295,6 +11307,70 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.isNullOrEmpty(this.tempInventoryItemData.dateContainerOpened) && !this.isNullOrEmpty(this.tempshelfLifeDaysWip)) {
             this.tempInventoryItemData.shelfLifeWipExpirationDate.setDate(this.tempInventoryItemData.dateContainerOpened.getDate() + this.tempshelfLifeDaysWip);
         }
+    }
+
+    openTransactMaterialSerialLotCodePrompt () {
+        this.selectedSerialNumber = this.currentLowerRecord.llSerialNumber;
+        this.hasSelectedLotCode = true;
+        this.selectedLotCodeDisabled = true;
+        this.hasSelectedSerialNumberChanged = false;
+        this.selectedSerialNumberChanged().then(() => {
+            angular.element('#transactMaterialSerialLotCodePrompt').modal('show');
+            this.selectInput("selectedTransactMaterialSerialNumber");
+        });
+    }
+
+    selectedSerialNumberChanged () {
+        this.hasSelectedSerialNumberChanged = false;
+        if (this.selectedSerialNumber && this.currentLowerRecord && this.currentLowerRecord.llPartNumber) {
+            let params = {
+                "serialNumber": this.selectedSerialNumber,
+                "partNumber":   this.currentLowerRecord.llPartNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.lookupLotCode(params).then(result => result.data).then(data => {
+                if (data.message) {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.lotCodes && data.lotCodes.length > 0) {
+                        this.selectedLotCodeDisabled = true;
+                        this.selectedLotCode = data.lotCodes[0];
+                    } else {
+                        this.selectedLotCodeDisabled = false;
+                        this.selectedLotCode = null;
+                    }
+                }
+            });
+        } else {
+            this.selectedLotCodeDisabled = true;
+            this.selectedLotCode = null;
+            return this.$q.resolve({});
+        }
+    }
+
+    clearTransactMaterialSerialLotCodeData () {
+        this.selectedSerialNumber = null;
+        this.selectedLotCode = null;
+        this.selectedLotCodeDisabled = true;
+        this.hasSelectedSerialNumberChanged = false;
+    }
+
+    selectTransactMaterialSerialLotCode () {
+        let promise;
+        if (this.hasSelectedSerialNumberChanged) {
+            promise = this.selectedSerialNumberChanged();
+        } else {
+            promise = this.$q.resolve([]);
+        }
+        promise.then(() => {
+            if (!this.selectedSerialNumber || !this.selectedLotCode) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage('THE_ASSOCIATED_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_CAN_OCCUR'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                angular.element('#transactMaterialSerialLotCodePrompt').modal('hide');
+                this.appliedThroughInventoryItemNumber = false;
+                this.actualOpenTransactMaterialModal(this.selectedLotCode);
+            }
+        });
     }
 
     transactMaterialModalClickTransactMain (issuedQuantity) {
@@ -14546,7 +14622,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings();
                 }
-                if (element.elementType === 'spcDataEntry' || element.elementType === 'number') {
+                if (element.elementType === 'spcDataEntry') {
                     this.customElementData[element.bindValue] = true;
                     element.startSessionEventName = 'startSessionEvent';
                     element.viewPastResultsEventName = 'viewPastResultsEvent';

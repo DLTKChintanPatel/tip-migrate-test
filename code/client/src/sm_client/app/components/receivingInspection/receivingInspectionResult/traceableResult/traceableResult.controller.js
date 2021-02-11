@@ -153,6 +153,8 @@ class TraceableResultController extends RIResultController {
             } else {
                 this.domain.modifiedRiIdentRec.transactList = data.transactList;
                 this.domain.RITraceableResultData = this.domain.modifiedRiIdentRec.transactList;
+                let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+                dataGrid.deselectAll();
             }
         });
     }

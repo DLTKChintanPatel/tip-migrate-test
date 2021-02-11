@@ -1,5 +1,5 @@
 
-// LINT_TAG AD9B0E1E1B07ACAB8255F7C7D4482A119B7B4BEF82ED326358136A02F0CF8611
+// LINT_TAG BF6B9FB94D808FD4C89DE8C6896E74E1F1E5DE144A76AC9C10F84085E01A4CED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9606,6 +9606,10 @@ class DataService {
 
     checkSerialsForNcHoldStatus(params) {
         return this.doPut('nc/checkSerialsForNcHoldStatus', params);
+    }
+
+    lookupLotCode (params) {
+        return this.doPut('traceableConfiguration/lookupLotCode', params);
     }
 
     static factory($q, $http, restService) {
