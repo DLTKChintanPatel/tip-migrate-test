@@ -113,8 +113,10 @@ public class InterfaceERPService extends BaseBackgroundService {
         try {
             agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
                     request.getMrpType(), request.getAgentType(), request.getInterfaceType());
-            logger.log(Level.DEBUG, " The AGENT INFORMATION is : "+agentInfo);
-            response = processAgent(request, agentInfo);
+            if(agentInfo != null) {
+                logger.log(Level.DEBUG, " The AGENT INFORMATION is : " + agentInfo);
+                response = processAgent(request, agentInfo);
+            }
 
         } catch (Exception ex) {
             logger.error("InterfaceERPService.processScheduledAgent Exception ", ex);
