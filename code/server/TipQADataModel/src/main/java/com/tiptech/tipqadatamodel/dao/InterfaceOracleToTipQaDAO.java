@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -1201,6 +1202,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, OracleToQAOptions agentOptions, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         try {
+            logger.log(Level.INFO, "TEMP-WOBOM log: Starting wo bom staging: " + dateUtils.getCurrentDBDate());
+
             StgBomUpper lastStgUpperProcessed = new StgBomUpper();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM", logs);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER_BOM");
@@ -1210,9 +1213,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             Date currentDate = null;
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
+            logger.log(Level.INFO, "TEMP-WOBOM log: After fetching hostDate: " + dateUtils.getCurrentDBDate());
+
             if (!isNull(sessionFactoryORA)) {
                 Session session = null;
                 try {
+                    logger.log(Level.INFO, "TEMP-WOBOM log: Before hostDate: " + dateUtils.getCurrentDBDate());
+
                     session = sessionFactoryORA.openSession();
                     Boolean isMainViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_V", agentInfo);
                     Boolean isDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_DV", agentInfo);
@@ -1233,6 +1240,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String viewName = "TIPQA_WOBOM_DV";
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order BOM Deletion View: " + viewName + " is missing");        
                     }
+
+                    logger.log(Level.INFO, "TEMP-WOBOM log: After hostDate: " + dateUtils.getCurrentDBDate());
 
                     StringBuilder sql = new StringBuilder(1024);
                     sql.append("SELECT * FROM ( ");
@@ -1300,8 +1309,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     //List<Object[]> hostWoBomList = query.list();
                     Object queryList = query.list();
+
+                    logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching ERP records: " + dateUtils.getCurrentDBDate());
+
                     List<Object[]> hostWoBomList = (List<Object[]>) queryList;
+                    logger.log(Level.INFO, "TEMP-WOBOM log: After fetching ERP records: " + dateUtils.getCurrentDBDate());
+                    int cnt = 1;
                     for (Object[] queryResult: hostWoBomList) {
+                        logger.log(Level.INFO, "TEMP-WOBOM log: Starting staging loop records: " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
+
                         String workOrder = (String) queryResult[5];
                         String businessUnit = agentInfo.getBusinessUnit();
                         //check if exist in STG  WO table, if yes do the rest, if not call processWorkOrder with the work order number
@@ -1316,7 +1332,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String transType = queryResult[1] == null ? null : queryResult[1].toString();
                         String typeRecord = queryResult[2].toString();
 
+                        logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching stgbomUpper at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
                         StgBomUpper stgBomUpper = stgBomDAO.getStgWoBomUpper(queryResult, agentInfo, orgIdCodeMap);
+                        logger.log(Level.INFO, "TEMP-WOBOM log: After fetching stgbomUpper at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
                         stgBomUpper.setTransType("BILL".equals(typeRecord) ? transType : "A");
                         stgBomUpper.setHostLastModifiedDate(hostRecordDate);
 
@@ -1328,23 +1346,29 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 && Objects.equals(stgBomUpper.getWorkOrder(), lastStgUpperProcessed.getWorkOrder())
                                 && Objects.equals(stgBomUpper.getBomConfigId(), lastStgUpperProcessed.getBomConfigId());
                         if (shouldInsertUpper && !isAlreadyInserted) {
+                            logger.log(Level.INFO, "TEMP-WOBOM log: Before saving stgbomUpper at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
                             response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
+                            logger.log(Level.INFO, "TEMP-WOBOM log: Before saving stgbomUpper at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
                             lastStgUpperProcessed = stgBomUpper;
                         }
-
+                        logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
                         StgBomLower stgBomLower = stgBomDAO.getStgWoBomLower(queryResult, agentInfo);
-
+                        logger.log(Level.INFO, "TEMP-WOBOM log: After fetching stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
                         stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
                         stgBomLower.setTransType(transType);
 
                         Boolean shouldSkipLower = "BILL".equals(typeRecord);
 
                         if (!shouldSkipLower) {
+                            logger.log(Level.INFO, "TEMP-WOBOM log: Before saving stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
                             response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
+                            logger.log(Level.INFO, "TEMP-WOBOM log: After saving stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
                         }
                         if (currentDate == null || (currentDate != null && hostRecordDate.after(currentDate))) {
                             currentDate = hostRecordDate;
                         }
+                        logger.log(Level.INFO, "TEMP-WOBOM log: Ending staging loop records at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
+                        cnt++;
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -1352,6 +1376,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         session.close();
                     }
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Bom", logs);
+                    logger.log(Level.DEBUG, "Finalizing staging " + dateUtils.getCurrentDBDate() );
                 }
             }
         } catch (Exception e) {
