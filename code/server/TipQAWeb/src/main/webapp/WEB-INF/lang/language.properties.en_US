@@ -10147,3 +10147,4 @@ PLEASE_SET_THE_INITIAL_DOCUMENT_REVISION=Please set the Initial Document Revisio
 THE_OPERATION_IS_ENABLED_FOR_CUSTOM_DATA_CAPTURE_BUT_NO_DATA_SEGMENT_HAS_BEEN_ASSOCIATED = The operation is enabled for custom data capture but no data segment has been associated.
 WORK_CENTER_RELATED = Work Center Related
 ALLOW_ORGANIOZATION_FILTERING = Allow Organization Filtering
+PLEASE_ENTER_VALID_BUSINESS_UNIT = Please Enter Valid Business Unit
