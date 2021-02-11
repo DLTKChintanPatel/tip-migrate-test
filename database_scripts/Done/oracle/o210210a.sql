@@ -1,19 +1,18 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-   mods by: Chintan Patel	
-   date: 02/09/2021
+    mods by: Enosis
+       date: 02/10/2021
    versions: 10.0.0.16
-   issue: TWJ-3588
-   desc: Add new parameter AllowOrgIdFiltering in Json Field data FOR DELTEK
+      issue: TWJ-3768
+       desc: Insert associated rows from RI_TRANSACT to RI_SERIAL table if the row is not already present in RI_SERIAL table. 
 */
-
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o210209a';
+  filename := 'o210210a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -26,16 +25,24 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-		Execute Immediate
-		'UPDATE G_AGENT_OPTIONS SET AGENT_OPTIONS = REPLACE(AGENT_OPTIONS,''"TDeltekToQAOptions.Data":{'',''"TDeltekToQAOptions.Data":{"AllowOrgIdFiltering":true,'') 
-		 where AGENT_OPTIONS_PK in(SELECT INTERFACE_OPTIONS_PK FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = ''DELTEK'' OR SERVICE_TYPE = ''TIPQA'')';
+    Execute Immediate
+		'INSERT INTO RI_SERIAL (RECEIVER_NUM, PART_NUMBER, RI_SERIAL_SN, RI_STATUS, R_STATUS, BUSINESS_UNIT)
+    SELECT DISTINCT rt.RECEIVER_NUM, rt.PART_NUMBER, rt.BEGINNING_SN, ''O'', ''A'', rt.BUSINESS_UNIT
+    FROM RI_TRANSACT rt 
+    LEFT JOIN RI_SERIAL rs 
+    ON rt.RECEIVER_NUM = rs.RECEIVER_NUM 
+    AND rt.PART_NUMBER = rs.PART_NUMBER 
+    AND rt.BEGINNING_SN = rs.RI_SERIAL_SN 
+    AND rt.BUSINESS_UNIT = rs.BUSINESS_UNIT 
+    WHERE rt.BEGINNING_SN IS NOT NULL
+    AND rt.R_STATUS = ''A''
+    AND rs.RI_SERIAL_PK IS NULL';
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
-      commit;
+	  commit;
 	  
     end;
   End If;	 

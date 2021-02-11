@@ -1,4 +1,4 @@
-// LINT_TAG FCF9399C8760A877C661A57AA8408B97BB0C5F7E261F23446A6796A8720633B1
+// LINT_TAG AB98347C3A780707F0DCD9CDC6E3E5A2010FEE0DF30FABC8624BCD12D49349A8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2067,6 +2067,8 @@ public class ManufacturingPlanService {
         findWorkOrderReqDto.setPartRevision(plan.getPartRevision());
         findWorkOrderReqDto.setAlternate(plan.getAlternate());
         findWorkOrderReqDto.setCheckAlternate(true);
+        findWorkOrderReqDto.setMrpRouteRev(plan.getMrpRouteRev());
+        findWorkOrderReqDto.setCheckMrpRouteRev(true);
         findWorkOrderReqDto.setExcludeWorkOrderOpSteps(!increment);
         SFEWorkOrderListResponseDTO findResponse = shopFloorService.findWorkOrderList(findWorkOrderReqDto);
         List<SFEWorkOrderDTO> findWorkList = findResponse.getList();

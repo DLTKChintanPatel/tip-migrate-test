@@ -3898,7 +3898,13 @@ public class InspectionService {
         ipRec.setBusinessUnit( userInfo.getBusinessUnit() );
         List<String> businessUnits = businessUnitService.getBusinessUnitList( req.getIpRec().getBusinessUnit() );
         
-        List<IPInspectRecord> ipListData = inspectionDAO.getIPInspectList( businessUnits, ipRec.getWorkOrder(), ipRec.getOperationCode(), ipRec.getStepOrder(), ipRec.getStepOrderSub(), ipRec.getPartNumber(), userInfo.getRestrictCustomer() );
+        List<IPInspectRecord> ipListDataTemp = inspectionDAO.getIPInspectList( businessUnits, ipRec.getWorkOrder(), ipRec.getOperationCode(), ipRec.getStepOrder(), ipRec.getStepOrderSub(), ipRec.getPartNumber(), userInfo.getRestrictCustomer() );
+        List<IPInspectRecord> ipListData = new ArrayList<>();
+        for(IPInspectRecord ipRecord : ipListDataTemp) {
+            if(!ipRecord.getIpsn().equals(req.getIpRec().getIpsn())) {
+                ipListData.add(ipRecord);
+            }
+        }
         List<Long> ipsnList = new ArrayList<>();
         for ( IPInspectRecord ipListData1 : ipListData ) {
             ipsnList.add( ipListData1.getIpsn() );
@@ -4331,24 +4337,13 @@ public class InspectionService {
         }
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
-        //Session session = sessionFactory.getCurrentSession();
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-        try {
-            if ( req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0 ) {
-                response = createFirstReceipt( req, ipSetup, session );
-            } else {
-                response = updateFirstReceipt( req, ipSetup, session );
-            }
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            tx.rollback();
-            session.close();
-            throw e;
+        Session session = sessionFactory.getCurrentSession();
+
+        if (req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0) {
+            response = createFirstReceipt(req, ipSetup, session);
+        } else {
+            response = updateFirstReceipt(req, ipSetup, session);
         }
-        
         return response;
     }
     
@@ -6214,7 +6209,14 @@ public class InspectionService {
     private ipDuplicateDTO checkForDuplicateIP(IPInspectionResponseDTO req) {
         ipDuplicateDTO warning = new ipDuplicateDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getIpRec().getBusinessUnit());
-        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), null);
+        List<IPInspectRecord> ipListTemp = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), null);
+        List<IPInspectRecord> ipList = new ArrayList<>();
+        for(IPInspectRecord ipRecord : ipListTemp) {
+            if(!ipRecord.getIpsn().equals(req.getIpRec().getIpsn())) {
+                ipList.add(ipRecord);
+            }
+        }
+
         if (ipList.isEmpty()) {
             return warning;
         }

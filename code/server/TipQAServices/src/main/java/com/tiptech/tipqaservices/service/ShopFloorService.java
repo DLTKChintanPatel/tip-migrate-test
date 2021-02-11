@@ -1,4 +1,4 @@
-// LINT_TAG 10AD1FF2644B78C668831A8315332823351287B17419B199C34636C3FC4BE954
+// LINT_TAG B7828529B34F4C8E76F25AF4F38731518B513E410FE675B799D5796C56539BF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2685,6 +2685,12 @@ public class ShopFloorService {
             } else {
                 criteria.add( " G_WORK_ORDERS.ALTERNATE IS NULL " );
             }
+        }
+
+        if(!isNullorEmpty(req.getMrpRouteRev())) {
+            criteria.add( " G_WORK_ORDERS.MRP_ROUTE_REV = '"+ req.getMrpRouteRev() + "' " );
+        } else if (req.isCheckMrpRouteRev()) {
+            criteria.add( " (G_WORK_ORDERS.MRP_ROUTE_REV IS NULL OR G_WORK_ORDERS.MRP_ROUTE_REV = '')" );
         }
         
         if ("S".equals(req.getTraceMethod())) {

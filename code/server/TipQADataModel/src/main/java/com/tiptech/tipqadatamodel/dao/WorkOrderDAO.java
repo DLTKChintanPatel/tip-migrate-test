@@ -1,4 +1,4 @@
-// LINT_TAG 25020139C30AAA184A46CB6FF0E09054BE5763580ABC7A02E69E973C869A1300
+// LINT_TAG CB95A0C9957518CB5CB7928CB1CD922755033B6DCB9014FCABE6151FD3920A31
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -53,11 +53,7 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -2876,11 +2872,42 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("routeRev", routeRev == null ? 0L : routeRev);
         List<Object[]> queryResult = query.list();
 
-        List<WoOpStepResultDTO> resultList = new ArrayList<>();
+        Map<Long, Map<Long,List<WoOpStepResultDTO>>>  opStepResultMapByPlanNumberAndPlanRev = new TreeMap<>();
+        Map<Long, List<WoOpStepResultDTO>> opStepResultListMapByPlanRev = null;
+        List<WoOpStepResultDTO> opStepResultList = null;
         for (Object[] element : queryResult) {
             WoOpStepResultDTO record = new WoOpStepResultDTO(element);
-            resultList.add(record);
+
+            if(opStepResultMapByPlanNumberAndPlanRev.containsKey(record.getPlanNumber())) {
+                opStepResultListMapByPlanRev = opStepResultMapByPlanNumberAndPlanRev.get(record.getPlanNumber());
+            } else {
+                opStepResultListMapByPlanRev = new TreeMap<>(Collections.reverseOrder());   //Reverse order since we need only the Max plan rev for every plan number
+            }
+            if(opStepResultListMapByPlanRev.containsKey(record.getPlanRevision())) {
+                opStepResultList = opStepResultListMapByPlanRev.get(record.getPlanRevision());
+            } else {
+                opStepResultList = new ArrayList<>();
+            }
+            opStepResultList.add(record);
+            opStepResultListMapByPlanRev.put(record.getPlanRevision(), opStepResultList);
+            opStepResultMapByPlanNumberAndPlanRev.put(record.getPlanNumber(), opStepResultListMapByPlanRev);
         }
+
+        List<WoOpStepResultDTO> resultList = new ArrayList<>();
+        Iterator<Map.Entry<Long, Map<Long,List<WoOpStepResultDTO>>>>  opStepResultMapByPlanNumberIter = opStepResultMapByPlanNumberAndPlanRev.entrySet().iterator();
+        Map.Entry<Long, Map<Long,List<WoOpStepResultDTO>>> opStepResultMapByPlanNumberEntry = null;
+        Iterator<Map.Entry<Long, List<WoOpStepResultDTO>>> opStepResultListMapByPlanRevIter = null;
+        while(opStepResultMapByPlanNumberIter.hasNext()) {
+            opStepResultMapByPlanNumberEntry = opStepResultMapByPlanNumberIter.next();
+            opStepResultListMapByPlanRevIter = opStepResultMapByPlanNumberEntry.getValue().entrySet().iterator();
+            if(opStepResultListMapByPlanRevIter.hasNext()) {
+                resultList.addAll(opStepResultListMapByPlanRevIter.next().getValue());
+            }
+        }
+
+        //sorting the list with STEP_ORDER and STEP_ORDER_SUB
+        resultList.sort(Comparator.comparing(WoOpStepResultDTO::getStepOrder).thenComparing(WoOpStepResultDTO::getStepOrderSub));
+
         return resultList;
     }
     
