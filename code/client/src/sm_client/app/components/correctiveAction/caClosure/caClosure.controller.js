@@ -656,8 +656,8 @@ class CaClosureController extends CorrectiveActionController {
         let self = this;
         this.saveData().then( () => {
             self.scope.currentNumber--;
-            //self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
-            self.caLineItem = nextLine;
+            // self.caLineItem = nextLine;
+            self.caLineItem = self.getCALineItem( self.getLetterFromNumber( self.scope.currentNumber ) );
             self.updateViews();
         } );
     }
@@ -671,8 +671,9 @@ class CaClosureController extends CorrectiveActionController {
         let self = this;
         this.saveData().then( () => {
             self.scope.currentNumber++;
-            //self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
-            self.caLineItem = nextLine;
+            // self.caLineItem = nextLine;
+            self.caLineItem = self.getCALineItem( self.getLetterFromNumber( self.scope.currentNumber ) );
+            
             self.updateViews();
         } );
     }
@@ -750,7 +751,9 @@ class CaClosureController extends CorrectiveActionController {
         this.closureAttachSettings.attachmentGrp = this.caRecord ? this.caLineItem.attachmentGrp : 0;
         if (this.caRecord && this.caLineItem) {
             this.resetMemoTextFlags();
-            this.loadMemoTextForLetter();
+            this.timeout(() => {
+                this.loadMemoTextForLetter();
+            }, 100);
         }
         this.assingViewDataSources( this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView);
     }
