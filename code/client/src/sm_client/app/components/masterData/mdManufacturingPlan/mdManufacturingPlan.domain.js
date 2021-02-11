@@ -33,6 +33,14 @@ class MdManufacturingPlanDomain {
         this.summeryChanges = [];
     }
 
+    ifMfgPlanLatest() {
+        let isLatest = false;
+        if(this.currentSelectedRecord) {
+            isLatest = this.currentSelectedRecord.planRevision == this.currentSelectedRecord.latestPlanRevision;
+        }
+        return isLatest;
+    }
+
     clearFlags() {
         this.recordEdited = false;
         this.newRecord = false;
