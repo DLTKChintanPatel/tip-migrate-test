@@ -16,7 +16,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         var self = this;
         this.domain.routeScreenReadOnly = false;
         if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ||
-                (this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision) || this.planAccessType != 'E') {
+                !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
             this.domain.routeScreenReadOnly = true;
             if ( !this.userData.menuAccessMap.MDfrmRouting953 ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
@@ -47,7 +47,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             this.domain.routeScreenReadOnly = this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953;
             this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
             || this.domain.currentSelectedRecord.rStatus == 'I';
-            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.planAccessType != 'E' || (this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision);
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.planAccessType != 'E' || !this.domain.ifMfgPlanLatest();
         } );
 
         $scope.$on("MASS_UPDATE_WORK_ORDER", () => {
