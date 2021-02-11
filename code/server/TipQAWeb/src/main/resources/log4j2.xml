@@ -59,18 +59,18 @@
         </Logger>
 
         <!-- Log SQL statements -->
-        <Logger name="org.hibernate.SQL" level="INFO" additivity="false">
+        <Logger name="org.hibernate.SQL" level="ERROR" additivity="false">
             <AppenderRef ref="HibernateRollingFile" />
         </Logger>
 
         <!-- Log JDBC bind parameters -->
-        <Logger name="org.hibernate.type.descriptor.sql" level="INFO" additivity="false">
+        <Logger name="org.hibernate.type.descriptor.sql" level="ERROR" additivity="false">
             <AppenderRef ref="HibernateRollingFile" />
         </Logger>
         <Root level="ALL">
-            <AppenderRef ref="Console" level="INFO"/>
-            <AppenderRef ref="RollingFile" level="INFO"/>
-            <AppenderRef ref="HibernateRollingFile" level="INFO"/>
+            <AppenderRef ref="Console" level="ERROR"/>
+            <AppenderRef ref="RollingFile" level="ERROR"/>
+            <AppenderRef ref="HibernateRollingFile" level="ERROR"/>
         </Root>
     </Loggers>
 </Configuration>
