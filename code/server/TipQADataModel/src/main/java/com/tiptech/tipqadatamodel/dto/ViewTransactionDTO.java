@@ -1,4 +1,4 @@
-// LINT_TAG 448702F232380EF86D667A503AC5A223CDFC017DECD15FA267810E60211823ED
+// LINT_TAG 97D3B0936FF7BFCFA3572342B8BB4ABB49A35AF7049880CABB5E26A27618B446
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -39,6 +39,13 @@ public class ViewTransactionDTO {
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date shelfLifeWipExpirationDate;
+    private String revisedBy;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date roomTemperatureExpirationDate;
     
     
     //RI_PO_LINE_ITEM
@@ -117,6 +124,9 @@ public class ViewTransactionDTO {
         this.transactionSn = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;i++;
         this.statusType = (String) element[i++];
         this.shelfLifeWipExpirationDate = (Date)element[i++];
+        this.dateRevised = (Date) element[i++];
+        this.revisedBy = (String) element[i++];
+        this.roomTemperatureExpirationDate = (Date) element[i++];
         if(this.requalificationLimit != null && this.requalificationPerformed != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
         }

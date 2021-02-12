@@ -1,4 +1,4 @@
-// LINT_TAG 7B500B999B757E4B406E9ADD072E1F9E3A3680931EC0B9C08EC3B5DB748D5ADB
+// LINT_TAG B074E00CC007843816236259CC025A49E5AE07206DD2261301C6720B75C91BD0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -295,7 +295,7 @@ public class ReportService {
                     }
                     if (fieldValueObject != null) {
                         if (fieldValueObject instanceof BigDecimal) {
-                            fieldValueObject = ((BigDecimal) fieldValueObject).stripTrailingZeros();
+                            fieldValueObject = ((BigDecimal) fieldValueObject).stripTrailingZeros().toPlainString();
                         }
                         if(!field.getName().equals("caSummary") && !fieldValueObject.toString().isEmpty() && identMap.get(fkey) != null) {
                             objectToFill.add(new LabelValuePairDTO(identMap.get(fkey), fieldValueObject.toString()));
@@ -322,7 +322,7 @@ public class ReportService {
                 }
                 if (fieldValueObject != null) {
                     if (fieldValueObject instanceof BigDecimal) {
-                        fieldValueObject = ((BigDecimal) fieldValueObject).stripTrailingZeros();
+                        fieldValueObject = ((BigDecimal) fieldValueObject).stripTrailingZeros().toPlainString();
                     }
                     if(!key.equals("identification.caSummary") && !fieldValueObject.toString().isEmpty() && lablesToPrint.get(key) != null) {
                         objectToFill.add(new LabelValuePairDTO(lablesToPrint.get(key), fieldValueObject.toString()));
