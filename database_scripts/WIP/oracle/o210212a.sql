@@ -42,6 +42,9 @@ BEGIN
           VALUES (AcSecGroup, 'F', 'T', 'T', 'T', 'T', BusinessUnit, 'F', 'F', 'F', 'F', 'F', 'F', 'T', 'F', 'T', 'F', 'F', 'T', 'F', 'F', 'F', 'F', 'F');
 
 		 END IF;
+		 EXCEPTION
+		 WHEN no_data_found THEN
+			NULL;
 		END;
 	   END LOOP; 
 	   CLOSE ac_security_group_cursor; 
