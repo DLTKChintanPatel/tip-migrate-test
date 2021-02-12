@@ -10156,3 +10156,7 @@ BARCODE_LABEL_OPTION = Barcode Label Option
 LABEL_OPTION = Label Option
 CODE_39 = Code 39
 DATA_MATRIX = Data Matrix
+SERIAL_NUMBER_LABEL_VERSION_6_3_X_4=Serial Number Label - Version 6\: 3" x 4"
+SERIAL_NUMBERS_FOR_LABEL = Serial Numbers for Label
+PRINT_ALL_SERIAL_NUMBERS = Print all Serial Numbers
+PRINT_SELECTED_SERIAL_NUMBERS = Print Currently Selected Serial Numbers
