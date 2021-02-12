@@ -1111,7 +1111,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactory.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             addHostOrganizationQueryParamValue(agentOptions, query);
-            setOrganizationIdFilterParameter(agentOptions, query);
+            if (agentOptions.allowOrgIdFilteringWorkCenter) {
+                setOrganizationIdFilterParameter(agentOptions, query);
+            }
             hostWorkCenters = getQueryResultFromERP(query, lastRan, agentInfo);
         } finally {
             if(session != null) {
