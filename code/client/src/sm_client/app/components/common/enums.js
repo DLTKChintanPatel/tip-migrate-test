@@ -1,5 +1,5 @@
 
-// LINT_TAG A0F5EB125D7E429B498761248F5CB36BA90A3BD3582D40E303BA7A0A79FFC05
+// LINT_TAG 63ABE8663C96C16ECF8F8E9D36BCBD5F84AFFD49D9341C80E0421CFDDC65C99F
 'use strict';
 
 class Enums {
@@ -759,6 +759,8 @@ class Enums {
         this.FIRST_RECEIPT_HISTORY_LIST_GENERIC_NAME = "firstReceiptHistoryListGenericName";
         this.RI_MASTER_SAMPLING_HISTORY_LIST_GRID_CONTAINER = "riSamplingHistoryListContainer";
         this.RI_MASTER_SAMPLING_HISTORY_LIST_GENERIC_NAME = "riSamplingHistoryListGenericName";
+        this.RI_PRINT_SERIAL_LABEL_GRID_CONTAINER = 'riPrintSerialLabelGridContainer';
+        this.RI_PRINT_SERIAL_LABEL_GRID_GENERIC_NAME = 'riPrintSerialLabelGridGenericName';
 
         //TM
         this.TM_SKILL_LEVEL_LIST_GRID_CONTAINER = "tmSkillLevelListGridContainer";
