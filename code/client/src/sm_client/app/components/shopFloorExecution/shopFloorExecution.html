@@ -438,8 +438,58 @@
                 </div>
             </div>
             <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary pull-left" ng-disabled="vm.productIdentReportDisabled()" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-click="vm.triggerProductIdentReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 <button type="button" class="btn btn-sm btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="!vm.canCreateConfig" ng-click="vm.clickConfiguration()">{{vm.vari[0].CREATE_CONFIGURATION}}</button>
                 <button type="button" class="btn btn-sm btn-primary" ng-click="vm.serialNumbersModalClickOk()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Product Ident Report -->
+<div class="modal" id="productIdentReportModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">{{vm.vari[0].PRINT_LABELS}}</h3>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6">
+                        <div class="row">
+                            <h5 class="modal-title">{{vm.vari[0].BARCODE_LABEL_OPTION}}</h5>
+                        </div>
+                        <div class="row">
+                            <input type="radio"  ng-model="vm.productIdentReport.barcodeLabelOption" 
+                                value="C">
+                            <label ">{{vm.vari[0].CODE_39}}</label>
+                        </div>
+                        <div class="row">
+                            <input type="radio" ng-model="vm.productIdentReport.barcodeLabelOption"
+                                value="D">
+                            <label>{{vm.vari[0].DATA_MATRIX}}</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="row">
+                            <h5 class="modal-title">{{vm.vari[0].LABEL_OPTION}}</h5>
+                        </div>
+                        <div class="row">
+                            <input type="radio"  ng-model="vm.productIdentReport.labelOption" 
+                                value="S" ng-disabled="vm.productIdentReport.optionDisabled"/>
+                            <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
+                        </div>
+                        <div class="row">
+                            <input type="radio"  ng-model="vm.productIdentReport.labelOption"
+                                value="Q" ng-disabled="vm.productIdentReport.optionDisabled"/>
+                            <label>{{vm.vari[0].QUANTITY}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-click="vm.prepProductIdentReportFunction()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -2105,6 +2155,52 @@
         </div>
     </div>
 </div>
+
+<!-- Transact Material Serial Number / Lot Code Prompt -->
+<div class="modal" id="transactMaterialSerialLotCodePrompt" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; max-width: 450px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 style="font-weight: bold;">{{vm.vari[0].TRANSACT_MATERIAL}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12" style="padding-top: 5px; text-align: left;">
+                        <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" ng-change="vm.hasSelectedSerialNumberChanged = true" ng-blur="vm.selectedSerialNumberChanged()" ng-model="vm.selectedSerialNumber" capitalize="true">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12" style="text-align: left;">
+                        <label>{{vm.vari[0].LOT_CODE}}</label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" ng-model="vm.selectedLotCode" ng-disabled="vm.selectedLotCodeDisabled" capitalize="true">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="transactMaterialSerialLotCodeOk" class="btn btn-primary" ng-click="vm.selectTransactMaterialSerialLotCode()" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div>{{vm.vari[0].OK }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clearTransactMaterialSerialLotCodeData()"  ng-attr-title="{{vm.vari[0].CANCEL }}">
+                    <div>{{vm.vari[0].CANCEL }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="modal" id="inventoryItemNumberPrompt" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:40%;">
         <div class="modal-content">
