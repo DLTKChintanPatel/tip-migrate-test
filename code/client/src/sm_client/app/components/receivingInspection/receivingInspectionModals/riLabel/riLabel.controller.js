@@ -1,7 +1,7 @@
-// LINT_TAG A9872A98EB2A892D31DBB7C6AA744A04D3116F2AA582C516570C2B291F5A312A
+// LINT_TAG 3403146420D129989C49CCC01C50AB522A6A830F26D3B43BF13F887271D5C9BC
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
-import GridController, { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 var childscope;
 
@@ -20,7 +20,14 @@ class riLabelController extends ReceivingInspectionController {
         childscope = this;
     }
 
-    createRiLabels() {
+    createRiLabels(serialList) {
+        this.isTraceableRecord = serialList ? true : false;
+        if (this.isTraceableRecord) {
+            this.riPrintSerialLabelData = serialList;
+            this.riPrintSerialLabelGridConfig = this.getRiPrintSerialLabelGridConfig();
+            this.selectedSerialList = [];
+        }
+
         if (this.userData.businessUnitObj.printCsvLblFile == 'C') {
             if ( this.domain.riSetup.labelPrompt === "T" ) {
                 this.messageDialogBoxService.show(this.vari[0].PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -33,7 +40,8 @@ class riLabelController extends ReceivingInspectionController {
             }
         } else if (this.userData.businessUnitObj.printCsvLblFile == 'P') {
             this.form = {
-                "riLabelOption": '1'
+                "riLabelOption":          '1',
+                "printSerialLabelOption": '1'
             };
             angular.element('#rilabeloptionmodal').modal('show');
         } else {
@@ -59,7 +67,9 @@ class riLabelController extends ReceivingInspectionController {
 
     riLabelOptionOk () {
         this.form.lotQty = this.domain.modifiedRiIdentRec.riRecord.lotQty;
-        if (this.domain.modifiedRiIdentRec.riRecord.qtyAccepted != 1) {
+        if (this.form.riLabelOption === '6') {
+            this.openSerialLabelModal();
+        } else if (this.domain.modifiedRiIdentRec.riRecord.qtyAccepted != 1) {
             this.form.qtyAccepted = this.domain.modifiedRiIdentRec.riRecord.qtyAccepted;
             this.form.completeLabelCount = null;
             this.form.qtyPerLabel = 1;
@@ -109,7 +119,17 @@ class riLabelController extends ReceivingInspectionController {
     }
 
     printLabels (i) {
-        if (i < this.form.completeLabelCount) {
+        if (this.form.riLabelOption === '6') {
+            let dataGrid = getGridInstance(this.riPrintSerialLabelGridContainer);
+            if (this.form.printSerialLabelOption === '1' || dataGrid.getSelectedRowsData().length > 0) {
+                if (this.form.printSerialLabelOption === '1') {
+                    this.selectedSerialList = this.riPrintSerialLabelData.map(x => x.serialNumber);
+                } else {
+                    this.selectedSerialList = dataGrid.getSelectedRowsData().map(x => x.serialNumber);
+                }
+                this.printLabel(-1);
+            }
+        } else if (i < this.form.completeLabelCount) {
             if ( this.domain.riSetup.labelPrompt === "T" ) {
                 this.messageDialogBoxService.show(this.vari[0].PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -132,35 +152,24 @@ class riLabelController extends ReceivingInspectionController {
                 this.printLabel(this.form.oddLabelQty);
             }
         }
+        let dataGrid = getGridInstance(this.riPrintSerialLabelGridContainer);
+        dataGrid.deselectAll();
     }
 
     printLabel (qty) {
-        let form = this.createLabelDownloadForm(qty);
-        form.submit();
-        document.body.removeChild( form );
-    }
-
-    createLabelDownloadForm (qty) {
-        this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + 'ri/downloadLabel';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToLabelDownloadForm( form, qty );
-
-        document.body.appendChild( form );
-        return form;
-    }
-
-    addFieldsToLabelDownloadForm ( form, qty ) {
-        let data = JSON.stringify( this.prepParamsForLabel(qty) );
-        let hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "data" );
-        hiddenField.setAttribute( "value", data );
-        form.appendChild( hiddenField );
+        var params = this.prepParamsForLabel(qty);
+        this.riLabelService.downloadRiLabel(params).then(result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            angular.element('#processReport').modal('hide');
+        });
     }
 
     prepParamsForLabel (qty) {
@@ -183,7 +192,8 @@ class riLabelController extends ReceivingInspectionController {
             "dateCompleted":   this.frmtDateToDate(this.domain.modifiedRiIdentRec.riRecord.dateCompleted),
             "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
             "job":             this.domain.modifiedRiIdentRec.riRecord.wdsProject,
-            "iitype":          this.domain.modifiedRiIdentRec.riRecord.iitype
+            "iitype":          this.domain.modifiedRiIdentRec.riRecord.iitype,
+            "serialList":      this.selectedSerialList
         };
     }
 
@@ -244,10 +254,56 @@ class riLabelController extends ReceivingInspectionController {
             } )
         };
     }
+
+    openSerialLabelModal() {
+        this.riPrintSerialLabelGridConfig = this.getRiPrintSerialLabelGridConfig();
+        this.riPrintSerialLabelGridContainer = this.enums.RI_PRINT_SERIAL_LABEL_GRID_CONTAINER;
+        this.riPrintSerialLabelGenericName = this.enums.RI_PRINT_SERIAL_LABEL_GRID_GENERIC_NAME;
+        angular.element('#riserialmodal').modal('show');
+
+        self.timeout(() => {
+            getGridInstance(this.RITraceableResultGridContainer).refresh();
+            getGridInstance(this.RITraceableResultGridContainer).repaint();
+        }, 0);
+    }
+
+    getRiPrintSerialLabelGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.riLabelService.getSeiralListColumns(this.vari[0]);
+        let self = this;
+        let superContentReady = gridConfig.onContentReady;
+
+        gridConfig.onContentReady = (e) => {
+            superContentReady(e);
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectAll();
+            }
+        };
+
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.changeSelectedRow(e.data);
+            }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.riPrintSerialLabelGridContainer, self.riPrintSerialLabelGenericName);
+
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.riPrintSerialLabelGridContainer, self.riPrintSerialLabelGenericName, self.gridConfigList, self.vari[0]);
+        };
+
+        return gridConfig;
+    }
+
+    changeSelectedRow(record) {
+        let dataGrid = getGridInstance(this.riPrintSerialLabelGridContainer);
+        dataGrid.selectRows(record, false);
+    }
 }
 
-export function openRiLabelModal() {
-    childscope.createRiLabels();
+export function openRiLabelModal(serialList) {
+    childscope.createRiLabels(serialList);
 }
 
 export default riLabelController;
