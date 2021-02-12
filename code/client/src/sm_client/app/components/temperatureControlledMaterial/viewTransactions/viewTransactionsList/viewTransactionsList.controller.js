@@ -1,4 +1,4 @@
-// LINT_TAG B2523FC96DAFC023F6249EF899812FCCA8E9DD26188CB3C6DCBCCF55DE786BE0
+// LINT_TAG CDCC749C9E6E959A2A0285721E97DB734E526A1CAB105012A419C052783424C7
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -491,6 +491,28 @@ class ViewTransactionsListController extends ViewTransactionsController {
                 "dataField": 'shelfLifeWipExpirationDate',
                 "dataType":  'date',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'statusType',
+                "caption":   lang.TRANSACTION_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'roomTemperatureExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.ROOM_TEMP_EXPIRATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.TRANSACTED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "dataType":  'date',
+                "caption":   lang.DATE_OF_TRANSACTION
             }
         ];
         return columns;

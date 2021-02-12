@@ -1,4 +1,4 @@
-// LINT_TAG AC4D09F43DCA5A72B2D6D166452A276AA305EBC55270D24F04F5F804CDE2BA03
+// LINT_TAG B38D2849CCBDECD139643BE238124187B072EFC90AEDFFD7739B3A49C9F6456E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10555,7 +10555,7 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.totalQtyRequired = this.llQuantity * this.domain.selectedWorkOrderData.orderQty;
         }
-        this.transactMaterialModalTransactionQuantity = (this.llQuantity * this.workingQty).toFixed(4);
+        this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
         angular.element("#transactMaterialModal").modal("show");
     }
 
@@ -10593,7 +10593,7 @@ class ShopFloorExecutionController extends ComponentController {
                     $('#workingQty').focus();
                 });
             } else {
-                this.transactMaterialModalTransactionQuantity = (this.llQuantity * this.workingQty).toFixed(4);
+                this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
             }
         } else {
             this.domain.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -11377,7 +11377,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (issuedQuantity) {
             this.issuedQuantityValidation = true;
             this.currentSelectedTransactionModalRecord = null;
-            this.transactMaterialModalTransactionQuantity = issuedQuantity.toFixed(4);
+            this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(issuedQuantity, 4);
         } else {
             this.issuedQuantityValidation = false;
         }
