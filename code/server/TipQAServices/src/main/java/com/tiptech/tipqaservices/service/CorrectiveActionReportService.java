@@ -1,4 +1,4 @@
-// LINT_TAG 2D1548AD0D28EB613AF9C221CC9438A2B3E6813E3CC3660A3BC2819C1C6B9610
+// LINT_TAG 1DAD6C58967928A43BD3D00F1B0F3C18B955FDCA0A7EB09075F884BAB7292A9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -851,7 +851,7 @@ public class CorrectiveActionReportService {
         headerContents.add(new LabelValuePairDTO("CA Number", correct.getCanumber()));
         headerContents.add(new LabelValuePairDTO("Revision", correct.getCaRev()));
         headerContents.add(new LabelValuePairDTO("CA Quantity",
-                correct.getCaLotQty() != null ? correct.getCaLotQty().toString() : null));
+                correct.getCaLotQty() != null ? correct.getCaLotQty().stripTrailingZeros().toPlainString() : null));
         headerContents.add(new LabelValuePairDTO("Status", correct.getCaStatus()));
         headerContents.add(new LabelValuePairDTO("barcode", correct.getCanumber()));
         headerContents.add(new LabelValuePairDTO("Assigned To", correct.getCaWhoResp()));
