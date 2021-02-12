@@ -1,4 +1,4 @@
-// LINT_TAG EC46AE9C1797B6FFB921B2252E9C19B2D268D76BA415F0BCDE64E1E2C5B12222
+// LINT_TAG 1AE355EFA3107DF03EBE8F18EF4963015BA496679184212A21A0A9C88DD25D23
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -691,7 +691,13 @@ class TcmTransactionInController extends ComponentController {
 
     openAssetNumberFindForm() {
         angular.element('#assetNumberQuery').modal('show');
-        openAssetNumberFindForm(this);
+
+        let gtData = {
+            "gtype":     this.tcmSetup.gtype,
+            "stockRoom": this.tcmSetup.stockRoom,
+            "readOnly":  false
+        };
+        openAssetNumberFindForm(this, false, gtData, null);
     }
 
     assetNumberFindFormGridClickOK(rows) {
