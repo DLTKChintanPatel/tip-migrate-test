@@ -1830,9 +1830,10 @@ public class InspectionDAO extends BaseDAO {
 
                 }
                 if(!isNullorEmpty(warehouse)) {
-                    sb.append( " AND (x.WAREHOUSE = :WAREHOUSE) " );
+                    sb.append( " AND (x.WAREHOUSE = :WAREHOUSE or x.WAREHOUSE IS NULL or x.WAREHOUSE = '') " );
+                } else {
+                    sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
                 }
-                sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
                 sb.append(" AND (x.IP_COMM_TO_CRIT_PK = x1.IP_COMM_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
                 break;
             case "P":
@@ -1843,18 +1844,20 @@ public class InspectionDAO extends BaseDAO {
                     sb.append( " AND (x.operation_code IS NULL or x.operation_code = '' ) " );
                 }
                 if(!isNullorEmpty(warehouse)) {
-                    sb.append( " AND (x.WAREHOUSE = :WAREHOUSE) " );
+                    sb.append( " AND (x.WAREHOUSE = :WAREHOUSE or x.WAREHOUSE IS NULL or x.WAREHOUSE = '') " );
+                } else {
+                    sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
                 }
-                sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
 
                 sb.append(" AND (x.IP_PGRP_TO_CRIT_PK = x1.IP_PGRP_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
                 break;
             case "R":
                 sb.append( " AND (x.process_code in (:PROCESS_CODE)) " );
                 if(!isNullorEmpty(warehouse)) {
-                    sb.append( " AND (x.WAREHOUSE = :WAREHOUSE) " );
+                    sb.append( " AND (x.WAREHOUSE = :WAREHOUSE or x.WAREHOUSE IS NULL or x.WAREHOUSE = '' )" );
+                } else {
+                    sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
                 }
-                sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
                 sb.append(" AND (x.IP_PROCESS_TO_CRIT_PK = x1.IP_PROCESS_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
                 break;
             case "O":
