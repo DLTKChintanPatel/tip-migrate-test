@@ -1,4 +1,4 @@
-// LINT_TAG 5CB582662E3EB244DEC85E70AF27F4CB062676212F45937BB5FC7A1041F97C60
+// LINT_TAG 8119E9CF38880699D5459FE7A257EAA4D27CC46AF969D149ED496BBD39C45A86
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -253,11 +253,11 @@ class IpMasterRelationController extends ComponentController {
     }
 
     openOperationFindForm() {
-        let findFormParams = {
-            "appliesTo":                 [],
-            "disableAllAppliesToFields": 'T'
+        let params = {
+            "unsetAll":  true,
+            "appliesTo": [ "APPLIES_TO_IP" ]
         };
-        openOperationFindForm(this, findFormParams);
+        openOperationFindForm(this, params);
         setTimeout(() => {
             angular.element("#OperationFind").modal("show");
         }, 0);
