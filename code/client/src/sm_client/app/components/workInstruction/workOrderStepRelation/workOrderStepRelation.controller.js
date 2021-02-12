@@ -1,4 +1,4 @@
-// LINT_TAG E79C6009367FA5CD6F935F8F9F4F51886F5BD2402F3152CB7AB74A67F882A324
+// LINT_TAG 95CED7F25738323AD5C530E8F0A34D3B7C79DA11F54A0FF0AF80101583D64967
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -9,6 +9,7 @@ import { openOperationFindForm } from '../../common/operationFindForm/operationF
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openDepartmentFindForm } from '../../common/departmentFindForm/departmentFindForm.controller';
 import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import lodash from 'lodash';
 import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 
@@ -74,7 +75,7 @@ class WOOpStepRelController extends WorkInstructionController {
             this.firstPaneVisible = true;
             this.secondPaneVisible = true;
         }
-        this.selectRouteStepsGridContainer = this.enums.SELECT_ROUTE_STEPS_FOR_WO_COPY_GRID_CONTAINER;
+        this.selectCopyStepsGridContainer = this.enums.SELECT_COPY_STEPS_FOR_WO_COPY_GRID_CONTAINER;
     }
 
     getListGridColumns(lang, planNumber) {
@@ -379,6 +380,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.continueModel = [];
 
         this.updatedOpSteps = [];
+        this.copyStepsOption = "routing";
 
         // update screenIsViewOnly based on current selected work orders status
         if (this.objectIsEmpty(this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822) || this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType != 'E') {
@@ -1373,11 +1375,42 @@ class WOOpStepRelController extends WorkInstructionController {
             });
     }
 
+    getWorkOrderDataWithSteps(workOrderData) {
+        let params = {
+            "workOrder":    workOrderData.workOrder,
+            "routeRev":     workOrderData.routeRev,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        return this.dataService.getWoOpStepRel(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let woOpStepData = {
+                    "operationSteps": data.data.woOpStepList
+                };
+                return woOpStepData;
+            }
+        });
+    }
+
+    chooseCopyStepsOption() {
+        angular.element('#copyStepsOptionModal').modal('show');
+    }
+
     initCopySteps() {
+        angular.element('#copyStepsOptionModal').modal('hide');
+
         this.messageDialogBoxService.show("SELECT_COPY_OP_STEP_REL_TO_WO", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                angular.element("#routeCodeQuery").modal('show');
-                openRouteCodeFindForm(this, false, false);
+                if (this.copyStepsOption === 'routing') {
+                    angular.element("#routeCodeQuery").modal('show');
+                    openRouteCodeFindForm(this, false, false);
+                } else {
+                    angular.element('#WorkOrderFind').modal('show');
+                    openWorkOrderFindForm(this, null, null);
+                }
             }
         });
     }
@@ -1388,20 +1421,33 @@ class WOOpStepRelController extends WorkInstructionController {
         }
         this.getRouteCodeDataWithSteps(routeCode).then(data => {
             if (data) {
-                this.initSelectRouteStepModal(data);
+                this.initSelectStepModalForCopySteps(data);
             }
         });
     }
 
-    initSelectRouteStepModal(routingData) {
-        this.selectRouteStepsGridData = routingData.operationSteps ? routingData.operationSteps : [];
-        this.selectRouteStepsGridData = this.selectRouteStepsGridData.filter(row => row.fromHost != 'T');
-        this.defaultSelectAll = true;
-        this.selectRouteStepsGridConfig = this.getSelectRoutingStepsGridConfig();
-        angular.element("#selectRouteStepsGridForWo").modal('show');
+    selectWorkOrderFind(workOrder) {
+        angular.element('#WorkOrderFind').modal('hide');
+
+        if (!this.objectIsEmpty(workOrder)) {
+            this.getWorkOrderDataWithSteps(workOrder).then(data => {
+                if (data) {
+                    this.initSelectStepModalForCopySteps(data);
+                }
+            });
+        }
     }
 
-    getSelectRoutingStepsGridConfig() {
+    initSelectStepModalForCopySteps(selectedData) {
+        this.selectCopyStepsGridData = selectedData.operationSteps ? selectedData.operationSteps : [];
+        this.selectCopyStepsGridData = this.selectCopyStepsGridData.filter(row => row.fromHost != 'T');
+        this.defaultSelectAll = true;
+        this.selectCopyStepsGridModalHeader = this.getVariMessage(this.copyStepsOption === 'routing' ? "SELECT_ROUTING_STEPS" : "SELECT_WORK_ORDER_STEPS");
+        this.selectCopyStepsGridConfig = this.getSelectCopyStepsGridConfig();
+        angular.element("#selectCopyStepsGridForWo").modal('show');
+    }
+
+    getSelectCopyStepsGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.getHistoryOpStepsColumns(this.vari[0]);
         gridConfig.selection = {
@@ -1418,14 +1464,14 @@ class WOOpStepRelController extends WorkInstructionController {
         return gridConfig;
     }
 
-    continueCopyRoute() {
-        let dataGrid = getGridInstance(this.selectRouteStepsGridContainer);
-        let routeSteps = dataGrid.getSelectedRowsData();
-        if (routeSteps.length) {
+    continueCopySteps() {
+        let dataGrid = getGridInstance(this.selectCopyStepsGridContainer);
+        let stepsToCopy = dataGrid.getSelectedRowsData();
+        if (stepsToCopy.length) {
             let hasDup = false;
             let res = null;
-            for (let i = 0; i < routeSteps.length; i++) {
-                let step = routeSteps[i];
+            for (let i = 0; i < stepsToCopy.length; i++) {
+                let step = stepsToCopy[i];
                 res = this.opStepListGridData.find( item => {
                     return item.stepOrder == step.stepOrder && item.stepOrderSub == step.stepOrderSub;
                 });
@@ -1437,16 +1483,28 @@ class WOOpStepRelController extends WorkInstructionController {
             if ( hasDup ) {
                 this.messageDialogBoxService.show("STEP_EXIST_WORK_ORDER_COPY_OVER", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.doCopy(routeSteps);
+                        this.doCopy(stepsToCopy);
                     }
                 });
             } else {
-                this.doCopy(routeSteps);
+                this.doCopy(stepsToCopy);
             }
         }
     }
 
-    doCopy(routeSteps) {
+    doCopy(stepsToCopy) {
+        if (this.copyStepsOption === 'routing') {
+            this.doCopyStepsFromRouting(stepsToCopy);
+        } else {
+            this.doCopyStepsFromWorkOrder(stepsToCopy);
+        }
+    }
+
+    doCopyStepsFromWorkOrder(woSteps) {
+        console.log(woSteps);
+    }
+
+    doCopyStepsFromRouting(routeSteps) {
         let self = this;
         let params = {
             "businessUnit":     this.userData.businessUnit,

@@ -29,7 +29,7 @@
                     </div>  
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <div style="padding-bottom: 10px" class="pull-right">
-                            <button class="btn btn-md btn-primary" ng-disabled="vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.domain.workInstructions.selectedWo.planNumber == 0 || (vm.domain.workInstructions.selectedWo.planApprovalStatus && vm.domain.workInstructions.selectedWo.planApprovalStatus != 'NEW')" ng-click="vm.initCopySteps()">{{vm.vari[0].COPY_STEPS}}</button>
+                            <button class="btn btn-md btn-primary" ng-disabled="vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.domain.workInstructions.selectedWo.planNumber == 0 || (vm.domain.workInstructions.selectedWo.planApprovalStatus && vm.domain.workInstructions.selectedWo.planApprovalStatus != 'NEW')" ng-click="vm.chooseCopyStepsOption()">{{vm.vari[0].COPY_STEPS}}</button>
                             <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true" ng-mousedown="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
                             <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
                             <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
@@ -139,24 +139,63 @@
     </div>
 </div>
 
-<!-- Route step select modal -->
-<div class="modal" id="selectRouteStepsGridForWo" tabindex="-1" role="dialog" data-backdrop="static">
+<!-- Copy step select modal -->
+<div class="modal" id="selectCopyStepsGridForWo" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_ROUTING_STEPS}}</h5>
+                <h5 class="modal-title text-center">{{vm.selectCopyStepsGridModalHeader}}</h5>
             </div>
             <div class="modal-body">
                 <tipgrid
-                    gridcontainer="vm.selectRouteStepsGridContainer"
-                    gridconfig="vm.selectRouteStepsGridConfig"
-                    results="vm.selectRouteStepsGridData"
+                    gridcontainer="vm.selectCopyStepsGridContainer"
+                    gridconfig="vm.selectCopyStepsGridConfig"
+                    results="vm.selectCopyStepsGridData"
                     gridcanedit="false">
                 </tipgrid>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.continueCopyRoute()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.continueCopySteps()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Copy Steps option selection modal -->
+<div class="modal" id="copyStepsOptionModal" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="container" role="document" style="margin-top: 160px;">
+        <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+            <div class="panel panel-info">
+                <div class="modal-header">
+                    <!-- <div class="modal-title text-center">{{vm.vari[0].Export_Report}}</div> -->
+                </div>
+                <div style="padding-top:30px" class="panel-body">
+                    <div class="row" style="margin-left: 10px;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.copyStepsOption" value="routing"/>
+                                <label>{{vm.vari[0].ROUTING}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.copyStepsOption" value="workOrder"/>
+                                <label>{{vm.vari[0].WORK_ORDER}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top:10px; float:right" class="form-group">
+                        <!-- Button -->
+                        <div class="col-sm-12 controls">
+                            <a href="#" class="btn btn-default" data-dismiss="modal"
+                                ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
+                            <a href="#" class="btn btn-primary" ng-click="vm.initCopySteps()"
+                                ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
