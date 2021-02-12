@@ -1,4 +1,4 @@
-// LINT_TAG DA976A1EC34099465C139D8E8FED1EB2E9CDCA9B8ED74B76F0605D8532B709B4
+// LINT_TAG 5E2FDFD8BB961180E5C2528B1B7809C610A808A9BF91CE7F5B5A49F9271A21EF
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.IpMaster;
@@ -13,6 +13,7 @@ public class IpSampLevelSaveUpdateRequestDTO extends BaseRequestDTO {
     private boolean isCreating;
     private boolean isDeleting;
     private boolean isReactivating;
+    private boolean userAcceptedWarnings;
 
     public List<IpSampLevel> getIpSampLevelList() {
         return ipSampLevelList;
@@ -52,5 +53,13 @@ public class IpSampLevelSaveUpdateRequestDTO extends BaseRequestDTO {
 
     public void setIsReactivating(boolean isReactivating) {
         this.isReactivating = isReactivating;
+    }
+
+    public boolean getUserAcceptedWarnings() {
+        return userAcceptedWarnings;
+    }
+
+    public void setUserAcceptedWarnings(boolean userAcceptedWarnings) {
+        this.userAcceptedWarnings = userAcceptedWarnings;
     }
 }

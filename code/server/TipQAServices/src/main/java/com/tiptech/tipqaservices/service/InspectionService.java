@@ -1,4 +1,4 @@
-// LINT_TAG 430E95EF6B977EC1A310DAB280A5E0C44BC1B32CDFC32E344DC4C873054EBB21
+// LINT_TAG 4B41F913976708A4FECAF1E2EA65FE41102F47F4E0666CAA7A2838ACBDE3A23C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -105,6 +105,7 @@ import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryResultDTO;
+import com.tiptech.tipqadatamodel.dto.IpMasterRelationValidationDTO;
 import com.tiptech.tipqadatamodel.dto.IpMeasurementDetailSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordDeleteRequestDTO;
@@ -217,6 +218,7 @@ import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UploadIpCriteriaResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidationResponse;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.dto.helper.DTOHelper;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -6818,7 +6820,7 @@ public class InspectionService {
         return response;
     }
 
-    public IpSampLevelSaveUpdateRequestDTO saveUpdateIpSampLevel(IpSampLevelSaveUpdateRequestDTO request) {
+    public IpSampLevelSaveUpdateRequestDTO saveUpdateIpSampLevel(IpSampLevelSaveUpdateRequestDTO request) throws Exception{
         IpSampLevelSaveUpdateRequestDTO response = new IpSampLevelSaveUpdateRequestDTO();
         long ipMasterPk = 0;
         if(request.getIsCreating()) {
@@ -6827,6 +6829,11 @@ public class InspectionService {
         } else {
             ipMasterPk = request.getIpMaster().getIpMasterPk();
         }
+
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
+        }
+
         List<IpSampLevel> ipSampLevels = request.getIpSampLevelList();
         if(!isNull(ipSampLevels) && ipSampLevels.size() > 0) {
             saveOrUpdateIpSampLevels(ipSampLevels, ipMasterPk);
@@ -6882,6 +6889,13 @@ public class InspectionService {
         }
     }
 
+    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation,
+                                   boolean userAcceptedWarnings) {
+        boolean fail =
+                (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
+        return fail;
+    }
+
     private IpSampLevelSaveUpdateRequestDTO deleteOrReactiveIpMaster(IpSampLevelSaveUpdateRequestDTO request) {
         IpSampLevelSaveUpdateRequestDTO response = new IpSampLevelSaveUpdateRequestDTO();
         IpMaster ipMaster = request.getIpMaster();
@@ -6892,18 +6906,70 @@ public class InspectionService {
         return response;
     }
 
-    private IpSampLevelSaveUpdateRequestDTO createIpMaster(IpSampLevelSaveUpdateRequestDTO request) {
+    private String getValidationMessageIpMasterRelation (IpMasterRelationValidationDTO req,  boolean userAcceptedWarnings, IpSetup ipSetup) throws Exception{
+        ResultAndMessage resultPair;
+        List<ValidationResponse> fails = new ArrayList<>();
+        ValidationType validation = ValidationType.Off;
+
+        String validMessage = new String();
+
+        validation = ValidationType.fromString(ipSetup.getPnValidate());
+        resultPair = validationService.validatePart(req.getPartNumber(), req.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("partNumber", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(ipSetup.getOperationValidate());
+        resultPair = validationService.validateOperation(req.getOperationCode(), req.getBusinessUnit(), validation, EnumTypes.MODULE_NAME.IP, null, null);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("operationCode", validation.getText(), null));
+        }
+
+        if(!fails.isEmpty()) {
+            validMessage = new ObjectMapper().writeValueAsString(fails);
+            return validMessage;
+        }
+
+        return validMessage;
+    }
+
+    private void populateDefaultValuesForIpMaster(IpMaster ipMaster, IpSetup ipSetup) {
+        String defaultValue = isNullorEmpty(ipSetup.getDfltKeyValue()) ? "N/A" : ipSetup.getDfltKeyValue();
+        if(isNullorEmpty(ipMaster.getOperationCode())) {
+            ipMaster.setOperationCode(defaultValue);
+        }
+        if(isNullorEmpty(ipMaster.getPartNumber())) {
+            ipMaster.setPartNumber(defaultValue);
+        }
+    }
+
+    private IpSampLevelSaveUpdateRequestDTO createIpMaster(IpSampLevelSaveUpdateRequestDTO request) throws Exception{
         IpSampLevelSaveUpdateRequestDTO response = new IpSampLevelSaveUpdateRequestDTO();
         IpMaster ipMaster = request.getIpMaster();
+
+        IpMasterRelationValidationDTO ipMasterRelationValidationDTO =
+                new IpMasterRelationValidationDTO(ipMaster.getPartNumber(), ipMaster.getOperationCode(), ipMaster.getBusinessUnit());
+
+        IpSetup ipSetup = ipSetupDAO.getIpSetupObject(ipMaster.getBusinessUnit());
+        String failureMessage = getValidationMessageIpMasterRelation(ipMasterRelationValidationDTO, request.getUserAcceptedWarnings(), ipSetup);
+        if(!isNullorEmpty(failureMessage)) {
+            request.setMessage(failureMessage);
+            request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            request.setIpMaster(ipMaster);
+            return request;
+        }
+
+        this.populateDefaultValuesForIpMaster(ipMaster, ipSetup);
         IpMaster ipMasterFromDb = inspectionDAO.getIpMasterRecord(ipMaster.getPartNumber(), ipMaster.getOperationCode(),
                 ipMaster.getBusinessUnit());
         if(!isNull(ipMasterFromDb)) {
             boolean isActive = ipMasterFromDb.getrStatus().equals("A");
             request.setMessage(isActive ? "ACTIVE_IP_MASTER_EXIST" : "DEACTIVE_IP_MASTER_EXIST");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setIpMaster(ipMasterFromDb);
-            return response;
+            request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            request.setIpMaster(ipMasterFromDb);
+            return request;
         }
+
         inspectionDAO.saveOrUpdate(ipMaster);
         ipMaster = inspectionDAO.getIpMasterRecord(ipMaster.getPartNumber(), ipMaster.getOperationCode(),
                 ipMaster.getBusinessUnit());

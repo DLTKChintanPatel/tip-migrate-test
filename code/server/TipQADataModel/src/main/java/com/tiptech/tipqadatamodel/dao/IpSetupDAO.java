@@ -1,4 +1,4 @@
-// LINT_TAG C0CFCAD305612C71CB50474379B96AD240B1EFD87FF72E12079D33FD2468B58C
+// LINT_TAG 778ADE8AACB5B6128EEFC0A9E3A6A4FDD05952D6120F5FB1572DCFAC33B3D1E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,6 +81,29 @@ public class IpSetupDAO extends BaseDAO{
             session.close();
             throw e;
         }
+    }
+
+    public IpSetup getIpSetupObject ( String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getIpSetupObject(session, businessUnit);
+    }
+
+    public IpSetup getIpSetupObject ( Session session, String businessUnit ) {
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM IP_SETUP A" );
+        sb.append( " WHERE A.IPSETUP_SN = " );
+        sb.append( " (SELECT MAX(B.IPSETUP_SN) " );
+        sb.append( "  FROM IP_SETUP B" );
+        sb.append( "  WHERE (B.BUSINESS_UNIT =:BUSINESS_UNIT)) " );
+        sb.append( " and a.business_unit = :BUSINESS_UNIT " );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( IpSetup.class );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+
+        IpSetup ipSetup = (IpSetup) query.uniqueResult();
+        return ipSetup;
     }
 
     public IpSetup getIpSetup(String businessUnit) {

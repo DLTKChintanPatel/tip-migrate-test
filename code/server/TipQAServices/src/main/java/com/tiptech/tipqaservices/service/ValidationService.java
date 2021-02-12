@@ -1,4 +1,4 @@
-// LINT_TAG 8E37A38598C01C5668ABE81C372B0FDBD0252A8E4FC6F7BA998E86607E49A7FD
+// LINT_TAG 4D9F650988BCF100F2A1E5D66F8F7EA82BECE5F898EB031C9F7AC263958C9C42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -468,7 +468,7 @@ public class ValidationService {
                 ? businessUnitService.getBusinessUnitList(aBusinessUnit)
                 : businessUnitService.getBusinessUnitListWithSession(session, aBusinessUnit);
 
-        if(commonValidate(aPartNumber, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(aPartNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
 
@@ -830,7 +830,7 @@ public class ValidationService {
     public ResultAndMessage validateOperation(String value, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName, String useFactoryToOperation, String factory) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidate(value, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else if(StringUtils.isEmpty(value)) {
             resultPair.isSuccessful = false;
