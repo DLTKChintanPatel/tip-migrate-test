@@ -10148,3 +10148,15 @@ THE_OPERATION_IS_ENABLED_FOR_CUSTOM_DATA_CAPTURE_BUT_NO_DATA_SEGMENT_HAS_BEEN_AS
 WORK_CENTER_RELATED = Work Center Related
 ALLOW_ORGANIOZATION_FILTERING = Allow Organization Filtering
 PLEASE_ENTER_VALID_BUSINESS_UNIT = Please Enter Valid Business Unit
+PART_NUMBER_SERIAL_NUMBER_EXISTS_IN_MULTIPLE_LOWER_LEVEL_CONFIGURATIONS = Part Number / Serial Number exists in multiple Lower Level Configurations
+THE_ASSOCIATED_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_CAN_OCCUR = The associated Pop Up must be completed before processing can occur
+ONLY_A_SINGLE_LOWER_LEVEL_CONFIGURATION_CAN_BE_SELECTED_FOR_TRANSACT_MATERIAL_WITH_TRACE_BY_SERIAL = Only a single Lower Level Configuration can be selected for Transact Material with Trace By Serial
+PLEASE_ENTER_VALID_BUSINESS_UNIT = Please Enter Valid Business Unit
+BARCODE_LABEL_OPTION = Barcode Label Option
+LABEL_OPTION = Label Option
+CODE_39 = Code 39
+DATA_MATRIX = Data Matrix
+SERIAL_NUMBER_LABEL_VERSION_6_3_X_4=Serial Number Label - Version 6\: 3" x 4"
+SERIAL_NUMBERS_FOR_LABEL = Serial Numbers for Label
+PRINT_ALL_SERIAL_NUMBERS = Print all Serial Numbers
+PRINT_SELECTED_SERIAL_NUMBERS = Print Currently Selected Serial Numbers

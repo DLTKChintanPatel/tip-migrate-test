@@ -1,4 +1,4 @@
-// LINT_TAG A9C608B7CBCA63B55A5D8BB2F8BA07CF2CF2D617B7D56F61E1A02BF245875763
+// LINT_TAG 3E09E2AA66C22DFD6CE084E5AEB3FBCF629CC417B8690DCBE239D78B8C206FE0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -406,9 +406,11 @@ public class TrainingManagementService {
         }
 
         validation = ValidationType.fromString(tmSetup.getWorkCenterValidate());
-        resultPair = validationService.validateWorkCenter(req.getWorkCenter(), req.getBusinessUnit(), validation);
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.add(new ValidationResponse("workCenter", validation.getText(), null));
+        if(!(ValidationType.Lookup.equals(validation) && isNullorEmpty(req.getWorkCenter()))) {
+            resultPair = validationService.validateWorkCenter(req.getWorkCenter(), req.getBusinessUnit(), validation);
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.add(new ValidationResponse("workCenter", validation.getText(), null));
+            }
         }
 
         validation = ValidationType.fromString(tmSetup.getLocationValidate());

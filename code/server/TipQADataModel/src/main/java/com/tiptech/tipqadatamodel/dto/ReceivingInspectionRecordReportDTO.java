@@ -1,4 +1,4 @@
-// LINT_TAG F069AB6124FEB660ADB04C235D321B1AFA86CF4DCBD727AC42819FF950D041E
+// LINT_TAG 5E07683D210EC7297693666FC78D2277D30AB2AAE3B68FD6EEC09604EC5DFB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -461,7 +461,7 @@ public class ReceivingInspectionRecordReportDTO  extends BaseDTO{
         this.startedLast = (String) element[128];
         this.modifiedFirst = (String) element[129];
         this.modifiedLast = (String) element[130];
-        this.partCriticalityDesc = (String) element[130];
+        this.partCriticalityDesc = (String) element[131];
         this.modelNumber = (String) element[132];
 
     }
