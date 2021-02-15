@@ -35,9 +35,11 @@
 	<background>
 		<band splitType="Stretch"/>
 	</background>
-	<detail>
-		<band height="148">
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+	<title>
+		<band height="165" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="inch"/>
+			<property name="com.jaspersoft.studio.layout"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="0" y="62" width="288" height="12" uuid="dfe3af7e-bda9-41e8-8c51-7ab9370540aa">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -64,7 +66,7 @@
 				</textElement>
 				<text><![CDATA[Receiver Number]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="1" y="25" width="287" height="12" uuid="f30d20e8-bdcf-40a2-87fd-bb90135c89af">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -93,7 +95,7 @@
 				</textElement>
 				<text><![CDATA[Quantity Accepted]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="0" y="136" width="100" height="12" uuid="242b14dd-424b-4abf-81cc-7c65679d9e82">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
@@ -113,7 +115,7 @@
 				</textElement>
 				<text><![CDATA[Part Revision]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="100" y="99" width="83" height="12" uuid="4f906adb-1054-403a-891b-c9d3f924c118">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -122,7 +124,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{partRevision}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="MM/dd/yyyy" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" pattern="MM/dd/yyyy" isBlankWhenNull="true">
 				<reportElement style="Detail" x="0" y="99" width="100" height="12" uuid="86eeaf10-2cbb-454b-a9da-01b050c99f67">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -141,7 +143,7 @@
 				</textElement>
 				<text><![CDATA[Date Received]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="183" y="99" width="105" height="12" uuid="58e68519-3166-44f7-98ef-6b68e530d46f">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -160,7 +162,7 @@
 				</textElement>
 				<text><![CDATA[Unit of Measure]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="0" y="74" width="288" height="12" uuid="a33546b3-56fc-4a27-94be-c7ccf39c3c8a">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -169,7 +171,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{partDesc}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="113" y="124" width="100" height="12" uuid="d979a945-3997-4e74-8021-132d971e1626">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -207,5 +209,16 @@
 				</jr:barbecue>
 			</componentElement>
 		</band>
-	</detail>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<pageFooter>
+		<band splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
 </jasperReport>

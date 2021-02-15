@@ -1,4 +1,4 @@
-// LINT_TAG FC5B0B19A186AF39B7219B8A4C9D7DD24195132EB195DB637BF382D074A5F189
+// LINT_TAG CD1BA10137B757250D80B710E05D425DA709CE9FF8A8ACC7A8A0DEECF0D00FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5776,7 +5776,7 @@ public class ShopFloorService {
             response = generateProductIdentReport(req, null);
         } else if (req.getSerialNumbers() != null && req.getSerialNumbers().size() == 1) {
             response = generateProductIdentReport(req, req.getSerialNumbers().get(0));
-        } else if(req.getSerialNumbers() != null && req.getSerialNumbers().size() > 1 && "S".equals(req.getPdfType())){
+        } else if(req.getSerialNumbers() != null && req.getSerialNumbers().size() > 1 && "M".equals(req.getPdfType())){
             try {
                 List<JasperPrint> jasperPrintList = new ArrayList<>();
                 for(String sn : req.getSerialNumbers()){
@@ -5793,7 +5793,7 @@ public class ShopFloorService {
             } catch (Exception e) {
                 throw e;
             }
-        } else if (req.getSerialNumbers() != null && req.getSerialNumbers().size() > 1 && "M".equals(req.getPdfType())) {
+        } else if (req.getSerialNumbers() != null && req.getSerialNumbers().size() > 1 && "S".equals(req.getPdfType())) {
             try {
                 String webAppContextPath = context.getRealPath("");
                 String topLevelFolderName = req.getWorkOrder();
