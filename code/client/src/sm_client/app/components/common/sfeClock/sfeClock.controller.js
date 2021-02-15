@@ -1,4 +1,4 @@
-// LINT_TAG D0B3AAE51F6CA2F861D6C6C3EED7C7794BC9DAA17E5C0284C236CB0FC55A6B2B
+// LINT_TAG 17C2D1F3CDB29C54379A5A118CE3B8BAE7B21033FBEB5C074F80DFA9ED1FF986
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -750,6 +750,15 @@ class SFEClockController extends ComponentController {
                     this.deferred.resolve(val);
                 } else {
                     self.sfeClockGridData = data.sfeClockList ? data.sfeClockList : [];
+                    let currentlyLoggedInUserClockRec = self.sfeClockGridData.find(rec => rec.loginid == self.userData.loginId);
+                    if (currentlyLoggedInUserClockRec) {
+                        let dataGrid = getGridInstance(self.sfeClockGridContainer);
+                        if (dataGrid) {
+                            dataGrid.selectRows(currentlyLoggedInUserClockRec);
+                        }
+                        self.loginid = currentlyLoggedInUserClockRec.loginid;
+                        self.loginChanged();
+                    }
                     self.openMultiClockModal();
                 }
             });
