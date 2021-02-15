@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>TIPSQM</title>
-  <link href="/TipQAWeb/views/images/icons/TIPSQM.ico" rel="icon" type="image/x-icon" />
+  <title>TIPQA</title>
+  <link href="/TipQAWeb/views/images/icons/TIPQA.ico" rel="icon" type="image/x-icon" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv='expires' content='0'>
 <meta http-equiv='pragma' content='no-cache'>
@@ -23,13 +23,13 @@
             function success(propertyInfo) {
                 console.log(JSON.stringify(propertyInfo[0]));
                 if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].TIP_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){
-                    alert("security.properties is invalid. Please contact your administrator");
+                    alert("system.properties is invalid. Please contact your administrator");
                 }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].TIP_AUTHENTICATION == 'TRUE'){
-                    alert("security.properties is invalid. Please contact your administrator");
+                    alert("system.properties is invalid. Please contact your administrator");
                 }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){
-                    alert("security.properties is invalid. Please contact server administrator");
+                    alert("system.properties is invalid. Please contact server administrator");
                 }else if(propertyInfo[0].TIP_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){
-                    alert("security.properties is invalid. Please contact your administrator");
+                    alert("system.properties is invalid. Please contact your administrator");
                 }else if(propertyInfo[0].TIP_AUTHENTICATION == 'TRUE'){
                     window.location.replace("login.html");
                 }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE'){
@@ -43,7 +43,7 @@
                 }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'FALSE' && propertyInfo[0].TIP_AUTHENTICATION == 'FALSE' && propertyInfo[0].SAML_AUTHENTICATION == 'FALSE'){
                     alert("Contact your administrator to set authentication provider."); 
                 }else{
-                    alert("Security.properties is invalid. Please contact your administrator");
+                    alert("system.properties is invalid. Please contact your administrator");
                 }
             }
         );

@@ -1,5 +1,5 @@
 
-// LINT_TAG BF6B9FB94D808FD4C89DE8C6896E74E1F1E5DE144A76AC9C10F84085E01A4CED
+// LINT_TAG DCEE471B0599FD9DB51F939F45CC047F4FEDE1B29F66756E70028C5C212A0CD9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9610,6 +9610,10 @@ class DataService {
 
     lookupLotCode (params) {
         return this.doPut('traceableConfiguration/lookupLotCode', params);
+    }
+
+    downloadRiLabel(params) {
+        return this.doPut("ri/downloadLabel", params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
