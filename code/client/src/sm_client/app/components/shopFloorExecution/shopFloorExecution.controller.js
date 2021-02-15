@@ -1,4 +1,4 @@
-// LINT_TAG F45D2F2185D1BF6BE481BA7C7CA56B33608F74A444961A52F40E6206116D40FE
+// LINT_TAG A84D0E9EAAE85ADDEA330D0D8A97D90E6AA72631D468988A44A0C3C0AAB630F6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16312,7 +16312,7 @@ class ShopFloorExecutionController extends ComponentController {
         let selectedRows = dataGrid.getSelectedRowsData();
 
         this.productIdentReport.barcodeLabelOption = "C";
-        this.productIdentReport.pdfType = "S";
+        this.productIdentReport.pdfType = "M";
         if (selectedRows.length > 0) {
             this.productIdentReport.labelOption = "S";
             this.productIdentReport.optionDisabled = false;

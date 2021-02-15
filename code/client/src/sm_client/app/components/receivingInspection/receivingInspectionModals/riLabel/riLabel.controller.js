@@ -1,4 +1,4 @@
-// LINT_TAG 8605D2825FD828AACA4EAF66B5399A2CE152B2C2C9B5794408AC971E148BF42
+// LINT_TAG BBF80F01880D6DBBED5F64F6B7A4648A74B0D0E061B7816B9941BFC2AAC280C2
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -41,7 +41,8 @@ class riLabelController extends ReceivingInspectionController {
         } else if (this.userData.businessUnitObj.printCsvLblFile == 'P') {
             this.form = {
                 "riLabelOption":          '1',
-                "printSerialLabelOption": '1'
+                "printSerialLabelOption": '1',
+                "pdfType":                'M',
             };
             angular.element('#rilabeloptionmodal').modal('show');
         } else {
@@ -119,7 +120,6 @@ class riLabelController extends ReceivingInspectionController {
     }
 
     printLabels (i) {
-        let printQty = -1;
         if (this.form.riLabelOption === '6') {
             let dataGrid = getGridInstance(this.riPrintSerialLabelGridContainer);
             if (this.form.printSerialLabelOption === '1' || dataGrid.getSelectedRowsData().length > 0) {
@@ -128,18 +128,30 @@ class riLabelController extends ReceivingInspectionController {
                 } else {
                     this.selectedSerialList = dataGrid.getSelectedRowsData().map(x => x.serialNumber);
                 }
+                this.printLabel(-1);
             }
         } else if (i < this.form.completeLabelCount) {
-            printQty = this.form.qtyPerLabel;
-        }
-        if ( this.domain.riSetup.labelPrompt === "T" ) {
-            this.messageDialogBoxService.show(this.vari[0].PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.printLabel(printQty);
-                }
-            });
-        } else {
-            this.printLabel(printQty);
+            if ( this.domain.riSetup.labelPrompt === "T" ) {
+                this.messageDialogBoxService.show(this.vari[0].PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.printLabel(this.form.qtyPerLabel);
+                        this.printLabels(i + 1);
+                    }
+                });
+            } else {
+                this.printLabel(this.form.qtyPerLabel);
+                this.printLabels(i + 1);
+            }
+        } else if (this.form.oddLabelQty > 0) {
+            if ( this.domain.riSetup.labelPrompt === "T" ) {
+                this.messageDialogBoxService.show(this.vari[0].PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.printLabel(this.form.oddLabelQty);
+                    }
+                });
+            } else {
+                this.printLabel(this.form.oddLabelQty);
+            }
         }
         let dataGrid = getGridInstance(this.riPrintSerialLabelGridContainer);
         dataGrid.deselectAll();
@@ -163,28 +175,27 @@ class riLabelController extends ReceivingInspectionController {
 
     prepParamsForLabel (qty) {
         return {
-            "riLabelOption":     this.form.riLabelOption,
-            "receiverNum":       this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-            "poNumber":          this.domain.modifiedRiIdentRec.riRecord.poNumber,
-            "lineNumber":        this.domain.modifiedRiIdentRec.riRecord.lineNumber,
-            "partNumber":        this.domain.modifiedRiIdentRec.riRecord.partNumber,
-            "partRevision":      this.domain.modifiedRiIdentRec.riRecord.partRevision,
-            "partDesc":          this.domain.riIdentRec.partDesc,
-            "supplier":          this.domain.modifiedRiIdentRec.riRecord.supplier,
-            "shelfLifeExpire":   this.frmtDateToDate(this.domain.modifiedRiIdentRec.riRecord.shelfLifeExpire),
-            "lotQty":            this.domain.modifiedRiIdentRec.riRecord.lotQty,
-            "acceptedQty":       this.domain.modifiedRiIdentRec.riRecord.qtyAccepted,
-            "qty":               qty,
-            "inspectedBy":       this.domain.modifiedRiIdentRec.riRecord.inspBy,
-            "siteCode":          this.domain.modifiedRiIdentRec.riRecord.siteCode,
-            "dateRec":           this.frmtDateToDate(this.domain.modifiedRiIdentRec.riRecord.dateRec),
-            "dateCompleted":     this.frmtDateToDate(this.domain.modifiedRiIdentRec.riRecord.dateCompleted),
-            "uom":               this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
-            "job":               this.domain.modifiedRiIdentRec.riRecord.wdsProject,
-            "iitype":            this.domain.modifiedRiIdentRec.riRecord.iitype,
-            "serialList":        this.selectedSerialList,
-            "labelCnt":          this.form.completeLabelCount || 0,
-            "unPrintedQuantity": this.form.oddLabelQty || 0
+            "riLabelOption":   this.form.riLabelOption,
+            "receiverNum":     this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+            "poNumber":        this.domain.modifiedRiIdentRec.riRecord.poNumber,
+            "lineNumber":      this.domain.modifiedRiIdentRec.riRecord.lineNumber,
+            "partNumber":      this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "partRevision":    this.domain.modifiedRiIdentRec.riRecord.partRevision,
+            "partDesc":        this.domain.riIdentRec.partDesc,
+            "supplier":        this.domain.modifiedRiIdentRec.riRecord.supplier,
+            "shelfLifeExpire": this.frmtDateToDate(this.domain.modifiedRiIdentRec.riRecord.shelfLifeExpire),
+            "lotQty":          this.domain.modifiedRiIdentRec.riRecord.lotQty,
+            "acceptedQty":     this.domain.modifiedRiIdentRec.riRecord.qtyAccepted,
+            "qty":             qty,
+            "inspectedBy":     this.domain.modifiedRiIdentRec.riRecord.inspBy,
+            "siteCode":        this.domain.modifiedRiIdentRec.riRecord.siteCode,
+            "dateRec":         this.frmtDateToDate(this.domain.modifiedRiIdentRec.riRecord.dateRec),
+            "dateCompleted":   this.frmtDateToDate(this.domain.modifiedRiIdentRec.riRecord.dateCompleted),
+            "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
+            "job":             this.domain.modifiedRiIdentRec.riRecord.wdsProject,
+            "iitype":          this.domain.modifiedRiIdentRec.riRecord.iitype,
+            "serialList":      this.selectedSerialList,
+            "pdfType":         this.form.pdfType,
         };
     }
 
