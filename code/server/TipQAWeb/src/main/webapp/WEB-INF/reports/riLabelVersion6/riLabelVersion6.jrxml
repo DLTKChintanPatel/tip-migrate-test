@@ -35,10 +35,8 @@
 	<background>
 		<band splitType="Stretch"/>
 	</background>
-	<title>
-		<band height="288" splitType="Stretch">
-			<property name="com.jaspersoft.studio.layout"/>
-			<property name="com.jaspersoft.studio.unit.height" value="inch"/>
+	<detail>
+		<band height="210">
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement style="Detail" x="0" y="25" width="216" height="12" uuid="dfe3af7e-bda9-41e8-8c51-7ab9370540aa">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
@@ -264,16 +262,5 @@
 				</jr:barbecue>
 			</componentElement>
 		</band>
-	</title>
-	<pageHeader>
-		<band splitType="Stretch"/>
-	</pageHeader>
-	<pageFooter>
-		<band splitType="Stretch">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-	</pageFooter>
-	<summary>
-		<band splitType="Stretch"/>
-	</summary>
+	</detail>
 </jasperReport>

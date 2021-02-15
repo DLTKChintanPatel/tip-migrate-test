@@ -1,4 +1,4 @@
-// LINT_TAG 6FCEE3A78C9F8544DF22DC4BA6BEF093092C80176DE9032A77B5F462D8ADFBF4
+// LINT_TAG 15AFC78D4442B8A118F489228784839031CE8EAD4ABFB5BB7F8145A069E3A2B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.RiResultSerialLabelGenerateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiResultLabelGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.service.RiResultLabelGenerateService;
 import org.apache.logging.log4j.LogManager;
@@ -44,7 +44,7 @@ public class RiResultLabelGenerateController {
     }
 
     @RequestMapping(value = "ri/downloadLabel", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> downloadLabel(@RequestBody RiResultSerialLabelGenerateRequestDTO request) {
+    public ResponseEntity<byte[]> downloadLabel(@RequestBody RiResultLabelGenerateRequestDTO request) {
         ResponseEntity<byte[]> response = null;
         try {
             ReportResponseDTO attachment = riResultLabelGenerateService.generateLabel(request);
