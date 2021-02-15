@@ -1,4 +1,4 @@
-// LINT_TAG E7F382B72262ACA8C6C875F6FEC2594806210976F1E644B24208ED26BDB2E704
+// LINT_TAG 705D682653D8A8A3ACACEE62D33F3EA644DC1A1F54AFBB863E8A9BBD17458727
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -25,6 +25,7 @@ public class RiResultLabelGenerateRequestDTO {
     private String job;
     private String iitype;
     private String supplierName;
+    private String serialNumber;
 
     public String getRiLabelOption() {
         return riLabelOption;
@@ -184,5 +185,13 @@ public class RiResultLabelGenerateRequestDTO {
 
     public void setSupplierName(String supplierName) {
         this.supplierName = supplierName;
+    }
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
     }
 }

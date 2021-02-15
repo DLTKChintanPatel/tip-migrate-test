@@ -2311,13 +2311,22 @@ public class InspectionService {
             } else {
                 //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection. 
                 StringBuilder message = new StringBuilder();
-                if ( ipType.getNoCritCmnt1() != null && ipType.getNoCritCmnt2() != null && ipType.getNoCritCmnt3() != null && ipType.getNoCritCmnt1().concat( ipType.getNoCritCmnt2() ).concat( ipType.getNoCritCmnt3() ).length() > 0 ) {
-                    message.append( ipType.getNoCritCmnt1() );
-                    message.append( "\n" );
-                    message.append( ipType.getNoCritCmnt2() );
-                    message.append( "\n" );
-                    message.append( ipType.getNoCritCmnt3() );
-                } else {
+               if(!isNullorEmpty(ipType.getNoCritCmnt1())) {
+                   message.append(ipType.getNoCritCmnt1());
+               }
+                if(!isNullorEmpty(ipType.getNoCritCmnt2())) {
+                    if(message.length() > 0) {
+                        message.append( "\n" );
+                    }
+                    message.append(ipType.getNoCritCmnt2());
+                }
+                if(!isNullorEmpty(ipType.getNoCritCmnt3())) {
+                    if(message.length() > 0) {
+                        message.append( "\n" );
+                    }
+                    message.append(ipType.getNoCritCmnt3());
+                }
+                if ( message.length() <= 0 ) {
                     message.append( "No Criteria on file.  Please contact your System Administrator." );
                 }
                 throw new IllegalArgumentException( message.toString() );
@@ -2529,12 +2538,27 @@ public class InspectionService {
                     List<IpCriteriaIntfc> defaultCriteriaList = inspectionDAO.getDefaultCriteria( businessUnitForCriteria, inspectionType );
                     criteriaDTOList.addAll( loadDefaultCriteria( defaultCriteriaList, inspectionListingRequestDTO.getLotQty(), ipType, inspectionListingRequestDTO.getBusinessUnit(), inspectionResponseDTO.getPartNumber(), inspectionResponseDTO.getOperationCode() ) );
                 } else {
-                    //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection. 
-                    if ( ipType.getNoCritCmnt1() != null && ipType.getNoCritCmnt2() != null && ipType.getNoCritCmnt3() != null && ipType.getNoCritCmnt1().concat( ipType.getNoCritCmnt2() ).concat( ipType.getNoCritCmnt3() ).length() > 0 ) {
-                        inspectionResponseDTO.setMessage( ipType.getNoCritCmnt1().concat( "\n" ).concat( ipType.getNoCritCmnt2() ).concat( "\n" ).concat( ipType.getNoCritCmnt3() ) );
-                    } else {
-                        inspectionResponseDTO.setMessage( "No Criteria on file.  Please contact your System Administrator." );
+                    //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection.
+                    StringBuilder message = new StringBuilder();
+                    if(!isNullorEmpty(ipType.getNoCritCmnt1())) {
+                        message.append(ipType.getNoCritCmnt1());
                     }
+                    if(!isNullorEmpty(ipType.getNoCritCmnt2())) {
+                        if(message.length() > 0) {
+                            message.append( "\n" );
+                        }
+                        message.append(ipType.getNoCritCmnt2());
+                    }
+                    if(!isNullorEmpty(ipType.getNoCritCmnt3())) {
+                        if(message.length() > 0) {
+                            message.append( "\n" );
+                        }
+                        message.append(ipType.getNoCritCmnt3());
+                    }
+                    if ( message.length() <= 0 ) {
+                        message.append( "No Criteria on file.  Please contact your System Administrator." );
+                    }
+                    inspectionResponseDTO.setMessage(message.toString());
                     inspectionResponseDTO.setMessageType( EnumTypes.MESSAGE_TYPE.INFO );
                 }
             } else {

@@ -1,6 +1,6 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2019
+   Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
        date: 12/02/2021
    versions: 10.0.0.16
@@ -42,6 +42,9 @@ BEGIN
           VALUES (AcSecGroup, 'F', 'T', 'T', 'T', 'T', BusinessUnit, 'F', 'F', 'F', 'F', 'F', 'F', 'T', 'F', 'T', 'F', 'F', 'T', 'F', 'F', 'F', 'F', 'F');
 
 		 END IF;
+		 EXCEPTION
+		 WHEN no_data_found THEN
+			NULL;
 		END;
 	   END LOOP; 
 	   CLOSE ac_security_group_cursor; 
