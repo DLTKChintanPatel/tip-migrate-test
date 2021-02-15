@@ -1,4 +1,4 @@
-// LINT_TAG 9FC76433EA22E8F0EFDCD1353E2ED418BCC7CBEA9153FA6B3F028778A0593EAE
+// LINT_TAG FC5B0B19A186AF39B7219B8A4C9D7DD24195132EB195DB637BF382D074A5F189
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -287,6 +287,7 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -307,6 +308,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.math.BigDecimal;
+import java.nio.file.Files;
 import java.security.InvalidParameterException;
 import java.sql.Clob;
 import java.sql.SQLException;
@@ -326,6 +328,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
+import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -5773,7 +5776,7 @@ public class ShopFloorService {
             response = generateProductIdentReport(req, null);
         } else if (req.getSerialNumbers() != null && req.getSerialNumbers().size() == 1) {
             response = generateProductIdentReport(req, req.getSerialNumbers().get(0));
-        } else if(req.getSerialNumbers() != null && req.getSerialNumbers().size() > 1){
+        } else if(req.getSerialNumbers() != null && req.getSerialNumbers().size() > 1 && "S".equals(req.getPdfType())){
             try {
                 List<JasperPrint> jasperPrintList = new ArrayList<>();
                 for(String sn : req.getSerialNumbers()){
@@ -5787,6 +5790,39 @@ public class ShopFloorService {
                 }
                 fileName = fileName + "_" + req.getWorkOrder() + ".pdf";
                 reportService.exportToPdf(jasperPrintList, response, fileName);
+            } catch (Exception e) {
+                throw e;
+            }
+        } else if (req.getSerialNumbers() != null && req.getSerialNumbers().size() > 1 && "M".equals(req.getPdfType())) {
+            try {
+                String webAppContextPath = context.getRealPath("");
+                String topLevelFolderName = req.getWorkOrder();
+                String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "generatedReports" + File.separator + "workOrderProductInfo";
+                String topLevelTempFolderPath = compiledReportFilePath + File.separator + topLevelFolderName;
+                File file = new File(topLevelTempFolderPath);
+                if (!file.mkdirs()){
+                    return response;
+                }
+                for(String sn : req.getSerialNumbers()){
+                    ReportResponseDTO pdfReport = generateProductIdentReport(req, sn);
+                    writePdf(topLevelTempFolderPath + File.separator + pdfReport.getFilename(), pdfReport.getAttachment());
+                }
+                File topLevelDir = new File(topLevelTempFolderPath);
+                ZipOutputStream configZip = new ZipOutputStream(new FileOutputStream(topLevelTempFolderPath+".zip"));
+                reportService.convertToZipIncludingSubFolders(topLevelDir, configZip, topLevelTempFolderPath);
+                configZip.close();
+                File zipFile = new File(topLevelTempFolderPath+".zip");
+                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                response.setAttachment(zipByteArr);
+                response.setFilename(topLevelFolderName+".zip");
+                if (topLevelDir.exists()) {
+                    FileUtils.forceDelete(topLevelDir);
+                    System.out.println("Traceable reports folder structure deleted.");
+                }
+                if (zipFile.exists()) {
+                    FileUtils.forceDelete(zipFile);
+                    System.out.println("Traceable reports zip file deleted.");
+                }
             } catch (Exception e) {
                 throw e;
             }
