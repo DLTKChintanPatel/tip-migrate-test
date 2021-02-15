@@ -455,7 +455,7 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                    <div class="col-sm-6">
+                    <div class="col-sm-4">
                         <div class="row">
                             <h5 class="modal-title">{{vm.vari[0].BARCODE_LABEL_OPTION}}</h5>
                         </div>
@@ -470,7 +470,7 @@
                             <label>{{vm.vari[0].DATA_MATRIX}}</label>
                         </div>
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-sm-4">
                         <div class="row">
                             <h5 class="modal-title">{{vm.vari[0].LABEL_OPTION}}</h5>
                         </div>
@@ -483,6 +483,21 @@
                             <input type="radio"  ng-model="vm.productIdentReport.labelOption"
                                 value="Q" ng-disabled="vm.productIdentReport.optionDisabled"/>
                             <label>{{vm.vari[0].QUANTITY}}</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="row">
+                            <h5 class="modal-title">{{vm.vari[0].PRINT_OPTION}}</h5>
+                        </div>
+                        <div class="row">
+                            <input type="radio"  ng-model="vm.productIdentReport.pdfType" 
+                                value="S" ng-disabled="vm.productIdentReport.optionDisabled || vm.productIdentReport.labelOption == 'Q'">
+                            <label ">{{vm.vari[0].SINGLE_PAGE}}</label>
+                        </div>
+                        <div class="row">
+                            <input type="radio" ng-model="vm.productIdentReport.pdfType"
+                                value="M" ng-disabled="vm.productIdentReport.optionDisabled || vm.productIdentReport.labelOption == 'Q'">
+                            <label>{{vm.vari[0].MULTIPLE_PAGE}}</label>
                         </div>
                     </div>
                 </div>

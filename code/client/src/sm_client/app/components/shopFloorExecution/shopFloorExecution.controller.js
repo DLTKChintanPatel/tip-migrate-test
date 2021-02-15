@@ -1,4 +1,4 @@
-// LINT_TAG B38D2849CCBDECD139643BE238124187B072EFC90AEDFFD7739B3A49C9F6456E
+// LINT_TAG F45D2F2185D1BF6BE481BA7C7CA56B33608F74A444961A52F40E6206116D40FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16301,7 +16301,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     productIdentReportDisabled() {
-        if (!this.domain.selectedWorkOrderData && !this.domain.selectedWorkOrderData.workOrder) {
+        if (!this.domain.selectedWorkOrderData || !this.domain.selectedWorkOrderData.workOrder) {
             return true;
         }
         return false;
@@ -16312,6 +16312,7 @@ class ShopFloorExecutionController extends ComponentController {
         let selectedRows = dataGrid.getSelectedRowsData();
 
         this.productIdentReport.barcodeLabelOption = "C";
+        this.productIdentReport.pdfType = "S";
         if (selectedRows.length > 0) {
             this.productIdentReport.labelOption = "S";
             this.productIdentReport.optionDisabled = false;
@@ -16364,6 +16365,7 @@ class ShopFloorExecutionController extends ComponentController {
         params.partNumber = this.domain.selectedWorkOrderData.partNumber ? this.domain.selectedWorkOrderData.partNumber : "";
         params.barcodeLabelOption = this.productIdentReport.barcodeLabelOption;
         params.labelOption = this.productIdentReport.labelOption;
+        params.pdfType = this.productIdentReport.pdfType;
         let dataGrid = getGridInstance( this.serialNumbersGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         var serialList = [];
