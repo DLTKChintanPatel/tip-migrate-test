@@ -102,8 +102,8 @@
         });
         (async () => {
             await worker.load();
-            await worker.loadLanguage('Verisurf');
-            await worker.initialize('Verisurf');
+            await worker.loadLanguage('gdt_model_1+Verisurf');
+            await worker.initialize('gdt_model_1+Verisurf');
         })();
 
         span.onclick = function() {
@@ -207,7 +207,8 @@
             //     langPath: "/Langs/",
             //     corePath: "/tesseract.js-core/tesseract-core.wasm.js", //tesseract.js-core-0.1.0
             // }
-                    ).then(({ data: { text } }) => {
+                    )
+                    .then(({ data: { text } }) => {
                         if (text) {
                             alert("Recognized Text:\n" + text);
                             let rectText = prepareText(text, x + width/2, y + height/2, '#000000', 'bottom');
@@ -227,6 +228,10 @@
                         } else {
                             removeRectangle(rectangle);
                         }
+                })
+                .catch((error) => {
+                    alert("Not recognized: " + error );
+                    removeRectangle(rectangle);
                 })
         }
 
@@ -314,10 +319,10 @@
             let originalCanvas = document.getElementById('original');
             let originalContext = originalCanvas.getContext('2d');
             image.onload = function(){
-                // originalCanvas.height = 1000;
-                // originalCanvas.width = 1200;
-                originalCanvas.height = image.height;
-                originalCanvas.width = image.width;
+                originalCanvas.height = 1000;
+                originalCanvas.width = 1200;
+                // originalCanvas.height = image.height;
+                // originalCanvas.width = image.width;
                 originalContext.drawImage(image, 0, 0, originalCanvas.width, originalCanvas.height);
                 prepareEaselCanvas();
             }
