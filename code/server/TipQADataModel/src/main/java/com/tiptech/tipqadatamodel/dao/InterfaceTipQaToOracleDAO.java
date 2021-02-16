@@ -1929,7 +1929,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 sql.append(" and (DISABLE_DATE is null or DISABLE_DATE > :now) ");
             }
         }
-        sql.append(" and PROJECT_ID is Null  and TASK_ID is Null");
+        sql.append(" and PROJECT_ID is Null  and TASK_ID is Null"); //sUSPICIOUS
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
         sqlQuery.setParameter("orgId", orgId);
         sqlQuery.setParameter("now", now);
@@ -2093,7 +2093,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
             if(isNullorEmpty(subInvLoc) || restrictedSubInventoryExists) {
                 subInvLoc = dfltSubInvAcceptLoc;
-                subInventoryLocBin = locator.replace(locatorDelimiter, ";");
+                subInventoryLocBin = locator.replace(locatorDelimiter, ";"); //SUSPICIOUS due to delimiter
             }
         }
 
