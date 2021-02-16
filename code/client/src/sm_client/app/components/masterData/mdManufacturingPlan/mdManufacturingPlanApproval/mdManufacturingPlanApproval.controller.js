@@ -137,7 +137,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
 
     isViewOnly() {
         return this.viewOnly || this.objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED" ||
-                this.planAccessType != 'E' || (this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision);
+                this.planAccessType != 'E' || !this.domain.ifMfgPlanLatest();
     }
 
     loadGAApprovalsGrid() {

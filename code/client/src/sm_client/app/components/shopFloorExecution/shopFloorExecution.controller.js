@@ -1,4 +1,4 @@
-// LINT_TAG F07A2860C797DC1B8254AD2D899DFB3E9594B4EED47A3A423630DEB95ED2838D
+// LINT_TAG A84D0E9EAAE85ADDEA330D0D8A97D90E6AA72631D468988A44A0C3C0AAB630F6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -33,9 +33,6 @@ class ShopFloorExecutionController extends ComponentController {
         let nextDate = new Date(someDate.toJSON());
         $log.info("nextDate:", nextDate);
 
-        // Whether the Business Unit Interface Oracle parameter "Send Work Order Material Transactions to Oracle" is checked
-        this.sendWoMaterialTransactToOracle = false;
-
         if (this.domain.sfeClockState) {
             if (this.domain.sfeClockState.transactType == "O") {
                 this.clockOnActive = false;
@@ -48,6 +45,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+
+        this.sendWoMaterialTransactToOracle = this.userData.businessUnitObj.materialTransaction === "T";
+
         this.shopFloorExecutionService = shopfloorexecutionservice;
         this.tcDetailService = tcDetailService;
         // dropdown values for software types in TC for shop data
@@ -164,7 +164,11 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.readonlyOpSteps = false;
         this.hasSelectedLotCode = false;
         this.selectedLotCode = null;
+        this.selectedSerialNumber = null;
+        this.selectedLotCodeDisabled = true;
+        this.hasSelectedSerialNumberChanged = false;
         this.domain.opQuickGridDoNotSelectRow = false;
+        this.productIdentReport = {};
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -2073,6 +2077,13 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onSelectionChanged = ( selectedRows ) => {
             this.canCreateConfig = this.canCreateConfiguration( selectedRows.selectedRowsData );
+            if (selectedRows.length > 0) {
+                this.productIdentReport.labelOption = "S";
+                this.productIdentReport.optionDisabled = false;
+            } else {
+                this.productIdentReport.labelOption = "Q";
+                this.productIdentReport.optionDisabled = true;
+            }
         };
         return gridConfig;
     }
@@ -7743,10 +7754,10 @@ class ShopFloorExecutionController extends ComponentController {
         };
     }
 
-    getLowerLevelGridConfig(userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked) {
+    getLowerLevelGridConfig(userCanEdit, isSerialized, sendWoMaterialTransactToOracle) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(self, userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked);
+        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(self, userCanEdit, isSerialized, sendWoMaterialTransactToOracle);
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
         gridConfig.editing = {
@@ -7821,7 +7832,7 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.sendWoMaterialTransactToOracle) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openItemNumberFindForm('${options.rowIndex}')"></i>`)(self.scope));
                         }
                         if (options.data.traceByInventoryItemNumber === 'T') {
@@ -7840,7 +7851,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.sendWoMaterialTransactToOracle) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openItemNumberFindForm(${options.rowIndex})">`;
@@ -10501,6 +10512,12 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.currentLowerRecord.traceByInventoryItemNumber == 'T') { // TODO: what will happen for multiple traceable record with trace by inventory = checked and unchecked
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
+            } else if (gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer).filter(item => item.traceBySerialNumber == 'T').length >= 1 && this.userData.businessUnitObj.materialTransaction == 'T') {
+                if (gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer).length == 1) {
+                    this.openTransactMaterialSerialLotCodePrompt();
+                } else {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage('ONLY_A_SINGLE_LOWER_LEVEL_CONFIGURATION_CAN_BE_SELECTED_FOR_TRANSACT_MATERIAL_WITH_TRACE_BY_SERIAL'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             } else if (this.currentLowerRecord.traceByLotCode == 'T') {
                 this.openTransactMaterialLotCodePrompt();
             } else if (this.currentLowerRecord.traceByLotCode == 'F' && this.currentLowerRecord.traceByInventoryItemNumber == 'F' && this.currentLowerRecord.traceBySerialNumber == 'F') {
@@ -10538,7 +10555,7 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.totalQtyRequired = this.llQuantity * this.domain.selectedWorkOrderData.orderQty;
         }
-        this.transactMaterialModalTransactionQuantity = (this.llQuantity * this.workingQty).toFixed(4);
+        this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
         angular.element("#transactMaterialModal").modal("show");
     }
 
@@ -10556,7 +10573,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.suppressingMatAllocForInventory) {
             this.getLowerLevelTransactMaterialGridData({
                 "lotNumber": inventoryItemLotCode || this.hasSelectedLotCode ? inventoryItemLotCode : this.currentLowerRecord.lotCode,
-                "serialnum": this.currentLowerRecord.llSerialNumber
+                "serialnum": this.selectedSerialNumber ? this.selectedSerialNumber : this.currentLowerRecord.llSerialNumber
             })
                 .then(data => {
                     this.initialDataForTransactMaterialModal();
@@ -10576,7 +10593,7 @@ class ShopFloorExecutionController extends ComponentController {
                     $('#workingQty').focus();
                 });
             } else {
-                this.transactMaterialModalTransactionQuantity = (this.llQuantity * this.workingQty).toFixed(4);
+                this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
             }
         } else {
             this.domain.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -11074,6 +11091,9 @@ class ShopFloorExecutionController extends ComponentController {
             lowerRecord.llPartRevision =  this.currentSelectedTransactionModalRecord ? this.currentSelectedTransactionModalRecord.partRevision
                 : lowerRecord.llPartRevision;
         }
+        if (this.selectedSerialNumber) {
+            lowerRecord.llSerialNumber = this.selectedSerialNumber;
+        }
         if (!lowerRecord.isInserted) {
             lowerRecord.isModified = true;
         }
@@ -11289,11 +11309,75 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    openTransactMaterialSerialLotCodePrompt () {
+        this.selectedSerialNumber = this.currentLowerRecord.llSerialNumber;
+        this.hasSelectedLotCode = true;
+        this.selectedLotCodeDisabled = true;
+        this.hasSelectedSerialNumberChanged = false;
+        this.selectedSerialNumberChanged().then(() => {
+            angular.element('#transactMaterialSerialLotCodePrompt').modal('show');
+            this.selectInput("selectedTransactMaterialSerialNumber");
+        });
+    }
+
+    selectedSerialNumberChanged () {
+        this.hasSelectedSerialNumberChanged = false;
+        if (this.selectedSerialNumber && this.currentLowerRecord && this.currentLowerRecord.llPartNumber) {
+            let params = {
+                "serialNumber": this.selectedSerialNumber,
+                "partNumber":   this.currentLowerRecord.llPartNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.lookupLotCode(params).then(result => result.data).then(data => {
+                if (data.message) {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.lotCodes && data.lotCodes.length > 0) {
+                        this.selectedLotCodeDisabled = true;
+                        this.selectedLotCode = data.lotCodes[0];
+                    } else {
+                        this.selectedLotCodeDisabled = false;
+                        this.selectedLotCode = null;
+                    }
+                }
+            });
+        } else {
+            this.selectedLotCodeDisabled = true;
+            this.selectedLotCode = null;
+            return this.$q.resolve({});
+        }
+    }
+
+    clearTransactMaterialSerialLotCodeData () {
+        this.selectedSerialNumber = null;
+        this.selectedLotCode = null;
+        this.selectedLotCodeDisabled = true;
+        this.hasSelectedSerialNumberChanged = false;
+    }
+
+    selectTransactMaterialSerialLotCode () {
+        let promise;
+        if (this.hasSelectedSerialNumberChanged) {
+            promise = this.selectedSerialNumberChanged();
+        } else {
+            promise = this.$q.resolve([]);
+        }
+        promise.then(() => {
+            if (!this.selectedSerialNumber || !this.selectedLotCode) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage('THE_ASSOCIATED_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_CAN_OCCUR'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                angular.element('#transactMaterialSerialLotCodePrompt').modal('hide');
+                this.appliedThroughInventoryItemNumber = false;
+                this.actualOpenTransactMaterialModal(this.selectedLotCode);
+            }
+        });
+    }
+
     transactMaterialModalClickTransactMain (issuedQuantity) {
         if (issuedQuantity) {
             this.issuedQuantityValidation = true;
             this.currentSelectedTransactionModalRecord = null;
-            this.transactMaterialModalTransactionQuantity = issuedQuantity.toFixed(4);
+            this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(issuedQuantity, 4);
         } else {
             this.issuedQuantityValidation = false;
         }
@@ -16214,6 +16298,82 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.$state.go(goToState);
         }
+    }
+
+    productIdentReportDisabled() {
+        if (!this.domain.selectedWorkOrderData || !this.domain.selectedWorkOrderData.workOrder) {
+            return true;
+        }
+        return false;
+    }
+
+    triggerProductIdentReport() {
+        let dataGrid = getGridInstance( this.serialNumbersGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+
+        this.productIdentReport.barcodeLabelOption = "C";
+        this.productIdentReport.pdfType = "M";
+        if (selectedRows.length > 0) {
+            this.productIdentReport.labelOption = "S";
+            this.productIdentReport.optionDisabled = false;
+        } else {
+            this.productIdentReport.labelOption = "Q";
+            this.productIdentReport.optionDisabled = true;
+        }
+        angular.element('#productIdentReportModal').modal('show');
+    }
+
+    prepProductIdentReportFunction () {
+        let form = this.downloadProductIdentReport();
+        form.submit();
+        document.body.removeChild(form);
+    }
+
+    downloadProductIdentReport () {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + "sfeProductIdentReport";
+        var form = document.createElement( "form" );
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadProductIndentForm( form );
+
+        document.body.appendChild( form );
+
+        return form;
+    }
+    addFieldsToDownloadProductIndentForm ( form ) {
+        let params = this.prepParamsForProductIdentReport();
+
+        Object.keys( params ).forEach( function ( key ) {
+            var value = params[key];
+
+            var hiddenField = document.createElement( "input" );
+            hiddenField.setAttribute( "type", "hidden" );
+            hiddenField.setAttribute( "name", key );
+            hiddenField.setAttribute( "value", value );
+
+            form.appendChild( hiddenField );
+        } );
+    }
+
+    prepParamsForProductIdentReport () {
+        let params = {};
+        params.workOrder = this.domain.selectedWorkOrderData.workOrder ? this.domain.selectedWorkOrderData.workOrder : "";
+        params.businessUnit = this.domain.selectedWorkOrderData.businessUnit;
+        params.partNumber = this.domain.selectedWorkOrderData.partNumber ? this.domain.selectedWorkOrderData.partNumber : "";
+        params.barcodeLabelOption = this.productIdentReport.barcodeLabelOption;
+        params.labelOption = this.productIdentReport.labelOption;
+        params.pdfType = this.productIdentReport.pdfType;
+        let dataGrid = getGridInstance( this.serialNumbersGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        var serialList = [];
+        for (var i = 0; i < selectedRows.length; i++) {
+            serialList.push(selectedRows[i].serialNum);
+        }
+        params.serialNumbers = serialList;
+        return params;
     }
 }
 
