@@ -3629,7 +3629,8 @@ public class InterfaceToTipQaDataService {
                     continue;
                 }
                 BigDecimal llQuantity = PropertyHelper.convertFloatToBigDecimal(filteredList.get(i)[1]);
-                if (llQuantity != null && llQuantity.compareTo(qtyPerLine) < 0) {
+                if (llQuantity != null &&
+                        llQuantity.compareTo(BigDecimal.ZERO) > 0 && llQuantity.compareTo(qtyPerLine) < 0) {
                     qtyAllocated = qtyAllocated.add(llQuantity);
                 } else {
                     qtyAllocated = qtyAllocated.add(qtyPerLine);
