@@ -1,4 +1,4 @@
-// LINT_TAG 3EDC0E898F37A0A09D94D21576CF46774E20676B3E2C5B8E5DF834E66F3CFFDC
+// LINT_TAG 8A235C3FB7441CCA8DD109E61931F0984BBC58F2BFFC803E46DDE34A95366B7D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -1920,6 +1920,9 @@ public class InspectionDAO extends BaseDAO {
                 if ( processUsesOperationCode ) {
                     query.setParameter( "OPERATION_CODE", operation );
                 }
+                if(!isNullorEmpty(warehouse)) {
+                    query.setParameter("WAREHOUSE", warehouse);
+                }
                 break;
             case "P":
                 query.setParameter( "PART_GROUP", partGroup );
@@ -1939,6 +1942,9 @@ public class InspectionDAO extends BaseDAO {
                     }
                 } else {
                     query.setParameter( "PROCESS_CODE", "" );
+                }
+                if(!isNullorEmpty(warehouse)) {
+                    query.setParameter("WAREHOUSE", warehouse);
                 }
                 break;
             case "O":

@@ -1,4 +1,4 @@
-// LINT_TAG 9FC76433EA22E8F0EFDCD1353E2ED418BCC7CBEA9153FA6B3F028778A0593EAE
+// LINT_TAG CD1BA10137B757250D80B710E05D425DA709CE9FF8A8ACC7A8A0DEECF0D00FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5772,13 +5772,30 @@ public class ShopFloorService {
 
     public ReportResponseDTO generateProductIdentFunction(SfeProductIdentRequestDTO req) throws JRException, IOException {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
         if("Q".equals(req.getLabelOption())) {
             response = generateProductIdentReport(req, null);
         } else if (req.getSerialNumbers() != null && req.getSerialNumbers().size() == 1) {
             response = generateProductIdentReport(req, req.getSerialNumbers().get(0));
-        } else if(req.getSerialNumbers() != null && req.getSerialNumbers().size() > 1){
+        } else if(req.getSerialNumbers() != null && req.getSerialNumbers().size() > 1 && "M".equals(req.getPdfType())){
             try {
+                List<JasperPrint> jasperPrintList = new ArrayList<>();
+                for(String sn : req.getSerialNumbers()){
+                    jasperPrintList.add(generateProductIdentReportJasperPrint(req, sn));
+                }
+                String fileName;
+                if("C".equals(req.getBarcodeLabelOption())) {
+                    fileName = "productInfo";
+                } else {
+                    fileName = "productInfoMatrix";
+                }
+                fileName = fileName + "_" + req.getWorkOrder() + ".pdf";
+                reportService.exportToPdf(jasperPrintList, response, fileName);
+            } catch (Exception e) {
+                throw e;
+            }
+        } else if (req.getSerialNumbers() != null && req.getSerialNumbers().size() > 1 && "S".equals(req.getPdfType())) {
+            try {
+                String webAppContextPath = context.getRealPath("");
                 String topLevelFolderName = req.getWorkOrder();
                 String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "generatedReports" + File.separator + "workOrderProductInfo";
                 String topLevelTempFolderPath = compiledReportFilePath + File.separator + topLevelFolderName;
@@ -5814,7 +5831,24 @@ public class ShopFloorService {
     }
 
     public ReportResponseDTO generateProductIdentReport(SfeProductIdentRequestDTO req, String serialNumber) throws JRException {
+
         ReportResponseDTO response = new ReportResponseDTO();
+        String fileName;
+        if("C".equals(req.getBarcodeLabelOption())) {
+            fileName = "productInfo";
+        } else {
+            fileName = "productInfoMatrix";
+        }
+        String filename = req.getWorkOrder();
+        if(!isNullorEmpty(serialNumber)) {
+            filename = fileName + "_" + serialNumber;
+        }
+        JasperPrint jasperPrint = generateProductIdentReportJasperPrint(req, serialNumber);
+        reportService.exportToPdf(jasperPrint, response, filename + ".pdf");
+
+        return response;
+    }
+    public JasperPrint generateProductIdentReportJasperPrint(SfeProductIdentRequestDTO req, String serialNumber) throws JRException {
         String webAppContextPath = context.getRealPath("");
         String fileName;
         if("C".equals(req.getBarcodeLabelOption())) {
@@ -5845,14 +5879,7 @@ public class ShopFloorService {
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, prodIdentDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        String filename = req.getWorkOrder();
-        if(!isNullorEmpty(serialNumber)) {
-            filename = fileName + "_" + serialNumber;
-        }
-
-        reportService.exportToPdf(jasperPrint, response, filename + ".pdf");
-
-        return response;
+        return jasperPrint;
     }
 }
 

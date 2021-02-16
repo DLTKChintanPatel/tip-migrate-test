@@ -10160,3 +10160,6 @@ SERIAL_NUMBER_LABEL_VERSION_6_3_X_4=Serial Number Label - Version 6\: 3" x 4"
 SERIAL_NUMBERS_FOR_LABEL = Serial Numbers for Label
 PRINT_ALL_SERIAL_NUMBERS = Print all Serial Numbers
 PRINT_SELECTED_SERIAL_NUMBERS = Print Currently Selected Serial Numbers
+PRINT_OPTION = Print Option
+SINGLE_PAGE = Single Page
+MULTIPLE_PAGE = Multiple Page

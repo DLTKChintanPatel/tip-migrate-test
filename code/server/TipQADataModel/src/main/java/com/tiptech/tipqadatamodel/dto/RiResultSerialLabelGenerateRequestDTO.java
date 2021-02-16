@@ -1,4 +1,4 @@
-// LINT_TAG 80BB07AA94031F82F33930EFFC7BBDE3425A71C4A18CC02D34DC70522028915
+// LINT_TAG 7ACFFF53A4114BC94FDE0D14B74A6FB77FF4FD47B6FFC35413613E270836CF05
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.ArrayList;
@@ -8,6 +8,15 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 
 public class RiResultSerialLabelGenerateRequestDTO extends RiResultLabelGenerateRequestDTO{
     private List<String> serialList;
+    private String pdfType;
+
+    public String getPdfType() {
+        return pdfType;
+    }
+
+    public void setPdfType(String pdfType) {
+        this.pdfType = pdfType;
+    }
 
     public List<String> getSerialList() {
         return serialList;
