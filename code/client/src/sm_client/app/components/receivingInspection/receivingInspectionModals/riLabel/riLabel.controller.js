@@ -1,4 +1,4 @@
-// LINT_TAG 3403146420D129989C49CCC01C50AB522A6A830F26D3B43BF13F887271D5C9BC
+// LINT_TAG BBF80F01880D6DBBED5F64F6B7A4648A74B0D0E061B7816B9941BFC2AAC280C2
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -41,7 +41,8 @@ class riLabelController extends ReceivingInspectionController {
         } else if (this.userData.businessUnitObj.printCsvLblFile == 'P') {
             this.form = {
                 "riLabelOption":          '1',
-                "printSerialLabelOption": '1'
+                "printSerialLabelOption": '1',
+                "pdfType":                'M',
             };
             angular.element('#rilabeloptionmodal').modal('show');
         } else {
@@ -193,7 +194,8 @@ class riLabelController extends ReceivingInspectionController {
             "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
             "job":             this.domain.modifiedRiIdentRec.riRecord.wdsProject,
             "iitype":          this.domain.modifiedRiIdentRec.riRecord.iitype,
-            "serialList":      this.selectedSerialList
+            "serialList":      this.selectedSerialList,
+            "pdfType":         this.form.pdfType,
         };
     }
 

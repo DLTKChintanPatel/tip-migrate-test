@@ -146,30 +146,42 @@
                     </tipgrid>
                 </div>
             </div>
-            <div class="modal-footer">
-                <div class="row">
-                    <div class="col-md-6 text-right">
-                        <div class="row">
-                            <div class="col-md-12">
-                            <label ng-attr-title="{{vm.vari[0].PRINT_ALL_SERIAL_NUMBERS}}">
-                                <input type="radio" value="1" ng-model="vm.form.printSerialLabelOption">
-                                {{vm.vari[0].PRINT_ALL_SERIAL_NUMBERS}}
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                            <label ng-attr-title="{{vm.vari[0].PRINT_SELECTED_SERIAL_NUMBERS}}">
-                                <input type="radio" value="2" ng-model="vm.form.printSerialLabelOption">
-                                {{vm.vari[0].PRINT_SELECTED_SERIAL_NUMBERS}}
-                            </div>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="row">
+                        <div class="col-md-12">
+                        <label ng-attr-title="{{vm.vari[0].PRINT_ALL_SERIAL_NUMBERS}}">
+                            <input type="radio" value="1" ng-model="vm.form.printSerialLabelOption">
+                            {{vm.vari[0].PRINT_ALL_SERIAL_NUMBERS}}
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <button type="button" class="btn btn-sm btn-primary" ng-attr-title="{{vm.vari[0].OK}}" data-dismiss="modal" ng-click="vm.qtyPerLabelOk()">{{vm.vari[0].OK}}</button>
-                        <button type="button" class="btn btn-sm btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal" ng-click="vm.printingCancel()">{{vm.vari[0].CANCEL}}</button>
+                    <div class="row">
+                        <div class="col-md-12">
+                        <label ng-attr-title="{{vm.vari[0].PRINT_SELECTED_SERIAL_NUMBERS}}">
+                            <input type="radio" value="2" ng-model="vm.form.printSerialLabelOption">
+                            {{vm.vari[0].PRINT_SELECTED_SERIAL_NUMBERS}}
+                        </div>
                     </div>
                 </div>
-                
+                <div class="col-sm-4">
+                    <div class="row">
+                        <h5 class="modal-title">{{vm.vari[0].PRINT_OPTION}}</h5>
+                    </div>
+                    <div class="row">
+                        <input type="radio"  ng-model="vm.form.pdfType" 
+                            value="S">
+                        <label ">{{vm.vari[0].SINGLE_PAGE}}</label>
+                    </div>
+                    <div class="row">
+                        <input type="radio" ng-model="vm.form.pdfType"
+                            value="M">
+                        <label>{{vm.vari[0].MULTIPLE_PAGE}}</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" ng-attr-title="{{vm.vari[0].OK}}" data-dismiss="modal" ng-click="vm.qtyPerLabelOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal" ng-click="vm.printingCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
