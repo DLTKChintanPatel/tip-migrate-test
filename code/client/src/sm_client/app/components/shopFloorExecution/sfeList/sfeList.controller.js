@@ -1191,18 +1191,20 @@ class SfeListController extends ShopFloorExecutionController {
     populateWoToBatchData() {
         this.domain.workOrderHasBatch = {};
         this.domain.completeGroupListingData = [];
-        this.domain.current.woBatches.forEach(workOrderBatch => {
-            let showBatchPrompt = false;
-            if (!this.isNullOrEmpty(workOrderBatch.batchesUnderWo) && workOrderBatch.batchesUnderWo.length > 0) {
-                workOrderBatch.batchesUnderWo.forEach(record => {
-                    if (record.groupStatus === 'O' && record.operationStatus != 'C') {
-                        showBatchPrompt = true;
-                    }
-                });
-                this.domain.completeGroupListingData = this.domain.completeGroupListingData.concat(workOrderBatch.batchesUnderWo);
-            }
-            this.domain.workOrderHasBatch[workOrderBatch.workOrder] = showBatchPrompt;
-        });
+        if(this.domain.current.woBatches) {
+            this.domain.current.woBatches.forEach(workOrderBatch => {
+                let showBatchPrompt = false;
+                if (!this.isNullOrEmpty(workOrderBatch.batchesUnderWo) && workOrderBatch.batchesUnderWo.length > 0) {
+                    workOrderBatch.batchesUnderWo.forEach(record => {
+                        if (record.groupStatus === 'O' && record.operationStatus != 'C') {
+                            showBatchPrompt = true;
+                        }
+                    });
+                    this.domain.completeGroupListingData = this.domain.completeGroupListingData.concat(workOrderBatch.batchesUnderWo);
+                }
+                this.domain.workOrderHasBatch[workOrderBatch.workOrder] = showBatchPrompt;
+            });
+        }
     }
 
     canSelectOperationRow(toBeSelected) {
