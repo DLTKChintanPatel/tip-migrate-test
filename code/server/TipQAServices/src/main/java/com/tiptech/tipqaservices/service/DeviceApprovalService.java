@@ -1,4 +1,4 @@
-// LINT_TAG 473B221A85FB4181767B186FC54ACE277283AA54B12F21FFF40FAF4829CE2C1F
+// LINT_TAG 6C3D4076139674E35EB479F19A310C00F537BE622CD8508A8ED0EDDC27AA36D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -88,7 +88,7 @@ public class DeviceApprovalService {
 
     private int indentLevel = 1;
     private SnSetupDTO snSetup;
-//    private Boolean snUniquePartSerial = false;
+    private Boolean snUniquePartSerial = false; //NOPMD
     private Boolean useDeviceHistoryOnly = false;
     private Boolean showFullReport = false;
     private Boolean invokeTrace = false;
