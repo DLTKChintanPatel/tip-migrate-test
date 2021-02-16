@@ -859,14 +859,15 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(2048);
         sql.append(this.getSnUpperLevelQuery());
 
-        if (isNullorEmpty(request.getPartNumber()) && isNullorEmpty(request.getSerialNumber())) {
+        if (!isNullorEmpty(request.getWorkOrder())) {
+            sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
+        }
+        if (!isNullorEmpty(request.getInventoryItemNumber())) {
+            sql.append(" AND SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+        }
 
-            if (!isNullorEmpty(request.getWorkOrder())) {
-                sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
-            }
-            if (!isNullorEmpty(request.getInventoryItemNumber())) {
-                sql.append(" AND SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
-            }
+        if (isNullorEmpty(request.getSerialNumber())) {
+
             if (!isNullorEmpty(request.getLotCode())) {
                 sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :lotCode ");
             }
@@ -879,7 +880,6 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             if (!isNullorEmpty(request.getHeatCode())) {
                 sql.append(" AND SN_UPPER_LEVEL.UL_HEAT_CODE = :heatCode ");
             }
-
             if (!isNullorEmpty(request.getReceiverNumber())) {
                 sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :receiverNumber ");
             }
@@ -895,13 +895,15 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
-        if (isNullorEmpty(request.getPartNumber()) && isNullorEmpty(request.getSerialNumber())) {
+
             if (!isNullorEmpty(request.getWorkOrder())) {
                 query.setParameter("workOrder", request.getWorkOrder());
             }
             if (!isNullorEmpty(request.getInventoryItemNumber())) {
                 query.setParameter("inventoryItemNumber", request.getInventoryItemNumber());
             }
+        if (isNullorEmpty(request.getSerialNumber())) {
+
             if (!isNullorEmpty(request.getLotCode())) {
                 query.setParameter("lotCode", request.getLotCode());
             }
