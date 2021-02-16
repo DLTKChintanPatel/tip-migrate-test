@@ -2536,12 +2536,27 @@ public class InspectionService {
                     List<IpCriteriaIntfc> defaultCriteriaList = inspectionDAO.getDefaultCriteria( businessUnitForCriteria, inspectionType );
                     criteriaDTOList.addAll( loadDefaultCriteria( defaultCriteriaList, inspectionListingRequestDTO.getLotQty(), ipType, inspectionListingRequestDTO.getBusinessUnit(), inspectionResponseDTO.getPartNumber(), inspectionResponseDTO.getOperationCode() ) );
                 } else {
-                    //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection. 
-                    if ( ipType.getNoCritCmnt1() != null && ipType.getNoCritCmnt2() != null && ipType.getNoCritCmnt3() != null && ipType.getNoCritCmnt1().concat( ipType.getNoCritCmnt2() ).concat( ipType.getNoCritCmnt3() ).length() > 0 ) {
-                        inspectionResponseDTO.setMessage( ipType.getNoCritCmnt1().concat( "\n" ).concat( ipType.getNoCritCmnt2() ).concat( "\n" ).concat( ipType.getNoCritCmnt3() ) );
-                    } else {
-                        inspectionResponseDTO.setMessage( "No Criteria on file.  Please contact your System Administrator." );
+                    //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection.
+                    StringBuilder message = new StringBuilder();
+                    if(!isNullorEmpty(ipType.getNoCritCmnt1())) {
+                        message.append(ipType.getNoCritCmnt1());
                     }
+                    if(!isNullorEmpty(ipType.getNoCritCmnt2())) {
+                        if(message.length() > 0) {
+                            message.append( "\n" );
+                        }
+                        message.append(ipType.getNoCritCmnt2());
+                    }
+                    if(!isNullorEmpty(ipType.getNoCritCmnt3())) {
+                        if(message.length() > 0) {
+                            message.append( "\n" );
+                        }
+                        message.append(ipType.getNoCritCmnt3());
+                    }
+                    if ( message.length() <= 0 ) {
+                        message.append( "No Criteria on file.  Please contact your System Administrator." );
+                    }
+                    inspectionResponseDTO.setMessage(message.toString());
                     inspectionResponseDTO.setMessageType( EnumTypes.MESSAGE_TYPE.INFO );
                 }
             } else {
@@ -4166,11 +4181,14 @@ public class InspectionService {
         rec.setWhoModified( loginId );
     }
 
-    private FaiDTO createFirstReceipt(FaiDTO req, IpSetup ipSetup, Session session) throws Exception {
+    private FaiDTO createFirstReceipt(FaiDTO req, IpSetup ipSetup) throws Exception {
+        FaiDTO response = new FaiDTO();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {
 
         List<String> warningsAccepted = new ArrayList<>();
-        FaiDTO response = new FaiDTO();
-        
         // set up defaults for not null
         if ( StringUtils.isEmpty( req.getCustomerApprovalReq() ) ) {
             req.setCustomerApprovalReq( "F" );
@@ -4267,18 +4285,31 @@ public class InspectionService {
         inspectionDAO.saveIpFirstReceipt ( session, rec );
         Long id = rec.getIpFirstRecptId();
         
-        IpFirstReceipt newrec = inspectionDAO.getIpFirstReceipt( session, id, rec.getRevision(), rec.getBusinessUnit() );
+        tx.commit();
+        session.close();
+
+        IpFirstReceipt newrec = inspectionDAO.getIpFirstReceipt( id, rec.getRevision(), rec.getBusinessUnit() );
         if ( newrec != null ) {
             copyProperties( newrec, response );
         }
-        
+
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+
         return response;
     }
 
-    private FaiDTO updateFirstReceipt( FaiDTO req, IpSetup ipSetup, Session session ) throws Exception {
+    private FaiDTO updateFirstReceipt( FaiDTO req, IpSetup ipSetup) throws Exception {
+        FaiDTO response = new FaiDTO();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {
         List<String> warningsAccepted = new ArrayList<>();
         IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
-        FaiDTO response = new FaiDTO();
 
         if (!isNullorEmpty(req.getFaiComplete())
                 && "T".equals(req.getFaiComplete())
@@ -4324,7 +4355,13 @@ public class InspectionService {
         
         response.setWorkOrder( req.getWorkOrder() );
         response.setFactoryCode( req.getFactoryCode() );
-        
+        tx.commit();
+        session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
         return response;
     }
 
@@ -4346,12 +4383,12 @@ public class InspectionService {
         }
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
-        Session session = sessionFactory.getCurrentSession();
+//        Session session = sessionFactory.getCurrentSession();
 
         if (req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0) {
-            response = createFirstReceipt(req, ipSetup, session);
+            response = createFirstReceipt(req, ipSetup);
         } else {
-            response = updateFirstReceipt(req, ipSetup, session);
+            response = updateFirstReceipt(req, ipSetup);
         }
         return response;
     }

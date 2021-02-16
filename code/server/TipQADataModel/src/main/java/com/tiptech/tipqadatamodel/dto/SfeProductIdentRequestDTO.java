@@ -1,4 +1,4 @@
-// LINT_TAG 10992EA3E4730B81710196A8C1774E66B7320A7F4E411B7231D591691C808741
+// LINT_TAG C8E2DAB4872D0A59D40196DF78F48204DE970E7CEE20750BA7F63AB821100B2
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
@@ -9,6 +9,15 @@ public class SfeProductIdentRequestDTO extends BaseRequestDTO {
     private String barcodeLabelOption;
     private String labelOption;
     private List<String> serialNumbers;
+    private String pdfType;
+
+    public String getPdfType() {
+        return pdfType;
+    }
+
+    public void setPdfType(String pdfType) {
+        this.pdfType = pdfType;
+    }
 
     public String getWorkOrder() {
         return workOrder;

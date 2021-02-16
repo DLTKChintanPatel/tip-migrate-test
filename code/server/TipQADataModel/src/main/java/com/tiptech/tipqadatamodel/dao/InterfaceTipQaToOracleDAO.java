@@ -1,4 +1,4 @@
-// LINT_TAG EB56CA36AD9B302AC53284690F00945522E46DC9CC39D2335F654835D870883F
+// LINT_TAG 6D454F176F077F1444B476B344C10F072F4E6A7E566A6E4CE581CDC98B0B92DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3681,6 +3681,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 ("SFE".equals(record.getModuleCode()) || (!isNull(record.getQtyAccepted()) && record.getQtyAccepted().compareTo(BigDecimal.ZERO) > 0 && !isNull(record.getDateCompleted())));
     }
 
+    private boolean getIsHighesStepOrder(Integer stepOrderFromMap, Integer stepOrderFromGHost) {
+        return isNull(stepOrderFromMap) || isNull(stepOrderFromGHost) ? false : stepOrderFromMap.equals(stepOrderFromGHost);
+    }
+
     public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -3695,13 +3699,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             List<GHostTrans> gHostTrans = getGHostTransRecords(agentInfo, Arrays.asList("SFE", "IP", "SN"), "R", logId, logs);
             Map<String,Integer> hishestStepOrder = getHighestStepOrder(agentInfo.getBusinessUnit());
             Boolean isHighest = false;
-            
-            if(gHostTrans != null) {
-                agentRecordProcessCount = gHostTrans.size();
-            }
+
             for (GHostTrans record: gHostTrans) {
                 if (canSendToHost(record)) {
-                    isHighest = hishestStepOrder.get((String)record.getQaOrderNumber())==record.getStepOrder().intValue();
+                    isHighest = getIsHighesStepOrder(hishestStepOrder.get(record.getQaOrderNumber()), record.getStepOrder().intValue());
                     Long interfaceTransId = insertIntoWipMoveTransInterface(agentInfo, sessionOra, record, logId, logs, isHighest);
                     record.setTranstat(notNull(interfaceTransId) ? "C" : "E");
                     if (notNull(interfaceTransId)) {
@@ -3718,6 +3719,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 } else {
                     continue;
                 }
+                agentRecordProcessCount++;
                 record.setDateModified(now);
                 gHostTransDAO.saveOrUpdateGHostTrans(record, false);
             }
