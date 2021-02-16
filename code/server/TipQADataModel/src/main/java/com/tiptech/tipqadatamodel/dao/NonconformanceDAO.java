@@ -4998,37 +4998,44 @@ public class NonconformanceDAO extends BaseDAO {
         
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append(" AND nsm.sn = :sn  \n");  
-        } else if ( StringUtils.isNotEmpty( lotCode ) ) {
-            sb.append(" AND nsm.lot_code = :lotCode  \n");
+        } else {
+            if ( StringUtils.isNotEmpty( lotCode ) ) {
+                sb.append(" AND nsm.lot_code = :lotCode  \n");
+            }
+            if ( StringUtils.isNotEmpty( heatCode ) ) {
+                sb.append(" AND nsm.heat_code = :heatCode  \n");
+            }
+
+            if ( StringUtils.isNotEmpty( dateCode ) ) {
+                sb.append(" AND nsm.date_code = :dateCode  \n");
+            }
         }
 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          sb.append(" AND nsm.heat_code = :heatCode  \n");  
-        }
-        
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          sb.append(" AND nsm.date_code = :dateCode  \n");  
-        }
+
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.addEntity(Nonconform.class);
         query.setParameter("businessUnit", businessUnit);
 
+        if (StringUtils.isNotEmpty(pn)) {
+         query.setParameter("pn", pn);
+        }
          if (StringUtils.isNotEmpty(sn)) {
              query.setParameter("sn", sn);
-         } else if (StringUtils.isNotEmpty(lotCode)) {
-             query.setParameter("lotCode", lotCode);
+         } else {
+             if (StringUtils.isNotEmpty(lotCode)) {
+                 query.setParameter("lotCode", lotCode);
+             }
+             if (StringUtils.isNotEmpty(heatCode)) {
+                 query.setParameter("heatCode", heatCode);
+             }
+             if (StringUtils.isNotEmpty(dateCode)) {
+                 query.setParameter("dateCode", dateCode);
+             }
          }
-         if (StringUtils.isNotEmpty(pn)) {
-             query.setParameter("pn", pn);
-         }
-         if (StringUtils.isNotEmpty(heatCode)) {
-             query.setParameter("heatCode", heatCode);
-         }
-         if (StringUtils.isNotEmpty(dateCode)) {
-             query.setParameter("dateCode", dateCode);
-         }
+
+
 
         response = query.list();
         return response;
