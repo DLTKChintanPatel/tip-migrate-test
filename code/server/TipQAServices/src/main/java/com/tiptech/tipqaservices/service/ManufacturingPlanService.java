@@ -1,4 +1,4 @@
-// LINT_TAG F35FBE5CC0C1B09E3B606CB8DFA2D2556ED2ECD2FBDB2A807B048F5A46D760E9
+// LINT_TAG 20A6DB625CB80602EDE213CC054E79094DF7218C57C5FB1B634AB029CB3F450A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -493,7 +493,7 @@ public class ManufacturingPlanService {
     }
 
     public List<String> findRemovedOperationsComparingRouteSteps(List<GRouteOperationSteps> oldSteps, List<GRouteOperationSteps> newSteps) {
-        List<String> deletedOperations = new ArrayList<>();
+        Set<String> deletedOperations = new HashSet<>();
         Set<String> operationSet = new HashSet<>();
         for(GRouteOperationSteps newStep: newSteps) {
             operationSet.add(newStep.getOperationCode());
@@ -503,7 +503,7 @@ public class ManufacturingPlanService {
                 deletedOperations.add(oldStep.getOperationCode());
             }
         }
-        return deletedOperations;
+        return new ArrayList<>(deletedOperations);
     }
 
     private List<GRouteOperationSteps> findUnusedRouteSteps(List<GRouteOperationSteps> oldSteps, List<GRouteOperationSteps> newSteps, List<String> ignoringOperations) {
@@ -573,9 +573,10 @@ public class ManufacturingPlanService {
             }
             
             GOperation gOperationByPlanCheck = operationDAO.getOperation(step.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
-            
+            boolean shouldSaveOrUpdateOperation = gOperationByPlanCheck == null || "I".equals(gOperationByPlanCheck.getRStatus());
+
             GOperation gOp = new GOperation();
-            if(gOperationByPlanCheck == null) {
+            if(shouldSaveOrUpdateOperation) {
                 gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
                         req.getPlanNumber(), req.getPlanRevision(), userInfo.getLoginId(),
                         true, saveObjectList, customRecords, req.getForceCloneOperationList().contains(step.getOperationCode()));
@@ -591,7 +592,7 @@ public class ManufacturingPlanService {
                 oldOperationList.add(oldOperation);
                 step.setOperationCode(gOp.getOperationCode());
                 step.setOpcodeRevision(gOp.getRevision());
-                if(gOperationByPlanCheck == null) {
+                if(shouldSaveOrUpdateOperation) {
                     operationList.add(gOp);
                     captureList.add(customRecords);
                 }
@@ -741,15 +742,16 @@ public class ManufacturingPlanService {
 
             GOperation gOperationByPlanCheck = operationDAO.getOperation(step.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
 
+            boolean shouldSaveOrUpdateOperation = gOperationByPlanCheck == null || "I".equals(gOperationByPlanCheck.getRStatus());
             GOperation gOp = new GOperation();
-            if (gOperationByPlanCheck == null) {
+            if (shouldSaveOrUpdateOperation) {
                 gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
                         planNumber, planRevision, userInfo.getLoginId(),
                         true, saveObjectList, customRecords);
             } else {
                 gOp = gOperationByPlanCheck;
             }
-            
+
             if(gOp != null) {
                 GOperation oldOperation = new GOperation();
                 oldOperation.setOperationCode(step.getOperationCode());
@@ -760,9 +762,10 @@ public class ManufacturingPlanService {
 
                 step.setOperationCode(gOp.getOperationCode());
                 step.setOpcodeRevision(gOp.getRevision());
-
-                operationList.add(gOp);
-                captureList.add(customRecords);
+                if(shouldSaveOrUpdateOperation) {
+                    operationList.add(gOp);
+                    captureList.add(customRecords);
+                }
             } else {
                 oldOperationList.add(origOperation);
             }
@@ -940,7 +943,7 @@ public class ManufacturingPlanService {
 
             GOperation newop = new GOperation();
             GOperation existingOpCodeRecord = operationDAO.getOperation(addstep.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
-            if (existingOpCodeRecord == null) {
+            if (existingOpCodeRecord == null || "I".equals(existingOpCodeRecord.getRStatus())) {
                 newop = operationCodeService.cloneOperationCode(reqc);
             } else {
                 newop = existingOpCodeRecord;
