@@ -1,4 +1,4 @@
-// LINT_TAG D1B3EDDF4ADC1F050F39DA527A5546A88563BA864A957994B7812CD9EB6AA030
+// LINT_TAG 510DCF6D6433F202105DD557BC9FE49B23B5D03F3E505FBCFAA95E09A07B35FA
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -40,6 +40,8 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     clickOK() {
+        this.domain.modifiedRiIdentRec.transactList.forEach(transact => transact.manufacturer = transact.manufacturer ? transact.manufacturer : this.inspectionParams.manufacturer);
+        this.saveRiRecord();
         this.domain.initiationData = angular.copy(this.inspectionParams);
         this.parentscope[this.okfunction]();
     }
