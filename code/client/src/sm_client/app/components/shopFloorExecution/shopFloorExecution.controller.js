@@ -1,4 +1,4 @@
-// LINT_TAG ECC5549753299FC50F72C47066E7F2922E4F8F5C766A3DF9434EF1D4B2D8A2F0
+// LINT_TAG C2CE455963EC572EF2FBC933E19D23F1D563F4D98A2B39A82626F99613D869C7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -166,7 +166,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.selectedLotCode = null;
         this.selectedSerialNumber = null;
         this.selectedLotCodeDisabled = true;
-        this.hasSelectedSerialNumberChanged = false;
+        this.warnMultipleLl = false;
         this.domain.opQuickGridDoNotSelectRow = false;
         this.productIdentReport = {};
 
@@ -10573,7 +10573,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.suppressingMatAllocForInventory) {
             this.getLowerLevelTransactMaterialGridData({
                 "lotNumber": inventoryItemLotCode || this.hasSelectedLotCode ? inventoryItemLotCode : this.currentLowerRecord.lotCode,
-                "serialnum": this.selectedSerialNumber ? this.selectedSerialNumber : this.currentLowerRecord.llSerialNumber
+                // "serialnum": this.selectedSerialNumber ? this.selectedSerialNumber : this.currentLowerRecord.llSerialNumber
             })
                 .then(data => {
                     this.initialDataForTransactMaterialModal();
@@ -11313,7 +11313,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.selectedSerialNumber = this.currentLowerRecord.llSerialNumber;
         this.hasSelectedLotCode = true;
         this.selectedLotCodeDisabled = true;
-        this.hasSelectedSerialNumberChanged = false;
+        this.warnMultipleLl = false;
         this.selectedSerialNumberChanged().then(() => {
             angular.element('#transactMaterialSerialLotCodePrompt').modal('show');
             this.selectInput("selectedTransactMaterialSerialNumber");
@@ -11321,17 +11321,23 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectedSerialNumberChanged () {
-        this.hasSelectedSerialNumberChanged = false;
         if (this.selectedSerialNumber && this.currentLowerRecord && this.currentLowerRecord.llPartNumber) {
             let params = {
                 "serialNumber": this.selectedSerialNumber,
                 "partNumber":   this.currentLowerRecord.llPartNumber,
                 "businessUnit": this.userData.businessUnit
             };
-            return this.dataService.lookupLotCode(params).then(result => result.data).then(data => {
+            return this.dataService.lookupLotCode(params, true).then(result => result.data).then(data => {
                 if (data.message) {
-                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (data.message == "PART_NUMBER_SERIAL_NUMBER_EXISTS_IN_MULTIPLE_LOWER_LEVEL_CONFIGURATIONS") {
+                        this.warnMultipleLl = true;
+                        this.selectedLotCodeDisabled = true;
+                        this.selectedLotCode = null;
+                    } else {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 } else {
+                    this.warnMultipleLl = false;
                     if (data.lotCodes && data.lotCodes.length > 0) {
                         this.selectedLotCodeDisabled = true;
                         this.selectedLotCode = data.lotCodes[0];
@@ -11352,25 +11358,28 @@ class ShopFloorExecutionController extends ComponentController {
         this.selectedSerialNumber = null;
         this.selectedLotCode = null;
         this.selectedLotCodeDisabled = true;
-        this.hasSelectedSerialNumberChanged = false;
+        this.warnMultipleLl = false;
     }
 
     selectTransactMaterialSerialLotCode () {
-        let promise;
-        if (this.hasSelectedSerialNumberChanged) {
-            promise = this.selectedSerialNumberChanged();
+        if (this.warnMultipleLl) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage("PART_NUMBER_SERIAL_NUMBER_EXISTS_IN_MULTIPLE_LOWER_LEVEL_CONFIGURATIONS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (!this.selectedSerialNumber || !this.selectedLotCode) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage('THE_ASSOCIATED_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_CAN_OCCUR'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            promise = this.$q.resolve([]);
+            let rowdata = this.currentLowerRecord;
+            let savedLlSerialNumber = rowdata.llSerialNumber;
+            rowdata.llSerialNumber = this.selectedSerialNumber;
+            this.tcDetailService.checkDoubles(rowdata).then(rtn => {
+                let cont = this.tcDetailService.checkDupCount(rtn, rowdata, this);
+                rowdata.llSerialNumber = savedLlSerialNumber;
+                if (cont) {
+                    angular.element('#transactMaterialSerialLotCodePrompt').modal('hide');
+                    this.appliedThroughInventoryItemNumber = false;
+                    this.actualOpenTransactMaterialModal(this.selectedLotCode);
+                }
+            });
         }
-        promise.then(() => {
-            if (!this.selectedSerialNumber || !this.selectedLotCode) {
-                this.domain.messageDialogBoxService.show(this.getVariMessage('THE_ASSOCIATED_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_CAN_OCCUR'), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                angular.element('#transactMaterialSerialLotCodePrompt').modal('hide');
-                this.appliedThroughInventoryItemNumber = false;
-                this.actualOpenTransactMaterialModal(this.selectedLotCode);
-            }
-        });
     }
 
     transactMaterialModalClickTransactMain (issuedQuantity) {
@@ -16122,7 +16131,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectInput(id) {
-        setTimeout(() => {
+        this.timeout(() => {
             angular.element('#' + id).select();
         }, 50);
     }

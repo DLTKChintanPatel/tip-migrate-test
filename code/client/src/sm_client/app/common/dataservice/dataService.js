@@ -1,5 +1,5 @@
 
-// LINT_TAG DCEE471B0599FD9DB51F939F45CC047F4FEDE1B29F66756E70028C5C212A0CD9
+// LINT_TAG E61AFE9489C94A6BE958C1ED9D057F448E2747A4F5DC9848DBD8C953A5BF3E3A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9608,8 +9608,8 @@ class DataService {
         return this.doPut('nc/checkSerialsForNcHoldStatus', params);
     }
 
-    lookupLotCode (params) {
-        return this.doPut('traceableConfiguration/lookupLotCode', params);
+    lookupLotCode (params, hideLoadPanel = false) {
+        return this.doPut('traceableConfiguration/lookupLotCode', params, hideLoadPanel);
     }
 
     downloadRiLabel(params) {
