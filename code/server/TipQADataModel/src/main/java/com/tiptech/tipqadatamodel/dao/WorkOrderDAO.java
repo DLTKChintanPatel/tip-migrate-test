@@ -1,4 +1,4 @@
-// LINT_TAG CB95A0C9957518CB5CB7928CB1CD922755033B6DCB9014FCABE6151FD3920A31
+// LINT_TAG 5BBBED8AD71C71CA0A230B176D825A33CF75C18ABCD667BCF4075B5A3C47BAD7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1126,7 +1126,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append(" LEFT JOIN G_WORK_ORDERS WO ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = WO.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = WO.BUSINESS_UNIT ");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE \n");
-        sb.append("      AND G_OPERATION_HIST.REVISION = G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION AND G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER) \n");
+        sb.append("      AND G_OPERATION_HIST.REVISION = G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION AND (G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER \n");
+        sb.append(" OR G_OPERATION_HIST.PLAN_NUMBER = 0 )) \n");
         sb.append("      AND (G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList)) \n");
         //operation extension table
         sb.append("LEFT JOIN G_OPERATION_EXT ON (G_OPERATION_EXT.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE AND G_OPERATION_HIST.BUSINESS_UNIT = G_OPERATION_EXT.BUSINESS_UNIT AND G_OPERATION_HIST.REVISION = G_OPERATION_EXT.REVISION \n");
@@ -2831,7 +2832,9 @@ public class WorkOrderDAO extends BaseDAO {
     public List<WoOpStepResultDTO> getWorkOrderOpStepRelationWithOperationPlan(String workOrder, String businessUnit, List<String> businessUnitList, Long routeRev) {
         StringBuilder sb = new StringBuilder(2048);
 
-        sb.append(" SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.*, G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE \n");
+        sb.append(" SELECT * FROM ( ");
+        sb.append(" SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.*, G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n");
+        sb.append(" ROW_NUMBER() OVER(PARTITION BY STEP_ORDER, STEP_ORDER_SUB  ORDER BY STEP_SN DESC) AS ROW_NO \n ");
         sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append(" LEFT JOIN G_WORK_ORDERS ");
         sb.append(" ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT ");
@@ -2857,7 +2860,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" AND ( \n ");
         sb.append(" (G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION_HIST.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n ");
         sb.append(" OR ( (SELECT COUNT(1) FROM G_OPERATION WHERE G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) = 0) \n ");
-        sb.append(" ) \n ");
+        sb.append(" )) WORK_ORDER_OPERATION_STEPS WHERE ROW_NO = 1 \n ");
         sb.append(" ORDER BY STEP_ORDER, STEP_ORDER_SUB ");
 
         String sql = sb.toString();
@@ -2872,41 +2875,11 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("routeRev", routeRev == null ? 0L : routeRev);
         List<Object[]> queryResult = query.list();
 
-        Map<Long, Map<Long,List<WoOpStepResultDTO>>>  opStepResultMapByPlanNumberAndPlanRev = new TreeMap<>();
-        Map<Long, List<WoOpStepResultDTO>> opStepResultListMapByPlanRev = null;
-        List<WoOpStepResultDTO> opStepResultList = null;
+        List<WoOpStepResultDTO> resultList = new ArrayList<>();
         for (Object[] element : queryResult) {
             WoOpStepResultDTO record = new WoOpStepResultDTO(element);
-
-            if(opStepResultMapByPlanNumberAndPlanRev.containsKey(record.getPlanNumber())) {
-                opStepResultListMapByPlanRev = opStepResultMapByPlanNumberAndPlanRev.get(record.getPlanNumber());
-            } else {
-                opStepResultListMapByPlanRev = new TreeMap<>(Collections.reverseOrder());   //Reverse order since we need only the Max plan rev for every plan number
-            }
-            if(opStepResultListMapByPlanRev.containsKey(record.getPlanRevision())) {
-                opStepResultList = opStepResultListMapByPlanRev.get(record.getPlanRevision());
-            } else {
-                opStepResultList = new ArrayList<>();
-            }
-            opStepResultList.add(record);
-            opStepResultListMapByPlanRev.put(record.getPlanRevision(), opStepResultList);
-            opStepResultMapByPlanNumberAndPlanRev.put(record.getPlanNumber(), opStepResultListMapByPlanRev);
+            resultList.add(record);
         }
-
-        List<WoOpStepResultDTO> resultList = new ArrayList<>();
-        Iterator<Map.Entry<Long, Map<Long,List<WoOpStepResultDTO>>>>  opStepResultMapByPlanNumberIter = opStepResultMapByPlanNumberAndPlanRev.entrySet().iterator();
-        Map.Entry<Long, Map<Long,List<WoOpStepResultDTO>>> opStepResultMapByPlanNumberEntry = null;
-        Iterator<Map.Entry<Long, List<WoOpStepResultDTO>>> opStepResultListMapByPlanRevIter = null;
-        while(opStepResultMapByPlanNumberIter.hasNext()) {
-            opStepResultMapByPlanNumberEntry = opStepResultMapByPlanNumberIter.next();
-            opStepResultListMapByPlanRevIter = opStepResultMapByPlanNumberEntry.getValue().entrySet().iterator();
-            if(opStepResultListMapByPlanRevIter.hasNext()) {
-                resultList.addAll(opStepResultListMapByPlanRevIter.next().getValue());
-            }
-        }
-
-        //sorting the list with STEP_ORDER and STEP_ORDER_SUB
-        resultList.sort(Comparator.comparing(WoOpStepResultDTO::getStepOrder).thenComparing(WoOpStepResultDTO::getStepOrderSub));
 
         return resultList;
     }
