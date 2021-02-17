@@ -1,4 +1,4 @@
-// LINT_TAG 20A6DB625CB80602EDE213CC054E79094DF7218C57C5FB1B634AB029CB3F450A
+// LINT_TAG 85278AE8D7EFCB38112E965A61B1B7B8810A1858549DCB7461B3AEEA893C9D13
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1700,6 +1700,10 @@ public class ManufacturingPlanService {
                         priorPlanRouteCode.getAlternate());
                 
                 for(GWorkOrders workOrder : workOrders) {
+
+                    Map<String, Long> opStepToGroupIdMap = new HashMap<>();
+                    populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
+
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
                     workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
                     workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
@@ -1731,8 +1735,7 @@ public class ManufacturingPlanService {
                         ZNextId zNextIdStepSN = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", workOrderOperationSteps.getBusinessUnit(), "STEP_SN");
                         workOrderOperationSteps.setStepSn(zNextIdStepSN.getNextId());
 
-                        ZNextId zNextIdGroupId = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", workOrderOperationSteps.getBusinessUnit(), "GROUP_ID");
-                        workOrderOperationSteps.setGroupId(zNextIdGroupId.getNextId());
+                        setStepGroupId(workOrderOperationSteps, opStepToGroupIdMap);
 
                         workOrderOperationSteps.setWorkOrder(workOrder.getWorkOrder());
                         workOrderOperationSteps.setBusinessUnit(workOrder.getBusinessUnit());
@@ -1743,6 +1746,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setStepOrderAttachmentGrp(0);
                         workOrderOperationSteps.setOperationStatus("W");
                         workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
+                        workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }
@@ -2115,6 +2119,10 @@ public class ManufacturingPlanService {
                     priorPlanRouteCode.getAlternate());
 
             for (GWorkOrders workOrder : workOrders) {
+
+                Map<String, Long> opStepToGroupIdMap = new HashMap<>();
+                populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
+
                 workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
                 workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
                 workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
@@ -2153,8 +2161,7 @@ public class ManufacturingPlanService {
                     ZNextId zNextIdStepSN = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", workOrderOperationSteps.getBusinessUnit(), "STEP_SN");
                     workOrderOperationSteps.setStepSn(zNextIdStepSN.getNextId());
 
-                    ZNextId zNextIdGroupId = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", workOrderOperationSteps.getBusinessUnit(), "GROUP_ID");
-                    workOrderOperationSteps.setGroupId(zNextIdGroupId.getNextId());
+                    setStepGroupId(workOrderOperationSteps, opStepToGroupIdMap);
 
                     workOrderOperationSteps.setWorkOrder(workOrder.getWorkOrder());
                     workOrderOperationSteps.setBusinessUnit(workOrder.getBusinessUnit());
@@ -2165,6 +2172,7 @@ public class ManufacturingPlanService {
                     workOrderOperationSteps.setOperationStatus("W");
                     workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                     workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
+                    workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                     objectsToSaveOrUpdate.add(workOrderOperationSteps);
                 }
             }
@@ -3146,6 +3154,10 @@ public class ManufacturingPlanService {
                         priorPlanRouteCode.getAlternate());
 
                 for(GWorkOrders workOrder : workOrders) {
+
+                    Map<String, Long> opStepToGroupIdMap = new HashMap<>();
+                    populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
+
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
                     workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
                     workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
@@ -3173,8 +3185,7 @@ public class ManufacturingPlanService {
                         ZNextId zNextIdStepSN = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", workOrderOperationSteps.getBusinessUnit(), "STEP_SN");
                         workOrderOperationSteps.setStepSn(zNextIdStepSN.getNextId());
 
-                        ZNextId zNextIdGroupId = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", workOrderOperationSteps.getBusinessUnit(), "GROUP_ID");
-                        workOrderOperationSteps.setGroupId(zNextIdGroupId.getNextId());
+                        setStepGroupId(workOrderOperationSteps, opStepToGroupIdMap);
 
                         workOrderOperationSteps.setWorkOrder(workOrder.getWorkOrder());
                         workOrderOperationSteps.setBusinessUnit(workOrder.getBusinessUnit());
@@ -3185,6 +3196,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setStepOrderAttachmentGrp(0);
                         workOrderOperationSteps.setOperationStatus("W");
                         workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
+                        workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }
@@ -3716,6 +3728,27 @@ public class ManufacturingPlanService {
         boolean sourceNonZeroPlanIsDifferentFromToPlan = step.getPlanNumber() != 0 && (step.getPlanNumber() != plan.getPlanNumber() || step.getPlanRevision() != plan.getPlanRevision());
         if (sourceNonZeroPlanIsDifferentFromToPlan || !ignoreCloningSpecInstForThisOperation(origOperation)) {
             cloneSpecificInstructionsToPlanForOperationStep(step, plan, origOperation, instructionsList, instructionRelList, businessUnitList, routeCode, routeNumber);
+        }
+    }
+
+    private void populateOpStepToGroupIdMapFromWo(GWorkOrders workOrder, Map<String, Long> opStepToGroupIdMap) {
+        List<GWorkOrderOperationSteps> oldWoSteps = workOrderDAO.getGWorkOrderOperationStepsWithoutAlternateCheck(
+                workOrder.getWorkOrder(),
+                workOrder.getBusinessUnit(),
+                workOrder.getRouteRev());
+        for(GWorkOrderOperationSteps oldStep : oldWoSteps) {
+            String opStepKey = oldStep.getOperationCode() + oldStep.getStepOrder() + oldStep.getStepOrderSub();
+            opStepToGroupIdMap.put(opStepKey, oldStep.getGroupId());
+        }
+    }
+
+    private void setStepGroupId(GWorkOrderOperationSteps opStep, Map<String, Long> opStepToGroupIdMap) {
+        String opStepKey = opStep.getOperationCode() + opStep.getStepOrder() + opStep.getStepOrderSub();
+        if(opStepToGroupIdMap.get(opStepKey) != null) {
+            opStep.setGroupId(opStepToGroupIdMap.get(opStepKey));
+        } else {
+            ZNextId zNextIdGroupId = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", opStep.getBusinessUnit(), "GROUP_ID");
+            opStep.setGroupId(zNextIdGroupId.getNextId());
         }
     }
 }

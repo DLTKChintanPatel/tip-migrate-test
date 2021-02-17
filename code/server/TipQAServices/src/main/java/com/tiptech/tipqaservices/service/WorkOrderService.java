@@ -1,4 +1,4 @@
-// LINT_TAG 6472D5E3D87F1A899F233FBFFAE25DBB00EE7B58FE7AB84CFA1FDF86A9180C27
+// LINT_TAG 33AC152843A3D675D245CAD67FAFE11F72CEFC214B2973C7CC4B00D55918723B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -267,6 +267,9 @@ public class WorkOrderService {
 
     @Autowired
     private ShopFloorDAO shopFloorDAO;
+
+    @Autowired
+    private OperationCodeService operationCodeService;
 
     private static final String TRUE_FLAG = "T";
 
@@ -929,6 +932,7 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
+                decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         } else if(!isNullorEmpty(workOrder.getWoRoutingTemplate())) {
@@ -953,8 +957,21 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
+                decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
+        }
+    }
+
+    public void decideStepPlanNumberWhileAddingWoOpStep(GWorkOrderOperationSteps woOpStep) {
+        //Wo op step can only have specific plan number and revision if there is an operation instance for that plan
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(woOpStep.getBusinessUnit());
+        //This method looks for plan specific op instance, if not found, return (0,0) instance
+        GOperation operation = operationCodeService.getPlanSpecificOperation(woOpStep.getOperationCode(), woOpStep.getPlanNumber(), woOpStep.getPlanRevision(), businessUnitList);
+        if(operation != null) {
+            woOpStep.setPlanNumber(operation.getPlanNumber());
+            woOpStep.setPlanRevision(operation.getPlanRevision());
         }
     }
 
