@@ -1,4 +1,4 @@
-// LINT_TAG 413EB804F51388CCD728BBBC73EE19302EF29FC6E2B46374F62508EBD30945EB
+// LINT_TAG CEB466ADC6CE4CA2BE65F3E724663CC6D90B70B2F86ABF6D9A1497102117C2CE
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -47,7 +47,8 @@ public class DMDocumentDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateReleased;        
     private String documentStoredAs;        
-    private String programCode;        
+    private String programCode;
+    private String receiverNum;
             
 
     public BigDecimal getDmsn() {
@@ -273,6 +274,12 @@ public class DMDocumentDTO {
     public void setProgramCode(String programCode) {
         this.programCode = programCode;
     }
-    
-    
+
+    public String getReceiverNum() {
+        return receiverNum;
+    }
+
+    public void setReceiverNum(String receiverNum) {
+        this.receiverNum = receiverNum;
+    }
 }
