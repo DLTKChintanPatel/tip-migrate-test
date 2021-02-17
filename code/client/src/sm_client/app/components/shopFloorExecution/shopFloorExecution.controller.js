@@ -1,4 +1,4 @@
-// LINT_TAG A84D0E9EAAE85ADDEA330D0D8A97D90E6AA72631D468988A44A0C3C0AAB630F6
+// LINT_TAG ECC5549753299FC50F72C47066E7F2922E4F8F5C766A3DF9434EF1D4B2D8A2F0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15706,11 +15706,11 @@ class ShopFloorExecutionController extends ComponentController {
             }
         ];
         this.prevalidate(serialList, false, groupMangementInfo).then(() => {
-            if (this.domain.failedOpSerialNumbers && this.domain.failedOpSerialNumbers.length > 0) {
+            if (!this.objectIsEmpty(this.domain.failedOpSerialNumbers)) {
                 this.showValidationMsgForSerialNumberField(this.getVariMessage("WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE"));
                 errorObj.deleteRow = true;
                 deferred.resolve(errorObj);
-            } else if (this.domain.openNcSerialNumbers && this.domain.openNcSerialNumbers.length > 0) {
+            } else if (!this.objectIsEmpty(this.domain.openNcSerialNumbers)) {
                 if (this.domain.selectedOperationRecordForGroupCreation.warnOfOpenNc == 'T') {
                     let message = this.getVariMessage("WARN_MSG_WHEN_OPEN_NC").replace("%1%", this.domain.openNcSerialNumbers.toString());
                     this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
