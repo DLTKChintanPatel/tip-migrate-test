@@ -259,13 +259,13 @@ class DmApprovalsController extends dmProcessController {
         this.dataService.saveOrUpdateDmAppr(params).then(data => {
             if (data.data.message) {
                 if (data.data.message === "SELECT_LOGINID_OR_APPROVAL_GRP") {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element('#warningMessDmAppr').modal('show');
                 } else if (data.data.message === "DUPLICATE_LOGINID_APPROVAL_GRP") {
-                    this.warningMessage = this.vari[0].DUPLICATE_LOGINID_APPROVAL_GRP;
+                    this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element('#warningMessDmAppr').modal('show');
                 } else if (data.data.message === "APPROVALS_CONTROLLED_AT_PARENT_LEVEL_WARN") {
-                    this.warningMessage = this.vari[0].APPROVALS_CONTROLLED_AT_PARENT_LEVEL_WARN;
+                    this.warningMessage = this.getVariMessage(data.data.message);
                     params.byPassPntControl = true;
                     this.yesApprAction = () => {
                         angular.element('#warningMessYesNoDmAppr').modal('hide');
