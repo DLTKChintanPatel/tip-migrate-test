@@ -1,4 +1,4 @@
-// LINT_TAG 3B772CA6F5FD987E8C016F5FE9433FE5AA1AF88E1348499FBDE430C555AE128A
+// LINT_TAG 43C8039C9ABA8323ED898E28A61A88F63EB27C32873690EBC11CF475747A7D64
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -177,9 +177,11 @@ class IpInspectIdentController extends IpInspectController {
             // if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk) {
             //     self.loadUILayout(self);
             // } else {
+
             this.getInspectionData().then(data => {
                 $log.info("getData: ", data);
                 this.checkNcWorkFlowValidation().then(() => {
+                    self.domain.inspectDetails.ipRec.enumTypes =  self.defaultIptype;
                     self.loadUILayout(self);
                 });
             });
@@ -187,6 +189,7 @@ class IpInspectIdentController extends IpInspectController {
         } else {
             this.domain.inspectDetails = {};
             this.domain.inspectDetails.ipRec = {};
+            this.domain.inspectDetails.ipRec.enumTypes =  this.defaultIptype;
             this.loadUILayout( this );
         }
     }
@@ -395,7 +398,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                "iptype",
-                "elementType":       "input",
+                "elementType":       "dropdownOper",
                 "displayLabelID":    "INSPECTION_TYPE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -403,6 +406,7 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "iptype",
+                "dropdownselection": "enumTypes",
                 "ngChangeEventName": "valChanged",
                 "helpdoc_key":       "INSPECTION_TYPE"
             },
