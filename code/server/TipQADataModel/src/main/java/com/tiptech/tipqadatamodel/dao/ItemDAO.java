@@ -4142,37 +4142,50 @@ public class ItemDAO extends BaseDAO {
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
         cr.add(Restrictions.eq("RStatus", "A"));
-        if(!isNullorEmpty(request.getInventoryItemNumber())) {
+
+
+        if (!isNullorEmpty(request.getInventoryItemNumber())) {
             cr.add(Restrictions.eq("inventoryItemNumber", request.getInventoryItemNumber()));
-        }else{
+        } else {
             cr.add(Restrictions.or(Restrictions.eq("inventoryItemNumber", ""), Restrictions.isNull("inventoryItemNumber")));
 
-            if(!isNullorEmpty(request.getWorkOrder()) ) {
+            if (!isNullorEmpty(request.getWorkOrder())) {
                 cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
-            }else{
-                cr.add(Restrictions.or(Restrictions.eq("workOrder", ""), Restrictions.isNull("workOrder")));
+            } else {
+                cr.add(Restrictions.or(
+                        Restrictions.eq("workOrder", ""),
+                        Restrictions.eq("workOrder", "N/A"),
+                        Restrictions.isNull("workOrder")));
             }
         }
-        if(!isNullorEmpty(request.getLotCode())) {
-            cr.add(Restrictions.eq("ulLotCode", request.getLotCode()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("ulLotCode", ""), Restrictions.isNull("ulLotCode")));
+        if (isNullorEmpty(request.getLlSerialNumber())) {
+            if (!isNullorEmpty(request.getLotCode())) {
+                cr.add(Restrictions.eq("ulLotCode", request.getLotCode()));
+            } else {
+                cr.add(Restrictions.or(Restrictions.eq("ulLotCode", ""), Restrictions.isNull("ulLotCode")));
+            }
+            if (!isNullorEmpty(request.getDateCode())) {
+                cr.add(Restrictions.eq("ulDateCode", request.getDateCode()));
+            } else {
+                cr.add(Restrictions.or(Restrictions.eq("ulDateCode", ""), Restrictions.isNull("ulDateCode")));
+            }
+            if (!isNullorEmpty(request.getTraceCode())) {
+                cr.add(Restrictions.eq("ulTraceCode", request.getTraceCode()));
+            } else {
+                cr.add(Restrictions.or(Restrictions.eq("ulTraceCode", ""), Restrictions.isNull("ulTraceCode")));
+            }
+            if (!isNullorEmpty(request.getHeatCode())) {
+                cr.add(Restrictions.eq("ulHeatCode", request.getHeatCode()));
+            } else {
+                cr.add(Restrictions.or(Restrictions.eq("ulHeatCode", ""), Restrictions.isNull("ulHeatCode")));
+            }
+            if (!isNullorEmpty(request.getReceiverNumber())) {
+                cr.add(Restrictions.eq("ulReceiverNumber", request.getReceiverNumber()));
+            } else {
+                cr.add(Restrictions.or(Restrictions.eq("ulReceiverNumber", ""), Restrictions.isNull("ulReceiverNumber")));
+            }
         }
-        if(!isNullorEmpty(request.getDateCode())) {
-            cr.add(Restrictions.eq("ulDateCode", request.getDateCode()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("ulDateCode", ""), Restrictions.isNull("ulDateCode")));
-        }
-        if(!isNullorEmpty(request.getTraceCode())) {
-            cr.add(Restrictions.eq("ulTraceCode", request.getTraceCode()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("ulTraceCode", ""), Restrictions.isNull("ulTraceCode")));
-        }
-        if(!isNullorEmpty(request.getHeatCode())) {
-            cr.add(Restrictions.eq("ulHeatCode", request.getHeatCode()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("ulHeatCode", ""), Restrictions.isNull("ulHeatCode")));
-        }
+
         if(!isNullorEmpty(request.getLlSerialNumber())) {
             cr.add(Restrictions.eq("ulSerialNumber", request.getLlSerialNumber()));
         }else{
@@ -4183,11 +4196,7 @@ public class ItemDAO extends BaseDAO {
         }else{
             cr.add(Restrictions.or(Restrictions.eq("ulPartNumber", ""), Restrictions.isNull("ulPartNumber")));
         }
-        if(!isNullorEmpty(request.getReceiverNumber())) {
-            cr.add(Restrictions.eq("ulReceiverNumber", request.getReceiverNumber()));
-        }else{
-            cr.add(Restrictions.or(Restrictions.eq("ulReceiverNumber", ""), Restrictions.isNull("ulReceiverNumber")));
-        }
+
 
         cr.addOrder(Order.asc("ulPartNumber"));
         SnUpperLevel snUpperLevel = null;

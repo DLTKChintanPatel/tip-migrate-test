@@ -4183,11 +4183,14 @@ public class InspectionService {
         rec.setWhoModified( loginId );
     }
 
-    private FaiDTO createFirstReceipt(FaiDTO req, IpSetup ipSetup, Session session) throws Exception {
+    private FaiDTO createFirstReceipt(FaiDTO req, IpSetup ipSetup) throws Exception {
+        FaiDTO response = new FaiDTO();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {
 
         List<String> warningsAccepted = new ArrayList<>();
-        FaiDTO response = new FaiDTO();
-        
         // set up defaults for not null
         if ( StringUtils.isEmpty( req.getCustomerApprovalReq() ) ) {
             req.setCustomerApprovalReq( "F" );
@@ -4284,18 +4287,31 @@ public class InspectionService {
         inspectionDAO.saveIpFirstReceipt ( session, rec );
         Long id = rec.getIpFirstRecptId();
         
-        IpFirstReceipt newrec = inspectionDAO.getIpFirstReceipt( session, id, rec.getRevision(), rec.getBusinessUnit() );
+        tx.commit();
+        session.close();
+
+        IpFirstReceipt newrec = inspectionDAO.getIpFirstReceipt( id, rec.getRevision(), rec.getBusinessUnit() );
         if ( newrec != null ) {
             copyProperties( newrec, response );
         }
-        
+
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+
         return response;
     }
 
-    private FaiDTO updateFirstReceipt( FaiDTO req, IpSetup ipSetup, Session session ) throws Exception {
+    private FaiDTO updateFirstReceipt( FaiDTO req, IpSetup ipSetup) throws Exception {
+        FaiDTO response = new FaiDTO();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {
         List<String> warningsAccepted = new ArrayList<>();
         IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
-        FaiDTO response = new FaiDTO();
 
         if (!isNullorEmpty(req.getFaiComplete())
                 && "T".equals(req.getFaiComplete())
@@ -4341,7 +4357,13 @@ public class InspectionService {
         
         response.setWorkOrder( req.getWorkOrder() );
         response.setFactoryCode( req.getFactoryCode() );
-        
+        tx.commit();
+        session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
         return response;
     }
 
@@ -4363,12 +4385,12 @@ public class InspectionService {
         }
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
-        Session session = sessionFactory.getCurrentSession();
+//        Session session = sessionFactory.getCurrentSession();
 
         if (req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0) {
-            response = createFirstReceipt(req, ipSetup, session);
+            response = createFirstReceipt(req, ipSetup);
         } else {
-            response = updateFirstReceipt(req, ipSetup, session);
+            response = updateFirstReceipt(req, ipSetup);
         }
         return response;
     }

@@ -286,7 +286,9 @@ public class InspectionDAO extends BaseDAO {
         IpFirstReceiptAudit ipFirstReceiptAudit = new IpFirstReceiptAudit();
         PropertyHelper.copyProperties( ipFirstReceipt, ipFirstReceiptAudit, PropertyHelper.getNullPropertyNames( ipFirstReceipt ) );
         session.saveOrUpdate( ipFirstReceipt );
+        session.evict(ipFirstReceipt);
         session.save( ipFirstReceiptAudit );
+        session.evict(ipFirstReceiptAudit);
     }
 
     public boolean deleteIpFirstReceipt( long pk ) {
