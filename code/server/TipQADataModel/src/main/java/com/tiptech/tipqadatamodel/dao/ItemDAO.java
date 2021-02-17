@@ -4152,7 +4152,10 @@ public class ItemDAO extends BaseDAO {
             if (!isNullorEmpty(request.getWorkOrder())) {
                 cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
             } else {
-                cr.add(Restrictions.or(Restrictions.eq("workOrder", ""), Restrictions.isNull("workOrder")));
+                cr.add(Restrictions.or(
+                        Restrictions.eq("workOrder", ""),
+                        Restrictions.eq("workOrder", "N/A"),
+                        Restrictions.isNull("workOrder")));
             }
         }
         if (isNullorEmpty(request.getLlSerialNumber())) {
