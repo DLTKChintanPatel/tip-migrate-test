@@ -1,4 +1,4 @@
-// LINT_TAG DF8846822833CCB954558FB61F8A987E9445CA6290A3A8B0F485F7FA38C19149
+// LINT_TAG 93D06B21ED11D8DC9FA08C374A62614BF7A46C00A70D174501D4BDA6DF2E08F8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1440,7 +1440,8 @@ class RIResultController extends ReceivingInspectionController {
             "ncQtyInsp":            "qtyInsp",
             "releaseNum":           "releaseNum",
             "ncPartCriticality":    "partCriticalityCode",
-            "ncPriority":           "inspPriority"
+            "ncPriority":           "inspPriority",
+            "ncBuyer":              "partBuyer"
         };
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
         let params = {
