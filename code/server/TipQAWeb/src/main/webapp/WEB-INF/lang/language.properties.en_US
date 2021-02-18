@@ -10163,3 +10163,4 @@ PRINT_SELECTED_SERIAL_NUMBERS = Print Currently Selected Serial Numbers
 PRINT_OPTION = Print Option
 SINGLE_PAGE = Single Page
 MULTIPLE_PAGE = Multiple Page
+NC_WORKFLOW_WILL_BE_CLEARED = NC Number %1% Workflow "Hold" will be updated to reflect the currently Selected Step Order, Sub-Step Order, and Operation Code, and the "Rework/Repair Before" information will be cleared. Do you wish to continue?
