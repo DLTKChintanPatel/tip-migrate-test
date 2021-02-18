@@ -1,4 +1,4 @@
-// LINT_TAG 792A667F66188D9A2DBB8549C737DF3B7B47734A8511DE7CDB3A375B8941CF4
+// LINT_TAG F1A9AC62AFB05B4FA6470B7ABE94854427C9D47A1BD3B86B6CA934ED8E35B99D
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -160,7 +160,7 @@ class MdManufacturingPlanController extends masterDataController {
         this.domain.currentSelectedRecordOriginalData = this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex];
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
 
-        this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
+        // this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
 
         this.domain.isScreenReadOnly = this.domain.isScreenReadOnly
         || this.domain.currentSelectedRecord.rStatus == 'I';
@@ -274,7 +274,7 @@ class MdManufacturingPlanController extends masterDataController {
     disabledCancelPlanRivision() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
         || !this.domain.currentSelectedRecord.planNumber || this.domain.currentSelectedRecord.planNumber == 0
-        || this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision
+        || !this.domain.ifMfgPlanLatest()
         || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwEditMfgPlan == 'F' || ( !!this.domain.currentSelectedRecord.planRevision && this.domain.currentSelectedRecord.planRevision == 1 );
     }
 
@@ -282,14 +282,14 @@ class MdManufacturingPlanController extends masterDataController {
         return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
         || !this.domain.currentSelectedRecord.planNumber || this.domain.currentSelectedRecord.planNumber == 0
         || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.priorPlanOnHoldValue === 'T'
-        || this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision
+        || !this.domain.ifMfgPlanLatest()
         || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwPriorRlsPlan == 'F';
     }
 
     disabledPriorReleasedPlanCheckbox() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord)
             || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
-            || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwRmvHold == 'F' || !this.domain.latest
+            || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwRmvHold == 'F' || !this.domain.ifMfgPlanLatest()
             || this.$state.current.name != 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview';
     }
 
@@ -297,9 +297,9 @@ class MdManufacturingPlanController extends masterDataController {
         return (!this.objectIsEmpty(this.domain.sfeSetup)
             && this.domain.sfeSetup.alwEditMfgPlan == 'T'
             && (!this.objectIsEmpty(this.domain.currentSelectedRecord))
-            && this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision
+            && this.domain.ifMfgPlanLatest()
             && this.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"
-            && this.planAccessType == 'E' && this.domain.latest
+            && this.planAccessType == 'E'
         );
     }
 

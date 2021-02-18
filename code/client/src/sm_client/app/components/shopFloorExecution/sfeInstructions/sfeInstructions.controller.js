@@ -1,4 +1,4 @@
-// LINT_TAG F16F5CFF15ECB6200085714511FFC326D88301378817C7735E038B17AC68C858
+// LINT_TAG 5A2DBCE28C7AF50AB78FEF74061E151051071FA1D85188DF708A77125A1D16A5
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -300,7 +300,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings();
                 }
-                if (element.elementType === 'spcDataEntry' || element.elementType === 'number') {
+                if (element.elementType === 'spcDataEntry') {
                     this.customElementInstData[element.bindValue] = true;
                     element.startSessionEventName = 'startSessionEvent';
                     element.viewPastResultsEventName = 'viewPastResultsEvent';

@@ -1212,6 +1212,13 @@ class TcDetailController extends TraceableConfigurationController {
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value": options.data.receiverNumber,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.currentLowerRecord.receiverNumber = (e.value ? e.value : '');
+                                },
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                }
                             });
                         if (self.gridCanEdit) {
                             let template = "";

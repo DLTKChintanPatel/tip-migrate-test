@@ -1,4 +1,4 @@
-// LINT_TAG 6B70900121CFA3CB7D064D6F742BAA18AC4489513B17E4344E5DD4030600C361
+// LINT_TAG A6597FA8AEE8C1357258861AC509340F31F45277A5ABBFBF993107B339796706
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -153,6 +153,8 @@ class TraceableResultController extends RIResultController {
             } else {
                 this.domain.modifiedRiIdentRec.transactList = data.transactList;
                 this.domain.RITraceableResultData = this.domain.modifiedRiIdentRec.transactList;
+                let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+                dataGrid.deselectAll();
             }
         });
     }
@@ -1472,8 +1474,14 @@ class TraceableResultController extends RIResultController {
 
     printLabel () {
         this.findFormLoaded.rilabelmodal = true;
+        let serialList = this.domain.RITraceableResultData.map( entry => {
+            return {
+                "serialNumber": entry.beginningSn,
+                "dispCode":     entry.action
+            };
+        } );
         this.timeout(() => {
-            openRiLabelModal();
+            openRiLabelModal(serialList);
         }, 0);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A0BE332D922A16FFA9A9EBAD8D4989E194BD714E19100E9B782D08234C008470
+// LINT_TAG 17C2D1F3CDB29C54379A5A118CE3B8BAE7B21033FBEB5C074F80DFA9ED1FF986
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -281,11 +281,9 @@ class SFEClockController extends ComponentController {
         $log.info("sfeClockMultiOn");
         this.onFlag = true;
         this.isPwDisabled = false;
-        if (!this.sfeClockGridData || this.sfeClockGridData.length == 0) {
-            this.loginid = this.userData.loginId;
-            this.loginAuthenticated = this.loginid;
-            this.isPwDisabled = true;
-        }
+        this.loginid = this.userData.loginId;
+        this.loginAuthenticated = this.loginid;
+        this.isPwDisabled = true;
         this.isLoginDisabled = false;
         this.laborTypeDisable = false;
     }
@@ -331,8 +329,13 @@ class SFEClockController extends ComponentController {
 
     loginChanged() {
         this.loginid = this.loginid.toLowerCase();
-        this.loginAuthenticated = "";
-        this.isPwDisabled = false;
+        if (this.loginid != this.userData.loginId) {
+            this.loginAuthenticated = "";
+            this.isPwDisabled = false;
+        } else {
+            this.loginAuthenticated = this.userData.loginId;
+            this.isPwDisabled = true;
+        }
     }
 
     openSfeClockOnModal() {
@@ -747,6 +750,15 @@ class SFEClockController extends ComponentController {
                     this.deferred.resolve(val);
                 } else {
                     self.sfeClockGridData = data.sfeClockList ? data.sfeClockList : [];
+                    let currentlyLoggedInUserClockRec = self.sfeClockGridData.find(rec => rec.loginid == self.userData.loginId);
+                    if (currentlyLoggedInUserClockRec) {
+                        let dataGrid = getGridInstance(self.sfeClockGridContainer);
+                        if (dataGrid) {
+                            dataGrid.selectRows(currentlyLoggedInUserClockRec);
+                        }
+                        self.loginid = currentlyLoggedInUserClockRec.loginid;
+                        self.loginChanged();
+                    }
                     self.openMultiClockModal();
                 }
             });
@@ -795,6 +807,7 @@ class SFEClockController extends ComponentController {
     }
 
     listGetGridConfig() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -814,9 +827,9 @@ class SFEClockController extends ComponentController {
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('sfeClock onSelectionChanged', e);
-            if (e.selectedRowsData[0].loginid != scthis.loginid) {
-                scthis.loginid = e.selectedRowsData[0].loginid;
-                this.loginChanged();
+            if (e.selectedRowsData && e.selectedRowsData.length > 0 && e.selectedRowsData[0].loginid != self.loginid) {
+                self.loginid = e.selectedRowsData[0].loginid;
+                self.loginChanged();
             }
         };
         return gridConfig;

@@ -92,6 +92,8 @@ class AssetFamilyListController extends AssetFamilyController {
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    this.changeSelectedRow();
                 }
 
                 self.mapSource.filter(filter ? filter : null);

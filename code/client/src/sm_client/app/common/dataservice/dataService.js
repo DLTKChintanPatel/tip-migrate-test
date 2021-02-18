@@ -1,5 +1,5 @@
 
-// LINT_TAG AD9B0E1E1B07ACAB8255F7C7D4482A119B7B4BEF82ED326358136A02F0CF8611
+// LINT_TAG E61AFE9489C94A6BE958C1ED9D057F448E2747A4F5DC9848DBD8C953A5BF3E3A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9606,6 +9606,14 @@ class DataService {
 
     checkSerialsForNcHoldStatus(params) {
         return this.doPut('nc/checkSerialsForNcHoldStatus', params);
+    }
+
+    lookupLotCode (params, hideLoadPanel = false) {
+        return this.doPut('traceableConfiguration/lookupLotCode', params, hideLoadPanel);
+    }
+
+    downloadRiLabel(params) {
+        return this.doPut("ri/downloadLabel", params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {

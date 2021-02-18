@@ -1,4 +1,4 @@
-// LINT_TAG AC093F35D3FCFB2A457EED8510F3ED4539441A2BDBEA481F3869ED05CE1379D
+// LINT_TAG 474C6614BCBFEAAEEEEE3C52974445ADBBDDE0D743D2B6838B03C8FCA90E5154
 /**
  * Base controller class
  */
@@ -2306,6 +2306,15 @@ class ComponentController {
         const utc2 = Date.UTC(dateTo.getFullYear(), dateTo.getMonth(), dateTo.getDate());
 
         return Math.floor((utc2 - utc1) / _MS_PER_DAY);
+    }
+
+    // If value is of floating type then rounds it to certain number of decimal places
+    getToFixedOrIntegerValue(value, place) {
+        if (!this.isNullOrEmpty(value) && value.toString().includes('.')) {
+            return value.toFixed(place);
+        } else {
+            return value;
+        }
     }
 }
 

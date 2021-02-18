@@ -351,7 +351,7 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
             "mode":               'multiple',
             "showCheckBoxesMode": 'none'
         };
-        gridConfig.height = 300;
+        gridConfig.height = 350;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -508,7 +508,7 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
             "mode":          'cell',
             'allowUpdating': true
         };
-        gridConfig.height = 200;
+        gridConfig.height = 350;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -555,7 +555,7 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.height = 200;
+        gridConfig.height = 350;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
