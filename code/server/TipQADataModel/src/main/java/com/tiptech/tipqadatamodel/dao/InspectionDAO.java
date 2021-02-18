@@ -1,4 +1,4 @@
-// LINT_TAG 3EDC0E898F37A0A09D94D21576CF46774E20676B3E2C5B8E5DF834E66F3CFFDC
+// LINT_TAG 8A235C3FB7441CCA8DD109E61931F0984BBC58F2BFFC803E46DDE34A95366B7D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -286,7 +286,9 @@ public class InspectionDAO extends BaseDAO {
         IpFirstReceiptAudit ipFirstReceiptAudit = new IpFirstReceiptAudit();
         PropertyHelper.copyProperties( ipFirstReceipt, ipFirstReceiptAudit, PropertyHelper.getNullPropertyNames( ipFirstReceipt ) );
         session.saveOrUpdate( ipFirstReceipt );
+        session.evict(ipFirstReceipt);
         session.save( ipFirstReceiptAudit );
+        session.evict(ipFirstReceiptAudit);
     }
 
     public boolean deleteIpFirstReceipt( long pk ) {
@@ -1829,6 +1831,11 @@ public class InspectionDAO extends BaseDAO {
                     sb.append( " AND ((x.operation_code IS NULL) or (x.operation_code = '')) " );
 
                 }
+                if(!isNullorEmpty(warehouse)) {
+                    sb.append( " AND (x.WAREHOUSE = :WAREHOUSE or x.WAREHOUSE IS NULL or x.WAREHOUSE = '') " );
+                } else {
+                    sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
+                }
                 sb.append(" AND (x.IP_COMM_TO_CRIT_PK = x1.IP_COMM_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
                 break;
             case "P":
@@ -1839,14 +1846,20 @@ public class InspectionDAO extends BaseDAO {
                     sb.append( " AND (x.operation_code IS NULL or x.operation_code = '' ) " );
                 }
                 if(!isNullorEmpty(warehouse)) {
-                    sb.append( " AND (x.WAREHOUSE = :WAREHOUSE) " );
+                    sb.append( " AND (x.WAREHOUSE = :WAREHOUSE or x.WAREHOUSE IS NULL or x.WAREHOUSE = '') " );
                 } else {
                     sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
                 }
+
                 sb.append(" AND (x.IP_PGRP_TO_CRIT_PK = x1.IP_PGRP_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
                 break;
             case "R":
                 sb.append( " AND (x.process_code in (:PROCESS_CODE)) " );
+                if(!isNullorEmpty(warehouse)) {
+                    sb.append( " AND (x.WAREHOUSE = :WAREHOUSE or x.WAREHOUSE IS NULL or x.WAREHOUSE = '' )" );
+                } else {
+                    sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
+                }
                 sb.append(" AND (x.IP_PROCESS_TO_CRIT_PK = x1.IP_PROCESS_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
                 break;
             case "O":
@@ -1909,6 +1922,9 @@ public class InspectionDAO extends BaseDAO {
                 if ( processUsesOperationCode ) {
                     query.setParameter( "OPERATION_CODE", operation );
                 }
+                if(!isNullorEmpty(warehouse)) {
+                    query.setParameter("WAREHOUSE", warehouse);
+                }
                 break;
             case "P":
                 query.setParameter( "PART_GROUP", partGroup );
@@ -1928,6 +1944,9 @@ public class InspectionDAO extends BaseDAO {
                     }
                 } else {
                     query.setParameter( "PROCESS_CODE", "" );
+                }
+                if(!isNullorEmpty(warehouse)) {
+                    query.setParameter("WAREHOUSE", warehouse);
                 }
                 break;
             case "O":
@@ -3858,4 +3877,33 @@ public class InspectionDAO extends BaseDAO {
         }
         return response;
      }
+
+    public int clearNcsnInIpTransact(Session session, long ncsn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("UPDATE IP_TRANSACT SET CHILD_NCSN = NULL \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("  AND CHILD_NCSN = :ncsn ");
+        sql.append("  AND R_STATUS = 'A' ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("busUnit", businessUnit);
+
+        int result = query.executeUpdate();
+        return result;
+    }
+
+    public int clearNcsnInIpResult(Session session, long ncsn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("UPDATE IP_RESULT SET CHILD_NCSN = NULL \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("  AND CHILD_NCSN = :ncsn ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("busUnit", businessUnit);
+
+        int result = query.executeUpdate();
+        return result;
+    }
 }

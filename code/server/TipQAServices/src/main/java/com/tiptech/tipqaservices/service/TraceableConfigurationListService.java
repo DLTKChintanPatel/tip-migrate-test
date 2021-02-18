@@ -1,4 +1,4 @@
-// LINT_TAG 9DC493371EBEBDE9E1630AB588F0E7DC4A89E50A65226A7C0C250AA4E0FB7985
+// LINT_TAG 1DCC3C03ECD295B44171F3ACCE2224238F94471AB5FE56E740C85FFE23798430
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
@@ -41,11 +42,12 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
+import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
@@ -62,6 +64,7 @@ import com.tiptech.tipqadatamodel.dto.TcBOMUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedChartView;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListRec;
@@ -73,13 +76,14 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
+import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SnBOMResponse;
 import com.tiptech.tipqaservices.dto.SnBOMResponseListDTO;
 import com.tiptech.tipqaservices.dto.SnBomLowerRequestDTO;
-import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
+import com.tiptech.tipqaservices.dto.SnLowerLevelByPnDTO;
 import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
@@ -93,7 +97,6 @@ import com.tiptech.tipqaservices.dto.TcFilterItemResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
 import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TcInventoryUpdateRequestDTO;
@@ -109,6 +112,8 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationListResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationLotCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationLotCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLowerLevelAuditTrailRepsonseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLowerLevelAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO;
@@ -124,13 +129,11 @@ import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateDrillDownOperationsRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.traceableConfigurationCompleteRequestDTO;
-import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
-import com.tiptech.tipqaservices.dto.SnLowerLevelByPnDTO;
-import com.tiptech.tipqaservices.dto.UpdateTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.util.CSVField;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -290,6 +293,44 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private InterfaceDAO interfaceDAO;
+
+    @Autowired
+    private SnProcDAO snProcDAO;
+
+    public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
+        TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
+        List<GSerialAssign> gSerialAssignRecords = snProcDAO.getGSerialAssignRecordsForPartSerialAndBUCombination(req.getPartNumber(), req.getSerialNumber(), req.getBusinessUnit());
+        List<String> lotCodes = new ArrayList<>();
+        response.setLotCodes(lotCodes);
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(req.getBusinessUnit());
+        if (gSerialAssignRecords.size() > 1 && "F".equals(snSetup.getAllowDupLl())) {
+            response.setMessage("PART_NUMBER_SERIAL_NUMBER_EXISTS_IN_MULTIPLE_LOWER_LEVEL_CONFIGURATIONS");
+            return response;
+        }
+        if (!gSerialAssignRecords.isEmpty()) {
+            SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getPartNumber(), req.getSerialNumber());
+            if (!isNull(snUpperLevel) && !isNullorEmpty(snUpperLevel.getUlLotCode())) {
+                lotCodes.add(snUpperLevel.getUlLotCode());
+            }
+        }
+        if (lotCodes.isEmpty() && "T".equals(snSetup.getUseSnFromRi())) {
+            List<RiTransact> riTransactList = riTransactDAO.getRiTransactList(req.getBusinessUnit(), req.getSerialNumber(), req.getPartNumber());
+            if (!riTransactList.isEmpty()) {
+                String lotCode = null;
+                Date riTransactDate = null;
+                for (RiTransact riTransact : riTransactList) {
+                    if (!isNullorEmpty(riTransact.getLotCode()) && (isNull(riTransactDate) || (riTransactDate.compareTo(riTransact.getDateTransact()) < 0))) {
+                        lotCode = riTransact.getLotCode();
+                        riTransactDate = riTransact.getDateTransact();
+                    }
+                }
+                if (!isNullorEmpty(lotCode)) {
+                    lotCodes.add(lotCode);
+                }
+            }
+        }
+        return response;
+    }
 
     @Transactional
     public BaseDTO updateDrillDownOperations(UpdateDrillDownOperationsRequestDTO req) throws Exception {

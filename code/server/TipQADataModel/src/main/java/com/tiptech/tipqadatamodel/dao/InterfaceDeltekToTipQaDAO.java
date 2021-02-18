@@ -1100,7 +1100,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append(viewName);
         sql.append(" where 1=1 ");
         addHostOrganizationFilter(agentOptions, sql);
-        addOrganizationIdFilter(agentOptions, sql, agentInfo);
+        if (agentOptions.allowOrgIdFilteringWorkCenter) {
+            addOrganizationIdFilter(agentOptions, sql, agentInfo);
+        }
         sql = appendLastRun(sql);
 
         Session session = null;
@@ -1109,7 +1111,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactory.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             addHostOrganizationQueryParamValue(agentOptions, query);
-            setOrganizationIdFilterParameter(agentOptions, query);
+            if (agentOptions.allowOrgIdFilteringWorkCenter) {
+                setOrganizationIdFilterParameter(agentOptions, query);
+            }
             hostWorkCenters = getQueryResultFromERP(query, lastRan, agentInfo);
         } finally {
             if(session != null) {

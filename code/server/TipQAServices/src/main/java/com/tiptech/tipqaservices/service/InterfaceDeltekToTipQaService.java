@@ -1,4 +1,4 @@
-// LINT_TAG 33CD9C1B19513CAD520CA296FC116272F5FE6E49AFB77ADFDE9A5F427D7AA46D
+// LINT_TAG 3695AE26419BC369EC36EAA408C874B331A0740886F8A648D7AC9EAEA90CB50C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1151,10 +1151,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         for (String serialSn : autoAssignSerials) {
             IntSnTransTmp newSn = new IntSnTransTmp();
             newSn.setSerialnum(serialSn);
-            newSn.setPartNumber(itemMasterForGeneration.getPartNumber());
+            newSn.setPartNumber(workOrder.getPartNumber());
             newSn.setWorkOrder(workOrder.getWorkOrder());
             newSn.setHostOrganization(workOrder.getHostOrganization());
-            newSn.setComponent(itemMasterForGeneration.getPartNumber());
+            newSn.setComponent(workOrder.getPartNumber());
             newSn.setPartRev(workOrder.getPartRevision());
             newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
             newSn.setrStatus("A");
@@ -3302,7 +3302,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         if(serialNumberRangeService.serialPatternMatch(itemMasterForGeneration.getPatternNumber(), itemMasterForGeneration.getStartingSerialNumber())){
             SerialNumberRangeRequestDTO serialNumberRangeRequestDTO = new SerialNumberRangeRequestDTO();
             serialNumberRangeRequestDTO.setStartingSerial(startingSerial);
-            serialNumberRangeRequestDTO.setEndingSerial(itemMasterForGeneration.getEndingSerialNumber());
+            if(!StringHelper.isNullorEmpty(itemMasterForGeneration.getEndingSerialNumber())) {
+                serialNumberRangeRequestDTO.setEndingSerial(itemMasterForGeneration.getEndingSerialNumber());
+            }
             serialNumberRangeRequestDTO.setBusinessUnit(itemMasterForGeneration.getBusinessUnit());
             serialNumberRangeRequestDTO.setPartNumber(itemMasterForGeneration.getPartNumber());
             serialNumberRangeRequestDTO.setSerialPattern(itemMasterForGeneration.getPatternNumber());

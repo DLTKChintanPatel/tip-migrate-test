@@ -1,4 +1,4 @@
-// LINT_TAG 3F9A1AA4A43AD291A538064440F0831352BDA9132CBF700892EC1BED017518B
+// LINT_TAG 299807765963F628ADC7E03073132450CC33E7314F65E5C3E5D03B5F18B657FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
@@ -159,7 +160,10 @@ public class NonconformanceDAO extends BaseDAO {
     
     @Autowired
     private ProjectAccess projectAccess;
-    
+
+    @Autowired
+    private RiSerialsDAO riSerialsDAO;
+
     //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
     
     public List<Nonconform> getPortalNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) throws Exception {
@@ -1165,9 +1169,12 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     //mwi 6/7/2016 #31965
-    
     public NcSerialMaster getNcSerialMaster(long ncsn, String serialNumber, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getNcSerialMaster(session, ncsn, serialNumber, aBusinessUnit);
+    }
+
+    public NcSerialMaster getNcSerialMaster(Session session, long ncsn, String serialNumber, String aBusinessUnit) {
         Criteria cr = session.createCriteria(NcSerialMaster.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("sn", serialNumber));
@@ -3632,6 +3639,9 @@ public class NonconformanceDAO extends BaseDAO {
                 session.save(nonconformHist);
                 session.update(nonconform);
             }
+            Map<String, RiTransact> riTransactBySn = new HashMap<>();
+            List <String> riTransactOldSerials = new ArrayList<>();
+            List<RiTransact> riTransactList = new ArrayList<>();
 
             for(NcKeyDataUpdateDTO update : updates) {
                 cr = session.createCriteria(NcSerialMaster.class);
@@ -3691,6 +3701,8 @@ public class NonconformanceDAO extends BaseDAO {
                     cr.add(Restrictions.eq("riNcsn", update.getNcsn()));
                     cr.add(Restrictions.in("businessUnit", businessUnitList));
                     RiTransact riTransact = (RiTransact)cr.uniqueResult();
+                    RiTransact riTransactOfOldSerial = new RiTransact();
+                    BeanUtils.copyProperties(riTransact, riTransactOfOldSerial);
                     if(riTransact != null) {
                         riTransact.setBeginningSn(update.getNewSerialNum());
                         riTransact.setEndingSn(update.getNewSerialNum());
@@ -3703,6 +3715,16 @@ public class NonconformanceDAO extends BaseDAO {
                         BeanUtils.copyProperties(riTransact, riTransactHist);
                         session.save(riTransactHist);
                         session.update(riTransact);
+                        if (!StringHelper.isNullorEmpty(update.getOldSerialNum())
+                                && !StringHelper.isNullorEmpty(update.getNewSerialNum())
+                                && !update.getNewSerialNum().equals(update.getOldSerialNum())) {
+                            riTransactList.add(riTransactOfOldSerial);
+                            riTransactOldSerials.add(update.getOldSerialNum());
+                            riTransactBySn.put(update.getOldSerialNum(), riTransactOfOldSerial);
+                        }
+                        if (!StringHelper.isNullorEmpty(update.getNewSerialNum())) {
+                            createOrUpdateRiSerialFromRiTransact(session, riTransact);
+                        }
                     }
                 }
                 cr = session.createCriteria(SnTransHist.class);
@@ -3721,6 +3743,21 @@ public class NonconformanceDAO extends BaseDAO {
                     BeanUtils.copyProperties(snTransHist, snTransHistAudit);
                     session.save(snTransHistAudit);
                     session.update(snTransHist);
+                }
+            }
+            for(String oldSerial : riTransactOldSerials) {
+                RiTransact riTransact = riTransactBySn.get(oldSerial);
+                if (!isNull(riTransact)) {
+                    cr = session.createCriteria(RiTransact.class);
+                    cr.add(Restrictions.eq("beginningSn", oldSerial));
+                    cr.add(Restrictions.eq("receiverNum", riTransact.getReceiverNum()));
+                    cr.add(Restrictions.eq("partNumber", riTransact.getPartNumber()));
+                    cr.add(Restrictions.eq("RStatus", "A"));
+                    cr.add(Restrictions.in("businessUnit", businessUnitList));
+                    if (isNull(cr.uniqueResult())) {
+                        riSerialsDAO.inactivateRiSerial(session, riTransact.getReceiverNum(), riTransact.getPartNumber(),
+                                oldSerial, riTransact.getBusinessUnit());
+                    }
                 }
             }
             tx.commit();
@@ -4961,16 +4998,17 @@ public class NonconformanceDAO extends BaseDAO {
         
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append(" AND nsm.sn = :sn  \n");  
-        } else if ( StringUtils.isNotEmpty( lotCode ) ) {
-            sb.append(" AND nsm.lot_code = :lotCode  \n");
-        }
+        } else {
+            if ( StringUtils.isNotEmpty( lotCode ) ) {
+                sb.append(" AND nsm.lot_code = :lotCode  \n");
+            }
+            if ( StringUtils.isNotEmpty( heatCode ) ) {
+                sb.append(" AND nsm.heat_code = :heatCode  \n");
+            }
 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          sb.append(" AND nsm.heat_code = :heatCode  \n");  
-        }
-        
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          sb.append(" AND nsm.date_code = :dateCode  \n");  
+            if ( StringUtils.isNotEmpty( dateCode ) ) {
+                sb.append(" AND nsm.date_code = :dateCode  \n");
+            }
         }
 
         Session session = sessionFactory.getCurrentSession();
@@ -4978,20 +5016,24 @@ public class NonconformanceDAO extends BaseDAO {
         query.addEntity(Nonconform.class);
         query.setParameter("businessUnit", businessUnit);
 
+        if (StringUtils.isNotEmpty(pn)) {
+         query.setParameter("pn", pn);
+        }
          if (StringUtils.isNotEmpty(sn)) {
              query.setParameter("sn", sn);
-         } else if (StringUtils.isNotEmpty(lotCode)) {
-             query.setParameter("lotCode", lotCode);
+         } else {
+             if (StringUtils.isNotEmpty(lotCode)) {
+                 query.setParameter("lotCode", lotCode);
+             }
+             if (StringUtils.isNotEmpty(heatCode)) {
+                 query.setParameter("heatCode", heatCode);
+             }
+             if (StringUtils.isNotEmpty(dateCode)) {
+                 query.setParameter("dateCode", dateCode);
+             }
          }
-         if (StringUtils.isNotEmpty(pn)) {
-             query.setParameter("pn", pn);
-         }
-         if (StringUtils.isNotEmpty(heatCode)) {
-             query.setParameter("heatCode", heatCode);
-         }
-         if (StringUtils.isNotEmpty(dateCode)) {
-             query.setParameter("dateCode", dateCode);
-         }
+
+
 
         response = query.list();
         return response;
@@ -6070,5 +6112,20 @@ public class NonconformanceDAO extends BaseDAO {
                 .collect(Collectors.toList());
 
         return ncWorkflowHoldSerialsList;
+    }
+
+    private void createOrUpdateRiSerialFromRiTransact(Session session, RiTransact riTransact) {
+        List<RiSerial> riSerialList = riSerialsDAO.getRiSerialList(session, riTransact.getReceiverNum(), riTransact.getPartNumber(),
+                riTransact.getBeginningSn(), riTransact.getBusinessUnit(), "");
+        if (riSerialList == null || riSerialList.size() == 0) {
+            RiSerial riSerial = riSerialsDAO.prepareNewRiSerialFromRiTransact(riTransact);
+            riSerialsDAO.saveSISerials(session, riSerial);
+        } else {
+            RiSerial riSerial = riSerialList.get(0);
+            if ("I".equals(riSerial.getRStatus())) {
+                riSerial.setRStatus("A");
+                riSerialsDAO.saveSISerials(session, riSerial);
+            }
+        }
     }
 }

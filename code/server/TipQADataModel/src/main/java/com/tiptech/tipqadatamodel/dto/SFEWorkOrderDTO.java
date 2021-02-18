@@ -1,4 +1,4 @@
-// LINT_TAG 8250AFCFD0B394FCB0339E2E222BB5557B3A73F5FA041E12F31558A3F90A0F3C
+// LINT_TAG 321F57ABFB73E42BAF8C5C27796681E0659EDCE285F33896873BA79C1E64734B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -666,7 +666,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.planningGroup = planningGroup;
     }
     
-    public long getPlanNumber() {
+    public Long getPlanNumber() {
         return (planNumber != null ? planNumber : 0L);
     }
 
@@ -674,7 +674,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
-    public long getPlanRevision() {
+    public Long getPlanRevision() {
         return (planRevision != null ? planRevision : 0L);
     }
 

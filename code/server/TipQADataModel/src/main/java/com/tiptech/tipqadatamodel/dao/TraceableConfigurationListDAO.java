@@ -858,23 +858,33 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     public SnUpperLevelDTO getTraceableConfigurationByTraceability(TcGetLowerRequestDTO request, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(this.getSnUpperLevelQuery());
-        if(!isNullorEmpty(request.getWorkOrder())) {
-            sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
-        }
-        if(!isNullorEmpty(request.getInventoryItemNumber())) {
-            sql.append(" AND SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
-        }
-        if(!isNullorEmpty(request.getLotCode())) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :lotCode ");
-        }
-        if(!isNullorEmpty(request.getDateCode())) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_DATE_CODE = :dateCode ");
-        }
-        if(!isNullorEmpty(request.getTraceCode())) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_TRACE_CODE = :traceCode ");
-        }
-        if(!isNullorEmpty(request.getHeatCode())) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_HEAT_CODE = :heatCode ");
+
+
+
+        if (isNullorEmpty(request.getSerialNumber())) {
+
+            if (!isNullorEmpty(request.getWorkOrder())) {
+                sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
+            }
+            if (!isNullorEmpty(request.getInventoryItemNumber())) {
+                sql.append(" AND SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+            }
+
+            if (!isNullorEmpty(request.getLotCode())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :lotCode ");
+            }
+            if (!isNullorEmpty(request.getDateCode())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_DATE_CODE = :dateCode ");
+            }
+            if (!isNullorEmpty(request.getTraceCode())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_TRACE_CODE = :traceCode ");
+            }
+            if (!isNullorEmpty(request.getHeatCode())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_HEAT_CODE = :heatCode ");
+            }
+            if (!isNullorEmpty(request.getReceiverNumber())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :receiverNumber ");
+            }
         }
         if(!isNullorEmpty(request.getSerialNumber())) {
             sql.append(" AND SN_UPPER_LEVEL.UL_SERIAL_NUMBER = :ulSerialNumber ");
@@ -882,40 +892,42 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         if(!isNullorEmpty(request.getPartNumber())) {
             sql.append(" AND SN_UPPER_LEVEL.UL_PART_NUMBER = :ulPartNumber ");
         }
-        if(!isNullorEmpty(request.getReceiverNumber())) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :receiverNumber ");
-        }
 
         sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
-        if(!isNullorEmpty(request.getWorkOrder())) {
-            query.setParameter("workOrder", request.getWorkOrder());
-        }
-        if(!isNullorEmpty(request.getInventoryItemNumber())) {
-            query.setParameter("inventoryItemNumber", request.getInventoryItemNumber());
-        }
-        if(!isNullorEmpty(request.getLotCode())) {
-            query.setParameter("lotCode", request.getLotCode());
-        }
-        if(!isNullorEmpty(request.getDateCode())) {
-            query.setParameter("dateCode", request.getDateCode());
-        }
-        if(!isNullorEmpty(request.getTraceCode())) {
-            query.setParameter("traceCode", request.getTraceCode());
-        }
-        if(!isNullorEmpty(request.getHeatCode())) {
-            query.setParameter("heatCode", request.getHeatCode());
+
+
+        if (isNullorEmpty(request.getSerialNumber())) {
+
+            if (!isNullorEmpty(request.getWorkOrder())) {
+                query.setParameter("workOrder", request.getWorkOrder());
+            }
+            if (!isNullorEmpty(request.getInventoryItemNumber())) {
+                query.setParameter("inventoryItemNumber", request.getInventoryItemNumber());
+            }
+            if (!isNullorEmpty(request.getLotCode())) {
+                query.setParameter("lotCode", request.getLotCode());
+            }
+            if (!isNullorEmpty(request.getDateCode())) {
+                query.setParameter("dateCode", request.getDateCode());
+            }
+            if (!isNullorEmpty(request.getTraceCode())) {
+                query.setParameter("traceCode", request.getTraceCode());
+            }
+            if (!isNullorEmpty(request.getHeatCode())) {
+                query.setParameter("heatCode", request.getHeatCode());
+            }
+            if(!isNullorEmpty(request.getReceiverNumber())) {
+                query.setParameter("receiverNumber", request.getReceiverNumber());
+            }
         }
         if(!isNullorEmpty(request.getSerialNumber())) {
             query.setParameter("ulSerialNumber", request.getSerialNumber());
         }
         if(!isNullorEmpty(request.getPartNumber())) {
             query.setParameter("ulPartNumber", request.getPartNumber());
-        }
-        if(!isNullorEmpty(request.getReceiverNumber())) {
-            query.setParameter("receiverNumber", request.getReceiverNumber());
         }
 
         query.setParameter("businessUnit", request.getBusinessUnit());

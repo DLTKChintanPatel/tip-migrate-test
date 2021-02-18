@@ -1,4 +1,4 @@
-// LINT_TAG 690D7CA01A94E2E4254CEA3A6CC4241CDE7A5FEDE8E227791ED5F04484114012
+// LINT_TAG 34B57147A69A5993393700E259B7EF5E5D1157C1C25A41DDA741440173E8F00A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1236,7 +1236,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( " G_WORK_ORDERS.PROJECT_ID, ");
         sb.append( " G_WORK_ORDERS.TASK_ID, ");
         sb.append( " G_WORK_ORDERS.PLANNING_GROUP, ");
-        sb.append( " G_WORK_ORDERS.HOST_ORGANIZATION ");
+        sb.append( " G_WORK_ORDERS.HOST_ORGANIZATION, \n");
+        sb.append( " G_WORK_ORDERS.PLAN_NUMBER, \n");
+        sb.append( " G_WORK_ORDERS.PLAN_REVISION \n");
         sb.append( "FROM G_WORK_ORDERS \n" );
         for ( String join : joins ) {
             sb.append( join );
@@ -1338,6 +1340,8 @@ public class ShopFloorDAO extends BaseDAO {
             }
             dto.setPlanningGroup((String) item[42]);
             dto.setHostOrganization((String) item[43]);
+            dto.setPlanNumber(item[44] == null ? 0L : ((BigDecimal) item[44]).longValue());
+            dto.setPlanRevision(item[45] == null ? 0L : ((BigDecimal) item[45]).longValue());
             response.add( dto );
         }
 

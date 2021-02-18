@@ -1,4 +1,4 @@
-// LINT_TAG A81A083E82ED92061906363E62A2BCFB0C570EDC051F4AFADA2B1F9A4C8BBDFB
+// LINT_TAG 942354384C672859F617D1C194C509F0C9C4AD664DD185947FECC631C69BE397
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -53,11 +53,7 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -349,7 +345,7 @@ public class WorkOrderDAO extends BaseDAO {
         if(!isNull(stepOrderSub)) {
             sql.append("  and (STEP_ORDER_SUB = :stepOrderSub) \n");
         }
-        sql.append("  group by STEP_ORDER, STEP_ORDER_SUB \n");
+        sql.append("  group by GROUP_ID \n");
         sql.append("  ) \n");
         sql.append("and business_unit in (:businessUnit, :masterBusinessUnit) \n");
         sql.append("order by STEP_ORDER, STEP_ORDER_SUB \n");
@@ -1130,7 +1126,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append(" LEFT JOIN G_WORK_ORDERS WO ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = WO.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = WO.BUSINESS_UNIT ");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE \n");
-        sb.append("      AND G_OPERATION_HIST.REVISION = G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION AND G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER) \n");
+        sb.append("      AND G_OPERATION_HIST.REVISION = G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION AND (G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER \n");
+        sb.append(" OR G_OPERATION_HIST.PLAN_NUMBER = 0 )) \n");
         sb.append("      AND (G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList)) \n");
         //operation extension table
         sb.append("LEFT JOIN G_OPERATION_EXT ON (G_OPERATION_EXT.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE AND G_OPERATION_HIST.BUSINESS_UNIT = G_OPERATION_EXT.BUSINESS_UNIT AND G_OPERATION_HIST.REVISION = G_OPERATION_EXT.REVISION \n");
@@ -1169,11 +1166,11 @@ public class WorkOrderDAO extends BaseDAO {
         // First type: Operation having same plan number/revision
         // Second type: Operation having no plan details and is common operation
         sb.append(" AND ( \n ");
-        sb.append(" (G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION_HIST.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION AND (SELECT MAX(PLAN_REVISION) FROM G_WORK_ORDER_OPERATION_STEPS WHERE WORK_ORDER = :workOrder AND BUSINESS_UNIT = :businessUnit ) = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n ");
-        sb.append(" OR ( (SELECT COUNT(1) FROM G_OPERATION WHERE G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) = 0 AND (SELECT MAX(PLAN_REVISION) FROM G_WORK_ORDER_OPERATION_STEPS WHERE WORK_ORDER = :workOrder AND BUSINESS_UNIT = :businessUnit ) = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n ");
-        sb.append(" OR ( G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER = 0 ) \n ");
+        sb.append(" (G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION_HIST.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n ");
+        sb.append(" OR ( (SELECT COUNT(1) FROM G_OPERATION WHERE G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER " +
+                "AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) = 0 ) \n ");
         sb.append(" ) \n ");
-        sb.append("ORDER BY STEP_ORDER, STEP_ORDER_SUB");
+        sb.append("ORDER BY STEP_ORDER ASC, STEP_ORDER_SUB ASC, STEP_SN DESC ");
         String sql = sb.toString();
 
         //logger.debug(sql);
@@ -1193,10 +1190,16 @@ public class WorkOrderDAO extends BaseDAO {
         List<Object[]> queryResult = query.list();
 
         List<WorkOrderOperationsResponseDTO> resultList = new ArrayList<>();
+        // The records are sorted in ascending order of step combination. In case of same step combination latest record i.e record with max step sn will come first
+        WorkOrderOperationsResponseDTO lastRecord = null;
         for (Object[] element : queryResult) {
             WorkOrderOperationsResponseDTO record = new WorkOrderOperationsResponseDTO(element);
-            resultList.add(record);
+            if(lastRecord == null || lastRecord.getStepOrder() != record.getStepOrder() || lastRecord.getStepOrderSub() != record.getStepOrderSub()) {
+                resultList.add(record);
+            }
+            lastRecord = record;
         }
+
         return resultList;
     }
 
@@ -2835,7 +2838,9 @@ public class WorkOrderDAO extends BaseDAO {
     public List<WoOpStepResultDTO> getWorkOrderOpStepRelationWithOperationPlan(String workOrder, String businessUnit, List<String> businessUnitList, Long routeRev) {
         StringBuilder sb = new StringBuilder(2048);
 
-        sb.append(" SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.*, G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE \n");
+        sb.append(" SELECT * FROM ( ");
+        sb.append(" SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.*, G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n");
+        sb.append(" ROW_NUMBER() OVER(PARTITION BY STEP_ORDER, STEP_ORDER_SUB  ORDER BY STEP_SN DESC) AS ROW_NO \n ");
         sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append(" LEFT JOIN G_WORK_ORDERS ");
         sb.append(" ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT ");
@@ -2859,10 +2864,9 @@ public class WorkOrderDAO extends BaseDAO {
         // First type: Operation having same plan number/revision
         // Second type: Operation having no plan details and is common operation
         sb.append(" AND ( \n ");
-        sb.append(" (G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION_HIST.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION AND (SELECT MAX(PLAN_REVISION) FROM G_WORK_ORDER_OPERATION_STEPS WHERE WORK_ORDER = :workOrder AND BUSINESS_UNIT = :businessUnit ) = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n ");
-        sb.append(" OR ( (SELECT COUNT(1) FROM G_OPERATION WHERE G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) = 0 AND (SELECT MAX(PLAN_REVISION) FROM G_WORK_ORDER_OPERATION_STEPS WHERE WORK_ORDER = :workOrder AND BUSINESS_UNIT = :businessUnit ) = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n ");
-        sb.append(" OR ( G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER = 0 ) \n ");
-        sb.append(" ) \n ");
+        sb.append(" (G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION_HIST.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n ");
+        sb.append(" OR ( (SELECT COUNT(1) FROM G_OPERATION WHERE G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) = 0) \n ");
+        sb.append(" )) WORK_ORDER_OPERATION_STEPS WHERE ROW_NO = 1 \n ");
         sb.append(" ORDER BY STEP_ORDER, STEP_ORDER_SUB ");
 
         String sql = sb.toString();
@@ -2882,6 +2886,7 @@ public class WorkOrderDAO extends BaseDAO {
             WoOpStepResultDTO record = new WoOpStepResultDTO(element);
             resultList.add(record);
         }
+
         return resultList;
     }
     

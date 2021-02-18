@@ -1,4 +1,4 @@
-// LINT_TAG 8DC3979C3D545245BBE71F4EAADED52DC28D82FF7C7F59AD2B6CBB595A3FD0B2
+// LINT_TAG E732B189DD6FA49F576984969578679D068814881C5444CB42CA8FF9AA7C4B9B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.dao.RiMasterDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.RiReceiverClauseDAO;
 import com.tiptech.tipqadatamodel.dao.RiResultDAO;
+import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.RiSkipLotTmplDAO;
 import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
@@ -105,6 +106,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
+import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotTmpl;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
@@ -151,6 +153,7 @@ import com.tiptech.tipqadatamodel.dto.RiClauseDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiModifyKeyDataUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
@@ -536,6 +539,9 @@ public class ReceivingInspectionService {
     @Autowired
     LookupService lookupService;
 
+    @Autowired
+    private RiSerialsDAO riSerialsDAO;
+
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
             rt.setReceiverNum(riRecord.getReceiverNum());
@@ -580,10 +586,18 @@ public class ReceivingInspectionService {
             riClause.setBusinessUnit(businessUnit);
             riClause.setOrigBusinessUnit(srcBusinessUnit);
             riClause.setClauseCode(clauseCode);
-            long newMtsn = memosDAO.copyMemo(session, "RI", srcMtsn, srcBusinessUnit, "RI", businessUnit);
-            riClause.setClauseMtsn(newMtsn);
-            long newAttachmentGrp = attachmentsDAO.copyAttachmentGroup(session, "RI", srcAttachmentGrp, srcBusinessUnit, "RI", businessUnit);
-            riClause.setAttachmentGrp(newAttachmentGrp);
+            if(srcMtsn != null) {
+                long newMtsn = memosDAO.copyMemo(session, "RI", srcMtsn, srcBusinessUnit, "RI", businessUnit);
+                riClause.setClauseMtsn(newMtsn);
+            } else {
+                riClause.setClauseMtsn(0L);
+            }
+            if(srcAttachmentGrp != null) {
+                long newAttachmentGrp = attachmentsDAO.copyAttachmentGroup(session, "RI", srcAttachmentGrp, srcBusinessUnit, "RI", businessUnit);
+                riClause.setAttachmentGrp(newAttachmentGrp);
+            } else {
+                riClause.setAttachmentGrp(0L);
+            }
             session.saveOrUpdate(riClause);
         }
     }
@@ -4729,6 +4743,15 @@ public class ReceivingInspectionService {
                 rt.setRStatus("I");
                 rt.setWhoResp(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
                 riTransactDAO.saveRiTransact(session, rt);
+                if (!isNullorEmpty(rt.getBeginningSn())) {
+                    List <RiSerial> riSerialList = riSerialsDAO.getRiSerialList(session, rt.getReceiverNum(), rt.getPartNumber(),
+                            rt.getBeginningSn(), rt.getBusinessUnit(), "A");
+                    if (riSerialList != null && riSerialList.size() > 0) {
+                        RiSerial riSerial = riSerialList.get(0);
+                        riSerial.setRStatus("I");
+                        riSerialsDAO.saveSISerials(session, riSerial);
+                    }
+                }
             }
         }
 
@@ -4767,10 +4790,56 @@ public class ReceivingInspectionService {
             }
         }
 
+        Map<String, String> correspondingOldSnBySN = new HashMap<>();
+        if (req.getRiModifyKeyDataUpdateDTOList() != null && req.getRiModifyKeyDataUpdateDTOList().size() > 0) {
+            Map<String, String> correspondingNewSnByOldSn = new HashMap<>();
+            Map<String, RiTransact> riTransactBySn = new HashMap<>();
+            correspondingOldSnBySN = req.getRiModifyKeyDataUpdateDTOList().stream()
+                    .collect(toMap(RiModifyKeyDataUpdateDTO::getNewSerialNum, RiModifyKeyDataUpdateDTO::getOldSerialNum));
+
+            correspondingNewSnByOldSn = req.getRiModifyKeyDataUpdateDTOList().stream()
+                    .collect(toMap(RiModifyKeyDataUpdateDTO::getOldSerialNum, RiModifyKeyDataUpdateDTO::getNewSerialNum));
+
+            riTransactBySn = req.getTransactList().stream()
+                    .collect(toMap(RiTransact::getBeginningSn, Function.identity()));
+
+            List <String> oldSerials = new ArrayList<>();
+            Set <String> newSerials = new HashSet<>();
+            for (RiModifyKeyDataUpdateDTO item : req.getRiModifyKeyDataUpdateDTOList()) {
+                if (!isNullorEmpty(item.getOldSerialNum())) {
+                    oldSerials.add(item.getOldSerialNum());
+                }
+                if (!isNullorEmpty(item.getNewSerialNum())) {
+                    newSerials.add(item.getNewSerialNum());
+                }
+            }
+            for(String oldSerial : oldSerials) {
+                if (!newSerials.contains(oldSerial)) {
+                    RiTransact riTransact = riTransactBySn.get(correspondingNewSnByOldSn.get(oldSerial));
+                    if (!isNull(riTransact)) {
+                        riSerialsDAO.inactivateRiSerial(session, riTransact.getReceiverNum(), riTransact.getPartNumber(), oldSerial, riTransact.getBusinessUnit());
+                    }
+                }
+            }
+        }
+
         for(RiTransact rt : req.getTransactList()) {
             transactMinInfo(rt, riRecord);
             rt.setWhoResp(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
             riTransactDAO.saveRiTransact(session, rt);
+
+            String oldSerialNumber = null;
+            if (!isNullorEmpty(rt.getBeginningSn())) {
+                oldSerialNumber = correspondingOldSnBySN.get(rt.getBeginningSn());
+            }
+            if (!isNullorEmpty(oldSerialNumber)) {
+                createOrUpdateRiSerialFromRiTransact(session, rt);
+                if (rt.getRiNcsn() != null && rt.getRiNcsn() > 0) {
+                    updateNcSerialMasterForModifyKeyData(session, rt, oldSerialNumber);
+                }
+            } else if (req.isSerialOnly()) {
+                createOrUpdateRiSerialFromRiTransact(session, rt);
+            }
         }
 
         session.flush();
@@ -4779,6 +4848,34 @@ public class ReceivingInspectionService {
         response.setTransactList(tlist);
 
         return response;
+    }
+
+    private void createOrUpdateRiSerialFromRiTransact(Session session, RiTransact riTransact) throws Exception {
+        List<RiSerial> riSerialList = riSerialsDAO.getRiSerialList(session, riTransact.getReceiverNum(), riTransact.getPartNumber(),
+                riTransact.getBeginningSn(), riTransact.getBusinessUnit(), "");
+        if (riSerialList == null || riSerialList.size() == 0) {
+            RiSerial riSerial = riSerialsDAO.prepareNewRiSerialFromRiTransact(riTransact);
+            riSerialsDAO.saveSISerials(session, riSerial);
+        } else {
+            RiSerial riSerial = riSerialList.get(0);
+            if ("I".equals(riSerial.getRStatus())) {
+                riSerial.setRStatus("A");
+                riSerialsDAO.saveSISerials(session, riSerial);
+            }
+        }
+    }
+
+    private void updateNcSerialMasterForModifyKeyData(Session session, RiTransact riTransact, String oldSerialNum) throws Exception{
+        NcSerialMaster ncSerialMaster = nonconformanceDAO.getNcSerialMaster(session, riTransact.getRiNcsn(), oldSerialNum, riTransact.getBusinessUnit());
+        if(!isNull(ncSerialMaster)) {
+            ncSerialMaster.setSn(riTransact.getBeginningSn());
+            ncSerialMaster.setLotCode(riTransact.getLotCode());
+            ncSerialMaster.setDateCode(riTransact.getDateCode());
+            ncSerialMaster.setHeatCode(riTransact.getHeatCode());
+            ncSerialMaster.setTraceCode(riTransact.getTraceCode());
+
+            nonconformanceDAO.writeNcSerialMaster(session, ncSerialMaster, false);
+        }
     }
 
     public long getLatestLongTraceCode(String receiverNum, String businessUnit, List<RiTransactDTO> tlist) {
@@ -5679,6 +5776,9 @@ public class ReceivingInspectionService {
             }
             if (!isNull(fa)) {
                 riMaster.setFirstDate(fa.getFirstDate());
+            }
+            if(isNullorEmpty(riMaster.getManufacturer())) {
+                riMaster.setManufacturer("N/A");
             }
             riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
         }

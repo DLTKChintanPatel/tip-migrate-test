@@ -1,4 +1,4 @@
-// LINT_TAG EB56CA36AD9B302AC53284690F00945522E46DC9CC39D2335F654835D870883F
+// LINT_TAG 6D454F176F077F1444B476B344C10F072F4E6A7E566A6E4CE581CDC98B0B92DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1929,7 +1929,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 sql.append(" and (DISABLE_DATE is null or DISABLE_DATE > :now) ");
             }
         }
-        sql.append(" and PROJECT_ID is Null  and TASK_ID is Null");
+        sql.append(" and PROJECT_ID is Null  and TASK_ID is Null"); //sUSPICIOUS
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
         sqlQuery.setParameter("orgId", orgId);
         sqlQuery.setParameter("now", now);
@@ -2093,7 +2093,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
             if(isNullorEmpty(subInvLoc) || restrictedSubInventoryExists) {
                 subInvLoc = dfltSubInvAcceptLoc;
-                subInventoryLocBin = locator.replace(locatorDelimiter, ";");
+                subInventoryLocBin = locator.replace(locatorDelimiter, ";"); //SUSPICIOUS due to delimiter
             }
         }
 
@@ -2115,7 +2115,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
         }
 
-        if(riPoDistrbutions.getProjectId() == null || riPoDistrbutions.getTaskId() == null || riPoDistrbutions.getProjectId() == 0 || riPoDistrbutions.getTaskId() == 0) {
+        if(riPoDistrbutions == null ||
+                riPoDistrbutions.getProjectId() == null ||
+                riPoDistrbutions.getTaskId() == null ||
+                riPoDistrbutions.getProjectId() == 0L ||
+                riPoDistrbutions.getTaskId() == 0L) {
             if(("ACCEPT".equals(acceptRejectType) && !locationEnteredInWarehouse) || restrictedSubInventoryExists) {
                 if(isNullorEmpty(dfltSubInvAcceptLoc)) {
                     String option;
@@ -2223,7 +2227,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         if(locationControlRecord[8] != null) {
             sql.append(" and SEGMENT5 = :segment5 ");
         }
-        sql.append(" and PROJECT_ID = :projectId and TASK_ID = :taskId ");
+        if (gHostTrans != null && gHostTrans.getProjectId() != null && gHostTrans.getProjectId() > 0L) {
+            sql.append(" and PROJECT_ID = :projectId ");
+        }
+        if (gHostTrans != null &&  gHostTrans.getTaskId() != null && gHostTrans.getTaskId() > 0L) {
+            sql.append(" and TASK_ID = :taskId ");
+        }
 
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("orgId", orgId);
@@ -2243,9 +2252,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         if(locationControlRecord[8] != null) {
             query.setParameter("segment5", locationControlRecord[8]);
         }
-
-        query.setParameter("projectId", gHostTrans.getProjectId());
-        query.setParameter("taskId", gHostTrans.getTaskId());
+        if (gHostTrans != null && gHostTrans.getProjectId() != null && gHostTrans.getProjectId() > 0L) {
+            query.setParameter("projectId", gHostTrans.getProjectId());
+        }
+        if (gHostTrans != null &&  gHostTrans.getTaskId() != null && gHostTrans.getTaskId() > 0L) {
+            query.setParameter("taskId", gHostTrans.getTaskId());
+        }
         query.setParameter("subInvLoc", subInvLoc);
         return query.list();
 
@@ -2263,7 +2275,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         StringBuilder sql = new StringBuilder(1024);
         sql.append(" select a.APPLICATION_COLUMN_NAME  SEGMENT ");
         sql.append(" from APPS.FND_ID_FLEX_SEGMENTS_VL a");
-        sql.append(" where a.APPLICATION_ID = 401 AND a.id_flex_code = 'MTLL' ");
+        sql.append(" where a.APPLICATION_ID = 401 AND a.id_flex_code = 'MTLL' ");   //401 is Purchasing Category
         sql.append(" and a.ID_FLEX_NUM = (select ID_FLEX_NUM from APPS.FND_ID_FLEX_STRUCTURES where ID_FLEX_CODE = 'MTLL' ) ");
         sql.append(" and a.ENABLED_FLAG = 'Y' AND a.DISPLAY_FLAG = 'Y' ");
         sql.append(" order BY a.SEGMENT_NUM" );
@@ -3669,6 +3681,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 ("SFE".equals(record.getModuleCode()) || (!isNull(record.getQtyAccepted()) && record.getQtyAccepted().compareTo(BigDecimal.ZERO) > 0 && !isNull(record.getDateCompleted())));
     }
 
+    private boolean getIsHighesStepOrder(Integer stepOrderFromMap, Integer stepOrderFromGHost) {
+        return isNull(stepOrderFromMap) || isNull(stepOrderFromGHost) ? false : stepOrderFromMap.equals(stepOrderFromGHost);
+    }
+
     public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -3683,13 +3699,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             List<GHostTrans> gHostTrans = getGHostTransRecords(agentInfo, Arrays.asList("SFE", "IP", "SN"), "R", logId, logs);
             Map<String,Integer> hishestStepOrder = getHighestStepOrder(agentInfo.getBusinessUnit());
             Boolean isHighest = false;
-            
-            if(gHostTrans != null) {
-                agentRecordProcessCount = gHostTrans.size();
-            }
+
             for (GHostTrans record: gHostTrans) {
                 if (canSendToHost(record)) {
-                    isHighest = hishestStepOrder.get((String)record.getQaOrderNumber())==record.getStepOrder().intValue();
+                    isHighest = getIsHighesStepOrder(hishestStepOrder.get(record.getQaOrderNumber()), record.getStepOrder().intValue());
                     Long interfaceTransId = insertIntoWipMoveTransInterface(agentInfo, sessionOra, record, logId, logs, isHighest);
                     record.setTranstat(notNull(interfaceTransId) ? "C" : "E");
                     if (notNull(interfaceTransId)) {
@@ -3706,6 +3719,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 } else {
                     continue;
                 }
+                agentRecordProcessCount++;
                 record.setDateModified(now);
                 gHostTransDAO.saveOrUpdateGHostTrans(record, false);
             }

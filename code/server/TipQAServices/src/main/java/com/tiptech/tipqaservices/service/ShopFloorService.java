@@ -1,4 +1,4 @@
-// LINT_TAG 483D56585E87B5388AAF5CCBC7AC61198F600997A9C0113BF02DA8886B8A872F
+// LINT_TAG 481892365F4F48D003D3900E98E90F6B5AD663F43E621F6622ED27A80F4C35CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -150,6 +150,8 @@ import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
 import com.tiptech.tipqadatamodel.dto.SfeGroupCreateDTO;
+import com.tiptech.tipqadatamodel.dto.SfeProductIdentDTO;
+import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistParamsFromSfeDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
@@ -216,6 +218,7 @@ import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.RecordAssetNumberValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingOpRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingOpResponseDTO;
@@ -280,6 +283,11 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -294,8 +302,13 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.servlet.ServletContext;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.math.BigDecimal;
+import java.nio.file.Files;
 import java.security.InvalidParameterException;
 import java.sql.Clob;
 import java.sql.SQLException;
@@ -315,6 +328,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
+import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -502,6 +516,12 @@ public class ShopFloorService {
 
     @Autowired
     private OperationCodeService operationCodeService;
+
+    @Autowired
+    private ServletContext context;
+
+    @Autowired
+    private ReportService reportService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -1468,11 +1488,16 @@ public class ShopFloorService {
 
     public SFEClockAPIResponseDTO getViewTimeForAPI (SFEClockAPIRequestDTO req ) throws Exception {
         SFEClockAPIResponseDTO response = new SFEClockAPIResponseDTO();
-        if(isNullorEmpty(req.getWorkOrder()) ) {
-            response.setMessage( "Work Order is Required" );
+        if( req.getStartDate() == null ) {
+            response.setMessage( "Starting date is Required" );
         } else if(isNullorEmpty(req.getBusinessUnit()) ) {
             response.setMessage( "Business Unit is Required" );
         }
+
+        if(req.getEndDate() == null) {
+            req.setEndDate(dateUtils.getCurrentDBDate());
+        }
+
         List<SfeClockApiDTO> sfeClockList = sfeClockDAO.getSfeClockApiData(req);
         response.setSfeClockList( sfeClockList );
         return response;
@@ -2681,6 +2706,12 @@ public class ShopFloorService {
                 criteria.add( " G_WORK_ORDERS.ALTERNATE IS NULL " );
             }
         }
+
+        if(!isNullorEmpty(req.getMrpRouteRev())) {
+            criteria.add( " G_WORK_ORDERS.MRP_ROUTE_REV = '"+ req.getMrpRouteRev() + "' " );
+        } else if (req.isCheckMrpRouteRev()) {
+            criteria.add( " (G_WORK_ORDERS.MRP_ROUTE_REV IS NULL OR G_WORK_ORDERS.MRP_ROUTE_REV = '')" );
+        }
         
         if ("S".equals(req.getTraceMethod())) {
             str = "EXISTS (SELECT DISTINCT WORK_ORDER FROM G_SERIAL_ASSIGN WHERE WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND BUSINESS_UNIT = " + StringHelper.stringToSQLString(bu) + " )";
@@ -2733,6 +2764,16 @@ public class ShopFloorService {
             criteria.add("G_WORK_ORDERS.HOST_ORGANIZATION = '"+req.getHostOrganization()+"'");
         } else if(req.getParametersNeedToBeChecked() != null && req.getParametersNeedToBeChecked().contains("hostOrganization")) {
             criteria.add("(G_WORK_ORDERS.HOST_ORGANIZATION IS NULL OR G_WORK_ORDERS.HOST_ORGANIZATION = '')");
+        }
+
+        if (req.getPlanNumber() != null) {
+            criteria.add("G_WORK_ORDERS.PLAN_NUMBER = '" + req.getPlanNumber() + "'");
+        } else if ("WoCopySteps".equals(req.getFromScreen())) {
+            criteria.add("G_WORK_ORDERS.PLAN_NUMBER <> 0 ");
+        }
+
+        if (req.getPlanRevision() != null) {
+            criteria.add("G_WORK_ORDERS.PLAN_REVISION = '" + req.getPlanRevision() + "'");
         }
 
         List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates, maxCnt );
@@ -3750,7 +3791,7 @@ public class ShopFloorService {
                         }
                     }
                     //Capture the incomplete operation for a serial
-                    if(!isPriorOperationCompleteForSerial && isIncompletePriorStepOrder(woOpStepRelList.get(i))) {
+                    if(!isPriorOperationCompleteForSerial && isIncompletePriorStepOrder(woOpStepRelList.get(i), woOpStepRelList)) {
                         SerialNumberListDTO serialNumberListDTO = new SerialNumberListDTO(req.getSerialNumbers().get(k));
                         serialNumberList.add(serialNumberListDTO);
 //                        compPriorSerial.add(woOpStepRelList.get(i).getOperationCode());
@@ -3781,9 +3822,24 @@ public class ShopFloorService {
         return response;
     }
 
-    private Boolean isIncompletePriorStepOrder(WoOpStepResultDTO woOpStep) {
-        return (!("T".equals(woOpStep.getPreventIfPriorIncomplete()) && "A".equals(woOpStep.getOperationStatus()))
-                && (!"C".equals(woOpStep.getOperationStatus()) && !"A".equals(woOpStep.getOperationStatus()) && !"P".equals(woOpStep.getLaunchExternalType())));
+    private Boolean isIncompletePriorStepOrder(WoOpStepResultDTO woOpStep, List<WoOpStepResultDTO> woOpStepRelList) {
+        return (!("T".equals(woOpStep.getPreventIfPriorIncomplete()) && isAlternateGroupComplete(woOpStep, woOpStepRelList) )
+                && (!"C".equals(woOpStep.getOperationStatus())  && !"P".equals(woOpStep.getLaunchExternalType())));
+    }
+
+    private boolean isAlternateGroupComplete(WoOpStepResultDTO woOpStep, List<WoOpStepResultDTO> woOpStepRelList) {
+        Long alternateGroup = woOpStep.getAlternateGrp();
+        if(alternateGroup == null) {
+            return false;
+        }
+        boolean isComplete = false;
+        for(WoOpStepResultDTO woOpStepResult : woOpStepRelList) {
+            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && "C".equals(woOpStepResult.getOperationStatus())) {
+                isComplete = true;
+                break;
+            }
+        }
+        return isComplete;
     }
     
     public SerialListResponseDTO getNotWitnessedAssignedSNForOperation(SFEWitnessTransRequestDTO req){
@@ -4781,7 +4837,7 @@ public class ShopFloorService {
                         customElementDetails = customDataCaptureService.getElementsByCustomRecord(custElementReq);
                     }
 
-                    if (workOrder != null && workOrder.getOrderQty().compareTo(BigDecimal.ONE) == 0 && customElementDetails.getCustomRecordDetail() != null) {
+                    if (workOrder != null && workOrder.getOrderQty().compareTo(BigDecimal.ONE) == 0 && customElementDetails.getElements() != null && customElementDetails.getElements().size() > 0) {
                         //For time lapse segment automatic batch creation needs to insert record in op_time_lapse_batch_rel table
                         List<OpTimeLapseBatchRel> opTimeLapseBatchRelList = new ArrayList<>();
                         if(req.getTimeLapseElemInfo() != null) {
@@ -5731,6 +5787,124 @@ public class ShopFloorService {
         response.setSpecInstOperation(specInstOperation);
 
         return response;
+    }
+
+    private void writePdf(String filePath, byte[] pdfData) throws IOException {
+        OutputStream pdfOutStream = new FileOutputStream(filePath);
+        pdfOutStream.write(pdfData);
+        pdfOutStream.close();
+    }
+
+    public ReportResponseDTO generateProductIdentFunction(SfeProductIdentRequestDTO req) throws JRException, IOException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        if("Q".equals(req.getLabelOption())) {
+            response = generateProductIdentReport(req, null);
+        } else if (req.getSerialNumbers() != null && req.getSerialNumbers().size() == 1) {
+            response = generateProductIdentReport(req, req.getSerialNumbers().get(0));
+        } else if(req.getSerialNumbers() != null && req.getSerialNumbers().size() > 1 && "M".equals(req.getPdfType())){
+            try {
+                List<JasperPrint> jasperPrintList = new ArrayList<>();
+                for(String sn : req.getSerialNumbers()){
+                    jasperPrintList.add(generateProductIdentReportJasperPrint(req, sn));
+                }
+                String fileName;
+                if("C".equals(req.getBarcodeLabelOption())) {
+                    fileName = "productInfo";
+                } else {
+                    fileName = "productInfoMatrix";
+                }
+                fileName = fileName + "_" + req.getWorkOrder() + ".pdf";
+                reportService.exportToPdf(jasperPrintList, response, fileName);
+            } catch (Exception e) {
+                throw e;
+            }
+        } else if (req.getSerialNumbers() != null && req.getSerialNumbers().size() > 1 && "S".equals(req.getPdfType())) {
+            try {
+                String webAppContextPath = context.getRealPath("");
+                String topLevelFolderName = req.getWorkOrder();
+                String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "generatedReports" + File.separator + "workOrderProductInfo";
+                String topLevelTempFolderPath = compiledReportFilePath + File.separator + topLevelFolderName;
+                File file = new File(topLevelTempFolderPath);
+                if (!file.mkdirs()){
+                    return response;
+                }
+                for(String sn : req.getSerialNumbers()){
+                    ReportResponseDTO pdfReport = generateProductIdentReport(req, sn);
+                    writePdf(topLevelTempFolderPath + File.separator + pdfReport.getFilename(), pdfReport.getAttachment());
+                }
+                File topLevelDir = new File(topLevelTempFolderPath);
+                ZipOutputStream configZip = new ZipOutputStream(new FileOutputStream(topLevelTempFolderPath+".zip"));
+                reportService.convertToZipIncludingSubFolders(topLevelDir, configZip, topLevelTempFolderPath);
+                configZip.close();
+                File zipFile = new File(topLevelTempFolderPath+".zip");
+                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                response.setAttachment(zipByteArr);
+                response.setFilename(topLevelFolderName+".zip");
+                if (topLevelDir.exists()) {
+                    FileUtils.forceDelete(topLevelDir);
+                    System.out.println("Traceable reports folder structure deleted.");
+                }
+                if (zipFile.exists()) {
+                    FileUtils.forceDelete(zipFile);
+                    System.out.println("Traceable reports zip file deleted.");
+                }
+            } catch (Exception e) {
+                throw e;
+            }
+        }
+        return response;
+    }
+
+    public ReportResponseDTO generateProductIdentReport(SfeProductIdentRequestDTO req, String serialNumber) throws JRException {
+
+        ReportResponseDTO response = new ReportResponseDTO();
+        String fileName;
+        if("C".equals(req.getBarcodeLabelOption())) {
+            fileName = "productInfo";
+        } else {
+            fileName = "productInfoMatrix";
+        }
+        String filename = req.getWorkOrder();
+        if(!isNullorEmpty(serialNumber)) {
+            filename = fileName + "_" + serialNumber;
+        }
+        JasperPrint jasperPrint = generateProductIdentReportJasperPrint(req, serialNumber);
+        reportService.exportToPdf(jasperPrint, response, filename + ".pdf");
+
+        return response;
+    }
+    public JasperPrint generateProductIdentReportJasperPrint(SfeProductIdentRequestDTO req, String serialNumber) throws JRException {
+        String webAppContextPath = context.getRealPath("");
+        String fileName;
+        if("C".equals(req.getBarcodeLabelOption())) {
+            fileName = "productInfo.jasper";
+        } else {
+            fileName = "productInfoMatrix.jasper";
+        }
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "sfeProductInfo" + File.separator + fileName;
+        List<SfeProductIdentDTO> productIdentList = new ArrayList<>();
+        SfeProductIdentDTO productIdent = new SfeProductIdentDTO(req.getWorkOrder(), req.getPartNumber());
+        GWorkOrders wo = workOrderDAO.getGWorkOrder(req.getWorkOrder(), req.getBusinessUnit());
+        GItemMaster item = itemDAO.getGItemMaster(req.getPartNumber(), req.getBusinessUnit());
+        if(!isNullorEmpty(serialNumber)) {
+            productIdent.setSerialNum(serialNumber);
+        } else {
+            productIdent.setSerialNum(wo.getOrderQty().toString());
+        }
+        productIdent.setPartNumberDesc(item.getPartDesc());
+        productIdentList.add(productIdent);
+        JRBeanCollectionDataSource prodIdentDataSource = new JRBeanCollectionDataSource(productIdentList);
+        Map parameters = new HashMap();
+        if(!isNullorEmpty(serialNumber)) {
+            parameters.put("option", "Serial Number");
+        } else {
+            parameters.put("option", "Quantity");
+        }
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, prodIdentDataSource);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        return jasperPrint;
     }
 }
 

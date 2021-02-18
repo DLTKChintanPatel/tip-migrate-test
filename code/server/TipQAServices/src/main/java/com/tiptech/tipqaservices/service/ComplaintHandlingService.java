@@ -3709,13 +3709,13 @@ public class ComplaintHandlingService {
         ChType chTypeObj = chTypeDAO.getChType(chRecord.getChType(), chRecord.getChTypeRev(), businessUnitList);
         /*reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getNewChWhoResp(),
                 req.getReassignComntText(), req.getCcLoginId());*/
+        if(req.getNewChWhoResp() != null && req.getNewChWhoResp().length() > 0) {
+            chRecord.setChWhoResp(req.getNewChWhoResp());
+        }
         updateCh(chRecord, req.getReassignComntText(), true, "REASSIGN");
         
         ChIdentification chRecordResp = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
-        if(req.getNewChWhoResp() != null && req.getNewChWhoResp().length() > 0) {
-            chRecordResp.setChWhoResp(req.getNewChWhoResp());
-            chRecord.setChWhoResp(req.getNewChWhoResp());
-        }
+
         response.setChRecord(chRecordResp);
         
         ChTypeExt chTypeExtObj = chTypeObj.getChTypeExt();

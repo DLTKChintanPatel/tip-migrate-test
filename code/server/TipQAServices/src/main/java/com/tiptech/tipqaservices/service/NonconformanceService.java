@@ -1,4 +1,4 @@
-// LINT_TAG CC0D2685327D3C58DB28DDB60BAA8EDC68DBBCC404DA30FA4CC8FD163C55B01
+// LINT_TAG AB130367EA30E4DAE681421D89CBA67412E7A4F58A5B0DED8FA417588D4EE0BC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -715,7 +715,8 @@ public class NonconformanceService {
 //        }
 
         ncResponse.setNcSummary(getNcSummary(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getNcPn()));
-        ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit(), "", null));//, ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getNcSummary()));
+        ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit(), "", null,
+                ncResponse.getNcTypeObject().getForceCcPre(), ncResponse.getNcTypeObject().getForceDisPre(), ncResponse.getNcTypeObject().getForceProcessPre()));//, ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getNcSummary()));
         ncResponse.setSerialMaster(aRequest.getTraceableElements());
         ncResponse.setSerialCreate(getSerialCreateRecords(ncResponse.getNcline(), ncResponse.getSerialMaster())); //TODO lgh: reevaluate
         ncResponse.setLotControlled(false);
@@ -2062,7 +2063,7 @@ public class NonconformanceService {
     }
 
     //mwi 6/6/2016 #31965 - added currentLineLetter and currentLines
-    private List<NcLineDTO> getNcLines(List<DefectDTO> defects, String aBusinessUnit, String currentLineLetter, List<NcLineDTO> currentLines) {
+    private List<NcLineDTO> getNcLines(List<DefectDTO> defects, String aBusinessUnit, String currentLineLetter, List<NcLineDTO> currentLines, String forceCcPre, String forceDisPre, String forceProcessPre) {
         List<NcLineDTO> nclines = new ArrayList();
         //mwi 6/6/2016 #31965 - if we have existing NC lines, use them as the nclines array
         if(!isNull(currentLines)){
@@ -2109,6 +2110,15 @@ public class NonconformanceService {
             ncline.setDefectLocation(defect.getDefectLocation());
             ncline.setModLinkFrom(defect.getModLinkFrom());
             ncline.setModLinkSn(defect.getModLinkSn());
+            if(!isNullorEmpty(forceCcPre)) {
+                ncline.setCauseCode(forceCcPre);
+            }
+            if(!isNullorEmpty(forceDisPre)) {
+                ncline.setDisposition(forceDisPre);
+            }
+            if(!isNullorEmpty(forceProcessPre)) {
+                ncline.setProcessCode(forceProcessPre);
+            }
 
             nclines.add(ncline);
         }
@@ -2374,9 +2384,10 @@ public class NonconformanceService {
 
         //mwi 6/6/2016 #31965 - get the current nonconformance, current NC Line data, and the highest line letter on the NC
         Nonconform fetched = nonconformanceDAO.getNonconformance(ncNumber, businessUnit);
+        NcTypeHist ncTypeObject = ncTypeDAO.getNcTypeHist(fetched.getNcType(), fetched.getNcTypeRev(), businessUnit);
         List<NcLineDTO> nclines = getNclineDTOs(fetched.getNcsn(), fetched.getBusinessUnit());
         String currentLineLetter = nonconformanceDAO.getCurrentLineLetter(fetched.getNcsn(), fetched.getBusinessUnit());
-        ncResponse.setNcline(getNcLines(params.getDefects(), businessUnit, currentLineLetter, nclines));
+        ncResponse.setNcline(getNcLines(params.getDefects(), businessUnit, currentLineLetter, nclines, ncTypeObject.getForceCcPre(), ncTypeObject.getForceDisPre(), ncTypeObject.getForceProcessPre()));
         //mwi 6/6/2016 #31965 - create and save the NC Line data
         saveNcLines(ncResponse.getNcline(), fetched.getNcsn(), userInfo.getLoginId(), businessUnit);
 
@@ -3106,7 +3117,17 @@ public class NonconformanceService {
         
         //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setNCEscalationInfo(null, ncType, fetched);
-        
+
+        // Update NC Workflow
+        if (req.isClearNcWorkflow()) {
+            fetched.setReworkOperationCode(null);
+            fetched.setReworkStepOrder(null);
+            fetched.setReworkStepOrderSub(null);
+            fetched.setHoldOperationCode(req.getOperationCode());
+            fetched.setHoldStepOrder(req.getStepOrder());
+            fetched.setHoldStepOrderSub(req.getStepOrderSub());
+        }
+
         nonconformanceDAO.updateNonconformance(fetched);
         //mwi 6/6/2016 #31965 - write out the G_HOST_TRANS records
         doMrbUploadHold(fetched);
@@ -6991,7 +7012,7 @@ public class NonconformanceService {
         return response;
     }
 
-    private void addNCSerialCreateAndUpdateNcLineRecords(Ncline ncLine, String businessUnit, List<TraceableElementDTO> elements) throws Exception {
+    private void addNCSerialCreateAndUpdateNcLineRecords(Ncline ncLine, String businessUnit, List<TraceableElementDTO> elements) throws Exception { //NOPMD
         BigDecimal lineQtyToAdd = new BigDecimal(BigInteger.ZERO);
         for (TraceableElementDTO element : elements) {
             NcSerialCreate ncSerialCreate = new NcSerialCreate();
@@ -7606,7 +7627,7 @@ public class NonconformanceService {
             nc.setDateModified(now);
 
             //modLink closing rituals
-            performVoidRitualsForLinkedRecords(nc);
+            performVoidRitualsForLinkedRecords(nc, session);
             if(nc.getModLinkSn() != null) {
                 nc.setModLinkSn(0L);
                 nc.setModLinkFrom(null);
@@ -7621,10 +7642,6 @@ public class NonconformanceService {
                     last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
                     now, last.getActionDate(), mtsn, delay, req.getAttachmentGrp(), session);
 
-            //Find all Ri_TRANSACT record where NC exist and clear them
-            receivingDAO.clearNcsnInRiTransact(session, nc.getNcsn(), nc.getBusinessUnit());
-            //Find all RI_RESULT where CHILD_NCSN = Voided NC and clean them
-            receivingDAO.clearNcsnInRiResult(session, nc.getNcsn(), nc.getBusinessUnit());
             tx.commit();
             response.setSuccess(true);
         } catch (Throwable e) {
@@ -7887,10 +7904,20 @@ public class NonconformanceService {
         return response;
     }
 
-    private void performVoidRitualsForLinkedRecords(Nonconform ncRec) throws Exception{
+    private void performVoidRitualsForLinkedRecords(Nonconform ncRec, Session session) throws Exception{
          if(("SN").equals(ncRec.getModLinkFrom())) {
             doSnModLinkVoid(ncRec);
-        }
+        } else if ("IP".equals(ncRec.getModLinkFrom())) {
+             //Find all IP_RESULT record where NC exist and clear them
+             inspectionDAO.clearNcsnInIpResult(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
+             //Find all IP_TRANSACT record where NC exist and clear them
+             inspectionDAO.clearNcsnInIpTransact(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
+         } else if ("IP".equals(ncRec.getModLinkFrom())) {
+             //Find all Ri_TRANSACT record where NC exist and clear them
+             receivingDAO.clearNcsnInRiTransact(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
+             //Find all RI_RESULT where CHILD_NCSN = Voided NC and clean them
+             receivingDAO.clearNcsnInRiResult(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
+         }
     }
 
     private void doSnModLinkVoid(Nonconform ncRec) throws Exception {

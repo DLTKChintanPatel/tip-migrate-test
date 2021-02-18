@@ -1,4 +1,4 @@
-// LINT_TAG FDDDFE6B9E6F97F090128E35302E438AEB3831F2BE95F7B57CB1D669AB7747C7
+// LINT_TAG D68563E789EFE0D4D17B05F8DA00D2BA7000745CF9438F0F5B249A4ED962B930
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,8 +64,8 @@ public class WorkOrderOperationsResponseDTO {
     private BigDecimal qtyMfg;
     private long GWorkOrderOperStepsPk;
     private long opcodeRevision;
-    private long planNumber;
-    private long planRevision;
+    private Long planNumber;
+    private Long planRevision;
     private String operationDesc;
     private BigDecimal workOrderQty;
     private BigDecimal ipCompletedQty;
@@ -607,20 +607,20 @@ public class WorkOrderOperationsResponseDTO {
         this.minToolsRequired = minToolsRequired;
     }
 
-    public long getPlanNumber() {
-        return planNumber;
+    public Long getPlanNumber() {
+        return planNumber == null ? 0L : planNumber;
     }
 
-    public void setPlanNumber(long planNumber) {
-        this.planNumber = planNumber;
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = (planNumber == null ? 0L : planNumber);
     }
 
-    public long getPlanRevision() {
-        return planRevision;
+    public Long getPlanRevision() {
+        return planRevision == null ? 0L : planRevision;
     }
 
-    public void setPlanRevision(long planRevision) {
-        this.planRevision = planRevision;
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = (planRevision == null ? 0L : planRevision);
     }
 
     public String getPlanApprovalStatus() {

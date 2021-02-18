@@ -194,6 +194,7 @@ import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import org.apache.commons.lang.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -849,21 +850,28 @@ public class InterfaceToTipQaDataService {
         Boolean isErrorFromBOMLower = false;
 
         try {
+            if(isWOSubAgent) logger.log(Level.INFO, "TEMP-WOBOM log: Starting basing  records: " + dateUtils.getCurrentDBDate());
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started " + agentRecordType, logs);
 
             List<StgBomUpper> stgBomUppers = stgBomDAO.getBomUppers(businessUnit);
+
+            if(isWOSubAgent) logger.log(Level.INFO, "TEMP-WOBOM log: After fetching stgBomUppers: " + dateUtils.getCurrentDBDate());
             if(stgBomUppers != null) {
                 agentRecordProcessCount = stgBomUppers.size();
             }
                 OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
                 boolean shouldExplodeBom = !isNull(oracleAgentOptions) && oracleAgentOptions.explodeBOM && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue());
+                int upperCnt = 1;
                 for (StgBomUpper stgBomUpper : stgBomUppers) {
+                    if(isWOSubAgent) logger.log(Level.INFO, "TEMP-WOBOM log: Starting upper loop at " + dateUtils.getCurrentDBDate() +", for upper record no. " + upperCnt);
 
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Bom record: " + stgBomUpper.getUlPartNumber(), logs);
                     String errorMessage = null;
 
                     SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), stgBomUpper.getWorkOrder(), stgBomUpper.getBomConfigId(), businessUnit);
+
+                    if(isWOSubAgent) logger.log(Level.INFO, "TEMP-WOBOM log: After fetching snBomUpper at" + dateUtils.getCurrentDBDate() +", for upper record no. " + upperCnt);
 
                     Boolean newRecord = !(snBomUpper.getSnBomUpperPk() > 0L);
 
@@ -885,6 +893,8 @@ public class InterfaceToTipQaDataService {
                             .toArray(String[]::new);
 
                     GItemMaster itemMaster = itemDAO.getItemMaster(stgBomUpper.getUlPartNumber(), stgBomUpper.getBusinessUnit());
+
+                    if(isWOSubAgent) logger.log(Level.INFO, "TEMP-WOBOM log: After fetching itemMaster at" + dateUtils.getCurrentDBDate() +", for upper record no. " + upperCnt);
 
                     if (itemMaster == null) {
                         String missingPartNumber = "Part Number " + stgBomUpper.getUlPartNumber() + " is missing";
@@ -917,7 +927,9 @@ public class InterfaceToTipQaDataService {
                             snBomUpper.setSnBomUpperPk(0L);
                             snBomUpperOld.setRStatus("I");
                             try {
+                                if(isWOSubAgent) logger.log(Level.INFO, "TEMP-WOBOM log: Before saving snBomUpperOld at" + dateUtils.getCurrentDBDate() +", for upper record no. " + upperCnt);
                                 response = stgBomDAO.saveOrUpdate(snBomUpperOld);
+                                if(isWOSubAgent) logger.log(Level.INFO, "TEMP-WOBOM log: After saving snBomUpperOld at" + dateUtils.getCurrentDBDate() +", for upper record no. " + upperCnt);
                             } catch (Exception ex) {
                                 response = false;
                                 ex.printStackTrace();
@@ -959,7 +971,9 @@ public class InterfaceToTipQaDataService {
                     }
 
                     try {
+                        if(isWOSubAgent) logger.log(Level.INFO, "TEMP-WOBOM log: Before saving snBomUpper at" + dateUtils.getCurrentDBDate() +", for upper record no. " + upperCnt);
                         response = stgBomDAO.saveOrUpdate(snBomUpper);
+                        if(isWOSubAgent) logger.log(Level.INFO, "TEMP-WOBOM log: After saving snBomUpper at" + dateUtils.getCurrentDBDate() +", for upper record no. " + upperCnt);
                     } catch (Exception ex) {
                         response = false;
                         ex.printStackTrace();
@@ -991,7 +1005,9 @@ public class InterfaceToTipQaDataService {
                             } else {
                                 snBomUpper.setRStatus("A");
                             }
+                            if(isWOSubAgent) logger.log(Level.INFO, "TEMP-WOBOM log: Before saving snBomUpper at" + dateUtils.getCurrentDBDate() +", for upper record no. " + upperCnt);
                             itemDAO.updateOrSaveObject(snBomUpper);
+                            if(isWOSubAgent) logger.log(Level.INFO, "TEMP-WOBOM log: Before saving snBomUpper at" + dateUtils.getCurrentDBDate() +", for upper record no. " + upperCnt);
                         } catch (Exception ex) {
                             ex.printStackTrace();
                             errorMessage = ex.getMessage();
@@ -1009,7 +1025,9 @@ public class InterfaceToTipQaDataService {
                     }
 
                     try {
+                        if(isWOSubAgent) logger.log(Level.INFO, "TEMP-WOBOM log: Before saving snBomUpper at" + dateUtils.getCurrentDBDate() +", for upper record no. " + upperCnt);
                         stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo, logs);
+                        if(isWOSubAgent) logger.log(Level.INFO, "TEMP-WOBOM log: Before saving snBomUpper at" + dateUtils.getCurrentDBDate() +", for upper record no. " + upperCnt);
 
                         if(isWOSubAgent && "E".equals(stgBomUpper.getrStatus())){
                             StgWorkOrder latestParentStgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgBomUpper.getWorkOrder());
@@ -1023,6 +1041,8 @@ public class InterfaceToTipQaDataService {
                         logger.error(e);
                     }
                 }
+                    if(isWOSubAgent) logger.log(Level.INFO, "TEMP-WOBOM log: Ending upper loop at" + dateUtils.getCurrentDBDate() +", for upper record no. " + upperCnt);
+                    upperCnt++;
             }
             response = true;
 
@@ -1058,24 +1078,32 @@ public class InterfaceToTipQaDataService {
         Map<String, Boolean> processedLowerBomRecordMap = new HashMap<>();
         String errorMessage = null;
 
+        logger.log(Level.INFO, "TEMP-WOBOM log: Starting lower processing at " + dateUtils.getCurrentDBDate());
+
         SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
         String templateWorkOrder = snSetup.getSubstWorkOrder() != null ? snSetup.getSubstWorkOrder() : "N/A";
         Boolean shouldProcessLowerExt = !templateWorkOrder.equals(snBomUpper.getWorkOrder());
 
         if(isWOSubAgent && shouldProcessLowerExt){
+            logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching template bom upper at " + dateUtils.getCurrentDBDate());
             templateBomUpper = itemDAO.getsnBomUpper(snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev(), templateWorkOrder,
                     businessUnit, snBomUpper.getAlternate(), snBomUpper.getHostOrganization());
+            logger.log(Level.INFO, "TEMP-WOBOM log: After fetching template bom upper at " + dateUtils.getCurrentDBDate());
         }
-
+        logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching stgBomLower at " + dateUtils.getCurrentDBDate());
         List<StgBomLower> stgBomLowers = stgBomDAO.getBomLowers(businessUnit, stgBomUpper.getBomUpperId());
+        logger.log(Level.INFO, "TEMP-WOBOM log: After fetching stgBomLower at " + dateUtils.getCurrentDBDate());
+        int lowerCnt = 1;
         for (StgBomLower stgBomlower : stgBomLowers) {
+            logger.log(Level.INFO, "TEMP-WOBOM log: Starting lower loop at " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
             Long hostItemId = null;
             errorMessage = null;
             if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType())) {
                 hostItemId = 0L;
             }
-
+            logger.log(Level.INFO, "TEMP-WOBOM log: Before Fetching item master bom for lower at " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
             GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnit);
+            logger.log(Level.INFO, "TEMP-WOBOM log: After Fetching item master bom for lower at " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
 
             if (itemMasterForBom == null) {
                 String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";
@@ -1088,7 +1116,9 @@ public class InterfaceToTipQaDataService {
                 }
 
                 try {
+                    logger.log(Level.INFO, "TEMP-WOBOM log: Before saving stg lower at " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
                     stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
+                    logger.log(Level.INFO, "TEMP-WOBOM log: After saving stg lower at " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
                 } catch (Exception e) {
                     errorMessage = e.getMessage();
                     String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -1106,17 +1136,20 @@ public class InterfaceToTipQaDataService {
                 stgBomlower.setLlPartRev(itemMasterForBom.getPartRevision());
             }
             boolean refDegNA = shouldExplodeBom && isNullorEmpty(stgBomlower.getLlRefDesignator());
-
+            logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching sn bom lower at " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                     stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
                     refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId);
+            logger.log(Level.INFO, "TEMP-WOBOM log: After fetching sn bom lower at " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
 
             snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
 
             if("D".equals(stgBomlower.getTransType()) && isWOSubAgent) {
+                logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching sn bom lowers to delete at " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
                 List<SnBomLower> snBomLowersToDelete = itemDAO.getSnBomLowersWithSameLLPart(
                         snBomUpper.getUlsn(), previousUlRev, stgBomlower.getLlPartNumber(),
                         stgBomlower.getLlOrder(), businessUnit, hostItemId);
+                logger.log(Level.INFO, "TEMP-WOBOM log: After fetching sn bom lowers to delete at " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
                 for(SnBomLower lower: snBomLowersToDelete) {
                     String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, null, lower);
                     processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
@@ -1131,9 +1164,11 @@ public class InterfaceToTipQaDataService {
             String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, stgBomlower, snBomLower, hostItemId);
 
             if (shouldExplodeBom && stgBomlower.getLlRefDesignator() != null && newLowerRecord) {
+                logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching sn bom lower " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
                 snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                         stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
                         "N/A", hostItemId);
+                logger.log(Level.INFO, "TEMP-WOBOM log: After fetching sn bom lower " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
                 snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
                 snBomLower.setLlRefDesignator(stgBomlower.getLlRefDesignator());
                 String nullRefDegKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null, true);
@@ -1159,7 +1194,6 @@ public class InterfaceToTipQaDataService {
             Boolean shouldProcessSnLower = !"D".equals(stgBomlower.getTransType()) || (!isNullorEmpty(stgBomlower.getLlRefDesignator()) && !isWOSubAgent);
 
             if (shouldProcessSnLower) {
-
                 snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, itemMasterForBom);
                 snBomLowerExt = stgBomDAO.setBomLowerExtFromItemMasterExt(snBomLowerExt, stgBomlower.getBusinessUnit(), stgBomlower.getLlPartNumber());
                 snBomLower.setLlUlsn(snBomUpper.getUlsn());
@@ -1204,8 +1238,11 @@ public class InterfaceToTipQaDataService {
                     lowerBomResponse = stgBomDAO.saveOrUpdate(snBomLower);
                     if(isWOSubAgent && shouldProcessLowerExt) {
                         if (templateBomUpper.getSnBomUpperPk() > 0) {
+
+                            logger.log(Level.INFO, "TEMP-WOBOM log: Before processing sn bom lower ext " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
                             //Saving Cure Related fields from N/A Bom Template
                             lowerBomExtResponse = processBomLowerExt(templateBomUpper, snBomLower);
+                            logger.log(Level.INFO, "TEMP-WOBOM log: Before processing sn bom lower ext " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
                         }else{
                             String missingPartNumber = String.format("Template Work Order is not available for BOM --> Part Number: %s Part Revision %s"
                                     ,snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev());
@@ -1243,7 +1280,9 @@ public class InterfaceToTipQaDataService {
             stgBomlower.setrStatus(lowerBomResponse ? "C" : "E");
 
             try {
+                logger.log(Level.INFO, "TEMP-WOBOM log: Before saving stg bom lower " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
                 stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
+                logger.log(Level.INFO, "TEMP-WOBOM log: After saving stg bom lower " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
             } catch (Exception e) {
                 errorMessage = e.getMessage();
                 String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -1254,10 +1293,13 @@ public class InterfaceToTipQaDataService {
             if(!lowerBomResponse && "E".equals(stgBomUpper.getrStatus())){
                 ErrorHandler.setStgTableError(EnumTypes.ERROR_CODE.INTERFACE_CHILD_FAILED, stgBomUpper);
             }
+            logger.log(Level.INFO, "TEMP-WOBOM log: Ending lower loop at " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
         }
 
         try {
+            logger.log(Level.INFO, "TEMP-WOBOM log: Before updating Ul rev for existing lower bom " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
             updateUlRevForExistingLowerLevelBom(processedLowerBomRecordMap, snBomUpper, previousUlRev, snBomLowerCountMap);
+            logger.log(Level.INFO, "TEMP-WOBOM log: Before updating Ul rev for existing lower bom " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
         } catch (Exception e) {
             errorMessage = e.getMessage();
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -1267,6 +1309,7 @@ public class InterfaceToTipQaDataService {
         }
 
         if (!snBomLowerObjectMap.isEmpty()) {
+            logger.log(Level.INFO, "TEMP-WOBOM log: Starting to process bom lower object map " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
             for (Map.Entry<String, SnBomLower> entry : snBomLowerObjectMap.entrySet()) {
                 snBomLower = entry.getValue();
                 int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
@@ -1280,7 +1323,9 @@ public class InterfaceToTipQaDataService {
                         copyProperties(snBomLower, newSnBomLower, new String[]{"snBomLowerPk"});
                         newSnBomLower.setLlsn(itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN").getNextId());
                         try {
+                            logger.log(Level.INFO, "TEMP-WOBOM log: Before saving new bom lower at " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
                             stgBomDAO.saveOrUpdate(newSnBomLower);
+                            logger.log(Level.INFO, "TEMP-WOBOM log: Before saving new bom lower at " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
                         } catch (Exception e) {
                             errorMessage = e.getMessage();
                             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -1291,6 +1336,8 @@ public class InterfaceToTipQaDataService {
                     }
                 }
             }
+            logger.log(Level.INFO, "TEMP-WOBOM log: Ending to process bom lower object map " + dateUtils.getCurrentDBDate() +", for lower record no. " + lowerCnt);
+            lowerCnt++;
         }
 
         return  errorMessage;
@@ -3582,7 +3629,8 @@ public class InterfaceToTipQaDataService {
                     continue;
                 }
                 BigDecimal llQuantity = PropertyHelper.convertFloatToBigDecimal(filteredList.get(i)[1]);
-                if (llQuantity != null && llQuantity.compareTo(qtyPerLine) < 0) {
+                if (llQuantity != null &&
+                        llQuantity.compareTo(BigDecimal.ZERO) > 0 && llQuantity.compareTo(qtyPerLine) < 0) {
                     qtyAllocated = qtyAllocated.add(llQuantity);
                 } else {
                     qtyAllocated = qtyAllocated.add(qtyPerLine);
