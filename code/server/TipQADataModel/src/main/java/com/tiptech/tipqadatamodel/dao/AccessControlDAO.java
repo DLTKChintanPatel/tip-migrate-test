@@ -1,4 +1,4 @@
-// LINT_TAG 87BB07809E2A349FAA8C68E13C6D321B38CD0441F1D14D658ACC6096683702E5
+// LINT_TAG 8020BB5862EEE590CF70810B042FD6C35DE9481CD89720561584BEC582590592
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -212,6 +212,7 @@ public class AccessControlDAO extends BaseDAO {
         if (!isNullorEmpty(request.getrStatus())) {
             sql.append(" AND (AC_IDS.R_STATUS = :rStatus)");
         }
+        sql.append(" AND (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
 
         //sql.append(" ORDER BY AC_IDS.LOGINID");
 
