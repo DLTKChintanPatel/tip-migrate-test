@@ -1,4 +1,4 @@
-// LINT_TAG 33AC152843A3D675D245CAD67FAFE11F72CEFC214B2973C7CC4B00D55918723B
+// LINT_TAG D836CDA2472ED19975802820C973888A9DA1591A4522F4210C79C9B580B6E2DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -270,6 +270,9 @@ public class WorkOrderService {
 
     @Autowired
     private OperationCodeService operationCodeService;
+
+    @Autowired
+    private UtilService utilService;
 
     private static final String TRUE_FLAG = "T";
 
@@ -1310,7 +1313,7 @@ public class WorkOrderService {
                     if(instruction.getSpecInstMtsn() != null) {
                         memoReq.setMtsn(instruction.getSpecInstMtsn());
                         MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
-                        iDto.setInstText(memo.getMemoHtml());
+                        iDto.setInstructionCommentsDTO(utilService.getMemoTextForReportDTO(memo.getMemoHtml()));
                         CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(instruction.getSnSpecInstructionsPk(),
                                 instruction.getSpecInstRev(), instruction.getBusinessUnit(), "SN", "specificInstructions");
                         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);

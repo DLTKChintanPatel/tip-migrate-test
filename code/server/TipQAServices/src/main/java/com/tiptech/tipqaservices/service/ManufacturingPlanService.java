@@ -1,4 +1,4 @@
-// LINT_TAG 85278AE8D7EFCB38112E965A61B1B7B8810A1858549DCB7461B3AEEA893C9D13
+// LINT_TAG E3F988676970FE0BF9E4B2347F324DC39CCBA71EE564DF18798E8C91AF822B60
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -252,6 +252,9 @@ public class ManufacturingPlanService {
 
     @Autowired
     private CustomElementDAO customElementDao;
+
+    @Autowired
+    private UtilService utilService;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -3424,8 +3427,8 @@ public class ManufacturingPlanService {
         for(SnSpecInstructions specInstructions : specificInstructionList){
             SnSpecInstructionsReportDTO specInstructionsReportDTO = new SnSpecInstructionsReportDTO();
             copyProperties(specInstructions, specInstructionsReportDTO);
-            specInstructionsReportDTO.setSpecInstText(
-                    getTextForMfgReport(specInstructionsReportDTO.getSpecInstMtsn(), specInstructionsReportDTO.getBusinessUnit()));
+            String specInstComment = getTextForMfgReport(specInstructionsReportDTO.getSpecInstMtsn(), specInstructionsReportDTO.getBusinessUnit());
+            specInstructionsReportDTO.setInstructionCommentsDTO(utilService.getMemoTextForReportDTO(specInstComment));
             specificInstructionData.add(specInstructionsReportDTO);
         }
 
