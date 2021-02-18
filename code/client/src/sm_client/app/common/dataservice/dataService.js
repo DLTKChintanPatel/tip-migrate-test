@@ -1,5 +1,5 @@
 
-// LINT_TAG E61AFE9489C94A6BE958C1ED9D057F448E2747A4F5DC9848DBD8C953A5BF3E3A
+// LINT_TAG F2E978962D4B89E580FD2B1BF188646DAA027727FCD0F148CE9A2683844F7D36
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5163,6 +5163,10 @@ class DataService {
         return this.doPut('wo/getWoOpStepRel', params);
     }
 
+    getGWorkOrderOperationStepList(params) {
+        return this.doPut('wo/getGWorkOrderOperationStepList', params);
+    }
+
     getRoutingStepRelation(params) {
         return this.doPut('getRoutingStepRelation', params);
     }
@@ -9052,8 +9056,8 @@ class DataService {
         return this.uploadFileMultipart('updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
     }
 
-    copyRouteStepsToWorkOrder(params) {
-        return this.doPut('gd/copyRouteStepsToWorkOrder', params);
+    copyStepsToWorkOrder(params) {
+        return this.doPut('gd/copyStepsToWorkOrder', params);
     }
 
     getModelNumberInfo(params) {

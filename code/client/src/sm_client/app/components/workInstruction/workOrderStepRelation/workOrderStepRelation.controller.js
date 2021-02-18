@@ -1,4 +1,4 @@
-// LINT_TAG FACF8B38E5DF9D7C5791356F696F35C46DA7DFE02F46BAB0C73185A128A92A26
+// LINT_TAG AB7A74A36A06F760977E71D88D277FFD9097315489F64DBC9D8B1C9FB432580C
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1378,11 +1378,10 @@ class WOOpStepRelController extends WorkInstructionController {
     getWorkOrderDataWithSteps(workOrderData) {
         let params = {
             "workOrder":    workOrderData.workOrder,
-            "routeRev":     workOrderData.routeRev,
             "businessUnit": this.userData.businessUnit
         };
 
-        return this.dataService.getWoOpStepRel(params).then(data => {
+        return this.dataService.getGWorkOrderOperationStepList(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1409,7 +1408,7 @@ class WOOpStepRelController extends WorkInstructionController {
                     openRouteCodeFindForm(this, false, false);
                 } else {
                     angular.element('#WorkOrderFind').modal('show');
-                    openWorkOrderFindForm(this, null, null);
+                    openWorkOrderFindForm(this, null, null, null, null, null, null, 'WoCopySteps');
                 }
             }
         });
@@ -1492,26 +1491,22 @@ class WOOpStepRelController extends WorkInstructionController {
     }
 
     doCopy(stepsToCopy) {
-        if (this.copyStepsOption === 'routing') {
-            this.doCopyStepsFromRouting(stepsToCopy);
-        } else {
-            this.doCopyStepsFromWorkOrder(stepsToCopy);
-        }
-    }
-
-    doCopyStepsFromWorkOrder(woSteps) {
-        console.log(woSteps);
-    }
-
-    doCopyStepsFromRouting(routeSteps) {
         let self = this;
         let params = {
-            "businessUnit":     this.userData.businessUnit,
-            "workOrder":        this.convertDatesForServer(this.domain.workInstructions.selectedWo),
-            "routeStepsToCopy": routeSteps,
+            "businessUnit": this.userData.businessUnit,
+            "workOrder":    this.convertDatesForServer(this.domain.workInstructions.selectedWo),
         };
+
+        if (this.copyStepsOption === 'routing') {
+            params.copyStepsFrom = 'routing';
+            params.routeStepsToCopy = stepsToCopy;
+        } else {
+            params.copyStepsFrom = 'workOrder';
+            params.woStepsToCopy = stepsToCopy;
+        }
         params.workOrder.workOrderRevision = -1;
-        this.dataService.copyRouteStepsToWorkOrder(params).then(result => result.data).then(data => {
+
+        this.dataService.copyStepsToWorkOrder(params).then(result => result.data).then(data => {
             if (data.message) {
                 self.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
