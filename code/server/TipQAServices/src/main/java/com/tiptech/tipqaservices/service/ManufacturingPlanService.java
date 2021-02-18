@@ -1,4 +1,4 @@
-// LINT_TAG 85278AE8D7EFCB38112E965A61B1B7B8810A1858549DCB7461B3AEEA893C9D13
+// LINT_TAG 3E3C69161B03CF88E8E989A12C05EC852C27EFB661E0255C57D5AC5239ED69B1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -75,7 +75,7 @@ import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelPlanApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CloneOperationCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.CopyRouteStepsToWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.CopyStepsToWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateUpdatePlanApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -252,6 +252,9 @@ public class ManufacturingPlanService {
 
     @Autowired
     private CustomElementDAO customElementDao;
+
+    @Autowired
+    private UtilService utilService;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -961,6 +964,7 @@ public class ManufacturingPlanService {
             newstep.setPlanRevision(routeCode.getPlanRevision());
             newstep.setMrpRouteRev(routeCode.getMrpRouteRev());
             newstep.setAlternate(routeCode.getAlternate());
+            newstep.setFromHost("F");
 
             if (newop != null) {
                 newstep.setOperationCode(newop.getOperationCode());
@@ -3423,8 +3427,8 @@ public class ManufacturingPlanService {
         for(SnSpecInstructions specInstructions : specificInstructionList){
             SnSpecInstructionsReportDTO specInstructionsReportDTO = new SnSpecInstructionsReportDTO();
             copyProperties(specInstructions, specInstructionsReportDTO);
-            specInstructionsReportDTO.setSpecInstText(
-                    getTextForMfgReport(specInstructionsReportDTO.getSpecInstMtsn(), specInstructionsReportDTO.getBusinessUnit()));
+            String specInstComment = getTextForMfgReport(specInstructionsReportDTO.getSpecInstMtsn(), specInstructionsReportDTO.getBusinessUnit());
+            specInstructionsReportDTO.setInstructionCommentsDTO(utilService.getMemoTextForReportDTO(specInstComment));
             specificInstructionData.add(specInstructionsReportDTO);
         }
 
@@ -3452,8 +3456,13 @@ public class ManufacturingPlanService {
         }
     }
 
-    public SaveWorkOrderResponseDTO copyRouteStepsToWorkOrder(CopyRouteStepsToWorkOrderRequestDTO req) throws Throwable {
+    public SaveWorkOrderResponseDTO copyStepsToWorkOrder(CopyStepsToWorkOrderRequestDTO req) throws Throwable {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
+
+        if (("workOrder".equals(req.getCopyStepsFrom()) && (req.getWoStepsToCopy() == null || req.getWoStepsToCopy().isEmpty())) ||
+                ("routing".equals(req.getCopyStepsFrom()) && (req.getRouteStepsToCopy() == null || req.getRouteStepsToCopy().isEmpty()))) {
+            throw new RuntimeException("NO_VALID_STEPS_TO_ADD");
+        }
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
@@ -3469,12 +3478,6 @@ public class ManufacturingPlanService {
                 workOrder.getBusinessUnit(),
                 workOrder.getRouteRev());
 
-        List<GRouteOperationSteps> addsteps = req.getRouteStepsToCopy();
-
-        if (addsteps.isEmpty()) {
-            throw new RuntimeException("NO_VALID_STEPS_TO_ADD");
-        }
-
         Date now = dateUtils.getCurrentDBDate();
 
         workOrder.setRouteRev(workOrder.getRouteRev() + 1);
@@ -3483,20 +3486,30 @@ public class ManufacturingPlanService {
         workOrder.setWhoModifiedRouting(userInfo.getLoginId());
         workOrderDAO.saveGWorkOrders(workOrder);
 
-        for(GRouteOperationSteps addStep: addsteps) {
-            GWorkOrderOperationSteps newStep = new GWorkOrderOperationSteps();
-            copyProperties(addStep, newStep);
+        List<GWorkOrderOperationSteps> stepListToCopy = new ArrayList<>();
 
+        if ("routing".equals(req.getCopyStepsFrom())) {
+            List<GRouteOperationSteps> addsteps = req.getRouteStepsToCopy();
+            for (GRouteOperationSteps addStep : addsteps) {
+                GWorkOrderOperationSteps newStep = new GWorkOrderOperationSteps();
+                copyProperties(addStep, newStep);
+                stepListToCopy.add(newStep);
+            }
+        } else {
+            stepListToCopy = req.getWoStepsToCopy();
+        }
+
+        for (GWorkOrderOperationSteps newStep: stepListToCopy) {
             for(GWorkOrderOperationSteps oldWoStep: oldWoSteps) {
-                if(addStep.getStepOrder() == oldWoStep.getStepOrder() && addStep.getStepOrderSub() == oldWoStep.getStepOrderSub()) {
+                if(newStep.getStepOrder() == oldWoStep.getStepOrder() && newStep.getStepOrderSub() == oldWoStep.getStepOrderSub()) {
                     newStep.setGroupId(oldWoStep.getGroupId());
                     break;
                 }
             }
 
-            GOperation operation = operationDAO.getOperation(addStep.getOperationCode(),
-                    addStep.getPlanNumber(),
-                    addStep.getPlanRevision(),
+            GOperation operation = operationDAO.getOperation(newStep.getOperationCode(),
+                    newStep.getPlanNumber(),
+                    newStep.getPlanRevision(),
                     businessUnitList);
 
             if(operation == null) {
@@ -3512,6 +3525,7 @@ public class ManufacturingPlanService {
             newStep.setRouteRev(workOrder.getRouteRev());
             newStep.setChangeEventNum(workOrder.getChangeEventNum());
             newStep.setStepSn(0L);
+            newStep.setFromHost("F");
 
             newStep.setWorkOrder(workOrder.getWorkOrder());
             newStep.setBusinessUnit(workOrder.getBusinessUnit());

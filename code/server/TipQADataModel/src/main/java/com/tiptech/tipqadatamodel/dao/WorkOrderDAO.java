@@ -1,4 +1,4 @@
-// LINT_TAG 5BBBED8AD71C71CA0A230B176D825A33CF75C18ABCD667BCF4075B5A3C47BAD7
+// LINT_TAG 942354384C672859F617D1C194C509F0C9C4AD664DD185947FECC631C69BE397
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -345,7 +345,7 @@ public class WorkOrderDAO extends BaseDAO {
         if(!isNull(stepOrderSub)) {
             sql.append("  and (STEP_ORDER_SUB = :stepOrderSub) \n");
         }
-        sql.append("  group by STEP_ORDER, STEP_ORDER_SUB \n");
+        sql.append("  group by GROUP_ID \n");
         sql.append("  ) \n");
         sql.append("and business_unit in (:businessUnit, :masterBusinessUnit) \n");
         sql.append("order by STEP_ORDER, STEP_ORDER_SUB \n");
@@ -1166,11 +1166,11 @@ public class WorkOrderDAO extends BaseDAO {
         // First type: Operation having same plan number/revision
         // Second type: Operation having no plan details and is common operation
         sb.append(" AND ( \n ");
-        sb.append(" (G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION_HIST.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION AND (SELECT MAX(PLAN_REVISION) FROM G_WORK_ORDER_OPERATION_STEPS WHERE WORK_ORDER = :workOrder AND BUSINESS_UNIT = :businessUnit ) = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n ");
-        sb.append(" OR ( (SELECT COUNT(1) FROM G_OPERATION WHERE G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) = 0 AND (SELECT MAX(PLAN_REVISION) FROM G_WORK_ORDER_OPERATION_STEPS WHERE WORK_ORDER = :workOrder AND BUSINESS_UNIT = :businessUnit ) = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n ");
-        sb.append(" OR ( G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER = 0 ) \n ");
+        sb.append(" (G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION_HIST.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n ");
+        sb.append(" OR ( (SELECT COUNT(1) FROM G_OPERATION WHERE G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER " +
+                "AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) = 0 ) \n ");
         sb.append(" ) \n ");
-        sb.append("ORDER BY STEP_ORDER, STEP_ORDER_SUB");
+        sb.append("ORDER BY STEP_ORDER ASC, STEP_ORDER_SUB ASC, STEP_SN DESC ");
         String sql = sb.toString();
 
         //logger.debug(sql);
@@ -1190,10 +1190,16 @@ public class WorkOrderDAO extends BaseDAO {
         List<Object[]> queryResult = query.list();
 
         List<WorkOrderOperationsResponseDTO> resultList = new ArrayList<>();
+        // The records are sorted in ascending order of step combination. In case of same step combination latest record i.e record with max step sn will come first
+        WorkOrderOperationsResponseDTO lastRecord = null;
         for (Object[] element : queryResult) {
             WorkOrderOperationsResponseDTO record = new WorkOrderOperationsResponseDTO(element);
-            resultList.add(record);
+            if(lastRecord == null || lastRecord.getStepOrder() != record.getStepOrder() || lastRecord.getStepOrderSub() != record.getStepOrderSub()) {
+                resultList.add(record);
+            }
+            lastRecord = record;
         }
+
         return resultList;
     }
 

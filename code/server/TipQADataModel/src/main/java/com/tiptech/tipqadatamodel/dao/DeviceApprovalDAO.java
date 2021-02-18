@@ -1,4 +1,4 @@
-// LINT_TAG EC9BE2A10474ADE5EAF1826442DA9EE183E3B1722FF0F11CDC0EE241F917D8AE
+// LINT_TAG E291D9016EA6253C5F939423293BAE1737A848D6BBA90AE83A37D230884F2059
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -857,7 +857,7 @@ public class DeviceApprovalDAO {
                 sb.append("  where WORK_ORDER = :WORK_ORDER ");
                 sb.append("  and BUSINESS_UNIT = :BUSINESS_UNIT2 ");
                 sb.append("  and ROUTE_REV <= :ROUTE_REV ");
-                sb.append("  group by STEP_ORDER, STEP_ORDER_SUB) ");
+                sb.append("  group by GROUP_ID) ");
                 if (useDeviceHistoryOnly) {
                    sb.append("and operation_code in (select OPERATION_CODE from g_operation ");
                    sb.append("     WHERE USE_AS_DEVHIST_REC = 'T' ");
@@ -899,22 +899,19 @@ public class DeviceApprovalDAO {
                     "            max(route_rev) route_rev\n" +
                     "          , business_unit\n" +
                     "          , work_order\n" +
-                    "          , step_order\n" +
-                    "          , step_order_sub\n" +
+                    "          , group_id\n" +
                     "         from \n" +
                     "            g_work_order_operation_steps\n" +
                     "         group by\n" +
                     "            business_unit \n" +
                     "          , work_order \n" +
-                    "          , step_order         \n" +
-                    "          , step_order_sub \n" +
+                    "          , group_id         \n" +
                     "      ) mrr \n" +
                     " where o.business_unit       = gwo.business_unit\n" +
                     "  and o.operation_code      = gwo.operation_code\n" +
                     "  and gwo.business_unit     = mrr.business_unit\n" +
                     "  and gwo.work_order        = mrr.work_order\n" +
-                    "  and gwo.step_order        = mrr.step_order\n" +
-                    "  and gwo.step_order_sub    = mrr.step_order_sub  \n" +
+                    "  and gwo.group_id        = mrr.group_id\n" +
                     "  and gwo.route_rev         = mrr.route_rev\n" +
                     "  and  gwo.work_order = g_work_orders.work_order\n" +
                     "  and  gwo.business_unit = g_work_orders.business_unit\n" +

@@ -1,4 +1,4 @@
-// LINT_TAG 33AC152843A3D675D245CAD67FAFE11F72CEFC214B2973C7CC4B00D55918723B
+// LINT_TAG F4B862226D478F6F23A0EE44008FC1AB610645C48FA8A0FCA4D48A533311D494
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderOperationStepsDTO;
+import com.tiptech.tipqadatamodel.dto.GworkOrderOperationStepListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
@@ -270,6 +271,9 @@ public class WorkOrderService {
 
     @Autowired
     private OperationCodeService operationCodeService;
+
+    @Autowired
+    private UtilService utilService;
 
     private static final String TRUE_FLAG = "T";
 
@@ -1310,7 +1314,7 @@ public class WorkOrderService {
                     if(instruction.getSpecInstMtsn() != null) {
                         memoReq.setMtsn(instruction.getSpecInstMtsn());
                         MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
-                        iDto.setInstText(memo.getMemoHtml());
+                        iDto.setInstructionCommentsDTO(utilService.getMemoTextForReportDTO(memo.getMemoHtml()));
                         CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(instruction.getSnSpecInstructionsPk(),
                                 instruction.getSpecInstRev(), instruction.getBusinessUnit(), "SN", "specificInstructions");
                         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
@@ -1970,6 +1974,27 @@ public class WorkOrderService {
         if (maxStep != null && maxStepOrderSub != null && maxStep.equals(item.getStepOrder()) && maxStepOrderSub.equals(item.getStepOrderSub())){
             response = true;
         }
+        return response;
+    }
+
+    public GworkOrderOperationStepListResponseDTO getGWorkOrderOperationStepList(WoOpStepRelRequestDTO req) {
+        GworkOrderOperationStepListResponseDTO response = new GworkOrderOperationStepListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GWorkOrderOperationSteps> woOpStepList = new ArrayList<>();
+
+        GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
+        if (!isNull(workOrderObj)) {
+            List<WoOpStepResultDTO> stepList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrderObj.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
+            if (stepList != null && !stepList.isEmpty()) {
+                for (WoOpStepResultDTO step : stepList) {
+                    GWorkOrderOperationSteps newStep = new GWorkOrderOperationSteps();
+                    PropertyHelper.copyProperties(step, newStep);
+                    woOpStepList.add(newStep);
+                }
+            }
+        }
+
+        response.setWoOpStepList(woOpStepList);
         return response;
     }
 }

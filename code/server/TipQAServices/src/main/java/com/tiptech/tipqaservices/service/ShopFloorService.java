@@ -1,4 +1,4 @@
-// LINT_TAG 7CA21EC709314C43F5C6E1DEB96F6696EE33930A975731CA90EB92BA184D0FBC
+// LINT_TAG 481892365F4F48D003D3900E98E90F6B5AD663F43E621F6622ED27A80F4C35CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2766,6 +2766,16 @@ public class ShopFloorService {
             criteria.add("(G_WORK_ORDERS.HOST_ORGANIZATION IS NULL OR G_WORK_ORDERS.HOST_ORGANIZATION = '')");
         }
 
+        if (req.getPlanNumber() != null) {
+            criteria.add("G_WORK_ORDERS.PLAN_NUMBER = '" + req.getPlanNumber() + "'");
+        } else if ("WoCopySteps".equals(req.getFromScreen())) {
+            criteria.add("G_WORK_ORDERS.PLAN_NUMBER <> 0 ");
+        }
+
+        if (req.getPlanRevision() != null) {
+            criteria.add("G_WORK_ORDERS.PLAN_REVISION = '" + req.getPlanRevision() + "'");
+        }
+
         List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates, maxCnt );
         if(temp != null && maxCnt > 0 && temp.size() > maxCnt) {
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -3781,7 +3791,7 @@ public class ShopFloorService {
                         }
                     }
                     //Capture the incomplete operation for a serial
-                    if(!isPriorOperationCompleteForSerial && isIncompletePriorStepOrder(woOpStepRelList.get(i))) {
+                    if(!isPriorOperationCompleteForSerial && isIncompletePriorStepOrder(woOpStepRelList.get(i), woOpStepRelList)) {
                         SerialNumberListDTO serialNumberListDTO = new SerialNumberListDTO(req.getSerialNumbers().get(k));
                         serialNumberList.add(serialNumberListDTO);
 //                        compPriorSerial.add(woOpStepRelList.get(i).getOperationCode());
@@ -3812,9 +3822,24 @@ public class ShopFloorService {
         return response;
     }
 
-    private Boolean isIncompletePriorStepOrder(WoOpStepResultDTO woOpStep) {
-        return (!("T".equals(woOpStep.getPreventIfPriorIncomplete()) && "A".equals(woOpStep.getOperationStatus()))
-                && (!"C".equals(woOpStep.getOperationStatus()) && !"A".equals(woOpStep.getOperationStatus()) && !"P".equals(woOpStep.getLaunchExternalType())));
+    private Boolean isIncompletePriorStepOrder(WoOpStepResultDTO woOpStep, List<WoOpStepResultDTO> woOpStepRelList) {
+        return (!("T".equals(woOpStep.getPreventIfPriorIncomplete()) && isAlternateGroupComplete(woOpStep, woOpStepRelList) )
+                && (!"C".equals(woOpStep.getOperationStatus())  && !"P".equals(woOpStep.getLaunchExternalType())));
+    }
+
+    private boolean isAlternateGroupComplete(WoOpStepResultDTO woOpStep, List<WoOpStepResultDTO> woOpStepRelList) {
+        Long alternateGroup = woOpStep.getAlternateGrp();
+        if(alternateGroup == null) {
+            return false;
+        }
+        boolean isComplete = false;
+        for(WoOpStepResultDTO woOpStepResult : woOpStepRelList) {
+            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && "C".equals(woOpStepResult.getOperationStatus())) {
+                isComplete = true;
+                break;
+            }
+        }
+        return isComplete;
     }
     
     public SerialListResponseDTO getNotWitnessedAssignedSNForOperation(SFEWitnessTransRequestDTO req){

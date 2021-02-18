@@ -1,4 +1,4 @@
-// LINT_TAG 609F529ADCEFD3CC3D7E00F6D509C89651D4F73AF7D09E84DA409BBFB03D241A
+// LINT_TAG E8FBF0E2DB690E20C9A2F5102F6A60DC10FFF09F49E071ECE8233BA9B448D2CD
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -719,8 +719,8 @@ public class OperationCodeService {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<IpOperationToCrit> existingCriteria = criteriaDAO.getIpOperationtoCritList(request.getOperationCode(), request.getCriteriaCode(), request.getWarehouse(), businessUnitList);
         if((request.isIsNew() && existingCriteria.size() > 0 )
-                || existingCriteria.size() > 0 && !StringHelper.isNullorEmpty(existingCriteria.get(0).getWarehouse())
-                || existingCriteria.size() > 1 ){
+                || (existingCriteria.size() > 0 && !StringHelper.isNullorEmpty(existingCriteria.get(0).getWarehouse())
+                    && existingCriteria.get(0).getIpOperationToCritPk() != request.getIpOperationToCritPk()) || existingCriteria.size() > 1 ){
             response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
             return response;
         }

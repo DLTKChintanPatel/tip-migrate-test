@@ -1,6 +1,7 @@
-// LINT_TAG FB9680446F255D1B28388862B3125E30A24AD19CD5C74D6D0DEC3C8A5DB37D21
+// LINT_TAG 6C3D4076139674E35EB479F19A310C00F537BE622CD8508A8ED0EDDC27AA36D
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
@@ -13,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMDocumentDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalCorrectDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalIpRecordDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalNonconformDTO;
@@ -79,12 +81,14 @@ public class DeviceApprovalService {
     private UserInfo userInfo;
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
 
     final static Logger logger = LogManager.getLogger(DeviceApprovalService.class);
 
     private int indentLevel = 1;
     private SnSetupDTO snSetup;
-    private Boolean snUniquePartSerial = false;
+    private Boolean snUniquePartSerial = false; //NOPMD
     private Boolean useDeviceHistoryOnly = false;
     private Boolean showFullReport = false;
     private Boolean invokeTrace = false;
@@ -398,6 +402,30 @@ public class DeviceApprovalService {
         return true;
     }
 
+    private List<String> checkAttach(String businessUnit, long attachGrp) {
+        List<DMDocumentDTO> dtoList = attachmentsDAO.listDMDocumentsForAttachGrp("SN", businessUnit, attachGrp);
+        List<String> lines = new ArrayList<>();
+        for(DMDocumentDTO dto : dtoList) {
+            if (!"REL".equals(dto.getDmStatus())) {
+                lines.add(getExcept(indentLevel, "UNAPPROVED LINKED DM DOCUMENT"));
+                lines.add(getIndent(indentLevel) + "  -  DM Document Number: " + dto.getDmsn() + "  DM Document Title: " + dto.getDocTitle());
+            }
+        }
+        return lines;
+    }
+
+    private List<String> checkRiAttach(String businessUnit, String serialNumber, String partNumber, String lotCode, String dateCode, String heatCode, String traceCode, String inventoryItemNumber) {
+        List<DMDocumentDTO> dtoList = attachmentsDAO.listDMDocumentsForRIRecords(businessUnit, serialNumber, partNumber, lotCode, dateCode, heatCode, traceCode, inventoryItemNumber);
+        List<String> lines = new ArrayList<>();
+        for(DMDocumentDTO dto : dtoList) {
+            if (!"REL".equals(dto.getDmStatus())) {
+                lines.add(getExcept(indentLevel, "UNAPPROVED LINKED DM DOCUMENT"));
+                lines.add(getIndent(indentLevel) + "  -  Receiver Number: " + dto.getReceiverNum() + "  DM Document Number: " + dto.getDmsn() + "  DM Document Title: " + dto.getDocTitle());
+            }
+        }
+        return lines;
+    }
+
     private List<String> loadDeviceHistory(SnUpperLevel snUpperLevel, SnLowerLevel snLowerLevel, DeviceApprovalRequestDTO aRequest) throws SQLException {
         if(isNull(snUpperLevel.getIsConfigComplete()) || isNull(snUpperLevel.getDeviceApproved())) {
             throw new IllegalArgumentException(objToString(snUpperLevel, SnUpperLevel.class));
@@ -447,6 +475,7 @@ public class DeviceApprovalService {
             if("Bulk".equals(newSnLowerLevel.getLlSupplyType())){
                 continue;
             }
+
             // get from root request
             newRequest.setCheckException(aRequest.getCheckException());
             newRequest.setBusinessUnit(aRequest.getBusinessUnit());
@@ -540,6 +569,16 @@ public class DeviceApprovalService {
             logger.log(Level.DEBUG, "Check For Incomplete Inspections");
             checkList.addAll(checkForIncompleteInspection(snUpperLevel));
         }
+        checkList.addAll(checkAttach(snUpperLevel.getBusinessUnit(), snUpperLevel.getAttachmentGrp()));
+        checkList.addAll(checkRiAttach(
+                snUpperLevel.getBusinessUnit(),
+                snUpperLevel.getUlSerialNumber(),
+                snUpperLevel.getUlPartNumber(),
+                snUpperLevel.getUlLotCode(),
+                snUpperLevel.getUlDateCode(),
+                snUpperLevel.getUlHeatCode(),
+                snUpperLevel.getUlTraceCode(),
+                snUpperLevel.getInventoryItemNumber()));
         logger.log(Level.DEBUG, "The UL Exceptions are : " + checkList.toString());
         return checkList;
     }
@@ -985,6 +1024,17 @@ public class DeviceApprovalService {
         if(!trace.isEmpty()) {
             resultList.add(trace);
         }
+
+        resultList.addAll(checkAttach(snLowerLevel.getBusinessUnit(), snLowerLevel.getAttachmentGrp()));
+        resultList.addAll(checkRiAttach(
+                snLowerLevel.getBusinessUnit(),
+                snLowerLevel.getLlSerialNumber(),
+                snLowerLevel.getLlPartNumber(),
+                snLowerLevel.getLotCode(),
+                snLowerLevel.getDateCode(),
+                snLowerLevel.getHeatCode(),
+                snLowerLevel.getTraceCode(),
+                !isNull(snLowerLevel.getSnLowerLevelExt()) ? snLowerLevel.getSnLowerLevelExt().getInventoryItemNumber() : null));
 
         if(snSetup.getActivateRevDiffCheck().equalsIgnoreCase("T")
                 && snLowerLevel.getAllowRevDifference().equalsIgnoreCase("F")

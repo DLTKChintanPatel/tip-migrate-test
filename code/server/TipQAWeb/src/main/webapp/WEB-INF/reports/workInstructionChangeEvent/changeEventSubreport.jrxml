@@ -23,6 +23,7 @@
 	<field name="editedSn" class="java.lang.Boolean"/>
 	<field name="RStatus" class="java.lang.String"/>
 	<field name="segmentList" class="java.lang.String"/>
+	<field name="instructionCommentsDTO" class="java.util.ArrayList"/>
 	<detail>
 		<band height="70" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -55,20 +56,6 @@
 				<textFieldExpression><![CDATA[$F{dateModified} == null ? null : "Date Modified: " +  new SimpleDateFormat("MM/dd/yyyy").format($F{dateModified})]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement style="newRec" positionType="Float" stretchType="RelativeToTallestObject" x="0" y="20" width="555" height="20" isRemoveLineWhenBlank="true" forecolor="#FF0400" uuid="9a5353ef-bf49-47ac-903c-3d6505b64483">
-					<printWhenExpression><![CDATA[$F{editedSn} == false || "I".equals($F{RStatus})]]></printWhenExpression>
-				</reportElement>
-				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$F{instText}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement style="newRec" positionType="Float" stretchType="RelativeToTallestObject" x="0" y="20" width="555" height="20" isRemoveLineWhenBlank="true" uuid="e74e9e96-42fa-4e43-be41-1d182eb186ce">
-					<printWhenExpression><![CDATA[$F{editedSn} == true && "A".equals($F{RStatus})]]></printWhenExpression>
-				</reportElement>
-				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$F{instText}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement style="newRec" positionType="Float" stretchType="RelativeToTallestObject" x="0" y="43" width="555" height="20" isRemoveLineWhenBlank="true" uuid="830ac165-c2c8-4ad2-b075-aefaaf43bce0">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -96,6 +83,11 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{segmentList}]]></textFieldExpression>
 			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="20" width="555" height="23" isRemoveLineWhenBlank="true" uuid="2041c9c1-38da-4ab6-9f0f-424b9f1207ac"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{instructionCommentsDTO})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["MemoTextReport.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</detail>
 </jasperReport>

@@ -1,4 +1,4 @@
-// LINT_TAG BBF2345C76652F123B83FE0EB5D42655840ADB9A411952AA8FEBC104216DAA57
+// LINT_TAG 8975A0AA8CABF371569C9C1B7C6DF515AD407EF319819EB2F17C1A1013D61401
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,9 @@ public class SFEFindWorkOrderRequestDTO {
     private List<String> parametersNeedToBeChecked;
     private String mrpRouteRev;
     private boolean checkMrpRouteRev;
+    private Long planNumber;
+    private Long planRevision;
+    private String fromScreen;
 
     public SFEFindWorkOrderRequestDTO () {
     }
@@ -359,5 +362,29 @@ public class SFEFindWorkOrderRequestDTO {
 
     public void setCheckMrpRouteRev(boolean checkMrpRouteRev) {
         this.checkMrpRouteRev = checkMrpRouteRev;
+    }
+
+    public String getFromScreen() {
+        return fromScreen;
+    }
+
+    public void setFromScreen(String fromScreen) {
+        this.fromScreen = fromScreen;
+    }
+
+    public Long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public Long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = planRevision;
     }
 }

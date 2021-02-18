@@ -1,4 +1,4 @@
-// LINT_TAG 5F04C4965AF5125D2B4DAEC4CE8EC3CF31B184256C581562E6EE27241CC8C8A9
+// LINT_TAG 4E9110F879C70BF94110D45AB75933C37519E242DBAB39DD415105DA04BBAE72
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -16,7 +16,7 @@ import com.tiptech.tipqaservices.dto.CancelChangeEventRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelPlanApprovalRequestDTO;
-import com.tiptech.tipqaservices.dto.CopyRouteStepsToWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.CopyStepsToWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateUpdatePlanApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
@@ -703,12 +703,12 @@ public class ManufacturingPlanController {
         return response;
     }
 
-    @RequestMapping(value ="gd/copyRouteStepsToWorkOrder", method = RequestMethod.PUT)
-    public SaveWorkOrderResponseDTO copyRouteStepsToWorkOrder(@RequestBody CopyRouteStepsToWorkOrderRequestDTO request){
+    @RequestMapping(value = "gd/copyStepsToWorkOrder", method = RequestMethod.PUT)
+    public SaveWorkOrderResponseDTO copyStepsToWorkOrder(@RequestBody CopyStepsToWorkOrderRequestDTO request) {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
         try {
             if (request != null && request.validate()) {
-                response = manufacturingPlanService.copyRouteStepsToWorkOrder(request);
+                response = manufacturingPlanService.copyStepsToWorkOrder(request);
             }
         } catch (Throwable e) {
             response.setMessage(e.getMessage());

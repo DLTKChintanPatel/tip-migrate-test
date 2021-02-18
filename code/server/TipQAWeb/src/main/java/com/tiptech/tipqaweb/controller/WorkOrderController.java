@@ -1,4 +1,4 @@
-// LINT_TAG 785D34C482ED0D2C238093922546AB8333BCBB2C7AEB1848B8A06DB6DCDDAD1D
+// LINT_TAG E5F257C83A7B830D2017DBFDD8E6C81EE778D6D402166F3BA10444D96E311F6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
+import com.tiptech.tipqadatamodel.dto.GworkOrderOperationStepListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
@@ -756,6 +757,22 @@ public class WorkOrderController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
 
+        return response;
+    }
+
+    @RequestMapping(value = "wo/getGWorkOrderOperationStepList", method = RequestMethod.PUT)
+    public GworkOrderOperationStepListResponseDTO getGWorkOrderOperationStepList(@RequestBody WoOpStepRelRequestDTO req) {
+        GworkOrderOperationStepListResponseDTO response = new GworkOrderOperationStepListResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.getGWorkOrderOperationStepList(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new GworkOrderOperationStepListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG B0950C077B11214A60C1E0919F89B9D109E01EEA3D4686AECAA5D9C807C2FF0
+// LINT_TAG 1DCC3C03ECD295B44171F3ACCE2224238F94471AB5FE56E740C85FFE23798430
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -311,22 +311,21 @@ public class TraceableConfigurationListService {
             SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getPartNumber(), req.getSerialNumber());
             if (!isNull(snUpperLevel) && !isNullorEmpty(snUpperLevel.getUlLotCode())) {
                 lotCodes.add(snUpperLevel.getUlLotCode());
-                return response;
             }
-            if ("T".equals(snSetup.getUseSnFromRi())) {
-                List<RiTransact> riTransactList = riTransactDAO.getRiTransactList(req.getBusinessUnit(), req.getSerialNumber(), req.getPartNumber());
-                if (!riTransactList.isEmpty()) {
-                    String lotCode = null;
-                    Date riTransactDate = null;
-                    for (RiTransact riTransact : riTransactList) {
-                        if (!isNullorEmpty(riTransact.getLotCode()) && (isNull(riTransactDate) || (riTransactDate.compareTo(riTransact.getDateTransact()) < 0))) {
-                            lotCode = riTransact.getLotCode();
-                            riTransactDate = riTransact.getDateTransact();
-                        }
+        }
+        if (lotCodes.isEmpty() && "T".equals(snSetup.getUseSnFromRi())) {
+            List<RiTransact> riTransactList = riTransactDAO.getRiTransactList(req.getBusinessUnit(), req.getSerialNumber(), req.getPartNumber());
+            if (!riTransactList.isEmpty()) {
+                String lotCode = null;
+                Date riTransactDate = null;
+                for (RiTransact riTransact : riTransactList) {
+                    if (!isNullorEmpty(riTransact.getLotCode()) && (isNull(riTransactDate) || (riTransactDate.compareTo(riTransact.getDateTransact()) < 0))) {
+                        lotCode = riTransact.getLotCode();
+                        riTransactDate = riTransact.getDateTransact();
                     }
-                    if (!isNullorEmpty(lotCode)) {
-                        lotCodes.add(lotCode);
-                    }
+                }
+                if (!isNullorEmpty(lotCode)) {
+                    lotCodes.add(lotCode);
                 }
             }
         }
