@@ -1,4 +1,4 @@
-// LINT_TAG 79750586C8C93B33DB4EB8DF41D29A0C7797C4C4E897A53697A795412EF629B3
+// LINT_TAG F9627D8C791B084F8D478DCDC81BEA835661282A18793002F36F2BC335ED8EE5
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -706,7 +706,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     // route step select modal
     initSelectRouteStepModal(routingData) {
         this.selectRouteStepsGridData = routingData.operationSteps ? routingData.operationSteps : [];
-        this.selectRouteStepsGridData = this.selectRouteStepsGridData.filter(row => row.fromHost != 'T');
         this.defaultSelectAll = true;
         this.selectRouteStepsGridConfig = this.getSelectRoutingStepsGridConfig();
         angular.element("#selectRouteStepsGrid").modal('show');

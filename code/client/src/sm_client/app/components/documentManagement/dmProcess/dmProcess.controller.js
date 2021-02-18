@@ -1,4 +1,4 @@
-// LINT_TAG A4816245F81CBD7E4AA777E6EF769CD76DD9EC7DEE630B220B6281918B3F8DF8
+// LINT_TAG F0794C5140D0A1F4E881C865AAABF27BB6802A8F28519DF9D3C4BE938814FCA9
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1601,6 +1601,7 @@ class dmProcessController extends ComponentController {
 
     cancelCommentsClick() {
         this.unlockDm();
+        angular.element('#reverseCommentsModal').modal('hide');
     }
 
     reverseCommentsClick() {
@@ -1759,6 +1760,7 @@ class dmProcessController extends ComponentController {
     }
 
     cancelReassignClick() {
+        angular.element('#reassignCommentsModal').modal('hide');
         this.showHideLoginIdWarning(true, false);
         this.showHideLoginIdWarning(false, false);
         this.unlockDm();

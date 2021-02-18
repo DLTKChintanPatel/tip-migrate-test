@@ -1,4 +1,4 @@
-// LINT_TAG E79C6009367FA5CD6F935F8F9F4F51886F5BD2402F3152CB7AB74A67F882A324
+// LINT_TAG FACF8B38E5DF9D7C5791356F696F35C46DA7DFE02F46BAB0C73185A128A92A26
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1395,7 +1395,6 @@ class WOOpStepRelController extends WorkInstructionController {
 
     initSelectRouteStepModal(routingData) {
         this.selectRouteStepsGridData = routingData.operationSteps ? routingData.operationSteps : [];
-        this.selectRouteStepsGridData = this.selectRouteStepsGridData.filter(row => row.fromHost != 'T');
         this.defaultSelectAll = true;
         this.selectRouteStepsGridConfig = this.getSelectRoutingStepsGridConfig();
         angular.element("#selectRouteStepsGridForWo").modal('show');
