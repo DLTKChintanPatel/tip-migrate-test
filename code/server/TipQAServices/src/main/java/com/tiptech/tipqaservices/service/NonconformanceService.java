@@ -7606,7 +7606,7 @@ public class NonconformanceService {
             nc.setDateModified(now);
 
             //modLink closing rituals
-            performVoidRitualsForLinkedRecords(nc);
+            performVoidRitualsForLinkedRecords(nc, session);
             if(nc.getModLinkSn() != null) {
                 nc.setModLinkSn(0L);
                 nc.setModLinkFrom(null);
@@ -7621,10 +7621,6 @@ public class NonconformanceService {
                     last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
                     now, last.getActionDate(), mtsn, delay, req.getAttachmentGrp(), session);
 
-            //Find all Ri_TRANSACT record where NC exist and clear them
-            receivingDAO.clearNcsnInRiTransact(session, nc.getNcsn(), nc.getBusinessUnit());
-            //Find all RI_RESULT where CHILD_NCSN = Voided NC and clean them
-            receivingDAO.clearNcsnInRiResult(session, nc.getNcsn(), nc.getBusinessUnit());
             tx.commit();
             response.setSuccess(true);
         } catch (Throwable e) {
@@ -7887,10 +7883,20 @@ public class NonconformanceService {
         return response;
     }
 
-    private void performVoidRitualsForLinkedRecords(Nonconform ncRec) throws Exception{
+    private void performVoidRitualsForLinkedRecords(Nonconform ncRec, Session session) throws Exception{
          if(("SN").equals(ncRec.getModLinkFrom())) {
             doSnModLinkVoid(ncRec);
-        }
+        } else if ("IP".equals(ncRec.getModLinkFrom())) {
+             //Find all IP_RESULT record where NC exist and clear them
+             inspectionDAO.clearNcsnInIpResult(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
+             //Find all IP_TRANSACT record where NC exist and clear them
+             inspectionDAO.clearNcsnInIpTransact(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
+         } else if ("IP".equals(ncRec.getModLinkFrom())) {
+             //Find all Ri_TRANSACT record where NC exist and clear them
+             receivingDAO.clearNcsnInRiTransact(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
+             //Find all RI_RESULT where CHILD_NCSN = Voided NC and clean them
+             receivingDAO.clearNcsnInRiResult(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
+         }
     }
 
     private void doSnModLinkVoid(Nonconform ncRec) throws Exception {
