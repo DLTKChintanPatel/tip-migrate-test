@@ -1,4 +1,4 @@
-// LINT_TAG 95CED7F25738323AD5C530E8F0A34D3B7C79DA11F54A0FF0AF80101583D64967
+// LINT_TAG FACF8B38E5DF9D7C5791356F696F35C46DA7DFE02F46BAB0C73185A128A92A26
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1440,7 +1440,6 @@ class WOOpStepRelController extends WorkInstructionController {
 
     initSelectStepModalForCopySteps(selectedData) {
         this.selectCopyStepsGridData = selectedData.operationSteps ? selectedData.operationSteps : [];
-        this.selectCopyStepsGridData = this.selectCopyStepsGridData.filter(row => row.fromHost != 'T');
         this.defaultSelectAll = true;
         this.selectCopyStepsGridModalHeader = this.getVariMessage(this.copyStepsOption === 'routing' ? "SELECT_ROUTING_STEPS" : "SELECT_WORK_ORDER_STEPS");
         this.selectCopyStepsGridConfig = this.getSelectCopyStepsGridConfig();
