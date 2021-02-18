@@ -1,4 +1,4 @@
-// LINT_TAG EAD786A7ABAB452523EFBE8CFE06AAC70A9E48361E5AD5A48ACD49323A18F28C
+// LINT_TAG 282D87E4184DC313B26E366AE672A6091078D7F6BA4DCB6E455EBE001FA0373
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -99,7 +99,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
             (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
             (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
-            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.latest', false) === false)
+            (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
         );
     }
 
@@ -330,7 +330,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
         if (this.domain.showCurrentOperationSelected && !this.objectIsEmpty(this.domain.selectedStep)) {
             this.specificInstructionGridData = this.domain.specificInstructionGridData.filter(record =>
                 (record.operationCode == this.domain.selectedStep.operationCode || record.operationCode == null) &&
-                (this.domain.selectedStep.commonOperation == 'T' ? (record.stepOrder == this.domain.selectedStep.stepOrder && record.stepOrderSub == this.domain.selectedStep.stepOrderSub) : true));
+                (record.stepOrder == this.domain.selectedStep.stepOrder && record.stepOrderSub == this.domain.selectedStep.stepOrderSub));
             this.domain.currentSelectedSpecificInstructionRecord = {};
             if (firstLoad) {
                 this.domain.firstLoad = true;

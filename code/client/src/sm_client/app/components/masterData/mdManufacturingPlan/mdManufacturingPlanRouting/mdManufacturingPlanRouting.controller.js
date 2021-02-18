@@ -1,4 +1,4 @@
-// LINT_TAG A49189C0C0BF3B401D2AEF2430EA42C5699B27041D014F824E73B58E7A585FFD
+// LINT_TAG F9627D8C791B084F8D478DCDC81BEA835661282A18793002F36F2BC335ED8EE5
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -16,7 +16,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         var self = this;
         this.domain.routeScreenReadOnly = false;
         if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ||
-                !this.domain.latest || this.planAccessType != 'E') {
+                !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
             this.domain.routeScreenReadOnly = true;
             if ( !this.userData.menuAccessMap.MDfrmRouting953 ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
@@ -47,7 +47,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             this.domain.routeScreenReadOnly = this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953;
             this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
             || this.domain.currentSelectedRecord.rStatus == 'I';
-            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.planAccessType != 'E' || !this.domain.latest;
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.planAccessType != 'E' || !this.domain.ifMfgPlanLatest();
         } );
 
         $scope.$on("MASS_UPDATE_WORK_ORDER", () => {
@@ -706,7 +706,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     // route step select modal
     initSelectRouteStepModal(routingData) {
         this.selectRouteStepsGridData = routingData.operationSteps ? routingData.operationSteps : [];
-        this.selectRouteStepsGridData = this.selectRouteStepsGridData.filter(row => row.fromHost != 'T');
         this.defaultSelectAll = true;
         this.selectRouteStepsGridConfig = this.getSelectRoutingStepsGridConfig();
         angular.element("#selectRouteStepsGrid").modal('show');

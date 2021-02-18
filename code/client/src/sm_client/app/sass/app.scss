@@ -4976,3 +4976,9 @@ a.title, a > span.title {
     }
   }
 }
+
+.spanDisabled {
+  cursor: not-allowed !important;
+  background-color: #eee;
+  opacity: 1;
+}

@@ -1,4 +1,4 @@
-// LINT_TAG 6C21A8F017B4973F48A46C9BA0EC1B5426871D34AA741004329E623D1A5E0BC5
+// LINT_TAG D3DABC7B82E72C83B2610BDE054487335D8AC2760CFD2FB889164A277316BD2B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -142,7 +142,8 @@ class WorkOrderFindFormController extends ComponentController {
             "planningGroup":             this.findForm.planningGroup,
             "warehouse":                 this.findForm.warehouse,
             "hostOrganization":          this.findForm.hostOrganization,
-            "parametersNeedToBeChecked": this.findForm.parametersNeedToBeChecked ? this.findForm.parametersNeedToBeChecked : []
+            "parametersNeedToBeChecked": this.findForm.parametersNeedToBeChecked ? this.findForm.parametersNeedToBeChecked : [],
+            "fromScreen":                this.fromScreen
         };
         this.dataService.findWorkOrderList( params ).then( data => {
             if ( data.data.message ) {
@@ -536,7 +537,7 @@ class WorkOrderFindFormController extends ComponentController {
     }
 }
 
-export function openWorkOrderFindForm ( pageScope, context, traceMethod, forcedPartNumber, multipleSelection, findFormState, excludeWorkOrderOpSteps) {
+export function openWorkOrderFindForm ( pageScope, context, traceMethod, forcedPartNumber, multipleSelection, findFormState, excludeWorkOrderOpSteps, fromScreen) {
     $log.info( "openWorkOrderFindForm" );
     parentScope = pageScope;
     woff.lang = parentScope.vari[0];
@@ -550,6 +551,7 @@ export function openWorkOrderFindForm ( pageScope, context, traceMethod, forcedP
     multiSelect = multipleSelection;
     woff.setup( forcedPartNumber, traceMethod );
     woff.context = context;
+    woff.fromScreen = fromScreen;
     angular.element( '#WorkOrderFind' ).modal('show');
     angular.element( '#fwoQueryTab' ).trigger( 'click' );
 }

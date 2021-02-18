@@ -1,4 +1,4 @@
-// LINT_TAG 9EBAA5A46E93F3B6CAE5E65DAF5CDEF56F83AE127C4822FC8CFA1A62FBEA0E86
+// LINT_TAG 474C6614BCBFEAAEEEEE3C52974445ADBBDDE0D743D2B6838B03C8FCA90E5154
 /**
  * Base controller class
  */
@@ -936,18 +936,18 @@ class ComponentController {
     onGridConfigDeleteClick(gridContainer, confirm, pageScope) {
         let self = pageScope;
         angular.element('#' + gridContainer + 'DeletePrompt').modal('hide');
-        if (!confirm &&  self.gridConfigList[gridContainer].length > 0) {
+        if (!confirm &&  self.gridConfigList[gridContainer].length > 0 && self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk) {
             this.warningMessage = this.vari[0].DELETE_CONFIG_WARN;
             angular.element('#' + gridContainer + 'DeletePrompt').modal('show');
             return;
         }
-        if (!self.selectedGridLayoutConfig[gridContainer].canEdit && self.gridConfigList[gridContainer].length > 0) {
+        if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk && !self.selectedGridLayoutConfig[gridContainer].canEdit && self.gridConfigList[gridContainer].length > 0) {
             $log.warn('You can not delete this public config.');
             this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
             angular.element('#' + gridContainer + 'Warn').modal('show');
             return;
         }
-        if (self.selectedGridLayoutConfig[gridContainer].configPk) {
+        if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk) {
             self.dataService.deleteGridLayoutCofig(self.selectedGridLayoutConfig[gridContainer].configPk).then(result => {
                 if (!result.data.message) {
                     self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function (el) {
@@ -2306,6 +2306,15 @@ class ComponentController {
         const utc2 = Date.UTC(dateTo.getFullYear(), dateTo.getMonth(), dateTo.getDate());
 
         return Math.floor((utc2 - utc1) / _MS_PER_DAY);
+    }
+
+    // If value is of floating type then rounds it to certain number of decimal places
+    getToFixedOrIntegerValue(value, place) {
+        if (!this.isNullOrEmpty(value) && value.toString().includes('.')) {
+            return value.toFixed(place);
+        } else {
+            return value;
+        }
     }
 }
 

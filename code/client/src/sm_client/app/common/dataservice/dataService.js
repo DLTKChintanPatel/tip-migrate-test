@@ -1,5 +1,5 @@
 
-// LINT_TAG AD9B0E1E1B07ACAB8255F7C7D4482A119B7B4BEF82ED326358136A02F0CF8611
+// LINT_TAG F2E978962D4B89E580FD2B1BF188646DAA027727FCD0F148CE9A2683844F7D36
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5163,6 +5163,10 @@ class DataService {
         return this.doPut('wo/getWoOpStepRel', params);
     }
 
+    getGWorkOrderOperationStepList(params) {
+        return this.doPut('wo/getGWorkOrderOperationStepList', params);
+    }
+
     getRoutingStepRelation(params) {
         return this.doPut('getRoutingStepRelation', params);
     }
@@ -9052,8 +9056,8 @@ class DataService {
         return this.uploadFileMultipart('updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
     }
 
-    copyRouteStepsToWorkOrder(params) {
-        return this.doPut('gd/copyRouteStepsToWorkOrder', params);
+    copyStepsToWorkOrder(params) {
+        return this.doPut('gd/copyStepsToWorkOrder', params);
     }
 
     getModelNumberInfo(params) {
@@ -9606,6 +9610,14 @@ class DataService {
 
     checkSerialsForNcHoldStatus(params) {
         return this.doPut('nc/checkSerialsForNcHoldStatus', params);
+    }
+
+    lookupLotCode (params, hideLoadPanel = false) {
+        return this.doPut('traceableConfiguration/lookupLotCode', params, hideLoadPanel);
+    }
+
+    downloadRiLabel(params) {
+        return this.doPut("ri/downloadLabel", params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {

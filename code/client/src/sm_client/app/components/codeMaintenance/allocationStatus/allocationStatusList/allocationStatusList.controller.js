@@ -1,4 +1,4 @@
-// LINT_TAG E931A520E219326D6D1A282F1BA7D4031617CF58BBE42795DF93C1C047323FAE
+// LINT_TAG 311E7BD8A26A03DC145477762D9B6438F23F18CF4E96B6AE0E86E3DA5DB1585C
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -62,8 +62,17 @@ class AllocationStatusListController extends AllocationStatusController {
     }
 
     changeSelectedRow() {
+        // let dataGrid = getGridInstance(this.allocationStatusGridContainer);
+        // dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+
         let dataGrid = getGridInstance(this.allocationStatusGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        let key = {
+            'allocStatus':  this.domain.currentSelectedRecord.allocStatus,
+            'businessUnit': this.domain.currentSelectedRecord.businessUnit
+        };
+        dataGrid.selectRows(key, false);
+        dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
+
         this.domain.setBrowseModeBtnState();
     }
 
@@ -82,6 +91,8 @@ class AllocationStatusListController extends AllocationStatusController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
+        gridConfig.keyExpr = [ 'allocStatus', 'businessUnit' ];
+        gridConfig.focusedRowEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -97,6 +108,7 @@ class AllocationStatusListController extends AllocationStatusController {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
+                    e.component.option(0);
                     self.allocationStatusRowData = e.component.getSelectedRowsData()[0];
                     if (self.allocationStatusRowData) {
                         this.domain.currentSelectedRecord = self.allocationStatusRowData;

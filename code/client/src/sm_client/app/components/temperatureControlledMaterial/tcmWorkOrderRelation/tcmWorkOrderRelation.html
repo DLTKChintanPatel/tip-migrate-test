@@ -17,26 +17,26 @@
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">{{vm.vari[0].PARENT_WORK_ORDER}}</label>
                 <input type="text" id="tcmWorkOrderParentInput" ng-model="vm.domain.currentInputField.parentWorkOrder"
-                    class="form-control ng-pristine ng-valid ng-not-empty ng-touched"
+                    class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-disabled="vm.isScreenReadOnly"
                     ng-keydown="vm.handleKeypressOnParentWorkOrder($event)" capitalize="true" name="tcmWorkOrderParentInput" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PARENT_WORK_ORDER, 'Parent_Work_Order')"/>
                 <span
-                    ng-click="(vm.isCreatingNew || vm.domain.currentBuffer.length <= 0) && vm.parentWorkOrderFindForm()"
+                    ng-click="(vm.isCreatingNew || vm.domain.currentBuffer.length <= 0) && !vm.isScreenReadOnly && vm.parentWorkOrderFindForm()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
-                    class="form-control-feedback">
+                    class="form-control-feedback" ng-class="{'spanDisabled': vm.isScreenReadOnly}">
                     <i class="fa fa-ellipsis-v">
                     </i>
                 </span>
                 <span
-                    ng-click="vm.domain.clearParentWorkOrder()"
+                    ng-click="!vm.isScreenReadOnly && vm.domain.clearParentWorkOrder()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
-                    class="form-control-feedback">
+                    class="form-control-feedback" ng-class="{'spanDisabled': vm.isScreenReadOnly}">
                     <i class="fa fa-eraser">
                     </i>
                 </span>
                 <span
-                    ng-click="(vm.isCreatingNew || vm.domain.currentBuffer.length<=0) && vm.queryData()"
+                    ng-click="(vm.isCreatingNew || vm.domain.currentBuffer.length<=0) && !vm.isScreenReadOnly && vm.queryData()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
-                    class="form-control-feedback">
+                    class="form-control-feedback" ng-class="{'spanDisabled': vm.isScreenReadOnly}">
                     <i class="fa fa-refresh">
                     </i>
                 </span>
@@ -44,26 +44,26 @@
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">{{vm.vari[0].CHILD_WORK_ORDER}}</label>
                 <input type="text" id="tcmWorkOrderChildInput" ng-model="vm.domain.currentInputField.childWorkOrder"
-                    class="form-control ng-pristine ng-valid ng-not-empty ng-touched"
+                    class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-disabled="vm.isScreenReadOnly"
                     ng-change="vm.childWorkOrderChanged()" capitalize="true" name="tcmWorkOrderChildInput" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CHILD_WORK_ORDER, 'Child_Work_Order')"/>
                 <span
-                    ng-click="vm.childWorkOrderFindForm()"
+                    ng-click="!vm.isScreenReadOnly && vm.childWorkOrderFindForm()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
-                    class="form-control-feedback">
+                    class="form-control-feedback" ng-class="{'spanDisabled': vm.isScreenReadOnly}">
                     <i class="fa fa-ellipsis-v">
                     </i>
                 </span>
                 <span
-                    ng-click="vm.domain.clearChildWorkOrder()"
+                    ng-click="!vm.isScreenReadOnly && vm.domain.clearChildWorkOrder()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
-                    class="form-control-feedback">
+                    class="form-control-feedback" ng-class="{'spanDisabled': vm.isScreenReadOnly}">
                     <i class="fa fa-eraser">
                     </i>
                 </span>
                 <span
-                    ng-click="vm.acceptChange()"
+                    ng-click="!vm.isScreenReadOnly && vm.acceptChange()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
-                    class="form-control-feedback">
+                    class="form-control-feedback" ng-class="{'spanDisabled': vm.isScreenReadOnly}">
                     <i class="fa fa-refresh">
                     </i>
                 </span>

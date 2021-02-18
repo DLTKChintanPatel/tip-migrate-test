@@ -1,4 +1,4 @@
-// LINT_TAG E5958FD620880A12A9F56B5AA725A83BF4A3E9008671EC5EDE0241FB9C788F4C
+// LINT_TAG 252DEDDC5E6F8DEDA04FBB614A82DD26E05D92CC5337A19A28F4AD0756424244
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -137,7 +137,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
 
     isViewOnly() {
         return this.viewOnly || this.objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED" ||
-                this.planAccessType != 'E' || !this.domain.latest;
+                this.planAccessType != 'E' || !this.domain.ifMfgPlanLatest();
     }
 
     loadGAApprovalsGrid() {

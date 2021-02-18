@@ -353,7 +353,7 @@ class OperationCodeController extends ComponentController {
         ||  this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
         || this.domain.currentSelectedOperationRecord.planNumber != 0
         || this.domain.currentSelectedOperationRecord.commonOperation == "T"
-        || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.latest)
+        || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
         || (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'))
         ;
     }
@@ -363,7 +363,7 @@ class OperationCodeController extends ComponentController {
         || !this.domain.currentSelectedOperationRecord.operationCode
         || this.domain.currentSelectedOperationRecord.rstatus == 'I'
         || (this.objectIsEmpty(this.mdManufacturingPlanDomain) ? false : this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW")
-        || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.latest)
+        || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
         || (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'))
         ;
     }

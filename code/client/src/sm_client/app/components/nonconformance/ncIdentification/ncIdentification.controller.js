@@ -1,4 +1,4 @@
-// LINT_TAG 4C78F5AEA17C64725F4252447F2B243D8A2AB4448B9D3208AEC94604173E0D23
+// LINT_TAG 47B77A8AC600D07B223C6B1272EC06F143836637FE4F3D0AC365412B1FCBCCB7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2926,7 +2926,7 @@ class NcIdentificationController extends NonconformanceController {
             "ngBlurEventName":         "lookUpPO",
             "ngChangeEventName":       "dataModified",
             "minimum":                 0,
-            "isLockIconVisible":       false,
+            "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,

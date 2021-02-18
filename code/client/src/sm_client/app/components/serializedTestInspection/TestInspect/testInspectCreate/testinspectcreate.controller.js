@@ -1,4 +1,4 @@
-// LINT_TAG 1F7FBBD24E656FC294A2282CDABEBE58FAEC4EBE40FC45D115B8D0259F1CB
+// LINT_TAG E37E7AD7E41EDE0CC6B09E0285C02F64328E417BCCC74C464941964BF4F4B947
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -1281,15 +1281,21 @@ class TetsInspectionCreateController extends TestInspectController {
 
         this.dataService.validateTestInspect(params).then(validRtn => {
             if (!validRtn.data.validated) {
-                this.warningMessage = validRtn.data.message;
-                angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
-                angular.element('#warningMess').modal('show');
+                this.warningMessage = this.getVariMessage(validRtn.data.message);
+                if (validRtn.data.message == "YES_NO_VARIABLE") {
+                    this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage(validRtn.data.failedField));
+                    this.warningMessOkEvent = this.doCreateNC;
+                    angular.element('#warningMessYesNo').modal('show');
+                } else {
+                    angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
+                    angular.element('#warningMess').modal('show');
+                }
             } else if (validRtn.data.validated && validRtn.data.askToContinue) {
-                this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
+                this.warningMessage = this.getVariMessage(validRtn.data.message) + "\r Do you wish to continue?";
                 this.warningMessOkEvent = this.doCreateNC;
                 angular.element('#warningMessYesNo').modal('show');
             } else if (validRtn.data.message && validRtn.data.messageType == 'ERROR') {
-                this.warningMessage = validRtn.data.message;
+                this.warningMessage = this.getVariMessage(validRtn.data.message);
                 angular.element('#warningMess').modal('show');
             } else {
                 this.doCreateNC();

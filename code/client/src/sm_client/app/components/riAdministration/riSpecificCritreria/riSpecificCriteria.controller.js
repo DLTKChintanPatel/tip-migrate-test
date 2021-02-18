@@ -1,4 +1,4 @@
-// LINT_TAG C1550879498CA8E69A8877A97C08BD52CB9382CFA8286BE9FA1B1B5E00736B97
+// LINT_TAG 6128412CE3A2B29462871A91B3F2CFCB34A46E0B5C64FF3C34E616FF4636E824
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -868,7 +868,7 @@ class RiSpecificCriteriaController extends ComponentController {
             "mode":               'multiple',
             "showCheckBoxesMode": 'none'
         };
-        gridConfig.height = 300;
+        gridConfig.height = 350;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -895,7 +895,7 @@ class RiSpecificCriteriaController extends ComponentController {
     getNewSpecCritWizListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(this.vari[0], this.showError);
-        gridConfig.height = 200;
+        gridConfig.height = 350;
         gridConfig.stateStoring = initGridStateStoring(this, this.newSpecCritGridContainer, this.newSpecCritGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.newSpecCritGridContainer, this.newSpecCritGenericName, this.gridConfigList, this.vari[0], false);
@@ -909,7 +909,7 @@ class RiSpecificCriteriaController extends ComponentController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.stateStoring = initGridStateStoring(this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName);
-        gridConfig.height = 200;
+        gridConfig.height = 350;
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName, this.gridConfigList, this.vari[0], false);
             //Add pivot grid button
@@ -988,13 +988,13 @@ class RiSpecificCriteriaController extends ComponentController {
     mergeNewHeaderWithSelectedCritRows() {
         if (this.selectedCritCopyFromList) {
             for (let i = 0; i < this.selectedCritCopyFromList.length; i++) {
-                this.selectedCritCopyFromList[i].partNumber = this.newHeaderObj.partNumber ? this.newHeaderObj.partNumber : this.selectedCritCopyFromList[i].partNumber;
-                this.selectedCritCopyFromList[i].partRevision = this.newHeaderObj.partRevision ? this.newHeaderObj.partRevision : this.selectedCritCopyFromList[i].partRevision;
-                this.selectedCritCopyFromList[i].supplier = this.newHeaderObj.supplier ? this.newHeaderObj.supplier : this.selectedCritCopyFromList[i].supplier;
-                this.selectedCritCopyFromList[i].siteCode = this.newHeaderObj.siteCode ? this.newHeaderObj.siteCode : this.selectedCritCopyFromList[i].siteCode;
-                this.selectedCritCopyFromList[i].manufacturer = this.newHeaderObj.manufacturer ? this.newHeaderObj.manufacturer : this.selectedCritCopyFromList[i].manufacturer;
-                this.selectedCritCopyFromList[i].poNumber = this.newHeaderObj.poNumber ? this.newHeaderObj.poNumber : this.selectedCritCopyFromList[i].poNumber;
-                this.selectedCritCopyFromList[i].poLine = this.newHeaderObj.poLine ? this.newHeaderObj.poLine : this.selectedCritCopyFromList[i].poLine;
+                this.selectedCritCopyFromList[i].partNumber = this.newHeaderObj.partNumber ? this.newHeaderObj.partNumber : null;
+                this.selectedCritCopyFromList[i].partRevision = this.newHeaderObj.partRevision ? this.newHeaderObj.partRevision : null;
+                this.selectedCritCopyFromList[i].supplier = this.newHeaderObj.supplier ? this.newHeaderObj.supplier : null;
+                this.selectedCritCopyFromList[i].siteCode = this.newHeaderObj.siteCode ? this.newHeaderObj.siteCode : null;
+                this.selectedCritCopyFromList[i].manufacturer = this.newHeaderObj.manufacturer ? this.newHeaderObj.manufacturer : null;
+                this.selectedCritCopyFromList[i].poNumber = this.newHeaderObj.poNumber ? this.newHeaderObj.poNumber : null;
+                this.selectedCritCopyFromList[i].poLine = this.newHeaderObj.poLine ? this.newHeaderObj.poLine : null;
                 this.selectedCritCopyFromList[i].critRev = 1;
                 this.selectedCritCopyFromList[i].dateApproved = null;
                 this.selectedCritCopyFromList[i].dateCompleted = null;
