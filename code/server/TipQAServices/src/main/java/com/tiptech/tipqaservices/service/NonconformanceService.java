@@ -1,4 +1,4 @@
-// LINT_TAG 3E5EBCD82275B41C20B9AF2A190BFD93CF168D64EDB71C54E674D642487EC89B
+// LINT_TAG AB130367EA30E4DAE681421D89CBA67412E7A4F58A5B0DED8FA417588D4EE0BC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3117,7 +3117,17 @@ public class NonconformanceService {
         
         //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setNCEscalationInfo(null, ncType, fetched);
-        
+
+        // Update NC Workflow
+        if (req.isClearNcWorkflow()) {
+            fetched.setReworkOperationCode(null);
+            fetched.setReworkStepOrder(null);
+            fetched.setReworkStepOrderSub(null);
+            fetched.setHoldOperationCode(req.getOperationCode());
+            fetched.setHoldStepOrder(req.getStepOrder());
+            fetched.setHoldStepOrderSub(req.getStepOrderSub());
+        }
+
         nonconformanceDAO.updateNonconformance(fetched);
         //mwi 6/6/2016 #31965 - write out the G_HOST_TRANS records
         doMrbUploadHold(fetched);
