@@ -961,6 +961,7 @@ public class ManufacturingPlanService {
             newstep.setPlanRevision(routeCode.getPlanRevision());
             newstep.setMrpRouteRev(routeCode.getMrpRouteRev());
             newstep.setAlternate(routeCode.getAlternate());
+            newstep.setFromHost("F");
 
             if (newop != null) {
                 newstep.setOperationCode(newop.getOperationCode());
@@ -3512,6 +3513,7 @@ public class ManufacturingPlanService {
             newStep.setRouteRev(workOrder.getRouteRev());
             newStep.setChangeEventNum(workOrder.getChangeEventNum());
             newStep.setStepSn(0L);
+            newStep.setFromHost("F");
 
             newStep.setWorkOrder(workOrder.getWorkOrder());
             newStep.setBusinessUnit(workOrder.getBusinessUnit());

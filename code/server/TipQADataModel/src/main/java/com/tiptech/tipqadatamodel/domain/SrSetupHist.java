@@ -1,4 +1,4 @@
-// LINT_TAG 7374E101E7A082121ED804B1EB10E2B8335EEA4C69707A9BC2424A6D16C51875
+// LINT_TAG FBD567E0F107D934C03D32EC76FF81D9DB03D2B3F5BD4B7955B0CFBC5A10C989
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -143,8 +143,6 @@ public class SrSetupHist  extends DomainBase {
      private String usePoDatePromised;
      private String usePoDateMRP;
      private String poNullDateOntime;
-     private Long poDelivPieces;
-     private Long poDelivLots;
      private Long srSetupPk;
      private String defaultInternalContact1;
      private String defaultInternalContact2;
@@ -1204,22 +1202,6 @@ public class SrSetupHist  extends DomainBase {
 
     public void setPoNullDateOntime(String poNullDateOntime) {
         this.poNullDateOntime = poNullDateOntime;
-    }
-
-    public Long getPoDelivPieces() {
-        return poDelivPieces;
-    }
-
-    public void setPoDelivPieces(Long poDelivPieces) {
-        this.poDelivPieces = poDelivPieces;
-    }
-
-    public Long getPoDelivLots() {
-        return poDelivLots;
-    }
-
-    public void setPoDelivLots(Long poDelivLots) {
-        this.poDelivLots = poDelivLots;
     }
 
     public String getDefaultInternalContact1() {
