@@ -1,4 +1,4 @@
-// LINT_TAG D62E0678FE33EEF63BFA7B49766A5DEF2EF5D76C48AA0DC2AC2CFB7201037EEA
+// LINT_TAG F4B862226D478F6F23A0EE44008FC1AB610645C48FA8A0FCA4D48A533311D494
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1984,7 +1984,14 @@ public class WorkOrderService {
 
         GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
         if (!isNull(workOrderObj)) {
-            woOpStepList = workOrderDAO.getGWorkOrderOperationSteps(req.getWorkOrder(), req.getBusinessUnit());
+            List<WoOpStepResultDTO> stepList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrderObj.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
+            if (stepList != null && !stepList.isEmpty()) {
+                for (WoOpStepResultDTO step : stepList) {
+                    GWorkOrderOperationSteps newStep = new GWorkOrderOperationSteps();
+                    PropertyHelper.copyProperties(step, newStep);
+                    woOpStepList.add(newStep);
+                }
+            }
         }
 
         response.setWoOpStepList(woOpStepList);
