@@ -1,4 +1,4 @@
-// LINT_TAG 5629A8A781E8AF7C9B4EE982261A088E56B6C68ED968166210D283010B2CFB01
+// LINT_TAG 942354384C672859F617D1C194C509F0C9C4AD664DD185947FECC631C69BE397
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -345,7 +345,7 @@ public class WorkOrderDAO extends BaseDAO {
         if(!isNull(stepOrderSub)) {
             sql.append("  and (STEP_ORDER_SUB = :stepOrderSub) \n");
         }
-        sql.append("  group by STEP_ORDER, STEP_ORDER_SUB \n");
+        sql.append("  group by GROUP_ID \n");
         sql.append("  ) \n");
         sql.append("and business_unit in (:businessUnit, :masterBusinessUnit) \n");
         sql.append("order by STEP_ORDER, STEP_ORDER_SUB \n");
