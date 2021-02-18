@@ -1,4 +1,4 @@
-// LINT_TAG C134641C9EAF0E7FB6E2C531E34C1A8BB61A12FA941566B243BCDC51210E824F
+// LINT_TAG 481892365F4F48D003D3900E98E90F6B5AD663F43E621F6622ED27A80F4C35CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2764,6 +2764,16 @@ public class ShopFloorService {
             criteria.add("G_WORK_ORDERS.HOST_ORGANIZATION = '"+req.getHostOrganization()+"'");
         } else if(req.getParametersNeedToBeChecked() != null && req.getParametersNeedToBeChecked().contains("hostOrganization")) {
             criteria.add("(G_WORK_ORDERS.HOST_ORGANIZATION IS NULL OR G_WORK_ORDERS.HOST_ORGANIZATION = '')");
+        }
+
+        if (req.getPlanNumber() != null) {
+            criteria.add("G_WORK_ORDERS.PLAN_NUMBER = '" + req.getPlanNumber() + "'");
+        } else if ("WoCopySteps".equals(req.getFromScreen())) {
+            criteria.add("G_WORK_ORDERS.PLAN_NUMBER <> 0 ");
+        }
+
+        if (req.getPlanRevision() != null) {
+            criteria.add("G_WORK_ORDERS.PLAN_REVISION = '" + req.getPlanRevision() + "'");
         }
 
         List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates, maxCnt );

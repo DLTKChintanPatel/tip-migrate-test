@@ -1,4 +1,4 @@
-// LINT_TAG D836CDA2472ED19975802820C973888A9DA1591A4522F4210C79C9B580B6E2DE
+// LINT_TAG D62E0678FE33EEF63BFA7B49766A5DEF2EF5D76C48AA0DC2AC2CFB7201037EEA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderOperationStepsDTO;
+import com.tiptech.tipqadatamodel.dto.GworkOrderOperationStepListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
@@ -1973,6 +1974,20 @@ public class WorkOrderService {
         if (maxStep != null && maxStepOrderSub != null && maxStep.equals(item.getStepOrder()) && maxStepOrderSub.equals(item.getStepOrderSub())){
             response = true;
         }
+        return response;
+    }
+
+    public GworkOrderOperationStepListResponseDTO getGWorkOrderOperationStepList(WoOpStepRelRequestDTO req) {
+        GworkOrderOperationStepListResponseDTO response = new GworkOrderOperationStepListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GWorkOrderOperationSteps> woOpStepList = new ArrayList<>();
+
+        GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
+        if (!isNull(workOrderObj)) {
+            woOpStepList = workOrderDAO.getGWorkOrderOperationSteps(req.getWorkOrder(), req.getBusinessUnit());
+        }
+
+        response.setWoOpStepList(woOpStepList);
         return response;
     }
 }
