@@ -1,5 +1,5 @@
 
-// LINT_TAG 63ABE8663C96C16ECF8F8E9D36BCBD5F84AFFD49D9341C80E0421CFDDC65C99F
+// LINT_TAG C142BC0B29521EB4E784DCBA9E84138AD2DF5A53910F4208699570BE56FAEB5F
 'use strict';
 
 class Enums {
@@ -1330,7 +1330,7 @@ class Enums {
         this.SFE_BATCH_PARTIAL_COMPLETION_GRID_CONTAINER = "sfeBatchPartialCompletionGridContainer";
         this.SFE_BATCH_PARTIAL_COMPLETION_GRID_GENERIC_NAME = "sfeBatchPartialCompletionGridGenericName";
 
-        this.SELECT_ROUTE_STEPS_FOR_WO_COPY_GRID_CONTAINER = "selectRouteStepsForWoCopyGridContainer";
+        this.SELECT_COPY_STEPS_FOR_WO_COPY_GRID_CONTAINER = "selectCopyStepsForWoCopyGridContainer";
 
         //Receiving Inspection Select Completed Source Inspection
         this.RI_SELECT_SI_LIST_GRID_CONTAINER = "riSelectSIListGridContainer";
