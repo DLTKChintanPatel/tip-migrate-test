@@ -1,4 +1,4 @@
-// LINT_TAG C2CE455963EC572EF2FBC933E19D23F1D563F4D98A2B39A82626F99613D869C7
+// LINT_TAG 6C60AFC5C6E45977ABB824DA8C2D9AD755D0BAB08C7FC7D7D75038E5953C7EC0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8406,9 +8406,23 @@ class ShopFloorExecutionController extends ComponentController {
         this.$state.reload();
     }
 
-    isIncompletePriorStepOrder(operationStep) {
-        return (!(operationStep.preventIfPriorIncomplete == "T" && operationStep.operationStatus == "A")
-                    && (operationStep.operationStatus != "C" && operationStep.operationStatus != "A" && operationStep.launchExternalType != "P"));
+    isIncompletePriorStepOrder(operationStep, operationStepList) {
+        return (!(operationStep.preventIfPriorIncomplete == "T" && this.isAlternateGroupComplete(operationStep, operationStepList))
+            && (operationStep.operationStatus != "C" && operationStep.launchExternalType != "P"));
+    }
+
+    isAlternateGroupComplete(operationStep, operationStepList) {
+        let alternateGrp = operationStep.alternateGrp;
+        if (alternateGrp === null || alternateGrp === undefined) {
+            return false;
+        }
+        let isComplete = false;
+        operationStepList.forEach(operation => {
+            if (operation.alternateGrp === alternateGrp && operation.operationStatus === "C") {
+                isComplete = true;
+            }
+        });
+        return isComplete;
     }
 
     priorStepOrdersIncomplete(groupManagementInfo) {
@@ -8420,7 +8434,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" && row.operationStatus != "C") {
             let selectedRowIndex = gridData.indexOf(row);
             for (let i = 0; i < selectedRowIndex; i++) {
-                if (this.isIncompletePriorStepOrder(gridData[i])) {
+                if (this.isIncompletePriorStepOrder(gridData[i], gridData)) {
                     incompleteOperation = gridData[i].operationCode;
                     failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
                     // break;
