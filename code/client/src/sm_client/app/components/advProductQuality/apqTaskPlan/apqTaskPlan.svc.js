@@ -111,7 +111,7 @@ class ApqTaskPlanService {
                         });
                     if (!self.isScreenReadOnly()) {
                         let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
                         template += `</i>`;
                         cellElement.append($compile(template)($scope));
@@ -190,7 +190,7 @@ class ApqTaskPlanService {
                         });
                     if (!self.isScreenReadOnly()) {
                         let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openRiskAssessmentModal(${options.rowIndex})">`;
                         template += `</i>`;
                         cellElement.append($compile(template)($scope));
@@ -222,7 +222,7 @@ class ApqTaskPlanService {
                         });
                     if (!self.isScreenReadOnly()) {
                         let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
                         template += `</i>`;
                         cellElement.append($compile(template)($scope));
@@ -258,7 +258,11 @@ class ApqTaskPlanService {
                 "dataType":     "date",
                 "caption":      lang.DATE_COMPLETED,
                 "cssClass":     'readonly',
-                "allowEditing": false
+                "allowEditing": function (data) {
+                    let cellvalue = (this.domain.apqData.apqType.editTaskPlanDateComplete ='T') ? true : false;
+                    console.log('cellvalue', cellvalue);
+                    return cellvalue;
+                },
             },
             {
                 "alignment":    'center',

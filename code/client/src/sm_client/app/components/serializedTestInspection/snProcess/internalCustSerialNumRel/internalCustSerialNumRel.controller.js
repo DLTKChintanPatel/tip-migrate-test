@@ -16,6 +16,7 @@ class InternalCustSerialNumRelController extends ComponentController {
         this.internalcustserialnumrelservice = internalcustserialnumrelservice;
         this.vari = this.dataService.returnLanguage();
 
+
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -37,6 +38,15 @@ class InternalCustSerialNumRelController extends ComponentController {
                 this.springlogout();
             }
         });
+        $scope.$on( '$stateChangeStart', function ( event ) {
+            if ( self.domain.dataModified && !this.domain.saveDataDisable) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#warningMessassetRepairFormView').modal('show');
+            }
+            // transitionTo() promise will be rejected with
+            // a 'transition prevented' error
+        } );
 
         this.getPwadmin();
 
@@ -124,6 +134,34 @@ class InternalCustSerialNumRelController extends ComponentController {
 
     allowNext () {
         return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentInternalCustSerialNumRelRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.dataChanged ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#internalCustSerialNumRelParentWarningModal' ).modal( 'show' );
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 
     isInternalCustSerialNumRelViewOnly() {
