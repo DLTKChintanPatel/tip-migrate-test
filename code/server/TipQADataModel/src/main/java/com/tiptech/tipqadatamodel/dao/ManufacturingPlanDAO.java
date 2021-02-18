@@ -1,4 +1,4 @@
-// LINT_TAG 74ECA298683484840D041E4CB9D95CA0BA78149C27D68CFC58488302FA89FCD1
+// LINT_TAG BAFBC6D4EA134A744999D7D27C9611FFD33E5F2648F308DCAEAD869A33068990
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1669,6 +1669,13 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return getSpecificInstructionsWithNoWorkOrderForPlan(planNumber, planRevision, businessUnitList, null, null);
     }
     public List<SnSpecInstructions> getSpecificInstructionsWithNoWorkOrderForPlan(long planNumber, long planRevision, List<String> businessUnitList, String operationCode, String partNumber) {
+        return getSpecificInstructionsWithNoWorkOrderForPlan(planNumber, planRevision, businessUnitList, operationCode, partNumber, false, null, null, false);
+    }
+    public List<SnSpecInstructions> getSpecificInstructionsWithNoWorkOrderForPlan(long planNumber, long planRevision,
+                                                                                  List<String> businessUnitList, String operationCode,
+                                                                                  String partNumber, boolean withNoRouteCode,
+                                                                                  Long stepOrder, Long stepOrderSub,
+                                                                                  boolean includeInstructionsWithNoSteps) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
@@ -1691,6 +1698,25 @@ public class ManufacturingPlanDAO extends BaseDAO{
         if(operationCode != null) {
             sql.append("        AND A.OPERATION_CODE = :operationCode ");
         }
+        if (withNoRouteCode) {
+            sql.append(" AND ( ")
+                    .append(" A.ROUTE_CODE IS NULL ")
+                    .append(" OR A.ROUTE_CODE = '' ")
+                    .append(") ");
+        }
+
+        List<String> conditionForStep = new ArrayList<>();
+        if(stepOrder != null && stepOrderSub != null) {
+            conditionForStep.add(" (A.STEP_ORDER = :stepOrder AND A.STEP_ORDER_SUB = :stepOrderSub) ");
+        }
+        if(includeInstructionsWithNoSteps) {
+            conditionForStep.add(" (A.STEP_ORDER IS NULL AND A.STEP_ORDER_SUB IS NULL) ");
+        }
+        if(!conditionForStep.isEmpty()) {
+            sql.append(" AND (")
+                    .append(String.join("OR", conditionForStep))
+                    .append(" ) ");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
@@ -1702,6 +1728,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
         if(operationCode != null) {
             query.setParameter("operationCode", operationCode);
+        }
+        if(stepOrder != null && stepOrderSub != null) {
+            query.setParameter("stepOrder", stepOrder);
+            query.setParameter("stepOrderSub", stepOrderSub);
         }
 
         List<SnSpecInstructions> specificInstructions = query.list();

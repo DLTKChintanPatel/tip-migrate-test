@@ -1,4 +1,4 @@
-// LINT_TAG D9872ED0FA2D16C176A29FC6D1411182D1948CE5332A81EB0A844792F21654DA
+// LINT_TAG 5F04C4965AF5125D2B4DAEC4CE8EC3CF31B184256C581562E6EE27241CC8C8A9
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -287,12 +287,12 @@ public class ManufacturingPlanController {
             if(request != null && request.validate()) {
                 response = manufacturingPlanService.applyRoutingOperationSteps(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new RoutingUpdateResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }
-        
+
         return response;
     }
     
@@ -319,7 +319,7 @@ public class ManufacturingPlanController {
             if(request != null && request.validate()) {
                 response = manufacturingPlanService.copyPlanRouteSteps(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new RoutingUpdateResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);

@@ -1698,7 +1698,7 @@ public class DMDocumentService {
     
     private String updateApprovalValidate(DmApprRequestDTO req){
         String response = "";
-        
+        DmDocument dmRecord = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<DmAppr> dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
         
@@ -1708,7 +1708,7 @@ public class DMDocumentService {
         }
         for(DmAppr dmApproval : dmApprList){
             String approvedBy = dmApproval.getPresp();
-            if(req.getDmApprPk() == 0 && approvedBy.equals(req.getPresp())){
+            if(req.getDmApprPk() == 0 && approvedBy.equals(req.getPresp()) && dmApproval.getDocRev().equals(dmRecord.getDocRev())){
                 response = "DUPLICATE_LOGINID_APPROVAL_GRP" ;
                 return response;
             }

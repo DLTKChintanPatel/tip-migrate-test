@@ -5011,8 +5011,6 @@ public class NonconformanceDAO extends BaseDAO {
             }
         }
 
-
-
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.addEntity(Nonconform.class);
