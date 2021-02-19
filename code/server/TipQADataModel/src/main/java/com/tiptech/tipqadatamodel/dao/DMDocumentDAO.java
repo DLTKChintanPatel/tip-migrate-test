@@ -2695,6 +2695,7 @@ public class DMDocumentDAO extends BaseDAO {
         if(!isNull(dmRepo)){
            dmReleased.setDocumentStoredAs(dmRepo.getDocumentStoredAs());
         }
+        logger.info("Release Doc:" + dmReleased.toString());
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try {
@@ -2714,6 +2715,7 @@ public class DMDocumentDAO extends BaseDAO {
         } finally {
             session.close();
         }
+        logger.info("Release Doc commit status:"  + isSuccess.toString());
         return isSuccess;
     }
     

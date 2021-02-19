@@ -1774,7 +1774,9 @@ public class DMDocumentService {
                     }
                     //updates current and saves current into hist
                     dmDocumentDAO.saveDmDocument(dmDocument);
+                    logger.info("Release Save DM Document Start");
                     dmDocumentDAO.saveDmReleasedRecord(dmDocument);
+                    logger.info("Release Save DM Document Completed");
 
                     //AutoLink
                     linkDmDocument(dmDocument);
@@ -1941,7 +1943,9 @@ public class DMDocumentService {
                 
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
+                logger.info("Release Save DM Document Start");
                 dmDocumentDAO.saveDmReleasedRecord(dmDocument);
+                logger.info("Release Save DM Document Completed");
                 
                 //AutoLink
                 linkDmDocument(dmDocument);
