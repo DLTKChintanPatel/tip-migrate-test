@@ -2162,7 +2162,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             if(isNullorEmpty(dfltSubInvAcceptLoc)) {
                 dfltSubInvAcceptLoc = subInvLoc;
             }
-            if(baseSubInv != null) {
+//            if(baseSubInv != null) {
                 populateTaskProjectLocator(
                         session,
                         locationControlRecord,
@@ -2171,7 +2171,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         subInvLoc, useProjectTask,
                         baseSubInv, riPoDistrbutions,
                         orgId, agentInfo, logId, logs);
-            }
+//            }
             locator = "";
             subInventory = dfltSubInvAcceptLoc;
         }
@@ -2182,8 +2182,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             subInventory = subInvLoc;
         }
         Object[]  responseObject = new Object[3];
-        responseObject[0] = (locationControlCode == 1) ? null : locatorId;
-        responseObject[1] = (locationControlCode == 1) ? null : locator;
+//        responseObject[0] = (locationControlCode == 1) ? null : locatorId;
+//        responseObject[1] = (locationControlCode == 1) ? null : locator;
+        responseObject[0] = locatorId;
+        responseObject[1] = locator;
         responseObject[2] = subInventory;
         return responseObject;
     }
@@ -2403,14 +2405,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[8], true);
         addSqlValue(sql, taskId, true);
         addSqlValue(sql, projectId, true);
-        addSqlValue(sql, baseSubInv == null? null : baseSubInv[2], true);
+        addSqlValue(sql, baseSubInv == null? " 'N' ": baseSubInv[2], true);
         sql.append("  'Y', ");
         addSqlValue(sql, baseSubInv == null? null : baseSubInv[7], true);
         addSqlValue(sql, baseSubInv == null? null : baseSubInv[1], true);
         sql.append("  1, ");
-        addSqlValue(sql, baseSubInv == null? null : baseSubInv[5], true);
-        addSqlValue(sql, baseSubInv == null? null : baseSubInv[6], true);
-        addSqlValue(sql, baseSubInv == null? null : baseSubInv[3], true);
+        addSqlValue(sql, baseSubInv == null? 0 : baseSubInv[5], true);
+        addSqlValue(sql, baseSubInv == null? " 'N' ": baseSubInv[6], true);
+        addSqlValue(sql, baseSubInv == null? " 'N' " : baseSubInv[3], true);
         sql.append("  3); ");
 
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
