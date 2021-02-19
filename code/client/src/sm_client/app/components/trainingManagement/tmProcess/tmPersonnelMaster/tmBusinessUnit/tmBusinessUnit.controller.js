@@ -1,4 +1,4 @@
-// LINT_TAG 5E901F2619946C05F2488BCE6EFE4350C412AB9F2C67ECA33E442DA33E3E6F5
+// LINT_TAG 183F81C1AC67272C82BE02296E6431F25006B918CE530D66E894D8F55AC01562
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -232,7 +232,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            if ( e.dataField == "jobCode" ) {
+            if ( e.dataField == "jobCode"  && e.parentType == 'dataRow') {
                 e.editorOptions.onValueChanged = function ( args ) {
                     e.row.data.jobCode = args.value;
                     self.jobRecordEdited = true;
