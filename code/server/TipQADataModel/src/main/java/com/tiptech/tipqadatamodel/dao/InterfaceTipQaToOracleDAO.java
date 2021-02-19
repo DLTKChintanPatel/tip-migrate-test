@@ -1917,7 +1917,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return  queryResult;
     }
 
-    private List<Object[]> getBaseSubInvList(Session session, String[] segments, Long orgId,  Date now, String subInvLoc ) {
+    private List<Object[]> getBaseSubInvList(
+            Session session, String[] segments, Long orgId,  Date now, String subInvLoc, RiPoDistributions riPoDistributions) {
+
         StringBuilder sql = new StringBuilder(" select INVENTORY_LOCATION_ID, PHYSICAL_LOCATION_ID, SUMMARY_FLAG, MIXED_ITEMS_FLAG, " +
                 "  STATUS_ID, ENABLED_FLAG, LOCATION_CURRENT_UNITS, EMPTY_FLAG , TASK_ID " +
                 " from APPS.MTL_ITEM_LOCATIONS " +
@@ -1929,11 +1931,27 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 sql.append(" and (DISABLE_DATE is null or DISABLE_DATE > :now) ");
             }
         }
-        sql.append(" and PROJECT_ID is Null  and TASK_ID is Null"); //sUSPICIOUS
+
+        if (riPoDistributions != null && riPoDistributions.getProjectId() != null && riPoDistributions.getProjectId() > 0L) {
+            sql.append(" and PROJECT_ID = :projectId ");
+        } else {
+            sql.append(" and PROJECT_ID is NULL ");
+        }
+        if (riPoDistributions != null &&  riPoDistributions.getTaskId() != null && riPoDistributions.getTaskId() > 0L) {
+            sql.append(" and TASK_ID = :taskId ");
+        } else {
+                sql.append(" and TASK_ID is NULL");
+        }
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
         sqlQuery.setParameter("orgId", orgId);
         sqlQuery.setParameter("now", now);
         sqlQuery.setParameter("subInvLoc", subInvLoc);
+        if (riPoDistributions != null && riPoDistributions.getProjectId() != null && riPoDistributions.getProjectId() > 0L) {
+            sqlQuery.setParameter("projectId", riPoDistributions.getProjectId());
+        }
+        if (riPoDistributions != null &&  riPoDistributions.getTaskId() != null && riPoDistributions.getTaskId() > 0L) {
+            sqlQuery.setParameter("taskId", riPoDistributions.getTaskId());
+        }
         return  sqlQuery.list();
 
     }
@@ -2097,10 +2115,17 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
         }
 
+        boolean isProjectAndTaskAvailable = (riPoDistrbutions != null &&
+                                                riPoDistrbutions.getProjectId() != null &&
+                                                riPoDistrbutions.getTaskId() != null &&
+                                                riPoDistrbutions.getProjectId() > 0L &&
+                                                riPoDistrbutions.getTaskId() > 0L);
+        boolean useProjectTask = getProjectReferenceEnabled(session, orgId);
+
         ///getting base locator id
         if(!isNullorEmpty(subInvLoc) && !isNullorEmpty(subInventoryLocBin)) {
             String [] segments = subInventoryLocBin.split(";");
-            List<Object[]> baseSubInvList = getBaseSubInvList(session, segments, orgId, now, subInvLoc);
+            List<Object[]> baseSubInvList = getBaseSubInvList(session, segments, orgId, now, subInvLoc, riPoDistrbutions);
             if(!baseSubInvList.isEmpty()) {
                 baseSubInv = baseSubInvList.get(0);
                 locatorId =  baseSubInv[0] == null ? null : ((BigDecimal) baseSubInv[0]).longValue();
@@ -2115,11 +2140,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
         }
 
-        if(riPoDistrbutions == null ||
-                riPoDistrbutions.getProjectId() == null ||
-                riPoDistrbutions.getTaskId() == null ||
-                riPoDistrbutions.getProjectId() == 0L ||
-                riPoDistrbutions.getTaskId() == 0L) {
+        if(!isProjectAndTaskAvailable) {
             if(("ACCEPT".equals(acceptRejectType) && !locationEnteredInWarehouse) || restrictedSubInventoryExists) {
                 if(isNullorEmpty(dfltSubInvAcceptLoc)) {
                     String option;
@@ -2141,9 +2162,16 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             if(isNullorEmpty(dfltSubInvAcceptLoc)) {
                 dfltSubInvAcceptLoc = subInvLoc;
             }
-            if(baseSubInv != null) {
-                populateTaskProjectLocator(session, locationControlRecord, gHostTrans, now, poDelimeter, subInvLoc, baseSubInv, orgId, agentInfo, logId, logs);
-            }
+//            if(baseSubInv != null) {
+                populateTaskProjectLocator(
+                        session,
+                        locationControlRecord,
+                        now,
+                        poDelimeter,
+                        subInvLoc, useProjectTask,
+                        baseSubInv, riPoDistrbutions,
+                        orgId, agentInfo, logId, logs);
+//            }
             locator = "";
             subInventory = dfltSubInvAcceptLoc;
         }
@@ -2154,8 +2182,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             subInventory = subInvLoc;
         }
         Object[]  responseObject = new Object[3];
-        responseObject[0] = (locationControlCode == 1) ? null : locatorId;
-        responseObject[1] = (locationControlCode == 1) ? null : locator;
+//        responseObject[0] = (locationControlCode == 1) ? null : locatorId;
+//        responseObject[1] = (locationControlCode == 1) ? null : locator;
+        responseObject[0] = locatorId;
+        responseObject[1] = locator;
         responseObject[2] = subInventory;
         return responseObject;
     }
@@ -2205,7 +2235,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    private List<Object[]> getSpecificSubInvList(Session session, Object[] locationControlRecord, GHostTrans gHostTrans, Date now, Long orgId, String subInvLoc) {
+    private List<Object[]> getSpecificSubInvList(Session session, Object[] locationControlRecord, RiPoDistributions riPoDistributions, Date now, Long orgId, String subInvLoc) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append(" select INVENTORY_LOCATION_ID ");
         sql.append(" from APPS.MTL_ITEM_LOCATIONS ");
@@ -2227,10 +2257,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         if(locationControlRecord[8] != null) {
             sql.append(" and SEGMENT5 = :segment5 ");
         }
-        if (gHostTrans != null && gHostTrans.getProjectId() != null && gHostTrans.getProjectId() > 0L) {
+        if (riPoDistributions != null && riPoDistributions.getProjectId() != null && riPoDistributions.getProjectId() > 0L) {
             sql.append(" and PROJECT_ID = :projectId ");
         }
-        if (gHostTrans != null &&  gHostTrans.getTaskId() != null && gHostTrans.getTaskId() > 0L) {
+        if (riPoDistributions != null &&  riPoDistributions.getTaskId() != null && riPoDistributions.getTaskId() > 0L) {
             sql.append(" and TASK_ID = :taskId ");
         }
 
@@ -2252,11 +2282,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         if(locationControlRecord[8] != null) {
             query.setParameter("segment5", locationControlRecord[8]);
         }
-        if (gHostTrans != null && gHostTrans.getProjectId() != null && gHostTrans.getProjectId() > 0L) {
-            query.setParameter("projectId", gHostTrans.getProjectId());
+        if (riPoDistributions != null && riPoDistributions.getProjectId() != null && riPoDistributions.getProjectId() > 0L) {
+            query.setParameter("projectId", riPoDistributions.getProjectId());
         }
-        if (gHostTrans != null &&  gHostTrans.getTaskId() != null && gHostTrans.getTaskId() > 0L) {
-            query.setParameter("taskId", gHostTrans.getTaskId());
+        if (riPoDistributions != null &&  riPoDistributions.getTaskId() != null && riPoDistributions.getTaskId() > 0L) {
+            query.setParameter("taskId", riPoDistributions.getTaskId());
         }
         query.setParameter("subInvLoc", subInvLoc);
         return query.list();
@@ -2284,14 +2314,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     }
 
 
-    private void populateTaskProjectLocator(Session session, Object[] locationControlRecord, GHostTrans gHostTrans, Date now, String pLocDelimiter, String subInvLoc,
-                                            Object[] baseSubInv, Long orgId, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+    private void populateTaskProjectLocator(Session session, Object[] locationControlRecord, Date now, String pLocDelimiter, String subInvLoc, boolean useProjectTask,
+                                            Object[] baseSubInv, RiPoDistributions riPoDistributions,Long orgId, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
 //        BigDecimal locatorId = null;
-        List<Object[]> specificSubInv = getSpecificSubInvList(session, locationControlRecord, gHostTrans, now, orgId, subInvLoc);
+        List<Object[]> specificSubInv = getSpecificSubInvList(session, locationControlRecord, riPoDistributions, now, orgId, subInvLoc);
 //        if(!specificSubInv.isEmpty()) {
 //            locatorId = (BigDecimal) specificSubInv.get(0)[0];
         if(specificSubInv.isEmpty()) {
-            boolean useProjecTask = getProjectReferenceEnabled(session, orgId);
             StringBuilder concatSegments = new StringBuilder(1024);
             List<String> segmentDataSet = getSegmentDataSet(session);
             if(!segmentDataSet.isEmpty()) {
@@ -2312,11 +2341,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         concatSegments.append(locationControlRecord[8]).append(pLocDelimiter);
                     }
                 }
-                List<Object[]> queryResult = getRiPoDistributions(agentInfo, gHostTrans, logId, logs);
-                List<RiPoDistributions> riPoDistributionList = convertToRiPoDistributions(agentInfo, queryResult, logId, logs);
-                if (!riPoDistributionList.isEmpty()) {
-                    RiPoDistributions riPoDistributions = riPoDistributionList.get(0);
-                    if(useProjecTask) {
+
+                if (riPoDistributions != null) {
+                    if(useProjectTask) {
                         concatSegments.append(riPoDistributions.getProjectId());
                         concatSegments.append(pLocDelimiter);
                         concatSegments.append(riPoDistributions.getTaskId());
@@ -2378,14 +2405,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[8], true);
         addSqlValue(sql, taskId, true);
         addSqlValue(sql, projectId, true);
-        addSqlValue(sql, baseSubInv == null? null : baseSubInv[2], true);
+        addSqlValue(sql, baseSubInv == null? " 'N' ": baseSubInv[2], true);
         sql.append("  'Y', ");
         addSqlValue(sql, baseSubInv == null? null : baseSubInv[7], true);
         addSqlValue(sql, baseSubInv == null? null : baseSubInv[1], true);
         sql.append("  1, ");
-        addSqlValue(sql, baseSubInv == null? null : baseSubInv[5], true);
-        addSqlValue(sql, baseSubInv == null? null : baseSubInv[6], true);
-        addSqlValue(sql, baseSubInv == null? null : baseSubInv[3], true);
+        addSqlValue(sql, baseSubInv == null? 0 : baseSubInv[5], true);
+        addSqlValue(sql, baseSubInv == null? " 'N' ": baseSubInv[6], true);
+        addSqlValue(sql, baseSubInv == null? " 'N' " : baseSubInv[3], true);
         sql.append("  3); ");
 
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());

@@ -1,4 +1,4 @@
-// LINT_TAG 708A90A316F7E232FCA8C1BEAF36E2DCE310107EC1739B5BF11622FAA0BBD975
+// LINT_TAG 25701F615A0148F2D0982237F66FF67D5998FE0AC0A29AB2E5391F53798C4137
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -26,6 +26,7 @@ public class TCMInventoryStatus extends DomainBase {
     private String active;
     private  String dfltOpnCntnrTransVal;
     private String alwTransAllocLabWorkOnly;
+    private String defaultForTraceConfig;
 
     public long getTcmInvStatPk() {
         return tcmInvStatPk;
@@ -145,5 +146,13 @@ public class TCMInventoryStatus extends DomainBase {
 
     public void setAlwTransAllocLabWorkOnly(String alwTransAllocLabWorkOnly) {
         this.alwTransAllocLabWorkOnly = alwTransAllocLabWorkOnly;
+    }
+
+    public String getDefaultForTraceConfig() {
+        return defaultForTraceConfig;
+    }
+
+    public void setDefaultForTraceConfig(String defaultForTraceConfig) {
+        this.defaultForTraceConfig = defaultForTraceConfig;
     }
 }

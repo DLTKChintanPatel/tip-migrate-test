@@ -1,4 +1,4 @@
-// LINT_TAG 793CACF88760BEB9F900E3AEB88AA15DC21724786C02D6F9772E1FD0318AE5A
+// LINT_TAG AE472EC8BB3BF08D6AB77C3B601C89042B8E000C9DDF5BEA06AF56AC34D33F7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -157,6 +157,11 @@ public class TCMCodeMaintenanceService {
                 }
             }
         }
+
+        if(!isNullorEmpty(request.getDefaultForTraceConfig()) && request.getDefaultForTraceConfig().equals("T")) {
+            updatePreviousDefaultForTraceConfigInventoryRecords(tcmInventoryStatus, changedRecords);
+        }
+        tcmInventoryStatus.setDefaultForTraceConfig(request.getDefaultForTraceConfig());
         if (!request.getDfltOpnCntnrTransVal().isEmpty()) {
             tcmInventoryStatus.setDfltOpnCntnrTransVal(request.getDfltOpnCntnrTransVal());
         }
@@ -175,6 +180,29 @@ public class TCMCodeMaintenanceService {
         response.setTcmInventoryStatus(tcmInventoryStatus);
         return response;
     }
+
+    private void updatePreviousDefaultForTraceConfigInventoryRecords(TCMInventoryStatus inventoryStatus, List<TCMInventoryStatus> changedRecords) {
+        List<String> businessUnitList = businessUnitDao.getBusinessUnitList(inventoryStatus.getBusinessUnit());
+        List<TCMInventoryStatus> tcmInventoryStatusList = TCMInventoryStatusDAO.getDefaultForTraceConfigInventoryStatus(businessUnitList);
+        for(TCMInventoryStatus tcmInventoryStatus : tcmInventoryStatusList) {
+            if(tcmInventoryStatus.getTitle().equals(inventoryStatus.getTitle())) {
+                continue;
+            }
+            boolean isExistInChangedList = false;
+            for(TCMInventoryStatus changedTcmInventoryStatus : changedRecords) {
+                if(tcmInventoryStatus.getTcmInvStatPk() == changedTcmInventoryStatus.getTcmInvStatPk()) {
+                    changedTcmInventoryStatus.setDefaultForTraceConfig("F");
+                    isExistInChangedList = true;
+                    break;
+                }
+            }
+            if(!isExistInChangedList) {
+                tcmInventoryStatus.setDefaultForTraceConfig("F");
+                changedRecords.add(tcmInventoryStatus);
+            }
+        }
+    }
+
     
     public TCMInventoryStatusResponseDTO activateOrDeactivateInventoryStatus(TCMInventoryStatusDTO request) throws Exception {
         TCMInventoryStatusResponseDTO response =  new TCMInventoryStatusResponseDTO();
