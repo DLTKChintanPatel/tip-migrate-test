@@ -1,4 +1,4 @@
-// LINT_TAG 915298A2F247C02C0E5C81AEA336C70BEC6A42DF11CCB7FF56B1BC29DEA73B11
+// LINT_TAG 608AF7FDBEC94993DD2E7BD915D607494B1F8529694FC4CA6BD749C384FADA90
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1773,8 +1773,9 @@ public class DMDocumentService {
                                 dmType.getFrequencyNumber(), dmDocument.getBusinessUnit()));
                     }
                     //updates current and saves current into hist
-                    dmDocumentDAO.saveDmDocument(dmDocument);  
-                    
+                    dmDocumentDAO.saveDmDocument(dmDocument);
+                    dmDocumentDAO.saveDmReleasedRecord(dmDocument);
+
                     //AutoLink
                     linkDmDocument(dmDocument);
                 } else {
