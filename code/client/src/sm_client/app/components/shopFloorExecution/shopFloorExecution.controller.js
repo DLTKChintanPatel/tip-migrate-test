@@ -1,4 +1,4 @@
-// LINT_TAG C2CE455963EC572EF2FBC933E19D23F1D563F4D98A2B39A82626F99613D869C7
+// LINT_TAG 4EEF518C08B4B39C450F8B6CBCDA8510CF01568083A447097252611088E18D6F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -583,7 +583,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "loginId":      alternateId,
                 "businessUnit": this.userData.businessUnit
             };
-            return this.dataService.getSfeClockState(params).then(data => {
+            this.clockStatePromise = this.dataService.getSfeClockState(params).then(data => {
                 $log.info('getClockState: ', data);
                 if (data.data.message) {
                     self.warningMessage = data.data.message;
@@ -593,7 +593,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         } else {
-            return this.dataService.getSfeClockState().then(data => {
+            this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
                 $log.info('getClockState: ', data);
                 if (data.data.message) {
                     self.warningMessage = data.data.message;
@@ -610,6 +610,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         }
+        return this.clockStatePromise;
     }
 
     setWorkOrderToWIPIfStatusIsREL(groupManagementInfo) {
@@ -8406,9 +8407,23 @@ class ShopFloorExecutionController extends ComponentController {
         this.$state.reload();
     }
 
-    isIncompletePriorStepOrder(operationStep) {
-        return (!(operationStep.preventIfPriorIncomplete == "T" && operationStep.operationStatus == "A")
-                    && (operationStep.operationStatus != "C" && operationStep.operationStatus != "A" && operationStep.launchExternalType != "P"));
+    isIncompletePriorStepOrder(operationStep, operationStepList) {
+        return (!(operationStep.preventIfPriorIncomplete == "T" && this.isAlternateGroupComplete(operationStep, operationStepList))
+            && (operationStep.operationStatus != "C" && operationStep.launchExternalType != "P"));
+    }
+
+    isAlternateGroupComplete(operationStep, operationStepList) {
+        let alternateGrp = operationStep.alternateGrp;
+        if (alternateGrp === null || alternateGrp === undefined) {
+            return false;
+        }
+        let isComplete = false;
+        operationStepList.forEach(operation => {
+            if (operation.alternateGrp === alternateGrp && operation.operationStatus === "C") {
+                isComplete = true;
+            }
+        });
+        return isComplete;
     }
 
     priorStepOrdersIncomplete(groupManagementInfo) {
@@ -8420,7 +8435,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" && row.operationStatus != "C") {
             let selectedRowIndex = gridData.indexOf(row);
             for (let i = 0; i < selectedRowIndex; i++) {
-                if (this.isIncompletePriorStepOrder(gridData[i])) {
+                if (this.isIncompletePriorStepOrder(gridData[i], gridData)) {
                     incompleteOperation = gridData[i].operationCode;
                     failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
                     // break;

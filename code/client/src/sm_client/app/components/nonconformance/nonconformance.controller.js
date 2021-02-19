@@ -1,4 +1,4 @@
-// LINT_TAG 4EEAF3DD61BA1D3C8CB3AAEE615B220F83D77965825BA9EB01AFD4FFADB27016
+// LINT_TAG 6C77CE13A80FE2B3A1B5D0796E321C708C45630A6B997920C83A3BDD47A44FC0
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -917,17 +917,32 @@ class NonconformanceController extends ComponentController {
         }
     }
 
-    reverseNc() {
+    reverseNc(confirmWorkflowUpdate) {
         if (this.isEditingRecord()) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#warningMessNc').modal('show');
             return;
         }
+
         this.documentReversalNcStatus = this.targetNcStatusForPage();
-        if (this.documentReversalNcStatus) {
-            this.documentReversalCommentModel = "";
-            this.documentReversalAskComments = this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T';
-            angular.element('#documentReversalMess').modal('show');
+        
+        this.isWorkflowManaged = (this.domain.ncData.serialMaster != null && this.domain.ncData.serialMaster.length > 0) &&
+                    (!this.isNullOrEmpty(this.domain.ncData.holdOperationCode) || !this.isNullOrEmpty(this.domain.ncData.reworkOperationCode));
+
+        if (this.domain.isShopFloorNc && !confirmWorkflowUpdate && this.isWorkflowManaged && this.documentReversalNcStatus == 'NEW') {
+            let message = this.getVariMessage("NC_WORKFLOW_WILL_BE_CLEARED");
+            message = message.replace('%1%', this.domain.ncData.ncnumber);
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reverseNc(true);
+                }
+            });
+        } else {
+            if (this.documentReversalNcStatus) {
+                this.documentReversalCommentModel = "";
+                this.documentReversalAskComments = this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T';
+                angular.element('#documentReversalMess').modal('show');
+            }
         }
     }
 
@@ -988,6 +1003,15 @@ class NonconformanceController extends ComponentController {
                 "newNcStatus":  documentReversalNcStatus,
                 "comments":     comments
             };
+            if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
+                params = {
+                    ...params,
+                    "clearNcWorkflow": true,
+                    "operationCode":   this.domain.sfeOperation.woOperationStepRecord.operationCode,
+                    "stepOrder":       this.domain.sfeOperation.woOperationStepRecord.stepOrder,
+                    "stepOrderSub":    this.domain.sfeOperation.woOperationStepRecord.stepOrderSub
+                };
+            }
             this.nonconformanceservice.reverseNc(params).then(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

@@ -45,8 +45,8 @@ input[type="number"] {
      -moz-appearance: textfield;
           appearance: textfield; }
 
-input[type="number"]::-webkit-inner-spin-button, 
-input[type="number"]::-webkit-outer-spin-button { 
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none; }
 
 // a, button, code, div, img, input, label, li, p, pre, select, span, svg, table, td, textarea, th, ul {
@@ -103,9 +103,9 @@ input[type="number"]::-webkit-outer-spin-button {
   font-weight: 400;
   font-display: auto;
   src: url('/fonts/summernote.eot');
-  src: url('/fonts/summernote.eot?#iefix') format("embedded-opentype"), 
-       url('/fonts/summernote.woff2') format("woff2"), 
-       url('/fonts/summernote.woff') format("woff"), 
+  src: url('/fonts/summernote.eot?#iefix') format("embedded-opentype"),
+       url('/fonts/summernote.woff2') format("woff2"),
+       url('/fonts/summernote.woff') format("woff"),
       url('/fonts/summernote.ttf') format("truetype");
 }
 
@@ -237,7 +237,7 @@ fieldset[disabled] .btn-default.active {
 .btn-primary:focus, .btn-primary.focus, .btn-primary:hover {
   color: #ffffff;
   //background-color: #286098;
-  //border-color: #122b40; 
+  //border-color: #122b40;
   background-color: #2F5D8E;
   border-color: #2F5D8E; }
 
@@ -271,7 +271,7 @@ fieldset[disabled] .btn-primary.focus,
 fieldset[disabled] .btn-primary:active,
 fieldset[disabled] .btn-primary.active {
   background-color: #F2F2F2;
-  border-color: #F2F2F2; 
+  border-color: #F2F2F2;
   color:#999999;
   box-shadow: none;
 
@@ -683,7 +683,7 @@ input[type="button"].btn-block {
 .modal-dialog-wide {
   width: 80%!important;
 }
-    
+
 .modal2 {
   display: none;
   overflow: hidden;
@@ -1546,7 +1546,7 @@ $screen-md-min: 992px !default;
   /* Default sidebar menu */
   /* light sidebar menu */ }
 
-  
+
   .page-sidebar .page-sidebar-menu,
   .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu {
     list-style: none;
@@ -2806,7 +2806,7 @@ legend.scheduler-border {
 .dx-scrollbar-vertical .dx-scrollable-scroll {
   height: 50px !important;
   width: 20px !important;
-} 
+}
 
 .tip-blue-background{
     background-color: $tipweb-bg-clr !important;
@@ -3433,11 +3433,11 @@ attachmentbar .noMargin {
 }
 
 .fa-edit:before {
-  content: "\f044"; 
+  content: "\f044";
 }
 
 .fa-database:before {
-  content: "\f1c0"; 
+  content: "\f1c0";
 }
 
 .fa-share:before {
@@ -4206,7 +4206,7 @@ ul.breadcrumb li a:hover {
   height: 14px;
 }
 
-.switch input { 
+.switch input {
   opacity: 0;
   width: 0;
   height: 0;
@@ -4448,7 +4448,7 @@ input[type=checkbox], input[type=radio] {
 @media(max-width:992px){
   .wrapper{
    width:100%;
- } 
+ }
  }
  .panel-heading {
    padding: 0;
@@ -4465,12 +4465,12 @@ input[type=checkbox], input[type=radio] {
    word-spacing:3px;
    text-decoration:none;
  }
- 
+
  .panel-heading.active a:before {
    -webkit-transform: rotate(180deg);
    -moz-transform: rotate(180deg);
    transform: rotate(180deg);
- } 
+ }
 
 //  leftside menu styles
 //  page-sidebar-closed.page-sidebar-fixed>#accordion, .page-sidebar, #accordion:hover .page-sidebar-menu, #accordion > li > a, .page-sidebar.page-sidebar-menu, #accordion > li > a {
@@ -4503,7 +4503,7 @@ input[type=checkbox], input[type=radio] {
 //   font-weight: 300;
 //   background-color: #364150;
 //   color: #BFC1C5;}
- 
+
 //   #accordion > li > a, .white-bg{
 //     background-color: white;
 //     color: black
@@ -4558,8 +4558,8 @@ button.btn.top_iClass {
   background: #F2F2F2;
   border: solid 2px#797979;
   box-shadow: 3px 3px 4px #ccc;
-  
- 
+
+
 }
 
 
@@ -4567,27 +4567,27 @@ button.btn.top_iClass {
   color:#980400 !important;
 }
 
- 
+
 .top_iClass i.glyphicon.glyphicon-minus.noMargin {
   color:#980400 !important;
 }
 
 .top_iClass.btn.ok {
   border: solid 2px #009966 !important;
-  
+
 }
 
 .top_iClass i.glyphicon.glyphicon-ok.noMargin {
-  
+
   color: #009966 !important;
 }
 .top_iClass.btn.cancel {
   border: solid 2px #4070B2 !important;
-  
+
 }
 
 .top_iClass i.glyphicon.glyphicon-remove.noMargin {
- 
+
   color: #4070B2 !important;
 }
 
@@ -4624,18 +4624,18 @@ span.left-menu-icon {
 // .side_Menu li :hover, #accordion li :active {
 //     background-color: #ffffff;
 //     color: #000;
-  
+
 //     overflow: hidden !important;
 
 // }
 
- 
+
 // .page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed > li:hover {
-//     width: 0px !important; 
- 
-   
+//     width: 0px !important;
+
+
 // }
- 
+
 
 //  /* query builder*/
 
@@ -4657,7 +4657,7 @@ span.left-menu-icon {
 //  background-color: #ffffff;
 //     color: #000;
 //     overflow: hidden !important;
-  
+
 // }
 
 .icon-position-1 {
@@ -4704,9 +4704,9 @@ div.camera-modal > div.modal-dialog {
 }
 
 .gt-transaction-in {
-  
+
   .dx-treelist-rowsview {
-    
+
     .dx-treelist-collapsed {
       span:before {
         color: black;
@@ -4757,10 +4757,10 @@ div.camera-modal > div.modal-dialog {
     font-size: 22px;
 }
 
-.dx-datagrid-group-closed {  
+.dx-datagrid-group-closed {
 	color: #3693F8;
     font-size: 22px;
-} 
+}
 
 .dx-datagrid-rowsview .dx-selection.dx-row:hover > tr > td {
   background-color: #307abb;
@@ -4945,8 +4945,8 @@ a.title, a > span.title {
 }
 
 .dx-selection.dx-row,.dx-selection.dx-row:hover{
-  .tip-red-background, .tip-purple-background, .tip-orange-background, 
-  .tip-required-traceability-blue-background, .tip-light-red-background, 
+  .tip-red-background, .tip-purple-background, .tip-orange-background,
+  .tip-required-traceability-blue-background, .tip-light-red-background,
   .tip-gray-background {
     color: $tipweb-normal-clr !important;
   }
@@ -4981,4 +4981,9 @@ a.title, a > span.title {
   cursor: not-allowed !important;
   background-color: #eee;
   opacity: 1;
+}
+
+.dx-datagrid-group-panel .dx-group-panel-message {
+  padding: 0 0 0 0 !important;
+  white-space: normal !important;
 }

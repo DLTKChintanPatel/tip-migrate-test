@@ -112,7 +112,7 @@ class KeywordListController extends KeywordController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.height = 450;
+        gridConfig.height = 275;
 
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
