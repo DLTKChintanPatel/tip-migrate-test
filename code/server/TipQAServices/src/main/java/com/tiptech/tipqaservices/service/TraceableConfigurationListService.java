@@ -1,4 +1,4 @@
-// LINT_TAG 1DCC3C03ECD295B44171F3ACCE2224238F94471AB5FE56E740C85FFE23798430
+// LINT_TAG B5D3D80AF74F5D6F00D3E119C877135C67EBF9757498F005FB51E6682C7DEBB2
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
+import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
@@ -42,12 +43,14 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
+import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
+import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
@@ -76,6 +79,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
@@ -296,6 +300,12 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private SnProcDAO snProcDAO;
+
+    @Autowired
+    private TCMInventoryStatusDAO tcmInventoryStatusDAO;
+
+    @Autowired
+    private TemperatureControlledMaterialService temperatureControlledMaterialService;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -3979,7 +3989,7 @@ public class TraceableConfigurationListService {
         return response;
     }
 
-    public BaseDTO updateInventoryFromTC(TcInventoryUpdateRequestDTO request) {
+    public BaseDTO updateInventoryFromTC(TcInventoryUpdateRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         TcmInventory inventory = tcmInventoryDAO.getTCMInventory(request.getTcmInventoryPk());
         inventory.setShelfLifeExpirationDate(request.getShelfLifeExpirationDate());
@@ -3990,8 +4000,47 @@ public class TraceableConfigurationListService {
         inventory.setRevisedBy(userInfo.getLoginId());
         inventory.setRevision(inventory.getRevision() + 1);
         tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
+        //transactionOut
+        processTransactionOut(inventory);
         return response;
     }
+
+
+    private void processTransactionOut(TcmInventory tcmInventory) throws Exception {
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(tcmInventory.getBusinessUnit());
+        List<TCMInventoryStatus> tcmInventoryStatusList = tcmInventoryStatusDAO.getDefaultForTraceConfigInventoryStatus(businessUnitList);
+        if(tcmInventoryStatusList == null || tcmInventoryStatusList.isEmpty()) {
+            return;
+        }
+        TCMInventoryStatus tcmInventoryStatus = null;
+        for(TCMInventoryStatus inventoryStatus : tcmInventoryStatusList) {
+            if(inventoryStatus.getBusinessUnit().equals(userInfo.getBusinessUnit())) {
+                tcmInventoryStatus = inventoryStatus;
+                break;
+            }
+        }
+        if(tcmInventoryStatus == null) {
+            tcmInventoryStatus = tcmInventoryStatusList.get(0);
+        }
+
+        tcmInventory.setInventoryStatus(tcmInventoryStatus.getTitle());
+        GetInventoryRecordForTransactionOutResponseDTO request = prepareRequestDTOForTransactionOut(tcmInventory);
+        temperatureControlledMaterialService.saveTcmTransactionOutRecord(request);
+        tcmInventoryDAO.saveOrUpdateInventory(tcmInventory, false);
+    }
+
+    private GetInventoryRecordForTransactionOutResponseDTO prepareRequestDTOForTransactionOut(TcmInventory tcmInventory) throws Exception {
+        GetInventoryRecordForTransactionOutResponseDTO requestDTO = new GetInventoryRecordForTransactionOutResponseDTO();
+        List<IMInventoryTransactionRecordDTO> imInventoryTransactionRecordDTOList = new ArrayList<>();
+        IMInventoryTransactionRecordDTO inventoryTransactionRecordDTO = new IMInventoryTransactionRecordDTO();
+        BeanUtils.copyProperties(inventoryTransactionRecordDTO, tcmInventory);
+        BeanUtils.copyProperties(requestDTO, tcmInventory);
+        imInventoryTransactionRecordDTOList.add(inventoryTransactionRecordDTO);
+        requestDTO.setInventoryList(imInventoryTransactionRecordDTOList);
+        requestDTO.setLoginId(userInfo.getLoginId());
+        return requestDTO;
+    }
+
 
     public TcGetResponseDTO getTraceableConfiguration(TcGetLowerRequestDTO requestDTO) throws Exception {
 

@@ -53,6 +53,11 @@
         <property name="alwTransAllocLabWorkOnly" type="string">
             <column name="ALW_TRANS_ALLOC_LAB_WORK_ONLY" length="1" not-null="true" default="'F'"/>
         </property>
+        <property name="defaultForTraceConfig" type="string">
+            <column name="DEFAULT_FOR_TRACE_CONFIG" length="1" default="'F'">
+                <comment> A checkbox value that determines if Inventory out transaction should initiate when traceable configuration completes </comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
