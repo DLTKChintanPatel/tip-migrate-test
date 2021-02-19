@@ -354,6 +354,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
             let self = this;
             angular.forEach( rowKeys, ( row, key ) => {
                 let rIndex = gridGetRowIndexByKey( self.tmBusinessUnitListGridContainer, row );
+                self.jobRecordEdited = true;
                 gridDeleteRow( self.tmBusinessUnitListGridContainer, rIndex );
             } );
         }
@@ -453,6 +454,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                     this.saveData(this.domain.currentRecord);
                     this.selectedRelationKey = null;
                     this.newRelation = false;
+                    this.saveCancelJob();
                 }
             });
         }
