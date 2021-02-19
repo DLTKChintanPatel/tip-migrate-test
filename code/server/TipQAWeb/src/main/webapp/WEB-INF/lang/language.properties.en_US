@@ -10164,4 +10164,6 @@ MULTIPLE_PAGE = Multiple Page
 NC_WORKFLOW_WILL_BE_CLEARED = NC Number %1% Workflow "Hold" will be updated to reflect the currently Selected Step Order, Sub-Step Order, and Operation Code, and the "Rework/Repair Before" information will be cleared. Do you wish to continue?
 SELECT_WORK_ORDER_STEPS = Select Work Order Steps
 PLEASE_SET_THE_INITIAL_DOCUMENT_REVISION=Please set the Initial Document Revision
+DELETE_ROUTING=Delete Routing?
+DEFAULT_FOR_TRACEABLE_CONFIGURATION_COMPLETION = Default for Traceable Configuration Completion
 ENTER_PROGRAM_CODE=Please enter a Program Code
