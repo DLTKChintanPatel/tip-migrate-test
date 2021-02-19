@@ -1,4 +1,4 @@
-// LINT_TAG 3C9F6BCD24DD5C029DA60DE71B9D1C11B20E4C0B999B1F2C8B8C1AA53664A1A7
+// LINT_TAG 78911A6B0024CC0070028860E6E23E2769309A503A731FED40210612A2EE6FB3
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -220,6 +220,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.originalSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
         this.domain.currentSelectedSpecificInstructionRecord = {};
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
+        this.customDataCaptureView = [];
         if (this.isFromMfgPlan
             && !this.isNullOrEmpty(this.mdManufacturingPlanDomain)
             && !this.isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
@@ -993,9 +994,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         for (var n = 0; n < fillElements.length; n++) {
             let elemId = this.getElementIdFromID(fillElements[n].id);
             if (elemId != 0) {
-                let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><div class="row"><span class="form-control-feedback glyphicon glyphicon-remove" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></div><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></div></span>`);
+                let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
                 if (isNaN(fillElements[n].id)) {
-                    html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><span class="form-control-feedback glyphicon glyphicon-remove" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                    html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
                 }
                 let element = document.getElementById(fillElements[n].id);
                 element = angular.element(element);
@@ -1261,9 +1262,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             let htmlCode = '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp';
             $('#summernote').summernote('pasteHTML', htmlCode);
             this.timeout(() => {
-                let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><div class="row"><div class="col-sm-12"><span class="form-control-feedback glyphicon glyphicon-remove" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></div></div><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
                 if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
-                    html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}'}:true"><tipqaui element="element" lang="vm.vari[0]"><span class="form-control-feedback glyphicon glyphicon-remove" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></tipqaui>${this.extraElementArguments()}</span></span>`);
+                    html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
                 }
                 let element = document.getElementById(elementToView.id);
                 element = angular.element(element);
@@ -2015,8 +2016,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     isDuplicateDataSegment(selectedElement) {
-        let elemIdStr = '<span id="' + selectedElement.elementId + '"';
-        return this.specificInstructionRecord.specificInstruction.includes(elemIdStr);
+        let duplicateElement = this.customDataCaptureView.find(elem => elem.elementId == selectedElement.elementId);
+        return duplicateElement;
     }
 
     updateAssetValueInGrid(value) {
@@ -2036,21 +2037,14 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     let toBeDeletedElem = this.customDataCaptureView.find(elem => elem.elementId === element.elementId);
                     if (toBeDeletedElem) {
                         this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(toBeDeletedElem), 1);
-                        // $($("#summernote").summernote("code")).text()
-                        $('#summernote').summernote("code").replace('&nbsp;<span id="' + toBeDeletedElem.elementId + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp;', '');
-                    // this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace('&nbsp;<span id="' + toBeDeletedElem.elementId + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp;', '');
+                        let htmlElem = document.getElementById(toBeDeletedElem.id);
+                        htmlElem = angular.element(htmlElem);
+                        htmlElem.remove();
                     }
                     let tempTimeLapseEvent = this.originalTimeLapseEvents.find(x => x.elementId === element.elementId);
                     if ( tempTimeLapseEvent ) {
                         this.originalTimeLapseEvents.splice( this.originalTimeLapseEvents.indexOf(tempTimeLapseEvent), 1 );
                     }
-                    //Update the Piece Level grid
-                    //TODO: Need to investigate whether we can add piece level element to spec inst
-                    // let updatedColumns = this.generateColumnsFromElements();
-                    // let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
-                    // if (dataGrid) {
-                    //     dataGrid.option("columns", updatedColumns);
-                    // }
                     this.domain.dataModified();
                 }
             });
