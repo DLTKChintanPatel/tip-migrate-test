@@ -1,9 +1,9 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2019
+   Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
        date: 02/19/2021
-    versions: WEB
+    versions: 10.0.0.16
       issue: TWJ-3759
        desc: Add DEFAULT_FOR_TRACE_CONFIG column into TCM_INV_STAT table
   
