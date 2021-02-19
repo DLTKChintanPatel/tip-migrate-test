@@ -1,4 +1,4 @@
-// LINT_TAG 183F81C1AC67272C82BE02296E6431F25006B918CE530D66E894D8F55AC01562
+// LINT_TAG AD7076EB99155CE4D2155562DB422E0D523079467B6A0194D5B988AF825069A
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -349,6 +349,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     triggerDeleteRelation () {
         let dataGrid = getGridInstance( this.tmBusinessUnitListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
+        this.setSelectedDataIndex(selectedRows[0] ? selectedRows[0] : null);
         if ( selectedRows && this.domain.currentSelectedRecord ) {
             let rowKeys = dataGrid.getSelectedRowKeys();
             let self = this;
@@ -434,30 +435,54 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         dataGrid.refresh();
     }
 
-    deleteRelation (record) {
-        if (this.jobRecordEdited) {
-            let locList = [];
-            locList.push(record);
-            let params = {
-                "isDeleting":        true,
-                "tmpersonnelJobDTO": locList,
-                "businessUnit":      this.userData.businessUnit,
-                "pisn":              this.domain.currentSelectedRecord.pisn
-            };
-            this.saveOrUpdatePersonnelJobCode(params).then(data => {
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element("#locationCodeBinLocationWarningModal").modal("show");
-                } else {
-                    this.tmBusinessUnitListData = data.tmpersonnelJobDTO;
-                    this.originalBinRelationData = angular.copy(this.tmBusinessUnitListData);
-                    this.saveData(this.domain.currentRecord);
-                    this.selectedRelationKey = null;
-                    this.newRelation = false;
-                    this.saveCancelJob();
-                }
-            });
+    selectRecordAfterDelete() {
+        if (this.selectedDataIndex == this.tmBusinessUnitListData.length) {
+            this.selectedDataIndex--;
         }
+        if (this.selectedDataIndex > -1) {
+            this.timeout(()=>{
+                let dataGrid = getGridInstance( this.tmBusinessUnitListGridContainer );
+                dataGrid.selectRowsByIndexes(this.selectedDataIndex);
+                dataGrid.refresh();
+            }, 100);
+            this.selectedRelationKey = this.tmBusinessUnitListData[ this.selectedDataIndex ];
+        } else {
+            this.selectedRelationKey = null;
+        }
+    }
+
+    setSelectedDataIndex(record) {
+        if (!record) {
+            return;
+        }
+        this.selectedDataIndex = this.tmBusinessUnitListData.findIndex( data => data.tmJobCodePk == record.tmJobCodePk);
+    }
+
+    deleteRelation (record) {
+        let locList = [];
+        locList.push(record);
+        let params = {
+            "isDeleting":        true,
+            "tmpersonnelJobDTO": locList,
+            "businessUnit":      this.userData.businessUnit,
+            "pisn":              this.domain.currentSelectedRecord.pisn
+        };
+        this.saveOrUpdatePersonnelJobCode(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element("#warningMessTmClass").modal("show");
+            } else {
+                this.tmBusinessUnitListData = data.tmpersonnelJobDTO;
+                this.originalBinRelationData = angular.copy(this.tmBusinessUnitListData);
+                this.domain.currentRecord.tmpersonnelJobDTO = angular.copy(this.originalBinRelationData);
+                this.selectRecordAfterDelete(this.selectedDataIndex);
+                this.saveData(this.domain.currentRecord);
+
+                //this.selectedRelationKey = null;
+                this.newRelation = false;
+                this.saveCancelJob();
+            }
+        });
     }
 
     valChanged () {
