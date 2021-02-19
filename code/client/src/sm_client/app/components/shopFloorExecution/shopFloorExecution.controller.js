@@ -1,4 +1,4 @@
-// LINT_TAG 6C60AFC5C6E45977ABB824DA8C2D9AD755D0BAB08C7FC7D7D75038E5953C7EC0
+// LINT_TAG 4EEF518C08B4B39C450F8B6CBCDA8510CF01568083A447097252611088E18D6F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -583,7 +583,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "loginId":      alternateId,
                 "businessUnit": this.userData.businessUnit
             };
-            return this.dataService.getSfeClockState(params).then(data => {
+            this.clockStatePromise = this.dataService.getSfeClockState(params).then(data => {
                 $log.info('getClockState: ', data);
                 if (data.data.message) {
                     self.warningMessage = data.data.message;
@@ -593,7 +593,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         } else {
-            return this.dataService.getSfeClockState().then(data => {
+            this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
                 $log.info('getClockState: ', data);
                 if (data.data.message) {
                     self.warningMessage = data.data.message;
@@ -610,6 +610,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         }
+        return this.clockStatePromise;
     }
 
     setWorkOrderToWIPIfStatusIsREL(groupManagementInfo) {

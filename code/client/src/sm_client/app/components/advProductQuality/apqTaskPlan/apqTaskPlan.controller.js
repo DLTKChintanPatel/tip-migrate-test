@@ -68,10 +68,16 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.taskPlanTemplateLower = [];
         this.gridCanEdit = !this.isScreenReadOnly() && this.apqRecord.apqStatus === "WP";
         this.isScreenViewOnly = !this.gridCanEdit;
+        this.isTaskPlanRestrictToClose = false;
 
         if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
             this.lockApq(this.apqRecord.apqsn);
             this.subscribeApqRecord();
+        }
+
+        if(this.domain.apqData.apqType.restrictTaskCompletion === 'T' && (this.userData.loginId !== this.apqRecord.apqWhoResp))
+        {
+            this.isTaskPlanRestrictToClose = true;
         }
 
         this.taskDescriptionComment = {
