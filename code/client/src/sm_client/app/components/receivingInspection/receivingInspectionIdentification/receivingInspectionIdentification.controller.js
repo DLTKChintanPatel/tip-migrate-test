@@ -1,4 +1,4 @@
-// LINT_TAG 4F358317A102FD48D4C0E66B41D329E4C8E6EB5208BBBF55671B42284DB158EA
+// LINT_TAG F8974BFB977FBCC5DDE5C6F8934A9E821465D1A80AB4D59EC2290A413A00F339
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -61,6 +61,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.messageDialogBoxService = messageDialogBoxService;
         this.isFromRiUIConfig = false;
         this.findFormLoaded = {};
+        this.savedManufacturer = null;
         if (this.$state.current.name.includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
             this.domain.clear();
@@ -100,6 +101,12 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             this.initializeUILayout();
+        });
+        $scope.$on('SAVE_RECEIVING_INSPECTION_CHANGES', () => {
+            this.transactList = angular.copy(this.domain.modifiedRiIdentRec.transactList);
+            this.saveRITransactList(false, false).then(res => {
+                this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            });
         });
         this.initializeUILayout();
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
@@ -155,6 +162,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.domain.lookUpUIElementById.whoResp.isReadOnly = true;
             }
             //
+            if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+                this.savedManufacturer = this.domain.modifiedRiIdentRec.riRecord.manufacturer;
+            } else {
+                this.savedManufacturer = null;
+            }
             this.loadCustomElementsData();
             if (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn > 0) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -1633,7 +1645,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":                255,
                 "bindValue":                "manufacturer",
-                "ngChangeEventName":        "valueChanged",
+                "ngChangeEventName":        "manufacturerChanged",
                 "isLockIconVisible":        false,
                 "isRequiredIconVisible":    false,
                 "isLookupIconVisible":      true,
@@ -1849,6 +1861,18 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             super.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
         }
         super.valueChanged();
+    }
+
+    manufacturerChanged () {
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.transactList) {
+            this.domain.modifiedRiIdentRec.transactList.forEach(transact => {
+                if (!transact.manufacturer || transact.manufacturer == this.savedManufacturer) {
+                    transact.manufacturer = this.domain.modifiedRiIdentRec.riRecord.manufacturer;
+                }
+            });
+        }
+        this.savedManufacturer = this.domain.modifiedRiIdentRec.riRecord.manufacturer;
+        this.valueChanged();
     }
 
     // find form section
