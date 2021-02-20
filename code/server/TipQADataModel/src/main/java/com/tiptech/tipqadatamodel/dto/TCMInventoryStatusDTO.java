@@ -1,4 +1,4 @@
-// LINT_TAG 10843FCDE164642848EFE90F77DF806D616CA72C5A7D034DB7C3200B39F0E13F
+// LINT_TAG B603623223995ADA6622713C73D091AD22478FFCEC5CBE1E0CAFADBE4B8D283A
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -33,6 +33,7 @@ public class TCMInventoryStatusDTO {
     private String active;
     private String dfltOpnCntnrTransVal;
     private String alwTransAllocLabWorkOnly;
+    private String defaultForTraceConfig;
     
     public Long getTcmInvStatPk() {
         return tcmInvStatPk;
@@ -153,7 +154,15 @@ public class TCMInventoryStatusDTO {
     public void setAlwTransAllocLabWorkOnly(String alwTransAllocLabWorkOnly) {
         this.alwTransAllocLabWorkOnly = alwTransAllocLabWorkOnly;
     }
-    
+
+    public String getDefaultForTraceConfig() {
+        return defaultForTraceConfig;
+    }
+
+    public void setDefaultForTraceConfig(String defaultForTraceConfig) {
+        this.defaultForTraceConfig = defaultForTraceConfig;
+    }
+
     public boolean validate() {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

@@ -1,4 +1,4 @@
-// LINT_TAG ACB78D4BF80DC3D0B70B0D091606F5244489EC9E6316BFC00EF151BA8A271A7
+// LINT_TAG 56BC83F1F0B0EDE74CF0E46D07E68CED0D12BA6963FF32721F1CEA1358536EC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2688,13 +2688,14 @@ public class DMDocumentDAO extends BaseDAO {
         DmRepository dmRepo = getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
         DmReleased dmReleased = new DmReleased();
         org.apache.commons.beanutils.BeanUtils.copyProperties(dmReleased, doc);
-        if (doc.getAlwReleaseSecdOnly().equals("T") && doc.getFilenameSecondary() != null && doc.getDmrsnSecondary() != 0) {
+        if (("T").equals(doc.getAlwReleaseSecdOnly()) && doc.getFilenameSecondary() != null && doc.getDmrsnSecondary() != 0) {
             dmReleased.setDmrsn(doc.getDmrsnSecondary());
             dmReleased.setFilename(doc.getFilenameSecondary());
         }
         if(!isNull(dmRepo)){
            dmReleased.setDocumentStoredAs(dmRepo.getDocumentStoredAs());
         }
+        logger.info("Release Doc:" + dmReleased.toString());
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try {
@@ -2714,6 +2715,7 @@ public class DMDocumentDAO extends BaseDAO {
         } finally {
             session.close();
         }
+        logger.info("Release Doc commit status:"  + isSuccess.toString());
         return isSuccess;
     }
     
