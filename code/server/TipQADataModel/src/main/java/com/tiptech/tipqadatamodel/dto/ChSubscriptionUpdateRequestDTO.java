@@ -1,4 +1,4 @@
-// LINT_TAG 10D5FECC51997A71B88C5EF621D7CDAF21C66A55A5B147F13CB6C0A8C3910708
+// LINT_TAG 11AF64F42EB026338028FBB5F7EB2DAFED63CC0542103A1D170266F3A480F5C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ public class ChSubscriptionUpdateRequestDTO extends BaseRequestDTO{
     private long chSubscriptionRelationPk;
     private String loginId;
     private String subscriptionIdent;
+    private long chsn;
 
     public long getChSubscriptionRelationPk() {
         return chSubscriptionRelationPk;
@@ -38,4 +39,11 @@ public class ChSubscriptionUpdateRequestDTO extends BaseRequestDTO{
         this.subscriptionIdent = subscriptionIdent;
     }
 
+    public long getChsn() {
+        return chsn;
+    }
+
+    public void setChsn(long chsn) {
+        this.chsn = chsn;
+    }
 }
