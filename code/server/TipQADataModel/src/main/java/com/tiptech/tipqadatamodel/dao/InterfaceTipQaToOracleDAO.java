@@ -1666,6 +1666,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     tx.commit();
                     response = nextSequence;
                 //}
+
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Delivering Transaction: " + record.getQaOrderNumber()+ ", Qty: " + deliveryQty + ", To the following Location: " + locatorFields[2]
+                                + ", Locator: " + locatorFields[1] + ", LocatorID: " + locatorFields[0]
+                                + ", Project: " + riPoDistribution.getProject(), logs);
             }
 
 
