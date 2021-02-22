@@ -1,9 +1,10 @@
-// LINT_TAG 1890A2F9D04966EE25008958DBC09227C5E3D6F498D8CD8A36EFF12842051302
+// LINT_TAG 881BE9A86DA9ACC8BC35314CF407A4D3B43FC73E23DF97909A23F358C2CB0F4F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
@@ -46,6 +47,8 @@ import com.tiptech.tipqaservices.dto.TcInventoryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
+import com.tiptech.tipqaservices.dto.TcMassApproveRequestDTO;
+import com.tiptech.tipqaservices.dto.TcMassApproveResponseDTO;
 import com.tiptech.tipqaservices.dto.TcShelfLifeUpdateDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TcShelfLifeUpdateDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
@@ -1108,4 +1111,34 @@ public class TraceableConfigurationController {
         return response;
     }
 
+    @RequestMapping(value = "tc/getTcCompletionApprovalRecords", method = RequestMethod.PUT)
+    public SnUpperLevelListRepsonseDTO traceableConfigurationList(@RequestBody BaseRequestDTO request) {
+        SnUpperLevelListRepsonseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTcCompletionApprovalRecords(request);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new SnUpperLevelListRepsonseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/massApproveTc", method = RequestMethod.PUT)
+    public @ResponseBody
+    TcMassApproveResponseDTO massApproveTc (@RequestBody TcMassApproveRequestDTO request) {
+        TcMassApproveResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                return deviceApprovalService.massApproveTc(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcMassApproveResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

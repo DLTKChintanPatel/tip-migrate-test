@@ -10167,3 +10167,6 @@ PLEASE_SET_THE_INITIAL_DOCUMENT_REVISION=Please set the Initial Document Revisio
 DELETE_ROUTING=Delete Routing?
 DEFAULT_FOR_TRACEABLE_CONFIGURATION_COMPLETION = Default for Traceable Configuration Completion
 ENTER_PROGRAM_CODE=Please enter a Program Code
+CREATE_LIST_OF_TRACEABLE_CONFIGURATIONS_ELIGIBLE_FOR_COMPLETION_APPROVAL=Would you like to create a list of Traceable Configurations eligible for Completion and Approval?
+MASS_COMPLETION=Mass Completion
+TRACEABLE_CONFIGURATION_COMPLETION_AND_APPROVAL=Traceable Configuration Completion and Approval
