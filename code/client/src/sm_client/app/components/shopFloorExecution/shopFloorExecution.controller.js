@@ -1,4 +1,4 @@
-// LINT_TAG 4EEF518C08B4B39C450F8B6CBCDA8510CF01568083A447097252611088E18D6F
+// LINT_TAG 50373814871C54C61D0081D9CE0377CA35142B9AAE4B74088A96602C3A663C30
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -256,6 +256,19 @@ class ShopFloorExecutionController extends ComponentController {
                     saveSplitterPosition('ShopFloorSplitter');
                 }
             }
+        });
+
+        $(document).ready(() => {
+            $("#supervisorOverride").keyup((event) => {
+                if (!self.expirationWarningFromMaterialAllocationLoad && "shopfloorexecution" === self.name) {
+                    self.checkAuthenticationModalEvent(self, event, document.activeElement.id, 'supervisorOverride');
+                }
+            });
+            $("#witnessAuthenticate").keyup((event) => {
+                if ("shopfloorexecution" === self.name) {
+                    self.checkAuthenticationModalEvent(self, event, document.activeElement.id, 'witnessAuthenticate');
+                }
+            });
         });
 
         // rjw: need to reload the WO & operations when something changes in NC, IP or TI
@@ -1824,53 +1837,61 @@ class ShopFloorExecutionController extends ComponentController {
         this.materialExpirSupOverrideFlag = false;
         angular.element("#skillLevelModal").modal("hide");
         angular.element("#supervisorOverride").modal("show");
+        $("#loginIdInput").trigger("focus");
+        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            $("#loginIdInput").select();
+        }
     }
 
-    validateSupervisor() {
-        if (this.supervisorLoginId && this.supervisorPassword) {
+    validateSupervisor(scope = this) {
+        if (scope.supervisorLoginId && scope.supervisorPassword) {
             let params = {
-                "loginId":  this.supervisorLoginId,
-                "password": this.supervisorPassword
+                "loginId":  scope.supervisorLoginId,
+                "password": scope.supervisorPassword
             };
-            this.dataService.supervisorAuthenticate(params).then(data => {
-                if (this.materialExpirSupOverrideFlag === true) {
+            scope.dataService.supervisorAuthenticate(params).then(data => {
+                if (scope.materialExpirSupOverrideFlag === true) {
                     if (data.data.message == "INVALID_LOGIN_PASS") {
-                        this.authenticateWarningMessage = this.vari[0].INVALID_LOGINID_PASSWORD;
-                        this.errorMessageShow = true;
+                        scope.authenticateWarningMessage = scope.vari[0].INVALID_LOGINID_PASSWORD;
+                        scope.errorMessageShow = true;
                     } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
-                        this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
-                        this.errorMessageShow = true;
+                        scope.authenticateWarningMessage = scope.vari[0].CONTACT_SYSTEM_ADMIN;
+                        scope.errorMessageShow = true;
                     } else if (data.data.message == "USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE") {
-                        this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
-                        this.errorMessageShow = true;
+                        scope.authenticateWarningMessage = scope.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
+                        scope.errorMessageShow = true;
                     } else if (data.data.message) {
-                        this.authenticateWarningMessage = data.data.message;
-                        this.errorMessageShow = true;
+                        scope.authenticateWarningMessage = data.data.message;
+                        scope.errorMessageShow = true;
                     } else {
-                        this.errorMessageShow = false;
-                        this.supervisorAuthenticateSuccess = true;
-                        this.resultsAttachSettings.isViewOnly = false;
+                        scope.errorMessageShow = false;
+                        scope.supervisorAuthenticateSuccess = true;
+                        scope.resultsAttachSettings.isViewOnly = false;
                     }
                 } else {
                     if (data.data.message == "INVALID_LOGIN_PASS") {
-                        this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
-                        this.errorMessageShow = true;
+                        scope.authenticateWarningMessage = scope.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
+                        scope.errorMessageShow = true;
                     } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
-                        this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
-                        this.errorMessageShow = true;
+                        scope.authenticateWarningMessage = scope.vari[0].CONTACT_SYSTEM_ADMIN;
+                        scope.errorMessageShow = true;
                     } else if (data.data.message) {
-                        this.authenticateWarningMessage = data.data.message;
-                        this.errorMessageShow = true;
+                        scope.authenticateWarningMessage = data.data.message;
+                        scope.errorMessageShow = true;
                     } else {
-                        this.errorMessageShow = false;
-                        this.supervisorAuthenticateSuccess = true;
-                        this.resultsAttachSettings.isViewOnly = false;
+                        scope.errorMessageShow = false;
+                        scope.supervisorAuthenticateSuccess = true;
+                        scope.resultsAttachSettings.isViewOnly = false;
                     }
                 }
             });
         } else {
-            this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_PASS;
-            this.errorMessageShow = true;
+            scope.authenticateWarningMessage = scope.vari[0].INVALID_LOGIN_PASS;
+            scope.errorMessageShow = true;
+            $("#loginIdInput").trigger("focus");
+            if (!scope.isNullOrEmptyString(scope.supervisorLoginId)) {
+                $("#loginIdInput").select();
+            }
         }
     }
 
@@ -4763,7 +4784,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.witnessHistComments = "";
         this.forceSelectFirstRow = true;
         angular.element("#witnessModal").modal("show");
-        this.setFocusToBarcodeInput("barCodeInputWitnessModal");
+        $("#witnessLoginId").trigger("focus");
         this.witnessHistConfig = this.getWitnessHistConfig();
     }
 
@@ -4789,34 +4810,38 @@ class ShopFloorExecutionController extends ComponentController {
         return operationValue;
     }
 
-    authWitnessLogin() {
-        this.witnessSerialSet = false; //used to determine how witness serial assign is used.
-        this.ssoAuth = false;
+    authWitnessLogin(scope = this) {
+        let self = scope;
+        self.witnessSerialSet = false; //used to determine how witness serial assign is used.
+        self.ssoAuth = false;
         //TODO sso logic
-        if (this.ssoAuth) {
+        if (self.ssoAuth) {
             //TODO when ssoAuth is done, just add in here
+        } else if (self.isNullOrEmptyString(self.witnessLoginId) || self.isNullOrEmptyString(self.witnessPassword) ) {
+            self.warningMessage = self.vari[0].INVALID_LOGIN_PASS;
+            self.focusId = 'witnessLoginId';
+            angular.element('#sfeWarningMess').modal('show');
         } else {
-            let approvalGroup = this.getCurrentOperationInfoOperationValue('approvalGroup');
+            let approvalGroup = self.getCurrentOperationInfoOperationValue('approvalGroup');
             let params = {
-                "loginId":       this.witnessLoginId,
-                "password":      this.witnessPassword, //TODO encrypt somehow?
-                "businessUnit":  this.userData.businessUnit,
+                "loginId":       self.witnessLoginId,
+                "password":      self.witnessPassword, //TODO encrypt somehow?
+                "businessUnit":  self.userData.businessUnit,
                 "approvalGroup": approvalGroup,
             };
-            var self = this;
-            this.dataService.supervisorAuthenticate(params).then(data => {
-                if (data.data.message == "INVALID_LOGIN_PASS") {
-                    self.warningMessage = self.vari[0].INVALID_LOGIN_PASS;
-                    angular.element('#sfeWarningMess').modal('show');
-                } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
-                    self.warningMessage = self.vari[0].CONTACT_SYSTEM_ADMIN;
-                    angular.element('#sfeWarningMess').modal('show');
-                } else if (data.data.message == 'LOGIN_ID_NOT_ASSOCIATED_WITH_AUTHORIZED_APPROVAL_GROUP') {
-                    self.warningMessage = self.vari[0].LOGIN_ID_NOT_ASSOCIATED_WITH_AUTHORIZED_APPROVAL_GROUP;
+            self.dataService.supervisorAuthenticate(params).then(data => {
+                if(data.data.message){
+                    if (data.data.message == "INVALID_LOGIN_PASS") {
+                        self.warningMessage = self.vari[0].INVALID_LOGIN_PASS;
+                    } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
+                        self.warningMessage = self.vari[0].CONTACT_SYSTEM_ADMIN;
+                    } else if (data.data.message == 'LOGIN_ID_NOT_ASSOCIATED_WITH_AUTHORIZED_APPROVAL_GROUP') {
+                        self.warningMessage = self.vari[0].LOGIN_ID_NOT_ASSOCIATED_WITH_AUTHORIZED_APPROVAL_GROUP;
+                        self.focusId = 'witnessLoginId';
+                    } else if (data.data.message) {
+                        self.warningMessage = self.getVariMessage(data.data.message);
+                    }
                     self.focusId = 'witnessLoginId';
-                    angular.element('#sfeWarningMess').modal('show');
-                } else if (data.data.message) {
-                    self.warningMessage = self.getVariMessage(data.data.message);
                     angular.element('#sfeWarningMess').modal('show');
                 } else {
                     self.witnessAuthenticated = true;
@@ -5693,12 +5718,19 @@ class ShopFloorExecutionController extends ComponentController {
             batchNumber = batchRecord.batchNumber;
         }
         this.pieceLevelElementsGridData = [];
-        let workOrderQty = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty : groupManagementInfo.workOrderQty;
-        if (workOrderQty > 0) {
+        let qty = this.objectIsEmpty(groupManagementInfo) ?
+            (this.domain.currentSelectedBatch ?
+                this.domain.currentSelectedBatch.quantity : this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty)
+            : groupManagementInfo.quantity;
+        if (qty > 0) {
             //Generate row for each serialnumber
-            for (let i = 0; i < workOrderQty; i++ ) {
+            for (let i = 0; i < qty; i++ ) {
                 let rowData = {
-                    "serialNum": (this.serialNumbersGridData && this.serialNumbersGridData[i] && this.serialNumbersGridData[i].serialnum) ? this.serialNumbersGridData[i].serialnum : "Piece " + ( i + 1 )
+                    "serialNum":
+                        (this.domain.currentBatchSerialNumbers
+                            && this.domain.currentBatchSerialNumbers[i]
+                            && this.domain.currentBatchSerialNumbers[i].serialnum)
+                            ? this.domain.currentBatchSerialNumbers[i].serialnum : "Piece " + ( i + 1 )
                 };
                 this.pieceLevelElementsGridData.push(rowData);
             }
@@ -6312,17 +6344,21 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.dataToSave = dataToSaveOperationLevel;
         }
+        this.validateCustomElementsDataIndex = 0;
+        this.validateCustomElementsDataGroupManagementInfo = groupManagementInfo;
+        this.validateCustomElementsDataSpecificElementSet = specificElemSet;
         this.validateCustomElementsData(this.dataToSave, groupManagementInfo, specificElemSet);
     }
 
     validateCustomElementsData(dataToSave, groupManagementInfo, specificElemSet) {
         let failed = false;
         let customElementSource = this.objectIsEmpty(groupManagementInfo) ? this.customDataCaptureView : this.customDataCaptureInstView;
-        for (var i = 0; i <= dataToSave.length - 1; i++) {
+        for (let i = this.validateCustomElementsDataIndex; i <= dataToSave.length - 1; i++) {
             if ( dataToSave[i].numberValue && ((dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue))) {
                 let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
                 this.customeDatawarningMessage = this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
                 this.customeDatawarningMessage = this.customeDatawarningMessage.replace('%2%', range);
+                this.validateCustomElementsDataIndex = i;
                 angular.element('#customeDataWarningMessYesNo').modal('show');
                 failed = true;
                 return;
@@ -6352,7 +6388,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     customedataModalContinue() {
         angular.element('#customeDataWarningMessYesNo').modal('hide');
-        this.saveCustomElementsData(this.dataToSave);
+        this.validateCustomElementsDataIndex++;
+        this.validateCustomElementsData(this.dataToSave, this.validateCustomElementsDataGroupManagementInfo, this.validateCustomElementsDataSpecificElementSet);
     }
 
     saveCustomElementsData(dataToSave, groupManagementInfo) {
@@ -16042,6 +16079,8 @@ class ShopFloorExecutionController extends ComponentController {
     witnessModalTabChange(event, tabId) {
         if (tabId == 'witnessHistory') {
             this.getWitnessTransQuantityWithLoginIdDetails();
+        } else if (tabId == 'witnessAuthenticate') {
+            $("#witnessLoginId").trigger("focus");
         }
         openTab(event, tabId);
     }
@@ -16398,6 +16437,61 @@ class ShopFloorExecutionController extends ComponentController {
         }
         params.serialNumbers = serialList;
         return params;
+    }
+
+    checkAuthenticationModalEvent(scope = this, event, currentlyFocusedId, modalId) {
+        if (event.keyCode == 13) {
+            scope.carriageReturnPressed(scope, currentlyFocusedId, modalId);
+        } else if (event.keyCode == 9) {
+            scope.tabPressed(scope, currentlyFocusedId, modalId);
+        }
+    }
+
+    carriageReturnPressed(scope = this, id, modalId) {
+        let idsOnCurrentModal = [];
+        let currentModalAction = function() {};
+        if (modalId === 'supervisorOverride') {
+            idsOnCurrentModal = [ "loginIdInput", "passwordInput", "authenticateSupervisor" ];
+            currentModalAction = scope.validateSupervisor;
+        } else if (modalId === 'witnessAuthenticate') {
+            idsOnCurrentModal = [ "witnessLoginId", "witnessPassword", "witnessAuthenticate" ];
+            currentModalAction = scope.authWitnessLogin;
+        }
+
+        switch (id) {
+            case idsOnCurrentModal[0]:
+                $("#" + idsOnCurrentModal[1]).trigger("focus");
+                break;
+            case idsOnCurrentModal[1]:
+            case idsOnCurrentModal[2]:
+                currentModalAction(scope);
+                break;
+            default:
+                $("#" + idsOnCurrentModal[0]).trigger("focus");
+                break;
+        }
+    }
+
+    tabPressed(scope = this, id, modalId) {
+        let idsOnCurrentModal = [];
+        let currentModalAction = function() {};
+        if (modalId === 'supervisorOverride') {
+            idsOnCurrentModal = [ "loginIdInput", "passwordInput", "authenticateSupervisor" ];
+            currentModalAction = scope.validateSupervisor;
+        } else if (modalId === 'witnessAuthenticate') {
+            idsOnCurrentModal = [ "witnessLoginId", "witnessPassword", "witnessAuthenticate" ];
+            currentModalAction = scope.authWitnessLogin;
+        }
+
+        switch (id) {
+            case idsOnCurrentModal[1]:
+                break;
+            case idsOnCurrentModal[2]:
+                currentModalAction(scope);
+                break;
+            default:
+                break;
+        }
     }
 }
 

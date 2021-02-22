@@ -1,4 +1,4 @@
-// LINT_TAG 474C6614BCBFEAAEEEEE3C52974445ADBBDDE0D743D2B6838B03C8FCA90E5154
+// LINT_TAG B86ED2DC59F69714677EBDD9EDAC89A04E2C437BC661DDF06FD8521A87C6597D
 /**
  * Base controller class
  */
@@ -2314,6 +2314,33 @@ class ComponentController {
             return value.toFixed(place);
         } else {
             return value;
+        }
+    }
+
+    carriageReturnPressed(scope = this, id) {
+        switch (id) {
+            case "loginIdInput":
+                $("#passwordInput").trigger("focus");
+                break;
+            case "passwordInput":
+            case "authenticateSupervisor":
+                scope.validateSupervisor();
+                break;
+            default:
+                $("#loginIdInput").trigger("focus");
+                break;
+        }
+    }
+
+    tabPressed(scope = this, id) {
+        switch (id) {
+            case "passwordInput":
+                break;
+            case "authenticateSupervisor":
+                scope.validateSupervisor();
+                break;
+            default:
+                break;
         }
     }
 }

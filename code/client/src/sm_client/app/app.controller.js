@@ -4175,11 +4175,11 @@ class AppController extends ComponentController {
                                 "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtToolLimitationCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtToolLimitationCode262.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPageForGt('GTtsToolStatus232'),
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtStatusCodes262'),
                                 "name":       lang.ASSET_STATUS,
                                 "url":        "app.codemaintenance.assetstatus.assetstatusquery",
                                 "parentName": "app.codemaintenance.assetstatus",
-                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTtsToolStatus232 ? this.userData.gtData.gtAccessMap.GTtsToolStatus232.accessType : "N"
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtStatusCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtStatusCodes262.accessType : "N"
                             },
                             {
                                 "isVisible":  this.userCanViewPageForGt('GTfrmGtFedSupplyClass262'),

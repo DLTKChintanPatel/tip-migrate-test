@@ -1,4 +1,4 @@
-// LINT_TAG 1AE355EFA3107DF03EBE8F18EF4963015BA496679184212A21A0A9C88DD25D23
+// LINT_TAG 66178A1DC80E0557DA8897FD98519B018B1BEC5E5B85CCAC3C7BF173C52F4842
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -61,6 +61,17 @@ class TcmTransactionInController extends ComponentController {
         this.getTcmSetup();
         this.tempInventoryGridData = [];
         this.materialExpirSupOverrides = [];
+
+        $(document).ready(() => {
+            $("#supervisorOverride").keyup((event) => {
+                let currentlyFocusedId = document.activeElement.id;
+                if (event.keyCode == 13) {
+                    self.carriageReturnPressed(self, currentlyFocusedId);
+                } else if (event.keyCode == 9) {
+                    self.tabPressed(self, currentlyFocusedId);
+                }
+            });
+        });
     }
 
     getTcmSetup() {
@@ -743,6 +754,10 @@ class TcmTransactionInController extends ComponentController {
         this.drawRedBorder = false;
         this.materialExpirSupOverrideFlag = true;
         angular.element("#supervisorOverride").modal("show");
+        $("#loginIdInput").trigger("focus");
+        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            $("#loginIdInput").select();
+        }
     }
 
     validateSupervisor() {
@@ -773,6 +788,7 @@ class TcmTransactionInController extends ComponentController {
         } else {
             this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_PASS;
             this.errorMessageShow = true;
+            $("#loginIdInput").trigger("focus");
         }
     }
 

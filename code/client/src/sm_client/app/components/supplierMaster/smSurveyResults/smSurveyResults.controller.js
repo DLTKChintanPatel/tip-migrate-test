@@ -1,4 +1,4 @@
-// LINT_TAG 43B066060D19D6EF0BF842E082FBD5CB0D2E51A1647E5F75C2A192D183F74AFD
+// LINT_TAG 948763C94484192AE895206A87EA4F18CFD15CBCD8992D8BA5A52F816099CB5C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -32,7 +32,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { "data": this.warningMessage });
-        } else if (this.domain.accessMap.tsSurveyResults7 == "E") {
+        } else if (this.domain.accessMap.tsSurveyResults7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
@@ -337,7 +337,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "surveyLast",
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "DATE_LAST_SURVEYED"
+                "helpdoc_key":       "DATE_LAST_SURVEYED"
             },
             {
                 "id":                      "surveyBy",
@@ -353,7 +353,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownSurveyBy",
                 "ngChangeEventName":       "dataModified",
-                "helpdoc_key": "SURVEY_BY"
+                "helpdoc_key":             "SURVEY_BY"
             },
             {
                 "id":                "appClass",
@@ -368,7 +368,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "bindValue":         "appClass",
                 "ngChangeEventName": "dataModified",
                 "ngClickEventName":  "openSurveyApprovalFind",
-                "helpdoc_key": "SURVEY_APPROVAL_CLASS"
+                "helpdoc_key":       "SURVEY_APPROVAL_CLASS"
             },
             {
                 "id":                "surveyNext",
@@ -381,7 +381,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "surveyNext",
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "DATE_SURVEY_DUE"
+                "helpdoc_key":       "DATE_SURVEY_DUE"
             },
             {
                 "id":                "sfollowDue",
@@ -394,7 +394,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "sfollowDue",
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "DATE_FOLLOW_UP_DUE"
+                "helpdoc_key":       "DATE_FOLLOW_UP_DUE"
             },
             {
                 "id":                "surveyType",
@@ -408,7 +408,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "surveyType",
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "SURVEY_TYPE"
+                "helpdoc_key":       "SURVEY_TYPE"
             },
             {
                 "id":                "sfollowDone",
@@ -421,7 +421,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "sfollowDone",
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "DATE_FOLLOW_UP_COMPLETED"
+                "helpdoc_key":       "DATE_FOLLOW_UP_COMPLETED"
             },
             {
                 "id":                "surveyReq",
@@ -435,7 +435,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "surveyReq",
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "SURVEY_REQUIRED"
+                "helpdoc_key":       "SURVEY_REQUIRED"
             },
             {
                 "id":                "certificationFlag",
@@ -448,7 +448,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "certificationFlag",
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "CERTIFIED_SUPPLIER"
+                "helpdoc_key":       "CERTIFIED_SUPPLIER"
             },
             {
                 "id":                      "comments",
@@ -465,7 +465,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "attachmentSaveEventName": "saveCommentsAttachments",
                 "ngChangeEventName":       "updateCommentsText",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "helpdoc_key": "COMMENTS_GLOBAL"
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             }
 
         ];
@@ -482,7 +482,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "amsn",
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "SEQUENCE_NUMBER"
+                "helpdoc_key":       "SEQUENCE_NUMBER"
             },
             {
                 "id":                "pcntMaxWeighted",
@@ -495,7 +495,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "pcntMaxWeighted",
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "PERCENT_MAX_WEIGHTED_SCORE"
+                "helpdoc_key":       "PERCENT_MAX_WEIGHTED_SCORE"
             },
             {
                 "id":                "pcntPassed",
@@ -508,7 +508,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "pcntPassed",
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "PERCENT_QUANTITY_PASSED"
+                "helpdoc_key":       "PERCENT_QUANTITY_PASSED"
             },
         ];
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 40205E16A1AB8694D2B95741CC5E4516CA08578FFB9C3A11577467AC3233E56F
+// LINT_TAG 3852CBC0E9C2A2E8E82CFB1220E9AFF698D2F3D13A5660B75C1FC60C64BFA6F
 'use strict';
 import $log from 'hlog';
 import InventoryStatusController from '../inventoryStatus.controller';
@@ -153,7 +153,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                 "inActive":                 'F',
                 "rStatus":                  "A",
                 "alwTransAllocLabWorkOnly": "F",
-                'defaultForTraceConfig':    'F',
+                'defaultForTraceConfig':    'F'
             };
 
             this.disabledState = {
@@ -187,13 +187,6 @@ class InventoryStatusFormViewController extends InventoryStatusController {
     valueChanged() {
         this.domain.formMode = this.enums.FROM_MODE_EDIT;
         this.domain.setEditModeBtnState();
-        this.updateDefaultForTraceConfigValue();
-    }
-
-    updateDefaultForTraceConfigValue() {
-        if (this.isDefaultForTraceDisable()) {
-            this.defaultForTraceConfig = false;
-        }
     }
 
     cancelEditChanges() {
@@ -263,7 +256,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                         });
                     }
                     if (inventoryStatusRecord.defaultForTraceConfig === "T") {
-                        this.updateDefaultTracecinfigRecord(inventoryStatusRecord);
+                        this.updateDefaultTraceConfigRecord(inventoryStatusRecord);
                     }
                     inventoryStatusRecord.revisedAt = self.dateToFrmtDateDetailed(inventoryStatusRecord.authoredAt);
                     inventoryStatusRecord.revisedBy = inventoryStatusRecord.author;
@@ -295,7 +288,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                         });
                     }
                     if (inventoryStatusRecord.defaultForTraceConfig === "T") {
-                        this.updateDefaultTraceconfigRecord(inventoryStatusRecord);
+                        this.updateDefaultTraceConfigRecord(inventoryStatusRecord);
                     }
                     inventoryStatusRecord.revisedAt = self.dateToFrmtDateDetailed(inventoryStatusRecord.authoredAt);
                     inventoryStatusRecord.revisedBy = inventoryStatusRecord.author;
@@ -312,7 +305,23 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         }
     }
 
-    updateDefaultTraceconfigRecord(inventoryStatusRecord) {
+    outStatusChanged () {
+        this.valueChanged();
+        this.updateDefaultForTraceConfigValue();
+    }
+
+    preventCheckOutValueChanged () {
+        this.valueChanged();
+        this.updateDefaultForTraceConfigValue();
+    }
+
+    updateDefaultForTraceConfigValue() {
+        if (this.isDefaultForTraceDisable()) {
+            this.defaultForTraceConfig = false;
+        }
+    }
+
+    updateDefaultTraceConfigRecord(inventoryStatusRecord) {
         this.domain.originalGridData.forEach(record => {
             if (inventoryStatusRecord.title !== record.title) {
                 record.defaultForTraceConfig = "F";
@@ -321,7 +330,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
     }
 
     isDefaultForTraceDisable() {
-        return this.record && (this.record.status !== "OUT" || this.preventCheckOut);
+        return this.disabledState.inventoryStatusDesc  || (this.record && (this.record.status !== "OUT" || this.preventCheckOut));
     }
 }
 

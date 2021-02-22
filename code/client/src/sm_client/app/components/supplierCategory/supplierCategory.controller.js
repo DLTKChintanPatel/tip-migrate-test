@@ -1,4 +1,4 @@
-// LINT_TAG 9E3971478465DEA636983594C57B911785C97503E07157FE8D4AC77905A0BE8F
+// LINT_TAG 1868C4578CD802C8F719F0D4C1587E76441118302442B890E6A96D83AFA0A70D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1506,10 +1506,10 @@ class SupplierCategoryController extends ComponentController {
 
     openHistoryTab(event2) {
         this.uiConfigTabActive = false;
-        var dataGrid = getGridInstance(this.historyGridContainer);
-        dataGrid.refresh();
+        let dataGrid = getGridInstance(this.historyGridContainer);
         this.$state.go("app.suppliercategory");
         this.$timeout(()=> {
+            dataGrid.refresh();
             openTab(event2, 'history');
         }, 300);
     }

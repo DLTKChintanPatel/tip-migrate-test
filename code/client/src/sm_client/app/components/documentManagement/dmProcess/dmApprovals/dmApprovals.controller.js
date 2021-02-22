@@ -1,4 +1,4 @@
-// LINT_TAG BFB91E5FE59EA24915BF2846C5A62D004DCADFD34FC309218190F4B79E13E8B
+// LINT_TAG 293719B278552E33E181F675645B28A75A79E6A37D3A20D0791C3BA3D58C32F5
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -119,7 +119,8 @@ class DmApprovalsController extends dmProcessController {
     }
 
     applyMenuItemAccess() {
-        if (this.userData.menuAccessMap.DMtsApprovals659.accessType === "E" && this.domain.screenViewOnly == false && this.hasTypeEditAccess()) {
+        if (this.userData.menuAccessMap.DMtsApprovals659 && this.userData.menuAccessMap.DMtsApprovals659.accessType === "E"
+        && this.domain.screenViewOnly == false && this.hasTypeEditAccess()) {
             this.isStatusViewOnly = false;
         } else {
             this.isStatusViewOnly = true;

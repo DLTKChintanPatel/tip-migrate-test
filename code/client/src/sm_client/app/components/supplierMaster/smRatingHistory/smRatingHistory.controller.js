@@ -1,4 +1,4 @@
-// LINT_TAG 723B7AA4C6B265BB7FF6FE12DE4A8338166D4F54296F6C09A0CFC17A10E4A63B
+// LINT_TAG 2500EA6EE4C65F08C21A72701EAE9BB4813E7D558FBD13068CDCDE3795F619C3
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -23,7 +23,7 @@ class SmRatingHistoryController extends SupplierMasterController {
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { "data": this.warningMessage });
-        } else if (this.domain.accessMap.tsRatingHistory7 == "E") {
+        } else if (this.domain.accessMap.tsRatingHistory7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;

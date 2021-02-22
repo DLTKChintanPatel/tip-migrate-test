@@ -1,4 +1,4 @@
-// LINT_TAG D7CE01BDB779D0589CF7C6DD2124B3E4E5DDB5A6BA165A95F46F17E9ABCAAB4B
+// LINT_TAG 1CEE497E0FFB1F3DFEF146E8AA0775EE9C4DF34B05E87C1004483B7A07D67C78
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -74,6 +74,17 @@ class TcmTransactionOutController extends ComponentController {
         this.availableMaterialList = [];
         this.availableMaterialAvailableQty = 0;
         this.getLocationCodesList();
+
+        $(document).ready(() => {
+            $("#supervisorOverride").keyup((event) => {
+                let currentlyFocusedId = document.activeElement.id;
+                if (event.keyCode == 13) {
+                    self.carriageReturnPressed(self, currentlyFocusedId);
+                } else if (event.keyCode == 9) {
+                    self.tabPressed(self, currentlyFocusedId);
+                }
+            });
+        });
     }
 
     getTcmSetup() {
@@ -935,6 +946,10 @@ class TcmTransactionOutController extends ComponentController {
         this.drawRedBorder = false;
         this.materialExpirSupOverrideFlag = true;
         angular.element("#supervisorOverride").modal("show");
+        $("#loginIdInput").trigger("focus");
+        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            $("#loginIdInput").select();
+        }
     }
 
     validateSupervisor() {
@@ -965,6 +980,7 @@ class TcmTransactionOutController extends ComponentController {
         } else {
             this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_PASS;
             this.errorMessageShow = true;
+            $("#loginIdInput").trigger("focus");
         }
     }
 

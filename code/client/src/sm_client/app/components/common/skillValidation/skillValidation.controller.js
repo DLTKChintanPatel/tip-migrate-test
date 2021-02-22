@@ -1,4 +1,4 @@
-// LINT_TAG 1BB1692657EF545CC597A5E993B61ABC4D5594A05A15636A62E7C9F0027DE313
+// LINT_TAG 9EF5185966A2DF25CE2E3B14C67C1F9C202A5C3FAC5391AFCE6ACBEBAEDD5475
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,6 +18,17 @@ class SkillValidationController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         lrmc = this;
+
+        $(document).ready(() => {
+            $("#supervisorOverride").keyup((event) => {
+                let currentlyFocusedId = document.activeElement.id;
+                if (event.keyCode == 13) {
+                    lrmc.carriageReturnPressed(currentlyFocusedId);
+                } else if (event.keyCode == 9) {
+                    lrmc.tabPressed(currentlyFocusedId);
+                }
+            });
+        });
     }
 
     initialize() {
@@ -112,6 +123,10 @@ class SkillValidationController {
 
     openSupervisorOverrideModal() {
         angular.element("#supervisorOverride").modal("show");
+        $("#loginIdInput").trigger("focus");
+        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            $("#loginIdInput").select();
+        }
     }
 
     checkSkill() {
@@ -169,6 +184,10 @@ class SkillValidationController {
         } else {
             this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_PASS;
             this.errorMessageShow = true;
+            $("#loginIdInput").trigger("focus");
+            if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+                $("#loginIdInput").select();
+            }
         }
     }
 
@@ -183,6 +202,37 @@ class SkillValidationController {
             this.authenticateWarningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
             this.errorMessageShow = true;
         }
+    }
+
+    carriageReturnPressed(id) {
+        switch (id) {
+            case "loginIdInput":
+                $("#passwordInput").trigger("focus");
+                break;
+            case "passwordInput":
+            case "authenticateSupervisor":
+                this.validateSupervisor();
+                break;
+            default:
+                $("#loginIdInput").trigger("focus");
+                break;
+        }
+    }
+
+    tabPressed(id) {
+        switch (id) {
+            case "passwordInput":
+                break;
+            case "authenticateSupervisor":
+                this.validateSupervisor();
+                break;
+            default:
+                break;
+        }
+    }
+
+    isNullOrEmptyString(field) {
+        return field == null || field == "";
     }
 }
 
