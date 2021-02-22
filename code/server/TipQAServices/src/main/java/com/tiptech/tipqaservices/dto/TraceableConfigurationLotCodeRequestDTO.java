@@ -1,4 +1,4 @@
-// LINT_TAG EFBDAF4A9233DF17BDED02B57D013B79B5B5AF786141F84066B99B389E6DB828
+// LINT_TAG 1A00E008E13BC293CA59FBA8BA33B7E91D650A15775D96BF6BE8720BE4736F76
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -23,5 +23,4 @@ public class TraceableConfigurationLotCodeRequestDTO extends BaseRequestDTO {
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
     }
-
 }

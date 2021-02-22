@@ -10168,3 +10168,5 @@ DELETE_ROUTING=Delete Routing?
 DEFAULT_FOR_TRACEABLE_CONFIGURATION_COMPLETION = Default for Traceable Configuration Completion
 ENTER_PROGRAM_CODE=Please enter a Program Code
 DUPLICATE_SUBSCRIBED_LOGIN_ID = A Duplicate Subscribed Login ID exists for this Record. Please re-enter
+INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION = Invalid Part Number / Serial Number combination ( %1% / %2% )
+INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION_YES_NO = Invalid Part Number / Serial Number combination ( %1% / %2% ). Do you wish to continue?
