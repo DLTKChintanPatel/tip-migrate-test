@@ -94,6 +94,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     @Autowired
     RiPoDistributionsDAO riPoDistributionsDAO;
 
+    private Map<String, Long> groupIdByReceiverNumMap;
+
     @PostConstruct
     public void getEBSConnection() throws Exception {
         getEBSConnection(MRP_TYPE.ORACLE);
@@ -1561,7 +1563,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     }
 
     public Long insertIntoRcvTransInterfaceForDeliveryEnable(AgentInfoDTO agentInfo, int iter, GHostTrans record, RiPoDistributions riPoDistribution, List<BigDecimal> qtyValues,BigDecimal deliveryQty, String status, Long orgId, Long interfaceTransId, SessionFactory sessionFactoryORA,
-                                                             Long logId, List<AgentLogDTO> logs, Date now) throws Exception {
+                                                             Long logId, List<AgentLogDTO> logs, Date now, Long groupId) throws Exception {
         Long response = null;
         List<Object[]> queryResult;
         GWarehouse gWarehouse;
@@ -1581,7 +1583,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             } else {
                 String hostOrderNumber = getOriginalHostOrderNumber(session, record.getHostOrderNumber());
                 Object[] receiverData = getReceiverRecordFromView(session, record.getInspOrigin(), hostOrderNumber);
-                Long groupId = getNextGroupIDForRcvInterface(agentInfo, session, logId, logs);
+
+
                 Object[] locatorFields = getLocatorFields(session, record, riPoDistribution, orgId, iter, status, now, logId, logs, agentInfo);
                 boolean inspectOrigin = "I".equals(record.getInspOrigin());
 
@@ -2501,7 +2504,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             boolean inspectOrigin = "I".equals(record.getInspOrigin());
             Boolean enableOkay = true;
             try {
-                Long groupId = getNextGroupIDForRcvInterface(agentInfo, session, logId, logs);
+
+                Long groupId = 0L;
+                if(groupIdByReceiverNumMap.containsKey(record.getQaOrderNumber())) {
+                    groupId = groupIdByReceiverNumMap.get(record.getQaOrderNumber());
+                } else {
+                    groupId = getNextGroupIDForRcvInterface(agentInfo, session, logId, logs);
+                    groupIdByReceiverNumMap.put(record.getQaOrderNumber(), groupId);
+                }
                 for (int iter = 0; iter < acceptReject.length; iter++) {
                     nextSequence = getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
                     status = acceptReject[iter];
@@ -2534,7 +2544,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     addSqlValue(sql, record.getHostOrderNumber(), true);
                     addSqlValue(sql, status, true);
                     addSqlValue(sql, status, true);
-                    sql.append(" SYSDATE, -1, SYSDATE, -1, -1, SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', ");
+                    sql.append(" SYSDATE, 8784, SYSDATE, 8784, 8784, SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', ");
                     addSqlValue(sql, orgId, true);
                     addSqlValue(sql, "PO", true);
                     addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[0] ,true);
@@ -2572,11 +2582,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         if(riPoDistributionsList == null || riPoDistributionsList.isEmpty()) {
                             BigDecimal deliveryQty = ((iter == 0) ? deliveryQtyMap.get(Long.valueOf(0L)) : deliveryQtyMap.get(Long.valueOf(-iter)));
                             handleDelivery(agentInfo, iter, record, qtyValues, deliveryQty, acceptReject[iter],
-                                    orgId, interfaceTransId, sessionFactoryORA, logId, logs, now, lotCodeProcess, null);
+                                    orgId, interfaceTransId, sessionFactoryORA, logId, logs, now, lotCodeProcess, null, groupId);
                         } else {
                             for(RiPoDistributions riPoDistribution : riPoDistributionsList) {
                                 handleDelivery(agentInfo, iter, record, qtyValues, deliveryQtyMap.get(riPoDistribution.getPoDistributionId()), acceptReject[iter],
-                                        orgId, interfaceTransId, sessionFactoryORA, logId, logs, now, lotCodeProcess, riPoDistribution);
+                                        orgId, interfaceTransId, sessionFactoryORA, logId, logs, now, lotCodeProcess, riPoDistribution, groupId);
                             }
                         }
                     }
@@ -2633,11 +2643,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
     private void handleDelivery(AgentInfoDTO agentInfo, int iter, GHostTrans record, List<BigDecimal> qtyValues,
                                 BigDecimal deliveryQty, String status, Long orgId, Long interfaceTransId, SessionFactory sessionFactoryORA,
-                                Long logId, List<AgentLogDTO> logs, Date now, Boolean lotCodeProcess, RiPoDistributions riPoDistribution) throws Exception {
+                                Long logId, List<AgentLogDTO> logs, Date now, Boolean lotCodeProcess, RiPoDistributions riPoDistribution, Long groupId) throws Exception {
         if(deliveryQty != null) {
             Boolean enableOkay = true;
             Long interfaceTransIdForLotCode = insertIntoRcvTransInterfaceForDeliveryEnable(agentInfo, iter, record, riPoDistribution, qtyValues, deliveryQty, status,
-                    orgId, interfaceTransId, sessionFactoryORA, logId, logs, now);
+                    orgId, interfaceTransId, sessionFactoryORA, logId, logs, now, groupId);
             enableOkay &= (notNull(interfaceTransIdForLotCode));
             if (lotCodeProcess) {
                 enableOkay &= processLotSnTraceableDeliveryEnabled(agentInfo, record, orgId, interfaceTransIdForLotCode, sessionFactoryORA, logId, logs, now);
@@ -3549,6 +3559,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             buList.add(gBusinessUnit.getBusinessUnit());
             buList.add(gBusinessUnit.getParentBu());
             gHostTrans = getGHostTransRecordsForReceiverOut(agentInfo, "RI", "R", logId, logs, agentInfo.getBusinessUnit());
+            if (groupIdByReceiverNumMap == null) {
+                groupIdByReceiverNumMap = new HashMap<>();
+            }
+            groupIdByReceiverNumMap.clear();
             List<GHostTrans> gHostTransCurrentItem = new ArrayList<>();
             if(gHostTrans != null) {
                 agentRecordProcessCount = gHostTrans.size();
