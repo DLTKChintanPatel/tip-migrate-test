@@ -1,4 +1,4 @@
-// LINT_TAG 27DE1947ED670B2CE48CC6D5CDDA2974271FB572F535591F371BF7771CAECBEF
+// LINT_TAG B2D7468B525D5DC4B97E4A743762ADEC20FDC36010E88895166A5F756B0E106E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -29,7 +29,7 @@ class SmAddressController extends SupplierMasterController {
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { "data": this.warningMessage });
-        } else if (this.domain.accessMap.tsAddress7 == "E") {
+        } else if (this.domain.accessMap.tsAddress7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;

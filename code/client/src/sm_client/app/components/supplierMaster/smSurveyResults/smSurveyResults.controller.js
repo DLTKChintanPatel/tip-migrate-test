@@ -1,4 +1,4 @@
-// LINT_TAG 43B066060D19D6EF0BF842E082FBD5CB0D2E51A1647E5F75C2A192D183F74AFD
+// LINT_TAG B15E19437B8F72622FD6363C0ABB388CC0EEC535DB73F970D9D5E30E16D385EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -32,7 +32,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { "data": this.warningMessage });
-        } else if (this.domain.accessMap.tsSurveyResults7 == "E") {
+        } else if (this.domain.accessMap.tsSurveyResults7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;

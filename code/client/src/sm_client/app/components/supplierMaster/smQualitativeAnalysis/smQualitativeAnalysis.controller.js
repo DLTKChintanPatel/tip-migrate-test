@@ -1,4 +1,4 @@
-// LINT_TAG A6C07B94DD3E26CD4F05DD37EBE020F4C144F88373938A18A81EA59E86B5C265
+// LINT_TAG CD700C5F5DAE20D2F7EA3E9A3ED309853F73D27259F775D1888FA3DB60B6BA3C
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -32,7 +32,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { "data": this.warningMessage });
-        } else if (this.domain.accessMap.qic == "E") {
+        } else if (this.domain.accessMap.qic == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
