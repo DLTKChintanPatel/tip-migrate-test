@@ -1631,10 +1631,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             " 'DELIVER', " +
                             "'DELIVER', " +
                             " SYSDATE, " +  //5
-                            "-1, " +
+                            "8784, " +
                             "SYSDATE, " +
-                            "-1, " +
-                            "-1, " +
+                            "8784, " +
+                            "8784, " +
                             "SYSDATE, " +  //10
                             "'PENDING', " +
                             "'BATCH', " +
@@ -1654,7 +1654,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     addSqlValue(sql, locatorFields[0], true);
                     addSqlValue(sql, locatorFields[1], true);
                     addSqlValue(sql, locatorFields[2], true);
-                    addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getProjectId() != null) ? riPoDistribution.getProjectId() : null), true);
+                    addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getProjectId() != null && riPoDistribution.getProjectId() != 0) ? riPoDistribution.getProjectId() : null), true);
                     addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getTaskId() != null && riPoDistribution.getTaskId() != 0) ? riPoDistribution.getTaskId() : null), true);
                     addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getPoDistributionId() > 0) ? riPoDistribution.getPoDistributionId() : null), true);
                     addSqlValue(sql, receiverData == null ? null : (inspectOrigin ? receiverData[2] : receiverData[3]), false);
@@ -2352,7 +2352,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
         } else {
            Object[] specificSubInvForProject = specificSubInv.get(0);
-            locatorIdForProject =  specificSubInvForProject[1] == null ? null : ((BigDecimal) specificSubInvForProject[1]).longValue();
+            locatorIdForProject =  specificSubInvForProject[0] == null ? null : ((BigDecimal) specificSubInvForProject[0]).longValue();
 
         }
         return locatorIdForProject;
