@@ -1,4 +1,4 @@
-// LINT_TAG 3C975E9508C3D73F3245CDE7A8590F692192BBE508235DCA36D7597FAD78B0E3
+// LINT_TAG B60350ECF571D281CE1127698C1066ECE7F1EACF9E7FD6C42BA136E1A1BE5825
 'use strict';
 
 class documentViewerQueryService {
@@ -229,6 +229,100 @@ class documentViewerQueryService {
             }
         ];
         return columns;
+    }
+
+    getTcCompletionApprovalGridColumns(lang, self) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'ulSerialNumber',
+                "caption":   lang.SERIAL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulLotCode',
+                "caption":   lang.LOT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'inventoryItemNumber',
+                "caption":   lang.INVENTORY_ITEM_NUMBER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ulPartNumber',
+                "caption":      lang.PART_NUMBER,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.ulPartNumber);
+                    if (options.data.ulPartNumber) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "serialNum":  options.data.ulSerialNumber,
+                                    "partNumber": options.data.ulPartNumber,
+                                    "ulsn":       options.data.ulsn
+                                };
+                                let navigateToState = 'app.traceableconfiguration.tcdetail';
+                                self.domain.navigatingFromTcCompletionApprovalModal = true;
+                                self.domain.navigatingFromTcCompletionApprovalModalUlsn = options.data.ulsn;
+                                angular.element('#tcCompletionApprovalModal').modal('hide');
+                                self.$state.go(navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'isConfigComplete',
+                "dataType":           "boolean",
+                "caption":            lang.CONFIGURATION_COMPLETE,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.isConfigComplete == 'T' || data.isConfigComplete == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'deviceApproved',
+                "dataType":           "boolean",
+                "caption":            lang.DEVICE_APPROVED,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.deviceApproved == 'T' || data.deviceApproved == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'passFail',
+                "caption":   lang.PASS_FAIL
+            }
+        ];
+        return columns;
+    }
+
+    getTcCompletionApprovalRecords (params ) {
+        return this.dataService.getTcCompletionApprovalRecords(params).then( result => result.data );
+    }
+
+    massApproveTc (params ) {
+        return this.dataService.massApproveTc(params).then( result => result.data );
     }
 
     static factory ( dataService ) {

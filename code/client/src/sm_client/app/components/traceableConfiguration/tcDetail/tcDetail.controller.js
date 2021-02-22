@@ -1,4 +1,4 @@
-// LINT_TAG C44203FAA14C71ADFC0167DFBC84AC4B4632720047D583CDDE60693FB873D953
+// LINT_TAG B0E924A084E2C3CFE649A442F95100669D4D49D902B5436D7CCB0E2A65710DD9
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1211,7 +1211,7 @@ class TcDetailController extends TraceableConfigurationController {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value": options.data.receiverNumber,
+                                "value":          options.data.receiverNumber,
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.currentLowerRecord.receiverNumber = (e.value ? e.value : '');
@@ -4562,11 +4562,13 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     canClickDone() {
-        return this.domain.stateToReturn.includes("ipinspectresult");
+        return this.domain.stateToReturn.includes("ipinspectresult") || this.domain.navigatingFromTcCompletionApprovalModal;
     }
 
     onDoneClick() {
         this.$state.go(this.domain.stateToReturn);
+        this.domain.navigatingFromTcCompletionApprovalModal = false;
+        this.domain.snUpperLevelFromModal = this.snUpperLevel;
         this.domain.stateToReturn = null;
     }
 

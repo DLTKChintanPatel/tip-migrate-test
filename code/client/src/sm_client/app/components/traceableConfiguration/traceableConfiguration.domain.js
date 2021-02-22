@@ -1,4 +1,4 @@
-// LINT_TAG 618EF005FB22435C9BA7149CCE824B1AA6F6A5466FDF226C2D6DFF9D208EE58A
+// LINT_TAG AB1B0E9C177F6498EFDB664896755F5E3E46B5BF1FB91B38BB00BAF3957DE8FB
 'use strict';
 import $log from 'hlog';
 
@@ -19,6 +19,8 @@ class TraceableConfigurationDomain {
         this.currentRowIndex = 0;
         this.tcSelectedRow = null;
         this.isRowUpdated = false;
+        this.navigatingFromTcCompletionApprovalModal = false;
+        this.snUpperLevelFromModal = {};
     }
 
     clear () {

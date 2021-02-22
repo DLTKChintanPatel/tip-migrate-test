@@ -1,5 +1,5 @@
 
-// LINT_TAG F2E978962D4B89E580FD2B1BF188646DAA027727FCD0F148CE9A2683844F7D36
+// LINT_TAG ACD101E868248362AB4E6736719EFE95BC4D4E7C4FC3225857BDB19B6CC3BBDF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9618,6 +9618,14 @@ class DataService {
 
     downloadRiLabel(params) {
         return this.doPut("ri/downloadLabel", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getTcCompletionApprovalRecords(params) {
+        return this.doPut('tc/getTcCompletionApprovalRecords', params);
+    }
+
+    massApproveTc(params) {
+        return this.doPut('tc/massApproveTc', params);
     }
 
     static factory($q, $http, restService) {

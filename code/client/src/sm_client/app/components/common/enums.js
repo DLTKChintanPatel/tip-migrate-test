@@ -1,5 +1,5 @@
 
-// LINT_TAG 564DAEEE9B55918102610CDBB16026E33925105B2FE7DD4B660F123A1608C2D8
+// LINT_TAG E089A45B0175E091EFA936DF1AC940E5E368722EF7354F6DE8F77D300EFCB810
 'use strict';
 
 class Enums {
@@ -1489,6 +1489,10 @@ class Enums {
         //NC Workflow Hold Status Prompt Grid
         this.NC_WORKFLOW_HOLD_STATUS_GRID_CONTAINER = "ncWorkflowHoldStatusGridContainer";
         this.NC_WORKFLOW_HOLD_STATUS_GRID_GENERIC_NAME = "ncWorkflowHoldStatusGridGenericName";
+
+        //TC Mass Completion Approval Grod
+        this.TC_COMPLETION_APPROVAL_GRID_CONTAINER = "tcCompletionApprovalGridContainer";
+        this.TC_COMPLETION_APPROVA_GRID_GENERIC_NAME = "tcCompletionApprovalGridGenericName";
     }
 }
 
