@@ -1,4 +1,4 @@
-// LINT_TAG FE1E3236F1B5D374E3613EF07816FECEFAF1F9E4C26D50BFBC172C8AB2B46AD0
+// LINT_TAG 265BE35EECDF63C5C7DA93DA4CBF21A14863307A06D6908F6D58459177F7D1F3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -591,7 +591,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     canReProcessForAutomation() {
-        return (this.userData.businessUnitObj && !this.domain.isScreenReadOnly && (this.userData.businessUnitObj.autoProcessRiSkipClose == 'T' || this.userData.businessUnitObj.autoProcessRiCertClose == 'T' || this.userData.businessUnitObj.autoProcessRiSrcClose == 'T'));
+        return (this.userData.businessUnitObj && !this.domain.isScreenReadOnly && this.domain.riPwAdmin && this.domain.riPwAdmin.allowReprocessAutomation == 'T' && (this.userData.businessUnitObj.autoProcessRiSkipClose == 'T' || this.userData.businessUnitObj.autoProcessRiCertClose == 'T' || this.userData.businessUnitObj.autoProcessRiSrcClose == 'T'));
     }
 
     canMassReassign() {
