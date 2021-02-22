@@ -137,7 +137,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_CONTACT}}">{{vm.vari[0].PRIMARY_CONTACT}}</label>
                                 <input type="text" maxlength="8" class="form-control" ng-model="vm.record.primaryLocationContact" ng-change="vm.domain.recordIsEdited()" name="none"
                                 autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:14')" >
-                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('primary')">
+                                <span class="form-control-feedback"  ng-hide="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('primary')">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
                             </div>
@@ -149,7 +149,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_CONTACT}}">{{vm.vari[0].SECONDARY_CONTACT}}</label>
                                 <input type="text" maxlength="8" class="form-control" ng-model="vm.record.secondaryLocationContact" ng-change="vm.domain.recordIsEdited()" name="none"
                                 autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SECONDARY_CONTACT, 'Stock_Room_Contact', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:15')" >
-                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('secondary')">
+                                <span class="form-control-feedback" ng-hide="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('secondary')">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
                             </div>
@@ -161,7 +161,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_CONTACT}}">{{vm.vari[0].ALTERNATE_CONTACT}}</label>
                                 <input type="text" maxlength="8" class="form-control" ng-model="vm.record.alternateLocationContact" ng-change="vm.domain.recordIsEdited()" name="none"
                                 autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE_CONTACT, 'Stock_Room_Contact', 'd6f4bb9bb031274df74152643e4c0475fbbfa73cbf5f3c5978631a61620adc3f:16')">
-                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('alternate')">
+                                <span class="form-control-feedback" ng-hide="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('alternate')">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
                             </div>

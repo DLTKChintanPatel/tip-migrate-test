@@ -1,4 +1,4 @@
-// LINT_TAG 98CDF0E2B9EECE792E56F34C89274BD3F8D9AD5FAD185F725205854DF9BFEED
+// LINT_TAG 160CDD31B36F02519FB68768508456F6F9024BCED6AFB3214416706F55745C03
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -38,6 +38,9 @@ class LocationCodeBinLocationController extends LocationCodeController {
             self_.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self_.loadLocationCodeBinLocationList();
+        } );
+        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self_.loadLocationCodeBinLocationList();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
@@ -123,7 +126,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value.toUpperCase());
                                     self.domain.recordEdited = true;
                                     self.domain.saveDataDisable = false;
                                 }
