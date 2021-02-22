@@ -1,4 +1,4 @@
-// LINT_TAG CE2B63CEB4D4A6A405558500CE0D1BC918C8ACE44BC61FDF5601F06A7104F9BF
+// LINT_TAG D676C87E7022A7CF0611EBF50835E66659DF52B9B1050B6AEF7472DCB2E0B6F1
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -742,7 +742,7 @@ class AuditResultController extends AuditProcessController {
                 "caNumber":            rowData.caNumber,
                 "resultMtsn":          rowData.resultMtsn,
                 "resultMemoText":      this.resultText == this.uiDataSource.resultText ? null : this.uiDataSource.resultText,
-                "resultAttachmentGrp": this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : 0,
+                "resultAttachmentGrp": this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : rowData.resultAttachmentGrp,
                 "businessUnit":        rowData.businessUnit
             };
             this.rowDataToSave = params; //Need to access params from html as vm.rowDataToSave
