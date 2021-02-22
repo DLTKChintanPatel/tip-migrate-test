@@ -2411,7 +2411,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         addSqlValue(sql, projectId, true);
         addSqlValue(sql, taskId, true);
         //sql.append("  1, ");
-        Number physicalLocID = (Number)baseSubInv[1];
+        Number physicalLocID = (baseSubInv == null) ? null :  (Number)baseSubInv[1];
         addSqlValue(sql, physicalLocID == null? -1L : physicalLocID.longValue(), true); //5 PHYSICAL_LOCATION_ID
         addSqlValue(sql, baseSubInv == null? 0 : baseSubInv[6], true);
         addSqlValue(sql, baseSubInv == null? "N": baseSubInv[7], true);
