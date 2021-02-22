@@ -1,4 +1,4 @@
-// LINT_TAG 81046406F2EC539030EED415C267847E7AD948EBEFA21F87CAC704D2AE6CBFED
+// LINT_TAG F5F03BD7F7C3ED0506E47263F76088EB6D0C3EF9A0ABAE801FB9DFF3AAEDC6FC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -82,7 +82,9 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             "dataSource": 'vm.results'
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
             $log.info('onContentReady', e);
             if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
