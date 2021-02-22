@@ -11,7 +11,7 @@ class MenuItemAccessDetailsService {
             { "dbValue": "E", "dispValue": "Edit Access" },
             { "dbValue": "V", "dispValue": "View Only Access" },
             { "dbValue": "N", "dispValue": "No Access" }
-        ].sort((x, y) => x.dbValue.localeCompare(y.dbValue));
+        ];
         let defaultColumnConfig = {
             allowFiltering: false,
             allowGrouping: false,
