@@ -1928,26 +1928,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
         }
 
-        /*if (riPoDistributions != null && riPoDistributions.getProjectId() != null && riPoDistributions.getProjectId() > 0L ) {
-            sql.append(" and PROJECT_ID = :projectId ");
-        } else {*/
-            sql.append(" and PROJECT_ID is NULL ");
-        /*}
-        if (riPoDistributions != null &&  riPoDistributions.getTaskId() != null && riPoDistributions.getTaskId() > 0L) {
-            sql.append(" and TASK_ID = :taskId ");
-        } else {*/
-                sql.append(" and TASK_ID is NULL");
-       // }
+        sql.append(" and PROJECT_ID is NULL ");
+        sql.append(" and TASK_ID is NULL");
+
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
         sqlQuery.setParameter("orgId", orgId);
         sqlQuery.setParameter("now", now);
         sqlQuery.setParameter("subInvLoc", subInvLoc);
-        /*if (riPoDistributions != null && riPoDistributions.getProjectId() != null && riPoDistributions.getProjectId() > 0L) {
-            sqlQuery.setParameter("projectId", riPoDistributions.getProjectId());
-        }
-        if (riPoDistributions != null &&  riPoDistributions.getTaskId() != null && riPoDistributions.getTaskId() > 0L) {
-            sqlQuery.setParameter("taskId", riPoDistributions.getTaskId());
-        }*/
         return  sqlQuery.list();
 
     }
@@ -2167,9 +2154,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         baseSubInv, riPoDistrbutions, subInventoryLocBin,
                         orgId, agentInfo, logId, logs);
 
+            if(locatorIdForProject != null && locatorIdForProject <= 0L) {
+                locatorIdForProject = getLocatorId(agentInfo, gHostTrans, dfltSubInvAcceptLoc, subInventoryLocBin, riPoDistrbutions,orgId, "", session, logId, logs);
+            }
 
-            locatorIdForProject = getLocatorId(agentInfo, gHostTrans, dfltSubInvAcceptLoc, subInventoryLocBin, riPoDistrbutions,orgId, "", session, logId, logs);
-            if(locatorIdForProject != null && locatorIdForProject >= 0L) {
+            if(locatorIdForProject != null && locatorIdForProject > 0L) {
                 locatorId = locatorIdForProject;
             }
 
