@@ -361,19 +361,19 @@
                         <label >{{ vm.vari[0].LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" ng-model="vm.supervisorLoginId" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:3')">
+                        <input id="loginIdInput" type="text" ng-model="vm.supervisorLoginId" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:3')">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <label >{{ vm.vari[0].PASSWORD }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="password" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:4')">
+                        <input id="passwordInput" type="password" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:4')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class=" col-sm-offset-9 col-sm-2">
-                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.validateSupervisor()">{{vm.vari[0].AUTHENTICATE }}</button>
+                        <button id="authenticateSupervisor" type="button" class="btn btn-sm btn-primary" ng-click="vm.validateSupervisor()">{{vm.vari[0].AUTHENTICATE }}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

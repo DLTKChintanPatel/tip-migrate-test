@@ -1,4 +1,4 @@
-// LINT_TAG C7227EEFFFD60F6619D3E6CA00DC640DB37BCE893E5B60FC608CA7CE76864734
+// LINT_TAG 2372EA64ABFA03F14E47A6E83D41B1B3D9880C39382EB194DE7385D763865A05
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -53,6 +53,17 @@ class MaterialAllocationController extends ComponentController {
             } else {
                 this.springlogout();
             }
+        });
+
+        $(document).ready(() => {
+            $("#supervisorOverride").keyup((event) => {
+                let currentlyFocusedId = document.activeElement.id;
+                if (event.keyCode == 13) {
+                    self.carriageReturnPressed(self, currentlyFocusedId);
+                } else if (event.keyCode == 9) {
+                    self.tabPressed(self, currentlyFocusedId);
+                }
+            });
         });
 
         self.setAccess();
@@ -882,6 +893,10 @@ class MaterialAllocationController extends ComponentController {
         this.drawRedBorder = false;
         this.materialExpirSupOverrideFlag = true;
         angular.element("#supervisorOverride").modal("show");
+        $("#loginIdInput").trigger("focus");
+        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            $("#loginIdInput").select();
+        }
     }
 
     openOverConsumptionAuthorizationModal() {
@@ -924,6 +939,7 @@ class MaterialAllocationController extends ComponentController {
         } else {
             this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_PASS;
             this.errorMessageShow = true;
+            $("#loginIdInput").trigger("focus");
         }
     }
 

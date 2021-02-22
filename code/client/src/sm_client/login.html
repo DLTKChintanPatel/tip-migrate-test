@@ -155,11 +155,17 @@ License: You must have a valid license purchased only from themeforest(the above
 		<script>
 			$(document).ready(function(){
 			var $loading = $('#loader').hide();
+
+			$("#loginid").trigger("focus");
 			$("#loginForm").keyup(function(event){
+				let currentlyFocusedId = document.activeElement.id;
 				if(event.keyCode == 13){
-				  doLogin();
+					carriageReturnPressed(currentlyFocusedId);
+				}else if(event.keyCode == 9){
+					tabPressed(currentlyFocusedId);
 				}
 			});
+
 			$("#loginForm").keydown(function(){
 				$("#login_error").hide();
 			});
@@ -239,10 +245,38 @@ License: You must have a valid license purchased only from themeforest(the above
 							if(result.statusText != 'canceled'){
 								$("#login_error").show();
 							}
-								$("#login_error").html("Error: "+result.statusText);
+							$("#login_error").html("Error: "+result.statusText);
+							$("#loginid").trigger("focus");
 						}
 					);
 				}
+				
+				function carriageReturnPressed(id){
+					switch (id) {
+						case "loginid":
+							$("#pwd").trigger("focus");
+							break;
+						case "pwd":
+						case "login":
+							doLogin();
+							break;
+						default:
+							break;
+					}
+				}
+
+				function tabPressed(id){
+					switch (id) {
+						case "pwd":
+							break;
+						case "login":
+							doLogin();
+							break;
+						default:
+							break;
+					}
+				}
+				
 			});
 		</script>
         <!-- END APP LEVEL JQUERY SCRIPTS -->
