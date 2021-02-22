@@ -1,4 +1,4 @@
-// LINT_TAG C528F678DE0C7914E4FF2286D5DA1D0132A51A5155D5CAFB4EA24D911687E1E9
+// LINT_TAG D25E6EFDAB7DE6E26F15EF824392A4BAEB49EF8D6AEB2E985DC4FC773AE540BA
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller';
@@ -67,6 +67,10 @@ class AssetStatusListController extends AssetStatusController {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
 
                 self.domain.mapSource.filter(filter ? filter : null);

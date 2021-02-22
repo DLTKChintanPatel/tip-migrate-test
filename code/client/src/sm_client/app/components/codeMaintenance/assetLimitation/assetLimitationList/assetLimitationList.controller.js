@@ -1,4 +1,4 @@
-// LINT_TAG E9DCBBC820E5C251214DD497F3E0E6F0CC5718296A70D72F05A2A3BE076DF96F
+// LINT_TAG 29852F55F14E41C1C58B7E6C12AFE3DF2AF0511B8A0C5BF7AA2C009B477CE9B0
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
@@ -67,6 +67,10 @@ class AssetLimitationListController extends AssetLimitationController {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
 
                 self.domain.mapSource.filter(filter ? filter : null);
