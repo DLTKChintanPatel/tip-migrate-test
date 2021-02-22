@@ -1,4 +1,4 @@
-// LINT_TAG 6C82CF0F401C86F6989B21EC4F83053F5544F5DCFF229C4B481C3FD23EDD90A9
+// LINT_TAG AF8A32BCF417B0EAB7379506414C403BE57AA4439697275163826365CF2AD6
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -864,7 +864,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_AUDIT_DUE"
+                "helpdoc_key":             "DATE_AUDIT_DUE",
+                "max":                     "9999-12-31"
             },
             {
                 "id":                      7,
