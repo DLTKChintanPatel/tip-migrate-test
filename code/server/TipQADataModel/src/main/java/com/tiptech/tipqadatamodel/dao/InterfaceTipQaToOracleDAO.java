@@ -2805,7 +2805,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" FM_SERIAL_NUMBER, TO_SERIAL_NUMBER )");
             sql.append(" VALUES( ");
             addSqlValue(sql, nextSequence, true);
-            sql.append(" SYSDATE, -1, SYSDATE, -1, -1, 'RCV', ");
+            sql.append(" SYSDATE, 8784, SYSDATE, 8784, 8784, 'RCV', ");
             addSqlValue(sql, intefaceTransactionId, true);
             addSqlValue(sql, gHostTransDisp.getSerialNum(), true);
             addSqlValue(sql, gHostTransDisp.getSerialNum(), false);
@@ -2872,7 +2872,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             } else {
                 addSqlValue(sql, null, true);
             }
-            sql.append(" SYSDATE, -1, SYSDATE, -1, -1, ");
+            sql.append(" SYSDATE, 8784, SYSDATE, 8784, 8784, ");
             addSqlValue(sql, gHostTransDisp.getQuantity(), true);
             addSqlValue(sql, gHostTransDisp.getQuantity(), true);
             sql.append(" 'RCV', ");
@@ -3150,7 +3150,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" VALUES ( ");
             addSqlValue(sql, nextSequence, true);
             addSqlValue(sql, gHostTrans.getHostOrderNumber(), true);
-            sql.append(" 'CORRECT', 'CORRECT', SYSDATE, -1, SYSDATE, -1, -1, SYSDATE, 'PENDING', 'BATCH', 'PENDING', ");
+            sql.append(" 'CORRECT', 'CORRECT', SYSDATE, 8784, SYSDATE, 8784, 8784, SYSDATE, 'PENDING', 'BATCH', 'PENDING', ");
             sql.append(" 'RCV', 'RECEIVE', 'VENDOR', ");
             addSqlValue(sql, orgId, true);
             sql.append(" 'PO', ");
@@ -3353,7 +3353,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             addSqlValue(sql, nextGHostTrans.getHostOrderNumber(), true);
             addSqlValue(sql, acceptReject, true);
             addSqlValue(sql, acceptReject, true);
-            sql.append(" SYSDATE, -1, SYSDATE, -1, -1, SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', ");
+            sql.append(" SYSDATE, 8784, SYSDATE, 8784, 8784, SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', ");
             /*header, line, location*/
             addSqlValue(sql, locationId, true);
             sql.append(" 'PO', ");
