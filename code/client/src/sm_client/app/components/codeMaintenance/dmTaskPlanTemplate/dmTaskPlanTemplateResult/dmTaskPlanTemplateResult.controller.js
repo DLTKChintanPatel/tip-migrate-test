@@ -148,7 +148,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     loadAttachmentSettings() {
         this.taskCodeAttachSettings = {
-            "isViewOnly":          this.objectIsEmpty(this.domain.currentSelectedRelation) || this.domain.recordEdited || this.domain.currentSelectedRelation.businessUnit != this.userData.businessUnit,
+            "isViewOnly":          this.objectIsEmpty(this.domain.currentSelectedRelation) || this.domain.recordEdited  || this.domain.screenReadOnly || this.domain.currentSelectedRelation.businessUnit != this.userData.businessUnit,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -384,7 +384,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = ""vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
@@ -418,7 +418,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
