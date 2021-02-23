@@ -117,6 +117,14 @@ class RiCommonCriteriaController extends ComponentController {
         }
     }
 
+    allowPrev() {
+        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentCritRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentCritRecordIndex < (this.domain.currentGridResults.length - 1);
+    }
+
     saveRecord() {
         // this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
         if (this.domain.selectedListRow) {

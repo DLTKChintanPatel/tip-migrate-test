@@ -1,10 +1,11 @@
-// LINT_TAG 1868C4578CD802C8F719F0D4C1587E76441118302442B890E6A96D83AFA0A70D
+// LINT_TAG 4087913E44AC3FD8C00F4430FE27EAD9C8EBF856593E40E3BEAEF836B2E0BCB6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick } from '../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick, getToolBarConfig,
+    initGridStateStoring } from '../grid/grid.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 
@@ -62,6 +63,7 @@ class SupplierCategoryController extends ComponentController {
         this.poDeliveryGridContainer = 'poDeliveryGridContainer';
         this.historyGridContainer = 'historyGridContainer';
         this.qicWeightsGridContainer = 'qicWeightsGridContainer';
+        this.historyGridGenericName = 'supplierCategoryHistoryGridGenericName';
 
         this.ta = {};
 
@@ -763,8 +765,10 @@ class SupplierCategoryController extends ComponentController {
             'editing.allowDeleting': 'vm.gridcanedit',
             'editing.allowAdding':   'vm.gridcanedit',
         };
+        let superOnContentReady = historyGridConfig.onContentReady;
         historyGridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.historyGridContainer);
             if (dataGrid) {
                 var keys = dataGrid.getSelectedRowKeys();
@@ -787,6 +791,11 @@ class SupplierCategoryController extends ComponentController {
                 this.historyAttachSettings.attachmentGrp = e.data.attachmentGrp;
                 this.getHistoryComments(e.data);
             }
+        };
+
+        historyGridConfig.stateStoring = initGridStateStoring(this, this.historyGridContainer, this.historyGridGenericName);
+        historyGridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.historyGridContainer, this.historyGridGenericName, this.gridConfigList, this.vari[0]);
         };
 
         return historyGridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 5197F74C24E5F043714A28571E084885EA6A3BE67BECD9C848357A025A11505C
+// LINT_TAG D64234766850EED426C7C9B9EA7C8D769E29455B0AB90B508E97063918C1AFED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11147,6 +11147,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if (this.selectedSerialNumber) {
             lowerRecord.llSerialNumber = this.selectedSerialNumber;
+            this.selectedSerialNumber = null;
         }
         if (!lowerRecord.isInserted) {
             lowerRecord.isModified = true;
