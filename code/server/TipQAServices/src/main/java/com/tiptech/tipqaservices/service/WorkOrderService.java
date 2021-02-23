@@ -1,4 +1,4 @@
-// LINT_TAG 44A37CB8B995853365CB6C829FB453C6BB2D42AC1DF70F947F98CCBD2EC32551
+// LINT_TAG 1C84349E85C67933FC9D030B99CC3FAF3409F44B1B8E50C9E1AD67C5D2165C8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -426,7 +426,7 @@ public class WorkOrderService {
                 if(StringUtils.isNotEmpty(nc.getOperationCode())
                         && nc.getOperationCode().equals(item.getOperationCode())
                         && nc.getStepOrder() == item.getStepOrder()
-                        && nc.getStepOrderSub() == item.getStepOrderSub()) {
+                        && nc.getStepOrderSub() == item.getStepOrderSub() && holdOpCheck) {
                     operationCnt++;
                 }
             } // end of loop over non-conformances
