@@ -1,4 +1,4 @@
-// LINT_TAG 2FE4B7CA26EF69467A07A49F1AEFE7C2AE7502A4CBBF1CC28A71B1D35DB92CA3
+// LINT_TAG CD81558E3963143D1DADA5B04006E0D5CFC0A46992E5B509F4419E7CF8DD2478
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -29,6 +29,8 @@ let operationCodeQuery = angular.module('operationcodequery', [
                 "params":   {
                     "accessType":    null,
                     "operationCode": null,
+                    "planNumber":    null,
+                    "planRevision":  null
                 },
             });
     })
