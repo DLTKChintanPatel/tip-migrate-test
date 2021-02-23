@@ -1,4 +1,4 @@
-// LINT_TAG DDD56B9125AB7BD24BB10CF1B1F7D0206D86EB979DE50B7EA256B2BEB147EF78
+// LINT_TAG DAA0A85FEA07BD00880B92B73CF63B799DA44FBC1A56563CC236BA484235EEBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1289,7 +1289,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
                     }
                     sql.append(" ) ORDER BY UL_PART_NUMBER, UL_PART_REV, WORK_ORDER, BOM_CONFIG_ID, TYPE_RECORD, TRANS_TYPE ");
-                    Date hostRecordDate = null;
+//                    Date hostRecordDate = null;
 
                     agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
                     Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
@@ -4884,7 +4884,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgReceiver.setrStatus("C");
             return;
         }
-        String hostOrderNumber = hostTransactionRecord[1] == null ? null : ((BigDecimal) hostTransactionRecord[1]).toString();
+//        String hostOrderNumber = hostTransactionRecord[1] == null ? null : ((BigDecimal) hostTransactionRecord[1]).toString();
         Long projectId = hostTransactionRecord[2] == null ? null :((BigDecimal) hostTransactionRecord[2]).longValue();
         Long taskId =  hostTransactionRecord[3] == null ? null : ((BigDecimal) hostTransactionRecord[3]).longValue();
 
@@ -5316,7 +5316,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    private Boolean processSnTransaction(AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processSnTransaction(AgentInfoDTO agentInfo, long logId) throws Exception {
         List<AgentLogDTO> logs = new ArrayList<>();
         Boolean response = false;
         try {
@@ -5550,8 +5550,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     STGInventoryTransaction stgInventoryTransaction = null;
                     //TreeMap<STGInventoryTransaction, BigDecimal> consolidatedInventoryTransactionMap = new TreeMap<>();
                     STGInventoryTransaction consolidatedInventoryTransaction = null;
-                    Long previousProcessedCreateTransactionId = null;
-                    int prevStgInvTransactionHashCode = Integer.MIN_VALUE;
+//                    Long previousProcessedCreateTransactionId = null;
+//                    int prevStgInvTransactionHashCode = Integer.MIN_VALUE;
                     for(Object[] queryResult : inventoryTransactions) {
                         stgInventoryTransaction = new STGInventoryTransaction();
                         int index = 0;
@@ -5638,7 +5638,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return  response;
 
     }
-    private Boolean processLotTransaction(AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processLotTransaction(AgentInfoDTO agentInfo, long logId) throws Exception {
         List<AgentLogDTO> logs = new ArrayList<>();
         Boolean response = false;
         try {
