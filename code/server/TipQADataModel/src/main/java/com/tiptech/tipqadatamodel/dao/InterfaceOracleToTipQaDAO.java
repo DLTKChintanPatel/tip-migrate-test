@@ -1,4 +1,4 @@
-// LINT_TAG DAA0A85FEA07BD00880B92B73CF63B799DA44FBC1A56563CC236BA484235EEBB
+// LINT_TAG FFBD4C1F8CDF3B989A473147B2930E22E4E5A96FC13051B90A6AB9420635DDD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1516,17 +1516,21 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 List<IntSnTransTmp> finalSnList = new ArrayList<>();
 
                 if ("3".equals(workOrder.getWorkOrderType())) {
-                    oracleSnViewToIntDomainList(viewSnList, oracleSnList, workOrder, workOrderType, buObject, snSetup, itemMaster);
-                    for (IntSnTransTmp serialSn : oracleSnList) {
-                        GSerialAssign existingSn = serialAssignDAO.getGSerialAssignRecord(serialSn.getSerialnum(), serialSn.getPartNumber(), workOrder.getBusinessUnit());
-                        if (existingSn == null) {
-                            finalSnList.add(serialSn);
-                        } else if (autoAssignActivate == true) {
-                            serialSn.setOperation(snSetup.getDfltReAsgnOpcde()== null ? snSetup.getDfltReAsgnOpcde(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_REASSIGN_OPERATION.getValue());
-                            finalSnList.add(serialSn);
+                    if (viewSnList != null && !viewSnList.isEmpty()) {
+                        oracleSnViewToIntDomainList(viewSnList, oracleSnList, workOrder, workOrderType, buObject, snSetup, itemMaster);
+                        for (IntSnTransTmp serialSn : oracleSnList) {
+                            GSerialAssign existingSn = serialAssignDAO.getGSerialAssignRecord(serialSn.getSerialnum(), serialSn.getPartNumber(), workOrder.getBusinessUnit());
+                            if (existingSn == null) {
+                                finalSnList.add(serialSn);
+                            } else if (autoAssignActivate == true) {
+                                serialSn.setOperation(snSetup.getDfltReAsgnOpcde() == null ? snSetup.getDfltReAsgnOpcde() : EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_REASSIGN_OPERATION.getValue());
+                                finalSnList.add(serialSn);
+                            }
                         }
+                        saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalSnList, logs);
+                    } else if (autoAssignActivate == true) {
+                        autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, workOrderType, logs);
                     }
-                    saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalSnList, logs);
                 } else if ("1".equals(workOrder.getWorkOrderType())) {
                     if (viewSnList != null && !viewSnList.isEmpty()) {
                         oracleSnViewToIntDomainList(viewSnList, oracleSnList, workOrder, workOrderType, buObject, snSetup, itemMaster);
