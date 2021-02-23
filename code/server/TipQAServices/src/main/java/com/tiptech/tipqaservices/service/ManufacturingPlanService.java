@@ -1,4 +1,4 @@
-// LINT_TAG 59B5E342210A9F3507EBA3D9682C2D8C6BEA343811B985D04B505869DCD4E83B
+// LINT_TAG 9D4228848FDE7563FFF77CFC758AF82AA332BC4DF9015931BCF94ED6E3371237
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -62,6 +62,7 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -127,6 +128,7 @@ import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.SnSpecInstructionsReportDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -3668,16 +3670,17 @@ public class ManufacturingPlanService {
         }
 
         List<SnSpecInstructions> instructionList = new ArrayList<>();
-        SFEInstructionDataRequestDTO req = new SFEInstructionDataRequestDTO();
-
-        if(isCopyFromWorkOrder){
-            req = new SFEInstructionDataRequestDTO(
-                    oldStep.getOperationCode(), copyFromWorkOrder.getPartNumber(), copyFromWorkOrder.getPartRevision(),
-                    copyFromWorkOrder.getWorkOrder(), stepOrder, stepOrderSub, oldStep.getBusinessUnit());
-
-            instructionList = shopFloorDAO.getSpecificInstructionsByWo(req, businessUnitList);
-        }else {
-            instructionList = shopFloorDAO.getWorkinstructionListWithWoNA(oldStep.getOperationCode(), copyToWorkOrder.getPartNumber(), copyToWorkOrder.getPartRevision(), oldStep.getWorkOrder(), stepOrder,stepOrderSub, businessUnitList,null, null);
+        WorkInstructionListRequestDTO request = new WorkInstructionListRequestDTO();
+        WorkInstructionListResponseDTO responseDTO = null;
+        if (isCopyFromWorkOrder) {
+            request = new WorkInstructionListRequestDTO(oldStep.getOperationCode(), copyFromWorkOrder.getPartNumber(), copyFromWorkOrder.getPartRevision(), copyFromWorkOrder.getWorkOrder(), oldStep.getBusinessUnit(), stepOrder, stepOrderSub, oldStep.getPlanNumber(), oldStep.getPlanRevision(), false);
+            responseDTO = shopFloorService.getWorkInstructionList(request);
+        } else {
+            request = new WorkInstructionListRequestDTO(oldStep.getOperationCode(), copyToWorkOrder.getPartNumber(), copyToWorkOrder.getPartRevision(), copyToWorkOrder.getWorkOrder(), oldStep.getBusinessUnit(), stepOrder, stepOrderSub, oldStep.getPlanNumber(), oldStep.getPlanRevision(), false);
+            responseDTO = shopFloorService.getWorkInstructionList(request);
+        }
+        if (responseDTO != null) {
+            instructionList = responseDTO.getSpecInstructionList();
         }
 
         // preparing new instructions to clone
@@ -3693,7 +3696,7 @@ public class ManufacturingPlanService {
         }
 
         // filtering duplicate instructions
-        req = new SFEInstructionDataRequestDTO(
+        SFEInstructionDataRequestDTO req = new SFEInstructionDataRequestDTO(
                 newStep.getOperationCode(), copyToWorkOrder.getPartNumber(), copyToWorkOrder.getPartRevision(),
                 copyToWorkOrder.getWorkOrder(), newStep.getStepOrder(), newStep.getStepOrderSub(), newStep.getBusinessUnit());
         List<SnSpecInstructions> existingInstList = shopFloorDAO.getSpecificInstructionsByWo(req, businessUnitList);
@@ -3737,7 +3740,7 @@ public class ManufacturingPlanService {
 
         // cloning data segments associated with instructions
         for (Map.Entry<Long, SnSpecInstructions> entry : instructionRelList.entrySet()) {
-            SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(entry.getKey(), copyFromWorkOrder.getBusinessUnit(), null);
+            SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(entry.getKey(), newStep.getBusinessUnit(), null);
             if (newInst != null) {
                 updateSnInstructionsDataSegments(newInst, entry.getValue());
             }
