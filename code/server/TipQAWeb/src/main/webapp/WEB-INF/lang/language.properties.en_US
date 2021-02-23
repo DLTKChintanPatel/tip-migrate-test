@@ -10172,3 +10172,4 @@ INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION = Invalid Part Number / Serial Num
 INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION_YES_NO = Invalid Part Number / Serial Number combination ( %1% / %2% ). Do you wish to continue?
 CHANGE_EVENT_PARENT = Change Event Parent
 CHANEG_EVENT_MASS_UPDATE_WARNING = Any newly selected Work Order will be placed in a Change Event status. Any de-selected Work Order's change event will be cancelled. Do you wish to continue?
+DM_DOCUMENT_NOT_RELEASED_WARN = The associated DM Document %1% is not Released. Do you wish to continue to view the attachment?
