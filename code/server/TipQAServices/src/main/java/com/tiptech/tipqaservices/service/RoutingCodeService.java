@@ -1,4 +1,4 @@
-// LINT_TAG 3184A9F801E6D9CE6D0CA932BB506571E2949763FB89A4D7668C934CB9056302
+// LINT_TAG 642C6124D39A8697EC64F0343AD41B9FF73778EE86072608F183D7B7C5BBEAF3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ import java.io.IOException;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -110,6 +111,8 @@ public class RoutingCodeService {
            buForRoutings.add(gRouteCode.getBusinessUnit());
            List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), buForRoutings, gRouteCode.getRouteNumber(),
                    req.getPlanNumber(), req.getPlanRevision(), gRouteCode.getMrpRouteRev(), gRouteCode.getAlternate());
+
+           sortOperationStepsBasedOnStepOrderAndStepOrderSub(operationSteps);
            for(GRouteOperationSteps opstep : operationSteps){
                if(!StringHelper.isNullorEmpty(opstep.getWorkCenter())){
                    GWorkCenter wc = workCenterDAO.getWorkCenter(opstep.getWorkCenter(), businessUnitList);
@@ -134,6 +137,17 @@ public class RoutingCodeService {
            response.setOperationSteps(operationSteps);  
        }
        return response;
+   }
+
+   public void sortOperationStepsBasedOnStepOrderAndStepOrderSub(List<GRouteOperationSteps> operationSteps) {
+       Collections.sort(operationSteps, (step1, step2) -> {
+           int comparison;
+           comparison = Math.toIntExact(step1.getStepOrder() - step2.getStepOrder());
+           if (comparison == 0) {
+               comparison = Math.toIntExact(step1.getStepOrderSub() - step2.getStepOrderSub());
+           }
+           return comparison;
+       });
    }
    
    public RoutingUpdateResponseDTO createSaveRoutingData(RoutingUpdateRequestDTO req) throws SQLException, InvalidParameterException, IOException{
@@ -202,8 +216,10 @@ public class RoutingCodeService {
                 businessUnitList.add(routeNew.getBusinessUnit());
                 response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A", routeNew.getRouteNumber(), 
                         routeNew.getMrpRouteRev(), routeNew.getAlternate()));
-                response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
-                        routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
+                List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
+                        routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate());
+                sortOperationStepsBasedOnStepOrderAndStepOrderSub(operationSteps);
+                response.setOperationSteps(operationSteps);
             }
             
        }else{
