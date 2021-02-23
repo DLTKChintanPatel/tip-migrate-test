@@ -1637,7 +1637,7 @@ public class NotificationTemplateService {
         //Training Class fields
         text = text.replace("<Planned Start Date>", !isNull(templateFieldsDTO.getPlannedStartDate()) ?
                 getDateStringWithoutTime(templateFieldsDTO.getPlannedStartDate()) : "&lt;no date specified&gt;");
-        text = text.replace("<Course/Description>", StringHelper.isNullorEmpty(templateFieldsDTO.getCourseDesc()) ? templateFieldsDTO.getCourseDesc() : "");
+        text = text.replace("<Course/Description>", !StringHelper.isNullorEmpty(templateFieldsDTO.getCourseDesc()) ? templateFieldsDTO.getCourseDesc() : "");
 
         template.setContentText(text);
         // to handle default notifications
