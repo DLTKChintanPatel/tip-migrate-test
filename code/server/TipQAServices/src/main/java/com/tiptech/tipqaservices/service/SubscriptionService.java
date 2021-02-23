@@ -1,9 +1,10 @@
-// LINT_TAG 2A9FFAB349F82F71C96A85960B79E0BBAE54BDA2756E260D20183EB81603F0DA
+// LINT_TAG 99D7043D7BF2F01EB1F58630ED0DFB29271080A2C268ABFFE7FF36EF91D3971D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.ApqSubscriptionRelation;
+import com.tiptech.tipqadatamodel.domain.ChSubscriptionRelation;
 import com.tiptech.tipqadatamodel.dto.ApqSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionDeleteRequestDTO;
@@ -14,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApqSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqSubscriptionListRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqSubscriptionListResponseDTO;
@@ -143,7 +145,16 @@ public class SubscriptionService {
     }
     
     public BaseDTO updateChSubscriptionRelation(ChSubscriptionUpdateRequestDTO req) {
-        return subscriptionDAO.updateChSubscriptionRelation(req, userInfo.getLoginId());
+        BaseDTO response = new BaseDTO();
+        ChSubscriptionRelation oldSubscriptionRelationRecord = subscriptionDAO.getChSubscriptionRelationByChSnLoginId(req.getLoginId(),
+                req.getChsn(), req.getBusinessUnit());
+        if(oldSubscriptionRelationRecord != null && oldSubscriptionRelationRecord.getChSubscriptionRelationPk() != req.getChSubscriptionRelationPk()) {
+            response.setMessage("DUPLICATE_SUBSCRIBED_LOGIN_ID");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } else {
+            response = subscriptionDAO.updateChSubscriptionRelation(req, userInfo.getLoginId());
+        }
+        return response;
     }
     
     public BaseDTO saveChSubscriptionRelation(ChSubscriptionSaveRequestDTO req) {
