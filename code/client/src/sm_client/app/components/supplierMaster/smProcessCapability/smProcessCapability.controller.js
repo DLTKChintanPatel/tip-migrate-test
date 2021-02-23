@@ -1,4 +1,4 @@
-// LINT_TAG F302A21BB94CE73238A4AF3FCB8FE00966948E963F4EB7B6FA77AC0ED2697E37
+// LINT_TAG 220D10847F78D1CA7714B53C1B383AF680CD828B7FD8759C386549B53799F245
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -35,7 +35,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { "data": this.warningMessage });
-        } else if (this.domain.accessMap.tsProcessCapability7 == "E") {
+        } else if (this.domain.accessMap.tsProcessCapability7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
@@ -452,7 +452,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+        if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
             this.setScreenViewOnly();
         }
     }
@@ -461,6 +461,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
     setScreenViewOnly() {
         this.isSmProcessViewOnly = true;
         this.gridCanEdit = false;
+        this.commentAttachSettings.isViewOnly = true;
     }
 
     insertProcessCodes(rowData, insertingSingle) {

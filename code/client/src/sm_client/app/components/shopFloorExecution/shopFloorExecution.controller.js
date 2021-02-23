@@ -1,4 +1,4 @@
-// LINT_TAG 50373814871C54C61D0081D9CE0377CA35142B9AAE4B74088A96602C3A663C30
+// LINT_TAG 993EBEEA0422A3D40752B85F074337B28258843245210ECC6546FFD2DDFFADB6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -167,6 +167,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.selectedSerialNumber = null;
         this.selectedLotCodeDisabled = true;
         this.warnMultipleLl = false;
+        this.warnInvalidPnSnV = false;
+        this.warnInvalidPnSnL = false;
         this.domain.opQuickGridDoNotSelectRow = false;
         this.productIdentReport = {};
 
@@ -4830,7 +4832,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "approvalGroup": approvalGroup,
             };
             self.dataService.supervisorAuthenticate(params).then(data => {
-                if(data.data.message){
+                if (data.data.message) {
                     if (data.data.message == "INVALID_LOGIN_PASS") {
                         self.warningMessage = self.vari[0].INVALID_LOGIN_PASS;
                     } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
@@ -11366,6 +11368,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.hasSelectedLotCode = true;
         this.selectedLotCodeDisabled = true;
         this.warnMultipleLl = false;
+        this.warnInvalidPnSnV = false;
+        this.warnInvalidPnSnL = false;
         this.selectedSerialNumberChanged().then(() => {
             angular.element('#transactMaterialSerialLotCodePrompt').modal('show');
             this.selectInput("selectedTransactMaterialSerialNumber");
@@ -11373,7 +11377,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectedSerialNumberChanged () {
-        if (this.selectedSerialNumber && this.currentLowerRecord && this.currentLowerRecord.llPartNumber) {
+        if (this.currentLowerRecord && this.currentLowerRecord.llPartNumber) {
             let params = {
                 "serialNumber": this.selectedSerialNumber,
                 "partNumber":   this.currentLowerRecord.llPartNumber,
@@ -11383,13 +11387,29 @@ class ShopFloorExecutionController extends ComponentController {
                 if (data.message) {
                     if (data.message == "PART_NUMBER_SERIAL_NUMBER_EXISTS_IN_MULTIPLE_LOWER_LEVEL_CONFIGURATIONS") {
                         this.warnMultipleLl = true;
+                        this.warnInvalidPnSnV = false;
+                        this.warnInvalidPnSnL = false;
                         this.selectedLotCodeDisabled = true;
+                        this.selectedLotCode = null;
+                    } else if (data.message == "INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION") {
+                        this.warnMultipleLl = false;
+                        this.warnInvalidPnSnV = true;
+                        this.warnInvalidPnSnL = false;
+                        this.selectedLotCodeDisabled = true;
+                        this.selectedLotCode = null;
+                    } else if (data.message == "INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION_YES_NO") {
+                        this.warnMultipleLl = false;
+                        this.warnInvalidPnSnV = false;
+                        this.warnInvalidPnSnL = true;
+                        this.selectedLotCodeDisabled = false;
                         this.selectedLotCode = null;
                     } else {
                         this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
                     this.warnMultipleLl = false;
+                    this.warnInvalidPnSnV = false;
+                    this.warnInvalidPnSnL = false;
                     if (data.lotCodes && data.lotCodes.length > 0) {
                         this.selectedLotCodeDisabled = true;
                         this.selectedLotCode = data.lotCodes[0];
@@ -11411,12 +11431,33 @@ class ShopFloorExecutionController extends ComponentController {
         this.selectedLotCode = null;
         this.selectedLotCodeDisabled = true;
         this.warnMultipleLl = false;
+        this.warnInvalidPnSnV = false;
+        this.warnInvalidPnSnL = false;
     }
 
     selectTransactMaterialSerialLotCode () {
         if (this.warnMultipleLl) {
             this.domain.messageDialogBoxService.show(this.getVariMessage("PART_NUMBER_SERIAL_NUMBER_EXISTS_IN_MULTIPLE_LOWER_LEVEL_CONFIGURATIONS"), this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else if (!this.selectedSerialNumber || !this.selectedLotCode) {
+            return;
+        } else if (this.warnInvalidPnSnV) {
+            let message = this.getVariMessage("INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION");
+            message = message.replace('%1%', this.currentLowerRecord.llPartNumber);
+            message = message.replace('%2%', this.selectedSerialNumber);
+            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        } else if (this.warnInvalidPnSnL) {
+            let message = this.getVariMessage("INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION_YES_NO");
+            message = message.replace('%1%', this.currentLowerRecord.llPartNumber);
+            message = message.replace('%2%', this.selectedSerialNumber);
+            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.warnInvalidPnSnL = false;
+                    this.selectTransactMaterialSerialLotCode();
+                }
+            });
+            return;
+        }
+        if (((this.snSetup.cnfgLSnValidate != 'O' && this.snSetup.cnfgLSnValidate != 'N') && !this.selectedSerialNumber) || !this.selectedLotCode) {
             this.domain.messageDialogBoxService.show(this.getVariMessage('THE_ASSOCIATED_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_CAN_OCCUR'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let rowdata = this.currentLowerRecord;

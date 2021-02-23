@@ -1,4 +1,4 @@
-// LINT_TAG B9C7AA1F8243A23A823F58750B18EFF370CBEE6A6FCE7F19BBF99D154F307C7E
+// LINT_TAG D05B357A37BA65240106589191CE7E4A15BEBE37288407125B34679C63C6E61D
 'use strict';
 import $log from 'hlog';
 import AssetClassificationController from '../AssetClassification.controller';
@@ -67,6 +67,10 @@ class AssetClassificationListController extends AssetClassificationController {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
 
                 self.domain.mapSource.filter(filter ? filter : null);

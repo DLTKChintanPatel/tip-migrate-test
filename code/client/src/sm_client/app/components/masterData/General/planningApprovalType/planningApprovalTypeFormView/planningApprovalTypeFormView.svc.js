@@ -42,16 +42,12 @@ class PlanningApprovalTypeFormViewService {
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "caption":      lang.REVISED_BY
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
-                "allowEditing": false,
-                "cssClass":     'readonly',
                 'dataType':     'datetime'
             },
 

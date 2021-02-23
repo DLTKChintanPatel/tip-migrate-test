@@ -1,4 +1,4 @@
-// LINT_TAG 5BD1BC1430A226EB38B712633046F80F797539B25CCFFC0ADAC6DA5B05DC7B9D
+// LINT_TAG 609138C80D6B1D23F15DDB0B5C050A993732CEB5DAC98DE05E8F2DA0472C913E
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../AssetCriticalitycode.controller';
@@ -67,6 +67,10 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
 
                 self.domain.mapSource.filter(filter ? filter : null);
