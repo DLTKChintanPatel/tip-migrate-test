@@ -1,4 +1,4 @@
-// LINT_TAG 993EBEEA0422A3D40752B85F074337B28258843245210ECC6546FFD2DDFFADB6
+// LINT_TAG 5197F74C24E5F043714A28571E084885EA6A3BE67BECD9C848357A025A11505C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8474,7 +8474,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" && row.operationStatus != "C") {
             let selectedRowIndex = gridData.indexOf(row);
             for (let i = 0; i < selectedRowIndex; i++) {
-                if (this.isIncompletePriorStepOrder(gridData[i], gridData)) {
+                if (this.isIncompletePriorStepOrder(gridData[i], gridData) && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp)) {
                     incompleteOperation = gridData[i].operationCode;
                     failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
                     // break;
