@@ -165,6 +165,14 @@ class RiPriorityByPartNumberController extends ComponentController {
         delete newItem.editByName;
         return newItem;
     }
+
+    allowPrev () {
+        return ( this.domain.originalGridData && !this.domain.recordEdited && this.domain.currentRecordIndex > 0 ) ? true : false;
+    }
+
+    allowNext () {
+        return ( this.domain.originalGridData && !this.domain.recordEdited && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+    }
 }
 
 export default RiPriorityByPartNumberController;
