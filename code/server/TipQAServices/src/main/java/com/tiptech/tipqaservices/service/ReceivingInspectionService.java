@@ -7275,7 +7275,8 @@ public class ReceivingInspectionService {
                     oldDisposition = !isNullorEmpty(oldDisposition) ? oldDisposition : "";
                 }
 
-                if ((!isNullorEmpty(newDisposition) && !isNullorEmpty(oldDisposition) && !newDisposition.equals(oldDisposition))) {
+                if ((!isNullorEmpty(newDisposition) && !newDisposition.equals(oldDisposition))) {
+                    oldDisposition = isNullorEmpty(oldDisposition) ? "N" : oldDisposition;
                     BigDecimal qtyToDecrement = qtySn.negate();
                     addToQtyMap(hostOrderNumberToDispositionMap, oldDisposition, qtyToDecrement, riTransact.getHostOrderNumber());
                     addToQtyMap(hostOrderNumberToDispositionMap, riTransact.getAction(), qtySn, riTransact.getHostOrderNumber());
