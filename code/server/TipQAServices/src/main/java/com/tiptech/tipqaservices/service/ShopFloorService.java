@@ -1,4 +1,4 @@
-// LINT_TAG 481892365F4F48D003D3900E98E90F6B5AD663F43E621F6622ED27A80F4C35CC
+// LINT_TAG 45CE736235AF2621F6BE2AFB03666042E82D9AA9CBE36F4787EE2908EDFE42C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
@@ -4092,6 +4093,12 @@ public class ShopFloorService {
         List<SnSpecInstructions> saveObjectList = new ArrayList<>();
         HashMap <String, List<SnTransSpecInstRel>> SnTransSpecListToUpdate = new HashMap<>();
 
+        String parentWO = request.getChangeEventParentWorkOrder();
+        if (!isNullorEmpty(parentWO)) {
+            setOrUnsetChangeEventParentWorkOrder(parentWO, workOrderList);
+            return response;
+        }
+
         for (GWorkOrders workOrder : workOrderList) {
             SnSpecInstructions cloneSpecificInstruction = new SnSpecInstructions();
             BeanUtils.copyProperties(specificInstruction, cloneSpecificInstruction);
@@ -5905,6 +5912,35 @@ public class ShopFloorService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, prodIdentDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         return jasperPrint;
+    }
+
+    /**
+     * A list of child work orders is being sent from client to either put them in change event under @parentWorkOrder
+     * or remove @parentWorkOrder as parent and cancel change event.
+     */
+    private void setOrUnsetChangeEventParentWorkOrder(String parentWorkOrder, List<GWorkOrders> childWorkOrderList) {
+        Date now = dateUtils.getCurrentDBDate();
+        List<GWorkOrdersAudit> workOrdersAuditList = new ArrayList<>();
+        for (GWorkOrders workOrder : childWorkOrderList) {
+            if (workOrder.getChangeEventParentWorkOrder() == null) {
+                workOrder.setChangeEventParentWorkOrder(parentWorkOrder);
+                workOrder.setChangeEventNum(workOrder.getChangeEventNum() + 1);
+                workOrder.setPlanApprovalStatus("NEW");
+            } else {
+                workOrder.setChangeEventParentWorkOrder(null);
+                workOrder.setChangeEventNum(workOrder.getChangeEventNum() - 1);
+                workOrder.setPlanApprovalStatus("APPROVED");
+            }
+            workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+            workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
+            workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+            workOrder.setDateModifiedRouting(now);
+            GWorkOrdersAudit workOrderAudit = new GWorkOrdersAudit();
+            PropertyHelper.copyProperties(workOrder, workOrderAudit);
+            workOrdersAuditList.add(workOrderAudit);
+        }
+        workOrderDAO.saveOrUpdateObjects(childWorkOrderList);
+        workOrderDAO.saveOrUpdateObjects(workOrdersAuditList);
     }
 }
 
