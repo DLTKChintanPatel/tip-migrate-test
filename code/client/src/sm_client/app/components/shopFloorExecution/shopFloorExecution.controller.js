@@ -1,4 +1,4 @@
-// LINT_TAG F4BDE66C85D5BE034BD53D4895E0B3D44919967771451C7899DC707402462A23
+// LINT_TAG 993EBEEA0422A3D40752B85F074337B28258843245210ECC6546FFD2DDFFADB6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11377,7 +11377,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectedSerialNumberChanged () {
-        if (this.selectedSerialNumber && this.currentLowerRecord && this.currentLowerRecord.llPartNumber) {
+        if (this.currentLowerRecord && this.currentLowerRecord.llPartNumber) {
             let params = {
                 "serialNumber": this.selectedSerialNumber,
                 "partNumber":   this.currentLowerRecord.llPartNumber,
