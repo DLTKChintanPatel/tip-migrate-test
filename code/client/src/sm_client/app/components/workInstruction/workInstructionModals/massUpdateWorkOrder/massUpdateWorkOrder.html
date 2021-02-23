@@ -46,7 +46,7 @@
                     <div class="col-md-8 text-left">
                         <button type="button" class="btn btn-md btn-default" ng-disabled="!vm.allowSelect()" ng-click="vm.selectAll()">{{ vm.vari[0].SELECT_ALL}}</button>
                         <button type="button" class="btn btn-md btn-default" ng-disabled="!vm.allowSelect()" ng-click="vm.unSelectAll()">{{vm.vari[0].UNSELECT_ALL}}</button>
-                        <button type="button" class="btn btn-md btn-default" ng-disabled="!vm.allowUpdate()" ng-click="vm.applyUpdates()">{{vm.vari[0].APPLY_UPDATES}}</button>
+                        <button type="button" class="btn btn-md btn-default" ng-disabled="!vm.allowUpdate()" ng-click="vm.applyUpdates()" ng-if="!vm.changeEventMassUpdateData">{{vm.vari[0].APPLY_UPDATES}}</button>
                     </div>
                     <div class="col-md-4 text-right">
                         <button type="button" class="btn btn-md btn-primary" ng-click="vm.stepOrderNotes()" ng-disabled = "vm.disableStepOrderNotes()">{{vm.vari[0].STEP_ORDER_NOTES}}</button>

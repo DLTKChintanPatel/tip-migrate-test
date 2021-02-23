@@ -1,4 +1,4 @@
-// LINT_TAG 5C2B8663E3A07A362FCD6331A8BF2C43B76D48DE41525D28AA89ACDA128F5A4C
+// LINT_TAG 8403EEF13ECFC3A88299B58A18F48C3C1E4D5439F0A9471EFF1C0BF9607F3C5C
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -308,6 +308,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
             "woRoutingTemplate":       this.domain.dataObject.mdWOTemplateUsed ? this.domain.dataObject.mdWOTemplateUsed : null,
             "woRoutingTemplateRev":    this.domain.dataObject.mdWOTemplateRev ? this.domain.dataObject.mdWOTemplateRev : null,
             "routeType":               this.domain.dataObject.mdRoutingType ? this.domain.dataObject.mdRoutingType : null,
+            "changeEventParent":       this.isNullOrUndefined(this.domain.queryData.changeEventParent) ? null : (this.domain.queryData.changeEventParent ? "T" : "F")
         };
     }
 
