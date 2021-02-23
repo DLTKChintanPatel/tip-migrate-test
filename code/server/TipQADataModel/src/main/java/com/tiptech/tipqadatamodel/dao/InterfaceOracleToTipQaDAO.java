@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessSubAgentDTO;
 import com.tiptech.tipqadatamodel.dto.TipqaHostSerialNumberDTO;
 import com.tiptech.tipqadatamodel.dto.TipqaInternalRcvrTransactDTO;
 import com.tiptech.tipqadatamodel.dto.TipqaRcvrTransactDTO;
@@ -81,14 +82,15 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.StringJoiner;
-import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -756,6 +758,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
+        List<String> processedWorkOrder = new ArrayList<>();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
 
@@ -933,6 +936,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         // Process WO as LotCode subagent
                         processSubAgentWoAsLotCode(agentInfo, logId, snSetup, stgWorkOrder);
                         processSubAgentWoSNAssign(agentInfo, logId, snSetup, stgWorkOrder, orgIds, logs);
+                        processedWorkOrder.add(stgWorkOrder.getWorkOrder());
 
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
@@ -978,8 +982,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
 
                 /*Work Order BOM*/
-                if (agentOptions.activateWOBOM != null && agentOptions.activateWOBOM == true && isNull(subAgentWorkOrder)) {
-                    response = processAgentWorkOrderBom(agentInfo, logId, agentOptions, logs);
+                if (agentOptions.activateWOBOM != null && agentOptions.activateWOBOM && isNull(subAgentWorkOrder)) {
+                    response = processAgentWorkOrderBom(processedWorkOrder, agentInfo, logId, agentOptions, logs);
                 }
             }
         } catch (Exception ex) {
@@ -1199,7 +1203,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, OracleToQAOptions agentOptions, List<AgentLogDTO> logs) throws Exception {
+    public Boolean processAgentWorkOrderBom(List<String> processedWorkOrder, AgentInfoDTO agentInfo, long logId, OracleToQAOptions agentOptions, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         try {
             logger.log(Level.INFO, "TEMP-WOBOM log: Starting wo bom staging: " + dateUtils.getCurrentDBDate());
@@ -1289,6 +1293,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
                     Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    List<Object []> needToValidateWoBomList = new ArrayList<>();
                     
                     if(orgIdCodeMap.isEmpty()){
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Organization Code' is invalid", logs);
@@ -1304,7 +1309,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     currentDate = lastRan;
 
                     logger.debug("DEBUG WOBOM query is "+ sql.toString() +
-                            " and the OrgIds is ==> "+orgIdCodeMap.keySet().toString() +
+                            " and the OrgIds is ==> " + orgIdCodeMap.keySet().toString() +
                             "lastRan " + lastRan.toString());
 
                     //List<Object[]> hostWoBomList = query.list();
@@ -1315,59 +1320,55 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostWoBomList = (List<Object[]>) queryList;
                     logger.log(Level.INFO, "TEMP-WOBOM log: After fetching ERP records: " + dateUtils.getCurrentDBDate());
                     int cnt = 1;
+                    ProcessSubAgentDTO processAgentDTO = new ProcessSubAgentDTO(agentInfo, logId, logs, orgIdCodeMap, currentDate, lastStgUpperProcessed);
+                    Map<String, Boolean> processedWorkOrderMap = convertListToMap(processedWorkOrder);
                     for (Object[] queryResult: hostWoBomList) {
-                        logger.log(Level.INFO, "TEMP-WOBOM log: Starting staging loop records: " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
-
                         String workOrder = (String) queryResult[5];
-                        String businessUnit = agentInfo.getBusinessUnit();
-                        //check if exist in STG  WO table, if yes do the rest, if not call processWorkOrder with the work order number
-                        if (stgWorkOrderDAO.getStgWorkOrder(businessUnit, workOrder) == null) {
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order", logs);
-                            //processAgentWorkOrder(agentInfo, logId, workOrder);
-                            currentDate = null;
+                        if(!processedWorkOrderMap.containsKey(workOrder)) {
+                            needToValidateWoBomList.add(queryResult);
                             continue;
                         }
-                        
-                        hostRecordDate = (Date) queryResult[0];
-                        String transType = queryResult[1] == null ? null : queryResult[1].toString();
-                        String typeRecord = queryResult[2].toString();
+                        Date bomProcessStartDate = new Date();
+                        logger.log(Level.INFO, "TEMP-WOBOM log: Start Processing a BOM Record : " + bomProcessStartDate);
+                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, cnt);
+                        Date bomProcessEndDate = new Date();
+                        logger.log(Level.INFO, "TEMP-WOBOM log: Start Processing a BOM Record : " + bomProcessEndDate);
+                        logger.log(Level.INFO, "TEMP-WOBOM log: Total time to process a BOM Record : " + (bomProcessEndDate.getTime() - bomProcessStartDate.getTime()));
+                        currentDate = processAgentDTO.getCurrentDate();
+                        cnt++;
+                    }
 
-                        logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching stgbomUpper at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
-                        StgBomUpper stgBomUpper = stgBomDAO.getStgWoBomUpper(queryResult, agentInfo, orgIdCodeMap);
-                        logger.log(Level.INFO, "TEMP-WOBOM log: After fetching stgbomUpper at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
-                        stgBomUpper.setTransType("BILL".equals(typeRecord) ? transType : "A");
-                        stgBomUpper.setHostLastModifiedDate(hostRecordDate);
+                    List<String> needToValidateWorkOrderList = needToValidateWoBomList
+                            .stream()
+                            .map(woBomFromErp -> (String) woBomFromErp[5])
+                            .distinct()
+                            .collect(Collectors.toList());
 
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order Bom record: " + stgBomUpper.getUlPartNumber(), logs);
+                    Date fetchingWorkOrderStartDate = new Date();
+                    logger.log(Level.INFO, "TEMP-WOBOM log: Fetching work order list start: " + fetchingWorkOrderStartDate);
 
-                        Boolean shouldInsertUpper = ("BILL".equals(typeRecord) && "D".equals(transType)) || ("COMP".equals(typeRecord));
-                        Boolean isAlreadyInserted = Objects.equals(stgBomUpper.getUlPartNumber(), lastStgUpperProcessed.getUlPartNumber())
-                                && Objects.equals(stgBomUpper.getUlPartRev(), lastStgUpperProcessed.getUlPartRev())
-                                && Objects.equals(stgBomUpper.getWorkOrder(), lastStgUpperProcessed.getWorkOrder())
-                                && Objects.equals(stgBomUpper.getBomConfigId(), lastStgUpperProcessed.getBomConfigId());
-                        if (shouldInsertUpper && !isAlreadyInserted) {
-                            logger.log(Level.INFO, "TEMP-WOBOM log: Before saving stgbomUpper at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
-                            response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
-                            logger.log(Level.INFO, "TEMP-WOBOM log: Before saving stgbomUpper at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
-                            lastStgUpperProcessed = stgBomUpper;
+                    List<String> validatedWorkOrders  = stgWorkOrderDAO.getWorkOrders(needToValidateWorkOrderList, agentInfo.getBusinessUnit());
+                    Map<String, Boolean> validatedWorkOrderMap = convertListToMap(validatedWorkOrders);
+
+                    Date fetchingWorkOrderEndDate = new Date();
+                    logger.log(Level.INFO, "TEMP-WOBOM log: Fetching work order list Ends: " + fetchingWorkOrderEndDate);
+                    logger.log(Level.INFO, "TEMP-WOBOM log: Time to fetch work order list : " + (fetchingWorkOrderEndDate.getTime() - fetchingWorkOrderStartDate.getTime()));
+
+                    for(Object[] queryResult: needToValidateWoBomList) {
+                        String workOrder = (String) queryResult[5];
+                        if (!validatedWorkOrderMap.containsKey(workOrder)) {
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order, Work Order :" + workOrder, logs);
+                            currentDate = null;
+                            processAgentDTO.setCurrentDate(currentDate);
+                            continue;
                         }
-                        logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
-                        StgBomLower stgBomLower = stgBomDAO.getStgWoBomLower(queryResult, agentInfo);
-                        logger.log(Level.INFO, "TEMP-WOBOM log: After fetching stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
-                        stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
-                        stgBomLower.setTransType(transType);
-
-                        Boolean shouldSkipLower = "BILL".equals(typeRecord);
-
-                        if (!shouldSkipLower) {
-                            logger.log(Level.INFO, "TEMP-WOBOM log: Before saving stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
-                            response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
-                            logger.log(Level.INFO, "TEMP-WOBOM log: After saving stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
-                        }
-                        if (currentDate == null || (currentDate != null && hostRecordDate.after(currentDate))) {
-                            currentDate = hostRecordDate;
-                        }
-                        logger.log(Level.INFO, "TEMP-WOBOM log: Ending staging loop records at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
+                        Date bomProcessStartDate = new Date();
+                        logger.log(Level.INFO, "TEMP-WOBOM log: Start Processing a BOM Record : " + bomProcessStartDate);
+                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, cnt);
+                        Date bomProcessEndDate = new Date();
+                        logger.log(Level.INFO, "TEMP-WOBOM log: Start Processing a BOM Record : " + bomProcessEndDate);
+                        logger.log(Level.INFO, "TEMP-WOBOM log: Total time to process a BOM Record : " + (bomProcessEndDate.getTime() - bomProcessStartDate.getTime()));
+                        currentDate = processAgentDTO.getCurrentDate();
                         cnt++;
                     }
                 } finally {
@@ -1387,7 +1388,74 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         return response;
     }
-    
+
+    private boolean processWorkOrderBOMRecordToStage(ProcessSubAgentDTO processSubAgentDTO, Object[] queryResult, int cnt) throws Exception{ //cnt is temporary variable
+        boolean response = false;
+        AgentInfoDTO agentInfo = processSubAgentDTO.getAgentInfo();
+        List<AgentLogDTO> logs = processSubAgentDTO.getLogs();
+        long logId = processSubAgentDTO.getLogId();
+        Map<String, String> orgIdCodeMap = processSubAgentDTO.getOrgIdCodeMap();
+        StgBomUpper lastStgUpperProcessed = processSubAgentDTO.getLastStgBomUpperProcessed();
+        Date currentDate = processSubAgentDTO.getCurrentDate();
+
+        logger.log(Level.INFO, "TEMP-WOBOM log: Starting staging loop records: " + new Date() +", for record no. " + cnt);
+        Date beforeFetchingWorkOrderDate = new Date();
+        logger.log(Level.INFO, "TEMP-WOBOM log: AgentLog size: " +  logs.size()  +", for record no. " + cnt);
+        logger.log(Level.INFO, "TEMP-WOBOM log: Before checking  wo exist : " +  beforeFetchingWorkOrderDate  +", for record no. " + cnt);
+        Date afterFetchingWorkOrderDate = new Date();
+        logger.log(Level.INFO, "TEMP-WOBOM log: After checking  wo exist: " +  afterFetchingWorkOrderDate  +", for record no. " + cnt);
+        logger.log(Level.INFO, "TEMP-WOBOM log: Time to check if wo exist : " +  (afterFetchingWorkOrderDate.getTime() - beforeFetchingWorkOrderDate.getTime()) +" ms, for record no. " + cnt);
+        Date hostRecordDate = (Date) queryResult[0];
+        String transType = queryResult[1] == null ? null : queryResult[1].toString();
+        String typeRecord = queryResult[2].toString();
+        logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching stgbomUpper at " + new Date().getTime() +", for record no. " + cnt);
+        StgBomUpper stgBomUpper = stgBomDAO.getStgWoBomUpper(queryResult, agentInfo, orgIdCodeMap);
+        logger.log(Level.INFO, "TEMP-WOBOM log: After fetching stgbomUpper at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
+        stgBomUpper.setTransType("BILL".equals(typeRecord) ? transType : "A");
+        stgBomUpper.setHostLastModifiedDate(hostRecordDate);
+
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order Bom record: " + stgBomUpper.getUlPartNumber(), logs);
+
+        Boolean shouldInsertUpper = ("BILL".equals(typeRecord) && "D".equals(transType)) || ("COMP".equals(typeRecord));
+        Boolean isAlreadyInserted = Objects.equals(stgBomUpper.getUlPartNumber(), lastStgUpperProcessed.getUlPartNumber())
+                && Objects.equals(stgBomUpper.getUlPartRev(), lastStgUpperProcessed.getUlPartRev())
+                && Objects.equals(stgBomUpper.getWorkOrder(), lastStgUpperProcessed.getWorkOrder())
+                && Objects.equals(stgBomUpper.getBomConfigId(), lastStgUpperProcessed.getBomConfigId());
+        if (shouldInsertUpper && !isAlreadyInserted) {
+            logger.log(Level.INFO, "TEMP-WOBOM log: Before saving stgbomUpper at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
+            response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
+            logger.log(Level.INFO, "TEMP-WOBOM log: Before saving stgbomUpper at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
+            lastStgUpperProcessed = stgBomUpper;
+            processSubAgentDTO.setLastStgBomUpperProcessed(stgBomUpper);
+        }
+        logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
+        StgBomLower stgBomLower = stgBomDAO.getStgWoBomLower(queryResult, agentInfo);
+        logger.log(Level.INFO, "TEMP-WOBOM log: After fetching stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
+        stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
+        stgBomLower.setTransType(transType);
+
+        Boolean shouldSkipLower = "BILL".equals(typeRecord);
+
+        if (!shouldSkipLower) {
+            logger.log(Level.INFO, "TEMP-WOBOM log: Before saving stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
+            response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
+            logger.log(Level.INFO, "TEMP-WOBOM log: After saving stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
+        }
+        if (currentDate == null || (currentDate != null && hostRecordDate.after(currentDate))) {
+            processSubAgentDTO.setCurrentDate(hostRecordDate);
+        }
+        logger.log(Level.INFO, "TEMP-WOBOM log: Ending staging loop records at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
+        return response;
+    }
+
+    private Map<String, Boolean> convertListToMap (List<String> list) {
+        Map<String, Boolean> map = new HashMap<>();
+        for(String value : list) {
+            map.put(value, true);
+        }
+        return map;
+    }
+
     public Boolean processSubAgentWoSNAssign(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder, List<String> orgIds, List<AgentLogDTO> logs) throws Exception {
 
         GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit());
