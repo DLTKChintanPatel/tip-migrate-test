@@ -1,4 +1,4 @@
-// LINT_TAG 45CE736235AF2621F6BE2AFB03666042E82D9AA9CBE36F4787EE2908EDFE42C3
+// LINT_TAG 7AB7536C95AC6F0F987BF20C7BE1C8E51D90F885424825F4AC511F2C8ADEFF65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3771,6 +3771,12 @@ public class ShopFloorService {
         if(!isNull(workOrderObj)) {
             woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
             List<SnTransCurrAudit> getSnTransCurrHistory = shopFloorDAO.getSnTransCurrHistory(req.getBusinessUnit(), req.getSerialNumbers(), req.getWorkOrder());
+
+            WoOpStepResultDTO selectedWorkOrderOperationStep = woOpStepRelList.stream()
+                    .filter(operationStep -> operationStep.getOperationCode().equals(req.getOperation()) && operationStep.getStepOrder() == req.getStepOrder() && operationStep.getStepOrderSub() == req.getSubStepOrder())
+                    .findFirst()
+                    .orElse(null);
+
             for (int i =0; i< woOpStepRelList.size(); i++) {
                 //We only care about previous operations
                 if(woOpStepRelList.get(i).getOperationCode().equals(req.getOperation()) && woOpStepRelList.get(i).getStepOrder() == req.getStepOrder() && woOpStepRelList.get(i).getStepOrderSub() == req.getSubStepOrder()) {
@@ -3792,7 +3798,8 @@ public class ShopFloorService {
                         }
                     }
                     //Capture the incomplete operation for a serial
-                    if(!isPriorOperationCompleteForSerial && isIncompletePriorStepOrder(woOpStepRelList.get(i), woOpStepRelList)) {
+                    if(!isPriorOperationCompleteForSerial && isIncompletePriorStepOrder(woOpStepRelList.get(i), woOpStepRelList)
+                            && !isSameAlternateGroup(selectedWorkOrderOperationStep, woOpStepRelList.get(i))) {
                         SerialNumberListDTO serialNumberListDTO = new SerialNumberListDTO(req.getSerialNumbers().get(k));
                         serialNumberList.add(serialNumberListDTO);
 //                        compPriorSerial.add(woOpStepRelList.get(i).getOperationCode());
@@ -3821,6 +3828,14 @@ public class ShopFloorService {
         response.setFailedOpList(failedOpList);
 //        response.setCompPriorSerial(compPriorSerial);
         return response;
+    }
+
+    private boolean isSameAlternateGroup(WoOpStepResultDTO woOpStepResult1, WoOpStepResultDTO woOpStepResult2) {
+        if(woOpStepResult1 == null || woOpStepResult2 == null) {
+            return false;
+        }
+
+        return woOpStepResult1.getAlternateGrp() != null && woOpStepResult1.getAlternateGrp().equals(woOpStepResult2.getAlternateGrp());
     }
 
     private Boolean isIncompletePriorStepOrder(WoOpStepResultDTO woOpStep, List<WoOpStepResultDTO> woOpStepRelList) {
