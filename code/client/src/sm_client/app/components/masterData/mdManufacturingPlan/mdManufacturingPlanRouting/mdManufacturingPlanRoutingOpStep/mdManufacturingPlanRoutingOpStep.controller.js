@@ -1,4 +1,4 @@
-// LINT_TAG 20EE92FC4EAB93E4B1E2F1F7B0CAF6B80E1BA54AB87A26E7CF712BEF5FF535A5
+// LINT_TAG E635C02E268DD3A4B67BC2B4306EDF57429F94413EC49103F084105EF57969A1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -426,16 +426,19 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     // e.component.columnOption("commonOperation", "allowEditing", false);
                 }
             }
-            let index = self.opStepListGridData.indexOf( e.data );
-            if (self.opRecordedEdited == false) {
-                self.newRec = index;
-                e.component.selectRowsByIndexes( self.newRec );
-            } else {
-                if (index >= 0 && index != self.selectedStepIndex) {
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element('#generalRoutingOpWarningModal').modal('show');
+            if (e.rowType == 'data' && e.data) {
+                let index = self.opStepListGridData.indexOf( e.data );
+                if (self.opRecordedEdited == false) {
+                    let visibleDataRows = e.component.getVisibleRows().map(row => row.data);
+                    self.newRec = visibleDataRows.indexOf(e.data) ;
+                    e.component.selectRowsByIndexes( self.newRec );
+                } else {
+                    if (index >= 0 && index != self.selectedStepIndex) {
+                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        angular.element('#generalRoutingOpWarningModal').modal('show');
+                    }
+                    e.cancel = true;
                 }
-                e.cancel = true;
             }
         };
 
