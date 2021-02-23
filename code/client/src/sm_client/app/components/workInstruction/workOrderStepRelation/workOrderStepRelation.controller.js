@@ -1,4 +1,4 @@
-// LINT_TAG AB7A74A36A06F760977E71D88D277FFD9097315489F64DBC9D8B1C9FB432580C
+// LINT_TAG C0FC93D2DD309D57CF4F1ECC3468C86828CF812EB10F160871B4E7CE1D2B0BED
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1439,6 +1439,9 @@ class WOOpStepRelController extends WorkInstructionController {
 
     initSelectStepModalForCopySteps(selectedData) {
         this.selectCopyStepsGridData = selectedData.operationSteps ? selectedData.operationSteps : [];
+        this.originalSelectCopySteps = angular.copy(this.selectCopyStepsGridData);
+        this.saveCopyStepsGridData = angular.copy(this.selectCopyStepsGridData);
+        this.clearSelectedStep();
         this.defaultSelectAll = true;
         this.selectCopyStepsGridModalHeader = this.getVariMessage(this.copyStepsOption === 'routing' ? "SELECT_ROUTING_STEPS" : "SELECT_WORK_ORDER_STEPS");
         this.selectCopyStepsGridConfig = this.getSelectCopyStepsGridConfig();
@@ -1448,9 +1451,48 @@ class WOOpStepRelController extends WorkInstructionController {
     getSelectCopyStepsGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.getHistoryOpStepsColumns(this.vari[0]);
-        gridConfig.selection = {
-            "mode": "multiple"
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'cell'
         };
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
+        };
+
+        gridConfig.onCellClick = (e) => {
+            $log.info('onCellClick', e);
+            if (e.column && !this.isNullOrEmptyString(e.column.dataField)) {
+                if (this.hasEditedSelectedStep == false && !e.component.hasEditData()) {
+                    let index = e.component.getVisibleRows().map(x => x.data).indexOf(e.data);
+                    e.component.selectRowsByIndexes(index, false);
+                    this.hasEditedSelectedStep = true;
+                    this.currentSelectedStep = e.data;
+                    this.enableEditOption = true;
+                } else {
+                    e.cancel = true;
+                }
+            }
+        };
+
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!e.component.hasEditData()) {
+                    e.component.editRow(e.rowIndex);
+                }
+            }
+        };
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            if (this.hasEditedSelectedStep == true && !angular.equals(e.data, this.currentSelectedStep)) {
+                e.cancel = true;
+            }
+        };
+
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superContentReady(e);
@@ -1459,6 +1501,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 e.component.selectAll();
             }
         };
+
         return gridConfig;
     }
 
@@ -1500,9 +1543,11 @@ class WOOpStepRelController extends WorkInstructionController {
         if (this.copyStepsOption === 'routing') {
             params.copyStepsFrom = 'routing';
             params.routeStepsToCopy = stepsToCopy;
+            params.initRouteStepsToCopy = this.originalSelectCopySteps;
         } else {
             params.copyStepsFrom = 'workOrder';
             params.woStepsToCopy = stepsToCopy;
+            params.initWoStepsToCopy = this.originalSelectCopySteps;
         }
         params.workOrder.workOrderRevision = -1;
 
@@ -1546,83 +1591,98 @@ class WOOpStepRelController extends WorkInstructionController {
 
     getHistoryOpStepsColumns(lang) { // did not move to service as the relation service is not working properly
         let columns = [ {
-            "alignment": 'center',
-            "dataField": 'stepOrder',
-            "caption":   lang.STEP_ORDER
+            "alignment":    'center',
+            "dataField":    'stepOrder',
+            "caption":      lang.STEP_ORDER,
+            "allowEditing": true
         },
         {
-            "alignment": 'center',
-            "dataField": 'stepOrderDesc',
-            "caption":   lang.STEP_ORDER_DESCRIPTION
+            "alignment":    'center',
+            "dataField":    'stepOrderDesc',
+            "caption":      lang.STEP_ORDER_DESCRIPTION,
+            "allowEditing": true
         },
         {
-            "alignment": 'center',
-            "dataField": 'stepOrderSub',
-            "caption":   lang.SUB_STEP_ORDER
+            "alignment":    'center',
+            "dataField":    'stepOrderSub',
+            "caption":      lang.SUB_STEP_ORDER,
+            "allowEditing": true
         },
         {
-            "alignment": 'center',
-            "dataField": 'operationCode',
-            "caption":   lang.OPERATION_CODE
+            "alignment":    'center',
+            "dataField":    'operationCode',
+            "caption":      lang.OPERATION_CODE,
+            "allowEditing": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'launchExternalType',
-            "caption":   lang.OPERATION_METHOD
+            "alignment":    'center',
+            "dataField":    'launchExternalType',
+            "caption":      lang.OPERATION_METHOD,
+            "allowEditing": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'opControlInspection',
-            "caption":   lang.INSPECTION,
-            "dataType":  'boolean',
+            "alignment":    'center',
+            "dataField":    'opControlInspection',
+            "caption":      lang.INSPECTION,
+            "dataType":     'boolean',
+            "allowEditing": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'opControlManufacturing',
-            "caption":   lang.MANUFACTURING,
-            "dataType":  'boolean',
+            "alignment":    'center',
+            "dataField":    'opControlManufacturing',
+            "caption":      lang.MANUFACTURING,
+            "dataType":     'boolean',
+            "allowEditing": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'opControlOsp',
-            "caption":   lang.OSP,
-            "dataType":  'boolean',
+            "alignment":    'center',
+            "dataField":    'opControlOsp',
+            "caption":      lang.OSP,
+            "dataType":     'boolean',
+            "allowEditing": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'deptCode',
-            "caption":   lang.DEPARTMENT_CODE
+            "alignment":    'center',
+            "dataField":    'deptCode',
+            "caption":      lang.DEPARTMENT_CODE,
+            "allowEditing": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'workCenter',
-            "caption":   lang.WORK_CENTER
+            "alignment":    'center',
+            "dataField":    'workCenter',
+            "caption":      lang.WORK_CENTER,
+            "allowEditing": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'reworkStep',
-            "caption":   lang.REWORK_STEP,
-            "dataType":  'boolean',
+            "alignment":    'center',
+            "dataField":    'reworkStep',
+            "caption":      lang.REWORK_STEP,
+            "dataType":     'boolean',
+            "allowEditing": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'reworkType',
-            "caption":   lang.REWORK_TYPE
+            "alignment":    'center',
+            "dataField":    'reworkType',
+            "caption":      lang.REWORK_TYPE,
+            "allowEditing": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'operationHours',
-            "caption":   lang.OPERATION_HOURS
+            "alignment":    'center',
+            "dataField":    'operationHours',
+            "caption":      lang.OPERATION_HOURS,
+            "allowEditing": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'altOperation',
-            "caption":   lang.ALTERNATE_OPERATION
+            "alignment":    'center',
+            "dataField":    'altOperation',
+            "caption":      lang.ALTERNATE_OPERATION,
+            "allowEditing": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'priorityOverrideType',
-            "caption":   lang.PRIORITY_OVERRIDE_TYPE
+            "alignment":    'center',
+            "dataField":    'priorityOverrideType',
+            "caption":      lang.PRIORITY_OVERRIDE_TYPE,
+            "allowEditing": false
         },
         {
             "alignment":    'center',
@@ -1668,15 +1728,17 @@ class WOOpStepRelController extends WorkInstructionController {
             "cssClass":     'readonly'
         },
         {
-            "alignment": 'center',
-            "dataField": 'routingSequenceId',
-            "caption":   lang.ROUTE_SEQ_ID
+            "alignment":    'center',
+            "dataField":    'routingSequenceId',
+            "caption":      lang.ROUTE_SEQ_ID,
+            "allowEditing": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'alternateGrp',
-            "caption":   lang.ALTERNATE_GROUP,
-            "dataType":  'number'
+            "alignment":    'center',
+            "dataField":    'alternateGrp',
+            "caption":      lang.ALTERNATE_GROUP,
+            "dataType":     'number',
+            "allowEditing": false
         }
         ];
         return columns;
@@ -1753,6 +1815,29 @@ class WOOpStepRelController extends WorkInstructionController {
         }
 
         return isValid;
+    }
+
+    clearSelectedStep() {
+        this.hasEditedSelectedStep = false;
+        this.currentSelectedStep = null;
+        this.enableEditOption = false;
+    }
+
+    saveTempCopySteps() {
+        let dataGrid = getGridInstance(this.selectCopyStepsGridContainer);
+        dataGrid.saveEditData().then(() => {
+            this.saveCopyStepsGridData = angular.copy(this.selectCopyStepsGridData);
+            this.clearSelectedStep();
+        });
+        dataGrid.refresh();
+    }
+
+    cancelTempCopySteps() {
+        let dataGrid = getGridInstance(this.selectCopyStepsGridContainer);
+        dataGrid.cancelEditData();
+        this.selectCopyStepsGridData = angular.copy(this.saveCopyStepsGridData);
+        this.clearSelectedStep();
+        dataGrid.refresh();
     }
 }
 
