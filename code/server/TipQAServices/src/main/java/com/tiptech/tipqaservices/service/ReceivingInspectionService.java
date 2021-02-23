@@ -6139,7 +6139,8 @@ public class ReceivingInspectionService {
             if (MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
                 saveGHostTransDeltek(riRecord, riTransactList, origRiRecord);
             } else {
-                saveGHostTrans(riRecord, riTransactList, new ArrayList<>(), origRiRecord);
+                List<RiTransactDTO> oldRiTransactList = receivingDAO.getOldRiTransactList(riRecord.getReceiverNum(), buList);
+                saveGHostTrans(riRecord, riTransactList, oldRiTransactList, origRiRecord);
             }
         } else if("S".equals(riRecord.getInspStatus())) {
             logger.debug("Moving from started to waiting.");
