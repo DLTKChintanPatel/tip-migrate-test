@@ -1,4 +1,4 @@
-// LINT_TAG 282D87E4184DC313B26E366AE672A6091078D7F6BA4DCB6E455EBE001FA0373
+// LINT_TAG 4C3473DC7D26D504E5D11AD774FBC1F0EE33E0C753D34E1E25D7489586D7CA45
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -46,6 +46,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
             }
+            self1.domain.operationStepsLoaded = false;
             this.getOperationStepsOfRoutingUnderMFGPlan();
             this.domain.createNewDisable =  !this.canCreateSpecificInstruction();
         } else if (!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")) {
@@ -68,6 +69,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
         });
         $scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', function(event, arg) {
             self1.domain.clearDomain();
+            self1.domain.operationStepsLoaded = false;
             self1.getOperationStepsOfRoutingUnderMFGPlan();
             self1.domain.goToFormViewWithSingleInst = true;
             self1.loadData();

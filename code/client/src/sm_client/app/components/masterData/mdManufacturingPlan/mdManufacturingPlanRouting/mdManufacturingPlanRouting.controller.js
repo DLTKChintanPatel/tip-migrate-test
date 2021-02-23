@@ -1,4 +1,4 @@
-// LINT_TAG F9627D8C791B084F8D478DCDC81BEA835661282A18793002F36F2BC335ED8EE5
+// LINT_TAG 449D0625BFFE090860E04F70B217B0EF2611DF5AC8C28B0E780AC42A35565A67
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -510,7 +510,11 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     }
 
     canSaveOrCancel() {
-        return this.domain.routeRecordEdited && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
+        return this.domain.routeRecordEdited && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW' && this.isCurrentScreenRouteCodeSubTab();
+    }
+
+    isCurrentScreenRouteCodeSubTab() {
+        return this.$state.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
     }
 
     canFindRouting() {
@@ -644,8 +648,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                         } else {
                             this.domain.oldRouteCode = this.domain.routingData.gRouteCode;
                             if (data.routeCode) {
-                                this.domain.currentSelectedRecord.routeCode = data.routeCode.routeCode;
-                                this.domain.currentSelectedRecord.routeNumber = data.routeCode.routeNumber;
+                                this.populateRouteFieldsOfCurrentSelectedPlan(data.routeCode);
                             }
                             this.domain.routingData.gRouteCode = data.routeCode;
                             this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
@@ -663,6 +666,13 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                     });
             }
         });
+    }
+
+    populateRouteFieldsOfCurrentSelectedPlan(routeCodeObj) {
+        this.domain.currentSelectedRecord.routeCode = routeCodeObj.routeCode;
+        this.domain.currentSelectedRecord.routeNumber = routeCodeObj.routeNumber;
+        this.domain.currentSelectedRecordOriginalData.routeCode = routeCodeObj.routeCode;
+        this.domain.currentSelectedRecordOriginalData.routeNumber = routeCodeObj.routeNumber;
     }
 
     canRemoveRouting() {
@@ -692,8 +702,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                     this.domain.routingData = {
                         "gRouteCode": data.routeCode
                     };
-                    this.domain.currentSelectedRecord.routeCode = null;
-                    this.domain.currentSelectedRecord.routeNumber = null;
+                    this.populateRouteFieldsOfCurrentSelectedPlan({});
                     this.domain.fromRemoveRouting = true;
                     this.domain.clonedRoutingData = {};
                     this.scope.$broadcast('ROUTING_CHANGED');

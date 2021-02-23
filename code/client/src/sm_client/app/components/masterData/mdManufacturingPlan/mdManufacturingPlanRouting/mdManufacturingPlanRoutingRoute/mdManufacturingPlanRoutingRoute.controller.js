@@ -1,4 +1,4 @@
-// LINT_TAG F434594E0DC8CD915332D157483BAE0CC55616FD1C0B4FF343B0875861104654
+// LINT_TAG 110E72BEC8787C079F4DAB6200C5E4A9AEB81FF4E8C2331FF9E941E964C1461D
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import $log from 'hlog';
@@ -123,8 +123,7 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
                     }
                 } else {
                     if (data.data.routeCode) {
-                        this.domain.currentSelectedRecord.routeCode = data.data.routeCode.routeCode;
-                        this.domain.currentSelectedRecord.routeNumber = data.data.routeCode.routeNumber;
+                        this.populateRouteFieldsOfCurrentSelectedPlan(data.data.routeCode);
                     }
                     this.domain.routingData.gRouteCode = data.data.routeCode;
                     this.domain.routingData.operationSteps = data.data.operationSteps;
@@ -163,6 +162,9 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
 
                     this.domain.routingData = data.data;
                     this.gRouteCode = data.data.routeCode;
+                    if (this.gRouteCode) {
+                        this.populateRouteFieldsOfCurrentSelectedPlan(this.gRouteCode);
+                    }
                     this.domain.newRouteRecord = false;
                     this.domain.routeRecordEdited = false;
                 }

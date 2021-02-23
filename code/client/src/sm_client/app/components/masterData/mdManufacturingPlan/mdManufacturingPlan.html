@@ -147,7 +147,11 @@
                     <a ng-if="vm.domain.currentSelectedRecord.planNumber == null" id="tab_3" ng-click="vm.tabChange()"
                         ng-attr-title="{{vm.vari[0].ROUTING}}" class="inner_tab wrap-lablel"
                         aria-controls="" role="tab"> {{vm.vari[0].ROUTING}} </a>
-                    <a ng-if="vm.domain.currentSelectedRecord.planNumber != null" id="tab_3"
+                    <a ng-if="vm.domain.currentSelectedRecord.planNumber != null && vm.domain.currentSelectedRecord.routeCode != null" id="tab_3"
+                        ng-attr-title="{{vm.vari[0].ROUTING}}" class="inner_tab wrap-lablel"
+                        ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep"
+                        aria-controls="" role="tab"> {{vm.vari[0].ROUTING}} </a>
+                    <a ng-if="vm.domain.currentSelectedRecord.planNumber != null && vm.domain.currentSelectedRecord.routeCode == null" id="tab_3"
                         ng-attr-title="{{vm.vari[0].ROUTING}}" class="inner_tab wrap-lablel"
                         ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute"
                         aria-controls="" role="tab"> {{vm.vari[0].ROUTING}} </a>

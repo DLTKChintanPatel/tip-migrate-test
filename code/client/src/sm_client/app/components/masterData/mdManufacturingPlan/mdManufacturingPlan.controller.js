@@ -1,4 +1,4 @@
-// LINT_TAG F1A9AC62AFB05B4FA6470B7ABE94854427C9D47A1BD3B86B6CA934ED8E35B99D
+// LINT_TAG 2847D2F084B8ED190DFBD66BFA90328541FE9342C5B238446DC57AA296E84ED4
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -442,7 +442,7 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     isRecordChanged() {
-        return this.domain.recordEdited;
+        return this.domain.recordEdited && !this.$state.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep');
     }
 
     openAuditHistory() {

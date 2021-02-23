@@ -1,4 +1,4 @@
-// LINT_TAG EF9279104590CF72E6330CDB0F8334843FFC7EFA67EE422FFE9ECBE99A9323F6
+// LINT_TAG B534C7FE345E43C6CB726EC84D9689E55751D526C3167C616E368B5C559FC82B
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -32,6 +32,10 @@ class OperationCodeQueryController extends OperationCodeController {
 
         if ($stateParams.operationCode) {
             this.operationCode = $stateParams.operationCode;
+            if ($stateParams.planNumber) {
+                this.planNumber = $stateParams.planNumber;
+                this.planRevision = $stateParams.planRevision;
+            }
             this.performQuery();
         }
     }
@@ -105,6 +109,7 @@ class OperationCodeQueryController extends OperationCodeController {
             "useForFaiProcessing":       this.useForFaiProcessing == true ? 'T' : (this.useForFaiProcessing == false ? 'F' : this.useForFaiProcessing),
             "reqSfeWitness":             this.reqSfeWitness,
             "planNumber":                this.planNumber,
+            "planRevision":              this.planRevision,
             "commonOperation":           this.commonOperation === true ? 'T' : (this.commonOperation === false ? 'F' : this.commonOperation),
             "cloneAssociatedSpecInst":   this.cloneAssociatedSpecInst === true ? 'T' : (this.cloneAssociatedSpecInst === false ? 'F' : this.cloneAssociatedSpecInst),
             "allowProcessPreReleaseTcm": this.allowProcessPreReleaseTcm === true ? 'T' : (this.allowProcessPreReleaseTcm === false ? 'F' : this.allowProcessPreReleaseTcm),
