@@ -1,4 +1,4 @@
-// LINT_TAG 3E3C69161B03CF88E8E989A12C05EC852C27EFB661E0255C57D5AC5239ED69B1
+// LINT_TAG 9D2371CF310DA3295B0ACBA5316F50D1D0FCB617F3C77A08D7DDB82B785AC7B9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
@@ -3499,7 +3500,10 @@ public class ManufacturingPlanService {
             stepListToCopy = req.getWoStepsToCopy();
         }
 
-        for (GWorkOrderOperationSteps newStep: stepListToCopy) {
+        for (GWorkOrderOperationSteps oldStep: stepListToCopy) {
+            GWorkOrderOperationSteps newStep = new GWorkOrderOperationSteps();
+            copyProperties(oldStep, newStep);
+
             for(GWorkOrderOperationSteps oldWoStep: oldWoSteps) {
                 if(newStep.getStepOrder() == oldWoStep.getStepOrder() && newStep.getStepOrderSub() == oldWoStep.getStepOrderSub()) {
                     newStep.setGroupId(oldWoStep.getGroupId());
@@ -3551,6 +3555,12 @@ public class ManufacturingPlanService {
             if(newStep.getQtyMfg() == null) {
                 newStep.setQtyMfg(BigDecimal.ZERO);
             }
+
+            if ("workOrder".equals(req.getCopyStepsFrom())) {
+                GWorkOrders copyFromWorkOrder = workOrderDAO.getGWorkOrder(oldStep.getWorkOrder(), businessUnitList);
+                cloneSpecInstWithDataSegmentIntoWorkOrder(oldStep, newStep, copyFromWorkOrder, workOrder, now, businessUnitList);
+            }
+
             workOrderDAO.saveGWorkOrderOperationSteps(newStep, true);
         }
 
@@ -3559,6 +3569,73 @@ public class ManufacturingPlanService {
         response.setWorkOrder(workOrder);
         response.setWoOperationStepsList(workOrderSerive.getWoOpStepRelText(WoOpStepRelList));
         return response;
+    }
+
+    public void cloneSpecInstWithDataSegmentIntoWorkOrder(GWorkOrderOperationSteps oldStep, GWorkOrderOperationSteps newStep, GWorkOrders copyFromWorkOrder, GWorkOrders copyToWorkOrder, Date now, List<String> businessUnitList) throws Throwable {
+        SFEInstructionDataRequestDTO req = new SFEInstructionDataRequestDTO(
+                oldStep.getOperationCode(), copyFromWorkOrder.getPartNumber(), copyFromWorkOrder.getPartRevision(),
+                copyFromWorkOrder.getWorkOrder(), oldStep.getStepOrder(), oldStep.getStepOrderSub(), oldStep.getBusinessUnit());
+        List<SnSpecInstructions> instructionList = shopFloorDAO.getSpecificInstructionsByWo(req, businessUnitList);
+
+        // preparing new instructions to clone
+        List<SnSpecInstructions> instListToClone = new ArrayList<>();
+        Map<Long, SnSpecInstructions> instructionRelList = new HashMap<>();
+        if (instructionList != null && !instructionList.isEmpty()) {
+            for (SnSpecInstructions instruction : instructionList) {
+                instListToClone.add(getCopiedSnSpecInstruction(instruction, copyToWorkOrder, "NEW", now, instructionRelList));
+            }
+        }
+
+        // filtering duplicate instructions
+        req = new SFEInstructionDataRequestDTO(
+                newStep.getOperationCode(), copyToWorkOrder.getPartNumber(), copyToWorkOrder.getPartRevision(),
+                copyToWorkOrder.getWorkOrder(), newStep.getStepOrder(), newStep.getStepOrderSub(), newStep.getBusinessUnit());
+        List<SnSpecInstructions> existingInstList = shopFloorDAO.getSpecificInstructionsByWo(req, businessUnitList);
+        if (existingInstList == null) {
+            existingInstList = new ArrayList<>();
+        }
+
+        List<SnSpecInstructions> dupInstList = new ArrayList<>();
+        for (SnSpecInstructions newInst : instListToClone) {
+            boolean isDuplicate = false;
+            for (SnSpecInstructions oldInst : existingInstList) {
+                if (
+                        newInst.getOperationCode().equals(oldInst.getOperationCode()) &&
+                        newInst.getWorkOrder().equals(oldInst.getWorkOrder()) &&
+                        newInst.getPartNumber().equals(oldInst.getPartNumber()) &&
+                        newInst.getPartRevision().equals(oldInst.getPartRevision()) &&
+                        newInst.getPlanNumber().equals(oldInst.getPlanNumber()) &&
+                        newInst.getPlanRevision().equals(oldInst.getPlanRevision()) &&
+                        newInst.getStepOrder().equals(oldInst.getStepOrder()) &&
+                        newInst.getStepOrderSub().equals(oldInst.getStepOrderSub()) &&
+                        newInst.getBusinessUnit().equals(oldInst.getBusinessUnit())
+                ) {
+                    isDuplicate = true;
+                    break;
+                }
+            }
+
+            if (isDuplicate) {
+                dupInstList.add(newInst);
+                instructionRelList.remove(newInst.getSpecInstSn());
+            } else {
+                existingInstList.add(newInst);
+            }
+        }
+        instListToClone.removeAll(dupInstList);
+
+        // cloning instructions to work order
+        if (!instListToClone.isEmpty()) {
+            shopFloorDAO.saveOrUpdateSpecificInstructionList(instListToClone);
+        }
+
+        // cloning data segments associated with instructions
+        for (Map.Entry<Long, SnSpecInstructions> entry : instructionRelList.entrySet()) {
+            SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(entry.getKey(), copyFromWorkOrder.getBusinessUnit(), null);
+            if (newInst != null) {
+                updateSnInstructionsDataSegments(newInst, entry.getValue());
+            }
+        }
     }
 
     public boolean isGenericSpecificInstruction(SnSpecInstructions instruction) {
@@ -3764,5 +3841,28 @@ public class ManufacturingPlanService {
             ZNextId zNextIdGroupId = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", opStep.getBusinessUnit(), "GROUP_ID");
             opStep.setGroupId(zNextIdGroupId.getNextId());
         }
+    }
+
+    private SnSpecInstructions getCopiedSnSpecInstruction(SnSpecInstructions parentSpecInst, GWorkOrders workOrder, String planApprovalStatus, Date now, Map<Long, SnSpecInstructions> instructionRelList) {
+        SnSpecInstructions instCopy = new SnSpecInstructions();
+        ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", parentSpecInst.getBusinessUnit(), "SPEC_INST_SN");
+        BeanUtils.copyProperties(parentSpecInst, instCopy);
+        if (instructionRelList != null) {
+            instructionRelList.put(zNextIdStepSN.getNextId(), parentSpecInst);
+        }
+        instCopy.setSpecInstSn(zNextIdStepSN.getNextId());
+        instCopy.setSnSpecInstructionsPk(0);
+        instCopy.setSpecInstRev(1);
+        instCopy.setRecordChanged("F");
+        instCopy.setWorkOrder(workOrder.getWorkOrder());
+        instCopy.setPlanNumber(workOrder.getPlanNumber());
+        instCopy.setPlanRevision(workOrder.getPlanRevision());
+        instCopy.setChangeEventNum(workOrder.getChangeEventNum());
+        instCopy.setPartNumber(workOrder.getPartNumber());
+        instCopy.setPartRevision(workOrder.getPartRevision());
+        instCopy.setPlanApprovalStatus(planApprovalStatus);
+        instCopy.setWhoModified(userInfo.getLoginId());
+        instCopy.setDateModified(now);
+        return instCopy;
     }
 }
