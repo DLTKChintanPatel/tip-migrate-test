@@ -1,4 +1,4 @@
-// LINT_TAG 544468463769F669C4C7323D8EE32FD8CD7E5EB1CE2F3D46865FD3A0E96AF812
+// LINT_TAG DFC5EF08513C4180F2E29B1F388FB18CFC014401EE6CE0BC62460E02F1FB5389
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1848,7 +1848,6 @@ public class WorkOrderDAO extends BaseDAO {
                 sb.append("AND G_WORK_ORDERS.WORK_ORDER NOT IN (SELECT x.CHANGE_EVENT_PARENT_WORK_ORDER FROM G_WORK_ORDERS x WHERE x.CHANGE_EVENT_PARENT_WORK_ORDER IS NOT NULL AND x.BUSINESS_UNIT IN (:businessUnitList)) \n");
             }
         }
-        sb.append("AND G_WORK_ORDERS.PLAN_NUMBER > 0 \n");
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER");
         
         logger.debug( sb.toString() );
