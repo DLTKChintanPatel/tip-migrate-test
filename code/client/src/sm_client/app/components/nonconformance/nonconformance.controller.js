@@ -1,4 +1,4 @@
-// LINT_TAG 6C77CE13A80FE2B3A1B5D0796E321C708C45630A6B997920C83A3BDD47A44FC0
+// LINT_TAG AFAD6521844117CC62A35830FF4B7C03EC9B821A9EEA8DA882CCFAA063017559
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1035,6 +1035,9 @@ class NonconformanceController extends ComponentController {
                             this.domain.isNcUpdating = false;
                             this.$state.go(this.$state.current.name, { "reverse": true }, { "reload": this.$state.current.name });
                             this.domain.setProcessEnabled();
+                            if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
+                                this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
+                            }
                         }
                     });
                     selectedListRow.ncStatus = documentReversalNcStatus;
