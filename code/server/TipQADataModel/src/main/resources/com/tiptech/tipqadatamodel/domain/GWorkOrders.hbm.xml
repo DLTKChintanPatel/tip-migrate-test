@@ -253,7 +253,11 @@
         <property name="hostWorkOrderPriority" type="java.lang.Long">
             <column name="HOST_WORK_ORDER_PRIORITY" precision="10" scale="0"/>
         </property>
-        
+        <property name="changeEventParentWorkOrder" type="string">
+            <column length="50" name="CHANGE_EVENT_PARENT_WORK_ORDER">
+                <comment>A parent Work Order whose changes will be updated to current Work Order after change event approval.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

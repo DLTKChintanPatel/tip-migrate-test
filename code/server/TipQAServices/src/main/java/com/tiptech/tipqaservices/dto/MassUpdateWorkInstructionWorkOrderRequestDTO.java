@@ -1,4 +1,4 @@
-// LINT_TAG 70E93D0CF3B7E187C8913826B0E2BBB9B8CE74EF7041DB9AA64D9FB91CFCBB4E
+// LINT_TAG 67A54435B1899C2BCF9B4F62CD90E21F8848974F16A79EA5858A439981EF57A8
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -10,6 +10,7 @@ public class MassUpdateWorkInstructionWorkOrderRequestDTO extends BaseRequestDTO
 
     private List<GWorkOrders> workOrderList;
     private SnSpecInstructions specificInstruction;
+    private String changeEventParentWorkOrder;
 
     public MassUpdateWorkInstructionWorkOrderRequestDTO() {
     }
@@ -28,5 +29,13 @@ public class MassUpdateWorkInstructionWorkOrderRequestDTO extends BaseRequestDTO
 
     public void setSpecificInstruction(SnSpecInstructions specificInstruction) {
         this.specificInstruction = specificInstruction;
+    }
+
+    public String getChangeEventParentWorkOrder() {
+        return changeEventParentWorkOrder;
+    }
+
+    public void setChangeEventParentWorkOrder(String changeEventParentWorkOrder) {
+        this.changeEventParentWorkOrder = changeEventParentWorkOrder;
     }
 }

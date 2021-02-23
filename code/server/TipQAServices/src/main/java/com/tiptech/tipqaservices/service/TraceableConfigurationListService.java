@@ -1,4 +1,4 @@
-// LINT_TAG B5D3D80AF74F5D6F00D3E119C877135C67EBF9757498F005FB51E6682C7DEBB2
+// LINT_TAG CDEDEADAAAE8E821E76F9C4DA895A2249AEB8A699724CC7A7C8FD8DB90F3DA2A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -138,6 +138,7 @@ import com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.traceableConfigurationCompleteRequestDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CSVField;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -313,11 +314,17 @@ public class TraceableConfigurationListService {
         List<String> lotCodes = new ArrayList<>();
         response.setLotCodes(lotCodes);
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(req.getBusinessUnit());
+        ValidationType validateSn = !isNullorEmpty(snSetup.getCnfgLSnValidate()) ? ValidationType.fromString(snSetup.getCnfgLSnValidate()) : ValidationType.Off;
+        boolean foundSn = false;
+        if ((ValidationType.NullAllow.equals(validateSn) || ValidationType.Off.equals(validateSn)) && isNullorEmpty(req.getSerialNumber())) {
+            return response;
+        }
         if (gSerialAssignRecords.size() > 1 && "F".equals(snSetup.getAllowDupLl())) {
             response.setMessage("PART_NUMBER_SERIAL_NUMBER_EXISTS_IN_MULTIPLE_LOWER_LEVEL_CONFIGURATIONS");
             return response;
         }
         if (!gSerialAssignRecords.isEmpty()) {
+            foundSn = true;
             SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getPartNumber(), req.getSerialNumber());
             if (!isNull(snUpperLevel) && !isNullorEmpty(snUpperLevel.getUlLotCode())) {
                 lotCodes.add(snUpperLevel.getUlLotCode());
@@ -326,6 +333,7 @@ public class TraceableConfigurationListService {
         if (lotCodes.isEmpty() && "T".equals(snSetup.getUseSnFromRi())) {
             List<RiTransact> riTransactList = riTransactDAO.getRiTransactList(req.getBusinessUnit(), req.getSerialNumber(), req.getPartNumber());
             if (!riTransactList.isEmpty()) {
+                foundSn = true;
                 String lotCode = null;
                 Date riTransactDate = null;
                 for (RiTransact riTransact : riTransactList) {
@@ -337,6 +345,13 @@ public class TraceableConfigurationListService {
                 if (!isNullorEmpty(lotCode)) {
                     lotCodes.add(lotCode);
                 }
+            }
+        }
+        if(!foundSn) {
+            if(ValidationType.Lookup.equals(validateSn)) {
+                response.setMessage("INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION_YES_NO");
+            } else if(ValidationType.Validation.equals(validateSn) || ValidationType.NullAllow.equals(validateSn)) {
+                response.setMessage("INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION");
             }
         }
         return response;

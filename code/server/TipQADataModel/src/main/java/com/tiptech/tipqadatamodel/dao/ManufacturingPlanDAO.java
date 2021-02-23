@@ -1,4 +1,4 @@
-// LINT_TAG BAFBC6D4EA134A744999D7D27C9611FFD33E5F2648F308DCAEAD869A33068990
+// LINT_TAG F779A4D072A15CC12F9F3DF341888C91C74CEDFEDE062C3AB3D05255E44162F9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1856,5 +1856,34 @@ public class ManufacturingPlanDAO extends BaseDAO{
         List<SnSpecInstructions> specificInstructions = query.list();
 
         return specificInstructions;
+    }
+
+    public void updateChildWorkOrdersApprovalStatus(Session session, String workOrder, String approvalStatus, String planApprovalType, String businessUnit, String loginId) {
+
+        List<GWorkOrders> workOrderList = workOrderDAO.getChildWorkOrders(session, workOrder, businessUnit);
+        Date now = dateUtils.getCurrentDBDate();
+        for (GWorkOrders childWO : workOrderList) {
+            childWO.setDateModifiedRouting(now);
+            childWO.setWhoModifiedRouting(loginId);
+            childWO.setPlanApprovalStatus(approvalStatus);
+            childWO.setPlanningApprovalType(planApprovalType);
+            childWO.setRouteRev(childWO.getRouteRev() + 1);
+            childWO.setWorkOrderRevision(childWO.getWorkOrderRevision() + 1);
+            GWorkOrdersAudit workOrderAudit = new GWorkOrdersAudit();
+            copyProperties(childWO, workOrderAudit);
+            session.saveOrUpdate(childWO);
+            session.saveOrUpdate(workOrderAudit);
+        }
+    }
+
+    public List<GPlanAppr> getGPlanApprList(Session session, String planItem, String itemValue, long planNumber, long planRevision, String revision, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "planItem", planItem));
+        conditions.add(new QueryCondition(ConditionType.EQ, "itemValue", itemValue));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(GPlanAppr.class, conditions, session);
     }
 }
