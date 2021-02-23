@@ -624,8 +624,10 @@ public class ManufacturingPlanService {
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
                 routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
-        response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
-                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
+        List<GRouteOperationSteps> operationSteps = gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate());
+        routingCodeService.sortOperationStepsBasedOnStepOrderAndStepOrderSub(operationSteps);
+        response.setOperationSteps(operationSteps);
 
         for (Map.Entry<Long, SnSpecInstructions> entry : newInstructionSnToOldInstructionMap.entrySet()) {
             SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(entry.getKey(), req.getBusinessUnit(), null);
