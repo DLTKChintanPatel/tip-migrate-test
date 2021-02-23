@@ -107,6 +107,7 @@ import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanReportApprovalDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanReportRouteDataDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgOperationCodeForReportDTO;
 import com.tiptech.tipqaservices.dto.MfgOperationSkillDefectForReportDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
@@ -2085,6 +2086,12 @@ public class ManufacturingPlanService {
             if(items.stream().anyMatch(x -> "APPROVED".equals(x.getPlanApprovalStatus()))) {
                 response.setPlanApprovalStatus("APPROVED");
             }
+
+            // Check if Work Order Item has been approved, if so then update child work orders
+            if (!isNullorEmpty(req.getWorkOrder()) && !"N/A".equals(req.getWorkOrder())) {
+                GWorkOrders parentWorkOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), req.getBusinessUnit());
+                processChildWorkOrdersToApproved(parentWorkOrder);
+            }
         }
         return response;
     }
@@ -2377,6 +2384,15 @@ public class ManufacturingPlanService {
                                  request.getgPlanningApprovalType(),
                                  userInfo.getLoginId(),
                                  session);
+
+                         manufacturingPlanDAO.updateChildWorkOrdersApprovalStatus(
+                                 session,
+                                 request.getPlanItem(),
+                                 "WAITING",
+                                 request.getgPlanningApprovalType(),
+                                 request.getBusinessUnit(),
+                                 userInfo.getLoginId());
+
                          rivision = String.valueOf(gWorkOrderResponse.getChangeEventNum());
                          gPlanAppr.setApprovedBy(gWorkOrderResponse.getWhoModifiedRouting());
                          gPlanAppr.setTransactedBy(gWorkOrderResponse.getWhoModifiedRouting());
@@ -2597,6 +2613,27 @@ public class ManufacturingPlanService {
                             copyProperties(gWorkOrders, gWorkOrdersAudit);
                             session.save(gWorkOrdersAudit);
 
+                            // Update change event child work orders
+                            Date now  = dateUtils.getCurrentDBDate();
+                            List<GWorkOrders> childWOList = workOrderDAO.getChildWorkOrders(session,
+                                    gWorkOrders.getWorkOrder(),
+                                    gWorkOrders.getBusinessUnit());
+
+                            for (GWorkOrders childWO : childWOList) {
+                                childWO.setChangeEventParentWorkOrder(null);
+                                childWO.setChangeEventNum(childWO.getChangeEventNum() - 1);
+                                childWO.setPlanApprovalStatus("APPROVED");
+                                childWO.setRouteRev(childWO.getRouteRev() + 1);
+                                childWO.setWorkOrderRevision(childWO.getWorkOrderRevision() + 1);
+                                childWO.setWhoModifiedRouting(userInfo.getLoginId());
+                                childWO.setDateModifiedRouting(now);
+                                GWorkOrdersAudit workOrderAudit = new GWorkOrdersAudit();
+                                copyProperties(childWO, workOrderAudit);
+                                session.saveOrUpdate(childWO);
+                                session.saveOrUpdate(workOrderAudit);
+                            }
+
+
                             List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionListForWorkOrder(request.getItemValue(), request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
                             for(SnSpecInstructions instruction : instructionList) {
                                 manufacturingPlanDAO.revertGInstruction(
@@ -2746,6 +2783,14 @@ public class ManufacturingPlanService {
                                     userInfo.getLoginId(),
                                     businessUnitList,
                                     session);
+
+                            manufacturingPlanDAO.updateChildWorkOrdersApprovalStatus(
+                                    session,
+                                    request.getPlanItem(),
+                                    "NEW",
+                                    request.getgPlanningApprovalType(),
+                                    request.getBusinessUnit(),
+                                    userInfo.getLoginId());
 
                             manufacturingPlanDAO.deleteGWorkOrdersPlanApprs(request.getItemValue(), request.getBusinessUnit(), session);
                         }
@@ -3935,5 +3980,146 @@ public class ManufacturingPlanService {
         instCopy.setWhoModified(userInfo.getLoginId());
         instCopy.setDateModified(now);
         return instCopy;
+    }
+
+    private void processChildWorkOrdersToApproved(GWorkOrders parentWorkOrder) throws Throwable {
+        if ("APPROVED".equals(parentWorkOrder.getPlanApprovalStatus())) {
+            Transaction tx = null;
+            Session session = sessionFactory.openSession();
+            Map<Long, SnSpecInstructions> instructionRelList = new HashMap<>();
+            try {
+                tx = session.beginTransaction();
+                tx.setTimeout(3000);
+                actualProcessChildWorkOrdersToApproved(session, parentWorkOrder, instructionRelList);
+                tx.commit();
+                session.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+                if (tx != null) {
+                    tx.rollback();
+                }
+                session.close();
+            }
+            // Update Child WO's Spec Instruction's Data Segments
+            for (Map.Entry<Long, SnSpecInstructions> entry : instructionRelList.entrySet()) {
+                SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(entry.getKey(), parentWorkOrder.getBusinessUnit(), null);
+                if (newInst != null) {
+                    updateSnInstructionsDataSegments(newInst, entry.getValue());
+                }
+            }
+        }
+    }
+
+    private void actualProcessChildWorkOrdersToApproved(Session session, GWorkOrders workOrder, Map<Long, SnSpecInstructions> instructionRelList) {
+
+        List<GWorkOrderOperationSteps> updatedParentOpSteps = workOrderDAO.getGWorkOrderOperationStepsAtChangeEventNum(session,
+                workOrder.getWorkOrder(),
+                workOrder.getBusinessUnit(),
+                workOrder.getChangeEventNum());
+
+        List<SnSpecInstructions> updatedParentSpecInst = snSpecInstDAO.getSnSpecInstructionForChangeEventByWorkOrder(session,
+                workOrder.getWorkOrder(),
+                workOrder.getBusinessUnit(),
+                workOrder.getChangeEventNum()
+        );
+
+        List<GPlanAppr> parentApprRecods = manufacturingPlanDAO.getGPlanApprList(session,
+                "WORK ORDER",
+                workOrder.getWorkOrder(),
+                workOrder.getPlanNumber(),
+                workOrder.getPlanRevision(),
+                String.valueOf(workOrder.getChangeEventParentWorkOrder()),
+                workOrder.getBusinessUnit());
+
+        List<GWorkOrders> childWOList = workOrderDAO.getChildWorkOrders(session,
+                workOrder.getWorkOrder(),
+                workOrder.getBusinessUnit());
+
+        Date now = dateUtils.getCurrentDBDate();
+
+        for (GWorkOrders childWO : childWOList) {
+
+            // Update child Work Order
+            childWO.setPlanApprovalStatus("APPROVED");
+            childWO.setDateModifiedRouting(now);
+            childWO.setChangeEventParentWorkOrder(null);
+            childWO.setRouteRev(childWO.getRouteRev() + 1);
+            childWO.setWorkOrderRevision(childWO.getWorkOrderRevision() + 1);
+            childWO.setWhoModifiedRouting(workOrder.getWhoModifiedRouting());
+            session.saveOrUpdate(childWO);
+
+            // Update child Work Order Operation Steps
+            List<GWorkOrderOperationSteps> currentChildOpsSteps = workOrderDAO.getOrderedGWorkOrderOperationSteps(session,
+                    childWO.getWorkOrder(),
+                    null,
+                    null,
+                    null,
+                    childWO.getBusinessUnit(),
+                    "");
+
+            Map<String, GWorkOrderOperationSteps> currentChildOpsStepsMap = new HashMap<>();
+            for (GWorkOrderOperationSteps gwOpStep : currentChildOpsSteps) {
+                String key = String.valueOf(gwOpStep.getStepOrder()) + "#" + String.valueOf(gwOpStep.getStepOrderSub());
+                currentChildOpsStepsMap.put(key, gwOpStep);
+            }
+
+            for (GWorkOrderOperationSteps parentOpStep : updatedParentOpSteps) {
+                String key = String.valueOf(parentOpStep.getStepOrder()) + "#" + String.valueOf(parentOpStep.getStepOrderSub());
+                GWorkOrderOperationSteps opStepExistsInChild = currentChildOpsStepsMap.get(key);
+                GWorkOrderOperationSteps updatedChildOpStep = new GWorkOrderOperationSteps();
+                copyProperties(parentOpStep, updatedChildOpStep);
+                updatedChildOpStep.setWorkOrder(childWO.getWorkOrder());
+                updatedChildOpStep.setBusinessUnit(childWO.getBusinessUnit());
+                updatedChildOpStep.setRouteRev(childWO.getRouteRev());
+                updatedChildOpStep.setChangeEventNum(childWO.getChangeEventNum());
+                updatedChildOpStep.setWhoModifiedStep(userInfo.getLoginId());
+                updatedChildOpStep.setDateModifiedStep(now);
+                updatedChildOpStep.setPlanApprovalStatus("APPROVED");
+                updatedChildOpStep.setFromHost("F");
+                updatedChildOpStep.setGWorkOrderOperStepsPk(0);
+                updatedChildOpStep.setStepSn(0);
+                updatedChildOpStep.setGroupId(isNull(opStepExistsInChild) ? 0 : opStepExistsInChild.getGroupId());
+                if (parentOpStep.getStepOrderMtsn() != 0) {
+                    MemoRequestDTO memReq = new MemoRequestDTO("G", "A", parentOpStep.getStepOrderMtsn(), parentOpStep.getBusinessUnit());
+                    MemoResponseDTO memRes = memoService.getMemoText(memReq, parentOpStep.getBusinessUnit());
+                    long newMtsn = memoService.saveMemo("G", childWO.getBusinessUnit(), memRes.getText(), opStepExistsInChild == null ? 0 : opStepExistsInChild.getStepOrderMtsn());
+                    updatedChildOpStep.setStepOrderMtsn(newMtsn);
+                }
+                ZNextId zNextIdStepSn = null;
+                if (updatedChildOpStep.getStepSn() == 0) {
+                    zNextIdStepSn = workOrderDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", updatedChildOpStep.getBusinessUnit(), "STEP_SN");
+                    updatedChildOpStep.setStepSn(zNextIdStepSn.getNextId());
+                }
+                ZNextId zNextIdGroupId = null;
+                if (updatedChildOpStep.getGroupId() == 0) {
+                    zNextIdGroupId = workOrderDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", updatedChildOpStep.getBusinessUnit(), "GROUP_ID");
+                    updatedChildOpStep.setGroupId(zNextIdGroupId.getNextId());
+                }
+                session.saveOrUpdate(updatedChildOpStep);
+            }
+
+            // Update child Work Order Specific Instructions
+            for (SnSpecInstructions parentSpecInst : updatedParentSpecInst) {
+                SnSpecInstructions copiedInst = getCopiedSnSpecInstruction(parentSpecInst, childWO, "APPROVED", now, instructionRelList);
+                List<String> businessUnitList = new ArrayList<>();
+                businessUnitList.add(copiedInst.getBusinessUnit());
+                session.saveOrUpdate(copiedInst);
+                copiedInst = gRouteCodeDAO.getSnSpecInstructionBySnAndRev(session, copiedInst.getSpecInstSn(), copiedInst.getSpecInstRev(), businessUnitList);
+                SnSpecInstructionsExt ext = new SnSpecInstructionsExt();
+                BeanUtils.copyProperties(copiedInst, ext);
+                ext.setSnSpecInstructionsPk(copiedInst.getSnSpecInstructionsPk());
+                session.saveOrUpdate(ext);
+            }
+
+            // Update child Approvals
+            for (GPlanAppr gPlanAppr : parentApprRecods) {
+                GPlanAppr childApprRec = new GPlanAppr();
+                copyProperties(gPlanAppr, childApprRec);
+                childApprRec.setItemValue(childWO.getWorkOrder());
+                childApprRec.setgPlanApprPk(0);
+                childApprRec.setRevision(String.valueOf(childWO.getChangeEventNum()));
+                session.saveOrUpdate(childApprRec);
+            }
+        }
     }
 }
