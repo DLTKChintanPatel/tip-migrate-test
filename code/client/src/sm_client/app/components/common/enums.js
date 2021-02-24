@@ -1,5 +1,5 @@
 
-// LINT_TAG 4BA1E3616E0A3BDECF8A46D522B180BE9541FEA3232C25B474B3B1772A94B0B4
+// LINT_TAG 564DAEEE9B55918102610CDBB16026E33925105B2FE7DD4B660F123A1608C2D8
 'use strict';
 
 class Enums {
@@ -1491,6 +1491,9 @@ class Enums {
         //NC Workflow Hold Status Prompt Grid
         this.NC_WORKFLOW_HOLD_STATUS_GRID_CONTAINER = "ncWorkflowHoldStatusGridContainer";
         this.NC_WORKFLOW_HOLD_STATUS_GRID_GENERIC_NAME = "ncWorkflowHoldStatusGridGenericName";
+
+        this.CUSTOMER_MASTER_SITE_CODE_GRID_CONTAINER = 'customerMasterSiteCodeGridContainer';
+        this.CUSTOMER_MASTER_SITE_CODE_GRID_GENERIC_NAME = 'customerMasterSiteCodeGridGenericName';
     }
 }
 
