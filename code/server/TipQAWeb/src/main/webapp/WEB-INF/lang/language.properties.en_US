@@ -10173,3 +10173,4 @@ INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION_YES_NO = Invalid Part Number / Ser
 CHANGE_EVENT_PARENT = Change Event Parent
 CHANEG_EVENT_MASS_UPDATE_WARNING = Any newly selected Work Order will be placed in a Change Event status. Any de-selected Work Order's change event will be cancelled. Do you wish to continue?
 DM_DOCUMENT_NOT_RELEASED_WARN = The associated DM Document %1% is not Released. Do you wish to continue to view the attachment?
+ABBREVIATED_SUMMARY_FOR_REPORT = Abbreviated Summary Report
