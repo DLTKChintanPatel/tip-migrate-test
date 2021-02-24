@@ -836,7 +836,18 @@
                                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-focus="vm.helpModalListener(vm.vari[0].SCALE_FACTOR, 'Scale_Factors', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:101')" >{{vm.vari[0].SCALE_FACTOR}}</label>
                                     <hr class="sqm-hr">
                                 </div>
-                            <tipgrid gridcontainer="vm.poDeliveryGridContainer" gridconfig="vm.poDeliveryGridConfig" results="vm.poDeliveryScaleData" gridcanedit="vm.poScaleGridCanEdit"></tipgrid>
+                            <tipgrid gridcontainer="vm.poDeliveryGridContainer" 
+                                gridconfig="vm.poDeliveryGridConfig" 
+                                results="vm.poDeliveryScaleData" 
+                                gridcanedit="vm.poScaleGridCanEdit"
+                                stategenericname="vm.poDeliveryGridGenericName"
+                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.poDeliveryGridContainer]"
+                                lang="vm.vari[0]"
+                                securitygroups= "vm.securityGroups"
+                                savestate="vm.saveGridConfigOkClick"
+                                deletestate="vm.onGridConfigDeleteClick"
+                                pagescope="vm">
+                            </tipgrid>
                             </div>
                         </div>
                         </div>

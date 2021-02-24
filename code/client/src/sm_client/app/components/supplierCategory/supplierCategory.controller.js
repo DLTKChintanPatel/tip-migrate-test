@@ -1,4 +1,4 @@
-// LINT_TAG 4087913E44AC3FD8C00F4430FE27EAD9C8EBF856593E40E3BEAEF836B2E0BCB6
+// LINT_TAG B5D5085A305033D42ACA4897799AB5619DC4177C79F319095F9405EB751AF2B9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -61,6 +61,7 @@ class SupplierCategoryController extends ComponentController {
         this.categoryListGridContainer = 'categoryListGridContainer';
         this.recDeliveryGridContainer = 'recDeliveryGridContainer';
         this.poDeliveryGridContainer = 'poDeliveryGridContainer';
+        this.poDeliveryGridGenericName = 'poDeliveryGridGenericName';
         this.historyGridContainer = 'historyGridContainer';
         this.qicWeightsGridContainer = 'qicWeightsGridContainer';
         this.historyGridGenericName = 'supplierCategoryHistoryGridGenericName';
@@ -748,6 +749,12 @@ class SupplierCategoryController extends ComponentController {
         poGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
             this.isPoScaleUpdating = true;
+        };
+
+        let self = this;
+        poGridConfig.stateStoring = initGridStateStoring(self, self.poDeliveryGridContainer, self.poDeliveryGridGenericName);
+        poGridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.poDeliveryGridContainer, self.poDeliveryGridGenericName, self.gridConfigList, self.vari[0]);
         };
 
         return poGridConfig;
