@@ -1,4 +1,4 @@
-// LINT_TAG 69F49DC7FE98F5208DD822584B1DBCD9ACD64EAC35AB613EAE8EE273C2774E1F
+// LINT_TAG B9C45BD842EAC357DDDFB279B4215B7AD8A94B5E11B1EB3C9E33C0832719189A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,18 +9,20 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.MatchMode;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -46,74 +48,34 @@ public class GManufacturerDAO extends BaseDAO{
         }
         
         if(!StringHelper.isNullorEmpty(request.getManufacturer())){
-            if(request.getManufacturer().contains("%") || request.getManufacturer().contains("_")){
-                cr.add(Restrictions.like("manufacturer", request.getManufacturer()));
-            }else{
-                cr.add(Restrictions.eq("manufacturer", request.getManufacturer()));
-            }
+            cr.add(Restrictions.ilike("manufacturer", request.getManufacturer(), MatchMode.EXACT));
         }
         if(!StringHelper.isNullorEmpty(request.getManufacturerDesc())){
-            if(request.getManufacturerDesc().contains("%") || request.getManufacturerDesc().contains("_")){
-                cr.add(Restrictions.like("manufacturerDesc", request.getManufacturerDesc()));
-            }else{
-                cr.add(Restrictions.eq("manufacturerDesc", request.getManufacturerDesc()));
-            }
+            cr.add(Restrictions.ilike("manufacturerDesc", request.getManufacturerDesc(), MatchMode.EXACT));
         }
         if(!StringHelper.isNullorEmpty(request.getCity())){
-            if(request.getCity().contains("%") || request.getCity().contains("_")){
-                cr.add(Restrictions.like("city", request.getCity()));
-            }else{
-                cr.add(Restrictions.eq("city", request.getCity()));
-            }
+            cr.add(Restrictions.ilike("city", request.getCity(), MatchMode.EXACT));
         }
         if(!StringHelper.isNullorEmpty(request.getCountry())){
-            if(request.getCountry().contains("%") || request.getCountry().contains("_")){
-                cr.add(Restrictions.like("country", request.getCountry()));
-            }else{
-                cr.add(Restrictions.eq("country", request.getCountry()));
-            }
+            cr.add(Restrictions.ilike("country", request.getCountry(), MatchMode.EXACT));
         }
         if(!StringHelper.isNullorEmpty(request.getState())){
-            if(request.getState().contains("%") || request.getState().contains("_")){
-                cr.add(Restrictions.like("state", request.getState()));
-            }else{
-                cr.add(Restrictions.eq("state", request.getState()));
-            }
+            cr.add(Restrictions.ilike("state", request.getState(), MatchMode.EXACT));
         }
         if(!StringHelper.isNullorEmpty(request.getDoDaac())){
-            if(request.getDoDaac().contains("%") || request.getDoDaac().contains("_")){
-                cr.add(Restrictions.like("doDaac", request.getDoDaac()));
-            }else{
-                cr.add(Restrictions.eq("doDaac", request.getDoDaac()));
-            }
+            cr.add(Restrictions.ilike("doDaac", request.getDoDaac(), MatchMode.EXACT));
         }
         if(!StringHelper.isNullorEmpty(request.getCageCode())){
-            if(request.getCageCode().contains("%") || request.getCageCode().contains("_")){
-                cr.add(Restrictions.like("cageCode", request.getCageCode()));
-            }else{
-                cr.add(Restrictions.eq("cageCode", request.getCageCode()));
-            }
+            cr.add(Restrictions.ilike("cageCode", request.getCageCode(), MatchMode.EXACT));
         }
         if(!StringHelper.isNullorEmpty(request.getDuns())){
-            if(request.getDuns().contains("%") || request.getDuns().contains("_")){
-                cr.add(Restrictions.like("duns", request.getDuns()));
-            }else{
-                cr.add(Restrictions.eq("duns", request.getDuns()));
-            }
+            cr.add(Restrictions.ilike("duns", request.getDuns(), MatchMode.EXACT));
         }
         if(!StringHelper.isNullorEmpty(request.getCaoAdp())){
-            if(request.getCaoAdp().contains("%") || request.getCaoAdp().contains("_")){
-                cr.add(Restrictions.like("caoAdp", request.getCaoAdp()));
-            }else{
-                cr.add(Restrictions.eq("caoAdp", request.getCaoAdp()));
-            }
+            cr.add(Restrictions.ilike("caoAdp", request.getCaoAdp(), MatchMode.EXACT));
         }
         if(!StringHelper.isNullorEmpty(request.getZip())){
-            if(request.getZip().contains("%") || request.getZip().contains("_")){
-                cr.add(Restrictions.like("zip", request.getZip()));
-            }else{
-                cr.add(Restrictions.eq("zip", request.getZip()));
-            }
+            cr.add(Restrictions.ilike("zip", request.getZip(), MatchMode.EXACT));
         }
         cr.addOrder(Order.asc("manufacturer"));
         List<GManufacturer> manufacturerRecord = cr.list();
