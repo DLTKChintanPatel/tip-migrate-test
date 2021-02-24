@@ -1,4 +1,4 @@
-// LINT_TAG 1837DF06A72F8B5CDFC364769A7E5FA31CB0C7F0E1E55D63F45F8901D2FA0D26
+// LINT_TAG 3B327668F70651F95E07C3362A6D02DFF7242F4AAAFC667F7327B87984FD355B
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -113,6 +113,7 @@ class WorkOrderController extends MasterDataController {
         setTimeout(function() {
             self.isDataLoading = false;
         }, 600);
+        this.getProjectData();
     }
 
     dataChanged(evnt) {
@@ -273,6 +274,7 @@ class WorkOrderController extends MasterDataController {
                             setTimeout(() => {
                                 this.isDataLoading = false;
                             }, 600);
+                            this.getProjectData();
                         }
                     });
                 }
@@ -505,6 +507,7 @@ class WorkOrderController extends MasterDataController {
         this.workOrderData.project = data[0].project;
         this.workOrderData.contract = data[0].contract;
         this.workOrderData.woPriority = data[0].priorityRating;
+        this.workOrderData.projectDesc = data[0].projectDesc;
         this.dataChanged();
     }
 
@@ -658,6 +661,29 @@ class WorkOrderController extends MasterDataController {
         if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
             this.workOrderData.workSupervisor = selectedRows[0].loginId;
             this.dataChanged();
+        }
+    }
+
+    getProjectData() {
+        if (!this.isNullOrEmpty(this.workOrderData.project)) {
+            let params = {
+                "project":      this.workOrderData.project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = this.getVariMessage(data.data.message);
+                    angular.element('#warningMessWorkOrder').modal('show');
+                } else {
+                    let projectList = data.data.projectList;
+                    if (projectList && projectList.length > 0) {
+                        this.workOrderData.project = projectList[0].project;
+                        this.workOrderData.contract = projectList[0].contract;
+                        this.workOrderData.woPriority = projectList[0].priorityRating;
+                        this.workOrderData.projectDesc = projectList[0].projectDesc;
+                    }
+                }
+            });
         }
     }
 }

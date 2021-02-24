@@ -1,4 +1,4 @@
-// LINT_TAG A532A43DCB978B08324645E86AA0E32E45DCCCEA40C3DC40EE4498E3B48EFA8D
+// LINT_TAG CFEF28B6AD0892A0CC859501B5772605D3216AA3AC23EC68ADB93CAC8D4E4A71
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -161,7 +161,7 @@ class MDWorkOrderController extends MasterDataController {
 
     allowDelete() {
         let result = true;
-        if (this.domain.recordEdited == true) {
+        if (this.domain.recordEdited == true || !this.domain.currentGridResults || this.domain.currentGridResults.length == 0 || !this.domain.selectedListRow) {
             result = false;
         }
         return result;
@@ -199,9 +199,14 @@ class MDWorkOrderController extends MasterDataController {
                         angular.element('#workOrderDetailsWarningModal').modal('show');
                     } else {
                         this.domain.currentGridResults.splice(this.domain.currentWoRecordIndex, 1);
-                        this.domain.selectedListRow = null;
-                        this.domain.currentWoRecordIndex = null;
-                        this.domain.currentGridResults = [];
+                        if (this.domain.currentGridResults.length == 0) {
+                            this.domain.currentWoRecordIndex = -1;
+                        } else if (this.domain.currentWoRecordIndex == this.domain.currentGridResults.length) {
+                            this.domain.currentWoRecordIndex--;
+                        }
+
+                        this.selectWoGridRow(this.domain.currentWoRecordIndex);
+
                         this.navigateToListTab();
                     }
                 });
@@ -305,6 +310,7 @@ class MDWorkOrderController extends MasterDataController {
                     this.domain.sfeWorkOrderPriorityList = [];
                 }
                 this.domain.sfeWorkOrderPriorityList = this.domain.sfeWorkOrderPriorityList.map(pr => pr.priority);
+                this.domain.sfeWorkOrderPriorityList.unshift("");
                 this.domain.loadPriorityList = false;
             }
         });
@@ -334,6 +340,8 @@ class MDWorkOrderController extends MasterDataController {
     selectWoGridRow(index) {
         if (index > -1) {
             this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentWoRecordIndex], this.Scope, this.domain.currentWoRecordIndex);
+        } else {
+            this.domain.selectedListRow = null;
         }
     }
 
