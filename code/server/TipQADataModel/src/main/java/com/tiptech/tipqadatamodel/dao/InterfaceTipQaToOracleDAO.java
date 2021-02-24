@@ -1776,15 +1776,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                 BigDecimal actualRemaining = bigDecimalAddOrSubstract(riPoDistributions.getQuantityOrdered(),
                         riPoDistributions.getQuantityDelivered(), false);
+                BigDecimal deliveryQuantity = null;
                 if (actualRemaining != null) {
-                    BigDecimal deliveryQuantity = bigDecimalAddOrSubstract(riPoDistributions.getQtyRejected(), riPoDistributions.getQtyAccepted(), true);
+                    deliveryQuantity = bigDecimalAddOrSubstract(riPoDistributions.getQtyRejected(), riPoDistributions.getQtyAccepted(), true);
                     deliveryQuantity = bigDecimalAddOrSubstract(deliveryQuantity, riPoDistributions.getQtyScrap(), true);
                     deliveryQuantity = bigDecimalAddOrSubstract(deliveryQuantity, riPoDistributions.getQtyMrb(), true);
                     deliveryQuantity = bigDecimalAddOrSubstract(deliveryQuantity, riPoDistributions.getQtyDestroyed(), true);
                     deliveryQuantity = bigDecimalAddOrSubstract(deliveryQuantity, riPoDistributions.getQtyReturned(), false);
                     deliveryQuantity = bigDecimalAddOrSubstract(deliveryQuantity, riPoDistributions.getQtyCorrected(), true);
-                    BigDecimal qtyOpen = bigDecimalAddOrSubstract(actualRemaining, deliveryQuantity, false);
-                    riPoDistributions.setQtyOpen(qtyOpen);
                 }
 
                 if((BigDecimal.ZERO.compareTo(currentQty) < 0) &&
@@ -1796,8 +1795,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         currentQty = bigDecimalAddOrSubstract(riPoDistributions.getQtyOpen(), currentQty, false);
                     }
                     resultMap.put(riPoDistributions.getPoDistributionId(), deliveryQty);
+                    if (actualRemaining != null) {
+                        BigDecimal qtyOpen = bigDecimalAddOrSubstract(actualRemaining, deliveryQuantity, false);
+                        riPoDistributions.setQtyOpen(qtyOpen);
+                    }
                 }
-
             }
         }
         return resultMap;
