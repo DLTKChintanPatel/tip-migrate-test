@@ -1,4 +1,4 @@
-// LINT_TAG 258A0649381199A9F3725DBFF175F51D510D2153B5BA065A1A6A548958356975
+// LINT_TAG FE8D0E729ADB8FE041754DD9D28B246061AC90AF522F2E731F02439C03BDDC78
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -39,6 +39,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
 
         $scope.$on('ROUTING_CHANGED', function(event, arg) {
             self.opStepListGridData = self.domain.routingData.operationSteps;
+            self.domain.routeCodeDataLoaded = true;
             if (self.opStepListGridData && self.opStepListGridData.length > 0) {
                 self.selectedStepIndex = 0;
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
@@ -77,9 +78,10 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
 
         $scope.$on('GO_TO_MFG_SPECIFIC_INSTRUCTION', function(event, arg) {
             self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
+            self.domain.selectedRouteStepForNavigationPurpose = self.selectedStep;
             self.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
         });
-        this.gridListConfig = this.getListGridConfigs()
+        this.gridListConfig = this.getListGridConfigs();
     }
 
     addStepRelation() {
@@ -364,32 +366,38 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             }
 
             if ( keys.length == 0 && !self.newRec) {
-                if (this.domain.currentSelectedSpecificInstructionRecord && this.domain.currentSelectedSpecificInstructionRecord.operationCode) {
-                    let rowToSelect = e.component.getVisibleRows().find(row => {
-                        if (this.domain.currentSelectedSpecificInstructionRecord.stepOrder && this.domain.currentSelectedSpecificInstructionRecord.stepOrderSub) {
-                            return row.data.operationCode === this.domain.currentSelectedSpecificInstructionRecord.operationCode
-                                && row.data.stepOrder === this.domain.currentSelectedSpecificInstructionRecord.stepOrder
-                                && row.data.stepOrderSub === this.domain.currentSelectedSpecificInstructionRecord.stepOrderSub;
-                        } else {
-                            return row.operationCode === this.domain.currentSelectedSpecificInstructionRecord.operationCode;
-                        }
-                    });
-                    e.component.selectRows(rowToSelect.key);
-                    this.domain.currentSelectedSpecificInstructionRecord = null;
-                } else {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.selectedStepIndex = 0;
-                    self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
-                    self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
-                }
+                e.component.selectRowsByIndexes( 0 );
+                self.selectedStepIndex = 0;
+                self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+                self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
             } else {
                 e.component.selectRowsByIndexes( self.newRec );
+            }
+            if (this.domain.selectedRouteStepForNavigationPurpose && this.domain.selectedRouteStepForNavigationPurpose.operationCode) {
+                let rowToSelect = e.component.getVisibleRows()
+                    .filter(row => row.rowType == 'data')
+                    .find(row => {
+                        if (this.domain.selectedRouteStepForNavigationPurpose.stepOrder && this.domain.selectedRouteStepForNavigationPurpose.stepOrderSub) {
+                            return row.data.operationCode === this.domain.selectedRouteStepForNavigationPurpose.operationCode
+                                && row.data.stepOrder === this.domain.selectedRouteStepForNavigationPurpose.stepOrder
+                                && row.data.stepOrderSub === this.domain.selectedRouteStepForNavigationPurpose.stepOrderSub;
+                        } else {
+                            return row.data.operationCode === this.domain.selectedRouteStepForNavigationPurpose.operationCode;
+                        }
+                    });
+                if (rowToSelect) {
+                    e.component.selectRows(rowToSelect.key);
+                    if (this.domain.routeCodeDataLoaded) {
+                        this.domain.selectedRouteStepForNavigationPurpose = null;
+                    }
+                }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (self.opRecordedEdited == false) {
                 self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
+                self.newRec = self.selectedStepIndex;
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
                 self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
             } else {
@@ -421,16 +429,19 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     // e.component.columnOption("commonOperation", "allowEditing", false);
                 }
             }
-            let index = self.opStepListGridData.indexOf( e.data );
-            if (self.opRecordedEdited == false) {
-                self.newRec = index;
-                e.component.selectRowsByIndexes( self.newRec );
-            } else {
-                if (index >= 0 && index != self.selectedStepIndex) {
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element('#generalRoutingOpWarningModal').modal('show');
+            if (e.rowType == 'data' && e.data) {
+                let index = self.opStepListGridData.indexOf( e.data );
+                if (self.opRecordedEdited == false) {
+                    let visibleDataRows = e.component.getVisibleRows().map(row => row.data);
+                    self.newRec = visibleDataRows.indexOf(e.data) ;
+                    e.component.selectRowsByIndexes( self.newRec );
+                } else {
+                    if (index >= 0 && index != self.selectedStepIndex) {
+                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        angular.element('#generalRoutingOpWarningModal').modal('show');
+                    }
+                    e.cancel = true;
                 }
-                e.cancel = true;
             }
         };
 

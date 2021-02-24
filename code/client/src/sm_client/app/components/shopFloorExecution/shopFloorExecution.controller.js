@@ -1,4 +1,4 @@
-// LINT_TAG 993EBEEA0422A3D40752B85F074337B28258843245210ECC6546FFD2DDFFADB6
+// LINT_TAG 9F4F8302C09D63BFFAC330B5476D0040CD69D7CDF2A5D42F3624F7EA4D6766AA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8474,7 +8474,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" && row.operationStatus != "C") {
             let selectedRowIndex = gridData.indexOf(row);
             for (let i = 0; i < selectedRowIndex; i++) {
-                if (this.isIncompletePriorStepOrder(gridData[i], gridData)) {
+                if (this.isIncompletePriorStepOrder(gridData[i], gridData) && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp)) {
                     incompleteOperation = gridData[i].operationCode;
                     failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
                     // break;
@@ -11147,6 +11147,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if (this.selectedSerialNumber) {
             lowerRecord.llSerialNumber = this.selectedSerialNumber;
+            this.selectedSerialNumber = null;
         }
         if (!lowerRecord.isInserted) {
             lowerRecord.isModified = true;
@@ -11155,11 +11156,12 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     transactMaterialModalClickTransact() {
-        let currentTransactionType = this.lowerLevelTransactionTypeList.find(row => {
-            return row.allocStatus === this.lowerLevelTransactionType;
-        });
-        this.applyTraceability(this.currentSelectedTransactionModalRecord);
-        this.transactMaterialModalClickTransactMain();
+        if (this.isNullOrEmptyString(this.lowerLevelTransactionType)) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_TRANSACTION_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.applyTraceability(this.currentSelectedTransactionModalRecord);
+            this.transactMaterialModalClickTransactMain();
+        }
     }
 
     openInventoryItemNumberPrompt () {

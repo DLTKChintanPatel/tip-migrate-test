@@ -1,4 +1,4 @@
-// LINT_TAG C88755C0BE96EF00EB6D8140849D764E6C1F738FDBD0DD0275A09088F884FC6A
+// LINT_TAG 17A3234A96B7F2A056F04FC2C37FF16DC9D1348101E24A000E6AFD231DE173AE
 'use strict';
 import $log from 'hlog';
 
@@ -10,10 +10,10 @@ class IpTypeParamsDomain {
         this.saveDataDisable = true;
         this.dataChanged = false;
         this.isDefaultListsLoaded = false;
-        this.isAqlListDataLoaded = false
+        this.isAqlListDataLoaded = false;
         this.showIpTypeHistory = false;
 
-        this.mapSource = [];  
+        this.mapSource = [];
         this.ipTypeParamsGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
@@ -21,42 +21,44 @@ class IpTypeParamsDomain {
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
         this.criteriaStatusList = [];
+        this.currentRecordReportMemoFetched = false;
+        this.currentRecordCommentMemoFetched = false;
     }
 
     clear () {
-        this.mapSource = [];  
-        this.ipTypeParamsGridData = []
+        this.mapSource = [];
+        this.ipTypeParamsGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentIpTypeParamsRecordIndex = 0
-        this.currentRecordIndex = 0
-        this.currentGridResults = []
+        this.currentIpTypeParamsRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
     }
 
-    getSelectedListRow(){
+    getSelectedListRow() {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow){
+    setSelectedListRow(selectedListRow) {
         this.originalRecord = angular.copy(selectedListRow);
-        this.selectedListRow = selectedListRow
+        this.selectedListRow = selectedListRow;
     }
 
-    getCurrentGridResults(){
+    getCurrentGridResults() {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(data){
-        this.currentGridResults = data
+    setCurrentGridResults(data) {
+        this.currentGridResults = data;
     }
 
     dumpToLog () {
         $log.info( 'ipTypeParamsDomain ', SC.get( this ) );
     }
 
-    setScreenAccess(){
+    setScreenAccess() {
         let isEditable = true;
-        if(!this.selectedListRow || this.accessType != 'E' || this.selectedListRow.rstatus != "A"){
+        if (!this.selectedListRow || this.accessType != 'E' || this.selectedListRow.rstatus != "A") {
             isEditable = false;
         }
         return isEditable;
@@ -78,16 +80,16 @@ class IpTypeParamsDomain {
         this.selectedListRow.reportHeaderCommentsText = this.removeHeadAndBodyTagsFromHTML( this.selectedListRow.reportHeaderCommentsText );
         this.selectedListRow.reportFooterCommentsText = this.removeHeadAndBodyTagsFromHTML( this.selectedListRow.reportFooterCommentsText );
         let params = {
-            "ipTypeRecord":          this.selectedListRow,
-            "businessUnit":          this.selectedListRow.businessUnit,
-            "isCreating":           ( this.selectedListRow.ipTypePk != 0 && this.selectedListRow.ipTypePk > 0 ) ? false : true,
-            "isUpdating":             this.selectedListRow.ipTypePk > 0 ? true : false,
-            "isDeleting":             false,
-            "isReactivating":         false
+            "ipTypeRecord":   this.selectedListRow,
+            "businessUnit":   this.selectedListRow.businessUnit,
+            "isCreating":     ( this.selectedListRow.ipTypePk != 0 && this.selectedListRow.ipTypePk > 0 ) ? false : true,
+            "isUpdating":     this.selectedListRow.ipTypePk > 0 ? true : false,
+            "isDeleting":     false,
+            "isReactivating": false
         };
         return params;
     }
-    
+
     saveIpTypeCallback( savedIpType, newIpType ) {
         this.ipType = savedIpType;
         if ( !newIpType ) {
@@ -98,7 +100,7 @@ class IpTypeParamsDomain {
         }
         this.selectedListRow = savedIpType;
         this.originalRecord = angular.copy(this.selectedListRow);
-        this.dataChanged = false
+        this.dataChanged = false;
         this.saveDataDisable = true;
         this.isReactivating  = false;
         this.deleteDisable  = false;

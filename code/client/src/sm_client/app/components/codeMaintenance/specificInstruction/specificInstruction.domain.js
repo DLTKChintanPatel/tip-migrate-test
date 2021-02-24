@@ -1,5 +1,5 @@
 
-// LINT_TAG A6CA9D6C879183EA66F9C53F03D860BF801D8329AC0F601EA7B4EF20A3375779
+// LINT_TAG 55C9660060F08B0306077793B3A762D3D4CE1216A02D9903AC7CA344186AC20
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -41,6 +41,7 @@ class SpecificInstructionDomain {
             "approvalType":   false,
             "planRevision":   false
         };
+        this.operationStepsLoaded = false;
     }
 
     clearDomain() {

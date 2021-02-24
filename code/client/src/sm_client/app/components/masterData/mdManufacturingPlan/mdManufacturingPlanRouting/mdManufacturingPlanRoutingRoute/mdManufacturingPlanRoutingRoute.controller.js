@@ -1,4 +1,4 @@
-// LINT_TAG F434594E0DC8CD915332D157483BAE0CC55616FD1C0B4FF343B0875861104654
+// LINT_TAG A4BDA392420B0F1BAA0E048968DAE3AB8723BE4D2B71675FF0AA1E8B74CD4E02
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import $log from 'hlog';
@@ -33,6 +33,7 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
 
         $scope.$on('ROUTING_CHANGED', function (event, arg) {
             self.gRouteCode = self.domain.routingData.gRouteCode;
+            self.domain.routeCodeDataLoaded = true;
         });
 
         $scope.$on( 'ROUTING_SAVE', function ( ) {
@@ -123,8 +124,7 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
                     }
                 } else {
                     if (data.data.routeCode) {
-                        this.domain.currentSelectedRecord.routeCode = data.data.routeCode.routeCode;
-                        this.domain.currentSelectedRecord.routeNumber = data.data.routeCode.routeNumber;
+                        this.populateRouteFieldsOfCurrentSelectedPlan(data.data.routeCode);
                     }
                     this.domain.routingData.gRouteCode = data.data.routeCode;
                     this.domain.routingData.operationSteps = data.data.operationSteps;
@@ -163,6 +163,9 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
 
                     this.domain.routingData = data.data;
                     this.gRouteCode = data.data.routeCode;
+                    if (this.gRouteCode) {
+                        this.populateRouteFieldsOfCurrentSelectedPlan(this.gRouteCode);
+                    }
                     this.domain.newRouteRecord = false;
                     this.domain.routeRecordEdited = false;
                 }

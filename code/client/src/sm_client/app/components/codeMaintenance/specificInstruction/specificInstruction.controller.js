@@ -1,4 +1,4 @@
-// LINT_TAG 5EE3170AB9D70FB05FD78E686196C5DE8EA239D9831737723505851632107E0A
+// LINT_TAG E5BD7F9898B602C53F7645412F51D040BC1B122154254DFA4781570671CC390
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -286,13 +286,18 @@ class SpecificInstructionController extends ComponentController {
 
     openOperationCodeDetails() {
         let state = null;
+        let stateParams = {
+            "accessType":    this.domain.accessType,
+            "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null),
+            "planNumber":    lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planNumber", null),
+            "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null),
+        };
         if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
             state = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery";
         } else {
             state = "app.operationcode.operationcodequery";
         }
-        this.$state.go( state,
-            { "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null), "accessType": this.domain.accessType });
+        this.$state.go( state, stateParams);
     }
 
     showWarningMessage(msg, decision) {
@@ -326,6 +331,7 @@ class SpecificInstructionController extends ComponentController {
 
     goToRoutingOperationSteps() {
         this.mdManufacturingPlanDomain.currentSelectedSpecificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
+        this.mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose = this.domain.selectedStep;
         this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep');
     }
 
@@ -352,6 +358,11 @@ class SpecificInstructionController extends ComponentController {
                             this.domain.operationStepsGridData = data.data.operationSteps ? data.data.operationSteps : [];
                             if (this.domain.operationStepsGridData.length > 0) {
                                 this.domain.selectedStep = this.domain.operationStepsGridData[0];
+                                this.domain.operationStepsLoaded = true;
+                                let dataGrid = getGridInstance(this.operationStepsGridContainer);
+                                if (dataGrid) {
+                                    dataGrid.refresh();
+                                }
                             }
                         }
                     });
@@ -415,6 +426,18 @@ class SpecificInstructionController extends ComponentController {
             if ((!e.selectedRowsData || (e.selectedRowsData && e.selectedRowsData.length < 1)) && !self.objectIsEmpty(self.domain.selectedStep)) {
                 let selectedIndex = self.domain.operationStepsGridData.indexOf(self.domain.selectedStep);
                 e.component.selectRowsByIndexes([ selectedIndex ]);
+            }
+            let selectedOperationStepInPlanRouting = lodash.get(this, 'mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose', null);
+            if (this.domain.operationStepsLoaded && selectedOperationStepInPlanRouting) {
+                let indexOfSelectedStep = e.component.getVisibleRows()
+                    .filter(row => row.rowType == 'data')
+                    .findIndex(row => row.data.stepOrder == selectedOperationStepInPlanRouting.stepOrder
+                        && row.data.stepOrderSub == selectedOperationStepInPlanRouting.stepOrderSub
+                        && row.data.operationCode == selectedOperationStepInPlanRouting.operationCode);
+                if (indexOfSelectedStep > -1) {
+                    e.component.selectRowsByIndexes([ indexOfSelectedStep ]);
+                    lodash.set(this, 'mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose', null);
+                }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {

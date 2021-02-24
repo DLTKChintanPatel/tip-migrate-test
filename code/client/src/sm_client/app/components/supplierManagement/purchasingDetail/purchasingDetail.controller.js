@@ -210,6 +210,14 @@ class PurchasingDetailController extends SupplierManagementController {
         }
     }
 
+    allowPrev() {
+        return this.pdService.sortedFilteredGpoLineList && this.pdService.sortedFilteredGpoLineList.length && this.pdService.opLineIndex > 0;
+    }
+
+    allowNext() {
+        return this.pdService.sortedFilteredGpoLineList && this.pdService.sortedFilteredGpoLineList.length && this.pdService.opLineIndex < (this.pdService.sortedFilteredGpoLineList.length - 1);
+    }
+
     cancelPO() {
         this.pdService.canSave = false;
         angular.merge(this.pdService.currentPOLine, this.pdService.origPoLine);

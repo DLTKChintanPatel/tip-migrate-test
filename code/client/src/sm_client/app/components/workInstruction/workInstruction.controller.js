@@ -1,4 +1,4 @@
-// LINT_TAG 7CC0242567BD184D45969B548C8B232C30E6828AA182DCEEC2BF7F4D72B02511
+// LINT_TAG 42265C92D825020FCBBC266D3D41821F470379BC2BE6DB033ECD426187E95CE1
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -462,6 +462,24 @@ class WorkInstructionController extends ComponentController {
                     || this.domain.workInstructions.header.planNumber != 0)) {
                 flag = false;
             }
+            // Mass update during Change event
+            if (this.domain.workInstructions.selectedWo &&
+                this.domain.workInstructions.queryType == 'workOrder' &&
+                this.domain.workInstructions.selectedWo.planNumber != 0 &&
+                this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW" &&
+                this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" &&
+                this.domain.workInstructions.selectedWo.changeEventParentWorkOrder == null) {
+                this.changeEventMassUpdateData = {
+                    "workOrder":    this.domain.workInstructions.selectedWo.workOrder,
+                    "planNumber":   this.domain.workInstructions.selectedWo.planNumber,
+                    "planRevision": this.domain.workInstructions.selectedWo.planRevision
+                };
+            } else {
+                this.changeEventMassUpdateData = null;
+            }
+            if (this.changeEventMassUpdateData) {
+                flag = true;
+            }
         }
         return flag;
     }
@@ -523,7 +541,7 @@ class WorkInstructionController extends ComponentController {
     cancelChangeEventEnabled() {
         let disabled = true;
         if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
-            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW")) {
+            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW") && !this.hasChangeEventParent()) {
             disabled = false;
         }
         return disabled;
@@ -920,6 +938,12 @@ class WorkInstructionController extends ComponentController {
                     this.domain.ipSetup = data.data.ipSetup;
                 }
             } );
+    }
+
+    hasChangeEventParent() {
+        return this.domain.workInstructions &&
+               this.domain.workInstructions.selectedWo &&
+               !this.isNullOrEmpty(this.domain.workInstructions.selectedWo.changeEventParentWorkOrder);
     }
 }
 
