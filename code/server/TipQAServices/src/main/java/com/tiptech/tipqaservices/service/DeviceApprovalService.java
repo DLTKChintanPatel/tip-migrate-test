@@ -1,4 +1,4 @@
-// LINT_TAG 9EAB2CD6BFDC6BCE1D57D99F2D7FB0288D0F1896A02744D246B6987AC60D6B47
+// LINT_TAG B136808B15B875CF12A8E0055594D9AD5A31A49CF3C30FEC4B21B96EDE51BA17
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -35,7 +35,7 @@ import com.tiptech.tipqaservices.dto.SnUpperLevelListRepsonseDTO;
 import com.tiptech.tipqaservices.dto.TcApprovePassFailResponseDTO;
 import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TcMassApproveRequestDTO;
-import com.tiptech.tipqaservices.dto.TcMassApproveResponseDTO;
+import com.tiptech.tipqaservices.dto.TcMassApproveCompleteResponseDTO;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -1116,22 +1116,26 @@ public class DeviceApprovalService {
         return response;
     }
 
-    public TcMassApproveResponseDTO massApproveTc(TcMassApproveRequestDTO request) throws Exception {
-        TcMassApproveResponseDTO response = new TcMassApproveResponseDTO();
+    public TcMassApproveCompleteResponseDTO massApproveTc(TcMassApproveRequestDTO request) throws Exception {
+        TcMassApproveCompleteResponseDTO response = new TcMassApproveCompleteResponseDTO();
         List<TcApprovePassFailResponseDTO> tcApproveList = new ArrayList<>();
-        if (!isNull(request.getDeviceApprovalList()) && request.getDeviceApprovalList().size() > 0) {
-            for (DeviceApprovalRequestDTO checkApprovalRequest : request.getDeviceApprovalList()) {
-                System.out.println(checkApprovalRequest.getSerialNumber());
-                DeviceApprovalResponseDTO checkApprovalResponse = getDeviceApproval(checkApprovalRequest);
-                if (checkApprovalResponse.getCanApprove()) {
-                    ApproveDeviceApprovalRequestDTO approvalRequest = new ApproveDeviceApprovalRequestDTO();
-                    BeanUtils.copyProperties(approvalRequest, checkApprovalRequest);
-                    approvalRequest.setApproved(true);
-                    DeviceApprovalResponseDTO approvalResponse = approveDeviceApproval(approvalRequest);
-                    tcApproveList.add(new TcApprovePassFailResponseDTO(approvalResponse.getSnUpperLevel().getUlsn(),
-                                "T".equals(approvalResponse.getSnUpperLevel().getDeviceApproved())));
-                } else {
-                    tcApproveList.add(new TcApprovePassFailResponseDTO(checkApprovalResponse.getSnUpperLevel().getUlsn(), false));
+        if (!isNull(request.getDeviceApprovalListToComplete()) && !request.getDeviceApprovalListToComplete().isEmpty()) {
+            for (DeviceApprovalRequestDTO checkApprovalRequest : request.getDeviceApprovalListToComplete()) {
+                try {
+                    DeviceApprovalResponseDTO checkApprovalResponse = getDeviceApproval(checkApprovalRequest);
+                    if (checkApprovalResponse.getCanApprove()) {
+                        ApproveDeviceApprovalRequestDTO approvalRequest = new ApproveDeviceApprovalRequestDTO();
+                        BeanUtils.copyProperties(approvalRequest, checkApprovalRequest);
+                        approvalRequest.setApproved(true);
+                        DeviceApprovalResponseDTO approvalResponse = approveDeviceApproval(approvalRequest);
+                        tcApproveList.add(new TcApprovePassFailResponseDTO(checkApprovalRequest.getUlsn(),
+                                    "T".equals(approvalResponse.getSnUpperLevel().getDeviceApproved())));
+                    } else {
+                        tcApproveList.add(new TcApprovePassFailResponseDTO(checkApprovalRequest.getUlsn(), false));
+                    }
+                } catch (Exception e) {
+                    logger.error(e.getMessage(), e);
+                    tcApproveList.add(new TcApprovePassFailResponseDTO(checkApprovalRequest.getUlsn(), false));
                 }
             }
         }

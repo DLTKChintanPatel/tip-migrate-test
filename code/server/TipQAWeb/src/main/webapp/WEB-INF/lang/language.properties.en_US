@@ -10173,3 +10173,7 @@ INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION_YES_NO = Invalid Part Number / Ser
 CREATE_LIST_OF_TRACEABLE_CONFIGURATIONS_ELIGIBLE_FOR_COMPLETION_APPROVAL=Would you like to create a list of Traceable Configurations eligible for Completion and Approval?
 MASS_COMPLETION=Mass Completion
 TRACEABLE_CONFIGURATION_COMPLETION_AND_APPROVAL=Traceable Configuration Completion and Approval
+APPROVAL_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_APPROVED_INDIVIDUALLY=The Approval function is now Complete. Please review any Traceable Configurations that did not Approve individually
+COMPLETION_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_COMPLETE_INDIVIDUALLY=The Completion function is now Complete. Please review any Traceable Configurations that failed validation and complete individually
+ALL_ELIGIBLE_TC_NOT_COMPLETE_WILL_COMPLETE_UPON_SUCCESSFUL_VALIDATION=All eligible Traceable Configurations not complete will be processed to complete upon successful completion validation. Do you wish to continue?
+ALL_ELIGIBLE_TC_NOT_APPROVED_WILL_BE_APPROVED_UPON_SUCCESSFUL_VALIDATION=All eligible Traceable Configurations not Approved will be processed to Approved upon successful Device Approval validation. Do you wish to continue?

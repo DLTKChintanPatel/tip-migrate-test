@@ -1,4 +1,4 @@
-// LINT_TAG 881BE9A86DA9ACC8BC35314CF407A4D3B43FC73E23DF97909A23F358C2CB0F4F
+// LINT_TAG 72848206BD7DF37EDCFF7BB96FD075A558CBBAC66927EFAF92E4E34D79A7179
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -47,8 +47,11 @@ import com.tiptech.tipqaservices.dto.TcInventoryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
+import com.tiptech.tipqaservices.dto.TcLowerLevelListsForMassCompleteRequestDTO;
+import com.tiptech.tipqaservices.dto.TcLowerLevelListsForMassCompleteResponseDTO;
 import com.tiptech.tipqaservices.dto.TcMassApproveRequestDTO;
-import com.tiptech.tipqaservices.dto.TcMassApproveResponseDTO;
+import com.tiptech.tipqaservices.dto.TcMassApproveCompleteResponseDTO;
+import com.tiptech.tipqaservices.dto.TcMassCompleteRequestDTO;
 import com.tiptech.tipqaservices.dto.TcShelfLifeUpdateDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TcShelfLifeUpdateDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
@@ -1128,15 +1131,47 @@ public class TraceableConfigurationController {
 
     @RequestMapping(value = "tc/massApproveTc", method = RequestMethod.PUT)
     public @ResponseBody
-    TcMassApproveResponseDTO massApproveTc (@RequestBody TcMassApproveRequestDTO request) {
-        TcMassApproveResponseDTO response = null;
+    TcMassApproveCompleteResponseDTO massApproveTc (@RequestBody TcMassApproveRequestDTO request) {
+        TcMassApproveCompleteResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
                 return deviceApprovalService.massApproveTc(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new TcMassApproveResponseDTO();
+            response = new TcMassApproveCompleteResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/massCompleteTc", method = RequestMethod.PUT)
+    public @ResponseBody
+    TcMassApproveCompleteResponseDTO massCompleteTc (@RequestBody TcMassCompleteRequestDTO request) {
+        TcMassApproveCompleteResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                return traceableConfigurationListService.massCompleteTc(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcMassApproveCompleteResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/getLowerLevelListForMassCompleteTc", method = RequestMethod.PUT)
+    public @ResponseBody
+    TcLowerLevelListsForMassCompleteResponseDTO getLowerLevelListForMassCompleteTc (@RequestBody TcLowerLevelListsForMassCompleteRequestDTO request) {
+        TcLowerLevelListsForMassCompleteResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                return traceableConfigurationListService.getLowerLevelListForUpperLevelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcLowerLevelListsForMassCompleteResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

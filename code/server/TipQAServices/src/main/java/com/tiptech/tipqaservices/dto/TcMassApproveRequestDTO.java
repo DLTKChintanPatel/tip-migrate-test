@@ -1,4 +1,4 @@
-// LINT_TAG C6FC1323AE34A606B679B2E87F2C1F8BEC10FA7430FEB8272C3F50499D89B873
+// LINT_TAG 4B174C87D0C18CBA9932857941471954CC076DA9D483AFB50E93EFF83EB92402
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -7,13 +7,13 @@ import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import java.util.List;
 
 public class TcMassApproveRequestDTO extends BaseRequestDTO {
-    List<DeviceApprovalRequestDTO> deviceApprovalList;
+    List<DeviceApprovalRequestDTO> deviceApprovalListToComplete;
 
-    public List<DeviceApprovalRequestDTO> getDeviceApprovalList() {
-        return deviceApprovalList;
+    public List<DeviceApprovalRequestDTO> getDeviceApprovalListToComplete() {
+        return deviceApprovalListToComplete;
     }
 
-    public void setDeviceApprovalList(List<DeviceApprovalRequestDTO> deviceApprovalList) {
-        this.deviceApprovalList = deviceApprovalList;
+    public void setDeviceApprovalListToComplete(List<DeviceApprovalRequestDTO> deviceApprovalListToComplete) {
+        this.deviceApprovalListToComplete = deviceApprovalListToComplete;
     }
 }
