@@ -1,4 +1,4 @@
-// LINT_TAG F6B085ADFD25B2A39BB590DC5D521FEE57A0BB35CB184EEB153513038347DC
+// LINT_TAG 8C806FA3EF0BEFB9B7C7FB61BCEF268A9503DA72C33CCA4414D2C12D2D4279C
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -38,10 +38,16 @@ class IpTypeParamsCommentsController extends IpTypeParamsController {
 
         $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.loadIpSetupCommentsData();
+            self.domain.currentRecordCommentMemoFetched = true;
         });
 
         this.initAttachmentBars();
-        this.loadIpSetupCommentsData();
+        if (!this.domain.currentRecordCommentMemoFetched) {
+            this.loadIpSetupCommentsData();
+            this.domain.currentRecordCommentMemoFetched = true;
+        } else {
+            this.ipTypeComments = this.domain.selectedListRow.commentsText;
+        }
     }
 
     initAttachmentBars () {
