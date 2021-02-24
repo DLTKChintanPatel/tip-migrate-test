@@ -162,21 +162,21 @@ body {
   text-overflow: ellipsis; }
 
 .fixed-length-label {
-  
+
   white-space: nowrap;
   width: 80px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .ok-fixed-length-label {
-  
+
   white-space: nowrap;
   width: 15px;
   overflow: hidden;
   text-overflow: ellipsis; }
 
 .cancel-fixed-length-label {
-  
+
   white-space: nowrap;
   width: 35px;
   overflow: hidden;
@@ -200,14 +200,14 @@ IFRAME app.css -----------------------------------------------------------------
   lightTextColor = #F5F5F5
   darkTextColor = #212121
 */
-/* JPC 3/24/16 ID#31951 override the button selected background color to match the GE Blue */ 
+/* JPC 3/24/16 ID#31951 override the button selected background color to match the GE Blue */
 
 .fixed-length-header{
 
   white-space: nowrap;
   width: 300px;
   overflow: hidden;
-  text-overflow: ellipsis; 
+  text-overflow: ellipsis;
 }
 
 .fixed-length-label{
@@ -215,7 +215,7 @@ IFRAME app.css -----------------------------------------------------------------
   white-space: nowrap;
   width: 110px;
   overflow: hidden;
-  text-overflow: ellipsis; 
+  text-overflow: ellipsis;
 }
 
 .btn-primary {
@@ -226,7 +226,7 @@ IFRAME app.css -----------------------------------------------------------------
 .ge-blue-background{
     background-color: $tipweb-bg-clr !important;
     border-bottom: 1px solid $tipweb-bg-clr !important;
-    border-top: 1px solid $tipweb-bg-clr !important;    
+    border-top: 1px solid $tipweb-bg-clr !important;
 }
 .lightgray-background{
     background-color: $tipweb-bg-clr-gray;
@@ -234,7 +234,7 @@ IFRAME app.css -----------------------------------------------------------------
 /* JPC 4/10/16 ID#31953 red boarder and validation styles.*/
 .required-field {
   border-color: $tipweb-error-clr !important;
-  border-width: 1px !important;    
+  border-width: 1px !important;
 }
 .invalid-label {
     color: $tipweb-error-clr;
@@ -293,7 +293,7 @@ IFRAME app.css -----------------------------------------------------------------
 
 .dx-pager {
     padding-top: 0px;
-    padding-bottom: 0px;    
+    padding-bottom: 0px;
 }
 
 .dx-dropdowneditor-button {
@@ -337,24 +337,24 @@ attachmentbar th + th  {
     border-left: 1px solid $tipweb-attach-enabled-clr;
 }
 
-attachmentbar tr + tr { 
-    border-top: 1px solid $tipweb-attach-enabled-clr; 
+attachmentbar tr + tr {
+    border-top: 1px solid $tipweb-attach-enabled-clr;
 }
 
 attachmentbar .smallPadding {
-   padding: 5px; 
+   padding: 5px;
 }
 
 attachmentbar .smallText {
-    font-size: 9pt;  
+    font-size: 9pt;
 }
 
 attachmentbar .mediumText {
-    font-size: 10pt;  
+    font-size: 10pt;
 }
 
 attachmentbar .largeText {
-    font-size: 11pt;  
+    font-size: 11pt;
 }
 
 attachmentbar .padLeft {
@@ -363,7 +363,7 @@ attachmentbar .padLeft {
 
 attachmentbar .noOutline {
     background:none!important;
-    border:none; 
+    border:none;
     padding-top: 0px;
 }
 
@@ -7369,6 +7369,9 @@ button.close {
   .modal-sm {
     width: 300px;
   }
+  .modal-fix {
+    width: 700px;
+  }
 }
 
 @media (min-width: 992px) {
@@ -8260,7 +8263,7 @@ button.close {
 }
 
 .close-modal:hover{
-  cursor: pointer; 
+  cursor: pointer;
   cursor: hand;
 }
 
