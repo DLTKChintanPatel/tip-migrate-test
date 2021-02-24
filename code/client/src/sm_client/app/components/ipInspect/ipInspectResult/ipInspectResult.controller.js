@@ -2589,7 +2589,9 @@ class IpInspectResultController extends IpInspectController {
             "ncsn":                this.ncsn ? this.ncsn : 0,
             "modLinkSn":           this.inspectionData.ipRec.ipsn,
             "modLinkFrom":         "IP",
-            "isSerialized":        this.domain.inspectDetails.ipRec.isSerialized == "T",
+            // "isSerialized":        this.domain.inspectDetails.ipRec.isSerialized == "T",
+            "isSerialized":        this.isSerialControlled(mrbSerials),
+            "lotControlled":       this.isLotControlled(mrbSerials),
             "lotQty":              this.inspectionData.ipRec.lotQty,
             "ncType":              this.selectedNcType ? this.selectedNcType.typeCode : "",
             "ncTypeRev":           this.selectedNcType ? this.selectedNcType.typeRev : 0,
@@ -2642,6 +2644,32 @@ class IpInspectResultController extends IpInspectController {
             // this.entryStateParams.businessUnit = this.ipRecordData.businessUnit;
             // this.entryStateParams.ipsn = this.ipRecordData.ipsn;
         }
+    }
+
+    isSerialControlled(mrbSerials) {
+        let isSerialControlled = false;
+        if (mrbSerials && mrbSerials.length > 0) {
+            for (let index in mrbSerials) {
+                if (mrbSerials[index].serialNum) {
+                    isSerialControlled = true;
+                    break;
+                }
+            }
+        }
+        return isSerialControlled;
+    }
+
+    isLotControlled(mrbSerials) {
+        let isLotControlled = false;
+        if (mrbSerials && mrbSerials.length > 0) {
+            for (let index in mrbSerials) {
+                if (mrbSerials[index].lotCode || mrbSerials[index].dateCode || mrbSerials[index].heatCode) {
+                    isLotControlled = true;
+                    break;
+                }
+            }
+        }
+        return isLotControlled;
     }
 
     sortSelectedByCriteria () { //JPC 4/6/16 ID#31949
