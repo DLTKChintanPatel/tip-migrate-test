@@ -10178,3 +10178,5 @@ PLEASE_ENTER_TRANSACTION_TYPE = Please enter a Transaction Type before continuin
 TREAT_INVENTORY_ITEM_NUMBER_AS_SINGLE_ITEM = Treat Inventory Item Number as a Single Item
 DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_TRACEABLE_CONFIGURATION = A duplicate entry exists for the Single Use Inventory Item Number %1% found in Traceable Configuration listed.
 DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_MATERIAL_ALLOCATION = A duplicate entry exists for the Single Use Inventory Item Number %1% found in the Material Allocation record listed.
+THE_ROUTING_ALTERNATE_VALUE_1_DOES_NOT_MATCH_THE_MANUFACTURING_PLAN_ALTERNATE_VALUE_2_UPDATE = The Routing Alternate Value %1% does not match the Manufacturing Plan Alternate value %2%. Do you wish to update the Manufacturing Plan Alternate value from the Routing?
+DUPLICATE_LOT_EXIST = A duplicate Lot code already exists in the database. Please re-enter
