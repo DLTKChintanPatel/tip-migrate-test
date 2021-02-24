@@ -1,4 +1,4 @@
-// LINT_TAG 83A50E297288B1CF8F10479D314CB45262D0EBB3E6CCBF4760E26F05D942374B
+// LINT_TAG E9510295A3881C46424E28721C70AAF09F4968EFFFA13DE4A1C48889C7B43B05
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -30,6 +30,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
         if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
             if (this.name == "mdManufacturingPlanRouting") {
+                this.domain.routeCodeDataLoaded = false;
                 this.getManufacturingPlanRouteCodeData();
                 this.domain.findRoutingStart = false;
             }
@@ -84,7 +85,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                     }
                     this.domain.clonedRoutingData = angular.copy(data.data);
                     this.domain.routingData = data.data;
-                    this.scope.$broadcast('ROUTING_CHANGED');
                     this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
                 }
             });

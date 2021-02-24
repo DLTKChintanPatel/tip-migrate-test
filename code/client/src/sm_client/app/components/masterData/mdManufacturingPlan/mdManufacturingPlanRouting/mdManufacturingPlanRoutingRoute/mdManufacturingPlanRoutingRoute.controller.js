@@ -1,4 +1,4 @@
-// LINT_TAG 110E72BEC8787C079F4DAB6200C5E4A9AEB81FF4E8C2331FF9E941E964C1461D
+// LINT_TAG A4BDA392420B0F1BAA0E048968DAE3AB8723BE4D2B71675FF0AA1E8B74CD4E02
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import $log from 'hlog';
@@ -33,6 +33,7 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
 
         $scope.$on('ROUTING_CHANGED', function (event, arg) {
             self.gRouteCode = self.domain.routingData.gRouteCode;
+            self.domain.routeCodeDataLoaded = true;
         });
 
         $scope.$on( 'ROUTING_SAVE', function ( ) {
