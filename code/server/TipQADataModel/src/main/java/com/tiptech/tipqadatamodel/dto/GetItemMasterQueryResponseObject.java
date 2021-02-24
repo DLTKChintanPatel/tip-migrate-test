@@ -1,4 +1,4 @@
-// LINT_TAG CBDE4CEBD2CCE9FF45E843F9CC3CD487FFD5D2E6784FB0275E2DD88EA103EA3B
+// LINT_TAG D644D28C89AE28744D146B45F04745F56109914E57E3EBCFAAF3D3F282D35CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -134,6 +134,7 @@ public class GetItemMasterQueryResponseObject {
     private String requireManufactureDate;
     private Long warnDaysPastManufacture;
     private Long lifeLimitDays;
+    private String treatInventoryAsSingleItem;
     
      // Non db fields
      private boolean itemMakeBoolean;
@@ -275,6 +276,7 @@ public class GetItemMasterQueryResponseObject {
         this.warnDaysPastManufacture = (queryResult[105] != null) ? ((BigDecimal)queryResult[105]).longValue() : null;
         this.suppressMatAllocToHost = (String)queryResult[106];
         this.lifeLimitDays = (queryResult[107] != null) ? ((BigDecimal)queryResult[107]).longValue() : 0;
+        this.treatInventoryAsSingleItem = (String)queryResult[108];
         // non db, fixed value (for now)
         this.modelLoginId = "xxx";
     }
@@ -1178,5 +1180,13 @@ public class GetItemMasterQueryResponseObject {
 
     public void setLifeLimitDays(Long lifeLimitDays) {
         this.lifeLimitDays = lifeLimitDays;
+    }
+
+    public String getTreatInventoryAsSingleItem() {
+        return treatInventoryAsSingleItem;
+    }
+
+    public void setTreatInventoryAsSingleItem(String treatInventoryAsSingleItem) {
+        this.treatInventoryAsSingleItem = treatInventoryAsSingleItem;
     }
 }

@@ -68,6 +68,11 @@
         <property name="lifeLimitDays" type="java.lang.Long">
             <column name="LIFE_LIMIT_DAYS" precision="10" scale="0" default='0'/>
         </property>
+        <property name="treatInventoryAsSingleItem" type="string">
+            <column name="TREAT_INVENTORY_AS_SINGLE_ITEM" length="1" default="'F'">
+                <comment>Treat Inventory Item Number as Single Item: A boolean parameter for Item Master records.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

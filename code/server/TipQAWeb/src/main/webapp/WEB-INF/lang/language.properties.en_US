@@ -10175,3 +10175,6 @@ CHANEG_EVENT_MASS_UPDATE_WARNING = Any newly selected Work Order will be placed 
 DM_DOCUMENT_NOT_RELEASED_WARN = The associated DM Document %1% is not Released. Do you wish to continue to view the attachment?
 ABBREVIATED_SUMMARY_FOR_REPORT = Abbreviated Summary Report
 PLEASE_ENTER_TRANSACTION_TYPE = Please enter a Transaction Type before continuing
+TREAT_INVENTORY_ITEM_NUMBER_AS_SINGLE_ITEM = Treat Inventory Item Number as a Single Item
+DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_TRACEABLE_CONFIGURATION = A duplicate entry exists for the Single Use Inventory Item Number %1% found in Traceable Configuration listed.
+DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_MATERIAL_ALLOCATION = A duplicate entry exists for the Single Use Inventory Item Number %1% found in the Material Allocation record listed.

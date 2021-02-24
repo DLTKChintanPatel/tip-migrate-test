@@ -1,4 +1,4 @@
-// LINT_TAG 1890A2F9D04966EE25008958DBC09227C5E3D6F498D8CD8A36EFF12842051302
+// LINT_TAG DFF060C097F5F79E3EF2D220626EB1A7C14AFA18A139621D6C1D1A5DF005A030
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -78,6 +78,8 @@ import com.tiptech.tipqaservices.dto.UpdateTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.traceableConfigurationCompleteRequestDTO;
@@ -1108,4 +1110,18 @@ public class TraceableConfigurationController {
         return response;
     }
 
+    @RequestMapping(value = "tc/validateLowerTcForSingleUseItemNumber", method = RequestMethod.PUT)
+    public ValidateInventoryForSingleUseItemNumberResponseDTO validateLowerTcForSingleUseItemNumber(@RequestBody ValidateInventoryForSingleUseItemNumberRequestDTO req) {
+        ValidateInventoryForSingleUseItemNumberResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = traceableConfigurationListService.validateLowerTcForSingleUseItemNumber(req);
+            }
+        } catch (Exception e) {
+            response = new ValidateInventoryForSingleUseItemNumberResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }
