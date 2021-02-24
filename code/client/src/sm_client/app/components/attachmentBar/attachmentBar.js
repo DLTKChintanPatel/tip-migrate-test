@@ -1,4 +1,4 @@
-// LINT_TAG 522B54839531F31803D2E3934949F3EB6150151F7C1A1C69B489B46ECF3620DE
+// LINT_TAG 6474E460B2CCD5160A51DD73120D503C6BD16830CB3B9FD8A6E6E476416E615F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -966,6 +966,18 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 }, () => {
                     return;
                 });
+            } else if (aFile.dmsn && aFile.latestDmStatus != 'REL') {
+                let modalSettings = getDefaultModalSettings();
+                modalSettings.modalHeader = thisScope.vari[0].DOWNLOADING_DM_DOCUMENT;
+                modalSettings.modalMessage = thisScope.vari[0].DM_DOCUMENT_NOT_RELEASED_WARN.replace('%1%', `${aFile.dmsn}`);
+                modalSettings.canShowCancel = true;
+                modalSettings.modalOkText = thisScope.vari[0].YES;
+                modalSettings.modalCancelText = thisScope.vari[0].NO;
+                showModal(modalSettings).result.then(function () {
+                    doDownloadFile();
+                }, () => {
+                    return;
+                });
             } else {
                 doDownloadFile();
             }
@@ -1007,6 +1019,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                                         let attachmentExtra = angular.copy(attachment);
                                         attachmentExtra.dmStatus = data.data.resultList[0].dmStatus;
                                         attachmentExtra.docSuperseded = data.data.resultList[0].docSuperseded;
+                                        attachmentExtra.latestDmStatus = data.data.resultList[0].latestDmStatus;
                                         attachmentExtra.isDmTemplate = data.data.resultList[0].isFillInTemplate == 'T';
                                         attachmentExtra.filenameShort = attachment.filename;
                                         return [ attachmentExtra ];
