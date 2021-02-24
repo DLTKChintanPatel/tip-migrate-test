@@ -721,17 +721,17 @@ public class NonconformanceService {
         ncResponse.setSerialCreate(getSerialCreateRecords(ncResponse.getNcline(), ncResponse.getSerialMaster())); //TODO lgh: reevaluate
         ncResponse.setLotControlled(false);
 //        if (ncResponse.getSerialCreate().isEmpty()) {
-        List<TraceableElementDTO> serialMaster = ncResponse.getSerialMaster();
-        for (TraceableElementDTO element : serialMaster ) {
-            if (StringUtils.isNotBlank(element.getLotCode())) {
-                ncResponse.setLotControlled(true);
-            }
-        }
-        for (TraceableElementDTO element : serialMaster ) {
-            if (StringUtils.isNotBlank(element.getSerialNumber())) {
-                ncResponse.setLotControlled(false);
-            }
-        }
+//        List<TraceableElementDTO> serialMaster = ncResponse.getSerialMaster();
+//        for (TraceableElementDTO element : serialMaster ) {
+//            if (StringUtils.isNotBlank(element.getLotCode())) {
+//                ncResponse.setLotControlled(true);
+//            }
+//        }
+//        for (TraceableElementDTO element : serialMaster ) {
+//            if (StringUtils.isNotBlank(element.getSerialNumber())) {
+//                ncResponse.setLotControlled(false);
+//            }
+//        }
 
 //        } else {
 //            ncResponse.setLotControlled(false);
@@ -803,7 +803,16 @@ public class NonconformanceService {
             }
 
             if (!isNull(aRequest.getSerialMaster())) {
-                aRequest.setSeralized(aRequest.getSerialMaster().size() > 0);
+                List<TraceableElementDTO> serialMaster = aRequest.getSerialMaster();
+                for (TraceableElementDTO element : serialMaster ) {
+                    if (StringUtils.isNotBlank(element.getLotCode())) {
+                        aRequest.setLotControlled(true);
+                    }
+                    if (StringUtils.isNotBlank(element.getSerialNumber())) {
+                        aRequest.setSeralized(true);
+                    }
+                }
+//                aRequest.setSeralized(aRequest.getSerialMaster().size() > 0);
                 if (aRequest.isSeralized()) {
                     BigDecimal qty = BigDecimal.ZERO;
                     for(TraceableElementDTO master : aRequest.getSerialMaster()) {
