@@ -626,13 +626,14 @@ class IpInspectInspectController extends IpInspectController {
                     let opStatus = self.inspectionData.gOperationStatusList.find( item => {
                         return item.statusCode == statusCode;
                     });
-                    if ( opStatus.suppressCriteriaMeasureIp == 'T') {
+                    if ( opStatus && opStatus.suppressCriteriaMeasureIp == 'T') {
                         overrideNoEdit = true;
                     }
                 }
-                if (self.inspectionData.ipRec.isSerialized == 'T' && !overrideNoEdit) {
-                    e.cancel = true;
-                }
+                // 42913 - This condition preventing user to enter Pass/Fail Qty for serialize IP
+                // if (self.inspectionData.ipRec.isSerialized == 'T' && !overrideNoEdit) {
+                //     e.cancel = true;
+                // }
                 if ((e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1 || e.data.sampleSize == 1)))
                             && !overrideNoEdit) {
                     e.cancel = true;
