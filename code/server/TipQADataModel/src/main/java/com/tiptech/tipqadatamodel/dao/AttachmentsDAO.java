@@ -1,4 +1,4 @@
-// LINT_TAG CB63F5239ABE28DF115CB210B8C6631C0F6422CD56B648A3BDE3602BCAB35AF4
+// LINT_TAG E818DEE7C103D8D527C30E68ECD0F500D0CB7884DA9BDEF7FB54ACDD7AEC528C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -1010,7 +1010,8 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setBusinessUnit(businessUnit);
             responseDTO.setDmsn(dmsn);
             responseDTO.setDmsnBusinessUnit(businessUnit);
-            responseDTO.setDocRev(docRev);
+            responseDTO.setDocRev(docRev); // This code is incorrect, the following line should be used
+//            responseDTO.setDocRev(getDocRevForDmrsn(session, row.getDmrsn(), row.getBusinessUnit()));
 
             return responseDTO;
         } else {
@@ -1018,6 +1019,20 @@ public class AttachmentsDAO extends BaseDAO {
         }
         return responseDTO;
     }
+
+//    This code should be added later
+//
+//    public String getDocRevForDmrsn(Session session, long dmrsn, String businessUnit) {
+//        List<QueryCondition> conditions = new ArrayList<>();
+//        conditions.add(new QueryCondition(ConditionType.EQ, "DMRSN", dmrsn));
+//        conditions.add(new QueryCondition(ConditionType.EQ, "BUSINESS_UNIT", businessUnit));
+//        List<DmReleased> results = queryList(DmReleased.class, conditions, session);
+//        if (!results.isEmpty()) {
+//            return results.get(0).getDocRev();
+//        } else {
+//            return null;
+//        }
+//    }
 
     public List<DmRepository> getDMRepositoryByRev(Session session, long dmsn, String docRev, String busUnit) {
         StringBuilder sql = new StringBuilder(200);

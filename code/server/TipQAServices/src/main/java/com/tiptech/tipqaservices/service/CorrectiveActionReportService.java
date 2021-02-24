@@ -1456,8 +1456,10 @@ public class CorrectiveActionReportService {
 
     public CaProcessReportListResponseDTO getCaProcessReportList(CaProcessReportRequestDTO request) {
         CaProcessReportListResponseDTO response = new CaProcessReportListResponseDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
+//        Reverting TEJ-1195 changes for 42834
+//        List<String> businessUnitList = new ArrayList<>();
+//        businessUnitList.add(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<CaProcessReportFullDTO> caProcessReportList = correctiveActionDAO.getCaProcessReportList(
                 request.getCaRptType(), businessUnitList);
         response.setCaProcessReportList(caProcessReportList);

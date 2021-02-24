@@ -1,4 +1,4 @@
-// LINT_TAG F4B862226D478F6F23A0EE44008FC1AB610645C48FA8A0FCA4D48A533311D494
+// LINT_TAG 1C84349E85C67933FC9D030B99CC3FAF3409F44B1B8E50C9E1AD67C5D2165C8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -347,9 +347,14 @@ public class WorkOrderService {
                     }
                 }
 
+                boolean holdOpCheck = true;
+                if (!isNullorEmpty(nc.getHoldOperationCode())) {
+                    holdOpCheck = (nc.getHoldOperationCode().equals(item.getOperationCode()) && nc.getHoldStepOrder() == item.getStepOrder() && nc.getHoldStepOrderSub() == item.getStepOrderSub());
+                }
+
                 if("T".equals(nt.getUseSerialFromSn()) && "T".equals(nt.getEnableNcHold())) {
 
-                    if("NEW".equals(nc.getNcStatus())) {
+                    if("NEW".equals(nc.getNcStatus()) && holdOpCheck) {
                         operationCnt++;
                         continue nextNc;
                     }
@@ -389,7 +394,8 @@ public class WorkOrderService {
                             || "WD".equals(nc.getNcStatus())
                             || "WA".equals(nc.getNcStatus())
                             || "WCL".equals(nc.getNcStatus())
-                            || "WCA".equals(nc.getNcStatus()))) {
+                            || "WCA".equals(nc.getNcStatus()))
+                            || holdOpCheck) {
 
                         if(nc.getHoldOperationCode().equals(item.getOperationCode())
                                 && nc.getHoldStepOrder() == item.getStepOrder()
@@ -420,7 +426,7 @@ public class WorkOrderService {
                 if(StringUtils.isNotEmpty(nc.getOperationCode())
                         && nc.getOperationCode().equals(item.getOperationCode())
                         && nc.getStepOrder() == item.getStepOrder()
-                        && nc.getStepOrderSub() == item.getStepOrderSub()) {
+                        && nc.getStepOrderSub() == item.getStepOrderSub() && holdOpCheck) {
                     operationCnt++;
                 }
             } // end of loop over non-conformances

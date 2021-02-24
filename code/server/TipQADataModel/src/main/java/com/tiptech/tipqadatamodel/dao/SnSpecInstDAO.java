@@ -1,4 +1,4 @@
-// LINT_TAG 80E91CBF31332D2D22CBF13542A5D394F192ADBFE2DCD456645FF2870704406D
+// LINT_TAG 769710E21C46DF5FF7946ABA0C54888B6BE500FAD6DDBC4D0E1D00EA698F1C6C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -260,5 +260,22 @@ public class SnSpecInstDAO extends BaseDAO {
             throw e;
         }
         return isSuccess;
+    }
+
+    public List<SnSpecInstructions> getSnSpecInstructionForChangeEventByWorkOrder(Session session, String workOrder, String businessUnit, long changeEventNum) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(
+                " SELECT * FROM SN_SPEC_INSTRUCTIONS sn1  " +
+                        " WHERE sn1.WORK_ORDER = :workOrder  \n" +
+                        " AND sn1.BUSINESS_UNIT = :businessUnit \n" +
+                        " AND sn1.SPEC_INST_REV = (SELECT max(SPEC_INST_REV) from SN_SPEC_INSTRUCTIONS sn2 WHERE sn1.SPEC_INST_SN = sn2.SPEC_INST_SN AND sn1.BUSINESS_UNIT = sn2.BUSINESS_UNIT and sn2.CHANGE_EVENT_NUM = :changeEventNum) ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(SnSpecInstructions.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("changeEventNum", changeEventNum);
+        List<SnSpecInstructions> snSpecInstructionsList = query.list();
+        return snSpecInstructionsList;
     }
 }

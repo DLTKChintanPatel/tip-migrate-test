@@ -1,4 +1,4 @@
-// LINT_TAG 56BC83F1F0B0EDE74CF0E46D07E68CED0D12BA6963FF32721F1CEA1358536EC2
+// LINT_TAG 8C86DE405C7F00673F0C60CA3683D5CCCC181D343EDC8B09BCD3D64EB3532B82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -366,8 +366,10 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " t.alw_view_superseded_doc, \n" );
         sql.append( " t.alw_view_exp_review_date_doc, \n" );
         sql.append( " r.document_stored_as, \n" );
-        sql.append( " d.is_fill_in_template \n");
+        sql.append( " d.is_fill_in_template, \n");
+        sql.append( " dd.dm_status as latest_dm_status \n");
         sql.append( "FROM DM_DOCUMENT_HIST d \n");
+        sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
         sql.append( "inner join dm_released r on r.dmsn = d.dmsn and r.business_unit = d.business_unit and r.doc_rev = d.doc_rev \n");
         sql.append( "inner join dm_type t on t.dm_type_code = d.dm_type_code and (t.business_unit = d.business_unit OR t.BUSINESS_UNIT IN ( :businessUnitList )) \n");
         if ( StringUtils.isNotEmpty(req.getKeyword())) {
@@ -396,7 +398,7 @@ public class DMDocumentDAO extends BaseDAO {
         } else if (!"T".equals(req.getIsForAttachmentBar())) {
             sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F')) \n" );
         } else {
-            sql.append( " AND (r.doc_superseded = 'F') \n" );
+            sql.append(" AND (r.doc_superseded = 'F') \n");
         }
 
         sql.append( " AND r.business_unit IN ( :businessUnitList ) \n" );
@@ -414,7 +416,11 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             sql.append( " WHERE ");
         }
-        sql.append( " (business_unit = d.business_unit) AND (revision = d.revision)) \n" );
+        if ("T".equals(req.getIsForAttachmentBar())) {
+            sql.append(" (business_unit = d.business_unit)) \n");
+        } else {
+            sql.append(" (business_unit = d.business_unit) AND (revision = d.revision)) \n");
+        }
 
         // match bus unit
         sql.append( " AND (D.BUSINESS_UNIT = :businessUnit) \n" );
@@ -699,6 +705,7 @@ public class DMDocumentDAO extends BaseDAO {
             record.setAlwViewExpReviewDateDoc( (String) element[34] );
             record.setDocumentStoredAs( (String) element[35] );
             record.setIsFillInTemplate( (String) element[36] );
+            record.setLatestDmStatus( (String) element[37] );
 
             response.add( record );
         }

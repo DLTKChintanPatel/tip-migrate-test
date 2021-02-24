@@ -1,4 +1,4 @@
-// LINT_TAG 481892365F4F48D003D3900E98E90F6B5AD663F43E621F6622ED27A80F4C35CC
+// LINT_TAG 7AB7536C95AC6F0F987BF20C7BE1C8E51D90F885424825F4AC511F2C8ADEFF65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
@@ -3770,6 +3771,12 @@ public class ShopFloorService {
         if(!isNull(workOrderObj)) {
             woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
             List<SnTransCurrAudit> getSnTransCurrHistory = shopFloorDAO.getSnTransCurrHistory(req.getBusinessUnit(), req.getSerialNumbers(), req.getWorkOrder());
+
+            WoOpStepResultDTO selectedWorkOrderOperationStep = woOpStepRelList.stream()
+                    .filter(operationStep -> operationStep.getOperationCode().equals(req.getOperation()) && operationStep.getStepOrder() == req.getStepOrder() && operationStep.getStepOrderSub() == req.getSubStepOrder())
+                    .findFirst()
+                    .orElse(null);
+
             for (int i =0; i< woOpStepRelList.size(); i++) {
                 //We only care about previous operations
                 if(woOpStepRelList.get(i).getOperationCode().equals(req.getOperation()) && woOpStepRelList.get(i).getStepOrder() == req.getStepOrder() && woOpStepRelList.get(i).getStepOrderSub() == req.getSubStepOrder()) {
@@ -3791,7 +3798,8 @@ public class ShopFloorService {
                         }
                     }
                     //Capture the incomplete operation for a serial
-                    if(!isPriorOperationCompleteForSerial && isIncompletePriorStepOrder(woOpStepRelList.get(i), woOpStepRelList)) {
+                    if(!isPriorOperationCompleteForSerial && isIncompletePriorStepOrder(woOpStepRelList.get(i), woOpStepRelList)
+                            && !isSameAlternateGroup(selectedWorkOrderOperationStep, woOpStepRelList.get(i))) {
                         SerialNumberListDTO serialNumberListDTO = new SerialNumberListDTO(req.getSerialNumbers().get(k));
                         serialNumberList.add(serialNumberListDTO);
 //                        compPriorSerial.add(woOpStepRelList.get(i).getOperationCode());
@@ -3820,6 +3828,14 @@ public class ShopFloorService {
         response.setFailedOpList(failedOpList);
 //        response.setCompPriorSerial(compPriorSerial);
         return response;
+    }
+
+    private boolean isSameAlternateGroup(WoOpStepResultDTO woOpStepResult1, WoOpStepResultDTO woOpStepResult2) {
+        if(woOpStepResult1 == null || woOpStepResult2 == null) {
+            return false;
+        }
+
+        return woOpStepResult1.getAlternateGrp() != null && woOpStepResult1.getAlternateGrp().equals(woOpStepResult2.getAlternateGrp());
     }
 
     private Boolean isIncompletePriorStepOrder(WoOpStepResultDTO woOpStep, List<WoOpStepResultDTO> woOpStepRelList) {
@@ -4091,6 +4107,12 @@ public class ShopFloorService {
         SnSpecInstructions specificInstruction = request.getSpecificInstruction();
         List<SnSpecInstructions> saveObjectList = new ArrayList<>();
         HashMap <String, List<SnTransSpecInstRel>> SnTransSpecListToUpdate = new HashMap<>();
+
+        String parentWO = request.getChangeEventParentWorkOrder();
+        if (!isNullorEmpty(parentWO)) {
+            setOrUnsetChangeEventParentWorkOrder(parentWO, workOrderList);
+            return response;
+        }
 
         for (GWorkOrders workOrder : workOrderList) {
             SnSpecInstructions cloneSpecificInstruction = new SnSpecInstructions();
@@ -5905,6 +5927,35 @@ public class ShopFloorService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, prodIdentDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         return jasperPrint;
+    }
+
+    /**
+     * A list of child work orders is being sent from client to either put them in change event under @parentWorkOrder
+     * or remove @parentWorkOrder as parent and cancel change event.
+     */
+    private void setOrUnsetChangeEventParentWorkOrder(String parentWorkOrder, List<GWorkOrders> childWorkOrderList) {
+        Date now = dateUtils.getCurrentDBDate();
+        List<GWorkOrdersAudit> workOrdersAuditList = new ArrayList<>();
+        for (GWorkOrders workOrder : childWorkOrderList) {
+            if (workOrder.getChangeEventParentWorkOrder() == null) {
+                workOrder.setChangeEventParentWorkOrder(parentWorkOrder);
+                workOrder.setChangeEventNum(workOrder.getChangeEventNum() + 1);
+                workOrder.setPlanApprovalStatus("NEW");
+            } else {
+                workOrder.setChangeEventParentWorkOrder(null);
+                workOrder.setChangeEventNum(workOrder.getChangeEventNum() - 1);
+                workOrder.setPlanApprovalStatus("APPROVED");
+            }
+            workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+            workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
+            workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+            workOrder.setDateModifiedRouting(now);
+            GWorkOrdersAudit workOrderAudit = new GWorkOrdersAudit();
+            PropertyHelper.copyProperties(workOrder, workOrderAudit);
+            workOrdersAuditList.add(workOrderAudit);
+        }
+        workOrderDAO.saveOrUpdateObjects(childWorkOrderList);
+        workOrderDAO.saveOrUpdateObjects(workOrdersAuditList);
     }
 }
 

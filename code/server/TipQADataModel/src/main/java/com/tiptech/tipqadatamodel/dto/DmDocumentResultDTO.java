@@ -1,4 +1,4 @@
-// LINT_TAG 1CFA3B6E57731989F549239044A591A39FF57901C1A0E95011CEDC4CD71640A
+// LINT_TAG FBC151804EF5CAE81C5FDC85E928B395E8E3FDBFE8A0EBE4C7E6B1DEED7B2FFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -128,6 +128,8 @@ public class DmDocumentResultDTO {
     private String parentDocRev;
     // from DM_RELEASED
     private String documentStoredAs;
+    // latest DM Document status
+    private String latestDmStatus;
     
     private String message;
     private Boolean success;
@@ -864,4 +866,11 @@ public class DmDocumentResultDTO {
         this.additionalFields = additionalFields;
     }
 
+    public String getLatestDmStatus() {
+        return latestDmStatus;
+    }
+
+    public void setLatestDmStatus(String latestDmStatus) {
+        this.latestDmStatus = latestDmStatus;
+    }
 }
