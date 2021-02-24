@@ -1,10 +1,11 @@
-// LINT_TAG 83A50E297288B1CF8F10479D314CB45262D0EBB3E6CCBF4760E26F05D942374B
+// LINT_TAG C80E98F663698C09498076A718FEF0A46AF736565E8DED91996BE94B28342A68
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
 import $log from 'hlog';
 import { openMassUpdateWorkOrder } from '../../mdRouting/mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import lodash from 'lodash';
 
 class MdManufacturingPlanRoutingController extends MdManufacturingPlanController {
     constructor ( name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, mdManufacturingPlanRoutingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -30,6 +31,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
         if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
             if (this.name == "mdManufacturingPlanRouting") {
+                this.domain.routeCodeDataLoaded = false;
                 this.getManufacturingPlanRouteCodeData();
                 this.domain.findRoutingStart = false;
             }
@@ -84,7 +86,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                     }
                     this.domain.clonedRoutingData = angular.copy(data.data);
                     this.domain.routingData = data.data;
-                    this.scope.$broadcast('ROUTING_CHANGED');
                     this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
                 }
             });
@@ -631,56 +632,76 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         }
     }
 
-    addToPlan() {
-        this.warnMismatchPlanNumber().then(res => {
-            if (res == true) {
-                let params = {
-                    "planNumber":   this.domain.currentSelectedRecord.planNumber,
-                    "planRevision": this.domain.currentSelectedRecord.planRevision,
-                    "mrpRouteRev":  this.domain.currentSelectedRecord.mrpRouteRev,
-                    "routeCode":    this.domain.routingData.gRouteCode,
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.dataService.addRouteToPlanForMfg(params)
-                    .then(result => result.data)
-                    .then(data => {
-                        if (data.message) {
-                            this.warningMessage = data.message;
-                            if (this.warningMessage == "DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_AND_MRP_REVISION") {
-                                let msg = this.getVariMessage(this.warningMessage);
-                                if (this.objectIsEmpty(data.duplicatePlanDetails)) {
-                                    data.duplicatePlanDetails = {};
-                                }
+    warnMismatchAlternate() {
+        let responsePromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.NO);
+        const planAlternate = lodash.get(this, 'domain.currentSelectedRecord.alternate', null);
+        const routeAlternate = lodash.get(this, 'domain.routingData.gRouteCode.alternate', null);
+        if (this.isNullOrEmptyString(routeAlternate)) {
+            responsePromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.NO);
+        } else if (planAlternate != routeAlternate) {
+            let message = this.getVariMessage("THE_ROUTING_ALTERNATE_VALUE_1_DOES_NOT_MATCH_THE_MANUFACTURING_PLAN_ALTERNATE_VALUE_2_UPDATE");
+            message = message.replace('%1%', routeAlternate);
+            message = message.replace('%2%', planAlternate);
+            responsePromise = this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
+        }
+        return responsePromise;
+    }
 
-                                const messageSubKeys = [ 'planNumber', 'partNumber', 'partRevision', 'alternate', 'mrpRouteRev' ];
-                                messageSubKeys.forEach(subKey => {
-                                    msg = msg.replace(`%${subKey}%`, data.duplicatePlanDetails[subKey] ? data.duplicatePlanDetails[subKey] : 'null');
-                                });
-                                this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+    addToPlan() {
+        this.warnMismatchPlanNumber()
+            .then(res => res ? this.warnMismatchAlternate() : this.enums.MESSAGE_DIALOG_BOX.CANCEL)
+            .then(res => {
+                if (res != this.enums.MESSAGE_DIALOG_BOX.CANCEL) {
+                    let params = {
+                        "planNumber":             this.domain.currentSelectedRecord.planNumber,
+                        "planRevision":           this.domain.currentSelectedRecord.planRevision,
+                        "mrpRouteRev":            this.domain.currentSelectedRecord.mrpRouteRev,
+                        "routeCode":              this.domain.routingData.gRouteCode,
+                        "businessUnit":           this.userData.businessUnit,
+                        "overwritePlanAlternate": res == this.enums.MESSAGE_DIALOG_BOX.YES
+                    };
+                    this.dataService.addRouteToPlanForMfg(params)
+                        .then(result => result.data)
+                        .then(data => {
+                            if (data.message) {
+                                this.warningMessage = data.message;
+                                if (this.warningMessage == "DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_AND_MRP_REVISION") {
+                                    let msg = this.getVariMessage(this.warningMessage);
+                                    if (this.objectIsEmpty(data.duplicatePlanDetails)) {
+                                        data.duplicatePlanDetails = {};
+                                    }
+
+                                    const messageSubKeys = [ 'planNumber', 'partNumber', 'partRevision', 'alternate', 'mrpRouteRev' ];
+                                    messageSubKeys.forEach(subKey => {
+                                        msg = msg.replace(`%${subKey}%`, data.duplicatePlanDetails[subKey] ? data.duplicatePlanDetails[subKey] : 'null');
+                                    });
+                                    this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else {
+                                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                }
                             } else {
-                                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.domain.oldRouteCode = this.domain.routingData.gRouteCode;
+                                if (data.routeCode) {
+                                    this.populateRouteFieldsOfCurrentSelectedPlan(data.routeCode);
+                                }
+                                this.domain.routingData.gRouteCode = data.routeCode;
+                                this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
+                                this.domain.findRoutingStart = false;
+                                if (params.overwritePlanAlternate) {
+                                    this.domain.currentSelectedRecord.alternate = this.domain.routingData.gRouteCode.alternate;
+                                }
+                                if (!this.isNullOrEmpty(this.domain.routingData.gRouteCode.mrpRouteRev) && this.domain.currentSelectedRecord.mrpRouteRev == "NEW") {
+                                    this.domain.currentSelectedRecord.mrpRouteRev = this.domain.routingData.gRouteCode.mrpRouteRev;
+                                }
+                                this.domain.displayDetail = false;
+                                this.scope.$broadcast('ROUTING_CHANGED');
+                                this.domain.currentScreenName = this.name;
+                                this.scope.$broadcast('MASS_UPDATE_WORK_ORDER');
+                                this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
                             }
-                        } else {
-                            this.domain.oldRouteCode = this.domain.routingData.gRouteCode;
-                            if (data.routeCode) {
-                                this.populateRouteFieldsOfCurrentSelectedPlan(data.routeCode);
-                            }
-                            this.domain.routingData.gRouteCode = data.routeCode;
-                            this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
-                            this.domain.findRoutingStart = false;
-                            this.domain.currentSelectedRecord.alternate = this.domain.routingData.gRouteCode.alternate;
-                            if (!this.isNullOrEmpty(this.domain.routingData.gRouteCode.mrpRouteRev) && this.domain.currentSelectedRecord.mrpRouteRev == "NEW") {
-                                this.domain.currentSelectedRecord.mrpRouteRev = this.domain.routingData.gRouteCode.mrpRouteRev;
-                            }
-                            this.domain.displayDetail = false;
-                            this.scope.$broadcast('ROUTING_CHANGED');
-                            this.domain.currentScreenName = this.name;
-                            this.scope.$broadcast('MASS_UPDATE_WORK_ORDER');
-                            this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
-                        }
-                    });
-            }
-        });
+                        });
+                }
+            });
     }
 
     populateRouteFieldsOfCurrentSelectedPlan(routeCodeObj) {

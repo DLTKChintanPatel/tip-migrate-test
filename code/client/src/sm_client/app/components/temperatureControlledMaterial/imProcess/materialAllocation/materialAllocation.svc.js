@@ -1,4 +1,4 @@
-// LINT_TAG 8F3A0774936F85C88CA458A1CACABDA69B36EEDE6BB1F5FE8E293B1D6A4AF06E
+// LINT_TAG A2AC6864DFCBAD7097B5A5CB5BA92DD9CE760BA55971D9DF32CB76060C2A2C
 'use strict';
 
 class MaterialAllocationService {
@@ -176,6 +176,32 @@ class MaterialAllocationService {
 
     getPnListByInventoryNumber(params) {
         return this.dataService.getPnListByInventoryNumber(params).then(result => result.data);
+    }
+
+    validateMatAllocForSingleUseItemNumber(params) {
+        return this.dataService.validateMatAllocForSingleUseItemNumber(params).then(result => result.data);
+    }
+
+    getDuplicateInventoryWarningGridConfigColumns(lang) {
+        return [ {
+            "alignment":    "center",
+            "dataField":    "workOrder",
+            "caption":      lang.WORK_ORDER,
+            "allowEditing": false
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "workOrderPartNumber",
+            "caption":      lang.WORK_ORDER_PART_NUMBER,
+            "allowEditing": false,
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "inventoryItemPartNumber",
+            "caption":      lang.INVENTORY_PART_NUMBER,
+            "allowEditing": false,
+        }
+        ];
     }
 
     static factory(dataService) {

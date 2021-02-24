@@ -1,5 +1,5 @@
 
-// LINT_TAG F2E978962D4B89E580FD2B1BF188646DAA027727FCD0F148CE9A2683844F7D36
+// LINT_TAG C800664BE96B0CE07050D5E67CCF012E97AAD9E30A005AB412870C33D7717422
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9618,6 +9618,14 @@ class DataService {
 
     downloadRiLabel(params) {
         return this.doPut("ri/downloadLabel", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    validateMatAllocForSingleUseItemNumber(params) {
+        return this.doPut('tcm/validateMatAllocForSingleUseItemNumber', params);
+    }
+
+    validateLowerTcForSingleUseItemNumber(params) {
+        return this.doPut('tc/validateLowerTcForSingleUseItemNumber', params);
     }
 
     static factory($q, $http, restService) {

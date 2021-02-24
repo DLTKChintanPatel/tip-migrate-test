@@ -1,4 +1,4 @@
-// LINT_TAG A09884B6DDA8CC8869D969333EF5D42C936BB9B50012E715F3F1CDAD0FC40A3
+// LINT_TAG ABC5DB22F61FCDBD0F7A506EFC0483F0E1F771E5BB6C28A7D004F147A68F2666
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -23,7 +23,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         this.aaa = 'flag for init';
 
         this.accessType = this.userData.menuAccessMap.MDtsGCustPartRel964.accessType;
-        this.screenViewOnly = (this.accessType != 'E');
+        this.screenViewOnly = (this.accessType != 'E' || this.domain.viewOnly || (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus === 'I'));
 
         this.dataEdited = false;
         this.partNumberDataObj = {};

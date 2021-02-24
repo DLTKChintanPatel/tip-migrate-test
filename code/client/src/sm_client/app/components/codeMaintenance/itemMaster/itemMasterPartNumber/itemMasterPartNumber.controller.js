@@ -1,4 +1,4 @@
-// LINT_TAG F71D93A415D824B039DA848DB27CD5E4ABE0DF7A19F5F052A9CE6F407B9CFC8B
+// LINT_TAG 2D5EB9287DBE99EF2EA7C8CA881FCBD28FD56BC65B9E26361E2065506F64FB95
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -486,6 +486,8 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.warnDaysPastManufacture = 0;
         this.itemMasterRecord.suppressMatAllocToHost = "F";
         this.itemMasterRecord.lifeLimitDays = 0;
+        this.itemMasterRecord.temperatureControlledItem = "F";
+        this.itemMasterRecord.treatInventoryAsSingleItem = "F";
         this.setSerialNumberUniquess();
         this.updateHeaderInfo(this.itemMasterRecord);
         this.dataChanged();
@@ -1019,6 +1021,7 @@ class ItemMasterPartNumber extends ItemMasterController {
 
         this.setElementState("durationOnlyLabel", "F", "O", "F");
         this.setElementState("traceByLabel", "F", "O", "F");
+        this.setElementState("treatInventoryAsSingleItem", this.itemMasterRecord.temperatureControlledItem == "T" ? "F" : "T", "O", "F");
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
@@ -1818,7 +1821,7 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "isReadOnly":              false,
                 "dataSourceName":          "itemMasterRecord",
                 "bindValue":               "temperatureControlledItem",
-                "ngChangeEventName":       "dataChanged",
+                "ngChangeEventName":       "temperatureControlledItemDataChange",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1957,6 +1960,22 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "CURE_TYPE"
+            },
+            {
+                "id":                      "treatInventoryAsSingleItem",
+                "elementType":             "checkbox",
+                "displayLabelID":          "TREAT_INVENTORY_ITEM_NUMBER_AS_SINGLE_ITEM",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              this.itemMasterRecord.temperatureControlledItem == "F",
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "treatInventoryAsSingleItem",
+                "ngChangeEventName":       "dataChanged",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
         ];
         this.revisionView = [ {
@@ -2648,6 +2667,13 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show");
         openZoomMemoForm(this);
+    }
+
+    temperatureControlledItemDataChange() {
+        if (this.itemMasterRecord.temperatureControlledItem == "F") {
+            this.itemMasterRecord.treatInventoryAsSingleItem = "F";
+        }
+        this.dataChanged();
     }
 }
 

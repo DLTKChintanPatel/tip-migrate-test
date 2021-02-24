@@ -1,4 +1,4 @@
-// LINT_TAG E635C02E268DD3A4B67BC2B4306EDF57429F94413EC49103F084105EF57969A1
+// LINT_TAG FE8D0E729ADB8FE041754DD9D28B246061AC90AF522F2E731F02439C03BDDC78
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -39,6 +39,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
 
         $scope.$on('ROUTING_CHANGED', function(event, arg) {
             self.opStepListGridData = self.domain.routingData.operationSteps;
+            self.domain.routeCodeDataLoaded = true;
             if (self.opStepListGridData && self.opStepListGridData.length > 0) {
                 self.selectedStepIndex = 0;
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
@@ -386,7 +387,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     });
                 if (rowToSelect) {
                     e.component.selectRows(rowToSelect.key);
-                    this.domain.selectedRouteStepForNavigationPurpose = null;
+                    if (this.domain.routeCodeDataLoaded) {
+                        this.domain.selectedRouteStepForNavigationPurpose = null;
+                    }
                 }
             }
         };

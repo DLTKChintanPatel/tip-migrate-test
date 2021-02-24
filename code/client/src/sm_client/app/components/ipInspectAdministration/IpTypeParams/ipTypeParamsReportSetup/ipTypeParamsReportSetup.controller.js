@@ -1,4 +1,4 @@
-// LINT_TAG 9C1BBF14D7F0CB9B28ADDF7923E32B6BC7A588968E5C6EEDB6A7295BE191191C
+// LINT_TAG CEEC5B7BB2118C483D0BBDD1977E73A372E0A5DC6D03A84DDFA90C2939801E56
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -14,7 +14,7 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
         this.ipTypeParamsReportSetupService = ipTypeParamsReportSetupService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
         this.$timeout = $timeout;
         var self = this;
 
@@ -32,28 +32,32 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
-            self.loadIpTypeReportMemoData("reportHeaderComments","reportHeaderCommentsText", self.domain.selectedListRow ? self.domain.selectedListRow.pageHeaderMtsn : 0);
-            self.loadIpTypeReportMemoData("reportFooterComments","reportFooterCommentsText", self.domain.selectedListRow ? self.domain.selectedListRow.pageFooterMtsn : 0);
-         });
-        
-        this.loadIpTypeReportMemoData("reportHeaderComments","reportHeaderCommentsText", this.domain.selectedListRow ? this.domain.selectedListRow.pageHeaderMtsn : 0);
-        this.loadIpTypeReportMemoData("reportFooterComments","reportFooterCommentsText", this.domain.selectedListRow ? this.domain.selectedListRow.pageFooterMtsn : 0);
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
+            self.loadIpTypeReportMemoData("reportHeaderComments", "reportHeaderCommentsText", self.domain.selectedListRow ? self.domain.selectedListRow.pageHeaderMtsn : 0);
+            self.loadIpTypeReportMemoData("reportFooterComments", "reportFooterCommentsText", self.domain.selectedListRow ? self.domain.selectedListRow.pageFooterMtsn : 0);
+            self.domain.currentRecordReportMemoFetched = true;
+        });
 
-
+        if (!this.domain.currentRecordReportMemoFetched) {
+            this.loadIpTypeReportMemoData("reportHeaderComments", "reportHeaderCommentsText", this.domain.selectedListRow ? this.domain.selectedListRow.pageHeaderMtsn : 0);
+            this.loadIpTypeReportMemoData("reportFooterComments", "reportFooterCommentsText", this.domain.selectedListRow ? this.domain.selectedListRow.pageFooterMtsn : 0);
+            this.domain.currentRecordReportMemoFetched = true;
+        } else {
+            this.reportHeaderCommentsText = this.domain.selectedListRow.reportHeaderCommentsText;
+            this.reportFooterCommentsText = this.domain.selectedListRow.reportFooterCommentsText;
+        }
     }
 
-    loadIpTypeReportMemoData(elementId,modelProperty, mtsn){
-        if(this.domain.selectedListRow){
+    loadIpTypeReportMemoData(elementId, modelProperty, mtsn) {
+        if (this.domain.selectedListRow) {
             let memoTextReqDto = {
-                "moduleType": "IP",
-                "rStatus": "A",
-                "mtsn": mtsn,
+                "moduleType":   "IP",
+                "rStatus":      "A",
+                "mtsn":         mtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
@@ -62,20 +66,18 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
                     .then(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this[modelProperty] = data.memoHtml;
-                            this.domain.selectedListRow[modelProperty] = this[modelProperty]
-                        }
-                        else{
+                            this.domain.selectedListRow[modelProperty] = this[modelProperty];
+                        } else {
                             this[modelProperty] = "";
                         }
                     });
-            }
-            else{
+            } else {
                 this[modelProperty] = "";
             }
         }
     }
 
-    reportHeaderChanged(){
+    reportHeaderChanged() {
         this.domain.selectedListRow.reportHeaderCommentsText = this.reportHeaderCommentsText;
         this.domain.selectedListRow.isHeaderTextRevised = "T";
         this.$timeout(() => {
@@ -83,7 +85,7 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
         }, 0);
     }
 
-    reportFooterChanged(){
+    reportFooterChanged() {
         this.domain.selectedListRow.reportFooterCommentsText = this.reportFooterCommentsText;
         this.domain.selectedListRow.isFooterTextRevised = "T";
         this.$timeout(() => {
@@ -92,7 +94,7 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
     }
 
     cleanup ( eventType, event ) {
-       return this.cleanupHandlerEvent ( eventType, event ) ;
+        return this.cleanupHandlerEvent ( eventType, event ) ;
     }
 
     getEditorConfigHeader() {
@@ -140,7 +142,6 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
         };
         return editorConfig;
     }
-  
 }
 
 export default IpTypeParamsActivationController;

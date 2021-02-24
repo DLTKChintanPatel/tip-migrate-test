@@ -1,4 +1,4 @@
-// LINT_TAG 164B2A14C9FEEB84C6C5AE468B9B6A94F2D35056370693A95E0EDF7A371AE0A2
+// LINT_TAG BAEFD3F3C61BE60366115D709DEEAFFBF9F90B72AC105E9A09FAFABFE9AF09BA
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -19,13 +19,17 @@ class CustomerMasterAddressController extends CustomerMasterController {
         this.addressDataEdited = false;
 
         this.accessType = this.userData.menuAccessMap.MDtsGCustAddress964.accessType;
-        this.screenViewOnly = (this.accessType != 'E');
+        this.screenViewOnly = (this.accessType != 'E' || this.domain.viewOnly || (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus === 'I'));
 
         this.setScreenData();
 
         let self = this;
         $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
             self.setScreenData();
+        });
+
+        $scope.$on('CANCEL_DATA', function (event, arg) {
+            self.rowCancelChanges();
         });
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
@@ -54,21 +58,21 @@ class CustomerMasterAddressController extends CustomerMasterController {
     setScreenData() {
         if (this.domain.selectedCustomerSiteData) {
             this.selectedAddressIndex = 0;
-            this.selectedAddress = this.domain.selectedCustomerSiteData[this.selectedAddressIndex];
             this.addressDataObj = this.domain.selectedCustomerSiteData;
+            this.setSelectedAdress(this.domain.selectedCustomerSiteData[this.selectedAddressIndex]);
         } else {
             this.addressDataObj = {};
+            this.setSelectedAdress({});
         }
     }
 
     dataModified() {
-        this.selectedAddressCopy = angular.copy(this.selectedAddress);
         this.addressDataEdited = true;
         //this.addressNewRecord = false;
     }
 
     rowCancelChanges() {
-        this.selectedAddress = this.selectedAddressCopy;
+        this.selectedAddress = angular.copy(this.selectedAddressCopy);
         this.addressDataEdited = false;
         this.addressNewRecord = false;
     }
@@ -108,7 +112,7 @@ class CustomerMasterAddressController extends CustomerMasterController {
                             //this.addressDataObj.push( data.data.gCustomerSites );
                             this.selectedAddressIndex = (this.addressDataObj.length - 1);
                         }
-                        this.selectedAddress = this.addressDataObj[this.selectedAddressIndex];
+                        this.setSelectedAdress(this.addressDataObj[this.selectedAddressIndex]);
                         this.addressNewRecord = false;
                         this.addressDataEdited = false;
                     }
@@ -144,14 +148,14 @@ class CustomerMasterAddressController extends CustomerMasterController {
                 this.domain.selectedCustomerSiteData = data.data.gCustomerSites;
                 if (this.addressDataObj.length > 0) {
                     if (this.selectedAddressIndex == 0) {
-                        this.selectedAddress = this.addressDataObj[this.selectedAddressIndex];
+                        this.setSelectedAdress(this.addressDataObj[this.selectedAddressIndex]);
                     } else {
                         this.selectedAddressIndex--;
                         this.newRec = this.selectedAddressIndex;
-                        this.selectedAddress = this.addressDataObj[this.selectedAddressIndex];
+                        this.setSelectedAdress(this.addressDataObj[this.selectedAddressIndex]);
                     }
                 } else {
-                    this.selectedAddress = {};
+                    this.setSelectedAdress({});
                 }
             }
         });
@@ -161,28 +165,28 @@ class CustomerMasterAddressController extends CustomerMasterController {
     prevRecord() {
         if (this.addressDataObj && this.addressDataObj.length > 1 && this.selectedAddressIndex > 0) {
             this.selectedAddressIndex--;
-            this.selectedAddress = this.addressDataObj[this.selectedAddressIndex];
+            this.setSelectedAdress(this.addressDataObj[this.selectedAddressIndex]);
         }
     }
 
     nextRecord() {
         if (this.addressDataObj && this.addressDataObj.length > 1 && this.selectedAddressIndex < this.addressDataObj.length - 1) {
             this.selectedAddressIndex++;
-            this.selectedAddress = this.addressDataObj[this.selectedAddressIndex];
+            this.setSelectedAdress(this.addressDataObj[this.selectedAddressIndex]);
         }
     }
 
     firstRecord() {
         if (this.addressDataObj && this.addressDataObj.length > 1) {
             this.selectedAddressIndex = 0;
-            this.selectedAddress = this.addressDataObj[this.selectedAddressIndex];
+            this.setSelectedAdress(this.addressDataObj[this.selectedAddressIndex]);
         }
     }
 
     lastRecord() {
         if (this.addressDataObj && this.addressDataObj.length > 1) {
             this.selectedAddressIndex = this.addressDataObj.length - 1;
-            this.selectedAddress = this.addressDataObj[this.selectedAddressIndex];
+            this.setSelectedAdress(this.addressDataObj[this.selectedAddressIndex]);
         }
     }
 
@@ -222,6 +226,13 @@ class CustomerMasterAddressController extends CustomerMasterController {
             }
         }
         return result;
+    }
+
+    setSelectedAdress(address) {
+        if (address) {
+            this.selectedAddress = angular.copy(address);
+            this.selectedAddressCopy = angular.copy(address);
+        }
     }
 }
 

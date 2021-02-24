@@ -1,4 +1,4 @@
-// LINT_TAG D2F0DA6955716A713C715A82F6E5D9FC140C789C1FEEF3EF1737E2CFE6CD2927
+// LINT_TAG BB079CDA2134C584F6BD2E73D48A6676752BA8CAA023061D23B207482F6D2C03
 'use strict';
 const AP = new WeakMap();
 class MdManufacturingPlanDomain {
@@ -29,6 +29,7 @@ class MdManufacturingPlanDomain {
 
         this.planApprovalGridData = [];
         this.routingData = {};
+        this.routeCodeDataLoaded = false;
 
         this.summeryChanges = [];
         this.selectedRouteStepForNavigationPurpose = null;

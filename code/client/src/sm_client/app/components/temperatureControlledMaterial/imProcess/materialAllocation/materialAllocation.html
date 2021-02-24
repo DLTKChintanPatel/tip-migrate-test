@@ -476,4 +476,33 @@
     </div>
 </div>
 
+<!-- Duplicate inventory for single use part number warning modal for Material Allocation -->
+<div class="modal" id="duplicateInventoryWarningModalForMatAlloc" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 100px; margin-bottom: 5px; width: 80%;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div style="margin-left: 20px;">
+                        <span>{{ vm.duplicateInventoryModalWarningMessage }}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid 
+                            gridcontainer="vm.duplicateInventoryModalGridContainerForMatAlloc" 
+                            gridconfig="vm.duplicateInventoryModalGridConfig"
+                            results="vm.duplicateInventoryModalGridData" 
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.duplicateInventoryModalClickOk()" data-dismiss="modal" ng-disable="false" style="margin-right: 15px;">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tiptwopaneform lang='vm.vari[0]' pagescope='vm' ng-if="!vm.domain.isShopFloorNc"></tiptwopaneform>

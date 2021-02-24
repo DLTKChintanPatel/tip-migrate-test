@@ -1,4 +1,4 @@
-// LINT_TAG 5EA1FCD7282F28C330D4C1BAD14C74A13A0B56026E3D3BB2F9DEA18557293588
+// LINT_TAG 2D389565B9B725AB4D4329A6CC658EC3676DE76BBFCA4C684B9721C731AE0B6C
 'use strict';
 import $log from 'hlog';
 import Enums from '../enums';
@@ -56,7 +56,12 @@ class FileFormController {
         if (fileParams.acceptedFiles) {
             dzp.acceptedFiles = fileParams.acceptedFiles;
         }
-        ffc.myFileDrop = new Dropzone("div#fileFormDrop", dzp);
+        if (!ffc.myFileDrop) {
+            ffc.myFileDrop = new Dropzone("div#fileFormDrop", dzp);
+        } else {
+            ffc.myFileDrop.removeAllFiles();
+            ffc.myFileDrop.enable();
+        }
         ffc.myFileDrop.on("addedfile", function(file) {
             $log.info("addedfile: ", file);
             if (!file.type.match(/image.*/)) {
