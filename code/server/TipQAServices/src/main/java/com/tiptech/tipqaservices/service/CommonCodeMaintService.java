@@ -1,4 +1,4 @@
-// LINT_TAG E3D2761997C7C7EAAF910DD7E6743018FCE24CBE59AFC489C81B5F9270D7CBB6
+// LINT_TAG 236CE3B24D5865166B82D152BCA1D6FECE1B8DAB629753B2E33FB4C257B973C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5427,6 +5427,7 @@ public class CommonCodeMaintService {
         } else if(request.isIsNew() && letter != null && request.isUseHistory()) {
             //use history record ... which is the only option for using the same lot code
             letter.setrStatus("A");
+            BeanUtils.copyProperties(request.getSampleLetter(), letter, "gSampleLettersPk");
             gSampleLettersDAO.saveOrUpdate(letter);
             GSampleLettersExt extLetter = new GSampleLettersExt();
             BeanUtils.copyProperties(letter, extLetter);
