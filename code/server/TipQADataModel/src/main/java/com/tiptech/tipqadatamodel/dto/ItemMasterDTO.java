@@ -1,4 +1,4 @@
-// LINT_TAG D44AE05BD88D617BF4B0887B63E92A8FAAA1BAC336006AB94666A2F321C9F5DB
+// LINT_TAG A2735949A308839314445A5D5F560AA3AFDF17AAF0725D1E208E6991968656CB
 /*
  */
 package com.tiptech.tipqadatamodel.dto;
@@ -135,7 +135,7 @@ public class ItemMasterDTO {
     private String suppressMatAllocToHost;
     private Long lifeLimitDays;
     private Long minimumWarmupMinutes;
-
+    private String treatInventoryAsSingleItem;
 
 
     // non-db fields
@@ -1051,5 +1051,13 @@ public class ItemMasterDTO {
 
     public void setMinimumWarmupMinutes(Long minimumWarmupMinutes) {
         this.minimumWarmupMinutes = minimumWarmupMinutes;
+    }
+
+    public String getTreatInventoryAsSingleItem() {
+        return treatInventoryAsSingleItem;
+    }
+
+    public void setTreatInventoryAsSingleItem(String treatInventoryAsSingleItem) {
+        this.treatInventoryAsSingleItem = treatInventoryAsSingleItem;
     }
 }

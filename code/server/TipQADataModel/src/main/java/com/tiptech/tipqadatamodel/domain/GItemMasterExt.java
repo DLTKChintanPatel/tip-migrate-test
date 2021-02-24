@@ -1,4 +1,4 @@
-// LINT_TAG 14A28C8764C55BBDE225592D1C6DCEB8620E9519590568AA86A24A5DB265B303
+// LINT_TAG FDE82F5ECD6FACD05F56E0FDD65A606A9CBCA5FF73A848D5AF27205FAD5AAB94
 package com.tiptech.tipqadatamodel.domain;
 
 public class GItemMasterExt extends DomainBase {
@@ -25,6 +25,7 @@ public class GItemMasterExt extends DomainBase {
     private Long warnDaysPastManufacture;
     private String suppressMatAllocToHost;
     private Long lifeLimitDays;
+    private String treatInventoryAsSingleItem;
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
@@ -204,6 +205,14 @@ public class GItemMasterExt extends DomainBase {
 
     public void setLifeLimitDays(Long lifeLimitDays) {
         this.lifeLimitDays = lifeLimitDays;
+    }
+
+    public String getTreatInventoryAsSingleItem() {
+        return treatInventoryAsSingleItem;
+    }
+
+    public void setTreatInventoryAsSingleItem(String treatInventoryAsSingleItem) {
+        this.treatInventoryAsSingleItem = treatInventoryAsSingleItem;
     }
 
     @Override

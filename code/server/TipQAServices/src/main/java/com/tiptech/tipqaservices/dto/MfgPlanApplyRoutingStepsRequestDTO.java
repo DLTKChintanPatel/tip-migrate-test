@@ -1,4 +1,4 @@
-// LINT_TAG D0C209D704D4FA1B6EA4CA00809A554718A91FC3D6A058782FF73D4B3A491C2
+// LINT_TAG B063702EE671435D9DE4555426BF8C78A19027801B7EB57B7797BEB26F7E553C
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
@@ -16,6 +16,7 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
     private List<GRouteOperationSteps> operationSteps;
     private List<GRouteOperationSteps> initOperationSteps;
     private List<String> forceCloneOperationList;
+    private boolean overwritePlanAlternate;
 
     public Long getPlanNumber() {
         return (planNumber != null ? planNumber : 0L);
@@ -88,7 +89,15 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
     public void setInitOperationSteps(List<GRouteOperationSteps> initOperationSteps) {
         this.initOperationSteps = initOperationSteps;
     }
-    
+
+    public boolean isOverwritePlanAlternate() {
+        return overwritePlanAlternate;
+    }
+
+    public void setOverwritePlanAlternate(boolean overwritePlanAlternate) {
+        this.overwritePlanAlternate = overwritePlanAlternate;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate();

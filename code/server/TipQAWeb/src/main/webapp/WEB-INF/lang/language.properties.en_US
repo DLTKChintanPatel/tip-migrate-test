@@ -10172,3 +10172,13 @@ INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION = Invalid Part Number / Serial Num
 INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION_YES_NO = Invalid Part Number / Serial Number combination ( %1% / %2% ). Do you wish to continue?
 CHANGE_EVENT_PARENT = Change Event Parent
 CHANEG_EVENT_MASS_UPDATE_WARNING = Any newly selected Work Order will be placed in a Change Event status. Any de-selected Work Order's change event will be cancelled. Do you wish to continue?
+DM_DOCUMENT_NOT_RELEASED_WARN = The associated DM Document %1% is not Released. Do you wish to continue to view the attachment?
+ABBREVIATED_SUMMARY_FOR_REPORT = Abbreviated Summary Report
+PLEASE_ENTER_TRANSACTION_TYPE = Please enter a Transaction Type before continuing
+TREAT_INVENTORY_ITEM_NUMBER_AS_SINGLE_ITEM = Treat Inventory Item Number as a Single Item
+DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_TRACEABLE_CONFIGURATION = A duplicate entry exists for the Single Use Inventory Item Number %1% found in Traceable Configuration listed.
+DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_MATERIAL_ALLOCATION = A duplicate entry exists for the Single Use Inventory Item Number %1% found in the Material Allocation record listed.
+THE_ROUTING_ALTERNATE_VALUE_1_DOES_NOT_MATCH_THE_MANUFACTURING_PLAN_ALTERNATE_VALUE_2_UPDATE = The Routing Alternate Value %1% does not match the Manufacturing Plan Alternate value %2%. Do you wish to update the Manufacturing Plan Alternate value from the Routing?
+DUPLICATE_LOT_EXIST = A duplicate Lot code already exists in the database. Please re-enter
+INVALID_LOCATION_CODE_WARN=The location code entered is invalid. Do you wish to continue?
+

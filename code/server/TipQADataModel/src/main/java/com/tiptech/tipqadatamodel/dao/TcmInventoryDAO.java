@@ -1,4 +1,4 @@
-// LINT_TAG 8BD78D691FC4E60AF0F44EEF6E0BC862BB04E6CC3C298CB7C338F19FEBC3E996
+// LINT_TAG 7322C58789E747D662125BF8C795DBF7BAA9FC2CBFD52F82FC6682B68C5E97DE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
@@ -1620,6 +1621,49 @@ public class TcmInventoryDAO extends BaseDAO{
             response = results.get(0);
         }
         return response;
+    }
+
+    @Transactional
+    public List<DuplicateInventoryForSingleUseItemNumberResultDTO> getDuplicateInventoryForMatAllocWarning(List<String> businessUnitList, String inventoryItemNumber, String partNumber) {
+        StringBuilder sql = new StringBuilder(6144);
+
+        sql.append("SELECT TCM_INVENTORY.WORK_ORDER, \n");
+        sql.append("    G_WORK_ORDERS.PART_NUMBER AS WORK_ORDER_PART_NUMBER, \n");
+        sql.append("    TCM_INVENTORY.PART_NUMBER AS INVENTORY_PART_NUMBER \n");
+        sql.append("FROM TCM_INVENTORY \n");
+        sql.append("LEFT JOIN IM_MATERIAL_ALLOCATION \n");
+        sql.append("    ON IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER \n");
+        sql.append("    AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_WORK_ORDERS \n");
+        sql.append("    ON G_WORK_ORDERS.WORK_ORDER = TCM_INVENTORY.WORK_ORDER \n");
+        sql.append("    AND G_WORK_ORDERS.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
+        sql.append("WHERE IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = :inventoryItemNumber \n");
+        sql.append("AND TCM_INVENTORY.PART_NUMBER = :partNumber \n");
+        sql.append("AND TCM_INVENTORY.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append("AND TCM_INVENTORY.R_STATUS = 'A' ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<Object[]> queryResponse = query.list();
+
+        List<DuplicateInventoryForSingleUseItemNumberResultDTO> result = new ArrayList<>();
+
+        for(Object item[]: queryResponse) {
+            DuplicateInventoryForSingleUseItemNumberResultDTO addItem = new DuplicateInventoryForSingleUseItemNumberResultDTO();
+            int index = 0;
+            addItem.setWorkOrder((String) item[index++]);
+            addItem.setWorkOrderPartNumber((String) item[index++]);
+            addItem.setInventoryItemPartNumber((String) item[index++]);
+
+            result.add(addItem);
+        }
+
+        return result;
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG CDEDEADAAAE8E821E76F9C4DA895A2249AEB8A699724CC7A7C8FD8DB90F3DA2A
+// LINT_TAG BF616D271BB02613AC6278CCCFE1FA33F33AE3E26201691C294FFCC966BEC02B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -136,6 +137,8 @@ import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.traceableConfigurationCompleteRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -4134,5 +4137,17 @@ public class TraceableConfigurationListService {
         return response;
     }
 
+    public ValidateInventoryForSingleUseItemNumberResponseDTO validateLowerTcForSingleUseItemNumber(ValidateInventoryForSingleUseItemNumberRequestDTO request) {
+        ValidateInventoryForSingleUseItemNumberResponseDTO response = new ValidateInventoryForSingleUseItemNumberResponseDTO();
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(request.getPartNumber(), businessUnitList);
+        List<DuplicateInventoryForSingleUseItemNumberResultDTO> duplicateInventoryForMatAllocList = new ArrayList<>();
+        if("T".equals(itemMasterExt.getTreatInventoryAsSingleItem())) {
+            duplicateInventoryForMatAllocList = traceableConfigurationListDAO.getDuplicateInventoryForLowerTCWarning(businessUnitList,
+                                                    request.getInventoryItemNumber(), request.getPartNumber(), request.getUlsn(), request.getUlRev());
+        }
+        response.setDuplicateInventoryForSingleUseItemNumberList(duplicateInventoryForMatAllocList);
 
+        return response;
+    }
 }
