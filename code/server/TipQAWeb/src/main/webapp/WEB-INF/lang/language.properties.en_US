@@ -10175,3 +10175,4 @@ CHANEG_EVENT_MASS_UPDATE_WARNING = Any newly selected Work Order will be placed 
 DM_DOCUMENT_NOT_RELEASED_WARN = The associated DM Document %1% is not Released. Do you wish to continue to view the attachment?
 ABBREVIATED_SUMMARY_FOR_REPORT = Abbreviated Summary Report
 PLEASE_ENTER_TRANSACTION_TYPE = Please enter a Transaction Type before continuing
+THE_ROUTING_ALTERNATE_VALUE_1_DOES_NOT_MATCH_THE_MANUFACTURING_PLAN_ALTERNATE_VALUE_2_UPDATE = The Routing Alternate Value %1% does not match the Manufacturing Plan Alternate value %2%. Do you wish to update the Manufacturing Plan Alternate value from the Routing?
