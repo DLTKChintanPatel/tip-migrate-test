@@ -5,6 +5,7 @@ import GridController, { getGridInstance } from '../../../grid/grid.controller';
 import $log from 'hlog';
 import { openMassUpdateWorkOrder } from '../../mdRouting/mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import lodash from 'lodash'
 
 class MdManufacturingPlanRoutingController extends MdManufacturingPlanController {
     constructor ( name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, mdManufacturingPlanRoutingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -631,15 +632,33 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         }
     }
 
+    warnMismatchAlternate() {
+        let responsePromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.NO);
+        const planAlternate = lodash.get(this, 'domain.currentSelectedRecord.alternate', null);
+        const routeAlternate = lodash.get(this, 'domain.routingData.gRouteCode.alternate', null);
+        if (this.isNullOrEmptyString(routeAlternate)) {
+            responsePromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.NO)
+        } else if (planAlternate != routeAlternate) {
+            let message = this.getVariMessage("THE_ROUTING_ALTERNATE_VALUE_1_DOES_NOT_MATCH_THE_MANUFACTURING_PLAN_ALTERNATE_VALUE_2_UPDATE")
+            message = message.replace('%1%', routeAlternate);
+            message = message.replace('%2%', planAlternate);
+            responsePromise = this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
+        }
+        return responsePromise;
+    }
+
     addToPlan() {
-        this.warnMismatchPlanNumber().then(res => {
-            if (res == true) {
+        this.warnMismatchPlanNumber()
+        .then(res => res ? this.warnMismatchAlternate(): this.enums.MESSAGE_DIALOG_BOX.CANCEL)
+        .then(res => {
+            if (res != this.enums.MESSAGE_DIALOG_BOX.CANCEL) {
                 let params = {
                     "planNumber":   this.domain.currentSelectedRecord.planNumber,
                     "planRevision": this.domain.currentSelectedRecord.planRevision,
                     "mrpRouteRev":  this.domain.currentSelectedRecord.mrpRouteRev,
                     "routeCode":    this.domain.routingData.gRouteCode,
-                    "businessUnit": this.userData.businessUnit
+                    "businessUnit": this.userData.businessUnit,
+                    "overwritePlanAlternate": res == this.enums.MESSAGE_DIALOG_BOX.YES
                 };
                 this.dataService.addRouteToPlanForMfg(params)
                     .then(result => result.data)
@@ -668,7 +687,9 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                             this.domain.routingData.gRouteCode = data.routeCode;
                             this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
                             this.domain.findRoutingStart = false;
-                            this.domain.currentSelectedRecord.alternate = this.domain.routingData.gRouteCode.alternate;
+                            if(params.overwritePlanAlternate) {
+                                this.domain.currentSelectedRecord.alternate = this.domain.routingData.gRouteCode.alternate;
+                            }
                             if (!this.isNullOrEmpty(this.domain.routingData.gRouteCode.mrpRouteRev) && this.domain.currentSelectedRecord.mrpRouteRev == "NEW") {
                                 this.domain.currentSelectedRecord.mrpRouteRev = this.domain.routingData.gRouteCode.mrpRouteRev;
                             }
