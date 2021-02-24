@@ -1,4 +1,4 @@
-// LINT_TAG B5D5085A305033D42ACA4897799AB5619DC4177C79F319095F9405EB751AF2B9
+// LINT_TAG 8F173106BC2CFA2FBDAF31D4B2287F17D54F445CBD95F5820C2198F35E8C558A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -458,6 +458,7 @@ class SupplierCategoryController extends ComponentController {
         this.useInSkipLotOriginal = this.srCategorySpecificData.supplierCategory.useInSkipLot;
         this.setResetCategoryForSkipLot = this.srCategorySpecificData.supplierCategory.setResetCategoryForSkipLot;
         this.setOrResetFlag = this.srCategorySpecificData.supplierCategory.setOrResetFlag;
+        this.skipLotRequiredRating = this.srCategorySpecificData.supplierCategory.skipLotRequiredRating;
         this.skipLotUseRating = this.srCategorySpecificData.supplierCategory.skipLotUseRating;
         this.skipFrequency = this.srCategorySpecificData.supplierCategory.skipFrequency;
         this.qualLotsReq = this.srCategorySpecificData.supplierCategory.qualLotsReq;
