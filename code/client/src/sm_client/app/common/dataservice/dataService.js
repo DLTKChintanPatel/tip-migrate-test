@@ -1,5 +1,5 @@
 
-// LINT_TAG ACD101E868248362AB4E6736719EFE95BC4D4E7C4FC3225857BDB19B6CC3BBDF
+// LINT_TAG 143DB92FCB1C3B36DDF08543E346FA68B71BDA831259D4969AE1186168D74C69
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9626,6 +9626,14 @@ class DataService {
 
     massApproveTc(params) {
         return this.doPut('tc/massApproveTc', params);
+    }
+
+    massCompleteTc(params) {
+        return this.doPut('tc/massCompleteTc', params);
+    }
+
+    getLowerLevelListForMassCompleteTc(params) {
+        return this.doPut('tc/getLowerLevelListForMassCompleteTc', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 38C5554FD8D0BE3A19E5EDEED0D0212D2DB1EBBF5C7276A27ABCB8F73F7A60D0
+// LINT_TAG C34B6255E5662114436A574752302FAC2D9707D45ADB635FFBF3FB3498C8D48E
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -58,10 +58,6 @@ class tcDetailService {
 
     updateTcLowerLevel ( params ) {
         return this.dataService.updateTcLowerLevel( params ).then( result => result.data );
-    }
-
-    tcUlCompletionValidation ( params ) {
-        return this.dataService.tcUlCompletionValidation( params ).then( result => result.data );
     }
 
     completeTraceableConfigureation ( params ) {

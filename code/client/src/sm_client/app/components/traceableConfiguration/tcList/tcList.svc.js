@@ -1,4 +1,4 @@
-// LINT_TAG B60350ECF571D281CE1127698C1066ECE7F1EACF9E7FD6C42BA136E1A1BE5825
+// LINT_TAG 1E6563F49F706AB24D1B90D0324B9C0F5FD12E40D23E63AF23E58BF92FBDB9C6
 'use strict';
 
 class documentViewerQueryService {
@@ -267,7 +267,6 @@ class documentViewerQueryService {
                                 };
                                 let navigateToState = 'app.traceableconfiguration.tcdetail';
                                 self.domain.navigatingFromTcCompletionApprovalModal = true;
-                                self.domain.navigatingFromTcCompletionApprovalModalUlsn = options.data.ulsn;
                                 angular.element('#tcCompletionApprovalModal').modal('hide');
                                 self.$state.go(navigateToState, params);
                             })
@@ -317,12 +316,20 @@ class documentViewerQueryService {
         return columns;
     }
 
-    getTcCompletionApprovalRecords (params ) {
+    getTcCompletionApprovalRecords (params) {
         return this.dataService.getTcCompletionApprovalRecords(params).then( result => result.data );
     }
 
-    massApproveTc (params ) {
+    massApproveTc (params) {
         return this.dataService.massApproveTc(params).then( result => result.data );
+    }
+
+    massCompleteTc (params) {
+        return this.dataService.massCompleteTc(params).then( result => result.data );
+    }
+
+    getLowerLevelListForMassCompleteTc (params ) {
+        return this.dataService.getLowerLevelListForMassCompleteTc(params).then( result => result.data );
     }
 
     static factory ( dataService ) {
