@@ -1,5 +1,5 @@
 
-// LINT_TAG 564DAEEE9B55918102610CDBB16026E33925105B2FE7DD4B660F123A1608C2D8
+// LINT_TAG 4BA1E3616E0A3BDECF8A46D522B180BE9541FEA3232C25B474B3B1772A94B0B4
 'use strict';
 
 class Enums {
@@ -142,6 +142,7 @@ class Enums {
 
         this.MATERIAL_ALLOCATION_UPPER_GRID = 'materialAllocationUpperGrid';
         this.MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid';
+        this.DUPLICATE_INVENTORY_WARNING_MODAL_GRID_FOR_MAT_ALLOC = 'duplicateInventoryWarningModalGridForMatAlloc';
 
         // GT grids
         this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
@@ -1481,6 +1482,7 @@ class Enums {
         this.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_CONTAINER = "sfeSerialListingForGroupCreationGridContainer";
         this.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_GENERIC_NAME = "sfeSerialListingForGroupCreationGridGenericName";
         this.SFE_WITNESS_HISTORY_GRID_CONTAINER = "sfeWitnessHistoryGridContainer";
+        this.DUPLICATE_INVENTORY_WARNING_MODAL_GRID_FOR_TC_LOWER = "duplicateInventoryModalGridContainerForTcLower";
 
         // CA Associated Part Numbers
         this.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER = "associatedPartNumbersListContainer";
