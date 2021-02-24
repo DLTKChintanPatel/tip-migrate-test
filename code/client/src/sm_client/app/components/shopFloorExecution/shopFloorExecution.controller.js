@@ -1,4 +1,4 @@
-// LINT_TAG D64234766850EED426C7C9B9EA7C8D769E29455B0AB90B508E97063918C1AFED
+// LINT_TAG 9F4F8302C09D63BFFAC330B5476D0040CD69D7CDF2A5D42F3624F7EA4D6766AA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11156,11 +11156,12 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     transactMaterialModalClickTransact() {
-        let currentTransactionType = this.lowerLevelTransactionTypeList.find(row => {
-            return row.allocStatus === this.lowerLevelTransactionType;
-        });
-        this.applyTraceability(this.currentSelectedTransactionModalRecord);
-        this.transactMaterialModalClickTransactMain();
+        if (this.isNullOrEmptyString(this.lowerLevelTransactionType)) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_TRANSACTION_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.applyTraceability(this.currentSelectedTransactionModalRecord);
+            this.transactMaterialModalClickTransactMain();
+        }
     }
 
     openInventoryItemNumberPrompt () {
