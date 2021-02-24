@@ -1,4 +1,4 @@
-// LINT_TAG E818DEE7C103D8D527C30E68ECD0F500D0CB7884DA9BDEF7FB54ACDD7AEC528C
+// LINT_TAG 122AE2F9EAF06D84B5E214D94C49B7F494A1BBD97A49253506C1963EA13FA478
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -448,7 +448,7 @@ public class AttachmentsDAO extends BaseDAO {
             return new ArrayList<>();
         }
         StringBuilder sql = new StringBuilder(1000);
-        sql.append("SELECT d.DMSN, ");
+        sql.append("SELECT DISTINCT d.DMSN, ");
         sql.append("d.DOC_TITLE, ");
         sql.append("d.DOC_REV, ");
         sql.append("d.FILENAME, ");
@@ -543,7 +543,7 @@ public class AttachmentsDAO extends BaseDAO {
         }
 
         sql = new StringBuilder(1000);
-        sql.append("SELECT d.DMSN, ");
+        sql.append("SELECT DISTINCT d.DMSN, ");
         sql.append("d.DOC_TITLE, ");
         sql.append("d.DOC_REV, ");
         sql.append("d.FILENAME, ");
