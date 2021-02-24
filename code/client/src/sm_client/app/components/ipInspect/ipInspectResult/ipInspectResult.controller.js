@@ -250,10 +250,9 @@ class IpInspectResultController extends IpInspectController {
                     e.component.selectRowsByIndexes( 0 );
                     //self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
                     self.ipResultTransRow = e.component.getSelectedRowsData( 0 )[0];
-                    self.updateButtonStatus( self );
                     self.updateUidEnabled();
                 }
-            } else if ( lastSelectedRow ) {
+            } else if ( keys.length < 1 && lastSelectedRow ) {
                 e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
             }
             self.multipleSelected = e.component.getSelectedRowsData().length;
@@ -268,7 +267,7 @@ class IpInspectResultController extends IpInspectController {
                 } else {
                     if ( e.key ) {
                         self.ipResultTransRow = e.key;
-                        self.updateButtonStatus( self );
+                        e.component.selectRows(e.key, false);
                     }
                 }
             }
@@ -358,30 +357,28 @@ class IpInspectResultController extends IpInspectController {
         return gridConfig;
     }
 
-    updateButtonStatus ( self ) {
-        self.tOpen = false;
-        self.tScrap = false;
-        self.tNcr = false;
-        self.tAccept = false;
-        if ( self.ipResultTransRow && self.ipResultTransRow.mrpStatus ) {
-            switch ( self.ipResultTransRow.mrpStatus ) {
-                case "A":
-                case "N":
-                    if ( !self.ipResultTransRow.childNcsn ) {
-                        self.tOpen = true;
-                    }
-                    break;
-                case "S":
-                    self.tOpen = true;
-                    break;
-                case "O":
-                    self.tAccept = true;
-                    self.tNcr = true;
-                    self.tScrap = true;
-                    break;
-                default:
-                    break;
+    
+    nonOpenAllowed () {
+        let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
+        if (dataGrid) {
+            for (let row of dataGrid.getSelectedRowsData()) {
+                if (row.mrpStatus != 'O') {
+                    return false;
+                }
             }
+            return true;
+        }
+    }
+
+    openAllowed () {
+        let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
+        if (dataGrid) {
+            for (let row of dataGrid.getSelectedRowsData()) {
+                if (!row.mrpStatus || (row.mrpStatus == 'O') || (row.mrpStatus == 'N' && row.childNcsn)) {
+                    return false;
+                }
+            }
+            return true;
         }
     }
 
@@ -902,7 +899,6 @@ class IpInspectResultController extends IpInspectController {
             }
         }
         this.calculateOpenQuantity();
-        this.updateButtonStatus( this );
         this.completionsClick();
     }
 
@@ -1646,61 +1642,78 @@ class IpInspectResultController extends IpInspectController {
         //TODO, calculate all rows to populate values properly
     }
 
-    acceptTraceable () {
+    actionOnTraceable(action, varName) {
         let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
-        let qty = selectedRows[0].quantity;
-        selectedRows[0].mrpStatus = "A";
-        this.domain.inspectDetails.ipRec.qtyAccepted += qty;
-        this.calculateOpenQuantity();
-        this.updateButtonStatus( this );
-        this.dataModified();
-        this.setHasChanged();
+        if (selectedRows.length > 0) {
+            for (let selectedRow of selectedRows) {
+                let qty = selectedRow.quantity;
+                this.domain.inspectDetails.ipRec[varName] += qty;
+                this.calculateOpenQuantity();
+                //this.domain.inspectDetails.ipRec.openQuantity -= qty;
+            }
+            this.timeout(() => {
+                for (let selectedRow of selectedRows) {
+                    selectedRow.mrpStatus = action;
+                }
+                if (selectedRows.length > 1) {
+                    dataGrid.selectRows(selectedRows, false);
+                } else {
+                    this.timeout(() => {
+                        dataGrid.selectRows(selectedRows[0], false);
+                    }, 0);
+                    dataGrid.repaint();
+                }
+            }, 0);
+            this.domain.setFlagChange(true);
+
+            this.dataModified();
+            this.setHasChanged();
+        }
     }
 
-    ncrTraceable () {
+    openTraceable() {
         let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
-        let qty = selectedRows[0].quantity;
-        selectedRows[0].mrpStatus = "N";
-        this.domain.inspectDetails.ipRec.qtyMrb += qty;
-        this.calculateOpenQuantity();
-        this.updateButtonStatus( this );
-        this.dataModified();
-        this.setHasChanged();
+        if (selectedRows.length > 0) {
+            for (let selectedRow of selectedRows) {
+                let qty = selectedRow.quantity;
+                this.decrementQtyBasedOnAction(selectedRow.mrpStatus, qty);
+                this.calculateOpenQuantity();
+                //this.domain.inspectDetails.ipRec.openQuantity += qty;
+            }
+            this.timeout(() => {
+                for (let selectedRow of selectedRows) {
+                    selectedRow.mrpStatus = 'O';
+                }
+                if (selectedRows.length > 1) {
+                    dataGrid.selectRows(selectedRows, false);
+                } else {
+                    this.timeout(() => {
+                        dataGrid.selectRows(selectedRows[0], false);
+                    }, 0);
+                    dataGrid.repaint();
+                }
+            }, 0);
+            this.dataModified();
+            this.setHasChanged();
+        }
     }
 
-    scrapTraceable () {
-        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
-        let selectedRows = dataGrid.getSelectedRowsData();
-        let qty = selectedRows[0].quantity;
-        selectedRows[0].mrpStatus = "S";
-        this.domain.inspectDetails.ipRec.qtyScrap += qty;
-        this.calculateOpenQuantity();
-        this.updateButtonStatus( this );
-        this.dataModified();
-        this.setHasChanged();
-    }
-
-    openTraceable () {
-        $log.info( "openTraceable" );
-        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
-        let selectedRows = dataGrid.getSelectedRowsData();
-        let qty = selectedRows[0].quantity;
-        if (selectedRows[0].mrpStatus == "S") {
-            this.domain.inspectDetails.ipRec.qtyScrap -= qty;
+    decrementQtyBasedOnAction(action, qty) {
+        switch (action) {
+            case 'A':
+                this.domain.inspectDetails.ipRec.qtyAccepted -= qty;
+                break;
+            case 'N':
+                this.domain.inspectDetails.ipRec.qtyMrb -= qty;
+                break;
+            case 'S':
+                this.domain.inspectDetails.ipRec.qtyScrap -= qty;
+                break;
+            default:
+                break;
         }
-        if (selectedRows[0].mrpStatus == "N") {
-            this.domain.inspectDetails.ipRec.qtyMrb -= qty;
-        }
-        if (selectedRows[0].mrpStatus == "A") {
-            this.domain.inspectDetails.ipRec.qtyAccepted -= qty;
-        }
-        selectedRows[0].mrpStatus = "O";
-        this.calculateOpenQuantity();
-        this.updateButtonStatus( this );
-        this.dataModified();
-        this.setHasChanged();
     }
 
     getTotalNcQtyForLinkedNC () {
@@ -2589,7 +2602,9 @@ class IpInspectResultController extends IpInspectController {
             "ncsn":                this.ncsn ? this.ncsn : 0,
             "modLinkSn":           this.inspectionData.ipRec.ipsn,
             "modLinkFrom":         "IP",
-            "isSerialized":        this.domain.inspectDetails.ipRec.isSerialized == "T",
+            // "isSerialized":        this.domain.inspectDetails.ipRec.isSerialized == "T",
+            "isSerialized":        this.isSerialControlled(mrbSerials),
+            "lotControlled":       this.isLotControlled(mrbSerials),
             "lotQty":              this.inspectionData.ipRec.lotQty,
             "ncType":              this.selectedNcType ? this.selectedNcType.typeCode : "",
             "ncTypeRev":           this.selectedNcType ? this.selectedNcType.typeRev : 0,
@@ -2642,6 +2657,32 @@ class IpInspectResultController extends IpInspectController {
             // this.entryStateParams.businessUnit = this.ipRecordData.businessUnit;
             // this.entryStateParams.ipsn = this.ipRecordData.ipsn;
         }
+    }
+
+    isSerialControlled(mrbSerials) {
+        let isSerialControlled = false;
+        if (mrbSerials && mrbSerials.length > 0) {
+            for (let index in mrbSerials) {
+                if (mrbSerials[index].serialNum) {
+                    isSerialControlled = true;
+                    break;
+                }
+            }
+        }
+        return isSerialControlled;
+    }
+
+    isLotControlled(mrbSerials) {
+        let isLotControlled = false;
+        if (mrbSerials && mrbSerials.length > 0) {
+            for (let index in mrbSerials) {
+                if (mrbSerials[index].lotCode || mrbSerials[index].dateCode || mrbSerials[index].heatCode) {
+                    isLotControlled = true;
+                    break;
+                }
+            }
+        }
+        return isLotControlled;
     }
 
     sortSelectedByCriteria () { //JPC 4/6/16 ID#31949
