@@ -1,4 +1,4 @@
-// LINT_TAG 1E6563F49F706AB24D1B90D0324B9C0F5FD12E40D23E63AF23E58BF92FBDB9C6
+// LINT_TAG 91B7C3D6F9B0BC5FEEA006FEDA63C803193255A273FF2367DA2726798D8B4FBD
 'use strict';
 
 class documentViewerQueryService {
@@ -249,6 +249,11 @@ class documentViewerQueryService {
                 "caption":   lang.INVENTORY_ITEM_NUMBER
             },
             {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
+            },
+            {
                 "alignment":    'center',
                 "dataField":    'ulPartNumber',
                 "caption":      lang.PART_NUMBER,
@@ -273,11 +278,6 @@ class documentViewerQueryService {
                             .appendTo(container);
                     }
                 }
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
             },
             {
                 "alignment":          'center',
@@ -328,8 +328,8 @@ class documentViewerQueryService {
         return this.dataService.massCompleteTc(params).then( result => result.data );
     }
 
-    getLowerLevelListForMassCompleteTc (params ) {
-        return this.dataService.getLowerLevelListForMassCompleteTc(params).then( result => result.data );
+    getLowerLevelListByUlsnList (params ) {
+        return this.dataService.getLowerLevelListByUlsnList(params).then( result => result.data );
     }
 
     static factory ( dataService ) {

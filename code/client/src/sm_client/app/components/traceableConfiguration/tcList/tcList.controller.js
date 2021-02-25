@@ -1,4 +1,4 @@
-// LINT_TAG CD4037CDE580413FA86C07A68AB54FD8FD448424B7C858A3754970171F93D4E4
+// LINT_TAG F2B8873EDAF35AA96215E4D0B8C03446640DF56AD541CE42EDCF471B48D28451
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -498,26 +498,20 @@ class TcListController extends TraceableConfigurationController {
     }
 
     getTcCompletionApprovalGridConfig() {
-        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.tcListService.getTcCompletionApprovalGridColumns( this.vari[0], this);
+        gridConfig.columns = this.tcListService.getTcCompletionApprovalGridColumns(this.vari[0], this);
         gridConfig.columnAutoWidth = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-        gridConfig.selection = {
-            "mode": 'single'
-        };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            superOnContentReady( e, true );
+        gridConfig.onContentReady = (e) => {
+            $log.info("TC Mass Completeion onContentReady");
+            superOnContentReady(e, true);
         };
 
-        gridConfig.stateStoring = initGridStateStoring( this, this.tcCompletionApprovalGridContainer, this.tcCompletionApprovalGridGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.tcCompletionApprovalGridContainer, this.tcCompletionApprovalGridGenericName, this.gridConfigList, this.vari[0] );
+        gridConfig.stateStoring = initGridStateStoring(this, this.tcCompletionApprovalGridContainer, this.tcCompletionApprovalGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.tcCompletionApprovalGridContainer, this.tcCompletionApprovalGridGenericName, this.gridConfigList, this.vari[0]);
         };
         return gridConfig;
     }
@@ -528,7 +522,7 @@ class TcListController extends TraceableConfigurationController {
         };
         this.tcListService.getTcCompletionApprovalRecords(params).then(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.tcCompletionApprovalGridData = data.snUpperLevelHistList ?  data.snUpperLevelHistList : [];
             }
@@ -664,7 +658,7 @@ class TcListController extends TraceableConfigurationController {
             "ulsnList":     listToComplete.map(row => row.ulsn),
             "businessUnit": this.userData.businessUnit
         };
-        return this.tcListService.getLowerLevelListForMassCompleteTc(params).then(data =>{
+        return this.tcListService.getLowerLevelListByUlsnList(params).then(data =>{
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.tcDetailListForUpperLevel && data.tcDetailListForUpperLevel.length > 0) {
