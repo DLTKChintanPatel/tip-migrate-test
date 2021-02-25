@@ -10181,4 +10181,10 @@ DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_MATERIAL_ALLOCATION = A dupl
 THE_ROUTING_ALTERNATE_VALUE_1_DOES_NOT_MATCH_THE_MANUFACTURING_PLAN_ALTERNATE_VALUE_2_UPDATE = The Routing Alternate Value %1% does not match the Manufacturing Plan Alternate value %2%. Do you wish to update the Manufacturing Plan Alternate value from the Routing?
 DUPLICATE_LOT_EXIST = A duplicate Lot code already exists in the database. Please re-enter
 INVALID_LOCATION_CODE_WARN=The location code entered is invalid. Do you wish to continue?
-
+CREATE_LIST_OF_TRACEABLE_CONFIGURATIONS_ELIGIBLE_FOR_COMPLETION_APPROVAL=Would you like to create a list of Traceable Configurations eligible for Completion and Approval?
+MASS_COMPLETION=Mass Completion
+TRACEABLE_CONFIGURATION_COMPLETION_AND_APPROVAL=Traceable Configuration Completion and Approval
+APPROVAL_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_APPROVED_INDIVIDUALLY=The Approval function is now Complete. Please review any Traceable Configurations that did not Approve individually
+COMPLETION_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_COMPLETE_INDIVIDUALLY=The Completion function is now Complete. Please review any Traceable Configurations that failed validation and complete individually
+ALL_ELIGIBLE_TC_NOT_COMPLETE_WILL_COMPLETE_UPON_SUCCESSFUL_VALIDATION=All eligible Traceable Configurations not complete will be processed to complete upon successful completion validation. Do you wish to continue?
+ALL_ELIGIBLE_TC_NOT_APPROVED_WILL_BE_APPROVED_UPON_SUCCESSFUL_VALIDATION=All eligible Traceable Configurations not Approved will be processed to Approved upon successful Device Approval validation. Do you wish to continue?

@@ -1,4 +1,4 @@
-// LINT_TAG ED75E06AD6B90859682C0E385A51AB7C58039105B08EF9E7EE6780A37D128454
+// LINT_TAG CEE757598D1A2861D5CAE7C343C6F719920F6FD74B64A359E825B854DA13E7BE
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -999,6 +999,28 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
 
         return result;
+    }
+
+    public List<SnUpperLevel> getNonCompletedOrNonApprovedTraceableConfigurationList(String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_UPPER_LEVEL A\n");
+        sql.append(" INNER JOIN\n");
+        sql.append(" ( SELECT ULSN, MAX(UL_REV) UL_REV, BUSINESS_UNIT, WORK_ORDER \n");
+        sql.append(" FROM SN_UPPER_LEVEL \n");
+        sql.append(" GROUP BY ULSN, BUSINESS_UNIT, WORK_ORDER ) B\n");
+        sql.append(" ON A.ULSN = B.ULSN\n");
+        sql.append(" AND A.UL_REV = B.UL_REV\n");
+        sql.append(" AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n");
+        sql.append(" AND A.WORK_ORDER = B.WORK_ORDER\n");
+        sql.append(" WHERE  A.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND (A.IS_CONFIG_COMPLETE <> 'T' \n");
+        sql.append("    OR A.DEVICE_APPROVED <> 'T') \n");
+        sql.append(" AND A.R_STATUS = 'A' \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnUpperLevel.class);
+        query.setParameter("businessUnit", businessUnit);
+        return query.list();
     }
 
 }

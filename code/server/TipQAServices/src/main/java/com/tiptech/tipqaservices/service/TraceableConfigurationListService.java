@@ -1,4 +1,4 @@
-// LINT_TAG BF616D271BB02613AC6278CCCFE1FA33F33AE3E26201691C294FFCC966BEC02B
+// LINT_TAG 46E8F1E4E13A37D5BE0A7FDC538873437D4475414F8D59424C9DA6D6DB77B009
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
@@ -89,7 +90,9 @@ import com.tiptech.tipqaservices.dto.SnBOMResponse;
 import com.tiptech.tipqaservices.dto.SnBOMResponseListDTO;
 import com.tiptech.tipqaservices.dto.SnBomLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.SnLowerLevelByPnDTO;
+import com.tiptech.tipqaservices.dto.SnUpperLevelListRepsonseDTO;
 import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.TcApprovePassFailResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerResponseDTO;
@@ -108,6 +111,10 @@ import com.tiptech.tipqaservices.dto.TcInventoryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
+import com.tiptech.tipqaservices.dto.TcLowerLevelListsForMassCompleteRequestDTO;
+import com.tiptech.tipqaservices.dto.TcLowerLevelListsForMassCompleteResponseDTO;
+import com.tiptech.tipqaservices.dto.TcMassApproveCompleteResponseDTO;
+import com.tiptech.tipqaservices.dto.TcMassCompleteRequestDTO;
 import com.tiptech.tipqaservices.dto.TcShelfLifeUpdateDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TcShelfLifeUpdateDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigReportListDTO;
@@ -4148,6 +4155,54 @@ public class TraceableConfigurationListService {
         }
         response.setDuplicateInventoryForSingleUseItemNumberList(duplicateInventoryForMatAllocList);
 
+        return response;
+    }
+
+    public SnUpperLevelListRepsonseDTO getTcCompletionApprovalRecords(BaseRequestDTO request) {
+        SnUpperLevelListRepsonseDTO response = new SnUpperLevelListRepsonseDTO();
+        response.setSnUpperLevelHistList(traceableConfigurationListDAO.getNonCompletedOrNonApprovedTraceableConfigurationList(
+                request.getBusinessUnit()));
+        return response;
+    }
+
+    public TcMassApproveCompleteResponseDTO massCompleteTc(TcMassCompleteRequestDTO request){
+        TcMassApproveCompleteResponseDTO response = new TcMassApproveCompleteResponseDTO();
+        List<TcApprovePassFailResponseDTO> tcApproveList = new ArrayList<>();
+        if (!isNull(request.getUpperLevelListToComplete()) && !request.getUpperLevelListToComplete().isEmpty()) {
+            for (SnUpperLevel upperLevel : request.getUpperLevelListToComplete()) {
+                try {
+                    traceableConfigurationCompleteRequestDTO completeRequest = new traceableConfigurationCompleteRequestDTO();
+                    completeRequest.setBusinessUnit(request.getBusinessUnit());
+                    completeRequest.setSnUpperLevel(upperLevel);
+                    TcGetResponseDTO completeResponse = traceableConfigurationComplete(completeRequest);
+                    tcApproveList.add(new TcApprovePassFailResponseDTO(upperLevel.getUlsn(),
+                            "T".equals(completeResponse.getSnUpperLevel().getIsConfigComplete())));
+                } catch (Exception e) {
+                    logger.error(e.getMessage(), e);
+                    tcApproveList.add(new TcApprovePassFailResponseDTO(upperLevel.getUlsn(), false));
+                }
+            }
+        }
+        response.setTcApproveList(tcApproveList);
+        return response;
+    }
+
+    public TcLowerLevelListsForMassCompleteResponseDTO getLowerLevelListByUlsnList(TcLowerLevelListsForMassCompleteRequestDTO request){
+        TcLowerLevelListsForMassCompleteResponseDTO response = new TcLowerLevelListsForMassCompleteResponseDTO();
+        List<TcGetResponseDTO> tcDetailListForUpperLevel = new ArrayList<>();
+        if (!isNull(request.getUlsnList()) && !request.getUlsnList().isEmpty()) {
+            for (Long ulsn : request.getUlsnList()) {
+                TcGetLowerRequestDTO lowerRequest = new TcGetLowerRequestDTO();
+                lowerRequest.setBusinessUnit(request.getBusinessUnit());
+                lowerRequest.setUlsn(ulsn);
+                try {
+                    tcDetailListForUpperLevel.add(getTraceableConfiguration(lowerRequest));
+                } catch (Exception e) {
+                    logger.error(e.getMessage(), e);
+                }
+            }
+        }
+        response.setTcDetailListForUpperLevel(tcDetailListForUpperLevel);
         return response;
     }
 }

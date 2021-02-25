@@ -1,9 +1,10 @@
-// LINT_TAG DFF060C097F5F79E3EF2D220626EB1A7C14AFA18A139621D6C1D1A5DF005A030
+// LINT_TAG 49C4102EA61EA436A0E93D79882D1A53D78D5C39C95C34E2016BEF44D67C4C5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
@@ -46,6 +47,11 @@ import com.tiptech.tipqaservices.dto.TcInventoryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
+import com.tiptech.tipqaservices.dto.TcLowerLevelListsForMassCompleteRequestDTO;
+import com.tiptech.tipqaservices.dto.TcLowerLevelListsForMassCompleteResponseDTO;
+import com.tiptech.tipqaservices.dto.TcMassApproveRequestDTO;
+import com.tiptech.tipqaservices.dto.TcMassApproveCompleteResponseDTO;
+import com.tiptech.tipqaservices.dto.TcMassCompleteRequestDTO;
 import com.tiptech.tipqaservices.dto.TcShelfLifeUpdateDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TcShelfLifeUpdateDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
@@ -1120,6 +1126,66 @@ public class TraceableConfigurationController {
         } catch (Exception e) {
             response = new ValidateInventoryForSingleUseItemNumberResponseDTO();
             logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/getTcCompletionApprovalRecords", method = RequestMethod.PUT)
+    public SnUpperLevelListRepsonseDTO traceableConfigurationList(@RequestBody BaseRequestDTO request) {
+        SnUpperLevelListRepsonseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTcCompletionApprovalRecords(request);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new SnUpperLevelListRepsonseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/massApproveTc", method = RequestMethod.PUT)
+    public TcMassApproveCompleteResponseDTO massApproveTc (@RequestBody TcMassApproveRequestDTO request) {
+        TcMassApproveCompleteResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                return deviceApprovalService.massApproveTc(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcMassApproveCompleteResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/massCompleteTc", method = RequestMethod.PUT)
+    public TcMassApproveCompleteResponseDTO massCompleteTc (@RequestBody TcMassCompleteRequestDTO request) {
+        TcMassApproveCompleteResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                return traceableConfigurationListService.massCompleteTc(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcMassApproveCompleteResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/getLowerLevelListByUlsnList", method = RequestMethod.PUT)
+    public TcLowerLevelListsForMassCompleteResponseDTO getLowerLevelListByUlsnList (@RequestBody TcLowerLevelListsForMassCompleteRequestDTO request) {
+        TcLowerLevelListsForMassCompleteResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                return traceableConfigurationListService.getLowerLevelListByUlsnList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcLowerLevelListsForMassCompleteResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
