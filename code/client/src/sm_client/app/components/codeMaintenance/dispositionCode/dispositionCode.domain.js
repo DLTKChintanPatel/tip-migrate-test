@@ -1,4 +1,4 @@
-// LINT_TAG B6E874E57790092CBBDAD0F97E127ED6474E9DF1F1E8D7A6F153907BF8924C98
+// LINT_TAG F802125F5A9E866EDCED84A051C29829C85121CC5E0C34D587B595053147AF31
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,21 @@ class DispositionCodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentDispositionCodeGridResults = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +39,7 @@ class DispositionCodeDomain {
 
     dumpToLog () {
         $log.info( 'DispositionCodeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new DispositionCodeDomain();

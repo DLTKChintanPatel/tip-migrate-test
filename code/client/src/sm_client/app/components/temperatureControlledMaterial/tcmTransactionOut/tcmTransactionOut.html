@@ -106,10 +106,10 @@
         <div class="col-md-4">
             <div class="equal-margin">
                 <label >{{vm.vari[0].LOCATION_CODE}}</label>
-                <input type="text" class="form-control" ng-model="vm.currentRecord.locationCode"
+                <input id="locationCode" type="text" class="form-control" ng-model="vm.currentRecord.locationCode"
                     ng-disabled="vm.screenReadOnly"
                     ng-change="vm.valueChanged($event,'locationCode')"  name="none" autocomplete="off"
-                    ng-class="{'required-field': vm.isValidationRequired()}" ng-blur="vm.findLocationCodeOnBlur()" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')"/>
+                    ng-class="{'required-field': vm.isValidationRequired()}" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')"/>
             </div>
         </div>
         <div class="col-md-4">

@@ -1158,7 +1158,7 @@ class CorrectiveActionController extends ComponentController {
         let params = {};
         params.casn = this.casn;
         params.caNumber = "";
-        params.businessUnit = this.userData.businessUnit;
+        params.businessUnit = ((this.caProcessReport && this.caProcessReport.businessUnit) ?  this.caProcessReport.businessUnit : this.userData.businessUnit);
         params.casnList = [];
         params.reportType = this.processReport.reportType;
         params.reportOption = this.processReport.reportOption;

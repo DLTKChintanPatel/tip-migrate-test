@@ -1,4 +1,4 @@
-// LINT_TAG 4FE01FCAE0A1B86CE7CD2EA2D5AE08FD19E757475AAAA87B5E9E48DAF3DA5261
+// LINT_TAG 5AFE9CA2B092FB4D5535C949C3423B7B6A41343981F1A07F6D9A7AE19F481DAE
 'use strict';
 import $log from 'hlog';
 import NcVoidController from '../ncVoid.controller';
@@ -23,12 +23,11 @@ class NcVoidQueryController extends NcVoidController {
         this.allOpenNcStatus();
 
         this.initialize();
-        
     }
 
     initialize() {
         this.defaultUiFields();
-        let combinedArrayOfAllSection = [this.criticalView];
+        let combinedArrayOfAllSection = [ this.criticalView ];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.assignUILayoutDataSources(this.criticalView);
     }
@@ -56,182 +55,182 @@ class NcVoidQueryController extends NcVoidController {
     defaultUiFields() {
         this.criticalView = [
             {
-                "id": "ncnumber",
-                "elementType": "input",
+                "id":             "ncnumber",
+                "elementType":    "input",
                 "displayLabelID": "NC_NUMBER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue": "ncnumber",
-                "helpdoc_key": "NC_NUMBER"
+                "bindValue":      "ncnumber",
+                "helpdoc_key":    "NC_NUMBER"
             },
             {
-                "id": "ncStatus",
-                "elementType": "dropdownMultiButtons",
-                "displayLabelID": "NC_STATUS",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
+                "id":                "ncStatus",
+                "elementType":       "dropdownMultiButtons",
+                "displayLabelID":    "NC_STATUS",
+                "showLabel":         true,
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "query",
                 "dropdownselection": "statusList",
-                "bindValue": "ncStatus",
+                "bindValue":         "ncStatus",
                 "allOpenEventName":  "allOpenNcStatus",
                 "maxlength":         3,
                 "clearEventName":    "clearNcStatus"
             },
             {
-                "id": "ncPn",
-                "elementType": "searchableinput",
-                "displayLabelID": "PART_NUMBER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
-                "bindValue": "ncPn",
+                "id":               "ncPn",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PART_NUMBER",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "bindValue":        "ncPn",
                 "ngClickEventName": "lookupPartNumber",
-                "helpdoc_key": "PART_NUMBER"
+                "helpdoc_key":      "PART_NUMBER"
             },
             {
-                "id": "ncCommodity",
-                "elementType": "searchableinput",
-                "displayLabelID": "COMMODITY_CODE",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
-                "bindValue": "ncCommodity",
+                "id":               "ncCommodity",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "COMMODITY_CODE",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "bindValue":        "ncCommodity",
                 "ngClickEventName": "lookupCommodity",
-                "helpdoc_key": "COMMODITY_CODE"
+                "helpdoc_key":      "COMMODITY_CODE"
             },
             {
-                "id": "ncWhoResp",
-                "elementType": "searchableinput",
-                "displayLabelID": "ASSIGNED_TO",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
-                "bindValue": "ncWhoResp",
+                "id":               "ncWhoResp",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "ASSIGNED_TO",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "bindValue":        "ncWhoResp",
                 "ngClickEventName": "lookupAssignedTo",
-                "helpdoc_key": "ASSIGNED_TO"
+                "helpdoc_key":      "ASSIGNED_TO"
             },
             {
-                "id": "ncRecNum",
-                "elementType": "searchableinput",
-                "displayLabelID": "RECEIVER_NUMBER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
-                "bindValue": "ncRecNum",
+                "id":               "ncRecNum",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "RECEIVER_NUMBER",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "bindValue":        "ncRecNum",
                 "ngClickEventName": "lookupReceiver",
-                "helpdoc_key": "RECEIVER_NUMBER"
+                "helpdoc_key":      "RECEIVER_NUMBER"
             },
             {
-                "id": "ncPo",
-                "elementType": "input",
+                "id":             "ncPo",
+                "elementType":    "input",
                 "displayLabelID": "PO_NUMBER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue": "ncPo",
-                "helpdoc_key": "PO_NUMBER"
+                "bindValue":      "ncPo",
+                "helpdoc_key":    "PO_NUMBER"
             },
             {
-                "id": "ncLn",
-                "elementType": "number",
+                "id":             "ncLn",
+                "elementType":    "number",
                 "displayLabelID": "PO_LINE_NUMBER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue": "ncLn",
-                "helpdoc_key": "PO_LINE_NUMBER"
+                "bindValue":      "ncLn",
+                "helpdoc_key":    "PO_LINE_NUMBER"
             },
             {
-                "id": "ncSupplier",
-                "elementType": "searchableinput",
-                "displayLabelID": "SUPPLIER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
-                "bindValue": "ncSupplier",
+                "id":               "ncSupplier",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "SUPPLIER",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "bindValue":        "ncSupplier",
                 "ngClickEventName": "lookupSupplier",
-                "helpdoc_key": "SUPPLIER"
+                "helpdoc_key":      "SUPPLIER"
             },
             {
-                "id": "ncSupPn",
-                "elementType": "input",
+                "id":             "ncSupPn",
+                "elementType":    "input",
                 "displayLabelID": "SUPPLIER_PART_NUMBER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue": "ncSupPn",
-                "helpdoc_key": "SUPPLIER_PART_NUMBER"
+                "bindValue":      "ncSupPn",
+                "helpdoc_key":    "SUPPLIER_PART_NUMBER"
             },
             {
-                "id": "ncFailChain",
-                "elementType": "input",
+                "id":             "ncFailChain",
+                "elementType":    "input",
                 "displayLabelID": "FAIL_CHAIN",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue": "ncFailChain",
-                "helpdoc_key": "FAILURE_CHAIN"
+                "bindValue":      "ncFailChain",
+                "helpdoc_key":    "FAILURE_CHAIN"
             },
             {
-                "id": "ncReferenceDoc",
-                "elementType": "input",
+                "id":             "ncReferenceDoc",
+                "elementType":    "input",
                 "displayLabelID": "REFERENCE_DOCUMENT",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue": "ncReferenceDoc",
-                "helpdoc_key": "REFERENCE_DOCUMENT"
+                "bindValue":      "ncReferenceDoc",
+                "helpdoc_key":    "REFERENCE_DOCUMENT"
             },
             {
-                "id": "workOrder",
-                "elementType": "searchableinput",
-                "displayLabelID": "WORK_ORDER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
-                "bindValue": "workOrder",
+                "id":               "workOrder",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WORK_ORDER",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "bindValue":        "workOrder",
                 "ngClickEventName": "lookupWorkOrder",
-                "helpdoc_key": "WORK_ORDER"
+                "helpdoc_key":      "WORK_ORDER"
             }
         ];
     }
@@ -241,19 +240,19 @@ class NcVoidQueryController extends NcVoidController {
     }
 
     runQuery() {
-        let params = Object.assign({}, this.query, { statusList: undefined });
+        let params = Object.assign({}, this.query, { "statusList": undefined });
         if (this.query.ncStatus) {
             if ( Array.isArray(this.query.ncStatus) ) {
                 params.ncStatus = this.query.ncStatus;
             } else {
-                params.ncStatus = [this.query.ncStatus];
+                params.ncStatus = [ this.query.ncStatus ];
             }
         } else {
             this.warningMessage = this.vari[0].MUST_SELECT_STATUS;
             angular.element('#warningMessNcVoidQuery').modal('show');
             return;
         }
-            
+
         var self = this;
         this.ncVoidQueryService.runQuery(params).then(data => {
             $log.info("runQuery", data);
@@ -261,10 +260,10 @@ class NcVoidQueryController extends NcVoidController {
                 self.warningMessage = self.getVariMessage(data.message);
                 angular.element('#warningMessNcVoidQuery').modal('show');
             } else {
-                self.domain.voidGridData = data.list;
+                self.domain.originalGridData = data.list;
                 if ( data.list.length > 0 ) {
                     self.domain.currentVoidIndex = 0;
-                    self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
+                    self.domain.currentVoidRecord = self.domain.originalGridData[self.domain.currentVoidIndex];
                 } else {
                     self.domain.currentVoidIndex = -1;
                     self.domain.currentVoidRecord = null;
@@ -272,7 +271,6 @@ class NcVoidQueryController extends NcVoidController {
                 self.navigateToPage("ncvoidlist", null, false);
             }
         });
-
     }
 
     clearQuery() {
@@ -304,7 +302,7 @@ class NcVoidQueryController extends NcVoidController {
 
     lookupPartNumber() {
         $log.info("lookupPartNumber");
-        openPartNumberFindForm(this, true)
+        openPartNumberFindForm(this, true);
     }
     partNumberFindFormGridClickOK(rows) {
         angular.element('#partNumberQuery').modal('hide');

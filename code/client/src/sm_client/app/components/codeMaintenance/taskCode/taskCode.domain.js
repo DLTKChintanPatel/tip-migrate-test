@@ -1,4 +1,4 @@
-// LINT_TAG CBACE4D0C907E5876E98B5D72A1BBA59EDD2FF9CE470B4F89BFC45BBACAED7EF
+// LINT_TAG E77C5658E242DC876D3F17E78AC831784E59092E6DD61C71C1788A46BEDC7C9F
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,21 @@ class TaskCodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentTaskCodeGridResults = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +39,7 @@ class TaskCodeDomain {
 
     dumpToLog () {
         $log.info( 'TaskCodeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new TaskCodeDomain();

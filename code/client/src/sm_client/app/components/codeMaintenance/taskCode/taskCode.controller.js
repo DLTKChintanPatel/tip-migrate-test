@@ -1,4 +1,4 @@
-// LINT_TAG 3321F91CC040493C615645C9ECE6F158D3121C500006F0C4849D89F07B61767D
+// LINT_TAG 9634770EB5B2C7281F35D6E1BC482BCE491B8DA5AF257A8314C62BB3436592D7
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -74,16 +74,29 @@ class TaskCodeController extends CodeMaintenanceController {
                     }
                 } else {
                     this.domain.currentSelectedRecord = data.data.taskRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.data.taskRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.data.taskRecord;
-                    }
+                    this.addOrUpdateToGridList();
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
+    }
+
+    addOrUpdateToGridList() {
+        if ( this.domain.newRecord ) {
+            this.domain.originalGridData.push(this.domain.currentSelectedRecord);
+            this.domain.currentTaskCodeGridResults.push(this.domain.currentSelectedRecord);
+            this.domain.currentRecordIndex = ( this.domain.currentTaskCodeGridResults.length - 1 );
+        } else {
+            let index = this.findIndexFromList(this.domain.originalGridData, this.domain.currentSelectedRecord, 'ncTaskCodePk');
+            if (index >= 0) {
+                this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
+            }
+
+            this.domain.currentRecordIndex = this.findIndexFromList(this.domain.currentTaskCodeGridResults, this.domain.currentSelectedRecord, 'ncTaskCodePk');
+            if (this.domain.currentRecordIndex >= 0) {
+                this.domain.currentTaskCodeGridResults[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
+            }
+        }
     }
 
     cancelData() {
@@ -126,14 +139,9 @@ class TaskCodeController extends CodeMaintenanceController {
                     this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
+                    this.removeFromGrid();
+                    if (this.domain.currentTaskCodeGridResults.length > 0) {
+                        this.setRecord(this.domain.currentTaskCodeGridResults[this.domain.currentRecordIndex]);
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
                     } else {
@@ -143,6 +151,20 @@ class TaskCodeController extends CodeMaintenanceController {
                     }
                 }
             } );
+    }
+
+    removeFromGrid() {
+        this.domain.currentTaskCodeGridResults.splice(this.domain.currentRecordIndex, 1);
+        let deleteIndex = this.findIndexFromList(this.domain.originalGridData, this.domain.currentSelectedRecord, 'ncTaskCodePk');
+        if (deleteIndex >= 0) {
+            this.domain.originalGridData.splice(deleteIndex, 1);
+            if (this.domain.currentTaskCodeGridResults.length == 0) {
+                this.domain.currentRecordIndex = -1;
+                this.domain.currentSelectedRecord = null;
+            } else if (this.domain.currentRecordIndex == this.domain.currentTaskCodeGridResults.length) {
+                this.domain.currentRecordIndex--;
+            }
+        }
     }
 
     reactivateSegment() {
@@ -160,14 +182,9 @@ class TaskCodeController extends CodeMaintenanceController {
                     this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
+                    this.removeFromGrid();
+                    if (this.domain.currentTaskCodeGridResults.length > 0) {
+                        this.setRecord(this.domain.currentTaskCodeGridResults[this.domain.currentRecordIndex]);
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
                     } else {
@@ -180,30 +197,30 @@ class TaskCodeController extends CodeMaintenanceController {
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentTaskCodeGridResults && this.domain.currentTaskCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentTaskCodeGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.currentTaskCodeGridResults && this.domain.currentTaskCodeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentTaskCodeGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentTaskCodeGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.currentTaskCodeGridResults && this.domain.currentTaskCodeGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentTaskCodeGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.currentTaskCodeGridResults && this.domain.currentTaskCodeGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentTaskCodeGridResults.length - 1;
+            this.setRecord(this.domain.currentTaskCodeGridResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -213,11 +230,11 @@ class TaskCodeController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentTaskCodeGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.currentTaskCodeGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentTaskCodeGridResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {

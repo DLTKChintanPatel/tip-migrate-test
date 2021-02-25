@@ -1,4 +1,4 @@
-// LINT_TAG C7FC014D2344A47A59026284D455A13C2FE5C1D0A6BE0102505D3AAC9B475DD4
+// LINT_TAG 5576C6305733C51752C2490436268C65D23A0E11EF493B1EFF6D40C55F42DAA7
 'use strict';
 import $log from 'hlog';
 import ncVoidController from '../ncVoid.controller';
@@ -6,7 +6,7 @@ import ncVoidController from '../ncVoid.controller';
 class ncVoidFormController extends ncVoidController {
     constructor(ncVoidFormService, dataService, $state, ncvoiddomain, $stateParams, $q, $scope, $timeout) {
         super('ncVoidForm', dataService, ncvoiddomain, ncVoidFormService, $state, $stateParams, $q, $scope, $timeout);
-        
+
         this.ncVoidFormService = ncVoidFormService;
         this.isVoidAllowed = false;
 
@@ -28,12 +28,12 @@ class ncVoidFormController extends ncVoidController {
         } else {
             this.query = {};
         }
-       
+
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.criticalView, this.standardView ];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.assignUILayoutDataSources(this.criticalView);
-        this.assignUILayoutDataSources(this.standardView);  
+        this.assignUILayoutDataSources(this.standardView);
     }
 
     getNcType(currentVoidRecord) {
@@ -402,15 +402,26 @@ class ncVoidFormController extends ncVoidController {
     }
 
     removeCurrentRecord() {
-        this.domain.voidGridData.splice(this.domain.currentVoidIndex, 1);
+        this.removeFromGrid();
         if ( this.domain.voidGridData.length > 0 ) {
-            this.domain.currentVoidIndex = 0;
-            this.domain.currentVoidRecord = this.domain.voidGridData[this.domain.currentVoidIndex];
+            this.setRecord(this.domain.voidGridData[this.domain.currentVoidIndex]);
             this.query = angular.copy(this.domain.currentVoidRecord);
         } else {
-            this.domain.currentVoidIndex = -1;
-            this.domain.currentVoidRecord = {};
             this.query = {};
+        }
+    }
+
+    removeFromGrid() {
+        this.domain.voidGridData.splice(this.domain.currentVoidIndex, 1);
+        let deleteIndex = this.findIndexFromList(this.domain.originalGridData, this.domain.currentVoidRecord, 'ncsn', 'businessUnit');
+        if (deleteIndex >= 0) {
+            this.domain.originalGridData.splice(deleteIndex, 1);
+            if (this.domain.voidGridData.length == 0) {
+                this.domain.currentVoidIndex = -1;
+                this.domain.currentVoidRecord = null;
+            } else if (this.domain.currentVoidIndex == this.domain.voidGridData.length) {
+                this.domain.currentVoidIndex--;
+            }
         }
     }
 
@@ -420,7 +431,7 @@ class ncVoidFormController extends ncVoidController {
 
     doVoid() {
         $log.info("doVoid", this.query.voidComment);
-        
+
         var self = this;
         this.ncVoidFormService.voidNonconform(this.query).then( data=>{
             $log.info("doVoid", data);

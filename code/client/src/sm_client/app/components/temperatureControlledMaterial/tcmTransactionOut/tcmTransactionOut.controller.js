@@ -1,4 +1,4 @@
-// LINT_TAG 1CEE497E0FFB1F3DFEF146E8AA0775EE9C4DF34B05E87C1004483B7A07D67C78
+// LINT_TAG 9087B043BFD9E5503E8BB48884F72D870E0D56211D6A5A4BD8CCEB13FA026589
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -364,25 +364,54 @@ class TcmTransactionOutController extends ComponentController {
         });
     }
 
-    findLocationCodeOnBlur() {
-        if (this.currentRecord && this.currentRecord.locationCode) {
-            if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'O') {
-                return;
-            }
-
-            let locationCodeExists = false;
-            if (this.locationCodesList && this.locationCodesList.length > 0) {
-                let filteredLocationCode = this.locationCodesList.filter(value => value.locateCode == this.currentRecord.locationCode)[0];
-                if (filteredLocationCode && filteredLocationCode.locateCode) {
-                    locationCodeExists = true;
+    validateLocationCode () {
+        return this.$q((resolve, reject) => {
+            if (this.currentRecord) {
+                if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'O') {
+                    resolve(true);
+                    return;
                 }
-            }
 
-            if (!locationCodeExists) {
-                this.showWarningMessage('INVALID_LOCATION_CODE');
-                this.currentRecord.locationCode = "";
+                if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'N' && !this.currentRecord.locationCode) {
+                    resolve(true);
+                    return;
+                }
+
+                let locationCodeExists = false;
+                if (this.locationCodesList && this.locationCodesList.length > 0) {
+                    let filteredLocationCode = this.locationCodesList.filter(value => value.locateCode == this.currentRecord.locationCode)[0];
+                    if (filteredLocationCode && filteredLocationCode.locateCode) {
+                        locationCodeExists = true;
+                    }
+                }
+
+                if (!locationCodeExists) {
+                    if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'L') {
+                        this.messageDialogBoxService.show(this.getVariMessage('INVALID_LOCATION_CODE_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                resolve(true);
+                            } else {
+                                this.$timeout(() => {
+                                    $('#locationCode').focus();
+                                    resolve(false);
+                                }, 100);
+                            }
+                        });
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage('INVALID_LOCATION_CODE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.$timeout(() => {
+                                $('#locationCode').focus();
+                                resolve(false);
+                            }, 100);
+                        });
+                    }
+                } else {
+                    resolve(true);
+                }
+            } else {
+                resolve(false);
             }
-        }
+        });
     }
 
     //@Grid Methods
@@ -573,31 +602,35 @@ class TcmTransactionOutController extends ComponentController {
     //@API Calls
 
     submitTransactions() {
-        if (this.currentRecord.inventoryStatus && (
-            this.currentRecord.transactionType != 'WorkOrder' ||
-                this.currentRecord.allocationStatus
-        )) {
-            let params = {
-                "containerTransacCB":        this.openContainerTransaction ? 'T' : 'F',
-                "inventoryList":             this.transactionGridData,
-                "inventoryStatus":           this.currentRecord.inventoryStatus,
-                "allocationStatus":          this.currentRecord.allocationStatus,
-                "locationCode":              this.currentRecord.locationCode,
-                "businessUnit":              this.userData.businessUnit,
-                "materialExpirSupOverrides": this.materialExpirSupOverrides,
-                "loginId":                   this.userData.loginId
-            };
-            this.tcmTransactionOutService.saveTcmTransactionOutRecord(params).then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    if (data.transactionSnList && this.tcmSetup.autoGenLabel == 'T') {
-                        this.printSheetList(data.transactionSnList);
-                    }
-                    this.resetScreen();
+        this.validateLocationCode().then(cont => {
+            if (cont) {
+                if (this.currentRecord.inventoryStatus && (
+                    this.currentRecord.transactionType != 'WorkOrder' ||
+                        this.currentRecord.allocationStatus
+                )) {
+                    let params = {
+                        "containerTransacCB":        this.openContainerTransaction ? 'T' : 'F',
+                        "inventoryList":             this.transactionGridData,
+                        "inventoryStatus":           this.currentRecord.inventoryStatus,
+                        "allocationStatus":          this.currentRecord.allocationStatus,
+                        "locationCode":              this.currentRecord.locationCode,
+                        "businessUnit":              this.userData.businessUnit,
+                        "materialExpirSupOverrides": this.materialExpirSupOverrides,
+                        "loginId":                   this.userData.loginId
+                    };
+                    this.tcmTransactionOutService.saveTcmTransactionOutRecord(params).then(data => {
+                        if (data.message) {
+                            this.showWarningMessage(data.message);
+                        } else {
+                            if (data.transactionSnList && this.tcmSetup.autoGenLabel == 'T') {
+                                this.printSheetList(data.transactionSnList);
+                            }
+                            this.resetScreen();
+                        }
+                    });
                 }
-            });
-        }
+            }
+        });
     }
 
     cancelTransactions() {

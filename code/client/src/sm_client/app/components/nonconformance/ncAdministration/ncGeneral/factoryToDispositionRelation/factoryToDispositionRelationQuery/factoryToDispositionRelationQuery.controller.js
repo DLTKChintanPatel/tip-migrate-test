@@ -1,4 +1,4 @@
-// LINT_TAG 2783837610475414F5F83B0F48A0085A280F929E489EC09100ECB7C3DEBB7896
+// LINT_TAG C1AA327A0CC95B296AD4216966D283F057FFBDD17EF9A61CE8AEA3FA56EB4FF4
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -33,27 +33,26 @@ class factoryToDispositionRelationQueryController extends factoryToDispositionRe
 
     queryFactory() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            factoryCode: this.queryData.factoryCode ? this.queryData.factoryCode.toUpperCase() : "",
-			factoryDesc: this.queryData.factoryDesc ? this.queryData.factoryDesc : ""
-        }
+            "businessUnit": this.userData.businessUnit,
+            "factoryCode":  this.queryData.factoryCode ? this.queryData.factoryCode.toUpperCase() : "",
+            "factoryDesc":  this.queryData.factoryDesc ? this.queryData.factoryDesc : ""
+        };
         this.dataService.getNcFactoryList(params)
             .then(data => {
                 $log.info('FactoryList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalFactoryWarningModal').modal('show');
-                }
-                else {
-                    this.domain.factoryList = data.data.factoryList;
+                } else {
+                    this.domain.originalGridData = data.data.factoryList;
                     this.domain.selectedFactory = null;
                     this.navigateToListTab();
                 }
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.factorytodispositionrelation.factorytodispositionrelationlist'); 
+    navigateToListTab() {
+        this.$state.go('app.factorytodispositionrelation.factorytodispositionrelationlist');
     }
 
     //Find Form Start
@@ -70,7 +69,7 @@ class factoryToDispositionRelationQueryController extends factoryToDispositionRe
 
     //Find Form End
 
-    clearFactory(){
+    clearFactory() {
         this.queryData = [];
     }
 }
