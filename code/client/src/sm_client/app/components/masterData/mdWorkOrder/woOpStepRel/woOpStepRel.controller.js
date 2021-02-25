@@ -1,4 +1,4 @@
-// LINT_TAG 7AECAD0901F6EEA2C846730B7C48DBEE2DB08C3E7F4B4C4C82EB64A98344FD04
+// LINT_TAG AF807624C0C841388B19C948438390000950A14D6E210A7B12CDEEA377FD1729
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -134,8 +134,8 @@ class WOOpStepRelController extends MasterDataController {
                 ];
                 datagrid.beginUpdate();
                 for (let column of columns) {
-                    datagrid.column(column, 'allowEditing', domain.selectedListRow.planNumber == 0);
-                    datagrid.column(column, 'cssClass', domain.selectedListRow.planNumber != 0 ? 'readonly' : null);
+                    datagrid.columnOption(column, 'allowEditing', this.domain.selectedListRow.planNumber == 0);
+                    datagrid.columnOption(column, 'cssClass', this.domain.selectedListRow.planNumber != 0 ? 'readonly' : null);
                 }
                 datagrid.endUpdate();
             }

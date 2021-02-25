@@ -1,4 +1,4 @@
-// LINT_TAG EB2A8046AD669378469D2AA7A518EE623DDE160EFE09BAB1F8ED5B20B7146658
+// LINT_TAG CD094F9D8D38BC54934F09EF263989D92AD530D88986D2072D4CA634E13EAB38
 'use strict';
 import $log from 'hlog';
 
@@ -1262,6 +1262,44 @@ class ShopFloorExecutionService {
 
     getAllCustomElementsInBatch(params) {
         return this.dataService.getAllCustomElementsInBatch(params).then(result => result.data);
+    }
+
+    validateLowerTcForSingleUseItemNumber(params) {
+        return this.dataService.validateLowerTcForSingleUseItemNumber(params).then(result => result.data);
+    }
+
+    getDuplicateInventoryWarningGridConfigColumns(lang) {
+        return [ {
+            "alignment":    "center",
+            "dataField":    "ulPartNumber",
+            "caption":      lang.UPPER_LEVEL_PART_NUMBER,
+            "allowEditing": false
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "llSerialNumber",
+            "caption":      lang.SERIAL_NUMBER,
+            "allowEditing": false,
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "workOrder",
+            "caption":      lang.WORK_ORDER,
+            "allowEditing": false,
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "lotCode",
+            "caption":      lang.LOT_CODE,
+            "allowEditing": false,
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "inventoryItemNumber",
+            "caption":      lang.INVENTORY_ITEM_NUMBER,
+            "allowEditing": false,
+        }
+        ];
     }
 
     static factory(dataService) {

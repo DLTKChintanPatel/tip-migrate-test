@@ -1,5 +1,5 @@
 
-// LINT_TAG 143DB92FCB1C3B36DDF08543E346FA68B71BDA831259D4969AE1186168D74C69
+// LINT_TAG C800664BE96B0CE07050D5E67CCF012E97AAD9E30A005AB412870C33D7717422
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9618,6 +9618,14 @@ class DataService {
 
     downloadRiLabel(params) {
         return this.doPut("ri/downloadLabel", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    validateMatAllocForSingleUseItemNumber(params) {
+        return this.doPut('tcm/validateMatAllocForSingleUseItemNumber', params);
+    }
+
+    validateLowerTcForSingleUseItemNumber(params) {
+        return this.doPut('tc/validateLowerTcForSingleUseItemNumber', params);
     }
 
     getTcCompletionApprovalRecords(params) {

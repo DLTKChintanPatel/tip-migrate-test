@@ -1,4 +1,4 @@
-// LINT_TAG 4087913E44AC3FD8C00F4430FE27EAD9C8EBF856593E40E3BEAEF836B2E0BCB6
+// LINT_TAG 8F173106BC2CFA2FBDAF31D4B2287F17D54F445CBD95F5820C2198F35E8C558A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -61,6 +61,7 @@ class SupplierCategoryController extends ComponentController {
         this.categoryListGridContainer = 'categoryListGridContainer';
         this.recDeliveryGridContainer = 'recDeliveryGridContainer';
         this.poDeliveryGridContainer = 'poDeliveryGridContainer';
+        this.poDeliveryGridGenericName = 'poDeliveryGridGenericName';
         this.historyGridContainer = 'historyGridContainer';
         this.qicWeightsGridContainer = 'qicWeightsGridContainer';
         this.historyGridGenericName = 'supplierCategoryHistoryGridGenericName';
@@ -457,6 +458,7 @@ class SupplierCategoryController extends ComponentController {
         this.useInSkipLotOriginal = this.srCategorySpecificData.supplierCategory.useInSkipLot;
         this.setResetCategoryForSkipLot = this.srCategorySpecificData.supplierCategory.setResetCategoryForSkipLot;
         this.setOrResetFlag = this.srCategorySpecificData.supplierCategory.setOrResetFlag;
+        this.skipLotRequiredRating = this.srCategorySpecificData.supplierCategory.skipLotRequiredRating;
         this.skipLotUseRating = this.srCategorySpecificData.supplierCategory.skipLotUseRating;
         this.skipFrequency = this.srCategorySpecificData.supplierCategory.skipFrequency;
         this.qualLotsReq = this.srCategorySpecificData.supplierCategory.qualLotsReq;
@@ -748,6 +750,12 @@ class SupplierCategoryController extends ComponentController {
         poGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
             this.isPoScaleUpdating = true;
+        };
+
+        let self = this;
+        poGridConfig.stateStoring = initGridStateStoring(self, self.poDeliveryGridContainer, self.poDeliveryGridGenericName);
+        poGridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.poDeliveryGridContainer, self.poDeliveryGridGenericName, self.gridConfigList, self.vari[0]);
         };
 
         return poGridConfig;

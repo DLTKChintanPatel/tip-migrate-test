@@ -3842,6 +3842,8 @@ class IpInspectController extends ComponentController {
                         "modLinkSn":               inspectionData.ipRec.ipsn,
                         "defects":                 nonconformanceListDto.defects,
                         "traceableElements":       nonconformanceListDto.traceableElements,
+                        "seralized":               nonconformanceListDto.isSerialized,
+                        "lotControlled":           nonconformanceListDto.lotControlled,
                         "operationCode":           inspectionData.ipRec.operationCode,
                         "stepOrder":               inspectionData.ipRec.stepOrder,
                         "stepOrderSub":            inspectionData.ipRec.stepOrderSub,

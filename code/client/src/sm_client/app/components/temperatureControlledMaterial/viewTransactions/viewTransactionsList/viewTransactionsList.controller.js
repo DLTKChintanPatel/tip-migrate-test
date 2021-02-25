@@ -1,4 +1,4 @@
-// LINT_TAG CDCC749C9E6E959A2A0285721E97DB734E526A1CAB105012A419C052783424C7
+// LINT_TAG 5BB2D43CADB9E7C8F5C73D19B8E30EE2F4E3837EA73BE1DB72A5454B82DC9B97
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -500,7 +500,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
             {
                 "alignment": 'center',
                 "dataField": 'roomTemperatureExpirationDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.ROOM_TEMP_EXPIRATION
             },
             {

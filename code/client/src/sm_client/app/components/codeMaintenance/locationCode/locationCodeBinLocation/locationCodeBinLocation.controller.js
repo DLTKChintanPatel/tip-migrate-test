@@ -1,4 +1,4 @@
-// LINT_TAG 160CDD31B36F02519FB68768508456F6F9024BCED6AFB3214416706F55745C03
+// LINT_TAG 472A96BCA97199EA970C570F30E876AE3395A8D1CC28E968BCFAD03A8A2ABA9F
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -126,7 +126,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value.toUpperCase());
+                                    options.setValue(e.value.trim().toUpperCase());
                                     self.domain.recordEdited = true;
                                     self.domain.saveDataDisable = false;
                                 }
@@ -284,7 +284,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
                 };
                 let repeatCount = 0;
                 for (var i = 0; i < this.locationCodeBinLocationListData.length; i++) {
-                    if (this.locationCodeBinLocationListData[i].binLocationCode == keyData.binLocationCode) {
+                    if (this.locationCodeBinLocationListData[i].binLocationCode.trim().toUpperCase() == keyData.binLocationCode.trim().toUpperCase()) {
                         repeatCount++;
                     }
                 }
