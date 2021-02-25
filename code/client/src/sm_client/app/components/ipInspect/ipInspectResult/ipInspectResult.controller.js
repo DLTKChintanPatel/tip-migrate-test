@@ -2512,11 +2512,11 @@ class IpInspectResultController extends IpInspectController {
             } else if (row.lotCode) {
                 transactSN = lodash.find( this.serialList, { 'lotCode': row.lotCode, 'ipTransactPk' : row.ipTransactPk } );
             } else if (row.dateCode) {
-                transactSN = lodash.find( this.serialList, { 'dateCode': row.dateCode } );
+                transactSN = lodash.find( this.serialList, { 'dateCode': row.dateCode, 'ipTransactPk' : row.ipTransactPk } );
             } else if (row.heatCode) {
-                transactSN = lodash.find( this.serialList, { 'heatCode': row.heatCode } );
+                transactSN = lodash.find( this.serialList, { 'heatCode': row.heatCode, 'ipTransactPk' : row.ipTransactPk } );
             } else if (row.traceCode) {
-                transactSN = lodash.find( this.serialList, { 'traceCode': row.traceCode } );
+                transactSN = lodash.find( this.serialList, { 'traceCode': row.traceCode, 'ipTransactPk' : row.ipTransactPk } );
             }
             if (transactSN) {
                 traceableElements.push( {
