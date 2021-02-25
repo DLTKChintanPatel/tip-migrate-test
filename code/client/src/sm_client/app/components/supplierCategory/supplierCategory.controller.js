@@ -1,4 +1,4 @@
-// LINT_TAG B5D5085A305033D42ACA4897799AB5619DC4177C79F319095F9405EB751AF2B9
+// LINT_TAG 9637FAD366A444381DA82D69D7AE813022B2105605CC9B0B3D4360EDF4E744A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -58,6 +58,7 @@ class SupplierCategoryController extends ComponentController {
         this.commodityCodeValidations = [ "O", "L", "V", "N" ];
 
         this.ncScaleGridContainer = 'ncScaleGridContainer';
+        this.ncScaleGridGenericName = 'ncScaleGridGenericName';
         this.categoryListGridContainer = 'categoryListGridContainer';
         this.recDeliveryGridContainer = 'recDeliveryGridContainer';
         this.poDeliveryGridContainer = 'poDeliveryGridContainer';
@@ -344,6 +345,12 @@ class SupplierCategoryController extends ComponentController {
             this.isNcScaleUpdating = true;
             this.ncScaleData.length == 0 ? this.ncScaleData.push(e.data) : this.ncScaleData;
         };
+
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.ncScaleGridContainer, this.ncScaleGridGenericName);
+
+        gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, this, this.ncScaleGridContainer, this.ncScaleGridGenericName, this.gridConfigList, this.vari[0]);
+        };
         return gridConfig;
     }
 
@@ -458,6 +465,7 @@ class SupplierCategoryController extends ComponentController {
         this.useInSkipLotOriginal = this.srCategorySpecificData.supplierCategory.useInSkipLot;
         this.setResetCategoryForSkipLot = this.srCategorySpecificData.supplierCategory.setResetCategoryForSkipLot;
         this.setOrResetFlag = this.srCategorySpecificData.supplierCategory.setOrResetFlag;
+        this.skipLotRequiredRating = this.srCategorySpecificData.supplierCategory.skipLotRequiredRating;
         this.skipLotUseRating = this.srCategorySpecificData.supplierCategory.skipLotUseRating;
         this.skipFrequency = this.srCategorySpecificData.supplierCategory.skipFrequency;
         this.qualLotsReq = this.srCategorySpecificData.supplierCategory.qualLotsReq;

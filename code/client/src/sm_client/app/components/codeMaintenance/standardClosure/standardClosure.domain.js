@@ -1,4 +1,4 @@
-// LINT_TAG A2111216C71C22A5D749EB514BFB625AC85223B568F956E2E4BC957E391313B4
+// LINT_TAG 8C78A09A63992EF5C9B7F4A5A5890F32A0B6265A604A10A2850C9647DB17D22D
 'use strict';
 import $log from 'hlog';
 
@@ -14,20 +14,21 @@ class StandardClosureDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.accessType = "";
+        this.currentStandardClosureGridResults = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -39,7 +40,7 @@ class StandardClosureDomain {
 
     dumpToLog () {
         $log.info( 'StandardClosureDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new StandardClosureDomain();

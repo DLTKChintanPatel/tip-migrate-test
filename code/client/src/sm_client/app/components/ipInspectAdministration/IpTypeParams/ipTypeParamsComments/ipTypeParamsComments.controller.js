@@ -1,4 +1,4 @@
-// LINT_TAG 8C806FA3EF0BEFB9B7C7FB61BCEF268A9503DA72C33CCA4414D2C12D2D4279C
+// LINT_TAG 80A8E217424EC32AF1421A567CD3CE5509DFC1CF241A0C8FECC131C1D58E250F
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -47,6 +47,8 @@ class IpTypeParamsCommentsController extends IpTypeParamsController {
             this.domain.currentRecordCommentMemoFetched = true;
         } else {
             this.ipTypeComments = this.domain.selectedListRow.commentsText;
+            this.ipTypeAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
+            this.ipTypeAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
         }
     }
 

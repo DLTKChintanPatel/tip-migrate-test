@@ -1,4 +1,4 @@
-// LINT_TAG 20C3019FBABD7307D24085E9E8061AB084408535D93A51C22F92A7C4027F869A
+// LINT_TAG 7785E55CCE425D1D6A8F28CBA58F0069B5606E88C690FE2D204858EACD9369A9
 'use strict';
 import $log from 'hlog';
 import ncEscalationController from '../ncEscalation.controller';
@@ -104,7 +104,7 @@ class ncEscalationResultController extends ncEscalationController {
                             angular.element('#ncEscalationWarningModal').modal('show');
                         }
                     } else {
-                        this.domain.EscalationList = data.data.ncList;
+                        this.domain.originalGridData = data.data.ncList;
                         this.domain.escalationDataEdited = false;
                         this.domain.disabledNavigationBar = false;
                     }

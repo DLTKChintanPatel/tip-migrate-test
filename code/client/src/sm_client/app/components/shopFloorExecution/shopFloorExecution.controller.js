@@ -1,4 +1,4 @@
-// LINT_TAG 2A28FFB29770069E28BF595545AC00F6CC4A6E30AF79359EC9BA108998BD48E2
+// LINT_TAG F6A2BD08D316A568BE9D316A018739A6740B929B2AEA58EA8709057F39F861DB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3848,6 +3848,10 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    doesSerialHaveScrapStatus(serial) {
+        return  lodash.get(this, 'domain.scrapStatusBySerial', {})[serial];
+    }
+
     snCompletionRight() {
         var selectedOpts = $('#unassignedSerial option:selected');
         if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
@@ -3873,6 +3877,19 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if (this.validateSnCompletionRight(serialNumbers)) {
             this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);
+        }
+    }
+
+    snCompletionRightAllBeforeLoadingModal() {
+        // similar method as above, but instead of JQuery using logic since ui is not loaded yet
+        let serialNumbers = lodash.get(this, 'domain.serialNumbers', [])
+            .filter(serial => !this.doesSerialHaveScrapStatus(serial));
+        let selectedOpts = serialNumbers.map(row => ({ "value": row })); // mocking
+        if (this.validateSnCompletionRight(serialNumbers)) {
+            this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);
+            if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
+                this.domain.isBatchRecordEdited = true;
+            }
         }
     }
 
@@ -7785,6 +7802,8 @@ class ShopFloorExecutionController extends ComponentController {
             let firstRow = selectedRows[0];
             if (this.restrictTcLowerGridMultiselect) {
                 allowedSelectedRows.push(firstRow);
+                deniedSelectedRowsKeys = selectedRowKeys.slice();
+                deniedSelectedRowsKeys.splice(0, 1);
             } else {
                 selectedRows.forEach((row, index) => {
                     if (row.llPartNumber == firstRow.llPartNumber && this.checkIfTraceableInformationIsSame(row, firstRow)) {
@@ -8463,13 +8482,8 @@ class ShopFloorExecutionController extends ComponentController {
         if (alternateGrp === null || alternateGrp === undefined) {
             return false;
         }
-        let isComplete = false;
-        operationStepList.forEach(operation => {
-            if (operation.alternateGrp === alternateGrp && operation.operationStatus === "C") {
-                isComplete = true;
-            }
-        });
-        return isComplete;
+        let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && operation.operationStatus === "C");
+        return !!completedAlternateOperation;
     }
 
     priorStepOrdersIncomplete(groupManagementInfo) {
@@ -10570,31 +10584,23 @@ class ShopFloorExecutionController extends ComponentController {
         this.clearTransactMaterialLotCodedata();
         this.currentLowerRecord = this.getSelectedRow();
         if (this.currentLowerRecord) {
-            let params = {
-                "businessUnit": this.currentLowerRecord.businessUnit,
-                "partNumber":   this.currentLowerRecord.llPartNumber
-            };
-            this.shopFloorExecutionService.getItemMaster( params )
-                .then( result => {
-                    let lowerItemMaster = result.itemMaster;
-                    if (this.currentLowerRecord.traceByInventoryItemNumber == 'T' && lowerItemMaster.treatInventoryAsSingleItem == 'T') { // TODO: what will happen for multiple traceable record with trace by inventory = checked and unchecked
-                        this.appliedThroughInventoryItemNumber = true;
-                        this.openInventoryItemNumberPrompt();
-                    } else if (gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer).filter(item => item.traceBySerialNumber == 'T').length >= 1 && this.userData.businessUnitObj.materialTransaction == 'T') {
-                        if (gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer).length == 1) {
-                            this.openTransactMaterialSerialLotCodePrompt();
-                        } else {
-                            this.domain.messageDialogBoxService.show(this.getVariMessage('ONLY_A_SINGLE_LOWER_LEVEL_CONFIGURATION_CAN_BE_SELECTED_FOR_TRANSACT_MATERIAL_WITH_TRACE_BY_SERIAL'), this.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
-                    } else if (this.currentLowerRecord.traceByLotCode == 'T') {
-                        this.openTransactMaterialLotCodePrompt();
-                    } else if (this.currentLowerRecord.traceByLotCode == 'F' && this.currentLowerRecord.traceByInventoryItemNumber == 'F' && this.currentLowerRecord.traceBySerialNumber == 'F') {
-                        this.openTransactMaterialLotCodePrompt();
-                    } else {
-                        this.appliedThroughInventoryItemNumber = false;
-                        this.actualOpenTransactMaterialModal();
-                    }
-                });
+            if (this.currentLowerRecord.traceByInventoryItemNumber == 'T') { // TODO: what will happen for multiple traceable record with trace by inventory = checked and unchecked
+                this.appliedThroughInventoryItemNumber = true;
+                this.openInventoryItemNumberPrompt();
+            } else if (gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer).filter(item => item.traceBySerialNumber == 'T').length >= 1 && this.userData.businessUnitObj.materialTransaction == 'T') {
+                if (gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer).length == 1) {
+                    this.openTransactMaterialSerialLotCodePrompt();
+                } else {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage('ONLY_A_SINGLE_LOWER_LEVEL_CONFIGURATION_CAN_BE_SELECTED_FOR_TRANSACT_MATERIAL_WITH_TRACE_BY_SERIAL'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            } else if (this.currentLowerRecord.traceByLotCode == 'T') {
+                this.openTransactMaterialLotCodePrompt();
+            } else if (this.currentLowerRecord.traceByLotCode == 'F' && this.currentLowerRecord.traceByInventoryItemNumber == 'F' && this.currentLowerRecord.traceBySerialNumber == 'F') {
+                this.openTransactMaterialLotCodePrompt();
+            } else {
+                this.appliedThroughInventoryItemNumber = false;
+                this.actualOpenTransactMaterialModal();
+            }
         }
     }
 
@@ -11298,8 +11304,8 @@ class ShopFloorExecutionController extends ComponentController {
                     //     return;
                     // }
                     let params = {
-                        "inventoryItemNumber": this.selectedInventoryItemNumber,
-                        "partNumber":          this.currentLowerRecord.llPartNumber,
+                        "inventoryItemNumber": this.tempInventoryItemData.inventoryItemNumber,
+                        "partNumber":          this.tempInventoryItemData.partNumber,
                         "businessUnit":        this.currentLowerRecord.businessUnit,
                         "ulsn":                this.currentLowerRecord.llUlsn,
                         "ulRev":               this.currentLowerRecord.ulRev
@@ -11771,7 +11777,20 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
         this.domain.serialNumbersClickOK = this.selectSerialModalClickOk;
+        if (this.domain.serialNumbers && this.domain.serialNumbers.length == 1 && this.getOrderQtyOfGroupOrWorkOrder() == 1) {
+            this.snCompletionRightAllBeforeLoadingModal();
+        }
         angular.element("#serialCompletionModal").modal("show");
+    }
+
+    getOrderQtyOfGroupOrWorkOrder() {
+        let orderQuantity;
+        if (!this.objectIsEmpty(this.domain.selectedGroupManagementWoTabListingRow)) {
+            orderQuantity = this.domain.selectedGroupManagementWoTabListingRow.workOrderQty;
+        } else {
+            orderQuantity = this.domain.orderQty;
+        }
+        return orderQuantity;
     }
 
     setOpenSerialsForCompletion(serialNumbers) {
@@ -12764,12 +12783,12 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element('#sfeWarningMess').modal('show');
             } else {
                 let params = {
-                    "partNumber":   this.domain.selectedWorkOrderData.llPartNumber,
+                    "partNumber":   this.domain.selectedWorkOrderData.partNumber,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.shopFloorExecutionService.getItemMaster( params )
                     .then( result => {
-                        this.restrictTcLowerGridMultiselect = result.treatInventoryAsSingleItem == "T";
+                        this.restrictTcLowerGridMultiselect = result.itemMaster.treatInventoryAsSingleItem == "T";
                         this.recordTraceability();
                     });
             }

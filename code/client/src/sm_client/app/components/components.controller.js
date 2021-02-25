@@ -1,4 +1,4 @@
-// LINT_TAG B86ED2DC59F69714677EBDD9EDAC89A04E2C437BC661DDF06FD8521A87C6597D
+// LINT_TAG 8BA8AE80E7C58D13241FAB160512059FA7BAAC13BFF3924BD798E22631BF0CD4
 /**
  * Base controller class
  */
@@ -2342,6 +2342,17 @@ class ComponentController {
             default:
                 break;
         }
+    }
+
+    // Finds index of currentObj from a given sourceList based on the matchingKey and combinationKey (if needed)
+    // Ideally combinationKey should be businessUnit to form a unique key combination with the matching key
+    findIndexFromList(sourceList, currentObj, matchingKey, combinationKey) {
+        return sourceList.findIndex(item => {
+            if (combinationKey) {
+                return item[matchingKey] == currentObj[matchingKey] && item[combinationKey] == currentObj[combinationKey];
+            }
+            return item[matchingKey] == currentObj[matchingKey];
+        });
     }
 }
 

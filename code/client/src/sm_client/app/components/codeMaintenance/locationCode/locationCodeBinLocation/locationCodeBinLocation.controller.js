@@ -273,39 +273,41 @@ class LocationCodeBinLocationController extends LocationCodeController {
     saveData () {
         if ( this.domain.recordEdited ) {
             let dataGrid = getGridInstance(this.locationCodeBinLocationListGridContainer);
-            dataGrid.byKey(this.selectedRelationKey).then(keyData => {
-                let locList = [];
-                locList.push(keyData);
-                let params = {
-                    "isDeleting":     false,
-                    "locationCode":   this.domain.currentSelectedRecord,
-                    "locToBinLocRel": locList,
-                    "businessUnit":   this.userData.businessUnit
-                };
-                let repeatCount = 0;
-                for (var i = 0; i < this.locationCodeBinLocationListData.length; i++) {
-                    if (this.locationCodeBinLocationListData[i].binLocationCode.trim().toUpperCase() == keyData.binLocationCode.trim().toUpperCase()) {
-                        repeatCount++;
-                    }
-                }
-                if (repeatCount <= 1) {
-                    this.saveUpdateLocationCodeBinLocation(params).then(data => {
-                        if (data.message) {
-                            this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                            angular.element("#locationCodeBinLocationWarningModal").modal("show");
-                        } else {
-                            this.locationCodeBinLocationListData = data.locToBinLocRel;
-                            this.originalBinRelationData = angular.copy(this.locationCodeBinLocationListData);
-                            this.domain.recordEdited = false;
-                            this.domain.saveDataDisable = true;
-                            this.selectedRelationKey = null;
-                            this.newRelation = false;
+            dataGrid.saveEditData().then( () => {
+                dataGrid.byKey(this.selectedRelationKey).then(keyData => {
+                    let locList = [];
+                    locList.push(keyData);
+                    let params = {
+                        "isDeleting": false,
+                        "locationCode": this.domain.currentSelectedRecord,
+                        "locToBinLocRel": locList,
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    let repeatCount = 0;
+                    for (var i = 0; i < this.locationCodeBinLocationListData.length; i++) {
+                        if (this.locationCodeBinLocationListData[i].binLocationCode.trim().toUpperCase() == keyData.binLocationCode.trim().toUpperCase()) {
+                            repeatCount++;
                         }
-                    });
-                } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_BIN_LOCATION;
-                    angular.element("#locationCodeBinLocationWarningModal").modal("show");
-                }
+                    }
+                    if (repeatCount <= 1) {
+                        this.saveUpdateLocationCodeBinLocation(params).then(data => {
+                            if (data.message) {
+                                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                angular.element("#locationCodeBinLocationWarningModal").modal("show");
+                            } else {
+                                this.locationCodeBinLocationListData = data.locToBinLocRel;
+                                this.originalBinRelationData = angular.copy(this.locationCodeBinLocationListData);
+                                this.domain.recordEdited = false;
+                                this.domain.saveDataDisable = true;
+                                this.selectedRelationKey = null;
+                                this.newRelation = false;
+                            }
+                        });
+                    } else {
+                        this.warningMessage = this.vari[0].DUPLICATE_BIN_LOCATION;
+                        angular.element("#locationCodeBinLocationWarningModal").modal("show");
+                    }
+                });
             });
         }
     }

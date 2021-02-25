@@ -1,9 +1,9 @@
-// LINT_TAG AAF106383EE93738ACFD601A3C2BB85D7F26D7CA7A996F95E4D86DFD94CA2854
+// LINT_TAG 2B0D7EAF0A018EB353B332595B634BAEC6F339808BBF7780788214C2AD57B035
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 
 class TaskCodeListController extends TaskCodeController {
     constructor(taskCodeListService, dataService, $state, taskcodedomain, $stateParams, $q, $scope, $location, $timeout, taskcodeservice) {
@@ -23,16 +23,27 @@ class TaskCodeListController extends TaskCodeController {
         let self = this;
 
         this.routingListGridData = [];
-        if (this.domain.originalGridData) {
-            this.routingListGridData = this.domain.originalGridData;
-        }
+        this.loadData();
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
+            self.loadData();
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
+            self.loadData();
             self.updateGridRow();
         } );
+
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+    }
+
+    loadData() {
+        if (this.domain.originalGridData) {
+            this.routingListGridData = this.domain.originalGridData;
+        }
     }
 
     updateGridRow() {
@@ -48,25 +59,64 @@ class TaskCodeListController extends TaskCodeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            var keys = e.component.getSelectedRowKeys();
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gridListContainer);
             if (self.domain.originalGridData.length > 0) {
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = getAllSortOptions(dataGrid);
+
+                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let keys = e.component.getSelectedRowKeys();
+                if ( keys.length == 0 && self.objectIsEmpty(lastSelectedRow)) {
                     e.component.selectRowsByIndexes( 0 );
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    self.taskCodeData = e.component.getSelectedRowsData(0)[0];
+                    if (self.taskCodeData) {
+                        self.domain.currentRecordIndex = 0;
+                        self.domain.currentSelectedRecord = self.taskCodeData;
+                    }
+                } else if (lastSelectedRow) {
+                    self.updateGridRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentTaskCodeGridResults = self.mapSource.store()._array;
+
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentTaskCodeGridResults = items;
+                            if (!self.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.setRecord(self.domain.currentTaskCodeGridResults[self.domain.currentRecordIndex]);
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -74,8 +124,9 @@ class TaskCodeListController extends TaskCodeController {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();
                 } else {
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentRecordIndex = self.domain.currentTaskCodeGridResults.indexOf(e.data);
                     self.domain.currentSelectedRecord = e.data;
+                    self.updateGridRow();
                 }
             }
         };

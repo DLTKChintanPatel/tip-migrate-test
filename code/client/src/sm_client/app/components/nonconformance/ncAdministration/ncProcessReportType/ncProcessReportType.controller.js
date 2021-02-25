@@ -1,4 +1,4 @@
-// LINT_TAG 474A91E6C40651D8E94E05B91E91705D26F92A43AB5DE63D7FB78E625CD3CCA2
+// LINT_TAG A9C3C9BDD457C79CC0CA295141681A319A48CA24DD2A52FD29418F6688E93938
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -66,16 +66,29 @@ class NcProcessReportTypeController extends ComponentController {
                     }
                 } else {
                     this.domain.currentSelectedRecord = data.data.processRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.data.processRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.data.processRecord;
-                    }
+                    this.addOrUpdateToGridList();
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
+    }
+
+    addOrUpdateToGridList() {
+        if ( this.domain.newRecord ) {
+            this.domain.originalGridData.push(this.domain.currentSelectedRecord);
+            this.domain.currentProcessReportGridResults.push(this.domain.currentSelectedRecord);
+            this.domain.currentRecordIndex = ( this.domain.currentProcessReportGridResults.length - 1 );
+        } else {
+            let index = this.findIndexFromList(this.domain.originalGridData, this.domain.currentSelectedRecord, 'ncProcessReportPk');
+            if (index >= 0) {
+                this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
+            }
+
+            this.domain.currentRecordIndex = this.findIndexFromList(this.domain.currentProcessReportGridResults, this.domain.currentSelectedRecord, 'ncProcessReportPk');
+            if (this.domain.currentRecordIndex >= 0) {
+                this.domain.currentProcessReportGridResults[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
+            }
+        }
     }
 
     triggerDelete() {
@@ -111,22 +124,30 @@ class NcProcessReportTypeController extends ComponentController {
                         angular.element('#warningMess').modal('show');
                     }
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
+                    this.removeFromGrid();
+                    if (this.domain.currentProcessReportGridResults.length > 0) {
+                        this.setRecord(this.domain.currentProcessReportGridResults[this.domain.currentRecordIndex]);
                         this.domain.saveCancel();
-                        this.segmentScope.$broadcast('RECORD_CHANGED');
                     } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                     }
                 }
             } );
+    }
+
+    removeFromGrid() {
+        this.domain.currentProcessReportGridResults.splice(this.domain.currentRecordIndex, 1);
+        let deleteIndex = this.findIndexFromList(this.domain.originalGridData, this.domain.currentSelectedRecord, 'ncProcessReportPk');
+        if (deleteIndex >= 0) {
+            this.domain.originalGridData.splice(deleteIndex, 1);
+            if (this.domain.currentProcessReportGridResults.length == 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = null;
+            } else if (this.domain.currentRecordIndex == this.domain.currentProcessReportGridResults.length) {
+                this.domain.currentRecordIndex--;
+            }
+        }
     }
 
     cancelData() {
@@ -200,30 +221,30 @@ class NcProcessReportTypeController extends ComponentController {
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentProcessReportGridResults && this.domain.currentProcessReportGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentProcessReportGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.currentProcessReportGridResults && this.domain.currentProcessReportGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentProcessReportGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentProcessReportGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.currentProcessReportGridResults && this.domain.currentProcessReportGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentProcessReportGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.currentProcessReportGridResults && this.domain.currentProcessReportGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentProcessReportGridResults.length - 1;
+            this.setRecord(this.domain.currentProcessReportGridResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -233,11 +254,11 @@ class NcProcessReportTypeController extends ComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentProcessReportGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.currentProcessReportGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentProcessReportGridResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {

@@ -1,5 +1,5 @@
 
-// LINT_TAG C800664BE96B0CE07050D5E67CCF012E97AAD9E30A005AB412870C33D7717422
+// LINT_TAG 38F95A70BC6CB11F7333544C5363D0A207762D6E38BF418850DB05661F298287
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9626,6 +9626,22 @@ class DataService {
 
     validateLowerTcForSingleUseItemNumber(params) {
         return this.doPut('tc/validateLowerTcForSingleUseItemNumber', params);
+    }
+
+    getTcCompletionApprovalRecords(params) {
+        return this.doPut('tc/getTcCompletionApprovalRecords', params);
+    }
+
+    massApproveTc(params) {
+        return this.doPut('tc/massApproveTc', params);
+    }
+
+    massCompleteTc(params) {
+        return this.doPut('tc/massCompleteTc', params);
+    }
+
+    getLowerLevelListByUlsnList(params) {
+        return this.doPut('tc/getLowerLevelListByUlsnList', params);
     }
 
     static factory($q, $http, restService) {

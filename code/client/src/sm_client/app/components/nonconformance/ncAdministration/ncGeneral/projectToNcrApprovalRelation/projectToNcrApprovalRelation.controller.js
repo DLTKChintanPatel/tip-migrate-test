@@ -1,4 +1,4 @@
-// LINT_TAG 7D88E6AE086B6C6AA15B5D39FA2C8501D2B11676A06A78F0515B715B3F626F9B
+// LINT_TAG 1C084E809CE1C8C0EFE9840DB67C2C053A9D66496CDB17A29548501CB5ECB41F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,29 +24,27 @@ class ProjectToNcrApprovalRelationController extends ComponentController {
 
     getProjectData(projectData, onClick) {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            project: projectData.project,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "project":      projectData.project,
+        };
         this.dataService.getProjectNcrApprovalData(params)
             .then(data => {
                 $log.info('projectNcrApprovalData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalProjectNcrApprovalWarningModal').modal('show');
-                }
-                else {
-                    if(data.data.projectNcrApprovalData){
+                } else {
+                    if (data.data.projectNcrApprovalData) {
                         this.domain.projectNcrApprovalData = data.data.projectNcrApprovalData;
-                    }else{
+                    } else {
                         this.domain.projectNcrApprovalData = [];
                     }
-                    
+
                     if (onClick) {
                         this.navigateToResultRelTab();
                     } else {
                         this.Scope.$broadcast('PROJECT_CHANGED');
                     }
-
                 }
             });
     }
@@ -58,39 +56,33 @@ class ProjectToNcrApprovalRelationController extends ComponentController {
     navigateToResultRelTab() {
         this.$state.go('app.projecttoncrapprovalrelation.projecttoncrapprovalrelationresult');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.projectList && this.domain.projectList.length > 1 && this.domain.selectedProjectIndex > 0) {
             this.domain.selectedProjectIndex--;
-            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex]
-            this.getProjectData(this.domain.selectedProject)
+            this.setRecord(this.domain.projectList[this.domain.selectedProjectIndex]);
         }
     }
 
     nextRecord() {
         if (this.domain.projectList && this.domain.projectList.length > 1 && this.domain.selectedProjectIndex < this.domain.projectList.length - 1) {
             this.domain.selectedProjectIndex++;
-            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex]
-            this.getProjectData(this.domain.selectedProject)
+            this.setRecord(this.domain.projectList[this.domain.selectedProjectIndex]);
         }
-
     }
 
     firstRecord() {
         if (this.domain.projectList && this.domain.projectList.length > 1) {
             this.domain.selectedProjectIndex = 0;
-            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex]
-            this.getProjectData(this.domain.selectedProject)
+            this.setRecord(this.domain.projectList[this.domain.selectedProjectIndex]);
         }
-
     }
 
     lastRecord() {
         if (this.domain.projectList && this.domain.projectList.length > 1) {
             this.domain.selectedProjectIndex = this.domain.projectList.length - 1;
-            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex]
-            this.getProjectData(this.domain.selectedProject)
+            this.setRecord(this.domain.projectList[this.domain.selectedProjectIndex]);
         }
     }
 
@@ -130,6 +122,11 @@ class ProjectToNcrApprovalRelationController extends ComponentController {
             }
         }
         return result;
+    }
+
+    setRecord(record) {
+        this.domain.selectedProject = record;
+        this.getProjectData(this.domain.selectedProject);
     }
 }
 export default ProjectToNcrApprovalRelationController;

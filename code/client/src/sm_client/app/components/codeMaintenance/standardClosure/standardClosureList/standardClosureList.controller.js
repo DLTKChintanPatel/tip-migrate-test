@@ -1,9 +1,9 @@
-// LINT_TAG BE52E36C9D23497CA98D35D3B26230737AF8A4A5828C0D6AEDA81108E9E24E40
+// LINT_TAG 7A06739721C37D69694C386F00B87A29599FF6C1AA4E3CCE6B862678A3D9E215
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 
 class StandardClosureListController extends StandardClosureController {
     constructor(standardClosureListService, dataService, $state, standardclosuredomain, $stateParams, $q, $scope, $location, $timeout, standardclosureservice) {
@@ -23,16 +23,27 @@ class StandardClosureListController extends StandardClosureController {
         let self = this;
 
         this.routingListGridData = [];
-        if (this.domain.originalGridData) {
-            this.routingListGridData = this.domain.originalGridData;
-        }
+        this.loadData();
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
+            self.loadData();
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
+            self.loadData();
             self.updateGridRow();
         } );
+
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+    }
+
+    loadData() {
+        if (this.domain.originalGridData) {
+            this.routingListGridData = this.domain.originalGridData;
+        }
     }
 
     updateGridRow() {
@@ -48,25 +59,64 @@ class StandardClosureListController extends StandardClosureController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            var keys = e.component.getSelectedRowKeys();
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gridListContainer);
             if (self.domain.originalGridData.length > 0) {
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = getAllSortOptions(dataGrid);
+
+                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let keys = e.component.getSelectedRowKeys();
+                if ( keys.length == 0 && self.objectIsEmpty(lastSelectedRow)) {
                     e.component.selectRowsByIndexes( 0 );
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    self.stdClosureData = e.component.getSelectedRowsData(0)[0];
+                    if (self.stdClosureData) {
+                        self.domain.currentRecordIndex = 0;
+                        self.domain.currentSelectedRecord = self.stdClosureData;
+                    }
+                } else if (lastSelectedRow) {
+                    self.updateGridRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentStandardClosureGridResults = self.mapSource.store()._array;
+
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentStandardClosureGridResults = items;
+                            if (!self.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.setRecord(self.domain.currentStandardClosureGridResults[self.domain.currentRecordIndex]);
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -74,8 +124,9 @@ class StandardClosureListController extends StandardClosureController {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();
                 } else {
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentRecordIndex = self.domain.currentStandardClosureGridResults.indexOf(e.data);
                     self.domain.currentSelectedRecord = e.data;
+                    self.updateGridRow();
                 }
             }
         };
