@@ -945,6 +945,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         //     //Return if validation for custom elements fails
         //     return;
         // }
+        if (this.priorStepOrdersIncomplete()) {
+            return;
+        }
         if (this.isMissingCompSNPNForFailChain()) {
             this.warningMessage = 'The selected defect code requires a fail chain.  Component serial or part numbers are missing and are required to continue.';
             angular.element('#warningMess').modal('show');

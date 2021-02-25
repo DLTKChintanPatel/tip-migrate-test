@@ -8480,13 +8480,8 @@ class ShopFloorExecutionController extends ComponentController {
         if (alternateGrp === null || alternateGrp === undefined) {
             return false;
         }
-        let isComplete = false;
-        operationStepList.forEach(operation => {
-            if (operation.alternateGrp === alternateGrp && operation.operationStatus === "C") {
-                isComplete = true;
-            }
-        });
-        return isComplete;
+        let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && operation.operationStatus === "C");
+        return !!completedAlternateOperation;
     }
 
     priorStepOrdersIncomplete(groupManagementInfo) {
