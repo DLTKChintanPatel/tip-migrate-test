@@ -1,4 +1,4 @@
-// LINT_TAG B136808B15B875CF12A8E0055594D9AD5A31A49CF3C30FEC4B21B96EDE51BA17
+// LINT_TAG E8E9F72C4CE02BA9A90FF4E7D7E3AA83D3925EDE4E30D0BD0F6F790E0D6B3C0A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -44,7 +44,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -152,7 +151,6 @@ public class DeviceApprovalService {
         SnUpperLevel oldSnUpperLevel = deviceApprovalDAO.getSnUpperLevel(snUpperRequest, false, snSetup);
         String approvalStatus = ((aRequest.getApproved()) ? "T" : "F");
         String checkStatus = ((aRequest.getApproved()) ? "F" : "T");
-        SnUpperLevelDTO snUpperLevelDto = new SnUpperLevelDTO();
         if(oldSnUpperLevel != null && "T".equalsIgnoreCase(oldSnUpperLevel.getIsConfigComplete())
                 && checkStatus.equalsIgnoreCase(oldSnUpperLevel.getDeviceApproved())) {
             oldSnUpperLevel.setRStatus("I");
@@ -170,6 +168,7 @@ public class DeviceApprovalService {
             newSnUpperLevel.setSnUpperLevelPk(0);
             itemDAO.saveSnUpperLevel(newSnUpperLevel);
 
+            SnUpperLevelDTO snUpperLevelDto = new SnUpperLevelDTO();
             BeanUtils.copyProperties(snUpperLevelDto, newSnUpperLevel);
             responseDTO.setSnUpperLevel(snUpperLevelDto);
 
@@ -194,14 +193,10 @@ public class DeviceApprovalService {
             }
         }
         responseDTO.setResults(resultList);
-        if (isNull(responseDTO.getSnUpperLevel())) {
-            BeanUtils.copyProperties(snUpperLevelDto, oldSnUpperLevel);
-            responseDTO.setSnUpperLevel(snUpperLevelDto);
-        }
         return responseDTO;
     }
 
-    public DeviceApprovalResponseDTO getDeviceApproval(DeviceApprovalRequestDTO aRequest) throws SQLException, InvocationTargetException, IllegalAccessException {
+    public DeviceApprovalResponseDTO getDeviceApproval(DeviceApprovalRequestDTO aRequest) throws SQLException {
         if(isNull(aRequest)) {
             throw new IllegalArgumentException(objToString(aRequest, DeviceApprovalRequestDTO.class));
         }
@@ -271,9 +266,6 @@ public class DeviceApprovalService {
                 responseDTO.setResults(resultList);
                 return responseDTO;
             }
-            SnUpperLevelDTO snUpperLevelDto = new SnUpperLevelDTO();
-            BeanUtils.copyProperties(snUpperLevelDto, snUpperLevel);
-            responseDTO.setSnUpperLevel(snUpperLevelDto);
         }
 
         // If we're still here we need to start looking for the details and see
@@ -1119,8 +1111,8 @@ public class DeviceApprovalService {
     public TcMassApproveCompleteResponseDTO massApproveTc(TcMassApproveRequestDTO request) throws Exception {
         TcMassApproveCompleteResponseDTO response = new TcMassApproveCompleteResponseDTO();
         List<TcApprovePassFailResponseDTO> tcApproveList = new ArrayList<>();
-        if (!isNull(request.getDeviceApprovalListToComplete()) && !request.getDeviceApprovalListToComplete().isEmpty()) {
-            for (DeviceApprovalRequestDTO checkApprovalRequest : request.getDeviceApprovalListToComplete()) {
+        if (!isNull(request.getDeviceApprovalListToApprove()) && !request.getDeviceApprovalListToApprove().isEmpty()) {
+            for (DeviceApprovalRequestDTO checkApprovalRequest : request.getDeviceApprovalListToApprove()) {
                 try {
                     DeviceApprovalResponseDTO checkApprovalResponse = getDeviceApproval(checkApprovalRequest);
                     if (checkApprovalResponse.getCanApprove()) {
