@@ -1,4 +1,4 @@
-// LINT_TAG 7AB7536C95AC6F0F987BF20C7BE1C8E51D90F885424825F4AC511F2C8ADEFF65
+// LINT_TAG 6047D4A253F87EE6DA110BDDB295A00B9034E3F08EC73E3BDCB081408C91EA6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4043,7 +4043,7 @@ public class ShopFloorService {
         GetOpenWorkOrdersResponseDTO response = new GetOpenWorkOrdersResponseDTO();
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         response.setWorkOrderList(workOrderDAO.getOpenWorkOrders(req.getOperationCode(), req.getStepOrder(),
-                    req.getStepOrderSub(), buList, req.getBusinessUnit()));
+                    req.getStepOrderSub(), buList, req.getBusinessUnit(), req.getPlanNumber(), req.getPlanRevision(), req.isForChangeEventMassUpdate()));
         return response;
     }
 
