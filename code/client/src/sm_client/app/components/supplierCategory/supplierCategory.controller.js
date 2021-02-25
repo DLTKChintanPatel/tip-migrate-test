@@ -1,4 +1,4 @@
-// LINT_TAG 8F173106BC2CFA2FBDAF31D4B2287F17D54F445CBD95F5820C2198F35E8C558A
+// LINT_TAG 9637FAD366A444381DA82D69D7AE813022B2105605CC9B0B3D4360EDF4E744A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -58,6 +58,7 @@ class SupplierCategoryController extends ComponentController {
         this.commodityCodeValidations = [ "O", "L", "V", "N" ];
 
         this.ncScaleGridContainer = 'ncScaleGridContainer';
+        this.ncScaleGridGenericName = 'ncScaleGridGenericName';
         this.categoryListGridContainer = 'categoryListGridContainer';
         this.recDeliveryGridContainer = 'recDeliveryGridContainer';
         this.poDeliveryGridContainer = 'poDeliveryGridContainer';
@@ -343,6 +344,12 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onRowInserted', e);
             this.isNcScaleUpdating = true;
             this.ncScaleData.length == 0 ? this.ncScaleData.push(e.data) : this.ncScaleData;
+        };
+
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.ncScaleGridContainer, this.ncScaleGridGenericName);
+
+        gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, this, this.ncScaleGridContainer, this.ncScaleGridGenericName, this.gridConfigList, this.vari[0]);
         };
         return gridConfig;
     }
