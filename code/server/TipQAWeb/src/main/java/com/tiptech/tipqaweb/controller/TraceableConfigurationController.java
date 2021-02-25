@@ -1,4 +1,4 @@
-// LINT_TAG DFF060C097F5F79E3EF2D220626EB1A7C14AFA18A139621D6C1D1A5DF005A030
+// LINT_TAG 49C4102EA61EA436A0E93D79882D1A53D78D5C39C95C34E2016BEF44D67C4C5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -1147,8 +1147,7 @@ public class TraceableConfigurationController {
     }
 
     @RequestMapping(value = "tc/massApproveTc", method = RequestMethod.PUT)
-    public @ResponseBody
-    TcMassApproveCompleteResponseDTO massApproveTc (@RequestBody TcMassApproveRequestDTO request) {
+    public TcMassApproveCompleteResponseDTO massApproveTc (@RequestBody TcMassApproveRequestDTO request) {
         TcMassApproveCompleteResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
@@ -1163,8 +1162,7 @@ public class TraceableConfigurationController {
     }
 
     @RequestMapping(value = "tc/massCompleteTc", method = RequestMethod.PUT)
-    public @ResponseBody
-    TcMassApproveCompleteResponseDTO massCompleteTc (@RequestBody TcMassCompleteRequestDTO request) {
+    public TcMassApproveCompleteResponseDTO massCompleteTc (@RequestBody TcMassCompleteRequestDTO request) {
         TcMassApproveCompleteResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
@@ -1178,13 +1176,12 @@ public class TraceableConfigurationController {
         return response;
     }
 
-    @RequestMapping(value = "tc/getLowerLevelListForMassCompleteTc", method = RequestMethod.PUT)
-    public @ResponseBody
-    TcLowerLevelListsForMassCompleteResponseDTO getLowerLevelListForMassCompleteTc (@RequestBody TcLowerLevelListsForMassCompleteRequestDTO request) {
+    @RequestMapping(value = "tc/getLowerLevelListByUlsnList", method = RequestMethod.PUT)
+    public TcLowerLevelListsForMassCompleteResponseDTO getLowerLevelListByUlsnList (@RequestBody TcLowerLevelListsForMassCompleteRequestDTO request) {
         TcLowerLevelListsForMassCompleteResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                return traceableConfigurationListService.getLowerLevelListForUpperLevelList(request);
+                return traceableConfigurationListService.getLowerLevelListByUlsnList(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

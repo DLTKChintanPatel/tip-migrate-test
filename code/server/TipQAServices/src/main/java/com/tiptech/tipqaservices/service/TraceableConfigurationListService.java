@@ -1,4 +1,4 @@
-// LINT_TAG BF616D271BB02613AC6278CCCFE1FA33F33AE3E26201691C294FFCC966BEC02B
+// LINT_TAG 46E8F1E4E13A37D5BE0A7FDC538873437D4475414F8D59424C9DA6D6DB77B009
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -4187,7 +4187,7 @@ public class TraceableConfigurationListService {
         return response;
     }
 
-    public TcLowerLevelListsForMassCompleteResponseDTO getLowerLevelListForUpperLevelList(TcLowerLevelListsForMassCompleteRequestDTO request){
+    public TcLowerLevelListsForMassCompleteResponseDTO getLowerLevelListByUlsnList(TcLowerLevelListsForMassCompleteRequestDTO request){
         TcLowerLevelListsForMassCompleteResponseDTO response = new TcLowerLevelListsForMassCompleteResponseDTO();
         List<TcGetResponseDTO> tcDetailListForUpperLevel = new ArrayList<>();
         if (!isNull(request.getUlsnList()) && !request.getUlsnList().isEmpty()) {
@@ -4205,6 +4205,4 @@ public class TraceableConfigurationListService {
         response.setTcDetailListForUpperLevel(tcDetailListForUpperLevel);
         return response;
     }
-
-
 }
