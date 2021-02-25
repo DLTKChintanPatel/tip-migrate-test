@@ -1,9 +1,9 @@
-// LINT_TAG 70654AEB9BF8F24113CE083A4DD4026C3590064C51CCA232F41500698E301520
+// LINT_TAG 4844A6934595AFBBC14E72FEF593344C3D7D71B97ABF2B40080536FA7BE223B4
 'use strict';
 import $log from 'hlog';
 import ncProcessReportTypeController from '../ncProcessReportType.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getAllSortOptions } from '../../../../grid/grid.controller';
 
 class ncProcessReportTypeListController extends ncProcessReportTypeController {
     constructor(ncProcessReportTypeListService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
@@ -25,6 +25,7 @@ class ncProcessReportTypeListController extends ncProcessReportTypeController {
 
         var self = this;
         $scope.$on( 'RECORD_CHANGED', function ( ) {
+            self.loadData();
             self.updateGridRow();
         } );
 
@@ -41,6 +42,20 @@ class ncProcessReportTypeListController extends ncProcessReportTypeController {
                 self.springlogout();
             }
         });
+        this.updateMapSource();
+    }
+
+    updateMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+    }
+
+    loadData() {
+        if (this.domain.originalGridData) {
+            this.processListGridData = this.domain.originalGridData;
+        }
     }
 
     updateGridRow() {
@@ -56,25 +71,64 @@ class ncProcessReportTypeListController extends ncProcessReportTypeController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            var keys = e.component.getSelectedRowKeys();
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gridListContainer);
             if (self.domain.originalGridData.length > 0) {
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = getAllSortOptions(dataGrid);
+
+                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && self.objectIsEmpty(lastSelectedRow)) {
                     e.component.selectRowsByIndexes( 0 );
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    self.ncProcessReportTypeData = e.component.getSelectedRowsData(0)[0];
+                    if (self.ncProcessReportTypeData) {
+                        self.domain.currentRecordIndex = 0;
+                        this.domain.currentSelectedRecord = self.ncProcessReportTypeData;
+                    }
+                } else if (lastSelectedRow) {
+                    this.updateGridRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentProcessReportGridResults = self.mapSource.store()._array;
+
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentProcessReportGridResults = items;
+                            if (!self.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.setRecord(self.domain.currentProcessReportGridResults[self.domain.currentRecordIndex]);
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -82,8 +136,9 @@ class ncProcessReportTypeListController extends ncProcessReportTypeController {
                 if (gridDoubleClick(e)) {
                     self.navToGeneralTab();
                 } else {
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentRecordIndex = self.domain.currentProcessReportGridResults.indexOf(e.data);
                     self.domain.currentSelectedRecord = e.data;
+                    self.updateGridRow();
                 }
             }
         };
@@ -318,7 +373,8 @@ class ncProcessReportTypeListController extends ncProcessReportTypeController {
                     this.domain.originalGridData = data.data.processReportList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
-                    this.processListGridData = data.data.processReportList;
+                    this.processListGridData = this.domain.originalGridData;
+                    this.updateMapSource();
                 }
             } );
     }

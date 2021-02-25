@@ -1,4 +1,4 @@
-// LINT_TAG 438AA3CF6EFBA07572832F27C835418B57882B96A68702982CEE43FFDD6CDFE2
+// LINT_TAG DB6F20B04C3B90512A9AC388DE5DCC60775AA4ED4277048B045CE0A3E7FFBA53
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -58,32 +58,28 @@ class FactoryToDispositionRelationController extends ComponentController {
     prevRecord() {
         if (this.domain.factoryList && this.domain.factoryList.length > 1 && this.domain.selectedFactoryIndex > 0) {
             this.domain.selectedFactoryIndex--;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
-            this.getFactoryData(this.domain.selectedFactory);
+            this.setRecord(this.domain.factoryList[this.domain.selectedFactoryIndex]);
         }
     }
 
     nextRecord() {
         if (this.domain.factoryList && this.domain.factoryList.length > 1 && this.domain.selectedFactoryIndex < this.domain.factoryList.length - 1) {
             this.domain.selectedFactoryIndex++;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
-            this.getFactoryData(this.domain.selectedFactory);
+            this.setRecord(this.domain.factoryList[this.domain.selectedFactoryIndex]);
         }
     }
 
     firstRecord() {
         if (this.domain.factoryList && this.domain.factoryList.length > 1) {
             this.domain.selectedFactoryIndex = 0;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
-            this.getFactoryData(this.domain.selectedFactory);
+            this.setRecord(this.domain.factoryList[this.domain.selectedFactoryIndex]);
         }
     }
 
     lastRecord() {
         if (this.domain.factoryList && this.domain.factoryList.length > 1) {
             this.domain.selectedFactoryIndex = this.domain.factoryList.length - 1;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
-            this.getFactoryData(this.domain.selectedFactory);
+            this.setRecord(this.domain.factoryList[this.domain.selectedFactoryIndex]);
         }
     }
 
@@ -123,6 +119,11 @@ class FactoryToDispositionRelationController extends ComponentController {
             }
         }
         return result;
+    }
+
+    setRecord(record) {
+        this.domain.selectedFactory = record;
+        this.getFactoryData(this.domain.selectedFactory);
     }
 }
 export default FactoryToDispositionRelationController;

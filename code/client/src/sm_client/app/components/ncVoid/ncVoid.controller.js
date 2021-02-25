@@ -1,4 +1,4 @@
-// LINT_TAG 18714FDB8DDFA32E83D982F0B7A6BC68E79A4796A188928A80BFC241ACAE2422
+// LINT_TAG 1E021F8F111AEE640910FBDC3BAB79B8135BFCE52DDA296AB51FB95870425CC3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -71,25 +71,26 @@ class NcVoidController extends ComponentController {
 
     firstRecord() {
         this.domain.currentVoidIndex = 0;
-        this.domain.currentVoidRecord = this.domain.voidGridData[this.domain.currentVoidIndex];
-        this.scope.$broadcast('NC_VOID_CHANGED');
+        this.setRecord(this.domain.voidGridData[this.domain.currentVoidIndex]);
     }
 
     prevRecord() {
         this.domain.currentVoidIndex--;
-        this.domain.currentVoidRecord = this.domain.voidGridData[this.domain.currentVoidIndex];
-        this.scope.$broadcast('NC_VOID_CHANGED');
+        this.setRecord(this.domain.voidGridData[this.domain.currentVoidIndex]);
     }
 
     nextRecord() {
         this.domain.currentVoidIndex++;
-        this.domain.currentVoidRecord = this.domain.voidGridData[this.domain.currentVoidIndex];
-        this.scope.$broadcast('NC_VOID_CHANGED');
+        this.setRecord(this.domain.voidGridData[this.domain.currentVoidIndex]);
     }
 
     lastRecord() {
         this.domain.currentVoidIndex = this.domain.voidGridData.length - 1;
-        this.domain.currentVoidRecord = this.domain.voidGridData[this.domain.currentVoidIndex];
+        this.setRecord(this.domain.voidGridData[this.domain.currentVoidIndex]);
+    }
+
+    setRecord(record) {
+        this.domain.currentVoidRecord = record;
         this.scope.$broadcast('NC_VOID_CHANGED');
     }
 }

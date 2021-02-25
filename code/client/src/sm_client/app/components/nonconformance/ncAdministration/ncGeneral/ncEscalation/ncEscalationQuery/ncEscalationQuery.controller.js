@@ -1,4 +1,4 @@
-// LINT_TAG 35E55C75CCE7420D68EA88F7617C49ED328B1207BCEA1E3A2359BEC7094F2DB6
+// LINT_TAG 93EF4A27827F390FBCA25BF6635A78DAEBA1B62A1CE69BE28BBD6CBBAE22C4B0
 'use strict';
 import $log from 'hlog';
 import ncEscalationController from '../ncEscalation.controller';
@@ -17,7 +17,7 @@ class ncEscalationQueryController extends ncEscalationController {
         this.domain.escalationDataEdited = false;
         this.domain.disabledNavigationBar = false;
         this.queryData = [];
-        this.queryData.selectedStatus = ["NEW","SPR","WCA","WPD","WD","WA","WCL"];
+        this.queryData.selectedStatus = [ "NEW", "SPR", "WCA", "WPD", "WD", "WA", "WCL" ];
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         var self = this;
@@ -65,30 +65,28 @@ class ncEscalationQueryController extends ncEscalationController {
         if (this.queryData.selectedStatus) {
             this.domain.queriedData = this.queryData;
             let params = {
-                ncType: this.queryData.ncType ? this.queryData.ncType : null,
-                ncnumber: this.queryData.ncnumber ? this.queryData.ncnumber : null,
-                nextEscDate: this.queryData.nextEscDate ? this.queryData.nextEscDate : null,
-                businessUnit: this.userData.businessUnit,
-                selectedNcStatus: this.queryData.selectedStatus
-            }
+                "ncType":           this.queryData.ncType ? this.queryData.ncType : null,
+                "ncnumber":         this.queryData.ncnumber ? this.queryData.ncnumber : null,
+                "nextEscDate":      this.queryData.nextEscDate ? this.queryData.nextEscDate : null,
+                "businessUnit":     this.userData.businessUnit,
+                "selectedNcStatus": this.queryData.selectedStatus
+            };
             this.dataService.getNcListForEsca(params)
                 .then(data => {
                     $log.info('NonconformList: ', data);
                     if (data.data.message) {
                         this.warningMessage = data.data.message;
                         angular.element('#ncEscalationQueryWarningModal').modal('show');
-                    }
-                    else {
-                        this.domain.EscalationList = data.data.ncList;
+                    } else {
+                        this.domain.originalGridData = data.data.ncList;
                         this.domain.selectedEscalation = null;
                         this.navigateToListTab();
                     }
                 });
-        }else{
+        } else {
             this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
             angular.element('#ncEscalationQueryWarningModal').modal('show');
         }
-
     }
 
     navigateToListTab() {
@@ -101,25 +99,23 @@ class ncEscalationQueryController extends ncEscalationController {
         openNonconformanceFindForm(this);
     }
 
-    nonconformanceFindFormGridClickOK(rowData){
+    nonconformanceFindFormGridClickOK(rowData) {
         angular.element('#nonconformanceQuery').modal('hide');
         this.queryData.ncnumber = rowData.ncnumber;
     }
 
-
     //Find Form End
 
-    selectAllOpenStatus(){
-        if(!this.allOpenStatusSelected){
-            this.queryData.selectedStatus = ["NEW","SPR","WCA","WPD","WD","WA","WCL"];
+    selectAllOpenStatus() {
+        if (!this.allOpenStatusSelected) {
+            this.queryData.selectedStatus = [ "NEW", "SPR", "WCA", "WPD", "WD", "WA", "WCL" ];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
-        }else{
+        } else {
             this.queryData.selectedStatus = "";
             this.toggleBtn = this.vari[0].ALL_OPEN;
             this.allOpenStatusSelected = false;
         }
-
     }
 
     clearQueryData() {
