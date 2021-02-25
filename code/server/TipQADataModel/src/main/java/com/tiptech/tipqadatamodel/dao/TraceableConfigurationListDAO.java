@@ -1,4 +1,4 @@
-// LINT_TAG ED75E06AD6B90859682C0E385A51AB7C58039105B08EF9E7EE6780A37D128454
+// LINT_TAG CEE757598D1A2861D5CAE7C343C6F719920F6FD74B64A359E825B854DA13E7BE
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1022,7 +1022,5 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         return query.list();
     }
-
-}
 
 }
