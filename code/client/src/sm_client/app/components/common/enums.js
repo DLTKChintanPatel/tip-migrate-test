@@ -1,5 +1,5 @@
 
-// LINT_TAG 564DAEEE9B55918102610CDBB16026E33925105B2FE7DD4B660F123A1608C2D8
+// LINT_TAG E089A45B0175E091EFA936DF1AC940E5E368722EF7354F6DE8F77D300EFCB810
 'use strict';
 
 class Enums {
@@ -1494,6 +1494,10 @@ class Enums {
 
         this.CUSTOMER_MASTER_SITE_CODE_GRID_CONTAINER = 'customerMasterSiteCodeGridContainer';
         this.CUSTOMER_MASTER_SITE_CODE_GRID_GENERIC_NAME = 'customerMasterSiteCodeGridGenericName';
+    
+	//TC Mass Completion Approval Grod
+        this.TC_COMPLETION_APPROVAL_GRID_CONTAINER = "tcCompletionApprovalGridContainer";
+        this.TC_COMPLETION_APPROVA_GRID_GENERIC_NAME = "tcCompletionApprovalGridGenericName";
     }
 }
 
