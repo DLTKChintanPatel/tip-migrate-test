@@ -1,4 +1,4 @@
-// LINT_TAG 94BAD7AFA8C533F49560B4AA8D996BB8F86CC5D2A34D701E90E0BDBF95A0F408
+// LINT_TAG 9A685B1E7E653C46F1F9C6031027D510A2CAB494CC84176E09298475C9F2786
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -239,7 +239,7 @@ public class CustomerDAO {
 
         if (!StringHelper.isNullorEmpty(req.getCity())) {
             isQueryOnAddressFields = true;
-            if (req.getCity().contains("%") || req.getCity().contains(" ")) {
+            if (req.getCity().contains("%") || req.getCity().contains("_")) {
                 detachedCr.add(Restrictions.like("city", req.getCity()));
             } else {
                 detachedCr.add(Restrictions.eq("city", req.getCity()));
@@ -248,7 +248,7 @@ public class CustomerDAO {
 
         if (!StringHelper.isNullorEmpty(req.getState())) {
             isQueryOnAddressFields = true;
-            if (req.getState().contains("%") || req.getState().contains(" ")) {
+            if (req.getState().contains("%") || req.getState().contains("_")) {
                 detachedCr.add(Restrictions.like("state", req.getState()));
             } else {
                 detachedCr.add(Restrictions.eq("state", req.getState()));
@@ -257,7 +257,7 @@ public class CustomerDAO {
 
         if (!StringHelper.isNullorEmpty(req.getCountry())) {
             isQueryOnAddressFields = true;
-            if (req.getCountry().contains("%") || req.getCountry().contains(" ")) {
+            if (req.getCountry().contains("%") || req.getCountry().contains("_")) {
                 detachedCr.add(Restrictions.like("country", req.getCountry()));
             } else {
                 detachedCr.add(Restrictions.eq("country", req.getCountry()));
@@ -266,7 +266,7 @@ public class CustomerDAO {
 
         if (!StringHelper.isNullorEmpty(req.getHostAddressId())) {
             isQueryOnAddressFields = true;
-            if (req.getHostAddressId().contains("%") || req.getHostAddressId().contains(" ")) {
+            if (req.getHostAddressId().contains("%") || req.getHostAddressId().contains("_")) {
                 detachedCr.add(Restrictions.like("hostAddressId", req.getHostAddressId()));
             } else {
                 detachedCr.add(Restrictions.eq("hostAddressId", req.getHostAddressId()));
@@ -274,7 +274,7 @@ public class CustomerDAO {
         }
 
         if (!StringHelper.isNullorEmpty(req.getAppliesToFracas())) {
-            if (req.getAppliesToFracas().contains("%") || req.getAppliesToFracas().contains(" ")) {
+            if (req.getAppliesToFracas().contains("%") || req.getAppliesToFracas().contains("_")) {
                 cr.add(Restrictions.like("appliesToFracas", req.getAppliesToFracas()));
             } else {
                 cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
@@ -282,7 +282,7 @@ public class CustomerDAO {
         }
 
         if (!StringHelper.isNullorEmpty(req.getIssuingAgencyCode())) {
-            if (req.getIssuingAgencyCode().contains("%") || req.getIssuingAgencyCode().contains(" ")) {
+            if (req.getIssuingAgencyCode().contains("%") || req.getIssuingAgencyCode().contains("_")) {
                 cr.add(Restrictions.like("issuingAgencyCode", req.getIssuingAgencyCode()));
             } else {
                 cr.add(Restrictions.eq("issuingAgencyCode", req.getIssuingAgencyCode()));
@@ -290,7 +290,7 @@ public class CustomerDAO {
         }
 
         if (!StringHelper.isNullorEmpty(req.getEnterpriseIdentifier())) {
-            if (req.getEnterpriseIdentifier().contains("%") || req.getEnterpriseIdentifier().contains(" ")) {
+            if (req.getEnterpriseIdentifier().contains("%") || req.getEnterpriseIdentifier().contains("_")) {
                 cr.add(Restrictions.like("enterpriseIdentifier", req.getEnterpriseIdentifier()));
             } else {
                 cr.add(Restrictions.eq("enterpriseIdentifier", req.getEnterpriseIdentifier()));

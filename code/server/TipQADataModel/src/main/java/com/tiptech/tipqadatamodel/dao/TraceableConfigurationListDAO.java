@@ -1,4 +1,4 @@
-// LINT_TAG 366463BBB66D3D5BDCB43485611A51D554B1C8D745852368A3F0FC60A1312B64
+// LINT_TAG ED75E06AD6B90859682C0E385A51AB7C58039105B08EF9E7EE6780A37D128454
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
@@ -949,6 +950,57 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return response;
     }
 
+    @Transactional
+    public List<DuplicateInventoryForSingleUseItemNumberResultDTO> getDuplicateInventoryForLowerTCWarning(List<String> businessUnitList, String inventoryItemNumber, String partNumber, long ulsn, BigDecimal ulRev) {
+        StringBuilder sql = new StringBuilder(6144);
+
+        sql.append("SELECT SN_UPPER_LEVEL.UL_PART_NUMBER, \n");
+        sql.append("       SN_LOWER_LEVEL.LL_SERIAL_NUMBER, \n");
+        sql.append("       SN_LOWER_LEVEL.WORK_ORDER, \n");
+        sql.append("       SN_LOWER_LEVEL.LOT_CODE, \n");
+        sql.append("       SN_LOWER_LEVEL_EXT.INVENTORY_ITEM_NUMBER \n");
+        sql.append("FROM SN_LOWER_LEVEL \n");
+        sql.append("LEFT JOIN SN_UPPER_LEVEL \n");
+        sql.append("    ON SN_UPPER_LEVEL.ULSN = SN_LOWER_LEVEL.LL_ULSN \n");
+        sql.append("    AND SN_UPPER_LEVEL.UL_REV = SN_LOWER_LEVEL.UL_REV \n");
+        sql.append("    AND SN_UPPER_LEVEL.BUSINESS_UNIT = SN_LOWER_LEVEL.BUSINESS_UNIT \n");
+        sql.append("    AND SN_UPPER_LEVEL.R_STATUS = 'A' \n");
+        sql.append("LEFT JOIN SN_LOWER_LEVEL_EXT \n");
+        sql.append("    ON SN_LOWER_LEVEL_EXT.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK \n");
+        sql.append("WHERE SN_LOWER_LEVEL_EXT.INVENTORY_ITEM_NUMBER = :inventoryItemNumber \n");
+        sql.append("AND SN_LOWER_LEVEL.LL_PART_NUMBER = :partNumber \n");
+        sql.append("AND SN_LOWER_LEVEL.LL_ULSN = :ulsn \n");
+        sql.append("AND SN_LOWER_LEVEL.UL_REV = :ulRev \n");
+        sql.append("AND SN_LOWER_LEVEL.BUSINESS_UNIT IN :businessUnitList \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("ulsn", ulsn);
+        query.setParameter("ulRev", ulRev);
+
+        List<Object[]> queryResponse = query.list();
+
+        List<DuplicateInventoryForSingleUseItemNumberResultDTO> result = new ArrayList<>();
+
+        for(Object item[]: queryResponse) {
+            DuplicateInventoryForSingleUseItemNumberResultDTO addItem = new DuplicateInventoryForSingleUseItemNumberResultDTO();
+            int index = 0;
+            addItem.setUlPartNumber((String) item[index++]);
+            addItem.setLlSerialNumber((String) item[index++]);
+            addItem.setWorkOrder((String) item[index++]);
+            addItem.setLotCode((String) item[index++]);
+            addItem.setInventoryItemNumber((String) item[index++]);
+
+            result.add(addItem);
+        }
+
+        return result;
+    }
+
     public List<SnUpperLevel> getNonCompletedOrNonApprovedTraceableConfigurationList(String businessUnit) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_UPPER_LEVEL A\n");
@@ -970,5 +1022,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         return query.list();
     }
+
+}
 
 }

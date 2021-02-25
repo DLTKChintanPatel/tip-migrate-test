@@ -1,4 +1,4 @@
-// LINT_TAG 683AF897563855A0AE768F89262C1136C83D1FA6F561B6CBF04A0F54DE9A23A7
+// LINT_TAG 911FA41BF346C0C3AC517B48C585A2FF17560FFE90C992311F2338B74D2680FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
@@ -115,6 +116,8 @@ import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryMassUpdateRespObj;
+import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -1840,5 +1843,19 @@ public class TCMInventoryMasterService {
         }
 
         return tcmInventoryListDTO;
+    }
+
+    public ValidateInventoryForSingleUseItemNumberResponseDTO validateMatAllocForSingleUseItemNumber(ValidateInventoryForSingleUseItemNumberRequestDTO request) {
+        ValidateInventoryForSingleUseItemNumberResponseDTO response = new ValidateInventoryForSingleUseItemNumberResponseDTO();
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+
+        GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(request.getPartNumber(), businessUnitList);
+        List<DuplicateInventoryForSingleUseItemNumberResultDTO> duplicateInventoryForMatAllocList = new ArrayList<>();
+        if("T".equals(itemMasterExt.getTreatInventoryAsSingleItem())) {
+            duplicateInventoryForMatAllocList = tcmInventoryDAO.getDuplicateInventoryForMatAllocWarning(businessUnitList, request.getInventoryItemNumber(), request.getPartNumber());
+        }
+        response.setDuplicateInventoryForSingleUseItemNumberList(duplicateInventoryForMatAllocList);
+
+        return response;
     }
 }
