@@ -1,4 +1,4 @@
-// LINT_TAG 2A28FFB29770069E28BF595545AC00F6CC4A6E30AF79359EC9BA108998BD48E2
+// LINT_TAG 2D0064DDE6669D58160B1B7C41AE9DEF993AB21C22EFAC488E9519C130F0C4EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3848,6 +3848,10 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    doesSerialHaveScrapStatus(serial) {
+        return  lodash.get(this, 'domain.scrapStatusBySerial', {})[serial];
+    }
+
     snCompletionRight() {
         var selectedOpts = $('#unassignedSerial option:selected');
         if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
@@ -3873,6 +3877,19 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if (this.validateSnCompletionRight(serialNumbers)) {
             this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);
+        }
+    }
+
+    snCompletionRightAllBeforeLoadingModal() {
+        // similar method as above, but instead of JQuery using logic since ui is not loaded yet
+        let serialNumbers = lodash.get(this, 'domain.serialNumbers', [])
+            .filter(serial => !this.doesSerialHaveScrapStatus(serial));
+        let selectedOpts = serialNumbers.map(row => ({ "value": row })); // mocking
+        if (this.validateSnCompletionRight(serialNumbers)) {
+            this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);
+            if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
+                this.domain.isBatchRecordEdited = true;
+            }
         }
     }
 
@@ -11771,7 +11788,20 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
         this.domain.serialNumbersClickOK = this.selectSerialModalClickOk;
+        if (this.domain.serialNumbers && this.domain.serialNumbers.length == 1 && this.getOrderQtyOfGroupOrWorkOrder() == 1) {
+            this.snCompletionRightAllBeforeLoadingModal();
+        }
         angular.element("#serialCompletionModal").modal("show");
+    }
+
+    getOrderQtyOfGroupOrWorkOrder() {
+        let orderQuantity;
+        if (!this.objectIsEmpty(this.domain.selectedGroupManagementWoTabListingRow)) {
+            orderQuantity = this.domain.selectedGroupManagementWoTabListingRow.workOrderQty;
+        } else {
+            orderQuantity = this.domain.orderQty;
+        }
+        return orderQuantity;
     }
 
     setOpenSerialsForCompletion(serialNumbers) {
