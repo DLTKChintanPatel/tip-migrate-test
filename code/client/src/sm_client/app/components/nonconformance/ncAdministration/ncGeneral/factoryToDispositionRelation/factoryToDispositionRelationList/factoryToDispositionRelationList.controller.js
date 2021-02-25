@@ -1,9 +1,9 @@
-// LINT_TAG 5C353491F8D1F2282B82BB2A785AE032BB44C22DC34099A3A477343F7E1AD793
+// LINT_TAG B801EFBB4170572D9080CA8AB590B8A1E17D34FB7BCE0D529B31F3A014031AC0
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick,  getAllSortOptions } from '../../../../../grid/grid.controller';
 
 class factoryToDispositionRelationListController extends factoryToDispositionRelationController {
     constructor(factoryToDispositionRelationListService, dataService, $state, factorytodispositionrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -38,12 +38,17 @@ class factoryToDispositionRelationListController extends factoryToDispositionRel
             }
         });
 
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+
         this.activate();
     }
 
     activate() {
-        if (this.domain.factoryList) {
-            this.factoryListGridData = this.domain.factoryList;
+        if (this.domain.originalGridData) {
+            this.factoryListGridData = this.domain.originalGridData;
         }
     }
 
@@ -60,27 +65,64 @@ class factoryToDispositionRelationListController extends factoryToDispositionRel
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.selectedFactory == null) {
-                e.component.selectRowsByIndexes(0);
-                self.domain.selectedFactoryIndex = 0;
-                self.domain.selectedFactory = (self.domain.factoryList && self.domain.factoryList.length > 0) ? self.domain.factoryList[0] : {};
-                self.getFactoryData(self.domain.selectedFactory, false);
-            } else {
-                // if (self.domain.factoryList.length > 0) {
-                e.component.selectRowsByIndexes(self.domain.factoryList.indexOf(self.domain.selectedFactory));
-                self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(self.domain.selectedFactory);
-                self.domain.selectedFactory = self.domain.factoryList[self.domain.factoryList.indexOf(self.domain.selectedFactory)];
-                //}
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gridListContainer);
+            if (self.domain.originalGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = getAllSortOptions(dataGrid);
+
+                let lastSelectedRow = self.domain.selectedFactory;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && self.objectIsEmpty(lastSelectedRow)) {
+                    e.component.selectRowsByIndexes(0);
+                    self.selectedFactoryData = e.component.getSelectedRowsData(0)[0];
+                    if (self.selectedFactoryData) {
+                        self.domain.selectedFactoryIndex = 0;
+                        self.setRecord(self.selectedFactoryData);
+                    }
+                } else if (lastSelectedRow) {
+                    self.updateGridRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.factoryList = self.mapSource.store()._array;
+
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.factoryList = items;
+                            if (!self.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.domain.selectedFactory);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.selectedFactoryIndex = 0;
+                                    self.setRecord(self.domain.factoryList[self.domain.selectedFactoryIndex]);
+                                } else {
+                                    self.domain.selectedFactoryIndex = newCurrentRecordIndex;
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
+                }
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedFactory = self.domain.factoryList[self.domain.factoryList.indexOf(e.selectedRowsData[0])];
-            self.getFactoryData(self.domain.selectedFactory, false);
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -90,6 +132,7 @@ class factoryToDispositionRelationListController extends factoryToDispositionRel
                 } else {
                     self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(e.data);
                     self.domain.selectedFactory = e.data;
+                    self.updateGridRow();
                 }
             }
         };

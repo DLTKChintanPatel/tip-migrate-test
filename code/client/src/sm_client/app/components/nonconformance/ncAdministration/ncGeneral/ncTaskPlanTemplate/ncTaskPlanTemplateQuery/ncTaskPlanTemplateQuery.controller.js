@@ -1,4 +1,4 @@
-// LINT_TAG C60172099D992F8992E4042453B58DA9D53A235367750AEA2764970EA8A8DB45
+// LINT_TAG 38A6307571FE7DEEEACC56E089F66216343D8AFD2CFC2AA7A4C5F2F7D3731697
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -50,7 +50,7 @@ class ncTaskPlanTemplateQueryController extends ncTaskPlanTemplateController {
                     this.warningMessage = data.data.message;
                     angular.element('#generalTemplateNameWarningModal').modal('show');
                 } else {
-                    this.domain.templateNameList = data.data.templateNameList;
+                    this.domain.originalGridData = data.data.templateNameList;
                     this.domain.selectedTemplateName = null;
                     this.navigateToListTab();
                 }
@@ -83,21 +83,11 @@ class ncTaskPlanTemplateQueryController extends ncTaskPlanTemplateController {
             "templateUlsn":            this.domain.selectedTemplateName.templateUlsn
         };
         this.dataService.deleteTaskPlanUpperData(params).then(data => {
-            for (let i = 0; i < this.domain.templateNameList.length; i++) {
-                if (this.selectedTemplateName.templateName === this.domain.templateNameList[i].templateName) {
-                    this.domain.templateNameList.splice(i, 1);
-                    if (i === 0) {
-                        this.domain.selectedTemplateNameIndex = 0;
-                    } else {
-                        this.domain.selectedTemplateNameIndex = i - 1;
-                    }
-                    if (this.domain.templateNameList.length > 0) {
-                        this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
-                    }
-                    this.domain.disabledNavigationBar = false;
-                    break;
-                }
+            this.removeFromGrid();
+            if (this.domain.templateNameList.length > 0) {
+                this.setRecord(this.domain.templateNameList[this.domain.selectedTemplateNameIndex]);
             }
+            this.domain.disabledNavigationBar = false;
         });
         this.DeleteTaskCodeUpperData = false;
     }

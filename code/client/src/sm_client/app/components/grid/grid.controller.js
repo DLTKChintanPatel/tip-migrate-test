@@ -1,4 +1,4 @@
-// LINT_TAG 23A8AC426AC74BA1BE8C7F9A0F68C9A0ED92A80C34C606B7199767E1BD07FEFA
+// LINT_TAG 578929C09076D00DD49632A1ABE73455752781EAE73A258F19B0B45DDA48DF31
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -31,7 +31,7 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element( '#pivotGrid' ).modal( 'show' );
                     var pivotGridInstance = $( "#pivotgridcontainer" ).dxPivotGrid( "instance" );
-                    if(pivotGridInstance) {
+                    if (pivotGridInstance) {
                         let dataSource = pivotGridInstance.getDataSource();
                         //Hold execution until pivot grid popup open completely
                         setTimeout( function () {
@@ -39,7 +39,7 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
                                 pivotGridInstance.getFieldChooserPopup().show();
                             }
                         }, 250 );
-                }
+                    }
                 }, 0);
             }
         }
@@ -786,6 +786,25 @@ export function focusGridCell(container, rowIndex, dataField) {
     if (grid) {
         grid.focus(grid.getCellElement(rowIndex, dataField));
     }
+}
+
+export function getAllSortOptions(dataGrid) {
+    let sortOptions = [];
+    if (dataGrid) {
+        const dataSource = dataGrid.getDataSource();
+        let groupOptions = dataSource ? dataSource.group() : [];
+        let currentSortOptions = dataSource ? dataSource.sort() : [];
+        if (groupOptions) {
+            sortOptions.push(...groupOptions);
+        }
+        if (currentSortOptions) {
+            sortOptions.push(...currentSortOptions);
+        }
+    }
+    if (sortOptions.length == 0) {
+        sortOptions = null;
+    }
+    return sortOptions;
 }
 
 export default GridController;

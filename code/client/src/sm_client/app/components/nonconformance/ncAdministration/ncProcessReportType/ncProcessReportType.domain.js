@@ -1,10 +1,10 @@
-// LINT_TAG 71E836EE7C0D135067A83BEFB6FBF6F18AD558FFCCF7E0F396F6A34349318E58
+// LINT_TAG 13D09389F978C0A4B7B57A61A84531F4ABB920BFC2547BFD8360146CF3AAF05E
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
 
 const AP = new WeakMap();
-class ncProcessReportTypeDomain{
+class ncProcessReportTypeDomain {
     constructor () {
         AP.set( this, {} );
         this.mapSource = [];
@@ -14,20 +14,21 @@ class ncProcessReportTypeDomain{
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentProcessReportGridResults = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

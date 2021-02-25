@@ -1,4 +1,4 @@
-// LINT_TAG 90E15C51F19A5C3C4D9CF41C6CEA907E47183397B72B0C02CE7874E8450F9795
+// LINT_TAG 841A8EED8F1A846C7A676394849BFEB4E0391C6E125067F05F7EB5B1767D9EB0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -56,32 +56,28 @@ class NcTaskPlanTemplateController extends ComponentController {
     prevRecord() {
         if (this.domain.templateNameList && this.domain.templateNameList.length > 1 && this.domain.selectedTemplateNameIndex > 0) {
             this.domain.selectedTemplateNameIndex--;
-            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
-            this.getTemplateNameData(this.domain.selectedTemplateName);
+            this.setRecord(this.domain.templateNameList[this.domain.selectedTemplateNameIndex]);
         }
     }
 
     nextRecord() {
         if (this.domain.templateNameList && this.domain.templateNameList.length > 1 && this.domain.selectedTemplateNameIndex < this.domain.templateNameList.length - 1) {
             this.domain.selectedTemplateNameIndex++;
-            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
-            this.getTemplateNameData(this.domain.selectedTemplateName);
+            this.setRecord(this.domain.templateNameList[this.domain.selectedTemplateNameIndex]);
         }
     }
 
     firstRecord() {
         if (this.domain.templateNameList && this.domain.templateNameList.length > 1) {
             this.domain.selectedTemplateNameIndex = 0;
-            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
-            this.getTemplateNameData(this.domain.selectedTemplateName);
+            this.setRecord(this.domain.templateNameList[this.domain.selectedTemplateNameIndex]);
         }
     }
 
     lastRecord() {
         if (this.domain.templateNameList && this.domain.templateNameList.length > 1) {
             this.domain.selectedTemplateNameIndex = this.domain.templateNameList.length - 1;
-            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
-            this.getTemplateNameData(this.domain.selectedTemplateName);
+            this.setRecord(this.domain.templateNameList[this.domain.selectedTemplateNameIndex]);
         }
     }
 
@@ -123,6 +119,11 @@ class NcTaskPlanTemplateController extends ComponentController {
         return result;
     }
 
+    setRecord(record) {
+        this.domain.selectedTemplateName = record;
+        this.getTemplateNameData(this.domain.selectedTemplateName);
+    }
+
     addTemplateNameData() {
         this.Scope.$broadcast('ADD_NEW_TEMPLATE');
         this.domain.disabledNavigationBar = true;
@@ -140,6 +141,20 @@ class NcTaskPlanTemplateController extends ComponentController {
 
     deleteTemplateNameData() {
         this.Scope.$broadcast('DELETE_NEW_TEMPLATE');
+    }
+
+    removeFromGrid() {
+        this.domain.templateNameList.splice(this.domain.selectedTemplateNameIndex, 1);
+        let deleteIndex = this.findIndexFromList(this.domain.originalGridData, this.domain.selectedTemplateName, 'ncTaskPlanTemplateUppPk');
+        if (deleteIndex >= 0) {
+            this.domain.originalGridData.splice(deleteIndex, 1);
+            if (this.domain.templateNameList.length == 0) {
+                this.domain.selectedTemplateNameIndex = 0;
+                this.domain.selectedTemplateName = null;
+            } else if (this.domain.selectedTemplateNameIndex == this.domain.templateNameList.length) {
+                this.domain.selectedTemplateNameIndex--;
+            }
+        }
     }
 }
 export default NcTaskPlanTemplateController;

@@ -1,9 +1,9 @@
-// LINT_TAG 469CD1DDCF9DD59CBFFEA99C79CD2A0AA3D952F4D91506BD3FEEDB176F060540
+// LINT_TAG C6B1CAE7870890D36E79B2999CAF0F581D7FA52B7B0649C9DEB9EA782A6809B2
 'use strict';
 import $log from 'hlog';
 import DispositionCodeController from '../dispositionCode.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 
 class DispositionCodeListController extends DispositionCodeController {
     constructor(dispositionCodeListService, dataService, $state, dispositioncodedomain, $stateParams, $q, $scope, $location, $timeout, dispositioncodeservice) {
@@ -23,16 +23,27 @@ class DispositionCodeListController extends DispositionCodeController {
         let self = this;
 
         this.routingListGridData = [];
-        if (this.domain.originalGridData) {
-            this.routingListGridData = this.domain.originalGridData;
-        }
+        this.loadData();
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.loadData();
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+            self.loadData();
             self.updateGridRow();
         } );
+
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+    }
+
+    loadData() {
+        if (this.domain.originalGridData) {
+            this.routingListGridData = this.domain.originalGridData;
+        }
     }
 
     updateGridRow() {
@@ -48,25 +59,64 @@ class DispositionCodeListController extends DispositionCodeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            var keys = e.component.getSelectedRowKeys();
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gridListContainer);
             if (self.domain.originalGridData.length > 0) {
-                if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = getAllSortOptions(dataGrid);
+
+                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 && self.objectIsEmpty(lastSelectedRow)) {
                     e.component.selectRowsByIndexes( 0 );
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    self.dispositionRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.dispositionRowData) {
+                        self.domain.currentRecordIndex = 0;
+                        self.domain.currentSelectedRecord = self.dispositionRowData;
+                    }
+                } else if (lastSelectedRow) {
+                    self.updateGridRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentDispositionCodeGridResults = self.mapSource.store()._array;
+
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentDispositionCodeGridResults = items;
+                            if (!self.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.setRecord(self.domain.currentDispositionCodeGridResults[self.domain.currentRecordIndex]);
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -74,8 +124,9 @@ class DispositionCodeListController extends DispositionCodeController {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();
                 } else {
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentRecordIndex = self.domain.currentDispositionCodeGridResults.indexOf(e.data);
                     self.domain.currentSelectedRecord = e.data;
+                    self.updateGridRow();
                 }
             }
         };
