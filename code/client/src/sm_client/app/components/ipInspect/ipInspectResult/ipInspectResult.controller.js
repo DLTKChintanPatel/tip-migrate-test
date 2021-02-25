@@ -2510,7 +2510,7 @@ class IpInspectResultController extends IpInspectController {
             if (row.serialNum) {
                 transactSN = lodash.find( this.serialList, { 'serialNum': row.serialNum } );
             } else if (row.lotCode) {
-                transactSN = lodash.find( this.serialList, { 'lotCode': row.lotCode } );
+                transactSN = lodash.find( this.serialList, { 'lotCode': row.lotCode, 'ipTransactPk' : row.ipTransactPk } );
             } else if (row.dateCode) {
                 transactSN = lodash.find( this.serialList, { 'dateCode': row.dateCode } );
             } else if (row.heatCode) {
