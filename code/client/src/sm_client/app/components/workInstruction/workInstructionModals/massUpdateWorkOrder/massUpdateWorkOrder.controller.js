@@ -1,4 +1,4 @@
-// LINT_TAG BEAEE9560962F978B37EE1B02EA8A189CB62354ECFDA3308BAEF7EA016CD38A5
+// LINT_TAG 862321CDC8C134140083AA59DD4082A0EAE57A80EB1EAD67E6D71E8EB7FE94F0
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -164,6 +164,14 @@ class MassUpdateWorkOrderController {
             "stepOrderSub":  this.specificInstruction.stepOrderSub,
             "operationCode": this.specificInstruction.operationCode,
         };
+        if (this.changeEventMassUpdateData) {
+            params = {
+                ...params,
+                "planNumber": this.changeEventMassUpdateData.planNumber,
+                "planRevision": this.changeEventMassUpdateData.planRevision,
+                "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
+            };
+        }
         return this.dataService.getOpenWorkOrdersForWorkInstructionMassUpdate(params).then(result => result.data)
             .then(data => {
                 if (data.message) {
@@ -174,8 +182,6 @@ class MassUpdateWorkOrderController {
                         data.workOrderList.forEach(record => {
                             let row = record;
                             if (row.workOrder !== this.changeEventMassUpdateData.workOrder &&
-                                row.planNumber == this.changeEventMassUpdateData.planNumber &&
-                                row.planRevision == this.changeEventMassUpdateData.planRevision &&
                                 (row.changeEventParentWorkOrder == null || row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder)) {
                                 row.selected = (row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder);
                                 this.upperGridData.push(row);
