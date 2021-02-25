@@ -1,4 +1,4 @@
-// LINT_TAG 9807D64EF10768A5B8010FE0FD29B3C17D6A9D04738107807EBB6BC4C727F1EA
+// LINT_TAG E86F58C2D87A485B8CE341B6A555ED985CF887107054B53C7C58E272706C98F1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1217,7 +1217,7 @@ public class WorkOrderDAO extends BaseDAO {
         StringBuffer sb = new StringBuffer(2048);
         sb.append("SELECT GWOOS.OPERATION_CODE, GWOOS.STEP_ORDER, GWOOS.STEP_ORDER_SUB, \n");
         sb.append("    GWOOS.OPERATION_STATUS, GOP.PREVENT_IF_PRIOR_INCOMPLETE, GWOOS.LAUNCH_EXTERNAL_TYPE,  \n");
-        sb.append("    GWOOS.ALT_OPERATION \n");
+        sb.append("    GWOOS.ALT_OPERATION, GWOOS.ALTERNATE_GRP \n");
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS GWOOS \n");
         sb.append(" LEFT JOIN G_WORK_ORDERS ");
         sb.append(" ON G_WORK_ORDERS.WORK_ORDER = GWOOS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = GWOOS.BUSINESS_UNIT ");
@@ -1264,6 +1264,7 @@ public class WorkOrderDAO extends BaseDAO {
             dto.setPreventIfPriorIncomplete( (String) element[4] );
             dto.setLaunchExternalType((String) element[5]);
             dto.setAltOperation((String) element[6]);
+            dto.setAlternateGrp(element[7] == null ? null : ((BigDecimal) element[7]).longValue());
 
             response.add(dto);
         }
