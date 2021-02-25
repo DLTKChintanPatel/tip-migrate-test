@@ -863,6 +863,7 @@ class IpInspectResultController extends IpInspectController {
 
         // update existing record
         exist.quantity = newQty;
+        this.dataModified();
     }
 
     warnClick () {
