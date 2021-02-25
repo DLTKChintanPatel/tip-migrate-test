@@ -1,4 +1,4 @@
-// LINT_TAG E4A2255B7F87147BBF4EB8DBE5A519BDD94C9E764ED7A293D54B14E1BFB2E15B
+// LINT_TAG CD4037CDE580413FA86C07A68AB54FD8FD448424B7C858A3754970171F93D4E4
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -576,8 +576,8 @@ class TcListController extends TraceableConfigurationController {
                 }
             });
             let params = {
-                "deviceApprovalListToComplete": tcToApproveList,
-                "businessUnit":                 this.userData.businessUnit
+                "deviceApprovalListToApprove": tcToApproveList,
+                "businessUnit":                this.userData.businessUnit
             };
             this.tcListService.massApproveTc(params).then(data => {
                 if (data.message) {
