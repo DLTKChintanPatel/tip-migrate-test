@@ -10188,3 +10188,4 @@ APPROVAL_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_APPROVED_INDIVIDUALLY=The Ap
 COMPLETION_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_COMPLETE_INDIVIDUALLY=The Completion function is now Complete. Please review any Traceable Configurations that failed validation and complete individually
 ALL_ELIGIBLE_TC_NOT_COMPLETE_WILL_COMPLETE_UPON_SUCCESSFUL_VALIDATION=All eligible Traceable Configurations not complete will be processed to complete upon successful completion validation. Do you wish to continue?
 ALL_ELIGIBLE_TC_NOT_APPROVED_WILL_BE_APPROVED_UPON_SUCCESSFUL_VALIDATION=All eligible Traceable Configurations not Approved will be processed to Approved upon successful Device Approval validation. Do you wish to continue?
+WARN_LOGIN_ID_PERSONNEL_MASTER = There are other Personnel Master records with a LoginID of '%1%'. \n Pressing 'Yes' will remove these records and any associated records. Do you wish to continue?

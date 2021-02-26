@@ -1358,8 +1358,16 @@ public class TrainingManagementDAO extends BaseDAO {
         TmPersonnelBum tmPersonalBum = (TmPersonnelBum) cr.uniqueResult();   
         return tmPersonalBum;        
     }
-    
-    
+
+    public List<TmPersonnelBumAudit> getTmPersonalBumAudit (long pisn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnelBumAudit.class);
+        cr.add(Restrictions.eq("pisn", pisn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<TmPersonnelBumAudit> tmPersonalBumList = cr.list();
+        return tmPersonalBumList;
+    }
+
     public void saveUpdateObject(Object object) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
