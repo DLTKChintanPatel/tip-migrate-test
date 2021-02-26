@@ -1,4 +1,4 @@
-// LINT_TAG 8E6869BFE73F6F80803F91B9F754D19832E4E7135DD58A72D1EC793EA0FE4DAE
+// LINT_TAG 6D9BB55CD5141B6B8FF5A2DED69644D4077BC543B69E1AA12F5270F01CD44123
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11504,7 +11504,7 @@ class ShopFloorExecutionController extends ComponentController {
             });
             return;
         }
-        if (((this.snSetup.cnfgLSnValidate != 'O' && this.snSetup.cnfgLSnValidate != 'N') && !this.selectedSerialNumber) || !this.selectedLotCode) {
+        if (((this.snSetup.cnfgLSnValidate != 'O' && this.snSetup.cnfgLSnValidate != 'N') && !this.selectedSerialNumber) || (!this.selectedLotCode && this.currentLowerRecord.traceByLotCode == 'T')) {
             this.domain.messageDialogBoxService.show(this.getVariMessage('THE_ASSOCIATED_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_CAN_OCCUR'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let rowdata = this.currentLowerRecord;
