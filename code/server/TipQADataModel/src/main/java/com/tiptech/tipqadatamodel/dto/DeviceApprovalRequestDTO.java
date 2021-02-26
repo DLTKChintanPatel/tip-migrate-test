@@ -1,4 +1,4 @@
-// LINT_TAG 4418012B62134B422D7DFCC92B7D15F85D9CA5C3DC30500174D1DE46A7680591
+// LINT_TAG C8AB214F22A755EE06513BB0C5600617D17A3FCBE71F7DE3F6214150B5671046
 package com.tiptech.tipqadatamodel.dto;
 
 
@@ -24,6 +24,7 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
 //    private Boolean isCheckOpenNC;
 //    private Boolean isCheckClosedNonAcceptedDispoNC;
     private String inventoryItemNumber;
+    private long ulsn;
 
     public DeviceApprovalRequestDTO() {
         this.checkException = false;
@@ -152,6 +153,14 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
 
     public void setInventoryItemNumber(String inventoryItemNumber) {
         this.inventoryItemNumber = inventoryItemNumber;
+    }
+
+    public long getUlsn() {
+        return ulsn;
+    }
+
+    public void setUlsn(long ulsn) {
+        this.ulsn = ulsn;
     }
 
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG 4B41F913976708A4FECAF1E2EA65FE41102F47F4E0666CAA7A2838ACBDE3A23C
+// LINT_TAG BFEC98C01B73DEA433DB2A5B5766C5FCDA48C2ADBAC037A158B349EE0FF089F9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -917,6 +917,33 @@ public class InspectionService {
         }
     }
 
+    private boolean isSameAlternateGroup(WorkOrderOperationStepDTO woOpStepResult1, WorkOrderOperationStepDTO woOpStepResult2) {
+        if(woOpStepResult1 == null || woOpStepResult2 == null) {
+            return false;
+        }
+        return woOpStepResult1.getAlternateGrp() != null && woOpStepResult1.getAlternateGrp().equals(woOpStepResult2.getAlternateGrp());
+    }
+
+    private Boolean isIncompletePriorStepOrder(WorkOrderOperationStepDTO woOpStep, List<WorkOrderOperationStepDTO> woOpStepRelList) {
+        return (!("T".equals(woOpStep.getPreventIfPriorIncomplete()) && isAlternateGroupComplete(woOpStep, woOpStepRelList) )
+                && (!"C".equals(woOpStep.getOperationStatus())  && !"P".equals(woOpStep.getLaunchExternalType())));
+    }
+
+    private boolean isAlternateGroupComplete(WorkOrderOperationStepDTO woOpStep, List<WorkOrderOperationStepDTO> woOpStepRelList) {
+        Long alternateGroup = woOpStep.getAlternateGrp();
+        if(alternateGroup == null) {
+            return false;
+        }
+        boolean isComplete = false;
+        for(WorkOrderOperationStepDTO woOpStepResult : woOpStepRelList) {
+            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && "C".equals(woOpStepResult.getOperationStatus())) {
+                isComplete = true;
+                break;
+            }
+        }
+        return isComplete;
+    }
+
     public IPInspectionResponseDTO createIpRecord ( IPInspectionResponseDTO req ) throws Exception, Throwable {
         
         IPInspectionResponseDTO response = new IPInspectionResponseDTO();
@@ -950,6 +977,14 @@ public class InspectionService {
         if(!isNullorEmpty(req.getIpRec().getWorkOrder()) && !isNull(req.isIsFromSfe()) && (req.isIsFromSfe() == true)){
             gWorkOrders = workOrderDAO.getGWorkOrder( reqRec.getWorkOrder(), reqRec.getBusinessUnit() );
             List<WorkOrderOperationStepDTO> opStepList = workOrderDAO.getWorkOrderOperationsList( reqRec.getWorkOrder(), gWorkOrders.getRouteRev(), buList );
+
+            WorkOrderOperationStepDTO selectedWorkOrderOperationStep = opStepList.stream()
+                    .filter(operationStep -> operationStep.getOperationCode().equals(reqRec.getOperationCode())
+                            && operationStep.getStepOrder().equals(reqRec.getStepOrder())
+                            && operationStep.getStepOrderSub().equals(reqRec.getStepOrderSub()))
+                    .findFirst()
+                    .orElse(null);
+
             boolean prevMustComplete = false;
             boolean prevComplete = true;
             for ( WorkOrderOperationStepDTO step : opStepList ) {
@@ -959,9 +994,7 @@ public class InspectionService {
                     prevMustComplete = "T".equals( step.getPreventIfPriorIncomplete() );
                     break;
                 }
-                prevComplete = prevComplete && ("C".equals( step.getOperationStatus() )
-                        || ("P".equals(step.getLaunchExternalType()) &&  step.getStepOrder().equals( reqRec.getStepOrder() )))
-                        || ("A".equals( step.getOperationStatus() ) && "Y".equals(step.getAltOperation()));
+                prevComplete = prevComplete && (isSameAlternateGroup(selectedWorkOrderOperationStep, step) || !isIncompletePriorStepOrder(step, opStepList));
             }
             if ( prevMustComplete && !prevComplete ) {
                 response.setMessage( "PREVIOUS_STEPS_MUST_COMPLETE" );
