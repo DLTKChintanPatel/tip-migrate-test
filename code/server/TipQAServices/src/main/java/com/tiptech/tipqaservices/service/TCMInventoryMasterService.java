@@ -1,4 +1,4 @@
-// LINT_TAG 911FA41BF346C0C3AC517B48C585A2FF17560FFE90C992311F2338B74D2680FE
+// LINT_TAG 202828F6F2C676D4548390D18246E9B5626DBDC8F0F36E4DB6C360E36E3B2871
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -502,7 +502,7 @@ public class TCMInventoryMasterService {
 
         TipUtils.dateEqual(now, now);
         Long days = partObj.getShelfLife();
-        if (req.isIsNew() && reqInventory.getShelfLifeExpirationDate() == null) {
+        if ((days == null || (days != null && days != 0)) && req.isIsNew() && reqInventory.getShelfLifeExpirationDate() == null) {
             int idays = (days == null) ? 0 : days.intValue();
             Calendar cal = Calendar.getInstance();
             if ( inventory.getManufactureDate() != null ) {
