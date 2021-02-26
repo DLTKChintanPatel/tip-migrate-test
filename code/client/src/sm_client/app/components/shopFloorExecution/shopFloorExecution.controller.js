@@ -1,4 +1,4 @@
-// LINT_TAG F6A2BD08D316A568BE9D316A018739A6740B929B2AEA58EA8709057F39F861DB
+// LINT_TAG 773692753724AE95DF41CC08A456C721DA2FC1527AB151A16C73E55682ACAB27
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -265,7 +265,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         $(document).ready(() => {
             $("#supervisorOverride").keyup((event) => {
-                if (!self.expirationWarningFromMaterialAllocationLoad && "shopfloorexecution" === self.name) {
+                if ("shopfloorexecution" === self.name) {
                     self.checkAuthenticationModalEvent(self, event, document.activeElement.id, 'supervisorOverride');
                 }
             });
@@ -1829,6 +1829,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.drawRedBorder = false;
         this.materialExpirSupOverrideFlag = true;
         angular.element("#supervisorOverride").modal("show");
+        $("#loginIdInput").trigger("focus");
+        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            $("#loginIdInput").select();
+        }
     }
 
     openSupervisorOverrideModal() {
