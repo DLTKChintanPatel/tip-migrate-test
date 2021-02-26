@@ -1,4 +1,4 @@
-// LINT_TAG 773692753724AE95DF41CC08A456C721DA2FC1527AB151A16C73E55682ACAB27
+// LINT_TAG 8E6869BFE73F6F80803F91B9F754D19832E4E7135DD58A72D1EC793EA0FE4DAE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10686,6 +10686,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.cancelRecordTraceability();
         }
         this.clearInventoryItemNumberdata();
+        this.clearTransactMaterialSerialLotCodeData();
         angular.element("#transactMaterialModal").modal("hide");
     }
 
