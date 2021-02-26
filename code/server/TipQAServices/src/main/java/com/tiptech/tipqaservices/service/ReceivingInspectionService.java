@@ -2648,10 +2648,9 @@ public class ReceivingInspectionService {
                 for (RiTransact rt : req.getSerialList()) {
                     if (rt.getRiTransactPk() != 0) {
                         transactMinInfo(rt, riRecord);
+                        rt.setWhoResp(userInfo.getLoginId());
+                        riTransactDAO.saveRiTransact(session, rt);
                     }
-
-                    rt.setWhoResp(userInfo.getLoginId());
-                    riTransactDAO.saveRiTransact(session, rt);
                 }
             }
         }
