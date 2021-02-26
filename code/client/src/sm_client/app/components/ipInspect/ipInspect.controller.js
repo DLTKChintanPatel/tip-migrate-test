@@ -1,4 +1,4 @@
-// LINT_TAG 370BCD010AA9716E4706366A2C4F9D6B323754031813AD5FDEFB1BD256374D5D
+// LINT_TAG EC8EC67C44F63AB7D8B0DDFB6EFA827AEFFF318B62F753DF3992E4AC888655BE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2201,7 +2201,7 @@ class IpInspectController extends ComponentController {
                 "typeCode":      self.newRec.typeCode
             };
             $log.info( "Get fai ip records if any" );
-            if(ipparam.partNumber) {
+            if (ipparam.partNumber) {
                 self.dataService.findFaiIpRecords( ipparam ).then ( res => {
                     $log.info( "faiFindIpRecords data: ", res );
                     self.faiRecs = res.data.faiDetailList ? res.data.faiDetailList : [];
@@ -2227,7 +2227,7 @@ class IpInspectController extends ComponentController {
                         this.headerText();
                         angular.element ( "#ipCreateModal" ).modal( "show" );
                     }
-    
+
                     if ( self.faiRecs.length > 0 && !fai_complete ) {
                         let msg = self.vari[0].FAI_ON_FILE;
                         self.setIpInspectYesNoMessage( msg );
@@ -2258,10 +2258,7 @@ class IpInspectController extends ComponentController {
         if ( row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" ) {
             let selectedRowIndex = gridData.indexOf( row );
             for ( let i = 0;i < selectedRowIndex;i++ ) {
-                if ( gridData[i].operationStatus != "C"
-                && (gridData[i].launchExternalType != "P"
-                || (gridData[i].launchExternalType == "P"  && gridData[i].stepOrder != row.stepOrder))
-                && (gridData[i].operationStatus != "A" || gridData[i].altOperation != "Y")) {
+                if (this.isIncompletePriorStepOrder(gridData[i], gridData) && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp)) {
                     response = gridData[i].operationCode;
                     this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
                     // break;
@@ -2269,6 +2266,20 @@ class IpInspectController extends ComponentController {
             }
         }
         return response;
+    }
+
+    isIncompletePriorStepOrder(operationStep, operationStepList) {
+        return (!(operationStep.preventIfPriorIncomplete == "T" && this.isAlternateGroupComplete(operationStep, operationStepList))
+            && (operationStep.operationStatus != "C" && operationStep.launchExternalType != "P"));
+    }
+
+    isAlternateGroupComplete(operationStep, operationStepList) {
+        let alternateGrp = operationStep.alternateGrp;
+        if (alternateGrp === null || alternateGrp === undefined) {
+            return false;
+        }
+        let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && operation.operationStatus === "C");
+        return !!completedAlternateOperation;
     }
 
     // User pushed the + button on the IP Inspect nav bar

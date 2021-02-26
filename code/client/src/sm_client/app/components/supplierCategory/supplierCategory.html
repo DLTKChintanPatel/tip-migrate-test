@@ -520,7 +520,19 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:200px" ng-attr-title="{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}">{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}</label>
                     <hr class="sqm-hr">
                     <label ng-attr-title="{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}" ><input type="checkbox" class="sqm-checkbox" ng-model="vm.useNcScales"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS, 'Use_NC_Scales_for_Calculations', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:58')"/>{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}</label>
-                    <tipgrid gridcontainer="vm.ncScaleGridContainer" gridconfig="vm.ncScaleGridConfig" results="vm.ncScaleData" gridcanedit="vm.ncScaleGridCanEdit"></tipgrid>
+                    <tipgrid 
+                        gridcontainer="vm.ncScaleGridContainer" 
+                        gridconfig="vm.ncScaleGridConfig" 
+                        results="vm.ncScaleData"
+                        gridcanedit="vm.ncScaleGridCanEdit"
+                        stategenericname="vm.ncScaleGridGenericName"
+                        lang="vm.vari[0]"
+                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncScaleGridContainer]"
+                        securitygroups="vm.securityGroups" 
+                        savestate="vm.saveGridConfigOkClick"
+                        deletestate="vm.onGridConfigDeleteClick" 
+                        pagescope="vm" >
+                    </tipgrid>
                 </div>
                 <div class="col-md-7 col-sm-12">  
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:200px" ng-attr-title="{{vm.vari[0].NONCONFORMANCE_WEIGHT}}">{{vm.vari[0].NONCONFORMANCE_WEIGHT}}</label>
