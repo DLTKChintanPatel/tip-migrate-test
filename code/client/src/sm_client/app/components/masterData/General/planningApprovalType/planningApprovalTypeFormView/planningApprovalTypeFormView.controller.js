@@ -6,8 +6,10 @@ import GridController from '../../../../grid/grid.controller';
 //import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import {
     getGridInstance,
+    gridGetSelectedRowKeys,
     getToolBarConfig,
     initGridStateStoring,
+    getQueryConfig,
     gridDoubleClick
 } from '../../../../grid/grid.controller';
 
@@ -242,6 +244,21 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.planningApprovalTypeFormViewService.getGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editable = false;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.enableAppearanceFocusedRow = true;
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 500;
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": this.gridCanEdit,
+        };
         //Add custom Columns
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
@@ -274,7 +291,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                                 }
                             });
                         let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                        style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click = "vm.openFindForm(${options.rowIndex})">`;
                         template += `</i>`;
                         container.append(self.$compile(template)(self.scope));
@@ -404,10 +421,16 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-
             //On Editing mode, disable the filter/sort/grouping
             $log.info('onContentReady', e);
             let grid = getGridInstance(self.gridParameters.containerName);
+            let lastSelectedRow = self.currentSelectedRecord;
+            let keys = grid.getSelectedRowKeys();
+            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                e.component.selectRowsByIndexes(0);
+            } else if (lastSelectedRow) {
+                this.changeSelectedRow();
+            }
             let visibleItems = grid.getDataSource().items();
             self.visibleItems = visibleItems;
         };

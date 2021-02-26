@@ -1,4 +1,4 @@
-// LINT_TAG F6A2BD08D316A568BE9D316A018739A6740B929B2AEA58EA8709057F39F861DB
+// LINT_TAG 8E6869BFE73F6F80803F91B9F754D19832E4E7135DD58A72D1EC793EA0FE4DAE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -265,7 +265,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         $(document).ready(() => {
             $("#supervisorOverride").keyup((event) => {
-                if (!self.expirationWarningFromMaterialAllocationLoad && "shopfloorexecution" === self.name) {
+                if ("shopfloorexecution" === self.name) {
                     self.checkAuthenticationModalEvent(self, event, document.activeElement.id, 'supervisorOverride');
                 }
             });
@@ -1829,6 +1829,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.drawRedBorder = false;
         this.materialExpirSupOverrideFlag = true;
         angular.element("#supervisorOverride").modal("show");
+        $("#loginIdInput").trigger("focus");
+        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            $("#loginIdInput").select();
+        }
     }
 
     openSupervisorOverrideModal() {
@@ -10682,6 +10686,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.cancelRecordTraceability();
         }
         this.clearInventoryItemNumberdata();
+        this.clearTransactMaterialSerialLotCodeData();
         angular.element("#transactMaterialModal").modal("hide");
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CD094F9D8D38BC54934F09EF263989D92AD530D88986D2072D4CA634E13EAB38
+// LINT_TAG 5B6BC7D898FF893230E9D477A0705D42CBC82253FDE7422506F4959B3CC21D02
 'use strict';
 import $log from 'hlog';
 
@@ -468,7 +468,7 @@ class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'issuedQuantity',
                 "dataType":     'number',
-                "allowEditing": userCanEdit,
+                "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang.ISSUED_QUANTITY
             },
             {
