@@ -1,4 +1,4 @@
-// LINT_TAG 5A69AE1187A92D7FE99161B3F0CC8DE6F0E5E5DD1FA7904F32F1534D936687D3
+// LINT_TAG D043C9D0D2E0FD0330D4974D7296798CBD42978931EB549CDF64C7D404CB12BB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -1103,7 +1103,7 @@ public class AttachmentsDAO extends BaseDAO {
     }
 		
     @Transactional
-    public AttachmentResponseDTO vupdateAttachment(AttachmentUpdateRequestDTO aRequest) throws SQLException {
+    public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest) throws SQLException {
         if (aRequest.getReuseAttachGrp() == true) {
                 return updateAttachment(aRequest, aRequest.getAttachmentGrp());
         } else {
