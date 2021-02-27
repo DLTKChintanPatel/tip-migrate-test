@@ -6333,20 +6333,6 @@ public class InspectionService {
                 }
             }
         }
-
-
-        for(SerialDTO serial : req.getSerialList()) {
-            List<IPInspectRecord> ipTranceList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), serial.getDateCode(), serial.getLotCode(), serial.getHeatCode());
-
-            boolean open = false;
-            for (IPInspectRecord exRec : ipTranceList) {
-                open |= (!exRec.getInspStatus().equals("C"));
-            }
-            if (open && req.getIpRec().getReinspect().equals("F")) {
-                warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
-                return warning;
-            }
-        }
         return warning;
     }
 
