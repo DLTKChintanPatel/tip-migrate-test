@@ -10188,3 +10188,7 @@ APPROVAL_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_APPROVED_INDIVIDUALLY=The Ap
 COMPLETION_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_COMPLETE_INDIVIDUALLY=The Completion function is now Complete. Please review any Traceable Configurations that failed validation and complete individually
 ALL_ELIGIBLE_TC_NOT_COMPLETE_WILL_COMPLETE_UPON_SUCCESSFUL_VALIDATION=All eligible Traceable Configurations not complete will be processed to complete upon successful completion validation. Do you wish to continue?
 ALL_ELIGIBLE_TC_NOT_APPROVED_WILL_BE_APPROVED_UPON_SUCCESSFUL_VALIDATION=All eligible Traceable Configurations not Approved will be processed to Approved upon successful Device Approval validation. Do you wish to continue?
+PART_NUMBER_OPERATION = Part Number/Operation
+SUMMARY_YIELD_GROUPING = Summary Yield Grouping
+DAILY = Daily
+RPT_GEN_DATE_REQ=Report generation requires value for Date To and Date From fields.

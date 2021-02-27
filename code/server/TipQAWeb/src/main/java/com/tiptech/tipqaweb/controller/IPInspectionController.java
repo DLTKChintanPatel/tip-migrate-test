@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseD
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpFirstPassYieldReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryResultDTO;
@@ -1328,6 +1329,37 @@ public class IPInspectionController {
 		}
         return response;
     }
+
+    @RequestMapping(value = "ip/getFirstPassYieldReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getFirstPassYieldReport(@RequestBody IpFirstPassYieldReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = inspectionService.getFirstPassYieldReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            HttpHeaders headers = new HttpHeaders();
+            headers.add("Warning", message);
+            headers.add("Access-Control-Expose-Headers", "Warning");
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        }
+        return response;
+    }
+
 
     @RequestMapping(value = "ip/ipMasterRelationQuery", method = RequestMethod.PUT)
     public IpMasterRelationQueryResultDTO getIpMasterRelation(@RequestBody IpMasterRelationQueryDTO request) {
