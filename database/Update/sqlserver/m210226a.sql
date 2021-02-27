@@ -31,9 +31,9 @@ Begin
     if @cnt < 1
     BEGIN
         INSERT INTO AC_MENU_WEB 
-        (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM,             MENU_ITEM_DESC)
+        (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES 
-        (1095,    'IP',         10,          1092,          'F',      'frmIpFirstPassYieldRpt', 'First Pass Yield' );
+        (1095, 'IP', 10, 1092, 'F', 'frmIpFirstPassYieldRpt', 'First Pass Yield' );
     End;
     
 
