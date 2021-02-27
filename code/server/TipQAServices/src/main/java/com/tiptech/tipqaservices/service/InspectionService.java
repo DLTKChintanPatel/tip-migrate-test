@@ -6302,6 +6302,39 @@ public class InspectionService {
             return warning;
         }
 
+        if(req.getSerialList() == null || req.getSerialList().isEmpty()) {
+            boolean open = false;
+            GWorkOrders workOrder = workOrderDAO.getGWorkOrder( req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit() );
+            int availableQty = 0;
+            if (workOrder != null) {
+                availableQty = workOrder.getOrderQty().intValue();
+            }
+
+            for (IPInspectRecord exRec : ipList) {
+                open |= (!exRec.getInspStatus().equals("C"));
+                if("F".equals(exRec.getReinspect())) {
+                    availableQty = availableQty - exRec.getLotQty().intValue();
+                }
+            }
+            if (open && req.getIpRec().getLotQty().intValue() > availableQty && req.getIpRec().getReinspect().equals("F")) {
+                warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
+            }
+        } else {
+            for(SerialDTO serial : req.getSerialList()) {
+                List<IPInspectRecord> ipTranceList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), serial.getDateCode(), serial.getLotCode(), serial.getHeatCode());
+
+                boolean open = false;
+                for (IPInspectRecord exRec : ipTranceList) {
+                    open |= (!exRec.getInspStatus().equals("C"));
+                }
+                if (open && req.getIpRec().getReinspect().equals("F")) {
+                    warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
+                    return warning;
+                }
+            }
+        }
+
+
         for(SerialDTO serial : req.getSerialList()) {
             List<IPInspectRecord> ipTranceList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), serial.getDateCode(), serial.getLotCode(), serial.getHeatCode());
 
