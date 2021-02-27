@@ -1,4 +1,4 @@
-// LINT_TAG 46E8F1E4E13A37D5BE0A7FDC538873437D4475414F8D59424C9DA6D6DB77B009
+// LINT_TAG A52475C1E7EB59CE42A56B65F7908915C375FFED86220B67702A375CF5AD5DD4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -422,6 +422,19 @@ public class TraceableConfigurationListService {
     
     public UpdateSnUpperLevelResponseDTO updateSnUpperLevel(UpdateSnUpperLevelRequestDTO requestDTO) throws Exception {
 
+        UpdateSnUpperLevelResponseDTO response = new UpdateSnUpperLevelResponseDTO();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit());
+
+        StandaloneTcCreateRequestDTO validationRequestDTO = new StandaloneTcCreateRequestDTO();
+        BeanUtils.copyProperties(validationRequestDTO, requestDTO);
+        String errorMessage = validateStandAloneTcCreate(validationRequestDTO, snSetup, buList);
+        if(!isNullorEmpty(errorMessage)) {
+            response.setMessage(errorMessage);
+            return response;
+        }
+
         if(requestDTO.getIsUpperLevelCommentsChange()) {
             long mtsn = memoService.saveMemo("SN", requestDTO.getBusinessUnit(), requestDTO.getUpperLevelComments(), requestDTO.getUlConfigMtsn());
             requestDTO.setUlConfigMtsn(mtsn);
@@ -435,8 +448,7 @@ public class TraceableConfigurationListService {
 
         // get snupperlevel
         SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getUlsn(), upperLevel.getUlRev());
-        // response  
-        UpdateSnUpperLevelResponseDTO response = new UpdateSnUpperLevelResponseDTO();
+        // response
         response.setSnUpperLevel(snUpperLevel);
         response.setUpperLevelComments(requestDTO.getUpperLevelComments());
 
@@ -3111,11 +3123,21 @@ public class TraceableConfigurationListService {
         List<SnUpperLevel> snUpperList = null;
         if(isNullorEmpty(requestDTO.getUlSerialNumber()) && isNullorEmpty(requestDTO.getUlPartNumber())) {
             snUpperList = snUpperLevelDAO.getSnUpperLevelByTraceability(requestDTO.getWorkOrder(), requestDTO.getUlReceiverNumber(), requestDTO.getUlLotCode(), requestDTO.getUlHeatCode(), requestDTO.getUlDateCode(), requestDTO.getUlTraceCode(), businessUnit, null, null);
+            if (requestDTO.getUlsn() > 0) {
+                snUpperList = snUpperList.stream()
+                        .filter(record -> "A".equals(record.getRStatus()) && record.getUlsn() != requestDTO.getUlsn())     
+                        .collect(Collectors.toList());
+            }
             if(snUpperList != null && snUpperList.size() > 0) {
                 errorMessage = "DUPLICATE_NON_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0012
             }
         } else {
             snUpperList = snUpperLevelDAO.getSnUpperLevelListByPartSerial(requestDTO.getUlPartNumber(), requestDTO.getUlSerialNumber(), businessUnit);
+            if (requestDTO.getUlsn() > 0) {
+                snUpperList = snUpperList.stream()
+                        .filter(record -> "A".equals(record.getRStatus()) && record.getUlsn() != requestDTO.getUlsn())
+                        .collect(Collectors.toList());
+            }
             if(snUpperList != null && snUpperList.size() > 0) {
                 errorMessage = "DUPLICATE_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0013
             }

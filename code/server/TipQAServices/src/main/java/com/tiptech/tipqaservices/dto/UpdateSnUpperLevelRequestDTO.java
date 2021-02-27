@@ -1,4 +1,4 @@
-// LINT_TAG 229648180F66C43E5CE5990E9822AB3D38573731F74597D2275B01A02071432
+// LINT_TAG C98EC76B1C9E829A270627B400B05226B412C50716D27D6E6253F714CEB294FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,6 +65,18 @@ public class UpdateSnUpperLevelRequestDTO {
     private String upperLevelComments;
     private boolean isUpperLevelCommentsChange;
     private String inventoryItemNumber;
+
+    //flags
+    private boolean isPnAccepted;
+    private boolean isLotCodePnCombAccepted;
+    private boolean isLotCodeAccepted;
+    private boolean isTraceCodePnCombAccepted;
+    private boolean isTraceCodeAccepted;
+    private boolean isHeatCodePnCombAccepted;
+    private boolean isHeatCodeAccepted;
+    private boolean isDateCodePnCombAccepted;
+    private boolean isDateCodeAccepted;
+    private boolean isPnSnCombAccepted;
 
     public long getSnUpperLevelPk() {
         return snUpperLevelPk;
@@ -385,6 +397,95 @@ public class UpdateSnUpperLevelRequestDTO {
     public void setInventoryItemNumber(String inventoryItemNumber) {
         this.inventoryItemNumber = inventoryItemNumber;
     }
+
+    public boolean isUpperLevelCommentsChange() {
+        return isUpperLevelCommentsChange;
+    }
+
+    public void setUpperLevelCommentsChange(boolean upperLevelCommentsChange) {
+        isUpperLevelCommentsChange = upperLevelCommentsChange;
+    }
+
+    public boolean isIsPnAccepted() {
+        return isPnAccepted;
+    }
+
+    public void setIsPnAccepted(boolean isPnAccepted) {
+        this.isPnAccepted = isPnAccepted;
+    }
+
+    public boolean isIsLotCodePnCombAccepted() {
+        return isLotCodePnCombAccepted;
+    }
+
+    public void setIsLotCodePnCombAccepted(boolean isLotCodePnCombAccepted) {
+        this.isLotCodePnCombAccepted = isLotCodePnCombAccepted;
+    }
+
+    public boolean isIsLotCodeAccepted() {
+        return isLotCodeAccepted;
+    }
+
+    public void setIsLotCodeAccepted(boolean isLotCodeAccepted) {
+        this.isLotCodeAccepted = isLotCodeAccepted;
+    }
+
+    public boolean isIsTraceCodePnCombAccepted() {
+        return isTraceCodePnCombAccepted;
+    }
+
+    public void setIsTraceCodePnCombAccepted(boolean isTraceCodePnCombAccepted) {
+        this.isTraceCodePnCombAccepted = isTraceCodePnCombAccepted;
+    }
+
+    public boolean isIsTraceCodeAccepted() {
+        return isTraceCodeAccepted;
+    }
+
+    public void setIsTraceCodeAccepted(boolean isTraceCodeAccepted) {
+        this.isTraceCodeAccepted = isTraceCodeAccepted;
+    }
+
+    public boolean isIsHeatCodePnCombAccepted() {
+        return isHeatCodePnCombAccepted;
+    }
+
+    public void setIsHeatCodePnCombAccepted(boolean isHeatCodePnCombAccepted) {
+        this.isHeatCodePnCombAccepted = isHeatCodePnCombAccepted;
+    }
+
+    public boolean isIsHeatCodeAccepted() {
+        return isHeatCodeAccepted;
+    }
+
+    public void setIsHeatCodeAccepted(boolean isHeatCodeAccepted) {
+        this.isHeatCodeAccepted = isHeatCodeAccepted;
+    }
+
+    public boolean isIsDateCodePnCombAccepted() {
+        return isDateCodePnCombAccepted;
+    }
+
+    public void setIsDateCodePnCombAccepted(boolean isDateCodePnCombAccepted) {
+        this.isDateCodePnCombAccepted = isDateCodePnCombAccepted;
+    }
+
+    public boolean isIsDateCodeAccepted() {
+        return isDateCodeAccepted;
+    }
+
+    public void setIsDateCodeAccepted(boolean isDateCodeAccepted) {
+        this.isDateCodeAccepted = isDateCodeAccepted;
+    }
+
+    public boolean isIsPnSnCombAccepted() {
+        return isPnSnCombAccepted;
+    }
+
+    public void setIsPnSnCombAccepted(boolean isPnSnCombAccepted) {
+        this.isPnSnCombAccepted = isPnSnCombAccepted;
+    }
+
 
     @Override
     public String toString() {

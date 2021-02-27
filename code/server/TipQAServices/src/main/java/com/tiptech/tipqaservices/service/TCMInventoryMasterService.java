@@ -1,4 +1,4 @@
-// LINT_TAG 911FA41BF346C0C3AC517B48C585A2FF17560FFE90C992311F2338B74D2680FE
+// LINT_TAG CD2AD14163AAB39581394F6ECB21E604412ABFE7DAE11E61B3300038696DA659
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,7 +21,6 @@ import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnBomLowerDAO;
-import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
@@ -71,7 +70,6 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
-import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
@@ -262,9 +260,6 @@ public class TCMInventoryMasterService {
 
     @Autowired
     private ReceivingDAO receivingDAO;
-
-    @Autowired
-    private SnSetupDAO snSetupDAO;
 
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
@@ -502,7 +497,7 @@ public class TCMInventoryMasterService {
 
         TipUtils.dateEqual(now, now);
         Long days = partObj.getShelfLife();
-        if (req.isIsNew() && reqInventory.getShelfLifeExpirationDate() == null) {
+        if ((days == null || (days != null && days != 0)) && req.isIsNew() && reqInventory.getShelfLifeExpirationDate() == null) {
             int idays = (days == null) ? 0 : days.intValue();
             Calendar cal = Calendar.getInstance();
             if ( inventory.getManufactureDate() != null ) {
@@ -813,7 +808,6 @@ public class TCMInventoryMasterService {
         AddMaterialAllocationToGridResponseDTO response = new AddMaterialAllocationToGridResponseDTO();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
-        SnSetupDTO snSetup = snSetupDAO.getSnSetup(request.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getActiveWorkOrder(request.getWorkOrder(), businessUnitList);
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getPartNumber(), request.getInventoryItemNumber(), null);
 
@@ -823,7 +817,7 @@ public class TCMInventoryMasterService {
                 throw new Exception("ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE");
             }
         }
-        SnBomLower snBomLower = getSnBomLowerForMatAlloc(workOrder.getWorkOrder(), inventory.getPartNumber(), businessUnitList, snSetup);
+        SnBomLower snBomLower = getSnBomLowerForMatAlloc(workOrder.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
         if(snBomLower == null) {
             throw new Exception("PART_NUMBER_NOT_FOUND_IN_WO_BOM");
         }
@@ -997,9 +991,9 @@ public class TCMInventoryMasterService {
         return snLowerLevels;
     }
     
-    private SnBomLower getSnBomLowerForMatAlloc(String workOrder, String partNumber, List<String> businessUnitList, SnSetupDTO snSetup) throws Exception {
+    private SnBomLower getSnBomLowerForMatAlloc(String workOrder, String partNumber, List<String> businessUnitList) throws Exception {
         SnBomLower snBomLower = null;
-        List<SnBomUpper> snBomUpperList = traceableConfigurationListDAO.getSnBomUpperrList(workOrder, businessUnitList, snSetup.getSubstWorkOrder());
+        List<SnBomUpper> snBomUpperList = traceableConfigurationListDAO.getSnBomUpperrList(workOrder, businessUnitList);
         for(SnBomUpper snBomUpper : snBomUpperList) {
             List<SnBomLower> snBomLowerLevels = snBomLowerDAO.getSnBomLowerList(snBomUpper.getUlsn(), snBomUpper.getUlRev(), partNumber, businessUnitList);
             if(snBomLowerLevels != null && snBomLowerLevels.size() > 0) {

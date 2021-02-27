@@ -10192,3 +10192,5 @@ PART_NUMBER_OPERATION = Part Number/Operation
 SUMMARY_YIELD_GROUPING = Summary Yield Grouping
 DAILY = Daily
 RPT_GEN_DATE_REQ=Report generation requires value for Date To and Date From fields.
+WARN_LOGIN_ID_PERSONNEL_MASTER = There are other Personnel Master records with a LoginID of '%1%'. \n Pressing 'Yes' will remove these records and any associated records. Do you wish to continue?
+

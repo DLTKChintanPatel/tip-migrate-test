@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdInfoRespObj;
@@ -577,6 +578,20 @@ public class TmPersonnelDAO {
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<TmPersonnel>  personnelList = session.createQuery(criteria).list();
+        return personnelList;
+    }
+
+    public List<TmPersonnelAudit> checkIfRecordsWithLoginidExistInAudit(String loginid) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmPersonnelAudit> criteria = builder.createQuery(TmPersonnelAudit.class);
+        Root<TmPersonnelAudit> root = criteria.from(TmPersonnelAudit.class);
+        List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.equal(root.get("loginid"), loginid));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TmPersonnelAudit>  personnelList = session.createQuery(criteria).list();
         return personnelList;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG E8E9F72C4CE02BA9A90FF4E7D7E3AA83D3925EDE4E30D0BD0F6F790E0D6B3C0A
+// LINT_TAG 944EB67C0490DD251907578AD123DC8A3BB3CCA67FCF3E7750896453A9824C3A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -509,7 +509,7 @@ public class DeviceApprovalService {
                     resultList.addAll(checkLlExceptions(newSnLowerLevel));
                 }
                 logger.log(Level.DEBUG, "Processing Lower Level records - checking Upper Level Exceptions");
-                resultList.addAll(checkUlExceptions(lowerUpperLevel, aRequest.getMasterBusinessUnit(), aRequest));
+                resultList.addAll(checkUlExceptions(lowerUpperLevel, aRequest.getMasterBusinessUnit(), aRequest, true));
             } else {
                 checkList = loadDeviceHistory(lowerUpperLevel, newSnLowerLevel, newRequest);
                 resultList.add("");
@@ -550,6 +550,10 @@ public class DeviceApprovalService {
     }
 
     private List<String> checkUlExceptions(SnUpperLevel snUpperLevel, String masterBusinessUnit, DeviceApprovalRequestDTO aRequest) throws SQLException {
+        return checkUlExceptions(snUpperLevel, masterBusinessUnit, aRequest, false);
+    }
+
+    private List<String> checkUlExceptions(SnUpperLevel snUpperLevel, String masterBusinessUnit, DeviceApprovalRequestDTO aRequest, boolean forLowerLevel) throws SQLException {
         List<String> checkList = new ArrayList(); // = new ArrayList();
 
         logger.log(Level.DEBUG, "Check ItemMasterHold");
@@ -572,16 +576,18 @@ public class DeviceApprovalService {
             logger.log(Level.DEBUG, "Check For Incomplete Inspections");
             checkList.addAll(checkForIncompleteInspection(snUpperLevel));
         }
-        checkList.addAll(checkAttach(snUpperLevel.getBusinessUnit(), snUpperLevel.getAttachmentGrp()));
-        checkList.addAll(checkRiAttach(
-                snUpperLevel.getBusinessUnit(),
-                snUpperLevel.getUlSerialNumber(),
-                snUpperLevel.getUlPartNumber(),
-                snUpperLevel.getUlLotCode(),
-                snUpperLevel.getUlDateCode(),
-                snUpperLevel.getUlHeatCode(),
-                snUpperLevel.getUlTraceCode(),
-                snUpperLevel.getInventoryItemNumber()));
+        if (!forLowerLevel) {
+            checkList.addAll(checkAttach(snUpperLevel.getBusinessUnit(), snUpperLevel.getAttachmentGrp()));
+            checkList.addAll(checkRiAttach(
+                    snUpperLevel.getBusinessUnit(),
+                    snUpperLevel.getUlSerialNumber(),
+                    snUpperLevel.getUlPartNumber(),
+                    snUpperLevel.getUlLotCode(),
+                    snUpperLevel.getUlDateCode(),
+                    snUpperLevel.getUlHeatCode(),
+                    snUpperLevel.getUlTraceCode(),
+                    snUpperLevel.getInventoryItemNumber()));
+        }
         logger.log(Level.DEBUG, "The UL Exceptions are : " + checkList.toString());
         return checkList;
     }
