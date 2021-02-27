@@ -1,4 +1,4 @@
-// LINT_TAG F6A2BD08D316A568BE9D316A018739A6740B929B2AEA58EA8709057F39F861DB
+// LINT_TAG 6D9BB55CD5141B6B8FF5A2DED69644D4077BC543B69E1AA12F5270F01CD44123
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -265,7 +265,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         $(document).ready(() => {
             $("#supervisorOverride").keyup((event) => {
-                if (!self.expirationWarningFromMaterialAllocationLoad && "shopfloorexecution" === self.name) {
+                if ("shopfloorexecution" === self.name) {
                     self.checkAuthenticationModalEvent(self, event, document.activeElement.id, 'supervisorOverride');
                 }
             });
@@ -1829,6 +1829,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.drawRedBorder = false;
         this.materialExpirSupOverrideFlag = true;
         angular.element("#supervisorOverride").modal("show");
+        $("#loginIdInput").trigger("focus");
+        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            $("#loginIdInput").select();
+        }
     }
 
     openSupervisorOverrideModal() {
@@ -10682,6 +10686,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.cancelRecordTraceability();
         }
         this.clearInventoryItemNumberdata();
+        this.clearTransactMaterialSerialLotCodeData();
         angular.element("#transactMaterialModal").modal("hide");
     }
 
@@ -11499,7 +11504,7 @@ class ShopFloorExecutionController extends ComponentController {
             });
             return;
         }
-        if (((this.snSetup.cnfgLSnValidate != 'O' && this.snSetup.cnfgLSnValidate != 'N') && !this.selectedSerialNumber) || !this.selectedLotCode) {
+        if (((this.snSetup.cnfgLSnValidate != 'O' && this.snSetup.cnfgLSnValidate != 'N') && !this.selectedSerialNumber) || (!this.selectedLotCode && this.currentLowerRecord.traceByLotCode == 'T')) {
             this.domain.messageDialogBoxService.show(this.getVariMessage('THE_ASSOCIATED_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_CAN_OCCUR'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let rowdata = this.currentLowerRecord;

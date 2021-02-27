@@ -1,5 +1,5 @@
 
-// LINT_TAG 38F95A70BC6CB11F7333544C5363D0A207762D6E38BF418850DB05661F298287
+// LINT_TAG 63942B5B6832A469A00822C403F4F8F4DC6CFE0ED6213C5BAAAD70C98BF1F502
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9596,8 +9596,8 @@ class DataService {
         return this.doPut('nc/checkSerialsForNcHoldStatusWorkflow', params);
     }
 
-    linkDmAttachmentToRi(files, params) {
-        return this.uploadFileMultipart('dm/linkDmAttachmentToRi', files, params, "attachmentFile");
+    linkDmAttachmentToRi(params) {
+        return this.doPut('dm/linkDmAttachmentToRi', params);
     }
 
     getSupplierAddressForReport(params) {

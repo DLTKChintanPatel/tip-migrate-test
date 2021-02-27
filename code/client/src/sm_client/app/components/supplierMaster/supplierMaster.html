@@ -61,11 +61,11 @@
         </li>
         <li id="supplierGeneral" role="presentation" ui-sref-active="active" style="max-width:8em" ng-if="vm.domain.accessMap.tsGeneralInfo7">
             <a id="tab_2" ng-attr-title="{{vm.vari[0].SM_GENERAL}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smgeneral"
-                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                ng-if="vm.domain.supplierSelected || vm.domain.isCreating" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_GENERAL}}
             </a>
             <a id="tab_2" ng-attr-title="{{vm.vari[0].SM_GENERAL}}" class="inner_tab wrap-lablel"
-                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                ng-if="!vm.domain.supplierSelected && !vm.domain.isCreating" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_GENERAL}}
             </a>
         </li>

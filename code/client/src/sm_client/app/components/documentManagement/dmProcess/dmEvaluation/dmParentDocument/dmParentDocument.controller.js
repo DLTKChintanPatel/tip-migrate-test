@@ -1,4 +1,4 @@
-// LINT_TAG 344FB50934805C75ADAED543697F892652EF6D6CF792318D901EC1B8588D12A0
+// LINT_TAG ED12A64DC7732659D9DAC99D2B4D2409E71B566DF8D450DCBD3668795F785757
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -706,21 +706,6 @@ class DmParentDocumentController extends dmEvaluationController {
                         this.domain.dmData.attachedDocuments = uploadedAttachmentList;
                         params.uploadedAttachment = this.domain.dmData.attachedDocuments[0];
                         params.filename = this.domain.dmData.attachedDocuments[0].filename;
-
-                        if (this.domain.dmData.dmRecord.risn) {
-                            //link to risn. link document with RI;
-                            let dmToRiAttachmentUpdateParams = {
-                                'risn':         this.domain.dmData.dmRecord.risn,
-                                'businessUnit': this.userData.businessUnit,
-                            };
-                            return this.dataService.linkDmAttachmentToRi(uploadedFile, dmToRiAttachmentUpdateParams)
-                                .then(data => {
-                                    if (data.data.message) {
-                                        return false;
-                                    }
-                                    return true;
-                                });
-                        }
                         return true;
                     } else {
                         this.showUploadErrorMessage(errorUploadingFiles);
@@ -750,6 +735,18 @@ class DmParentDocumentController extends dmEvaluationController {
                             this.domain.deleteDisable = false;
                             this.domain.saveDataDisable = true;
                             this.dropAutoLink = false;
+                            if (this.domain.dmData.dmRecord.risn) {
+                                //link to risn. link document with RI;
+                                let dmToRiAttachmentUpdateParams = {
+                                    'risn':       this.domain.dmData.dmRecord.risn,
+                                    'dmDocument': {
+                                        ...this.domain.dmData.dmRecord,
+                                        'dmrsn': params.uploadedAttachment.dmrsn
+                                    },
+                                    'businessUnit': this.userData.businessUnit,
+                                };
+                                this.dataService.linkDmAttachmentToRi(dmToRiAttachmentUpdateParams);
+                            }
                             if (!doNotUnlock && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
                                 this.unlockDocument(this.domain.dmData.dmRecord.dmsn);
                             }
