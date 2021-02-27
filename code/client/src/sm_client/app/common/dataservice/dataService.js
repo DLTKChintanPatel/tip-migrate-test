@@ -8878,6 +8878,10 @@ class DataService {
         return this.doPut("ip/getFaiReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
+    getFirstPassYieldReport(params) {
+        return this.doPut("ip/getFirstPassYieldReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     getRiFaiReport(params) {
         return this.doPut("ri/getFaiReport", params, undefined, { "responseType": "arraybuffer" });
     }
