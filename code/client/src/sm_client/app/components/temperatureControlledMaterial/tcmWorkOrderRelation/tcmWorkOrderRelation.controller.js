@@ -1,4 +1,4 @@
-// LINT_TAG 44E16868260F16CBB230F9A30C4975464BE93C089A6C24A50E6AF48BA13E405E
+// LINT_TAG 8389B0360CCD26910A4A00764FA2556C2E21CEE6A387790E6617D6F1BEE70183
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -465,13 +465,7 @@ class TcmWorkOrderRelationController extends ComponentController {
 
                     // Build PDF and output to new window
                     that.timeout(() => {
-                        html2pdf().set(opt).from(labelElement).toPdf()
-                            .get('pdf').then(function (pdf) {
-                                pdf.autoPrint();
-                                window.open(pdf.output('bloburl'), '_blank');
-
-                                that.labelData = {};
-                            });
+                        html2pdf().set(opt).from(labelElement).save();
                     });
                 }
             });
