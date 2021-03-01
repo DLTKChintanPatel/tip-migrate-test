@@ -7,7 +7,7 @@
         <div class="col-md-6">
             <div class="pull-right">
                 <button class="btn" ng-attr-title="{{vm.vari[0].PRINT_MANUFACTURING_PLAN}}" 
-                    ng-click="vm.downloadManufacturingPlanReport()" ng-disabled="!vm.domain.currentSelectedRecord.planNumber || !vm.domain.currentSelectedRecord.planRevision">
+                    ng-click="vm.printMfgPlanReport()" ng-disabled="!vm.domain.currentSelectedRecord.planNumber || !vm.domain.currentSelectedRecord.planRevision">
                     <i class="glyphicon glyphicon-download-alt noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrev()"
@@ -180,6 +180,90 @@
     </div>
     <ui-view></ui-view>
 </div>
+<div class="modal" id="mfgPlanReportModal" tabindex="-1" role="dialog">
+    <div class="modal-lg;tab-pane" role="document" style="margin-top: 31px;margin-left: 160px; margin-right: 160px; margin-bottom: 300px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>{{vm.vari[0].MFG_PLAN_REPORT}}</h3>
+                <div class="pull-right">
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-mousedown="vm.cancelTravelerReport()">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.downloadManufacturingPlanReport()">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                             <label >{{vm.vari[0].SELECT_SELECTION_FOR_REPORT}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <input type="checkbox" ng-model="vm.printPlanApprovals"/>
+                                <label>{{vm.vari[0].PLAN_APPROVALS}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <input type="checkbox" ng-model="vm.printSumRoutingList"/>
+                                <label>{{vm.vari[0].SUM_ROUTING_LIST}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <input type="checkbox" ng-model="vm.printRoutingDetail"/>
+                                <label>{{vm.vari[0].ROUTING_DETAIL}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <input type="checkbox" ng-model="vm.printOpCodeDetail"/>
+                                <label>{{vm.vari[0].OP_CODE_DETAIL}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <input type="checkbox" ng-model="vm.printSpecificInsDetail"/>
+                                <label>{{vm.vari[0].SPECIFIC_INS_DETAIL}}</label>
+                            </div>
+                        </div> </br> </br>
+                        <div class="row" style="border: 2px solid black">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="equal-margin has-feedback">
+                                    <label >{{vm.vari[0].CNG_MANGMNT_PRIOR_REPORT_REVIEW}}</label>
+                                </div>
+                                <div class="equal-margin has-feedback">
+                                    <input ng-disabled = "!(vm.domain.currentSelectedRecord.planRevision > 1)" type="checkbox" ng-model="vm.isWasReport" ng-change = "vm.toogleIsWasCheckBox()"/>
+                                    <label ng-disabled = "!(vm.domain.currentSelectedRecord.planRevision > 1)">{{vm.vari[0].IS_WAS_REPORT}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-8">
+                        <label>{{vm.vari[0].SELECT_STEPS_TO_INCLUDE_IN_THE_REPORT}}</label>
+                        <div class="col-sm-12">
+                                <tipgrid 
+                                gridcontainer="vm.domain.mfgPlanReportOpStepGridContainer" 
+                                gridconfig="vm.domain.mfgPlanReportGridConfig" 
+                                results="vm.domain.mfgPlanReportOpStepGridData" 
+                                gridcanedit="vm.domain.mfgPlanReportOpStepGridCanEdit"
+                                stategenericname="vm.domain.mfgPlanReportOpStepGridGenericName"
+                                lang="vm.vari[0]"
+                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.domain.mfgPlanReportOpStepGridContainer]"
+                                securitygroups= "vm.securityGroups"
+                                savestate="vm.saveGridConfigOkClick"
+                                deletestate="vm.onGridConfigDeleteClick"
+                                pagescope="vm">
+                            </tipgrid> 
+                        </div>
+                    </div>  
+                </div>
+            </div>    
+        </div>
+    </div>
+</div>
+
 
 
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>

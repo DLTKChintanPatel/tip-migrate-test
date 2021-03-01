@@ -1,8 +1,10 @@
-// LINT_TAG 2847D2F084B8ED190DFBD66BFA90328541FE9342C5B238446DC57AA296E84ED4
+// LINT_TAG D38ED2503647BE85103D06C7CA77A63F6AAFDAAD458A5F628716D94E9777BB54
 'use strict';
 
 import masterDataController from '../masterData.controller';
 import { openWorkOrderFindForm } from './../../common/workOrderFindForm/workOrderFindForm.controller';
+import GridController from './../../grid/grid.controller';
+import { gridSelectAll, getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../grid/grid.controller';
 
 class MdManufacturingPlanController extends masterDataController {
     constructor(name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -159,7 +161,7 @@ class MdManufacturingPlanController extends masterDataController {
     setRecord() {
         this.domain.currentSelectedRecordOriginalData = this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex];
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-
+        this.getManufacturingPlanRouteCodeData();
         // this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
 
         this.domain.isScreenReadOnly = this.domain.isScreenReadOnly
@@ -511,16 +513,210 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     prepParamsForReport() {
+        let selectedWOSteps = this.createOperationListForFilter();
         let params = {
-            'planNumber':   this.domain.currentSelectedRecord.planNumber,
-            'planRevision': this.domain.currentSelectedRecord.planRevision,
-            'businessUnit': this.userData.businessUnit
+            'planNumber':                   this.domain.currentSelectedRecord.planNumber,
+            'planRevision':                 this.domain.currentSelectedRecord.planRevision,
+            'businessUnit':                 this.userData.businessUnit,
+            'isWasReport':                  this.isWasReport,
+            'printSpecificInsDetail':       this.printSpecificInsDetail,
+            'printOpCodeDetail':            this.printOpCodeDetail,
+            'printRoutingDetail':           this.printRoutingDetail,
+            'printSumRoutingList':          this.printSumRoutingList,
+            'printPlanApprovals':           this.printPlanApprovals,
+            'selectedWorkOrderStepsString': selectedWOSteps ? JSON.stringify(selectedWOSteps) : ""
+
         };
         return params;
     }
 
     isPlanTabActive() {
         return this.$state.current.name === "app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview";
+    }
+
+    createOperationListForFilter() {
+        if (!this.domain.selectedWorkOrderSteps) {
+            return null;
+        }
+        let operationList = this.domain.selectedWorkOrderSteps.map((opStep)=>{
+            return {
+                "stepOrder":    opStep.stepOrder,
+                "stepOrderSub": opStep.stepOrderSub
+            };
+        });
+        return operationList;
+    }
+
+    resetReportPrintFlags() {
+        this.isWasReport = false;
+        this.printSpecificInsDetail = true;
+        this.printOpCodeDetail = true;
+        this.printRoutingDetail = true;
+        this.printSumRoutingList = true;
+        this.printPlanApprovals = true;
+        this.domain.mfgPlanReportOpStepGridCanEdit = true;
+        this.defaultSelectAll = true;
+        this.domain.selectedWorkOrderSteps = this.domain.mfgPlanReportOpStepGridData;
+    }
+
+    toogleIsWasCheckBox() {
+        this.domain.mfgPlanReportOpStepGridCanEdit = !this.isWasReport;
+    }
+
+    refreshDataGrid() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        if (dataGrid && this.defaultSelectAll && this.domain.mfgPlanReportOpStepGridData) {
+            dataGrid.selectAll();
+        }
+    }
+
+    printMfgPlanReport() {
+        this.domain.mfgPlanReportOpStepGridContainer = this.enums.MFG_PLAN_REPORT_OP_STEP_GRID_CONTAINER;
+        this.domain.mfgPlanReportOpStepGridGenericName = this.enums.MFG_PLAN_REPORT_OP_STEP_GRID_GENERIC_NAME;
+        this.resetReportPrintFlags();
+        this.domain.mfgPlanReportGridConfig = this.getMfgPlanReportGridConfig(this);
+        angular.element('#mfgPlanReportModal').modal('show');
+    }
+
+    getMfgPlanReportGridConfig(self) {
+        let mfgPlanReportGridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        mfgPlanReportGridConfig['columns'] =  [
+            {
+                "alignment":    'center',
+                "dataField":    'operationStatus',
+                "caption":      this.vari[0].OPERATION_STATUS,
+                "cellTemplate": function (container, options) {
+                    if ((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)) {
+                        container.addClass('tip-purple-background');
+                    } else if ((options.data.openNcCount + options.data.closedNcCount) > 0 ) {
+                        container.addClass('tip-red-background');
+                    } else if (options.data.operationStatus == "W" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
+                        container.addClass('tip-light-blue-background');
+                    } else if (options.data.operationStatus == "C" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
+                        container.addClass('tip-green-background');
+                    } else if (options.data.operationStatus == "S" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
+                        container.addClass('tip-yellow-background');
+                    } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0 )) {
+                        container.addClass('tip-orange-background');
+                    }
+                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   this.vari[0].STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   this.vari[0].SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   this.vari[0].STEP_ORDER_DESC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   this.vari[0].OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'altOperation',
+                "caption":   this.vari[0].OPERATION_METHOD
+            }
+        ];
+        mfgPlanReportGridConfig['height'] = 400;
+        //travelerReportGridConfig['width'] = 600;
+        mfgPlanReportGridConfig['bindingOptions'] = {
+            "dataSource": 'vm.results',
+        };
+        /*mfgPlanReportGridConfig.editing = {
+            "mode": 'cell'
+        };*/
+        mfgPlanReportGridConfig['onSelectionChanged'] = (e) => {
+            this.domain.selectedWorkOrderSteps = e.selectedRowsData;
+        };
+        mfgPlanReportGridConfig.selection = {
+            "mode": 'multiple'
+        };
+        mfgPlanReportGridConfig.onContentReady = (e) => {
+            if (this.defaultSelectAll) {
+                this.defaultSelectAll = false;
+                //e.component.selectAll();
+            }
+        };
+        /*
+        mfgPlanReportGridConfig.onRowClick = (e) => {
+            if(this.isWasReport) {
+                e.cancel = true;
+            }
+        }*/
+        mfgPlanReportGridConfig['stateStoring'] = initGridStateStoring(this, this.domain.opGridContainer, this.domain.sfeOperationsGenericName);
+        mfgPlanReportGridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.mfgPlanReportOpStepGridContainer, self.mfgPlanReportOpStepGridGenericName, self.gridConfigList, self.vari[0]);
+        };
+        return mfgPlanReportGridConfig;
+    }
+
+    getManufacturingPlanRouteCodeData() {
+        let params = {
+            "planNumber":   this.domain.currentSelectedRecord.planNumber,
+            "planRevision": this.domain.currentSelectedRecord.planRevision,
+            "businessUnit": this.userData.businessUnit
+        };
+        if (params.planNumber && params.planRevision && params.businessUnit) {
+            this.dataService.getManufacturingPlanRouteCode(params).then(data=> {
+                console.log(data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (!data.data) {
+                        data.data = {};
+                    }
+                    this.routingData = data.data;
+                    this.loadRoutingOperationsData(this.routingData.gRouteCode);
+                }
+            });
+        }
+    }
+
+    loadRoutingOperationsData(routeCode) {
+        if (!this.objectIsEmpty(routeCode)) {
+            this.getRouteCodeData(routeCode).then(data => {
+                if (data) {
+                    this.domain.mfgPlanReportOpStepGridData = angular.copy(data.operationSteps);
+                    this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
+                }
+            });
+        }
+    }
+
+    getRouteCodeData(routeData) {
+        let params = {
+            "businessUnit":      this.userData.businessUnit,
+            "routeCode":         routeData.routeCode,
+            "alternate":         routeData.alternate,
+            "routingSequenceId": routeData.routingSequenceId,
+            "routeRev":          routeData.routeRev,
+            "routeNumber":       routeData.routeNumber,
+            "planNumber":        routeData.planNumber,
+            "planRevision":      routeData.planRevision,
+            "mrpRouteRev":       routeData.mrpRouteRev,
+            "rStatus":           "A"
+        };
+        return this.dataService.getRoutingData(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    return data.data;
+                }
+            });
     }
 }
 
