@@ -28,7 +28,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
             this.updateSiteCode();
         }
 
-        if (this.currentSelectedRecord && this.currentSelectedRecord.rStatus != A) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.rStatus != 'A') {
             this.domain.readOnly = true;
         }
 
