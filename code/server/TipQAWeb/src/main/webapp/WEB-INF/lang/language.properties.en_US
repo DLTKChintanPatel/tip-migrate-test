@@ -10193,4 +10193,13 @@ SUMMARY_YIELD_GROUPING = Summary Yield Grouping
 DAILY = Daily
 RPT_GEN_DATE_REQ=Report generation requires value for Date To and Date From fields.
 WARN_LOGIN_ID_PERSONNEL_MASTER = There are other Personnel Master records with a LoginID of '%1%'. \n Pressing 'Yes' will remove these records and any associated records. Do you wish to continue?
-
+SELECT_STEPS_TO_INCLUDE_IN_THE_REPORT=Select Steps to include in the Report
+MFG_PLAN_REPORT = Manufacturing Plan Report
+SELECT_SELECTION_FOR_REPORT = Select Selections to include in the report
+CNG_MANGMNT_PRIOR_REPORT_REVIEW = Change Management - Prior Revision Review
+IS_WAS_REPORT = Is/Was Report
+SPECIFIC_INS_DETAIL = Specific Instruction Detail
+OP_CODE_DETAIL = Operation Code Detail
+ROUTING_DETAIL = Routing Detail
+SUM_ROUTING_LIST = Summary Routing List
+PLAN_APPROVALS = Plan Approvals

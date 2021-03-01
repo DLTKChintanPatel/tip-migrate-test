@@ -1,6 +1,8 @@
-// LINT_TAG ECAC3E40C18B3C5C0B493AE44D3E466C2043446489BAE57A7119B65A9347C160
+// LINT_TAG 2E7884DFA652A69CA5367E2C16F3956E3054D86D528B9093307B9B808BE49D71
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningTypeDAO;
@@ -42,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.GdProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.GdProjectToLogin;
+import com.tiptech.tipqadatamodel.domain.OperationStepForFilter;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -3273,8 +3276,15 @@ public class ManufacturingPlanService {
             }
         }
     }
+
+    private void populateOperationStep(GetSpecificInstructiosForPlanRequestDTO request) throws  Exception{
+        ObjectMapper objectMapper = new ObjectMapper();
+        List<OperationStepForFilter> stepList = objectMapper.readValue(request.getSelectedWorkOrderStepsString(), new TypeReference<List<OperationStepForFilter>>() {});
+        request.setSelectedWorkOrderSteps(stepList);
+    }
     
     public ReportResponseDTO generateManufacturingPlanReport(GetSpecificInstructiosForPlanRequestDTO request) throws  Throwable {
+        populateOperationStep(request);
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator
@@ -3298,7 +3308,6 @@ public class ManufacturingPlanService {
     public ReportResponseDTO fillManufacturingPlanReport(String compiledReportFilePath, GetSpecificInstructiosForPlanRequestDTO request, List <AttachmentRequestDTO> attachmentList) throws JRException, Throwable {
         List<String> businessUnits = new ArrayList<>(1);
         businessUnits.add(request.getBusinessUnit());
-        
         ReportResponseDTO response = new ReportResponseDTO();
         Map parameters = new HashMap();
         
@@ -3309,11 +3318,31 @@ public class ManufacturingPlanService {
         
         parameters.put("planData", fillManufacturingPlanPlanHeaderData(request, planComments, changeComments, planApproval, businessUnits, attachmentList));
         parameters.put("summaryChangeData", fillManufacturingPlanSummaryChangeData(request, businessUnits));
-        parameters.put("approvalData", reportService.convertSingleObjectToJRBeanCollection(planApproval));
-        parameters.put("routingData", fillManufacturingPlanRouteData(request, attachmentList, false));
-        parameters.put("routingListData", fillManufacturingPlanRouteData(request, attachmentList, true));
-        parameters.put("operationCodeData", fillManufacturingPlanOperationData(request, businessUnits));
-        parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnits, attachmentList));
+        if(request.getPrintPlanApprovals()) {
+            parameters.put("approvalData", reportService.convertSingleObjectToJRBeanCollection(planApproval));
+        } else {
+            parameters.put("approvalData", null);
+        }
+        if(request.getPrintRoutingDetail()) {
+            parameters.put("routingData", fillManufacturingPlanRouteData(request, attachmentList, false));
+        } else {
+            parameters.put("routingData", null);
+        }
+        if( request.getPrintSumRoutingList()) {
+            parameters.put("routingListData", fillManufacturingPlanRouteData(request, attachmentList, true));
+        } else {
+            parameters.put("routingListData", null);
+        }
+        if(request.getPrintOpCodeDetail()) {
+            parameters.put("operationCodeData", fillManufacturingPlanOperationData(request, businessUnits));
+        } else {
+            parameters.put("operationCodeData", null);
+        }
+        if(request.getPrintSpecificInsDetail()) {
+            parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnits, attachmentList));
+        } else {
+            parameters.put("specificInstructionData", null);
+        }
         parameters.put("planComments", planComments.toString());
         parameters.put("changeComments", changeComments.toString());
        
@@ -3353,6 +3382,24 @@ public class ManufacturingPlanService {
                             routeCode.getMrpRouteRev(),
                             routeCode.getAlternate());
     }
+
+    private boolean operationStepIsNotSelected(GRouteOperationStepsDetailsDTO currentOpStepData, List<OperationStepForFilter>selectedOperationSteps) {
+        for(OperationStepForFilter selectedOperationStep : selectedOperationSteps) {
+            if(selectedOperationStep.getStepOrder()==currentOpStepData.getStepOrder() && selectedOperationStep.getStepOrderSub().equals(currentOpStepData.getStepOrderSub())){
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void removeUnselectedOperationSteps(List<GRouteOperationStepsDetailsDTO> routeOpStepData, List<OperationStepForFilter>selectedOperationSteps) {
+        for(int i = 0; i < routeOpStepData.size(); i++){
+            if(operationStepIsNotSelected(routeOpStepData.get(i), selectedOperationSteps)){
+                routeOpStepData.remove(i);
+                i--;
+            }
+        }
+    }
     
     private JRBeanCollectionDataSource fillManufacturingPlanRouteData(GetSpecificInstructiosForPlanRequestDTO request
             , List <AttachmentRequestDTO> attachmentList, boolean isRoutingListData) {
@@ -3365,6 +3412,7 @@ public class ManufacturingPlanService {
             copyProperties(routeCode, routeData);
             routeData.convertRouteTypeKeyToValue();
             List<GRouteOperationStepsDetailsDTO> routeOpStepData = getRouteOperationStepsDetailsForRoute(routeCode);
+            removeUnselectedOperationSteps(routeOpStepData, request.getSelectedWorkOrderSteps());
             if(isRoutingListData){
                 convertOperationStepDataForMFGReport(routeOpStepData);
             }
