@@ -4864,6 +4864,7 @@ public class InspectionService {
                             null,
                             null,
                             null,
+                            null,
                             false,
                             null);
             if(!isNull(ipCommonCriteriaList) &&  ipCommonCriteriaList.size() > 0){
@@ -4882,6 +4883,7 @@ public class InspectionService {
                     criteriaDAO.queryIpCommonCriteriaList(
                             businessUnitList,
                             requestData.getCritCode(),
+                            null,
                             null,
                             null,
                             null,
