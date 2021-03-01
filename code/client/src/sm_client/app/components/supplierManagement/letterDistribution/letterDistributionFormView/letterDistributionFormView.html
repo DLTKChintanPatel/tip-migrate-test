@@ -271,7 +271,7 @@
                 <label for="delTwelveMonth">{{vm.vari[0].TWELVE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="delTwelveMonth" maxlength="20" placeholder="" ng-model="vm.record.delTwelveMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() edRecord.rStatus != 'A'" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delTwelveMonth)" name="delTwelveMonth" autocomplete="off"
+                <input type="text" class="form-control input-sm" id="delTwelveMonth" maxlength="20" placeholder="" ng-model="vm.record.delTwelveMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delTwelveMonth)" name="delTwelveMonth" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].TWELVE_MONTH, 'Delivery_12_Month')">
             </div>
             <div class="col-sm-1">
