@@ -28,7 +28,7 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         var self = this;
         // this.critStatusArray =['','A','W','N'];
-        this.accountabilityArray = [ "", "C", "P" ];
+        this.accountabilityArray = [ "", "C", "P", "F", "A" ];
         $scope.$on( 'tip:logout', () => {
             $log.info("riSpecificCriteriaQuery tip:logout");
             self.removeOrAddListeners(false);

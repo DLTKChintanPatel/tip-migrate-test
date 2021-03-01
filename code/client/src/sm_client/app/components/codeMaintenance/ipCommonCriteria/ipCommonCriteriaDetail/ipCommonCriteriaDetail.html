@@ -86,6 +86,11 @@
             <input type="text" validate-number ng-model="vm.critRecord.forceCompReplacementCount" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
         </div>-->
         <div class="col-md-3">
+            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE }}</label>
+            <select class="form-control" ng-model="vm.critRecord.accountability" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                ng-options="type.value as type.value for type in vm.accountabilityValues" ng-focus="vm.helpModalListener(vm.vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:6')" ></select>             
+        </div>
+        <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT }}</label>
             <input type="text" ng-model="vm.critRecord.businessUnit" class="form-control" readonly  name="none" autocomplete="off"
             ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:6')" />

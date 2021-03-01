@@ -29,6 +29,7 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         var self = this;
         this.critStatusArray = [ '', 'A', 'W', 'N' ];
+        this.accountabilityArray = [ "", "C", "P", "F", "A" ];
 
         $scope.$on( 'tip:logout', () => {
             $log.info("specificCriteriaQuery tip:logout");
@@ -79,6 +80,7 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         this.specificcriteriadomain.queryObject.customer = "";
         this.specificcriteriadomain.queryObject.revisedBy = "";
         this.specificcriteriadomain.queryObject.skillLevel = "";
+        this.specificcriteriadomain.queryObject.accountability = "";
         this.specificcriteriadomain.queryObject.stepOrder = undefined;
         this.specificcriteriadomain.queryObject.processCode = "";
         this.specificcriteriadomain.queryObject.partRevision = "";
@@ -108,6 +110,7 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
             "customer":              this.specificcriteriadomain.queryObject.customer,
             "revisedBy":             this.specificcriteriadomain.queryObject.revisedBy,
             "skillLevel":            this.specificcriteriadomain.queryObject.skillLevel,
+            "accountability":        this.specificcriteriadomain.queryObject.accountability,
             "stepOrder":             this.specificcriteriadomain.queryObject.stepOrder,
             "processCode":           this.specificcriteriadomain.queryObject.processCode,
             "partRevision":          this.specificcriteriadomain.queryObject.partRevision,

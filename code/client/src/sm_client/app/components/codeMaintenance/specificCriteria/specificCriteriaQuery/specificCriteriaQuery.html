@@ -57,6 +57,11 @@
                     autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:6')" /><span ng-click="vm.openLoginIdFindForm('revisedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
+            <div class="equal-margin">
+                    <div id="prvntIfPriorCritIncmp" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.specificcriteriadomain.queryObject.prvntIfPriorCritIncmp"
+                    ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'Prevent_Processing_if_Prior_Ops', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:14')" ></div>
+                    <label> {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
+            </div>
         </div>
         <div class="col-md-4 col-sm-4">  
             <div class="equal-margin">
@@ -98,6 +103,12 @@
                 <input type="date" ng-model="vm.specificcriteriadomain.queryObject.dateRevised" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
                 ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Revised_By_or_Reviewed_By', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:12')" />
             </div>
+            <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE }}</label>
+                    <select class="form-control" ng-model="vm.specificcriteriadomain.queryObject.accountability" ng-focus="vm.helpModalListener(vm.vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:14')">
+                        <option ng-repeat="select in vm.accountabilityArray" value="{{select}}">{{select}}</option>
+                    </select>
+                </div>
             <div class="equal-margin">
                 <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.specificcriteriadomain.queryObject.revisionRequired"
                 ng-focus="vm.helpModalListener(vm.vari[0].REVISION_REQUIRED, 'Revision_Required', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:13')" ></div>
