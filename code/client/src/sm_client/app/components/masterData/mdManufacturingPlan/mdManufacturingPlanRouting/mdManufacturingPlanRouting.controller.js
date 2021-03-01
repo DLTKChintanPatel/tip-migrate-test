@@ -1,4 +1,4 @@
-// LINT_TAG C80E98F663698C09498076A718FEF0A46AF736565E8DED91996BE94B28342A68
+// LINT_TAG 1BE07D22144CE15DCB77F490273BBDA0E008436934E1FDE7E514AD82E0FB7964
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -836,6 +836,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 this.messageDialogBoxService.show("STEP_EXIST_MFG_PLAN_COPY_OVER", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.doCopy(routeSteps);
+                    } else {
+                        angular.element("#selectRouteStepsGrid").modal('show');
                     }
                 });
             } else {

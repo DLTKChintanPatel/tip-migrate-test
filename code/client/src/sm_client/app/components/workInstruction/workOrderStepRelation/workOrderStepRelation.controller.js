@@ -1,4 +1,4 @@
-// LINT_TAG C0FC93D2DD309D57CF4F1ECC3468C86828CF812EB10F160871B4E7CE1D2B0BED
+// LINT_TAG C3AFF1350BEBEA20AC10FF5CEAFAF7EE64B876B72213E06101645D85490FFD34
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1525,6 +1525,8 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.messageDialogBoxService.show("STEP_EXIST_WORK_ORDER_COPY_OVER", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.doCopy(stepsToCopy);
+                    } else {
+                        angular.element("#selectCopyStepsGridForWo").modal('show');
                     }
                 });
             } else {
