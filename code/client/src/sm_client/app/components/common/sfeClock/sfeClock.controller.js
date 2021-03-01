@@ -1,4 +1,4 @@
-// LINT_TAG 17C2D1F3CDB29C54379A5A118CE3B8BAE7B21033FBEB5C074F80DFA9ED1FF986
+// LINT_TAG 46F18FD545A599D3FBCAF8E3F22347F273C24023F6B9443A9626157E6E13996F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,6 +38,7 @@ class SFEClockController extends ComponentController {
         this.sfeClockGridConfig = null;
         this.sfeClockGridData = [];
         this.sfeClockgridCanEdit = false;
+        this.sfeMultiClockScreenViewOnly = false;
 
         $log.info("SFEClockController: ", scthis);
     }
@@ -691,6 +692,7 @@ class SFEClockController extends ComponentController {
 
     setSfeDomain(domain) {
         this.sfeDomain = domain;
+        this.sfeMultiClockScreenViewOnly = domain && ('userHasSkill' in domain) && !domain.userHasSkill;
     }
 
     setUserId(id) {
