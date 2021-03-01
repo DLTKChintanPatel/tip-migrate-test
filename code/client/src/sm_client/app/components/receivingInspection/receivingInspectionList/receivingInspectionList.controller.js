@@ -565,8 +565,9 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                     this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 }
             });
-            this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
         }
+            this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
+        
     }
 
     formatDate(riRecord) {
