@@ -1,4 +1,4 @@
-// LINT_TAG D86DD6DFB798EA6C5629D2FD567EBA849E2E273B96F40820135DB6C41567BA49
+// LINT_TAG 96D69D66E774933C7E518C6253A38DCC2CA369716A0FDB7E83EAAAF7F9505130
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -515,16 +515,16 @@ class MdManufacturingPlanController extends masterDataController {
     prepParamsForReport() {
         let selectedWOSteps = this.createOperationListForFilter();
         let params = {
-            'planNumber':                   this.domain.currentSelectedRecord.planNumber,
-            'planRevision':                 this.domain.currentSelectedRecord.planRevision,
-            'businessUnit':                 this.userData.businessUnit,
-            'isWasReport':                  this.isWasReport,
-            'printSpecificInsDetail':       this.printSpecificInsDetail,
-            'printOpCodeDetail':            this.printOpCodeDetail,
-            'printRoutingDetail':           this.printRoutingDetail,
-            'printSumRoutingList':          this.printSumRoutingList,
-            'printPlanApprovals':           this.printPlanApprovals,
-            'selectedWorkOrderStepsString': selectedWOSteps ? JSON.stringify(selectedWOSteps) : ""
+            'planNumber':                 this.domain.currentSelectedRecord.planNumber,
+            'planRevision':               this.domain.currentSelectedRecord.planRevision,
+            'businessUnit':               this.userData.businessUnit,
+            'isWasReport':                this.isWasReport,
+            'printSpecificInsDetail':     this.printSpecificInsDetail,
+            'printOpCodeDetail':          this.printOpCodeDetail,
+            'printRoutingDetail':         this.printRoutingDetail,
+            'printSumRoutingList':        this.printSumRoutingList,
+            'printPlanApprovals':         this.printPlanApprovals,
+            'selectedRouteOpStepsString': selectedWOSteps ? JSON.stringify(selectedWOSteps) : ""
 
         };
         return params;
@@ -535,10 +535,10 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     createOperationListForFilter() {
-        if (!this.domain.selectedWorkOrderSteps) {
+        if (!this.domain.selectedRouteOpSteps) {
             return null;
         }
-        let operationList = this.domain.selectedWorkOrderSteps.map((opStep)=>{
+        let operationList = this.domain.selectedRouteOpSteps.map((opStep)=>{
             return {
                 "stepOrder":     opStep.stepOrder,
                 "stepOrderSub":  opStep.stepOrderSub,
@@ -557,29 +557,16 @@ class MdManufacturingPlanController extends masterDataController {
         this.printPlanApprovals = true;
         this.domain.mfgPlanReportOpStepGridCanEdit = true;
         this.defaultSelectAll = true;
-        this.domain.selectedWorkOrderSteps = this.domain.mfgPlanReportOpStepGridData;
-    }
-
-    toogleIsWasCheckBox() {
-        this.domain.mfgPlanReportOpStepGridCanEdit = !this.isWasReport;
+        this.domain.selectedRouteOpSteps = this.domain.mfgPlanReportOpStepGridData;
     }
 
     refreshDataGridAndSelectAll() {
         let self = this;
         this.timeout( () => {
             let dataGrid = getGridInstance(self.domain.mfgPlanReportOpStepGridContainer);
-            if (dataGrid && self.defaultSelectAll && self.domain.mfgPlanReportOpStepGridData) {
+            if (dataGrid && self.domain.mfgPlanReportOpStepGridData) {
                 dataGrid.selectAll();
-            }
-        }, 10);
-    }
-
-    selectPrevioulySelectedRows() {
-        let self = this;
-        this.timeout( () => {
-            let dataGrid = getGridInstance(self.domain.mfgPlanReportOpStepGridContainer);
-            if (dataGrid && self.domain.mfgPlanReportOpStepGridData && this.domain.selectedWorkOrderSteps) {
-                dataGrid.selectRows(this.domain.selectedWorkOrderSteps, false);
+                self.domain.selectedRouteOpSteps = self.domain.mfgPlanReportOpStepGridData;
             }
         }, 10);
     }
@@ -596,27 +583,6 @@ class MdManufacturingPlanController extends masterDataController {
     getMfgPlanReportGridConfig(self) {
         let mfgPlanReportGridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         mfgPlanReportGridConfig['columns'] =  [
-            {
-                "alignment":    'center',
-                "dataField":    'operationStatus',
-                "caption":      this.vari[0].OPERATION_STATUS,
-                "cellTemplate": function (container, options) {
-                    if ((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)) {
-                        container.addClass('tip-purple-background');
-                    } else if ((options.data.openNcCount + options.data.closedNcCount) > 0 ) {
-                        container.addClass('tip-red-background');
-                    } else if (options.data.operationStatus == "W" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-light-blue-background');
-                    } else if (options.data.operationStatus == "C" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-green-background');
-                    } else if (options.data.operationStatus == "S" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-yellow-background');
-                    } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0 )) {
-                        container.addClass('tip-orange-background');
-                    }
-                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
-                },
-            },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
@@ -644,18 +610,15 @@ class MdManufacturingPlanController extends masterDataController {
             }
         ];
         mfgPlanReportGridConfig['height'] = 400;
-        //travelerReportGridConfig['width'] = 600;
         mfgPlanReportGridConfig['bindingOptions'] = {
             "dataSource": 'vm.results',
         };
-        /*mfgPlanReportGridConfig.editing = {
-            "mode": 'cell'
-        };*/
+
         mfgPlanReportGridConfig['onSelectionChanged'] = (e) => {
             if (this.isWasReport) {
-                this.selectPrevioulySelectedRows();
+                this.refreshDataGridAndSelectAll();
             } else {
-                this.domain.selectedWorkOrderSteps = e.selectedRowsData;
+                this.domain.selectedRouteOpSteps = e.selectedRowsData;
             }
         };
         mfgPlanReportGridConfig.selection = {
@@ -667,6 +630,12 @@ class MdManufacturingPlanController extends masterDataController {
             getToolBarConfig(e, self, self.mfgPlanReportOpStepGridContainer, self.mfgPlanReportOpStepGridGenericName, self.gridConfigList, self.vari[0]);
         };
         return mfgPlanReportGridConfig;
+    }
+
+    isWasButtonToggled() {
+        if (this.isWasReport) {
+            this.refreshDataGridAndSelectAll();
+        }
     }
 
     getManufacturingPlanRouteCodeData() {
@@ -697,7 +666,6 @@ class MdManufacturingPlanController extends masterDataController {
             this.getRouteCodeData(routeCode).then(data => {
                 if (data) {
                     this.domain.mfgPlanReportOpStepGridData = angular.copy(data.operationSteps);
-                    this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
                 }
             });
         }
