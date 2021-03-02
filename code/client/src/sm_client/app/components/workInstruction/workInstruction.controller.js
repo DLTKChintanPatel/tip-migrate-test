@@ -1,4 +1,4 @@
-// LINT_TAG 42265C92D825020FCBBC266D3D41821F470379BC2BE6DB033ECD426187E95CE1
+// LINT_TAG 6790B01C72B5A0637B42F0CD448AA7E045054572FF429691C6DA9CD4057607B7
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -470,9 +470,11 @@ class WorkInstructionController extends ComponentController {
                 this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" &&
                 this.domain.workInstructions.selectedWo.changeEventParentWorkOrder == null) {
                 this.changeEventMassUpdateData = {
-                    "workOrder":    this.domain.workInstructions.selectedWo.workOrder,
-                    "planNumber":   this.domain.workInstructions.selectedWo.planNumber,
-                    "planRevision": this.domain.workInstructions.selectedWo.planRevision
+                    "workOrder":         this.domain.workInstructions.selectedWo.workOrder,
+                    "planNumber":        this.domain.workInstructions.selectedWo.planNumber,
+                    "planRevision":      this.domain.workInstructions.selectedWo.planRevision,
+                    "woMaxStepOrder":    this.domain.woMaxStepOrder,
+                    "woMaxStepOrderSub": this.domain.woMaxStepOrderSub
                 };
             } else {
                 this.changeEventMassUpdateData = null;
@@ -944,6 +946,17 @@ class WorkInstructionController extends ComponentController {
         return this.domain.workInstructions &&
                this.domain.workInstructions.selectedWo &&
                !this.isNullOrEmpty(this.domain.workInstructions.selectedWo.changeEventParentWorkOrder);
+    }
+
+    setWorkOrderMaxStepAndSubStep(opStepsList) {
+        if (opStepsList && opStepsList.length > 0) {
+            let idx = opStepsList.length - 1;
+            this.domain.woMaxStepOrder = opStepsList[idx].stepOrder;
+            this.domain.woMaxStepOrderSub = opStepsList[idx].stepOrderSub;
+        } else {
+            this.domain.woMaxStepOrder = 0;
+            this.domain.woMaxStepOrderSub = 0;
+        }
     }
 }
 

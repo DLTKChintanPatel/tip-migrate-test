@@ -1,4 +1,4 @@
-// LINT_TAG C3AFF1350BEBEA20AC10FF5CEAFAF7EE64B876B72213E06101645D85490FFD34
+// LINT_TAG 107E66F790FBCFEFC945F9704BB00F9FB63DD453EA274C2D71419F2DB25E2CDB
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -623,6 +623,7 @@ class WOOpStepRelController extends WorkInstructionController {
                         this.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                         this.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                         this.opStepListGridData = data.data.woOperationStepsList;
+                        this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
                         this.domain.newRecord = false;
                         this.domain.recordEdited = false;
 
@@ -1132,6 +1133,7 @@ class WOOpStepRelController extends WorkInstructionController {
                         angular.element('#generalRoutingOpWarningModal').modal('show');
                     } else {
                         this.opStepListGridData = data.data.woOpStepList;
+                        this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
                         if (this.opStepListGridData && this.opStepListGridData.length > 0) {
                             this.domain.workInstructions.selectedOperationStepIndex = 0;
                             this.domain.workInstructions.selectedOperationStep = this.opStepListGridData[0];
@@ -1571,6 +1573,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                 this.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                 this.opStepListGridData = data.woOperationStepsList;
+                this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
 
                 for (var j = 0; j < this.opStepListGridData.length; j++) {
                     if (this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder) {
