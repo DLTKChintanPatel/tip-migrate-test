@@ -1,4 +1,4 @@
-// LINT_TAG 5B6BC7D898FF893230E9D477A0705D42CBC82253FDE7422506F4959B3CC21D02
+// LINT_TAG 402232ABDC1A62342011D0C8C606921AFE613EDBA2E59C14FBD294481CE00BE3
 'use strict';
 import $log from 'hlog';
 
@@ -1277,14 +1277,14 @@ class ShopFloorExecutionService {
         },
         {
             "alignment":    "center",
-            "dataField":    "llSerialNumber",
-            "caption":      lang.SERIAL_NUMBER,
+            "dataField":    "ulSerialNumber",
+            "caption":      lang.UPPER_LEVEL_SERIAL_NUMBER,
             "allowEditing": false,
         },
         {
             "alignment":    "center",
             "dataField":    "workOrder",
-            "caption":      lang.WORK_ORDER,
+            "caption":      lang.UPPER_LEVEL_WORK_ORDER,
             "allowEditing": false,
         },
         {
