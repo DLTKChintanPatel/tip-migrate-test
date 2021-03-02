@@ -1,4 +1,4 @@
-// LINT_TAG FE87C199639CFEC60ED1663DBE91FF4D253BE83B03FC5E5A05D96245581EDE94
+// LINT_TAG 74FE3E81E235A221562C8530A471B759ADB64C35CB12FB05FE667E330071C30F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -262,6 +263,9 @@ public class ManufacturingPlanService {
 
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private UtilDAO utilDAO;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -3278,6 +3282,10 @@ public class ManufacturingPlanService {
     }
 
     private void populateOperationStep(GetSpecificInstructiosForPlanRequestDTO request) throws  Exception{
+        if(isNullorEmpty(request.getSelectedWorkOrderStepsString())) {
+            request.setSelectedWorkOrderSteps(new ArrayList<>());
+            return;
+        }
         ObjectMapper objectMapper = new ObjectMapper();
         List<OperationStepForFilter> stepList = objectMapper.readValue(request.getSelectedWorkOrderStepsString(), new TypeReference<List<OperationStepForFilter>>() {});
         request.setSelectedWorkOrderSteps(stepList);
@@ -3323,28 +3331,20 @@ public class ManufacturingPlanService {
         } else {
             parameters.put("approvalData", null);
         }
-        if(request.getPrintRoutingDetail()) {
-            parameters.put("routingData", fillManufacturingPlanRouteData(request, attachmentList, false));
-        } else {
-            parameters.put("routingData", null);
-        }
-        if( request.getPrintSumRoutingList()) {
-            parameters.put("routingListData", fillManufacturingPlanRouteData(request, attachmentList, true));
-        } else {
-            parameters.put("routingListData", null);
-        }
-        if(request.getPrintOpCodeDetail()) {
-            parameters.put("operationCodeData", fillManufacturingPlanOperationData(request, businessUnits));
-        } else {
-            parameters.put("operationCodeData", null);
-        }
-        if(request.getPrintSpecificInsDetail()) {
-            parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnits, attachmentList));
-        } else {
-            parameters.put("specificInstructionData", null);
-        }
+        parameters.put("routingData", fillManufacturingPlanRouteData(request, attachmentList, false));
+        parameters.put("routingListData", fillManufacturingPlanRouteData(request, attachmentList, true));
+        parameters.put("operationCodeData", fillManufacturingPlanOperationData(request, businessUnits));
+        parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnits, attachmentList));
+
         parameters.put("planComments", planComments.toString());
         parameters.put("changeComments", changeComments.toString());
+
+        parameters.put("isWasReport", request.getIsWasReport());
+        parameters.put("printOpCodeDetail",request.getPrintOpCodeDetail());
+        parameters.put("printPlanApprovals",request.getPrintPlanApprovals());
+        parameters.put("printRoutingDetail", request.getPrintRoutingDetail());
+        parameters.put("printSumRoutingList", request.getPrintSumRoutingList());
+        parameters.put("printSpecificInsDetail", request.getPrintSpecificInsDetail());
        
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
@@ -3394,15 +3394,86 @@ public class ManufacturingPlanService {
 
     private void removeUnselectedOperationSteps(List<GRouteOperationStepsDetailsDTO> routeOpStepData, List<OperationStepForFilter>selectedOperationSteps) {
         for(int i = 0; i < routeOpStepData.size(); i++){
-            if(operationStepIsNotSelected(routeOpStepData.get(i), selectedOperationSteps)){
+            if(operationStepIsNotSelected(routeOpStepData.get(i), selectedOperationSteps) && !routeOpStepData.get(i).isDeleted()) {
                 routeOpStepData.remove(i);
                 i--;
             }
         }
     }
+
+    private boolean sameOperationStepData(GRouteOperationStepsDetailsDTO previousOpStepData, GRouteOperationStepsDetailsDTO currentOpStepData) {
+        return previousOpStepData.getStepOrder().equals(currentOpStepData.getStepOrder())
+                 && previousOpStepData.getStepOrderSub().equals(currentOpStepData.getStepOrderSub());
+    }
+
+    private int getIndexOfOpStepInTheCurrentListData(List<GRouteOperationStepsDetailsDTO> routeOpStepData, GRouteOperationStepsDetailsDTO olderOperationStep) {
+        int index = -1;
+        for(int i = 0; i < routeOpStepData.size(); i++) {
+            if(sameOperationStepData(olderOperationStep, routeOpStepData.get(i))){
+                return i;
+            }
+        }
+        return index;
+    }
+
+    private List<String> getIgnorePropertiesForRoutingList() {
+        List<String> ignoreProperties = new ArrayList<>();
+        ignoreProperties.add("routeRev");
+        ignoreProperties.add("opcodeRevision");
+        ignoreProperties.add("isWas");
+        ignoreProperties.add("deleted");
+        return ignoreProperties;
+    }
+
+    private void mergeOpStepWithPreviousRev(GetSpecificInstructiosForPlanRequestDTO request, String currentRevRouteCode,
+                                                List<GRouteOperationStepsDetailsDTO> routeOpStepData) throws Exception{
+        if(routeOpStepData == null) {
+            routeOpStepData = new ArrayList<>();
+        }
+        RoutingStepRelationResponseDTO routeCodeDetails = getRouteCodeByManufacturingPlan(
+                request.getPlanNumber(), request.getPlanRevision() - 1, request.getBusinessUnit());
+        ManufacturingPlanReportRouteDataDTO routeData = new ManufacturingPlanReportRouteDataDTO();
+        GRouteCode routeCode = routeCodeDetails.getgRouteCode();
+
+        if(currentRevRouteCode.equals(routeCode.getRouteCode())) {
+            copyProperties(routeCode, routeData);
+            routeData.convertRouteTypeKeyToValue();
+            List<GRouteOperationStepsDetailsDTO> routeOpStepDataPreRev = getRouteOperationStepsDetailsForRoute(routeCode);
+            List<GRouteOperationStepsDetailsDTO> tempRouteOpStepData = new ArrayList<>();
+            List<String> ignoreProperties = getIgnorePropertiesForRoutingList();
+            for(GRouteOperationStepsDetailsDTO oldRevisionOpStepData : routeOpStepDataPreRev) {
+                int index = getIndexOfOpStepInTheCurrentListData(routeOpStepData, oldRevisionOpStepData);
+                if(index == -1) {
+                    oldRevisionOpStepData.setDeleted(true);
+                } else {
+                    if(utilDAO.compareTwoSameDomainObject(oldRevisionOpStepData, routeOpStepData.get(index),ignoreProperties)) {
+                        routeOpStepData.remove(index);
+                    } else {
+                        routeOpStepData.get(index).setIsWas("IS");
+                    }
+
+                }
+                oldRevisionOpStepData.setIsWas("WAS");
+                tempRouteOpStepData.add(oldRevisionOpStepData);
+            }
+
+            for(GRouteOperationStepsDetailsDTO currentRevisionOpStepData: routeOpStepData) {
+                if(isNullorEmpty(currentRevisionOpStepData.getIsWas())) {
+                    currentRevisionOpStepData.setIsWas("IS");
+                }
+            }
+            if(tempRouteOpStepData.size() > 0) {
+                routeOpStepData.addAll(tempRouteOpStepData);
+            }
+
+        }
+    }
     
     private JRBeanCollectionDataSource fillManufacturingPlanRouteData(GetSpecificInstructiosForPlanRequestDTO request
-            , List <AttachmentRequestDTO> attachmentList, boolean isRoutingListData) {
+            , List <AttachmentRequestDTO> attachmentList, boolean isRoutingListData) throws Exception{
+        if((isRoutingListData && !request.getPrintSumRoutingList()) || (!isRoutingListData && !request.getPrintRoutingDetail())) {
+            return null;
+        }
         RoutingStepRelationResponseDTO routeCodeDetails = getRouteCodeByManufacturingPlan(
                 request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit());
         ManufacturingPlanReportRouteDataDTO routeData = new ManufacturingPlanReportRouteDataDTO();
@@ -3412,6 +3483,11 @@ public class ManufacturingPlanService {
             copyProperties(routeCode, routeData);
             routeData.convertRouteTypeKeyToValue();
             List<GRouteOperationStepsDetailsDTO> routeOpStepData = getRouteOperationStepsDetailsForRoute(routeCode);
+            if(request.getIsWasReport()) {
+
+                mergeOpStepWithPreviousRev(request, routeCode.getRouteCode(), routeOpStepData);
+            }
+            Collections.sort(routeOpStepData);
             removeUnselectedOperationSteps(routeOpStepData, request.getSelectedWorkOrderSteps());
             if(isRoutingListData){
                 convertOperationStepDataForMFGReport(routeOpStepData);
@@ -3463,7 +3539,7 @@ public class ManufacturingPlanService {
     }
 
     private List<MfgOperationCodeForReportDTO> getOperationCodeDataForReport(Long planNumber, Long planRevision, List<String> businessUnits) {
-        List<GOperation> operationCodes = operationDAO.getOperationListByPlanNumber(planNumber, planRevision, businessUnits);
+        List<GOperation> operationCodes = operationDAO.getActiveOperationListByPlanNumber(planNumber, planRevision, businessUnits);
         List<MfgOperationCodeForReportDTO> operationCodeData = new ArrayList<>();
         for (GOperation operation: operationCodes) {
             GOperationExt gOperatoinExt = operationDAO.getOperationCodeExtensionForPlanNumber(operation);
@@ -3520,15 +3596,99 @@ public class ManufacturingPlanService {
         }
         return manufacturingPlanDataSource;
     }
+
+    private boolean sameOperationCode(MfgOperationCodeForReportDTO currentRevOpCode, MfgOperationCodeForReportDTO prevRevOpCode) {
+        return currentRevOpCode.getOperationCode().equals(prevRevOpCode.getOperationCode());
+    }
+
+    private int getOpCodePositionInTheCurrentRevList(List<MfgOperationCodeForReportDTO> operationCodeData, MfgOperationCodeForReportDTO oldOperationCodeData) {
+        for(int i=0; i< operationCodeData.size();i++){
+            if(sameOperationCode(operationCodeData.get(i), oldOperationCodeData)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private void mergeOldRevisionDataWithCurrentOperation(GetSpecificInstructiosForPlanRequestDTO request,
+                                                          List<MfgOperationCodeForReportDTO> operationCodeData , List<String> businessUnits) {
+        if(operationCodeData == null) {
+            operationCodeData = new ArrayList<>();
+        }
+        List<MfgOperationCodeForReportDTO> operationCodeDataPrevRev = getOperationCodeDataForReport(request.getPlanNumber(), request.getPlanRevision() - 1, businessUnits);
+        List<MfgOperationCodeForReportDTO> tempOperationCodeData = new ArrayList<>();
+        for(MfgOperationCodeForReportDTO oldRevOperationCode : operationCodeDataPrevRev) {
+            int index = getOpCodePositionInTheCurrentRevList(operationCodeData, oldRevOperationCode);
+            if(index == -1) {
+                oldRevOperationCode.setDeleted(true);
+            } else {
+                if(operationCodeData.get(index).getRevision() == 1) {
+                    operationCodeData.remove(index);
+                } else {
+                    operationCodeData.get(index).setIsWas("IS");
+                }
+            }
+            oldRevOperationCode.setIsWas("WAS");
+            tempOperationCodeData.add(oldRevOperationCode);
+        }
+
+        if(tempOperationCodeData.size() > 0) {
+            operationCodeData.addAll(tempOperationCodeData);
+        }
+    }
+
+    private boolean isOperationSelected(MfgOperationCodeForReportDTO opCode, List<OperationStepForFilter> selectedOperations){
+        for(OperationStepForFilter opStep: selectedOperations){
+            if(opCode.getOperationCode().equals(opStep.getOperationCode())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void removeUnselectedOperationData(GetSpecificInstructiosForPlanRequestDTO request, List<MfgOperationCodeForReportDTO> operationCodeData) {
+        for(int i = 0; i < operationCodeData.size(); i++) {
+            if(!isOperationSelected(operationCodeData.get(i), request.getSelectedWorkOrderSteps()) && !operationCodeData.get(i).isDeleted()) {
+                operationCodeData.remove(i);
+                i--;
+            }
+        }
+    }
     
     private JRBeanCollectionDataSource fillManufacturingPlanOperationData(GetSpecificInstructiosForPlanRequestDTO request, List<String> businessUnits) {
+        if(!request.getPrintOpCodeDetail()) {
+            return null;
+        }
         List<MfgOperationCodeForReportDTO> operationCodeData = getOperationCodeDataForReport(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
+        if(request.getIsWasReport()) {
+            mergeOldRevisionDataWithCurrentOperation(request, operationCodeData,businessUnits);
+        }
+        removeUnselectedOperationData(request, operationCodeData);
         if (!isNull(operationCodeData) && operationCodeData.size() > 0) {
             for (MfgOperationCodeForReportDTO operationCode: operationCodeData) {
                 operationCode.convertOperationMethodKeyToValue();
             }
         }
         return new JRBeanCollectionDataSource(operationCodeData);
+    }
+
+    private boolean isSpecificInstructionSelected(SnSpecInstructionsReportDTO currentSpecificIns, List<OperationStepForFilter> selectedOpSteps) {
+        for(OperationStepForFilter selectedOpStep: selectedOpSteps) {
+            if(Long.valueOf(selectedOpStep.getStepOrder()).equals(currentSpecificIns.getStepOrder()) &&
+                    selectedOpStep.getStepOrderSub().equals(currentSpecificIns.getStepOrderSub())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void removeUnselectedSpecificInstructionData(List<SnSpecInstructionsReportDTO> specificInstructions, List<OperationStepForFilter> selectedOperationStep) {
+        for(int i = 0; i < specificInstructions.size(); i++) {
+            if(!isSpecificInstructionSelected(specificInstructions.get(i), selectedOperationStep) && !specificInstructions.get(i).isDeleted()) {
+                specificInstructions.remove(i);
+                i--;
+            }
+        }
     }
     
     private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetSpecificInstructiosForPlanRequestDTO request, List<String> businessUnits, List <AttachmentRequestDTO> attachmentList) {
@@ -3541,6 +3701,7 @@ public class ManufacturingPlanService {
         } else if(request.getPlanRevision() > 1){
             specificInstructionData = getSpecificInstructionDTOForIsWasReport(request, specificInstructionList, businessUnits);
         }
+        removeUnselectedSpecificInstructionData(specificInstructionData, request.getSelectedWorkOrderSteps());
 
         return new JRBeanCollectionDataSource(specificInstructionData);
     }

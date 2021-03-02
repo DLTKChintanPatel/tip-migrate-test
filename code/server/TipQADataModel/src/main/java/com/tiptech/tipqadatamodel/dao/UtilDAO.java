@@ -1,4 +1,4 @@
-// LINT_TAG BA678C331BEF57860487D31891903DB675DC82D2A997D19AA90F266853A9BFA2
+// LINT_TAG A5FBE642885009EE0C8B7F125ECEDEFD20B0376E1CB678DE8A50DEEDD78434CE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -12,10 +12,15 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 @Repository(value = "UtilDAO")
 @Transactional
@@ -92,5 +97,72 @@ public class UtilDAO extends BaseDAO {
         }
         return columnList;
     }
+
+    /*Returns declared properties of a object including inherited properties*/
+    public List<String> getObjectProperties(Object obj) {
+        List<String> result = new ArrayList<>();
+        try {
+            Class curClass = obj.getClass();
+            while (!curClass.getSimpleName().equals("Object")) {
+                Field[] fields = curClass.getDeclaredFields();
+                for (Field field : fields) {
+                    result.add(field.getName());
+                }
+                curClass = curClass.getSuperclass();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    /*Return a map of properties to setter/getter method index in Method array
+        returns getter method if methodType = get and
+        setter method if methodType = set
+    * */
+    public Map<String, Method> getPropToMethod(List<String> properties, Method methods[], String methodType) {
+        Map<String, Method> result = new HashMap<>();
+        try {
+            String methodName;
+            methodType = methodType.substring(0, 3);
+            for (String prop : properties) {
+                for (Method method : methods) {
+                    methodName = method.getName();
+                    if (Objects.equals((methodType + prop).toLowerCase(), methodName.toLowerCase())) {
+                        result.put(prop, method);
+                        break;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    /* Return True/ False after comparing two object
+        Comparision will be done by matching each attribute of the object
+     */
+    public boolean compareTwoSameDomainObject(Object leftEntity, Object rightEntity, List<String> ignoreProperties) throws Exception{
+        List<String> sourceObjectProperties = getObjectProperties(leftEntity);
+        Method domainMethods[] = leftEntity.getClass().getMethods();
+        Map<String, Method> mapSourcePropToGetterMethod = getPropToMethod(sourceObjectProperties, domainMethods,
+                "get");
+
+        for(String attribute : sourceObjectProperties) {
+            if(ignoreProperties.indexOf(attribute) != -1) {
+                continue;
+            }
+            String valueOfLeftEntity = "";
+            String valueOfRightEntity = "";
+            valueOfLeftEntity += mapSourcePropToGetterMethod.get(attribute).invoke(leftEntity);
+            valueOfRightEntity += mapSourcePropToGetterMethod.get(attribute).invoke(rightEntity);
+            if(!valueOfLeftEntity.equals(valueOfRightEntity)){
+                return false;
+            }
+        }
+        return true;
+    }
+
    
 }

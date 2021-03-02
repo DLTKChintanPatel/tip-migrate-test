@@ -1,4 +1,4 @@
-// LINT_TAG FFB347B43DB34D8E4B374339D59F9BB7C7859BF445A4845C4A0B8D459F04C97F
+// LINT_TAG F899FDB126AC76ED6A5C5D59B359379468D0E01CB73DA126A924F0623956172D
 package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class OperationStepForFilter extends BaseRequestDTO {
     private  long stepOrder;
     private  Long stepOrderSub;
+    private  String operationCode;
 
     public long getStepOrder() {
         return stepOrder;
@@ -21,5 +22,13 @@ public class OperationStepForFilter extends BaseRequestDTO {
 
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
     }
 }
