@@ -1,4 +1,4 @@
-// LINT_TAG 7551EDA5A9C90726896502079842A05DA7DB4EEBAB0B22781CFD268279922E0D
+// LINT_TAG 3E10EDD1C71AC4C69438A59B58A00DBB6AC42A023720E43F586D417A6C114BEB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -697,7 +697,15 @@ public class ManufacturingPlanDAO extends BaseDAO{
         query.setParameter("routeCode", snSpecInstructions.getRouteCode());
         query.setParameter("specInstSn", snSpecInstructions.getSpecInstSn());
 
-        return (SnSpecInstructions) query.uniqueResult();
+        SnSpecInstructions specInstructions = (SnSpecInstructions) query.uniqueResult();
+        GManufacturingPlan manufacturingPlan = getManufacturingPlan(snSpecInstructions.getPlanNumber(), snSpecInstructions.getPlanRevision(), businessUnitList, null);
+        if(specInstructions != null && manufacturingPlan != null) {
+            specInstructions.setPlanNumber(manufacturingPlan.getPlanNumber());
+            specInstructions.setPlanRevision(manufacturingPlan.getPlanRevision());
+            specInstructions.setPlanApprovalStatus(manufacturingPlan.getPlanApprovalStatus());
+            specInstructions.setPlanningApprovalType(manufacturingPlan.getPlanningApprovalType());
+        }
+        return specInstructions;
     }
     
     public List<GManufacturingChangeRecord> getSummaryChangeEventRecord(Long planNumber, Long planRevision, List<String> businessUnitList, String changeEvent) {
