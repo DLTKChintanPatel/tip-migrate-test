@@ -1,4 +1,4 @@
-// LINT_TAG F01F28C5F45E94CF8BF9799BC7BB7BCBF66BFCDDD6B60009E1294974F9A6432B
+// LINT_TAG 9637FAD366A444381DA82D69D7AE813022B2105605CC9B0B3D4360EDF4E744A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -65,7 +65,6 @@ class SupplierCategoryController extends ComponentController {
         this.poDeliveryGridGenericName = 'poDeliveryGridGenericName';
         this.historyGridContainer = 'historyGridContainer';
         this.qicWeightsGridContainer = 'qicWeightsGridContainer';
-        this.qicWeightsGridGenericName = 'qicWeightsGridGenericName';
         this.historyGridGenericName = 'supplierCategoryHistoryGridGenericName';
 
         this.ta = {};
@@ -930,11 +929,6 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onRowInserted', e);
             this.isQicWeightsUpdating = true;
             this.qicWeightsData.length == 0 ? this.qicWeightsData.push(e.data) : this.qicWeightsData;
-        };
-
-        qualitativeGridConfig.stateStoring = initGridStateStoring(self, self.qicWeightsGridContainer, self.qicWeightsGridGenericName);
-        qualitativeGridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.qicWeightsGridContainer, self.qicWeightsGridGenericName, self.gridConfigList, self.vari[0]);
         };
 
         return qualitativeGridConfig;
