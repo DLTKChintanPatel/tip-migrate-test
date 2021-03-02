@@ -1,4 +1,4 @@
-// LINT_TAG 252DEDDC5E6F8DEDA04FBB614A82DD26E05D92CC5337A19A28F4AD0756424244
+// LINT_TAG ED86E3209CE8DC3CF8790A57BF4F1D1BBA5847D81B60C553BAEFF1324ABBE455
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -50,6 +50,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else if (data.gManufacturingPlan) {
+                angular.merge(this.domain.currentSelectedRecordOriginalData, data.gManufacturingPlan);
                 angular.merge(this.domain.currentSelectedRecord, data.gManufacturingPlan);
                 this.$scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
             }
@@ -536,17 +537,12 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                             if (data.workOrderList && data.workOrderList.length) {
                                 let message = this.getVariMessage("THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST");
                                 message = message.replace("%1%", data.workOrderList.join(','));
-                                this.showWarningMessage(message).then(res => {
-                                    if (res == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                                        this.refreshParentData();
-                                    }
-                                });
-                            } else {
-                                this.refreshParentData();
+                                this.showWarningMessage(message);
                             }
                         }
                     });
                 }
+                this.refreshParentData();
                 this.loadGAApprovalsGrid();
             }
         });

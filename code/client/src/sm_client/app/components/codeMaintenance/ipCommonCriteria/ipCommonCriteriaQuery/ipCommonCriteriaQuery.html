@@ -138,6 +138,14 @@
                                 ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED, 'Completed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:16')"></div>
                                 <label>{{vm.vari[0].COMPLETED}}</label>
                             </div>
+                            <div class="col-sm-6 form-group has-feedback">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE}}</label>
+                                <span>
+                                    <select class="form-control" ng-model="vm.ipcommoncriteriadomain.query.accountabilityType">
+                                        <option ng-repeat="select in vm.accountabilityArray" value="{{select}}">{{select}}</option>
+                                    </select> 
+                                </span>
+                            </div>
 			                <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vm.vari[0].DEVICE_ID}}</label>
                                 <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.deviceId" ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_ID, 'Device_ID', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:17')" name="none" autocomplete="off"/>

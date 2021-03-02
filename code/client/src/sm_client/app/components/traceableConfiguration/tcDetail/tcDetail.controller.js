@@ -1,4 +1,4 @@
-// LINT_TAG BBDFD77DEA1D75E1A88DB409E0167CFA0D3684AE6993EC64E2D82B814A392DD7
+// LINT_TAG 6BC20ADECD8C8C1B9897302C6A3A76C2B84BA6147D7DBEC08512C30CDB7FF7AD
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1719,9 +1719,18 @@ class TcDetailController extends TraceableConfigurationController {
             return this.$q((resolve, reject) => {
                 this.dataService.updateSnUpperLevel( snUpperLevel ).then( data =>{
                     let message = data.data.message;
-                    if ( message ) {
-                        console.log( 'message', message );
-                        resolve([]);
+                    if (message) {
+                        if (message.includes("YES_NO")) {
+                            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                .then(response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        this.errorMessageKeyValue = message;
+                                        this.softWarningClickYes3(true);
+                                    }
+                                });
+                        } else {
+                            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
                     } else {
                         this.isUpperLevelCommentsChange = true;
                         this.continueWithoutSaving = true;
@@ -1737,6 +1746,7 @@ class TcDetailController extends TraceableConfigurationController {
                             this.haveChangesBeenMade = false;
                             resolve([]);
                         });
+                        angular.element('#tcModifyKeyDataModal').modal('hide');
                     }
                 });
             });
@@ -3047,6 +3057,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     openModifyKeyDataModal () {
         this.modifyTcRecord = angular.copy(this.snUpperLevel);
+        this.initTcCreateUpdateFlags(this.modifyTcRecord);
         this.itemMasterRec = {};
         this.getItemMasterRecordData(true);
         angular.element("#tcModifyKeyDataModal").modal("show");
@@ -3076,7 +3087,6 @@ class TcDetailController extends TraceableConfigurationController {
                     });
                 }
             });
-            angular.element('#tcModifyKeyDataModal').modal('hide');
         }
     }
 
@@ -3105,16 +3115,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.newTcRecord.quantity = 1;
         this.newTcRecord.traceBomPartRev = null;
         this.newTcRecord.useTraceBom = "F";
-        this.newTcRecord.isPnAccepted = false;
-        this.newTcRecord.isLotCodePnCombAccepted = false;
-        this.newTcRecord.isLotCodeAccepted = false;
-        this.newTcRecord.isTraceCodePnCombAccepted = false;
-        this.newTcRecord.isTraceCodeAccepted = false;
-        this.newTcRecord.isHeatCodePnCombAccepted = false;
-        this.newTcRecord.isHeatCodeAccepted = false;
-        this.newTcRecord.isDateCodePnCombAccepted = false;
-        this.newTcRecord.isDateCodeAccepted = false;
-        this.newTcRecord.isPnSnCombAccepted = false;
+        this.initTcCreateUpdateFlags(this.newTcRecord);
         this.newTcRecord.skipBomUpperLevelValidation = false;
         this.newTcRecord.loginId = this.userData.loginId;
         this.ulPartRevFromServer = null;
@@ -3636,65 +3637,84 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
-    softWarningClickYes3() {
+    softWarningClickYes3(isModifying) {
+        let flagValues = {};
+        let recallMethod = false;
         switch (this.errorMessageKeyValue) {
             case "YES_NO_TC_PN":
-                this.newTcRecord.isPnAccepted = true;
-                this.createIndependentTc();
+                flagValues.isPnAccepted = true;
+                recallMethod = true;
                 break;
             case "YES_NO_RECIVER_PN_LOT_CODE_COMBINATION":
-                this.newTcRecord.isLotCodePnCombAccepted = true;
-                this.createIndependentTc();
+                flagValues.isLotCodePnCombAccepted = true;
+                recallMethod = true;
                 break;
             case "YES_NO_RECEIVER_LOT_CODE":
-                this.newTcRecord.isLotCodeAccepted = true;
-                this.createIndependentTc();
+                flagValues.isLotCodeAccepted = true;
+                recallMethod = true;
                 break;
             case "YES_NO_RECIVER_PN_TRACE_CODE_COMBINATION":
-                this.newTcRecord.isTraceCodePnCombAccepted = true;
-                this.createIndependentTc();
+                flagValues.isTraceCodePnCombAccepted = true;
+                recallMethod = true;
                 break;
             case "YES_NO_RECEIVER_TRACE_CODE":
-                this.newTcRecord.isTraceCodeAccepted = true;
-                this.createIndependentTc();
+                flagValues.isTraceCodeAccepted = true;
+                recallMethod = true;
                 break;
             case "YES_NO_RECIVER_PN_HEAT_CODE_COMBINATION":
-                this.newTcRecord.isHeatCodePnCombAccepted = true;
-                this.createIndependentTc();
+                flagValues.isHeatCodePnCombAccepted = true;
+                recallMethod = true;
                 break;
             case "YES_NO_RECEIVER_HEAT_CODE":
-                this.newTcRecord.isHeatCodeAccepted = true;
-                this.createIndependentTc();
+                flagValues.isHeatCodeAccepted = true;
+                recallMethod = true;
                 break;
             case "YES_NO_RECIVER_PN_DATE_CODE_COMBINATION":
-                this.newTcRecord.isDateCodePnCombAccepted = true;
-                this.createIndependentTc();
+                flagValues.isDateCodePnCombAccepted = true;
+                recallMethod = true;
                 break;
             case "YES_NO_RECEIVER_DATE_CODE":
-                this.newTcRecord.isDateCodeAccepted = true;
-                this.createIndependentTc();
+                flagValues.isDateCodeAccepted = true;
+                recallMethod = true;
                 break;
             case "YES_NO_INVALID_PN_SN_COMBINATION":
-                this.newTcRecord.isPnSnCombAccepted = true;
-                this.createIndependentTc();
+                flagValues.isPnSnCombAccepted = true;
+                recallMethod = true;
                 break;
             case "YES_NO_NO_TRACEABLE_BOM_FOR_PN":
-                this.newTcRecord.skipBomUpperLevelValidation = true;
-                this.createIndependentTc();
+                flagValues.skipBomUpperLevelValidation = true;
+                recallMethod = true;
                 break;
             case "YES_NO_LOSE_SESSION_CHANGES_FOR_TC":
-                this.newTcRecord.skipBomUpperLevelValidation = true;
+                flagValues.skipBomUpperLevelValidation = true;
                 angular.element("#tcCreateModal").modal("hide");
                 break;
             case 'SINGLE_TC_BOM_FOUND':
-                this.newTcRecord.skipBomUpperLevelValidation = true;
-                this.createIndependentTc();
+                flagValues.skipBomUpperLevelValidation = true;
+                recallMethod = true;
                 break;
             case "DELETE_TC_RECORD":
                 this.deleteTcRecord();
                 break;
             default:
                 break;
+        }
+        if (isModifying) {
+            this.modifyTcRecord = {
+                ...this.modifyTcRecord,
+                ...flagValues
+            };
+            if (recallMethod) {
+                this.clickSave(this.modifyTcRecord);
+            }
+        } else {
+            this.newTcRecord = {
+                ...this.newTcRecord,
+                ...flagValues
+            };
+            if (recallMethod) {
+                this.createIndependentTc();
+            }
         }
     }
 
@@ -4622,6 +4642,19 @@ class TcDetailController extends TraceableConfigurationController {
                     }
                 });
         }
+    }
+
+    initTcCreateUpdateFlags(record) {
+        record.isPnAccepted = false;
+        record.isLotCodePnCombAccepted = false;
+        record.isLotCodeAccepted = false;
+        record.isTraceCodePnCombAccepted = false;
+        record.isTraceCodeAccepted = false;
+        record.isHeatCodePnCombAccepted = false;
+        record.isHeatCodeAccepted = false;
+        record.isDateCodePnCombAccepted = false;
+        record.isDateCodeAccepted = false;
+        record.isPnSnCombAccepted = false;
     }
 }
 

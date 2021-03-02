@@ -100,6 +100,12 @@
             ng-focus="vm.helpModalListener(vm.vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE, 'Force_Component_Replacement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:8')" />
         </div>
         <div class="col-md-3">
+                <label ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE }}</label>
+                <select class="form-control" ng-model="vm.critRecord.accountability" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                    ng-options="temp.value as temp.label for temp in vm.accountabilityValues"
+                    ng-focus="vm.helpModalListener(vm.vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:9')"></select>             
+            </div>
+        <div class="col-md-3">
             <label ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT }}</label>
             <input type="text" ng-model="vm.critRecord.businessUnit" class="form-control" readonly  name="none" autocomplete="off"
             ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:9')" />

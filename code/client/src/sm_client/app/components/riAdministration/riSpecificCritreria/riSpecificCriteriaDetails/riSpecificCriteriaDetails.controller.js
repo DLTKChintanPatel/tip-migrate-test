@@ -89,7 +89,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.accountabilityValues = [
             { "label": "", "value": "" },
             { "label": "C - Characteristic", "value": "C" },
-            { "label": "P - Product", "value": "P" }
+            { "label": "P - Product", "value": "P" },
+            { "label": "F - Functional Test", "value": "F" },
+            { "label": "A - Acceptance Report", "value": "A" }
         ];
 
         this.initAttachmentBars();
