@@ -1120,7 +1120,7 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     } 
     
-    public List<IpCommCrit> queryIpCommonCriteriaList(List<String> businessUnits, String critCode, String skillLevel, String defectLocation, String referenceLocation, Date critDate, String whoModified, String critStatus, String approvedBy, String completedBy, Date dateApproved, Date dateCompleted,String classification, String critDesc, String prvntIfPriorCritIncmp, String approved, String completed, boolean requireRevision, String machineDataDeviceId){
+    public List<IpCommCrit> queryIpCommonCriteriaList(List<String> businessUnits, String critCode, String skillLevel,String accountability, String defectLocation, String referenceLocation, Date critDate, String whoModified, String critStatus, String approvedBy, String completedBy, Date dateApproved, Date dateCompleted,String classification, String critDesc, String prvntIfPriorCritIncmp, String approved, String completed, boolean requireRevision, String machineDataDeviceId){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpCommCrit.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
@@ -1137,6 +1137,9 @@ public class CriteriaDAO extends BaseDAO{
            }else{
                cr.add(Restrictions.eq("skillLevel", skillLevel));
            }
+        }
+        if(!isNullorEmpty((accountability))) {
+            cr.add(Restrictions.eq("accountability", accountability));
         }
         if(!isNullorEmpty(classification)){
            if(classification.contains("%") || classification.contains("_")){

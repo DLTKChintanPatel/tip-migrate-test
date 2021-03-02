@@ -2760,11 +2760,33 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" AND QA_ORDER_NUMBER = :qaOrderNumber");
             sql.append(" AND HOST_ORDER_NUMBER = :hostOrderNumber");
             sql.append(" AND TRANSTAT = :transStat ");
+            if ((gHostTrans.getQtyAccepted() != null && gHostTrans.getQtyAccepted().compareTo(BigDecimal.ZERO) != 0) ||
+                    (gHostTrans.getQtyRejected() != null && gHostTrans.getQtyRejected().compareTo(BigDecimal.ZERO) != 0) ||
+                    (gHostTrans.getQtyScrap() != null && gHostTrans.getQtyScrap().compareTo(BigDecimal.ZERO) != 0) ||
+                    (gHostTrans.getQtyMrb() != null && gHostTrans.getQtyMrb().compareTo(BigDecimal.ZERO) != 0) ||
+                    (gHostTrans.getQtyDestroyed() != null && gHostTrans.getQtyDestroyed().compareTo(BigDecimal.ZERO) != 0)) {
+                sql.append(" AND DISPOSITION = :disposition ");
+            }
             NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
             sqlQuery.setParameter("businessUnit", gHostTrans.getBusinessUnit());
             sqlQuery.setParameter("qaOrderNumber", gHostTrans.getQaOrderNumber());
             sqlQuery.setParameter("hostOrderNumber", gHostTrans.getHostOrderNumber());
             sqlQuery.setParameter("transStat", "R");
+            if (gHostTrans.getQtyAccepted() != null && gHostTrans.getQtyAccepted().compareTo(BigDecimal.ZERO) != 0){
+                sqlQuery.setParameter("disposition", "A");
+            }
+            if (gHostTrans.getQtyRejected() != null && gHostTrans.getQtyRejected().compareTo(BigDecimal.ZERO) != 0){
+                sqlQuery.setParameter("disposition", "R");
+            }
+            if (gHostTrans.getQtyScrap() != null && gHostTrans.getQtyScrap().compareTo(BigDecimal.ZERO) != 0){
+                sqlQuery.setParameter("disposition", "S");
+            }
+            if (gHostTrans.getQtyMrb() != null && gHostTrans.getQtyMrb().compareTo(BigDecimal.ZERO) != 0){
+                sqlQuery.setParameter("disposition", "N");
+            }
+            if (gHostTrans.getQtyDestroyed() != null && gHostTrans.getQtyDestroyed().compareTo(BigDecimal.ZERO) != 0){
+                sqlQuery.setParameter("disposition", "D");
+            }
             sqlQuery.addEntity(GHostTransDisp.class);
             gHostTransDisp = (List<GHostTransDisp>) sqlQuery.list();
         } catch (Exception e) {

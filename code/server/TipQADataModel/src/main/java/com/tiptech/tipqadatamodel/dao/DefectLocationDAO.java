@@ -1,4 +1,4 @@
-// LINT_TAG 9E6BD2C843DB18FF3CD0B2A8C6095A8F406511FD74F6C769CED6EC580462FA24
+// LINT_TAG AC74820623F63E52E3CF5FA5CD4FC6ED4E142F3E3C2706ED487EB7926723FFBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,10 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -30,7 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "DefectLocationDAO")
 @Transactional
-public class DefectLocationDAO {
+public class DefectLocationDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -206,5 +209,19 @@ public class DefectLocationDAO {
         GDefectLocation response = (GDefectLocation) cr.uniqueResult();   
         return response;
     }
-    
+
+    public GDefectLocation getGDefectLocationByModuleName(String defectLocation, EnumTypes.MODULE_NAME moduleName, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectLocation", defectLocation));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        switch (moduleName) {
+            case CA:
+                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", "T"));
+                break;
+            default:
+                break;
+        }
+        return querySingle(GDefectLocation.class, conditions);
+    }
 }

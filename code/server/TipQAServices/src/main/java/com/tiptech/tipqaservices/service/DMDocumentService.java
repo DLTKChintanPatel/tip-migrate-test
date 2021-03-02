@@ -1,4 +1,4 @@
-// LINT_TAG 608AF7FDBEC94993DD2E7BD915D607494B1F8529694FC4CA6BD749C384FADA90
+// LINT_TAG 4D8F21858CF4FFEED4D2B674A4DD1522DDBE2F49655ACA378D4D5BCEF7876546
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3325,14 +3325,32 @@ public class DMDocumentService {
     }
 
 
-    public BaseDTO linkDmAttachmentToRi(MultipartFile attachmentFile , DmAttachmentToRiLinkRequestDTO request) throws Exception {
+    public BaseDTO linkDmAttachmentToRi(DmAttachmentToRiLinkRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         RiRecord riRecord = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
-        AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = getDefaultAttachmentRequestDTOForRi(request.getBusinessUnit());
-        attachmentUpdateRequestDTO.setAttachmentGrp(riRecord.getAttachmentGrp());
-        attachmentUpdateRequestDTO.setAttachment(attachmentFile.getBytes());
-        attachmentUpdateRequestDTO.setFilename(attachmentFile.getOriginalFilename());
-        AttachmentResponseDTO attachmentResponse = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
+
+        DmRepository dmRepository = dmDocumentDAO.getDmRepository(request.getDmDocument().getBusinessUnit(),
+                request.getDmDocument().getDmrsn());
+        byte [] bytes = dmRepository.getDocument().getBytes(1l, (int)dmRepository.getDocument().length());
+
+        AttachmentUpdateRequestDTO updateAttachReqDTO = getDefaultAttachmentRequestDTOForRi(request.getBusinessUnit());
+        updateAttachReqDTO.setAttachmentGrp(riRecord.getAttachmentGrp());
+        updateAttachReqDTO.setFilename(dmRepository.getFilename());
+        String storeFileTFflag = "F";
+        if(bytes != null && bytes.length > 0) {
+            storeFileTFflag = "T";
+        }
+        updateAttachReqDTO.setStoreFile(storeFileTFflag);
+        updateAttachReqDTO.setAttachment(bytes);
+        updateAttachReqDTO.setBusinessUnit(dmRepository.getBusinessUnit());
+        updateAttachReqDTO.setDmsn(request.getDmDocument().getDmsn());
+        updateAttachReqDTO.setDmsnBusinessUnit(request.getDmDocument().getBusinessUnit());
+        updateAttachReqDTO.setDocRev(request.getDmDocument().getDocRev());
+        AttachmentResponseDTO attachmentResponse = attachmentsDAO.updateAttachment(updateAttachReqDTO);
+        riRecord.setRevision(riRecord.getRevision() + 1);
+        riRecord.setWhoModified(userInfo.getLoginId());
+        Date currentDBDate = dateUtils.getCurrentDBDate();
+        riRecord.setDateModified(currentDBDate);
         riRecord.setAttachmentGrp(attachmentResponse.getAttachmentGrp());
         receivingDAO.saveRiRecord(riRecord);
         return response;
@@ -3344,12 +3362,11 @@ public class DMDocumentService {
         request.setUpdateKind(UpdateKind.Insert);
         request.setAtRev(0);
         request.setAtSn(0);
-        request.setStoreFile("T");
         request.setBusinessUnit(businessUnit);
-        request.setStoreDoc("F");
-        request.setDmsn(0L);
+        request.setStoreDoc("T");
         request.setProprietary("F");
         request.setDocViewed("F");
+        request.setrStatus("A");
         request.setReuseAttachGrp(false);
         request.setLoginId(userInfo.getLoginId());
         return request;

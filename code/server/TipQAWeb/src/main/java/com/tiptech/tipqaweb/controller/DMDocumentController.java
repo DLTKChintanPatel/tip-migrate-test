@@ -1,4 +1,4 @@
-// LINT_TAG BBAF864BB0A21E8ABA33073922772BA41EBF628FD6DEFBC63C899CB7D5504B9A
+// LINT_TAG ED1A9DD707622662E9FD6BBD408D86EDE91B8CAA5D6AF8C8631C841EE4CC6CAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -104,7 +104,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -1170,13 +1169,12 @@ public class DMDocumentController {
         return response;
     }
 
-    @RequestMapping(value = "dm/linkDmAttachmentToRi", method = RequestMethod.POST,  consumes = {"multipart/form-data"})
-    public BaseDTO linkDmAttachmentToRi( @RequestParam(name = "attachmentFile", required = false) MultipartFile attachmentFile ,
-                                          @ModelAttribute DmAttachmentToRiLinkRequestDTO request) {
+    @RequestMapping(value = "dm/linkDmAttachmentToRi", method = RequestMethod.PUT)
+    public BaseDTO linkDmAttachmentToRi(@RequestBody DmAttachmentToRiLinkRequestDTO request) {
         BaseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response  = dmDocumentService.linkDmAttachmentToRi(attachmentFile, request);
+                response  = dmDocumentService.linkDmAttachmentToRi(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

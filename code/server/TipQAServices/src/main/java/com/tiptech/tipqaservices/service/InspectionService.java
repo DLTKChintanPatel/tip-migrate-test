@@ -102,6 +102,7 @@ import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.IpCriteriaSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpFirstPassYieldReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryResultDTO;
@@ -134,7 +135,9 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QIFValidator;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
+import com.tiptech.tipqaservices.dto.IpFirstPassYieldReportDTO;
 import com.tiptech.tipqaservices.dto.AddCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
@@ -257,11 +260,17 @@ import java.math.RoundingMode;
 import java.security.InvalidParameterException;
 import java.sql.Clob;
 import java.sql.SQLException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.DayOfWeek;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
@@ -4855,6 +4864,7 @@ public class InspectionService {
                             null,
                             null,
                             null,
+                            null,
                             false,
                             null);
             if(!isNull(ipCommonCriteriaList) &&  ipCommonCriteriaList.size() > 0){
@@ -4873,6 +4883,7 @@ public class InspectionService {
                     criteriaDAO.queryIpCommonCriteriaList(
                             businessUnitList,
                             requestData.getCritCode(),
+                            null,
                             null,
                             null,
                             null,
@@ -6196,7 +6207,7 @@ public class InspectionService {
         }
         
         JRBeanCollectionDataSource ipReportDataSource = new JRBeanCollectionDataSource(ipRecordDataSource);
-        parameters.put("reportHeader", "In-Process Inspection");
+        parameters.put("reportHeader", "First Pass Yield Report");
         
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ipReportDataSource);
@@ -6302,16 +6313,35 @@ public class InspectionService {
             return warning;
         }
 
-        for(SerialDTO serial : req.getSerialList()) {
-            List<IPInspectRecord> ipTranceList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), serial.getDateCode(), serial.getLotCode(), serial.getHeatCode());
-
+        if(req.getSerialList() == null || req.getSerialList().isEmpty()) {
             boolean open = false;
-            for (IPInspectRecord exRec : ipTranceList) {
-                open |= (!exRec.getInspStatus().equals("C"));
+            GWorkOrders workOrder = workOrderDAO.getGWorkOrder( req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit() );
+            int availableQty = 0;
+            if (workOrder != null) {
+                availableQty = workOrder.getOrderQty().intValue();
             }
-            if (open && req.getIpRec().getReinspect().equals("F")) {
+
+            for (IPInspectRecord exRec : ipList) {
+                open |= (!exRec.getInspStatus().equals("C"));
+                if("F".equals(exRec.getReinspect())) {
+                    availableQty = availableQty - exRec.getLotQty().intValue();
+                }
+            }
+            if (open && req.getIpRec().getLotQty().intValue() > availableQty && req.getIpRec().getReinspect().equals("F")) {
                 warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
-                return warning;
+            }
+        } else {
+            for(SerialDTO serial : req.getSerialList()) {
+                List<IPInspectRecord> ipTranceList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub(), req.getIpRec().getPartNumber(), serial.getDateCode(), serial.getLotCode(), serial.getHeatCode());
+
+                boolean open = false;
+                for (IPInspectRecord exRec : ipTranceList) {
+                    open |= (!exRec.getInspStatus().equals("C"));
+                }
+                if (open && req.getIpRec().getReinspect().equals("F")) {
+                    warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
+                    return warning;
+                }
             }
         }
         return warning;
@@ -6840,6 +6870,202 @@ public class InspectionService {
                 new JREmptyDataSource());
 
         return jasperPrint;
+    }
+
+    public ReportResponseDTO getFirstPassYieldReport(IpFirstPassYieldReportRequestDTO req) throws Exception {
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "ipFirstPassYield" + File.separator;
+        switch (req.getYieldBy()) {
+            case "none":
+                compiledReportFilePath = compiledReportFilePath + "ipFirstPassYieldNoYieldGrouping.jasper";
+                break;
+            case "daily":
+            case "weekly":
+            case "monthly":
+                compiledReportFilePath = compiledReportFilePath + "ipFirstPassYieldYieldGrouping.jasper";
+                break;
+            default:
+                compiledReportFilePath = compiledReportFilePath + "ipFirstPassYieldNoYieldGrouping.jasper";
+                break;
+        }
+
+        //List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        SimpleDateFormat sdfShort = new SimpleDateFormat("MM/dd/yyyy");
+        SimpleDateFormat sdfLong = new SimpleDateFormat("MMMM dd, yyyy hh:mm:ss a");
+        String fromDateStr = "";
+        if (req.getDateFrom() != null) {
+            fromDateStr = sdfShort.format(req.getDateFrom());
+        }
+        Date toDate = req.getDateTo();
+        String toDateStr = "";
+        if (toDate != null) {
+            toDateStr = sdfShort.format(req.getDateTo());
+            Calendar c = Calendar.getInstance();
+            c.setTime(toDate);
+            c.add(Calendar.DATE, 1);
+            toDate = c.getTime();
+        }
+
+        Map params = new HashMap();
+        String dateRange = fromDateStr + " to " + toDateStr;
+        params.put("dateRange", dateRange);
+        String groupBy;
+        switch (req.getGroupBy()) {
+            case "partNumberOperation":
+                groupBy = "Part Number/Operation";
+                break;
+            case "workCenter":
+                groupBy = "Work Center";
+                break;
+            case "locationCode":
+                groupBy = "Location Code";
+                break;
+            case "factoryCode":
+                groupBy = "Factory Code";
+                break;
+            case "programCode":
+                groupBy = "Program Code";
+                break;
+            case "project":
+                groupBy = "Project";
+                break;
+            default:
+                groupBy = "Part Number";
+                break;
+        }
+        String yieldBy;
+        switch (req.getYieldBy()) {
+            case "daily":
+                yieldBy = "Daily";
+                break;
+            case "monthly":
+                yieldBy = "Monthly";
+                break;
+            case "weekly":
+                yieldBy = "Weekly";
+                break;
+            default:
+                yieldBy = "None";
+                break;
+        }
+        params.put("groupBy", groupBy);
+        params.put("yieldBy", yieldBy);
+        params.put("reportTime", sdfLong.format(new Date()));
+        params.put("reportHeader", "First Pass Yield");
+
+        List<IpRecord> ipRecordForReport = inspectionDAO.getIpRecords(req, toDate);
+        List<IpFirstPassYieldReportDTO> ipRecordsList = getDataForFirstPassYieldReport(ipRecordForReport, req);
+
+        JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(ipRecordsList);
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "IpFirstPassYieldReport.pdf");
+        return response;
+    }
+
+    private List<IpFirstPassYieldReportDTO> getDataForFirstPassYieldReport(List<IpRecord> ipRecordForReport, IpFirstPassYieldReportRequestDTO req) throws ParseException {
+        List<IpFirstPassYieldReportDTO> ipRecordsList = new ArrayList<>();
+        Map<String, List<IpRecord>> ipRecordsByGroup = new HashMap<>();
+        //Arrange data by group
+        for(IpRecord ipRecord : ipRecordForReport) {
+            String groupByFieldValue = null;
+            switch (req.getGroupBy()) {
+                case "partNumberOperation":
+                    groupByFieldValue = ipRecord.getPartNumber()+"/"+ipRecord.getOperationCode();
+                    break;
+                case "workCenter":
+                    groupByFieldValue = ipRecord.getWorkCenter();
+                    break;
+                case "locationCode":
+                    groupByFieldValue = ipRecord.getLocation();
+                    break;
+                case "factoryCode":
+                    groupByFieldValue = ipRecord.getFactoryCode();
+                    break;
+                case "programCode":
+                    groupByFieldValue = ipRecord.getProcessCode();
+                    break;
+                case "project":
+                    groupByFieldValue = ipRecord.getProject();
+                    break;
+                default:
+                    groupByFieldValue = ipRecord.getPartNumber();
+                    break;
+            }
+            if(!StringHelper.isNullorEmpty(groupByFieldValue)) {
+                if(ipRecordsByGroup.get(groupByFieldValue) == null) {
+                    ipRecordsByGroup.put(groupByFieldValue, new ArrayList<>());
+                }
+                List<IpRecord> ipRecordsForGroup = ipRecordsByGroup.get(groupByFieldValue);
+                ipRecordsForGroup.add(ipRecord);
+                ipRecordsByGroup.put(groupByFieldValue, ipRecordsForGroup);
+            }
+        }
+        //Populate Summary Yield Grouping
+        if(!"none".equals(req.getYieldBy())) {
+            for (Map.Entry<String,List<IpRecord>> entry : ipRecordsByGroup.entrySet()) {
+                Map<String, List<IpRecord>> ipRecordsByYieldSummary = new HashMap<>();
+                for(IpRecord ipRecord : entry.getValue()) {
+                    String dateCompleted = getDateForYieldGrouping(req.getYieldBy(), ipRecord.getDateCompleted(), req.getDateFrom());
+                    if(ipRecordsByYieldSummary.get(dateCompleted) == null) {
+                        ipRecordsByYieldSummary.put(dateCompleted, new ArrayList<>());
+                    }
+                    List<IpRecord> ipRecs = ipRecordsByYieldSummary.get(dateCompleted);
+                    ipRecs.add(ipRecord);
+                    ipRecordsByYieldSummary.put(dateCompleted, ipRecs);
+                }
+                //Calculate counts for each date completed within a group
+                for (Map.Entry<String,List<IpRecord>> entry2 : ipRecordsByYieldSummary.entrySet()) {
+                    BigDecimal inspQty  = BigDecimal.ZERO;
+                    BigDecimal ncQty  = BigDecimal.ZERO;
+                    for(IpRecord ipRecord : entry2.getValue()) {
+                        inspQty = inspQty.add(ipRecord.getLotQty() == null ? BigDecimal.ZERO : ipRecord.getLotQty());
+                        ncQty = ncQty.add(ipRecord.getQtyMrb() == null ? BigDecimal.ZERO : ipRecord.getQtyMrb());
+                    }
+                    BigDecimal firstPassAccept = inspQty.subtract(ncQty);
+                    BigDecimal firstPassYield = ((inspQty.subtract(ncQty)).divide(inspQty, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
+                    IpFirstPassYieldReportDTO dto = new IpFirstPassYieldReportDTO(entry.getKey(), inspQty, ncQty, firstPassAccept, firstPassYield, new SimpleDateFormat("MM/dd/yyyy").parse(entry2.getKey()));
+                    ipRecordsList.add(dto);
+                }
+            }
+        } else {
+            //Create dto by group
+            for (Map.Entry<String,List<IpRecord>> entry : ipRecordsByGroup.entrySet()) {
+                BigDecimal inspQty  = BigDecimal.ZERO;
+                BigDecimal ncQty  = BigDecimal.ZERO;
+                for(IpRecord ipRecord : entry.getValue()) {
+                    inspQty = inspQty.add(ipRecord.getLotQty() == null ? BigDecimal.ZERO : ipRecord.getLotQty());
+                    ncQty = ncQty.add(ipRecord.getQtyMrb() == null ? BigDecimal.ZERO : ipRecord.getQtyMrb());
+                }
+                BigDecimal firstPassAccept = inspQty.subtract(ncQty);
+                BigDecimal firstPassYield = ((inspQty.subtract(ncQty)).divide(inspQty, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
+                IpFirstPassYieldReportDTO dto = new IpFirstPassYieldReportDTO(entry.getKey(), inspQty, ncQty, firstPassAccept, firstPassYield, null);
+                ipRecordsList.add(dto);
+            }
+        }
+        return ipRecordsList;
+    }
+
+    public String getDateForYieldGrouping(String yieldBy, Date date, Date fromDate) {
+        String responseDate = null;
+        SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy");
+        if("weekly".equals(yieldBy)) {  //Use prior sunday
+            LocalDate dateComp = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            LocalDate prevSundayDateLocal = dateComp.with(TemporalAdjusters.previousOrSame( DayOfWeek.SUNDAY ));
+            Date prevSundayDate = java.sql.Date.valueOf(prevSundayDateLocal);
+            responseDate = formatter.format(prevSundayDate);
+        } else if("monthly".equals(yieldBy)) { //Use from day as a first day of the month
+            Date tempDate = date;
+            tempDate.setDate(fromDate.getDate());
+            responseDate =formatter.format(tempDate);
+        } else { //daily - use date completed
+            responseDate =formatter.format(date);
+        }
+        return responseDate;
     }
 
     public ReportResponseDTO getFaiReport(IpFaiReportRequestDTO req) throws Exception {

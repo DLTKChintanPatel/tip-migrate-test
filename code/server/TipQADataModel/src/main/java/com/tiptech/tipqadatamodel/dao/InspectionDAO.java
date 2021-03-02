@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpFirstPassYieldReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryRequestDTO;
@@ -2371,6 +2372,11 @@ public class InspectionDAO extends BaseDAO {
                 sb.append( "         AND (SKILL_LEVEL = :skillLevel)\n" );
             }
         }
+
+        if(!isNullorEmpty((request.getAccountability()))) {
+            sb.append("AND ACCOUNTABILITY = :accountability \n");
+        }
+
         if ( !isNullorEmpty( request.getCustomer() ) ) {
             if ( request.getCustomer().contains( "%" ) || request.getCustomer().contains( "_" ) ) {
                 sb.append( "         AND (CUSTOMER_NUMBER like :customerNumber)\n" );
@@ -2457,6 +2463,9 @@ public class InspectionDAO extends BaseDAO {
         }
         if ( !isNullorEmpty( request.getSkillLevel() ) ) {
             query.setParameter( "skillLevel", request.getSkillLevel() );
+        }
+        if(!isNullorEmpty((request.getAccountability()))) {
+            query.setParameter("accountability", request.getAccountability());
         }
         if ( !isNullorEmpty( request.getRevisedBy() ) ) {
             query.setParameter( "revisedBy", request.getRevisedBy() );
@@ -3148,6 +3157,50 @@ public class InspectionDAO extends BaseDAO {
         Criteria cr = session.createCriteria(IpRecord.class);
         cr.add(Restrictions.eq("businessUnit", busUnit));
         cr.add(Restrictions.eq("dpmSn", dpmSn));
+        List<IpRecord> responseList = cr.list();
+
+        return responseList;
+    }
+
+    @Transactional
+    public List<IpRecord> getIpRecords(IpFirstPassYieldReportRequestDTO req, Date toDate) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpRecord.class);
+        cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("inspStatus", "C"));
+        if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
+            cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())) {
+            cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getOperationCode())) {
+            cr.add(Restrictions.eq("operationCode", req.getOperationCode()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getFactoryCode())) {
+            cr.add(Restrictions.eq("factoryCode", req.getFactoryCode()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getWorkCenter())) {
+            cr.add(Restrictions.eq("workCenter", req.getWorkCenter()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getCommodityCode())) {
+            cr.add(Restrictions.eq("commRefNum", req.getCommodityCode()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getPartGroup())) {
+            cr.add(Restrictions.eq("partGroup", req.getPartGroup()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getProject())) {
+            cr.add(Restrictions.eq("project", req.getProject()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getLocationCode())) {
+            cr.add(Restrictions.eq("location", req.getLocationCode()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getProgramCode())) {
+            cr.add(Restrictions.eq("programCode", req.getProgramCode()));
+        }
+        cr.add(Restrictions.ge("dateCompleted", req.getDateFrom()));
+        cr.add(Restrictions.lt("dateCompleted", toDate));
         List<IpRecord> responseList = cr.list();
 
         return responseList;
