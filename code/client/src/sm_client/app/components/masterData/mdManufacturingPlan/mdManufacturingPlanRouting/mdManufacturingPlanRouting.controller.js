@@ -1,4 +1,4 @@
-// LINT_TAG 6B943D0CB1B3B97E8ED974F2F4D568347E94FB9931E8082EFE98B8F99EDFD405
+// LINT_TAG 37F57697AD303EC02E2F42003475E41A672FEC4F96648A5FF948D09045075A85
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -785,7 +785,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                     this.currentSelectedStep = e.data;
                     this.enableEditOption = true;
                 } else {
-                    e.cancel = true; // :!
+                    e.cancel = true;
                 }
             }
         };
