@@ -20,6 +20,7 @@ public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
     private String critCode;
     private String operationCode;
     private String skillLevel;
+    private String accountability;
     private Long stepOrder;
     private Long stepOrderSub;
     private String partNumber;
@@ -76,6 +77,14 @@ public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
 
     public void setSkillLevel(String skillLevel) {
         this.skillLevel = skillLevel;
+    }
+
+    public String getAccountability() {
+        return accountability;
+    }
+
+    public void setAccountability(String accountability) {
+        this.accountability = accountability;
     }
 
     public Long getStepOrder() {

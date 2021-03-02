@@ -19,6 +19,7 @@ import java.util.Date;
 public class QueryIpCommonCriteriaRequestDTO extends BaseRequestDTO{
     private String critCode;
     private String skillLevel;
+    private String accountabilityType;
     private String defectLocation;
     private String referenceLocation;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -56,6 +57,15 @@ public class QueryIpCommonCriteriaRequestDTO extends BaseRequestDTO{
 
     public void setSkillLevel(String skillLevel) {
         this.skillLevel = skillLevel;
+    }
+
+
+    public String getAccountabilityType() {
+        return accountabilityType;
+    }
+
+    public void setAccountabilityType(String accountabilityType) {
+        this.accountabilityType = accountabilityType;
     }
 
     public String getDefectLocation() {

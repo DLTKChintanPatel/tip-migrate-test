@@ -1,4 +1,4 @@
-// LINT_TAG F97ECB2E8A5AA3059997289DDD55B1A7B789C14564B868A9739D0BC89E4B8BF6
+// LINT_TAG BC48E7881FF2F854E158C9B3D4BF11C56291BE1E540D8B6EFAF928306E3F3A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -305,7 +305,9 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     @Autowired
     private UtilService utilService;
-    
+
+    @Autowired
+    private AttachmentsService attachmentsService;
 
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
@@ -1934,7 +1936,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         RiReportMemoTextAttListDTO inspectorRemarks = new RiReportMemoTextAttListDTO();
         inspectorRemarks.setMemoText(getMemoHtmlForRI(riRecord.getLotResultMtsn(), riRecord.getBusinessUnit()));
         if (riRecord.getAttachmentGrp() != null && !riRecord.getAttachmentGrp().equals(BigDecimal.ZERO)) {
-            inspectorRemarks.setAttList(fillAttachments(request, riRecord.getAttachmentGrp(), "G"));
+            inspectorRemarks.setAttList(fillAttachments(request, riRecord.getAttachmentGrp(), "RI"));
             if(isTraceable && riRecord.getAttachmentGrp() != null) {
                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
                 atReq.setAttachmentGrp(riRecord.getAttachmentGrp().longValue());
@@ -2061,15 +2063,16 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (responses != null && responses.size() > 0) {
                 for (AttachmentResponseDTO response : responses) {
                     AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
-                
-                    tempRequest.setAtSn(response.getAtSn());
-                    tempRequest.setAtRev(response.getAtRev());
-                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
-                    tempRequest.setBusinessUnit(response.getBusinessUnit());
+                    copyProperties(response, tempRequest);
+
+//                        tempRequest.setAtSn(response.getAtSn());
+//                        tempRequest.setAtRev(response.getAtRev());
+//                        tempRequest.setAttachmentGrp(response.getAttachmentGrp());
+//                        tempRequest.setBusinessUnit(response.getBusinessUnit());
 
                     tempRequest.setModuleType(aRequest.getModuleType());
                     tempRequest.setrStatus(aRequest.getrStatus());
-                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                    responseList.add(attachmentsService.getAttachment(tempRequest));
                 }
                 
             } 

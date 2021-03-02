@@ -2372,6 +2372,11 @@ public class InspectionDAO extends BaseDAO {
                 sb.append( "         AND (SKILL_LEVEL = :skillLevel)\n" );
             }
         }
+
+        if(!isNullorEmpty((request.getAccountability()))) {
+            sb.append("AND ACCOUNTABILITY = :accountability \n");
+        }
+
         if ( !isNullorEmpty( request.getCustomer() ) ) {
             if ( request.getCustomer().contains( "%" ) || request.getCustomer().contains( "_" ) ) {
                 sb.append( "         AND (CUSTOMER_NUMBER like :customerNumber)\n" );
@@ -2458,6 +2463,9 @@ public class InspectionDAO extends BaseDAO {
         }
         if ( !isNullorEmpty( request.getSkillLevel() ) ) {
             query.setParameter( "skillLevel", request.getSkillLevel() );
+        }
+        if(!isNullorEmpty((request.getAccountability()))) {
+            query.setParameter("accountability", request.getAccountability());
         }
         if ( !isNullorEmpty( request.getRevisedBy() ) ) {
             query.setParameter( "revisedBy", request.getRevisedBy() );
