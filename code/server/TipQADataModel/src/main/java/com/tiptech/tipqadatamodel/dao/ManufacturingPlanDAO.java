@@ -1,4 +1,4 @@
-// LINT_TAG 3E10EDD1C71AC4C69438A59B58A00DBB6AC42A023720E43F586D417A6C114BEB
+// LINT_TAG 6FC34E76A83E113D2F13657DD9D7ABB16C4F4FC516ADD06563B9CBB0B5C1EA5E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -605,7 +605,6 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         sql.append("        AND EXT.SPEC_INST_REV = 1");
-        sql.append("        AND A.R_STATUS = 'A'");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
@@ -677,24 +676,12 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
         sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
         sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
-        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
-        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         sql.append("        AND EXT.SPEC_INST_REV = 1");
-        sql.append("        AND A.OPERATION_CODE = :operationCode");
-        sql.append("        AND A.STEP_ORDER = :stepOrder");
-        sql.append("        AND A.STEP_ORDER_SUB = :stepOrderSub");
-        sql.append("        AND A.ROUTE_CODE = :routeCode");
         sql.append("        AND A.SPEC_INST_SN = :specInstSn");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
         query.setParameter("businessUnitList", businessUnitList);
-        query.setParameter("planNumber", snSpecInstructions.getPlanNumber());
-        query.setParameter("planRevision", snSpecInstructions.getPlanRevision());
-        query.setParameter("operationCode", snSpecInstructions.getOperationCode());
-        query.setParameter("stepOrder", snSpecInstructions.getStepOrder());
-        query.setParameter("stepOrderSub", snSpecInstructions.getStepOrderSub());
-        query.setParameter("routeCode", snSpecInstructions.getRouteCode());
         query.setParameter("specInstSn", snSpecInstructions.getSpecInstSn());
 
         SnSpecInstructions specInstructions = (SnSpecInstructions) query.uniqueResult();

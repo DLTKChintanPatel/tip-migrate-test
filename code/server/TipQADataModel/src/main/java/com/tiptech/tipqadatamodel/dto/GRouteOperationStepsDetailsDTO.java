@@ -1,4 +1,4 @@
-// LINT_TAG 756CAF53FAF55837149046BDEB42A7C34676B452F28ACEB888D3A2C25A4F455A
+// LINT_TAG DCC456D7D5F52ECA90B39830A5B06EC3E3A40D12E30E0D24CBC452A5E50E950F
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -280,11 +280,12 @@ public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperatio
     }
 
     public int compareTo(GRouteOperationStepsDetailsDTO comparingObject) {
-        if(comparingObject.getStepOrder() > this.getStepOrder()){
+        if(((comparingObject.getStepOrder().equals(this.getStepOrder())) && comparingObject.getStepOrderSub() > this.getStepOrderSub()) ||
+                comparingObject.getStepOrder() > this.getStepOrder()) {
             return -1;
         }
-        if((comparingObject.getStepOrder().equals(this.getStepOrder())) && comparingObject.getStepOrderSub() > this.getStepOrderSub()) {
-            return -1;
+        if((comparingObject.getStepOrder().equals(this.getStepOrder()))  && (comparingObject.getStepOrderSub().equals(this.getStepOrderSub()))){
+            return 0;
         }
         return 1;
     }
