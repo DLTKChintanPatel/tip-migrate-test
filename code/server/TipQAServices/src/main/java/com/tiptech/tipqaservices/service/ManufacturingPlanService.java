@@ -1,4 +1,4 @@
-// LINT_TAG 2E7884DFA652A69CA5367E2C16F3956E3054D86D528B9093307B9B808BE49D71
+// LINT_TAG FE87C199639CFEC60ED1663DBE91FF4D253BE83B03FC5E5A05D96245581EDE94
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -3536,15 +3536,85 @@ public class ManufacturingPlanService {
         attachmentList = new ArrayList<>();
         attachmentList.size();// To fix lint issue
         List<SnSpecInstructions> specificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
+        if (!request.getIsWasReport()) {
+            specificInstructionData = populateSpecificInstructionDTO(specificInstructionList, null, false);
+        } else if(request.getPlanRevision() > 1){
+            specificInstructionData = getSpecificInstructionDTOForIsWasReport(request, specificInstructionList, businessUnits);
+        }
+
+        return new JRBeanCollectionDataSource(specificInstructionData);
+    }
+
+    private List<SnSpecInstructionsReportDTO> getSpecificInstructionDTOForIsWasReport(GetSpecificInstructiosForPlanRequestDTO request,
+                                                                                      List<SnSpecInstructions> currentSpecificInstructionList, List<String> businessUnits) {
+        List<SnSpecInstructions> previousSpecificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision() - 1, businessUnits);
+        List<SnSpecInstructions> currentSpecificInstructionWithFirstRevision = manufacturingPlanDAO.getSpecificInstructionWithFirstRevisionForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
+        List<SnSpecInstructionsReportDTO> specificInstructionList = new ArrayList<>();
+        specificInstructionList.addAll(getClonedAndDeletedSpecificInstructionList(currentSpecificInstructionWithFirstRevision, previousSpecificInstructionList));
+        specificInstructionList.addAll(getEditedSpecificInstructionList(currentSpecificInstructionList, previousSpecificInstructionList, businessUnits));
+        return specificInstructionList;
+    }
+
+    private List<SnSpecInstructionsReportDTO> getEditedSpecificInstructionList(List<SnSpecInstructions> currentSpecificInstructionList, List<SnSpecInstructions> previousSpecificInstructionList, List<String> businessUnits) {
+        Map<String, Boolean> previousSpecificInstructionMap = populateSpecificInstructionMapFromList(previousSpecificInstructionList);
+        List<SnSpecInstructions> editedSnSpecInstructionList = new ArrayList<>();
+        for(SnSpecInstructions snSpecInstructions : currentSpecificInstructionList) {
+            String currentRevisionKey = getSpecificInstructionMapKey(snSpecInstructions);
+            SnSpecInstructions snSpecInstructionsAtFirstRevision = manufacturingPlanDAO.getSnSpecificInstructionAtFirstRevision(snSpecInstructions, businessUnits);
+            String firstRevisionKey = getSpecificInstructionMapKey(snSpecInstructionsAtFirstRevision);
+            if(!currentRevisionKey.equals(firstRevisionKey) || !previousSpecificInstructionMap.containsKey(firstRevisionKey)) {
+                editedSnSpecInstructionList.add(snSpecInstructions);
+            }
+        }
+        return populateSpecificInstructionDTO(editedSnSpecInstructionList, "IS", false);
+    }
+
+    private List<SnSpecInstructionsReportDTO> getClonedAndDeletedSpecificInstructionList(List<SnSpecInstructions> currentSpecificInstructionWithFirstRevision, List<SnSpecInstructions> previousSpecificInstructionList) {
+        Map<String, Boolean> currentSpecificInstructionWithFirstRevisionMap = populateSpecificInstructionMapFromList(currentSpecificInstructionWithFirstRevision);
+        List<SnSpecInstructions> clonedSnSpecInstructionList = new ArrayList<>();
+        List<SnSpecInstructions> deletedSnSpecInstructionList = new ArrayList<>();
+        List<SnSpecInstructionsReportDTO> clonedAndDeletedSnSpecInstructionDTO = new ArrayList<>();
+        for (SnSpecInstructions snSpecInstructions : previousSpecificInstructionList) {
+            String key = getSpecificInstructionMapKey(snSpecInstructions);
+            if (currentSpecificInstructionWithFirstRevisionMap.containsKey(key)) {
+                clonedSnSpecInstructionList.add(snSpecInstructions);
+            } else {
+                deletedSnSpecInstructionList.add(snSpecInstructions);
+            }
+        }
+        clonedAndDeletedSnSpecInstructionDTO.addAll(populateSpecificInstructionDTO(deletedSnSpecInstructionList, "WAS", true));
+        clonedAndDeletedSnSpecInstructionDTO.addAll(populateSpecificInstructionDTO(clonedSnSpecInstructionList, "WAS", false));
+        return clonedAndDeletedSnSpecInstructionDTO;
+    }
+
+    private String getSpecificInstructionMapKey (SnSpecInstructions snSpecInstructions) {
+        return snSpecInstructions.getStepOrder() + ":" + snSpecInstructions.getStepOrderSub() + ":"+ snSpecInstructions.getOperationCode() + ":" +
+                snSpecInstructions.getPlanNumber() + ":" + snSpecInstructions.getRouteCode() + ":" +
+                snSpecInstructions.getAttachmentGrp() + ":"+ snSpecInstructions.getAttachmentGrpViewable() + ":" + snSpecInstructions.getSpecInstMtsn();
+    }
+
+
+    private Map<String, Boolean> populateSpecificInstructionMapFromList(List<SnSpecInstructions> specificInstructionList) {
+        Map<String, Boolean> map = new HashMap<>();
+        for(SnSpecInstructions snSpecInstructions : specificInstructionList) {
+            String key = getSpecificInstructionMapKey(snSpecInstructions);
+            map.put(key, true);
+        }
+        return map;
+    }
+
+    private List<SnSpecInstructionsReportDTO> populateSpecificInstructionDTO(List<SnSpecInstructions> specificInstructionList , String isWasValue, boolean isDeleted) {
+        List<SnSpecInstructionsReportDTO> specificInstructionData = new ArrayList<>();
         for(SnSpecInstructions specInstructions : specificInstructionList){
             SnSpecInstructionsReportDTO specInstructionsReportDTO = new SnSpecInstructionsReportDTO();
             copyProperties(specInstructions, specInstructionsReportDTO);
             String specInstComment = getTextForMfgReport(specInstructionsReportDTO.getSpecInstMtsn(), specInstructionsReportDTO.getBusinessUnit());
             specInstructionsReportDTO.setInstructionCommentsDTO(utilService.getMemoTextForReportDTO(specInstComment));
+            specInstructionsReportDTO.setDeleted(isDeleted);
+            specInstructionsReportDTO.setIsWas(isWasValue);
             specificInstructionData.add(specInstructionsReportDTO);
         }
-
-        return new JRBeanCollectionDataSource(specificInstructionData);
+        return specificInstructionData;
     }
     
     private JRBeanCollectionDataSource fillManufacturingPlanSummaryChangeData(GetSpecificInstructiosForPlanRequestDTO request, List<String> businessUnits) {

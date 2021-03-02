@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MfgOperationCodeSubReport" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.50262960180317"/>
@@ -67,34 +68,36 @@
 	<field name="defectCodeRelationData" class="java.util.ArrayList"/>
 	<field name="approvalDateModified" class="java.util.Date"/>
 	<field name="approvalWhoModified" class="java.lang.String"/>
+	<field name="isWas" class="java.lang.String"/>
+	<field name="deleted" class="java.lang.Boolean"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
 		<band height="40" splitType="Stretch">
 			<staticText>
-				<reportElement x="168" y="14" width="54" height="15" uuid="c57e2ebe-b050-4a67-96cd-88e07229c326"/>
+				<reportElement x="150" y="14" width="54" height="15" uuid="c57e2ebe-b050-4a67-96cd-88e07229c326"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Revised By]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="313" y="14" width="42" height="15" uuid="2c7df25f-752c-4bb1-be6e-127b9787a012"/>
+				<reportElement x="270" y="14" width="42" height="15" uuid="2c7df25f-752c-4bb1-be6e-127b9787a012"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Revision]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="225" y="14" width="75" height="15" uuid="5abf2990-2528-4e3d-a4c7-a5ec16622ea1"/>
+				<reportElement x="208" y="14" width="59" height="15" uuid="5abf2990-2528-4e3d-a4c7-a5ec16622ea1"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{whoModified}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="360" y="14" width="44" height="15" uuid="a60298c5-6460-4c0e-967c-17839c18364d"/>
+				<reportElement x="312" y="13" width="44" height="15" uuid="a60298c5-6460-4c0e-967c-17839c18364d"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -115,14 +118,14 @@
 				<text><![CDATA[Date Revised]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="487" y="14" width="35" height="15" uuid="e84fa061-bfca-4209-890e-a29e533584fb"/>
+				<reportElement x="429" y="12" width="35" height="15" uuid="e84fa061-bfca-4209-890e-a29e533584fb"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{businessUnit}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="416" y="14" width="64" height="15" uuid="019377b7-f42a-4fbc-ba7a-db9ea3c461a7"/>
+				<reportElement x="362" y="13" width="64" height="15" uuid="019377b7-f42a-4fbc-ba7a-db9ea3c461a7"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -131,6 +134,20 @@
 			<line>
 				<reportElement x="0" y="7" width="555" height="1" uuid="433b5518-669d-47f2-bcdd-337b1ec660ee"/>
 			</line>
+			<staticText>
+				<reportElement x="469" y="12" width="36" height="15" uuid="2fad7c77-85d2-4caa-b026-725dca6d9985"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Is/Was]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="510" y="12" width="45" height="15" uuid="f7b42367-a746-42e1-9955-bf5924bb1217"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{isWas}]]></textFieldExpression>
+			</textField>
 		</band>
 		<band height="414" splitType="Stretch">
 			<staticText>
