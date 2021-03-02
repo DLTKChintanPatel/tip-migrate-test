@@ -1,4 +1,4 @@
-// LINT_TAG 1AB76B41F2A0D31CA8E82D9F3A3269753A3FF64D731DA0BC33C936DED4E2974A
+// LINT_TAG 741122AA53E3851AC3E45A1B534DDB9F3EF267485BA9BB6D706F39AD2304506D
 package com.tiptech.tipqadatamodel.dto;
 
 public class DuplicateInventoryForSingleUseItemNumberResultDTO {
@@ -11,7 +11,7 @@ public class DuplicateInventoryForSingleUseItemNumberResultDTO {
 
     //Traceable Configuration
     private String ulPartNumber;
-    private String llSerialNumber;
+    private String ulSerialNumber;
     private String lotCode;
     private String inventoryItemNumber;
 
@@ -47,12 +47,12 @@ public class DuplicateInventoryForSingleUseItemNumberResultDTO {
         this.ulPartNumber = ulPartNumber;
     }
 
-    public String getLlSerialNumber() {
-        return llSerialNumber;
+    public String getUlSerialNumber() {
+        return ulSerialNumber;
     }
 
-    public void setLlSerialNumber(String llSerialNumber) {
-        this.llSerialNumber = llSerialNumber;
+    public void setUlSerialNumber(String ulSerialNumber) {
+        this.ulSerialNumber = ulSerialNumber;
     }
 
     public String getLotCode() {
