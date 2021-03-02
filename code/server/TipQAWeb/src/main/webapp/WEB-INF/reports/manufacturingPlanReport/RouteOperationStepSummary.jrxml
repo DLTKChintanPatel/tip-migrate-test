@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="RouteOperationStepSummary" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="10" bottomMargin="10" uuid="529ff567-6067-42d4-991e-9b31bb56ced6">
+	<style name="strikeThrough">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[new Boolean($F{deleted}) == true]]></conditionExpression>
+			<style isStrikeThrough="true"/>
+		</conditionalStyle>
+	</style>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -120,6 +126,7 @@
 				<reportElement positionType="Float" mode="Transparent" x="514" y="0" width="40" height="30" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="2650c9f4-4e67-4c43-bde8-fca4eaad63f9">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$F{isWas} != null]]></printWhenExpression>
 				</reportElement>
 				<box>
 					<pen lineWidth="0.75"/>
@@ -134,7 +141,7 @@
 	<detail>
 		<band height="50" splitType="Stretch">
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="0" y="-1" width="60" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="858b57f6-9daa-4a0f-91de-983f63cb87ec">
+				<reportElement style="strikeThrough" positionType="Float" mode="Transparent" x="0" y="-1" width="60" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="858b57f6-9daa-4a0f-91de-983f63cb87ec">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -146,7 +153,7 @@
 				<textFieldExpression><![CDATA[$F{stepOrder}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="60" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="8a4513b3-681c-41b4-8b34-2a20ce765931">
+				<reportElement style="strikeThrough" positionType="Float" mode="Transparent" x="60" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="8a4513b3-681c-41b4-8b34-2a20ce765931">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -159,7 +166,7 @@
 				<textFieldExpression><![CDATA[$F{stepOrderDesc}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="320" y="0" width="60" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="7ed132e7-99b8-4f23-b9ad-4ba005cf3df8">
+				<reportElement style="strikeThrough" positionType="Float" mode="Transparent" x="320" y="-1" width="60" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="7ed132e7-99b8-4f23-b9ad-4ba005cf3df8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -171,7 +178,7 @@
 				<textFieldExpression><![CDATA[$F{launchExternalType}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="190" y="-1" width="60" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="319faf06-003e-45a6-9ac5-9336b993a44f">
+				<reportElement style="strikeThrough" positionType="Float" mode="Transparent" x="190" y="-1" width="60" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="319faf06-003e-45a6-9ac5-9336b993a44f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -183,7 +190,7 @@
 				<textFieldExpression><![CDATA[$F{operationCode}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="130" y="-1" width="60" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="f68501bd-b38b-4643-a80b-c98a136db360">
+				<reportElement style="strikeThrough" positionType="Float" mode="Transparent" x="130" y="-1" width="60" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="f68501bd-b38b-4643-a80b-c98a136db360">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -195,7 +202,7 @@
 				<textFieldExpression><![CDATA[$F{stepOrderSub}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="250" y="0" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="bc143f88-d814-4454-bc92-e32279b17f6a">
+				<reportElement style="strikeThrough" positionType="Float" mode="Transparent" x="250" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="bc143f88-d814-4454-bc92-e32279b17f6a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -208,7 +215,7 @@
 				<textFieldExpression><![CDATA[$F{operationDesc}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="444" y="0" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="1723c769-9e1b-4a28-bc3f-f4d2cccc006f">
+				<reportElement style="strikeThrough" positionType="Float" mode="Transparent" x="444" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="1723c769-9e1b-4a28-bc3f-f4d2cccc006f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -221,7 +228,7 @@
 				<textFieldExpression><![CDATA[$F{commonOperation}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="380" y="-1" width="64" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="43d91b8a-bacb-4084-94de-e15a2c9e9e6a">
+				<reportElement style="strikeThrough" positionType="Float" mode="Transparent" x="380" y="-1" width="64" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="43d91b8a-bacb-4084-94de-e15a2c9e9e6a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -236,6 +243,7 @@
 				<reportElement positionType="Float" mode="Transparent" x="514" y="-1" width="40" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="a9a10856-467e-4061-85af-67f04881216d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$F{isWas} != null]]></printWhenExpression>
 				</reportElement>
 				<box>
 					<pen lineWidth="0.25"/>
