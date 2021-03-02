@@ -1,4 +1,4 @@
-// LINT_TAG E86F58C2D87A485B8CE341B6A555ED985CF887107054B53C7C58E272706C98F1
+// LINT_TAG C665FF7BE8ACB7E39397370C726D1C1DE8164ED87182E63D6B49FB612172868C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -2610,6 +2610,16 @@ public class WorkOrderDAO extends BaseDAO {
         if (forChangeEventMassUpdate) {
             sb.append(" AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber \n");
             sb.append(" AND G_WORK_ORDERS.PLAN_REVISION = :planRevision \n");
+            sb.append(" AND (SELECT COUNT(G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK) FROM G_WORK_ORDER_OPERATION_STEPS \n");
+            sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN ( \n")
+                    .append(" SELECT MAX (STEP_SN) FROM G_WORK_ORDER_OPERATION_STEPS  \n")
+                    .append(" WHERE WORK_ORDER = G_WORK_ORDERS.WORK_ORDER  \n")
+                    .append(" AND BUSINESS_UNIT = :businessUnit  \n")
+                    .append(" AND ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n")
+                    .append(" GROUP BY GROUP_ID) \n")
+                    .append(" AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A' \n")
+                    .append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER > :stepOrder \n")
+                    .append(" OR (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB > :stepOrderSub))) = 0 \n");
         } else {
             sb.append(" AND (SELECT COUNT(G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK) \n");
             sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
@@ -2637,10 +2647,10 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("planNumber", planNumber);
             query.setParameter("planRevision", planRevision);
         } else {
-            query.setParameter("stepOrder", stepOrder);
             query.setParameter("operationCode", operationCode);
-            query.setParameter("stepOrderSub", stepOrderSub);
         }
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
 
         List<GWorkOrders> resultList = query.list();
         return resultList;
