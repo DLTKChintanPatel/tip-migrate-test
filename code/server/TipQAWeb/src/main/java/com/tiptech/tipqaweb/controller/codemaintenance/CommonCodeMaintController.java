@@ -1,4 +1,4 @@
-// LINT_TAG E725A60E24459194F567B1A76197518B576A152E1EC4B4780974B8202BA7AE13
+// LINT_TAG FBC06D6F6AD33B4FDE27D62FD6DC41DDA013BA40A6ACF0EB306808CAB8AC2FFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -157,6 +157,7 @@ import com.tiptech.tipqadatamodel.dto.LocCodeBinRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginIdRelResponseDTO;
@@ -3131,6 +3132,22 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ClassCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getManufacturer", method = RequestMethod.PUT)
+    public ManufacturerUpdateResponseDTO getManufacturer(@RequestBody ManufacturerRequestDTO request) {
+        ManufacturerUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getManufacturer(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ManufacturerUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
