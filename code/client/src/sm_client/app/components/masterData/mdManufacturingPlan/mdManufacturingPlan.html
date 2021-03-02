@@ -228,15 +228,15 @@
                                 <label>{{vm.vari[0].SPECIFIC_INS_DETAIL}}</label>
                             </div>
                         </div> </br> </br>
-                        <div class="row" style="border: 2px solid black">
+                        <div class="row">
                             <div class="col-md-12 col-sm-12">
-                                <div class="equal-margin has-feedback">
-                                    <label >{{vm.vari[0].CNG_MANGMNT_PRIOR_REPORT_REVIEW}}</label>
-                                </div>
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CNG_MANGMNT_PRIOR_REPORT_REVIEW}}">{{vm.vari[0].CNG_MANGMNT_PRIOR_REPORT_REVIEW}}</legend>
                                 <div class="equal-margin has-feedback">
                                     <input ng-disabled = "!(vm.domain.currentSelectedRecord.planRevision > 1)" type="checkbox" ng-model="vm.isWasReport" ng-change = "vm.toogleIsWasCheckBox()"/>
                                     <label ng-disabled = "!(vm.domain.currentSelectedRecord.planRevision > 1)">{{vm.vari[0].IS_WAS_REPORT}}</label>
                                 </div>
+                            </fieldset>
                             </div>
                         </div>
                     </div>

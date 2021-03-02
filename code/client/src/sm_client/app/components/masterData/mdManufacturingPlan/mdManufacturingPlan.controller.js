@@ -1,4 +1,4 @@
-// LINT_TAG D38ED2503647BE85103D06C7CA77A63F6AAFDAAD458A5F628716D94E9777BB54
+// LINT_TAG D86DD6DFB798EA6C5629D2FD567EBA849E2E273B96F40820135DB6C41567BA49
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -540,8 +540,9 @@ class MdManufacturingPlanController extends masterDataController {
         }
         let operationList = this.domain.selectedWorkOrderSteps.map((opStep)=>{
             return {
-                "stepOrder":    opStep.stepOrder,
-                "stepOrderSub": opStep.stepOrderSub
+                "stepOrder":     opStep.stepOrder,
+                "stepOrderSub":  opStep.stepOrderSub,
+                "operationCode": opStep.operationCode
             };
         });
         return operationList;
@@ -563,11 +564,24 @@ class MdManufacturingPlanController extends masterDataController {
         this.domain.mfgPlanReportOpStepGridCanEdit = !this.isWasReport;
     }
 
-    refreshDataGrid() {
-        let dataGrid = getGridInstance(this.gridContainer);
-        if (dataGrid && this.defaultSelectAll && this.domain.mfgPlanReportOpStepGridData) {
-            dataGrid.selectAll();
-        }
+    refreshDataGridAndSelectAll() {
+        let self = this;
+        this.timeout( () => {
+            let dataGrid = getGridInstance(self.domain.mfgPlanReportOpStepGridContainer);
+            if (dataGrid && self.defaultSelectAll && self.domain.mfgPlanReportOpStepGridData) {
+                dataGrid.selectAll();
+            }
+        }, 10);
+    }
+
+    selectPrevioulySelectedRows() {
+        let self = this;
+        this.timeout( () => {
+            let dataGrid = getGridInstance(self.domain.mfgPlanReportOpStepGridContainer);
+            if (dataGrid && self.domain.mfgPlanReportOpStepGridData && this.domain.selectedWorkOrderSteps) {
+                dataGrid.selectRows(this.domain.selectedWorkOrderSteps, false);
+            }
+        }, 10);
     }
 
     printMfgPlanReport() {
@@ -575,6 +589,7 @@ class MdManufacturingPlanController extends masterDataController {
         this.domain.mfgPlanReportOpStepGridGenericName = this.enums.MFG_PLAN_REPORT_OP_STEP_GRID_GENERIC_NAME;
         this.resetReportPrintFlags();
         this.domain.mfgPlanReportGridConfig = this.getMfgPlanReportGridConfig(this);
+        this.refreshDataGridAndSelectAll();
         angular.element('#mfgPlanReportModal').modal('show');
     }
 
@@ -637,23 +652,16 @@ class MdManufacturingPlanController extends masterDataController {
             "mode": 'cell'
         };*/
         mfgPlanReportGridConfig['onSelectionChanged'] = (e) => {
-            this.domain.selectedWorkOrderSteps = e.selectedRowsData;
+            if (this.isWasReport) {
+                this.selectPrevioulySelectedRows();
+            } else {
+                this.domain.selectedWorkOrderSteps = e.selectedRowsData;
+            }
         };
         mfgPlanReportGridConfig.selection = {
             "mode": 'multiple'
         };
-        mfgPlanReportGridConfig.onContentReady = (e) => {
-            if (this.defaultSelectAll) {
-                this.defaultSelectAll = false;
-                //e.component.selectAll();
-            }
-        };
-        /*
-        mfgPlanReportGridConfig.onRowClick = (e) => {
-            if(this.isWasReport) {
-                e.cancel = true;
-            }
-        }*/
+
         mfgPlanReportGridConfig['stateStoring'] = initGridStateStoring(this, this.domain.opGridContainer, this.domain.sfeOperationsGenericName);
         mfgPlanReportGridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.mfgPlanReportOpStepGridContainer, self.mfgPlanReportOpStepGridGenericName, self.gridConfigList, self.vari[0]);
