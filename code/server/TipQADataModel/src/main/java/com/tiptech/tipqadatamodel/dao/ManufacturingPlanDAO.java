@@ -1,4 +1,4 @@
-// LINT_TAG 990C37BC5DB25FE79E6B45993B31C048042FA3E7672B2EDE67D3A95803A081EB
+// LINT_TAG 7551EDA5A9C90726896502079842A05DA7DB4EEBAB0B22781CFD268279922E0D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -684,7 +684,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND A.STEP_ORDER = :stepOrder");
         sql.append("        AND A.STEP_ORDER_SUB = :stepOrderSub");
         sql.append("        AND A.ROUTE_CODE = :routeCode");
-        sql.append("        AND A.R_STATUS = 'A'");
+        sql.append("        AND A.SPEC_INST_SN = :specInstSn");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
@@ -695,31 +695,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         query.setParameter("stepOrder", snSpecInstructions.getStepOrder());
         query.setParameter("stepOrderSub", snSpecInstructions.getStepOrderSub());
         query.setParameter("routeCode", snSpecInstructions.getRouteCode());
+        query.setParameter("specInstSn", snSpecInstructions.getSpecInstSn());
 
-        SnSpecInstructions specificInstructions = null;
-        List<SnSpecInstructions> specificInstructionsList = (List<SnSpecInstructions>) query.list();
-
-        if(!specificInstructionsList.isEmpty()) {
-            specificInstructions = specificInstructionsList.get(0);
-        }
-
-        GManufacturingPlan manufacturingPlan = getManufacturingPlan(snSpecInstructions.getPlanNumber(), snSpecInstructions.getPlanRevision(), businessUnitList, null);
-
-        if(specificInstructions != null && manufacturingPlan != null) {
-            specificInstructions.setPlanNumber(manufacturingPlan.getPlanNumber());
-            specificInstructions.setPlanRevision(manufacturingPlan.getPlanRevision());
-            specificInstructions.setPlanningApprovalType(manufacturingPlan.getPlanningApprovalType());
-            specificInstructions.setPlanApprovalStatus(manufacturingPlan.getPlanApprovalStatus());
-
-            SnSpecInstructions instruction = snSpecInstDAO.getSpecificInstructionDetails(
-                    specificInstructions.getSpecInstSn(),
-                    specificInstructions.getBusinessUnit(),
-                    null
-            );
-            BeanUtils.copyProperties(instruction, specificInstructions);
-        }
-
-        return specificInstructions;
+        return (SnSpecInstructions) query.uniqueResult();
     }
     
     public List<GManufacturingChangeRecord> getSummaryChangeEventRecord(Long planNumber, Long planRevision, List<String> businessUnitList, String changeEvent) {
