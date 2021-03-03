@@ -1,5 +1,5 @@
 
-// LINT_TAG 53124A5EDE05D03007E9316003F841519871974851DE487273430199EB0629DB
+// LINT_TAG 2150CEE6C47E286270E0BCBAD618DDCAE061C054753714D316E2F2614E34748D
 'use strict';
 
 class Enums {
@@ -144,7 +144,8 @@ class Enums {
 
         this.MATERIAL_ALLOCATION_UPPER_GRID = 'materialAllocationUpperGrid';
         this.MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid';
-        this.DUPLICATE_INVENTORY_WARNING_MODAL_GRID_FOR_MAT_ALLOC = 'duplicateInventoryWarningModalGridForMatAlloc';
+        this.DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_CONTAINER = 'duplicateInventoryForMatAllocGridContainer';
+        this.DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_GENERIC_NAME = 'duplicateInventoryForMatAllocGridGenericName';
 
         // GT grids
         this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
@@ -1484,7 +1485,8 @@ class Enums {
         this.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_CONTAINER = "sfeSerialListingForGroupCreationGridContainer";
         this.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_GENERIC_NAME = "sfeSerialListingForGroupCreationGridGenericName";
         this.SFE_WITNESS_HISTORY_GRID_CONTAINER = "sfeWitnessHistoryGridContainer";
-        this.DUPLICATE_INVENTORY_WARNING_MODAL_GRID_FOR_TC_LOWER = "duplicateInventoryModalGridContainerForTcLower";
+        this.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_CONTAINER = "duplicateInventoryForTcLowerGridContainer";
+        this.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_GENERIC_NAME = "duplicateInventoryForTcLowerGridGenericName";
 
         // CA Associated Part Numbers
         this.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER = "associatedPartNumbersListContainer";
