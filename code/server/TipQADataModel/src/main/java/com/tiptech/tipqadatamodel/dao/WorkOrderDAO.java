@@ -1,4 +1,4 @@
-// LINT_TAG 6B4D3A2457F40740815D20CFE93B37CB06C8EE34A08315C53A6AB9264F7E565F
+// LINT_TAG 2EE56464BB6C9E05E216A508F8DC03238D8DA1BF1C3C0C1D62B8F4AFF937E28E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -2618,6 +2618,8 @@ public class WorkOrderDAO extends BaseDAO {
                     .append(" AND ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n")
                     .append(" GROUP BY GROUP_ID) \n")
                     .append(" AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A' \n")
+                    .append(" AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS != 'W' \n")
+                    .append(" AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS != 'A' \n")
                     .append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER > :stepOrder \n")
                     .append(" OR (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB > :stepOrderSub))) = 0 \n");
         } else {
@@ -2668,7 +2670,7 @@ public class WorkOrderDAO extends BaseDAO {
     }
     
     public List<WoOpStepResultDTO> getWoOpStepRelForMassUpdate(String workOrder, String operationCode, String stepOrder,
-            String stepOrderSub, long routeRev, List<String> businessUnitList, String businessUnit, boolean fromRoutingScreen) {
+            String stepOrderSub, long routeRev, List<String> businessUnitList, String businessUnit, boolean fromRoutingScreen, boolean forChangeEventUpdate) {
 
         StringBuilder sb = new StringBuilder(2048);
 
@@ -2697,10 +2699,12 @@ public class WorkOrderDAO extends BaseDAO {
 //            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W')) \n ");
             sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList) ) \n ");
         } else {
-            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder) \n ");
-            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = :operationCode) \n ");
-            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = :stepOrderSub) \n ");
-            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W','S')) \n ");
+            if (forChangeEventUpdate == false) {
+                sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder) \n ");
+                sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = :operationCode) \n ");
+                sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = :stepOrderSub) \n ");
+                sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W','S')) \n ");
+            }
             sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
         }
         sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
@@ -2715,9 +2719,11 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameterList("businessUnitList", businessUnitList);
         if (fromRoutingScreen == false) {
             query.setParameter("businessUnit", businessUnit);
-            query.setParameter("stepOrder", stepOrder);
-            query.setParameter("operationCode", operationCode);
-            query.setParameter("stepOrderSub", stepOrderSub);
+            if (forChangeEventUpdate == false) {
+                query.setParameter("stepOrder", stepOrder);
+                query.setParameter("operationCode", operationCode);
+                query.setParameter("stepOrderSub", stepOrderSub);
+            }
         }
         List<Object[]> queryResult = query.list();
 
@@ -3258,7 +3264,7 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append(" 	FROM \n");
         sql.append(" 		G_WORK_ORDER_OPERATION_STEPS y \n");
         sql.append(" 	WHERE \n");
-        sql.append(" 		y.GROUP_ID = x.GROUP_ID) \n");
+        sql.append(" 		y.GROUP_ID = x.GROUP_ID \n");
         sql.append(" 		AND y.BUSINESS_UNIT = x.BUSINESS_UNIT) \n");
 
         NativeQuery query = session.createSQLQuery(sql.toString());

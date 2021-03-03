@@ -1,4 +1,4 @@
-// LINT_TAG 6047D4A253F87EE6DA110BDDB295A00B9034E3F08EC73E3BDCB081408C91EA6F
+// LINT_TAG F88E1B8A1ABCCE7A17168E7129C89A9E90CBE781490C65B807F961FCC8FE0BA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4052,10 +4052,10 @@ public class ShopFloorService {
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         if (req.isFromRoutingScreen()) {
             response.setWorkOrderOperationStepList(workOrderDAO.getWoOpStepRelForMassUpdate(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
-                    req.getStepOrderSub(), req.getRouteRev(), buList, req.getBusinessUnit(), true));
+                    req.getStepOrderSub(), req.getRouteRev(), buList, req.getBusinessUnit(), true, false));
         } else {
             response.setWorkOrderOperationStepList(workOrderDAO.getWoOpStepRelForMassUpdate(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
-                    req.getStepOrderSub(), req.getRouteRev(), buList, req.getBusinessUnit(), false));
+                    req.getStepOrderSub(), req.getRouteRev(), buList, req.getBusinessUnit(), false, req.isForChangeEventMassUpdate()));
         }
         return response;
     }
