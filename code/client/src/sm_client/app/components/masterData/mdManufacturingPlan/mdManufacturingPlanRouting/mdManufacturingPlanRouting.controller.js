@@ -1,4 +1,4 @@
-// LINT_TAG 1BE07D22144CE15DCB77F490273BBDA0E008436934E1FDE7E514AD82E0FB7964
+// LINT_TAG B770F96907BDD7321A53B77D93F8D13C39B126E202E61BF88C16F55C403110ED
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -888,6 +888,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         this.hasEditedSelectedStep = false;
         this.currentSelectedStep = null;
         this.enableEditOption = false;
+        let dataGrid = getGridInstance(this.selectRouteStepsGridContainer);
+        dataGrid.refresh();
     }
 
     saveTempCopySteps() {
@@ -896,7 +898,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             this.saveCopyStepsGridData = angular.copy(this.selectRouteStepsGridData);
             this.clearSelectedStep();
         });
-        dataGrid.refresh();
     }
 
     cancelTempCopySteps() {
@@ -904,7 +905,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         dataGrid.cancelEditData();
         this.selectRouteStepsGridData = angular.copy(this.saveCopyStepsGridData);
         this.clearSelectedStep();
-        dataGrid.refresh();
     }
 }
 
