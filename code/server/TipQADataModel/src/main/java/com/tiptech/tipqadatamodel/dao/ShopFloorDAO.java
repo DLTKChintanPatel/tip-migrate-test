@@ -1,4 +1,4 @@
-// LINT_TAG 34B57147A69A5993393700E259B7EF5E5D1157C1C25A41DDA741440173E8F00A
+// LINT_TAG 125366B99DCD2DEB2A85F7C5886631FD684E7458343D76FC81061ACF337678FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -355,9 +355,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setAlternate((String) item[64]);
             dto.setLotCode((String) item[65]);
             dto.setProjectPriorityRating((String) item[66]);
-            if(item[67] != null) {
-                dto.setPrioritySequence(((BigDecimal)item[67]).longValue());
-            }
+            dto.setPrioritySequence((item[67] != null) ? ((BigDecimal) item[67]).longValue() : 0L);
             if(item[68] != null) {
                 dto.setHostWorkOrderPriority(((BigDecimal)item[68]).longValue());
             }
@@ -485,9 +483,7 @@ public class ShopFloorDAO extends BaseDAO {
 
             dto.setWorkOrder( (String) item[0] );
             dto.setPriority( (String) item[1] );
-            if ( item[2] != null ) {
-                dto.setPrioritySequence( ( (BigDecimal) item[2] ).longValue() );
-            }
+            dto.setPrioritySequence((item[2] != null) ? ((BigDecimal) item[2]).longValue() : 0L);
             dto.setSchCompleteDate( (Date) item[3] );
             dto.setSerialnum( (String) item[4] );
             dto.setOperator( (String) item[5] );

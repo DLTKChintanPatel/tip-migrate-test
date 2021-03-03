@@ -1,4 +1,4 @@
-// LINT_TAG C665FF7BE8ACB7E39397370C726D1C1DE8164ED87182E63D6B49FB612172868C
+// LINT_TAG D2EE65C3CF93B8D4093D96D23FE993EF18F8A54AB733B5DCECFF687222FD9B4C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1822,7 +1822,7 @@ public class WorkOrderDAO extends BaseDAO {
             }
         }
 
-        if(req.getPrioritySequence() != null) {
+        if(req.getPrioritySequence() != null && req.getPrioritySequence() != 0L) {
             sb.append(" AND SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE = :prioritySequence ");
         }
 
@@ -2005,7 +2005,7 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("projectPriorityRating", req.getProjectPriorityRating());
         }
 
-        if(req.getPrioritySequence() != null) {
+        if(req.getPrioritySequence() != null && req.getPrioritySequence() != 0L) {
             query.setParameter("prioritySequence", req.getPrioritySequence());
         }
 
@@ -2096,7 +2096,7 @@ public class WorkOrderDAO extends BaseDAO {
 			record.setChangeEventNum((element[66] != null) ? ((BigDecimal) element[66]).longValue() : 0L);
 			record.setLotCode((String) element[67]);
 			record.setProjectPriorityRating((String) element[68]);
-			record.setPrioritySequence((element[69] != null) ? ((BigDecimal) element[69]).longValue() : null);
+			record.setPrioritySequence((element[69] != null) ? ((BigDecimal) element[69]).longValue() : 0L);
 			record.setHostWorkOrderPriority((element[70] != null) ? ((BigDecimal) element[70]).longValue() : null);
             record.setChangeEventParentWorkOrder((String) element[71]);
 			response.add(record);
