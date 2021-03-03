@@ -1,4 +1,4 @@
-// LINT_TAG EB7BE88BDFD64396690063FAD99BF52B11EA85002F1FCD40DE5E23565F629B32
+// LINT_TAG 28F1E597E9E6BFAE0091E7E584D0B062596A27031967E97EF1FAFDAEBB7B1D20
 'use strict';
 import MasterDataController from '../../masterData.controller';
 
@@ -103,7 +103,7 @@ class WoPriorityController extends  MasterDataController {
     }
 
     isSfePriorityExist() {
-        return this.workOrderData.priority;
+        return !this.isNullOrUndefined(this.sfePriority.priority);
     }
 
     saveSfePriorityRecord() {
