@@ -70,7 +70,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_COMMODITY_CODE}}">{{vm.vari[0].PART_COMMODITY_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.params.commidityCode" capitalize="true" name="none" autocomplete="off">
+                                <input type="text" class="form-control" ng-model="vm.params.commodityCode" capitalize="true" name="none" autocomplete="off">
                                 <span ng-click="vm.openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -221,12 +221,12 @@
 
 <!-- Find Form -->
 <tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.partNumber"></tippartnumberfindform>
-<tipworkorderfindform  lang="vm.vari[0]" pagescope="vm" ng-if='vm.findFormLoaded.workOrder'></tipworkorderfindform>
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
-<tipworkcenterfindform pagescope="vm" lang="vm.vari[0]"></tipworkcenterfindform>
-<tipcommodityfindform lang="vm.vari[0]" pagescope="vm"></tipcommodityfindform>
+<tipworkorderfindform  lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.workOrder"></tipworkorderfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.operation"></tipoperationfindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.factoryCode"></tipfactoryfindform>
+<tipworkcenterfindform pagescope="vm" lang="vm.vari[0]" ng-if="vm.findFormLoaded.workCenter"></tipworkcenterfindform>
+<tipcommodityfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.commodityCode"></tipcommodityfindform>
 <tippartgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippartgroupfindform"></tippartgroupfindform>
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.locationCode"></tiplocationfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.project"></tipprojectfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.programCode"></tipprogramfindform>

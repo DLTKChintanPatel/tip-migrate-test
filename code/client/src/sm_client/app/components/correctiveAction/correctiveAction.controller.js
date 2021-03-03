@@ -44,6 +44,7 @@ class CorrectiveActionController extends ComponentController {
             "printRelatedAttachments": false,
             "useEmail":                false,
             "headerImage":             true,
+            "businessUnit":             this.userData.businessUnit
         };
         this.caSubscriptionSaveSuccessAction = null;
         this.focusId = null;
@@ -837,7 +838,7 @@ class CorrectiveActionController extends ComponentController {
                 canSave = true;
             }
         }
-        if (this.domain.getCaRecord() && this.domain.getCaRecord().caStatus.match(/^(NEW|NA)$/) && this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowFullAccessDiscrep == "T" && this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V" && this.isEditingRecord()) {
+        if (this.domain.getCaRecord() && this.domain.getCaRecord().caStatus && this.domain.getCaRecord().caStatus.match(/^(NEW|NA)$/) && this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowFullAccessDiscrep == "T" && this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V" && this.isEditingRecord()) {
             canSave = true;
         }
         return canSave;
@@ -2649,20 +2650,23 @@ class CorrectiveActionController extends ComponentController {
             .filter(item => selectedCaType.includes(item.caType))
             .map(item => item.caRptType);
 
-        this.reportTypeList = this.domain.caProcessTypeList.map(item => item.caRptType);
+        this.reportTypeList = this.domain.caProcessTypeList.map(item => item);
         if (reportTypeRelList != null && reportTypeRelList.length > 0) {
             this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
         }
 
         if (this.reportTypeList != null && this.reportTypeList.length > 0) {
-            this.processReport.reportType = this.reportTypeList[0];
+            this.processReport.reportTypeObj = this.reportTypeList[0];
+            this.processReport.reportType = this.reportTypeList[0].caRptType;
+            this.processReport.businessUnit = this.reportTypeList[0].businessUnit;
         }
         this.caProcessReportTypeChanged();
     }
 
     caProcessReportTypeChanged() {
         console.log('CA Process Setup Changed');
-        let processReportSetup = this.domain.caProcessTypeList.find(item => item.caRptType == this.processReport.reportType);
+        let processReportSetup = this.domain.caProcessTypeList.find(item => (item.caRptType == this.processReport.reportTypeObj.caRptType
+            && item.businessUnit == this.processReport.reportTypeObj.businessUnit));
         this.caProcessReport = processReportSetup ? processReportSetup : {};
         this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
     }

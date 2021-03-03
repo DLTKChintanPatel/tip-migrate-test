@@ -837,6 +837,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 this.messageDialogBoxService.show("STEP_EXIST_MFG_PLAN_COPY_OVER", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.doCopy(routeSteps);
+                    } else {
+                        angular.element("#selectRouteStepsGrid").modal('show');
                     }
                 });
             } else {
@@ -887,6 +889,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         this.hasEditedSelectedStep = false;
         this.currentSelectedStep = null;
         this.enableEditOption = false;
+        let dataGrid = getGridInstance(this.selectRouteStepsGridContainer);
+        dataGrid.refresh();
     }
 
     saveTempCopySteps() {
@@ -895,7 +899,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             this.saveCopyStepsGridData = angular.copy(this.selectRouteStepsGridData);
             this.clearSelectedStep();
         });
-        dataGrid.refresh();
     }
 
     cancelTempCopySteps() {
@@ -903,7 +906,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         dataGrid.cancelEditData();
         this.selectRouteStepsGridData = angular.copy(this.saveCopyStepsGridData);
         this.clearSelectedStep();
-        dataGrid.refresh();
     }
 }
 

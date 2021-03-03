@@ -1,4 +1,4 @@
-// LINT_TAG 3B327668F70651F95E07C3362A6D02DFF7242F4AAAFC667F7327B87984FD355B
+// LINT_TAG 3CE897E2659B7FEF1653A9EA8223B6BDC9847288D470FB4BB6A590B6AC790722
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -113,7 +113,7 @@ class WorkOrderController extends MasterDataController {
         setTimeout(function() {
             self.isDataLoading = false;
         }, 600);
-        this.getProjectData();
+        this.getProjectData(false);
     }
 
     dataChanged(evnt) {
@@ -274,7 +274,7 @@ class WorkOrderController extends MasterDataController {
                             setTimeout(() => {
                                 this.isDataLoading = false;
                             }, 600);
-                            this.getProjectData();
+                            this.getProjectData(false);
                         }
                     });
                 }
@@ -664,7 +664,7 @@ class WorkOrderController extends MasterDataController {
         }
     }
 
-    getProjectData() {
+    getProjectData(isProjectChanged) {
         if (!this.isNullOrEmpty(this.workOrderData.project)) {
             let params = {
                 "project":      this.workOrderData.project,
@@ -677,10 +677,11 @@ class WorkOrderController extends MasterDataController {
                 } else {
                     let projectList = data.data.projectList;
                     if (projectList && projectList.length > 0) {
-                        this.workOrderData.project = projectList[0].project;
-                        this.workOrderData.contract = projectList[0].contract;
-                        this.workOrderData.woPriority = projectList[0].priorityRating;
                         this.workOrderData.projectDesc = projectList[0].projectDesc;
+                        if (isProjectChanged) {
+                            this.workOrderData.contract = projectList[0].contract;
+                            this.workOrderData.woPriority = projectList[0].priorityRating;
+                        }
                     }
                 }
             });

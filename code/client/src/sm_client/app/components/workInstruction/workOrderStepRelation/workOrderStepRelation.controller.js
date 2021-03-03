@@ -1,4 +1,4 @@
-// LINT_TAG C0FC93D2DD309D57CF4F1ECC3468C86828CF812EB10F160871B4E7CE1D2B0BED
+// LINT_TAG AEE3406D70937E9A77990E0F039A2D4AA4E70B78A027EC17EC11C8C223AA0609
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -373,6 +373,7 @@ class WOOpStepRelController extends WorkInstructionController {
             this.allowEditRouteFromHost = true;
         }
         this.opStepListGridData = [];
+        this.initOpStepListGridData = [];
         this.getRouteCodeData();
         this.opRecordedEdited = false;
         this.opNewRecord = false;
@@ -594,12 +595,13 @@ class WOOpStepRelController extends WorkInstructionController {
 
         if (allowSave == true) {
             let params = {
-                "businessUnit":         this.userData.businessUnit,
-                "isNew":                false,
-                "workOrderRecord":      this.convertDatesForServer(this.domain.workInstructions.selectedWo),
-                "woOperationStepsList": this.updatedOpSteps,
+                "businessUnit":             this.userData.businessUnit,
+                "isNew":                    false,
+                "workOrderRecord":          this.convertDatesForServer(this.domain.workInstructions.selectedWo),
+                "woOperationStepsList":     this.updatedOpSteps,
+                "initWoOperationStepsList": this.initOpStepListGridData,
                 //skip adding a template
-                "skipSpecificRouting":  true,
+                "skipSpecificRouting":      true,
             };
             params.workOrderRecord.workOrderRevision = -1;
             this.dataService.saveOrUpdateWorkOrderData(params)
@@ -623,6 +625,8 @@ class WOOpStepRelController extends WorkInstructionController {
                         this.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                         this.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                         this.opStepListGridData = data.data.woOperationStepsList;
+                        this.initOpStepListGridData = angular.copy(data.data.woOperationStepsList);
+                        this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
                         this.domain.newRecord = false;
                         this.domain.recordEdited = false;
 
@@ -668,6 +672,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.opNewRecord = false;
         this.opRecordedEdited = false;
         this.opStepListGridData = [];
+        this.initOpStepListGridData = [];
         this.domain.workInstructions.header.approvalStatus = "APPROVED";
         this.deletedStepRelationList = [];
         this.activate();
@@ -1132,6 +1137,8 @@ class WOOpStepRelController extends WorkInstructionController {
                         angular.element('#generalRoutingOpWarningModal').modal('show');
                     } else {
                         this.opStepListGridData = data.data.woOpStepList;
+                        this.initOpStepListGridData = angular.copy(data.data.woOpStepList);
+                        this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
                         if (this.opStepListGridData && this.opStepListGridData.length > 0) {
                             this.domain.workInstructions.selectedOperationStepIndex = 0;
                             this.domain.workInstructions.selectedOperationStep = this.opStepListGridData[0];
@@ -1525,6 +1532,8 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.messageDialogBoxService.show("STEP_EXIST_WORK_ORDER_COPY_OVER", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.doCopy(stepsToCopy);
+                    } else {
+                        angular.element("#selectCopyStepsGridForWo").modal('show');
                     }
                 });
             } else {
@@ -1569,6 +1578,8 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                 this.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                 this.opStepListGridData = data.woOperationStepsList;
+                this.initOpStepListGridData = angular.copy(data.woOperationStepsList);
+                this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
 
                 for (var j = 0; j < this.opStepListGridData.length; j++) {
                     if (this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder) {
@@ -1821,6 +1832,8 @@ class WOOpStepRelController extends WorkInstructionController {
         this.hasEditedSelectedStep = false;
         this.currentSelectedStep = null;
         this.enableEditOption = false;
+        let dataGrid = getGridInstance(this.selectCopyStepsGridContainer);
+        dataGrid.refresh();
     }
 
     saveTempCopySteps() {
@@ -1829,7 +1842,6 @@ class WOOpStepRelController extends WorkInstructionController {
             this.saveCopyStepsGridData = angular.copy(this.selectCopyStepsGridData);
             this.clearSelectedStep();
         });
-        dataGrid.refresh();
     }
 
     cancelTempCopySteps() {
@@ -1837,7 +1849,6 @@ class WOOpStepRelController extends WorkInstructionController {
         dataGrid.cancelEditData();
         this.selectCopyStepsGridData = angular.copy(this.saveCopyStepsGridData);
         this.clearSelectedStep();
-        dataGrid.refresh();
     }
 }
 

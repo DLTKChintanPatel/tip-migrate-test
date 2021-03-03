@@ -16,13 +16,13 @@
                 <label for="distributionName">{{vm.vari[0].DISTRIBUTION_NAME}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="distributionName" maxlength="20" placeholder="" ng-model="vm.record.distributionName" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" name="distributionName" ng-focus="vm.helpModalListener(vm.vari[0].DISTRIBUTION_NAME, 'DistributionName', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:0')">
+                <input type="text" class="form-control input-sm" id="distributionName" maxlength="20" placeholder="" ng-model="vm.record.distributionName" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" name="distributionName" ng-focus="vm.helpModalListener(vm.vari[0].DISTRIBUTION_NAME, 'DistributionName', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:0')">
             </div>
             <div class="col-sm-2">
                 <label for="distributionName">{{vm.vari[0].DESCRIPTION}}</label>
             </div>
             <div class="col-sm-4">
-                <input type="text" class="form-control input-sm" id="distributionDesc" maxlength="60" placeholder="" ng-model="vm.record.distributionDesc" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" name="distributionDesc" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'distributionDesc', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:1')">
+                <input type="text" class="form-control input-sm" id="distributionDesc" maxlength="60" placeholder="" ng-model="vm.record.distributionDesc" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() " name="distributionDesc" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'distributionDesc', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:1')">
             </div>
         </div>
     </div>
@@ -33,11 +33,11 @@
             </div>
             <div class="col-sm-4">
                 <label for='year' >{{vm.vari[0].YEAR}}</label>
-                <input type="text" validate-number class="form-control input-sm" id="year" placeholder="" ng-model="vm.record.year" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A' || vm.record.automateDistribution == 'T'" ng-focus="vm.helpModalListener(vm.vari[0].YEAR, 'Year', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:3')">
+                <input type="text" validate-number class="form-control input-sm" id="year" placeholder="" ng-model="vm.record.year" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.record.automateDistribution == 'T'" ng-focus="vm.helpModalListener(vm.vari[0].YEAR, 'Year', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:3')">
             </div>
             <div class="col-sm-4">
                 <label for='month' >{{vm.vari[0].MONTH}}</label>
-                <select type="text" class="form-control input-sm" id="month" ng-model="vm.record.month" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A' || vm.record.automateDistribution == 'T'" ng-focus="vm.helpModalListener(vm.vari[0].MONTH, 'Month', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:4')">
+                <select type="text" class="form-control input-sm" id="month" ng-model="vm.record.month" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.record.automateDistribution == 'T'" ng-focus="vm.helpModalListener(vm.vari[0].MONTH, 'Month', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:4')">
                     <option value='1' >01-Jan</option>
                     <option value='2' >02-Feb</option>
                     <option value='3' >03-Mar</option>
@@ -54,14 +54,14 @@
             </div>
             <div class="col-sm-12">
                 <label>
-                    <input type="checkbox" id="limitRating" placeholder="" ng-model="vm.record.limitRating"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-change="vm.valueChanged()"
+                    <input type="checkbox" id="limitRating" placeholder="" ng-model="vm.record.limitRating"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-change="vm.valueChanged()"
                     ng-focus="vm.helpModalListener(vm.vari[0].LIMIT_RATING_PERIOD_TO, 'LIMIT_RATING_PERIOD_TO', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:5')">
                     {{vm.vari[0].LIMIT_RATING_PERIOD_TO}}
                 </label>
             </div>
             <div class="col-sm-12">
                 <label>
-                    <input type="checkbox" id="includeMonth"  ng-model="vm.record.includeMonth" ng-true-value="'T'" ng-false-value="'F'"  ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-change="vm.valueChanged()"
+                    <input type="checkbox" id="includeMonth"  ng-model="vm.record.includeMonth" ng-true-value="'T'" ng-false-value="'F'"  ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-change="vm.valueChanged()"
                     ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_MONTHS_NO_SUPPLIER, 'INCLUDE_MONTHS_NO_SUPPLIER', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:6')">
                     {{vm.vari[0].INCLUDE_MONTHS_NO_SUPPLIER}}
                 </label>
@@ -70,7 +70,7 @@
         <div class="col-sm-6">
             <div class="col-sm-12">
                 <label>
-                    <input type="checkbox" id="useSupplier"  ng-model="vm.record.useSupplier" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-change="vm.valueChanged()"
+                    <input type="checkbox" id="useSupplier"  ng-model="vm.record.useSupplier" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-change="vm.valueChanged()"
                     ng-focus="vm.helpModalListener(vm.vari[0].USE_SUPPLIER_REPORT_SETUP, 'USE_SUPPLIER_REPORT_SETUP', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:7')">
                     {{vm.vari[0].USE_SUPPLIER_REPORT_SETUP}}
                 </label>
@@ -80,7 +80,7 @@
                     <label for="setupType" >{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <select type="text" class="form-control input-sm" id="setupType" ng-model="vm.record.setupType" ng-options="temp as temp.configName for temp in vm.domain.letterSetupTypeList track by temp.srVendorLetterPk"  ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-focus="vm.helpModalListener(vm.vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:6')"></select>
+                    <select type="text" class="form-control input-sm" id="setupType" ng-model="vm.record.setupType" ng-options="temp as temp.configName for temp in vm.domain.letterSetupTypeList track by temp.srVendorLetterPk"  ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-focus="vm.helpModalListener(vm.vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:6')"></select>
                 </div>
             </div>
             <!-- Alway display graphic image if exist-->
@@ -96,20 +96,20 @@
                 </div>
                 <div class="col-sm-4">
                     <label >
-                        <input type="radio" name='repOption' id="supplierLevel" value="supplier" checked="checked" ng-change="vm.valueChanged()" ng-model="vm.record.reportOption"  ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_LEVEL, 'Report_Option', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:8')">  
+                        <input type="radio" name='repOption' id="supplierLevel" value="supplier" checked="checked" ng-change="vm.valueChanged()" ng-model="vm.record.reportOption"  ng-disabled="vm.domain.readOnly || !vm.isScreenActive() " ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_LEVEL, 'Report_Option', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:8')">  
                         {{vm.vari[0].SUPPLIER_LEVEL}}
                     </label>
                 </div>
                 <div class="col-sm-4">
                     <label >
-                        <input type="radio" name='repOption' id="siteCodeLevel" value='siteCode' ng-model="vm.record.reportOption" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE_LEVEL, 'Report_Option', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:9')">  
+                        <input type="radio" name='repOption' id="siteCodeLevel" value='siteCode' ng-model="vm.record.reportOption" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() " ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE_LEVEL, 'Report_Option', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:9')">  
                         {{vm.vari[0].SITE_CODE_LEVEL}}
                     </label>
                 </div>
             </div>
             <div class="col-sm-12">
                 <label style="padding-left: 10px">
-                    <input type="checkbox" id="automateDistribution"  ng-model="vm.record.automateDistribution" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-change="vm.onAutomateDistributionChange()"
+                    <input type="checkbox" id="automateDistribution"  ng-model="vm.record.automateDistribution" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() " ng-change="vm.onAutomateDistributionChange()"
                     ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATE_DISTRIBUTION, 'AUTOMATE_DISTRIBUTION', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:10')">
                     {{vm.vari[0].AUTOMATE_DISTRIBUTION}}
                 </label>
@@ -138,13 +138,13 @@
                 <label for="supplier" style="float:right" >{{vm.vari[0].SUPPLIER}}</label>
             </div>
             <div class="col-sm-4">
-                <input type="text" class="form-control input-sm" id="supplier" placeholder="" maxlength="30" ng-model="vm.record.supplier" capitalize="true" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A' || vm.record.automateDistribution == 'T'" ng-blur="vm.updateSiteCode()" name="supplier" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:13')"><span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-if="!vm.domain.readOnly && vm.domain.currentSelectedRecord.rStatus != 'I'" ng-disabled="!vm.isScreenActive()"><i class="fa fa-ellipsis-v"/></span>
+                <input type="text" class="form-control input-sm" id="supplier" placeholder="" maxlength="30" ng-model="vm.record.supplier" capitalize="true" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.record.automateDistribution == 'T'" ng-blur="vm.updateSiteCode()" name="supplier" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:13')"><span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-if="!vm.domain.readOnly" ng-disabled="!vm.isScreenActive()"><i class="fa fa-ellipsis-v"/></span>
             </div>
             <div class="col-sm-2" ng-if="vm.record.reportOption == 'siteCode'">
                 <label for="siteCode" style="float:right" >{{vm.vari[0].SITE_CODE}}</label>
             </div>
             <div class="col-sm-4" ng-if="vm.record.reportOption == 'siteCode'">
-                <select type="text" class="form-control input-sm" id="siteCode" ng-model="vm.record.siteCode" ng-options="item for item in vm.siteCodeList" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A' || vm.record.automateDistribution == 'T'" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:14')"></select>
+                <select type="text" class="form-control input-sm" id="siteCode" ng-model="vm.record.siteCode" ng-options="item for item in vm.siteCodeList" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.record.automateDistribution == 'T'" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:14')"></select>
             </div>
         </div>
         <div class="col-sm-12">
@@ -152,7 +152,7 @@
                 <label for="supplierType" style="float:right" >{{vm.vari[0].SUPPLIER_TYPE}}</label>
             </div>
             <div class="col-sm-4">
-                <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.record.supplierType"  ng-options="item as item.vendorTypeDesc for item in vm.domain.supplierTypeList track by item.srVendorTypePk" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_TYPE, 'Supplier_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:15')"></select>
+                <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.record.supplierType"  ng-options="item as item.vendorTypeDesc for item in vm.domain.supplierTypeList track by item.srVendorTypePk" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_TYPE, 'Supplier_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:15')"></select>
             </div>
         </div>
         <div class="col-sm-12">
@@ -160,7 +160,7 @@
                 <label for="printGroup" style="float:right">{{vm.vari[0].PRINT_GROUP}}</label>
             </div>
             <div class="col-sm-1">
-                <input type="text" class="form-control input-sm" id="printGroup" maxlength="3" placeholder="" ng-model="vm.record.printGroup" ng-change="vm.valueChanged()" ng-change="vm.valueChanged()"ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" name="printGroup" autocomplete="off"
+                <input type="text" class="form-control input-sm" id="printGroup" maxlength="3" placeholder="" ng-model="vm.record.printGroup" ng-change="vm.valueChanged()" ng-change="vm.valueChanged()"ng-disabled="vm.domain.readOnly || !vm.isScreenActive() " name="printGroup" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].PRINT_GROUP, 'PRINT_GROUP', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:16')">
             </div>
         </div>
@@ -169,7 +169,7 @@
                 <label for="mrpStatus" style="float:right" >{{vm.vari[0].SM_MRP_STATUS}}</label>
             </div>
             <div class="col-sm-1">
-                <select type="text" class="form-control input-sm" id='mrpStatus' ng-model="vm.record.mrpStatus" ng-options="temp for temp in vm.domain.mrpStatusList" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-focus="vm.helpModalListener(vm.vari[0].SM_MRP_STATUS, 'MRP_Status', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:17')"></select>
+                <select type="text" class="form-control input-sm" id='mrpStatus' ng-model="vm.record.mrpStatus" ng-options="temp for temp in vm.domain.mrpStatusList" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-focus="vm.helpModalListener(vm.vari[0].SM_MRP_STATUS, 'MRP_Status', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:17')"></select>
             </div>
         </div>
         <div class="col-sm-12">
@@ -177,7 +177,7 @@
                 <label for="srCategory" style="float:right" >{{vm.vari[0].SM_SR_CATEGORY}}</label>
             </div>
             <div class="col-sm-4">
-                <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.record.srCategory" ng-options="item as item.srCategory for item in vm.domain.srCategoryList track by item.srSetupPk" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-focus="vm.helpModalListener(vm.vari[0].SM_SR_CATEGORY, 'SR_Category', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:18')"></select>
+                <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.record.srCategory" ng-options="item as item.srCategory for item in vm.domain.srCategoryList track by item.srSetupPk" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-focus="vm.helpModalListener(vm.vari[0].SM_SR_CATEGORY, 'SR_Category', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:18')"></select>
             </div>
         </div>
     </div>
@@ -204,20 +204,20 @@
                 <label for="qualOneMonth" >{{vm.vari[0].ONE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="qualOneMonth" maxlength="20" placeholder="" ng-model="vm.record.qualOneMonth"  ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualOneMonth)" name="qualOneMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ONE_MONTH, 'Month_Quality', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:19')">
+                <input type="text" class="form-control input-sm" id="qualOneMonth" maxlength="20" placeholder="" ng-model="vm.record.qualOneMonth"  ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualOneMonth)" name="qualOneMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ONE_MONTH, 'Month_Quality', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:19')">
             </div>
             <div class="col-sm-1">
                 <label for="delOneMonth">{{vm.vari[0].ONE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="delOneMonth" maxlength="20" placeholder="" ng-model="vm.record.delOneMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delOneMonth)" name="delOneMonth" autocomplete="off"
+                <input type="text" class="form-control input-sm" id="delOneMonth" maxlength="20" placeholder="" ng-model="vm.record.delOneMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delOneMonth)" name="delOneMonth" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].ONE_MONTH, 'DELIVERY_1_MONTH', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:20')">
             </div>
             <div class="col-sm-1">
                 <label for="overallOneMonth" >{{vm.vari[0].ONE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="overallOneMonth" maxlength="20" placeholder="" ng-model="vm.record.overallOneMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallOneMonth)" name="overallOneMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ONE_MONTH, 'Month_Overall', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:21')">
+                <input type="text" class="form-control input-sm" id="overallOneMonth" maxlength="20" placeholder="" ng-model="vm.record.overallOneMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallOneMonth)" name="overallOneMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ONE_MONTH, 'Month_Overall', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:21')">
             </div>
         </div>
         <div class="col-sm-12" style="white-space:nowrap">
@@ -225,19 +225,19 @@
                 <label for="qualThreeMonth" >{{vm.vari[0].THREE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="qualThreeMonth" maxlength="20" placeholder="" ng-model="vm.record.qualThreeMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualThreeMonth)" name="qualThreeMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].THREE_MONTH, 'Month_Quality', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:22')">
+                <input type="text" class="form-control input-sm" id="qualThreeMonth" maxlength="20" placeholder="" ng-model="vm.record.qualThreeMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualThreeMonth)" name="qualThreeMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].THREE_MONTH, 'Month_Quality', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:22')">
             </div>
             <div class="col-sm-1">
                 <label for="delThreeMonth">{{vm.vari[0].THREE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="delThreeMonth" maxlength="20" placeholder="" ng-model="vm.record.delThreeMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delThreeMonth)" name="delThreeMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].THREE_MONTH, 'Delivery_3_Month', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:23')">
+                <input type="text" class="form-control input-sm" id="delThreeMonth" maxlength="20" placeholder="" ng-model="vm.record.delThreeMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delThreeMonth)" name="delThreeMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].THREE_MONTH, 'Delivery_3_Month', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:23')">
             </div>
             <div class="col-sm-1">
                 <label for="overallThreeMonth" >{{vm.vari[0].THREE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="overallThreeMonth" maxlength="20" placeholder="" ng-model="vm.record.overallThreeMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallThreeMonth)" name="overallThreeMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].THREE_MONTH, 'Month_Overall', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:24')">
+                <input type="text" class="form-control input-sm" id="overallThreeMonth" maxlength="20" placeholder="" ng-model="vm.record.overallThreeMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallThreeMonth)" name="overallThreeMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].THREE_MONTH, 'Month_Overall', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:24')">
             </div>
         </div>
         <div class="col-sm-12" style="white-space:nowrap">
@@ -245,19 +245,19 @@
                 <label for="qualSixMonth" >{{vm.vari[0].SIX_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="qualSixMonth" maxlength="20" placeholder="" ng-model="vm.record.qualSixMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualSixMonth)" name="qualSixMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SIX_MONTH, 'Month_Quality', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:25')">
+                <input type="text" class="form-control input-sm" id="qualSixMonth" maxlength="20" placeholder="" ng-model="vm.record.qualSixMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualSixMonth)" name="qualSixMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SIX_MONTH, 'Month_Quality', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:25')">
             </div>
             <div class="col-sm-1">
                 <label for="delSixMonth">{{vm.vari[0].SIX_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="delSixMonth" maxlength="20" placeholder="" ng-model="vm.record.delSixMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delSixMonth)" name="delSixMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SIX_MONTH, 'Delivery_6_Month', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:26')">
+                <input type="text" class="form-control input-sm" id="delSixMonth" maxlength="20" placeholder="" ng-model="vm.record.delSixMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delSixMonth)" name="delSixMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SIX_MONTH, 'Delivery_6_Month', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:26')">
             </div>
             <div class="col-sm-1">
                 <label for="overallSixMonth" >{{vm.vari[0].SIX_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="overallSixMonth" maxlength="20" placeholder="" ng-model="vm.record.overallSixMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallSixMonth)" name="overallSixMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SIX_MONTH, 'Month_Overall', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:27')">
+                <input type="text" class="form-control input-sm" id="overallSixMonth" maxlength="20" placeholder="" ng-model="vm.record.overallSixMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallSixMonth)" name="overallSixMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SIX_MONTH, 'Month_Overall', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:27')">
             </div>
         </div>
         <div class="col-sm-12" style="white-space:nowrap">
@@ -265,20 +265,20 @@
                 <label for="qualTwelveMonth" >{{vm.vari[0].TWELVE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="qualTwelveMonth" maxlength="20" placeholder="" ng-model="vm.record.qualTwelveMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualTwelveMonth)" name="qualTwelveMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TWELVE_MONTH, 'Month_Quality', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:28')">
+                <input type="text" class="form-control input-sm" id="qualTwelveMonth" maxlength="20" placeholder="" ng-model="vm.record.qualTwelveMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualTwelveMonth)" name="qualTwelveMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TWELVE_MONTH, 'Month_Quality', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:28')">
             </div>
             <div class="col-sm-1">
                 <label for="delTwelveMonth">{{vm.vari[0].TWELVE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="delTwelveMonth" maxlength="20" placeholder="" ng-model="vm.record.delTwelveMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delTwelveMonth)" name="delTwelveMonth" autocomplete="off"
+                <input type="text" class="form-control input-sm" id="delTwelveMonth" maxlength="20" placeholder="" ng-model="vm.record.delTwelveMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delTwelveMonth)" name="delTwelveMonth" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].TWELVE_MONTH, 'Delivery_12_Month')">
             </div>
             <div class="col-sm-1">
                 <label for="overallTwelveMonth" >{{vm.vari[0].TWELVE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="overallTwelveMonth" maxlength="20" placeholder="" ng-model="vm.record.overallTwelveMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive() || vm.domain.currentSelectedRecord.rStatus != 'A'" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallTwelveMonth)" name="overallTwelveMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TWELVE_MONTH, 'Month_Overall', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:30')">
+                <input type="text" class="form-control input-sm" id="overallTwelveMonth" maxlength="20" placeholder="" ng-model="vm.record.overallTwelveMonth" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallTwelveMonth)" name="overallTwelveMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TWELVE_MONTH, 'Month_Overall', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:30')">
             </div>
         </div>
     </div>
