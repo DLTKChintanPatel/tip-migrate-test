@@ -93,6 +93,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String alphaNumericTarget;
     private String configurationReportable;
     private String machineDataTestName;
+    private String processCode;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -703,6 +704,14 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setMachineDataTestName(String machineDataTestName) {
         this.machineDataTestName = machineDataTestName;
+    }
+
+    public String getProcessCode() {
+        return processCode;
+    }
+
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
     }
 
     @Override
