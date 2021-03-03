@@ -1,4 +1,4 @@
-// LINT_TAG 1DDCCBD9DD6BA22A15CF4C7A7074B682AA8F4D3794D594E498DED094880F142F
+// LINT_TAG E3776774D613B176232DD3EFB80AC77DCE82621DFB86394C1E4C004AE6594C5B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -3719,7 +3719,9 @@ public class ManufacturingPlanService {
         List<SnSpecInstructions> previousSpecificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision() - 1, businessUnits);
         List<SnSpecInstructions> currentSpecificInstructionWithFirstRevision = manufacturingPlanDAO.getSpecificInstructionWithFirstRevisionForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
         List<SnSpecInstructionsReportDTO> specificInstructionList = new ArrayList<>();
-        specificInstructionList.addAll(getClonedAndDeletedSpecificInstructionList(currentSpecificInstructionWithFirstRevision, previousSpecificInstructionList));
+        List<SnSpecInstructions> deletedSpecificInstruction = getDeleteSpecificInstructionList(currentSpecificInstructionList, currentSpecificInstructionWithFirstRevision, businessUnits);
+        specificInstructionList.addAll(populateSpecificInstructionDTO(deletedSpecificInstruction, "WAS", true));
+        specificInstructionList.addAll(getClonedSpecificInstructionList(deletedSpecificInstruction, currentSpecificInstructionWithFirstRevision, previousSpecificInstructionList));
         specificInstructionList.addAll(getEditedSpecificInstructionList(currentSpecificInstructionList, previousSpecificInstructionList, businessUnits));
         return specificInstructionList;
     }
@@ -3738,20 +3740,40 @@ public class ManufacturingPlanService {
         return populateSpecificInstructionDTO(editedSnSpecInstructionList, "IS", false);
     }
 
-    private List<SnSpecInstructionsReportDTO> getClonedAndDeletedSpecificInstructionList(List<SnSpecInstructions> currentSpecificInstructionWithFirstRevision, List<SnSpecInstructions> previousSpecificInstructionList) {
+    private  List<SnSpecInstructions> getDeleteSpecificInstructionList(List<SnSpecInstructions> currentSpecificInstructionList,
+                                                                                List<SnSpecInstructions> currentSpecificInstructionWithFirstRevision,
+                                                                                List<String> businessUnits) {
         Map<String, Boolean> currentSpecificInstructionWithFirstRevisionMap = populateSpecificInstructionMapFromList(currentSpecificInstructionWithFirstRevision);
-        List<SnSpecInstructions> clonedSnSpecInstructionList = new ArrayList<>();
         List<SnSpecInstructions> deletedSnSpecInstructionList = new ArrayList<>();
-        List<SnSpecInstructionsReportDTO> clonedAndDeletedSnSpecInstructionDTO = new ArrayList<>();
-        for (SnSpecInstructions snSpecInstructions : previousSpecificInstructionList) {
+        for(SnSpecInstructions snSpecInstructions : currentSpecificInstructionList) {
+            SnSpecInstructions snSpecInstructionsAtFirstRevision = manufacturingPlanDAO.getSnSpecificInstructionAtFirstRevision(snSpecInstructions, businessUnits);
+            String key = getSpecificInstructionMapKey(snSpecInstructionsAtFirstRevision);
+            currentSpecificInstructionWithFirstRevisionMap.remove(key);
+        }
+
+        for(SnSpecInstructions snSpecInstructions :  currentSpecificInstructionWithFirstRevision) {
             String key = getSpecificInstructionMapKey(snSpecInstructions);
-            if (currentSpecificInstructionWithFirstRevisionMap.containsKey(key)) {
-                clonedSnSpecInstructionList.add(snSpecInstructions);
-            } else {
+            if(currentSpecificInstructionWithFirstRevisionMap.containsKey(key)) {
                 deletedSnSpecInstructionList.add(snSpecInstructions);
             }
         }
-        clonedAndDeletedSnSpecInstructionDTO.addAll(populateSpecificInstructionDTO(deletedSnSpecInstructionList, "WAS", true));
+        return deletedSnSpecInstructionList;
+    }
+
+    private List<SnSpecInstructionsReportDTO> getClonedSpecificInstructionList( List<SnSpecInstructions> deletedSpecificInstructionList,
+                                                                                          List<SnSpecInstructions> currentSpecificInstructionWithFirstRevision,
+                                                                                          List<SnSpecInstructions> previousSpecificInstructionList) {
+
+        Map<String, Boolean> currentSpecificInstructionWithFirstRevisionMap = populateSpecificInstructionMapFromList(currentSpecificInstructionWithFirstRevision);
+        Map<String, Boolean> deletedSpecificInstructionMap = populateSpecificInstructionMapFromList(deletedSpecificInstructionList);
+        List<SnSpecInstructions> clonedSnSpecInstructionList = new ArrayList<>();
+        List<SnSpecInstructionsReportDTO> clonedAndDeletedSnSpecInstructionDTO = new ArrayList<>();
+        for (SnSpecInstructions snSpecInstructions : previousSpecificInstructionList) {
+            String key = getSpecificInstructionMapKey(snSpecInstructions);
+            if (currentSpecificInstructionWithFirstRevisionMap.containsKey(key)  && !deletedSpecificInstructionMap.containsKey(key)) {
+                clonedSnSpecInstructionList.add(snSpecInstructions);
+            }
+        }
         clonedAndDeletedSnSpecInstructionDTO.addAll(populateSpecificInstructionDTO(clonedSnSpecInstructionList, "WAS", false));
         return clonedAndDeletedSnSpecInstructionDTO;
     }
