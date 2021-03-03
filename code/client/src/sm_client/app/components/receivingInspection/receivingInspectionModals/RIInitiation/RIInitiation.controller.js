@@ -1,4 +1,4 @@
-// LINT_TAG 7F3E04C72743B5085EC70FBF0D4BDB81EB9D6716D2A8560218D22328D98FDA24
+// LINT_TAG CD026A783DF1BB1A4657592993ED826E8F923BCF2242DBA099E06CC9A924C45A
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -41,8 +41,18 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     clickOK() {
-        this.domain.initiationData = angular.copy(this.inspectionParams);
-        this.parentscope[this.okfunction]();
+        let promise = this.$q.resolve([]);
+        if (this.savedManufacturer != this.inspectionParams.manufacturer) {
+            promise = this.manufacturerChanged();
+        }
+        promise.then(() => {
+            this.transactList = this.domain.modifiedRiIdentRec.transactList;
+            this.saveRITransactList(false, false).then(res => {
+                this.domain.modifiedRiIdentRec.transactList = res.transactList;
+                this.domain.initiationData = angular.copy(this.inspectionParams);
+                this.parentscope[this.okfunction]();
+            });
+        });
     }
 
     clickCancel() {
@@ -337,20 +347,26 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     manufacturerChanged () {
-        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.transactList) {
-            this.domain.modifiedRiIdentRec.transactList.forEach(transact => {
-                if (!transact.manufacturer || transact.manufacturer == this.savedManufacturer) {
-                    transact.manufacturer = this.inspectionParams.manufacturer;
-                }
-            });
-        }
-        this.savedManufacturer = this.inspectionParams.manufacturer;
-    }
-
-    saveManufacturer () {
-        this.transactList = this.domain.modifiedRiIdentRec.transactList;
-        this.saveRITransactList(false, false).then(res => {
-            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "manufacturer": this.inspectionParams.manufacturer
+        };
+        return this.dataService.getManufacturer(params, true).then(result => result.data).then(data => {
+            let manufacturer = this.inspectionParams.manufacturer;
+            let manufacturerDesc = null;
+            if (data.manufacturer) {
+                manufacturer = data.manufacturer.manufacturer;
+                manufacturerDesc = data.manufacturer.manufacturerDesc;
+            }
+            if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.transactList) {
+                this.domain.modifiedRiIdentRec.transactList.forEach(transact => {
+                    if (!transact.manufacturer || transact.manufacturer == this.savedManufacturer) {
+                        transact.manufacturer = manufacturer;
+                        transact.manufacturerDesc = manufacturerDesc;
+                    }
+                });
+            }
+            this.savedManufacturer = manufacturer;
         });
     }
 
@@ -412,8 +428,7 @@ class RIInitiationController extends ReceivingInspectionController {
                 "dataSourceName":          "inspectionParams",
                 "maxlength":               255,
                 "bindValue":               "manufacturer",
-                "ngChangeEventName":       "manufacturerChanged",
-                "ngBlurEventName":         "saveManufacturer",
+                "ngBlurEventName":         "manufacturerChanged",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -636,7 +651,6 @@ class RIInitiationController extends ReceivingInspectionController {
         if (rowData && rowData.length > 0) {
             this.inspectionParams.manufacturer = rowData[0].manufacturer;
             this.manufacturerChanged();
-            this.saveManufacturer();
         }
         angular.element('#manufacturerQuery').modal('hide');
     }

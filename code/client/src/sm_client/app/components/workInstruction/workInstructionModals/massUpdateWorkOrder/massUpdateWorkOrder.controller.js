@@ -1,4 +1,4 @@
-// LINT_TAG 862321CDC8C134140083AA59DD4082A0EAE57A80EB1EAD67E6D71E8EB7FE94F0
+// LINT_TAG 247B187ED16CD3D0FA241C2E4D8F82E9E4F241EBBCB6F585665EF24E933BE55
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -158,18 +158,22 @@ class MassUpdateWorkOrderController {
     }
 
     loadWorkOrder() {
-        let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "stepOrder":     this.specificInstruction.stepOrder,
-            "stepOrderSub":  this.specificInstruction.stepOrderSub,
-            "operationCode": this.specificInstruction.operationCode,
-        };
+        let params = {};
         if (this.changeEventMassUpdateData) {
             params = {
-                ...params,
-                "planNumber": this.changeEventMassUpdateData.planNumber,
-                "planRevision": this.changeEventMassUpdateData.planRevision,
+                "businessUnit":             this.userData.businessUnit,
+                "stepOrder":                this.changeEventMassUpdateData.woMaxStepOrder,
+                "stepOrderSub":             this.changeEventMassUpdateData.woMaxStepOrderSub,
+                "planNumber":               this.changeEventMassUpdateData.planNumber,
+                "planRevision":             this.changeEventMassUpdateData.planRevision,
                 "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
+            };
+        } else {
+            params = {
+                "businessUnit":  this.userData.businessUnit,
+                "stepOrder":     this.specificInstruction.stepOrder,
+                "stepOrderSub":  this.specificInstruction.stepOrderSub,
+                "operationCode": this.specificInstruction.operationCode,
             };
         }
         return this.dataService.getOpenWorkOrdersForWorkInstructionMassUpdate(params).then(result => result.data)

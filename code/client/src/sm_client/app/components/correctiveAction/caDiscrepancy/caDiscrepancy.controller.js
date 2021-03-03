@@ -1,4 +1,4 @@
-// LINT_TAG 96200F3D94AE2917989A76A16D764DF0BCA8E4BD4E76839EFA44A17832773CB8
+// LINT_TAG 8CE574485A016CD789527340867B384233C2610F57B5DAC35F3003C1AECE92CC
 
 'use strict';
 import $log from 'hlog';
@@ -1158,11 +1158,17 @@ class caDiscrepancyController extends CorrectiveActionController {
                 if (this.shouldLoadDefaultDiscrepancyText()) {
                     this.handleCaDiscrepancyLineLoad();
                     this.handleDefaultDiscrepanyDesc(this.caType.caTypeExt).then(()=>{
-                        this.saveData();
+                        this.userAcceptedAllWarnings = true;
+                        this.saveData().then(() => {
+                            this.userAcceptedAllWarnings = false;
+                        });
                     });
                 } else {
                     this.handleCaDiscrepancyLineLoad();
-                    this.saveData();
+                    this.userAcceptedAllWarnings = true;
+                    this.saveData().then(() => {
+                        this.userAcceptedAllWarnings = false;
+                    });
                 }
             }
         } );
