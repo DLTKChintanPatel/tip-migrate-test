@@ -1001,7 +1001,8 @@ public class NonconformanceService {
             BigDecimal qtyNcr = BigDecimal.ZERO;
             if("T".equals(nonconformance.getNcSerials())) {
                 //NCR qty updates for Serialized NC
-                BigDecimal ncQtyToNcr = this.getNcrQtyToUpdate(aRequest.getSerialMaster(), nonconformance, true, false);
+                List<NcSerialMaster> ncSerialMasterBeforeUpdates = nonconformanceDAO.getNcSerialMasters(nonconformance.getNcsn(), nonconformance.getBusinessUnit());
+                BigDecimal ncQtyToNcr = this.getNcrQtyToUpdate(aRequest.getSerialMaster(), nonconformance, true, false, ncSerialMasterBeforeUpdates);
                 qtyNcr = ncQtyToNcr;
             } else {
                 //NCR qty updates for Nonserialized NC
@@ -2588,7 +2589,7 @@ public class NonconformanceService {
                 if(ncPkTemp != 0){
                     ncRecord.setNonconformPk(ncPkTemp);
                 }
-
+                List<NcSerialMaster> ncSerialMasterBeforeUpdates = new ArrayList<>();
                 if(req.isIsNcCreating()){
 //                    if("T".equals(ncType.getUseSerialFromSn()) && "T".equals(ncType.getForceSerialUse()) && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() <= 0)){
 //                        if("T".equals(part.getTraceBySerialNumber())){
@@ -2699,6 +2700,8 @@ public class NonconformanceService {
                     }
                     
                     nonconformanceDAO.updateNonconformance(ncRecord);
+                    ncSerialMasterBeforeUpdates = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
+
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit());
                     if (!previousStatus.equals(ncRecord.getNcStatus()) || !previousResp.equals(ncRecord.getNcWhoResp())) {
                         agingService.saveAgingInfo("NC", ncRecord.getNcsn(), previousStatus, ncRecord.getNcStatus(),
@@ -2717,7 +2720,7 @@ public class NonconformanceService {
                 BigDecimal qtyNcr = BigDecimal.ZERO;
                 if("T".equals(ncRecord.getNcSerials())) {
                     //NCR qty updates for Serialized NC
-                    BigDecimal ncQtyToNcr = this.getNcrQtyToUpdate(req.getSerialMaster(), ncRecord, req.isIsNcCreating(), req.isIsNcUpdating());
+                    BigDecimal ncQtyToNcr = this.getNcrQtyToUpdate(req.getSerialMaster(), ncRecord, req.isIsNcCreating(), req.isIsNcUpdating(), ncSerialMasterBeforeUpdates);
                     qtyNcr = ncQtyToNcr;
                 } else {
                     //NCR qty updates for Nonserialized NC
@@ -2873,7 +2876,7 @@ public class NonconformanceService {
         }
     }
     
-    private BigDecimal getNcrQtyToUpdate(List<TraceableElementDTO> serialMaster, Nonconform ncRecord, boolean isCreating, boolean isUpdating) {
+    private BigDecimal getNcrQtyToUpdate(List<TraceableElementDTO> serialMaster, Nonconform ncRecord, boolean isCreating, boolean isUpdating, List<NcSerialMaster> ncSerialMasterBeforeSave) {
         List<String> serials = serialMaster.stream().map(serialR -> serialR.getSerialNumber()).collect(Collectors.toList());
         Long ncrQtyToUpdate = 0L;
         if(isCreating && !isUpdating) {
@@ -2881,7 +2884,7 @@ public class NonconformanceService {
             Long serialWithoutOpenNc = serials.size() - serialWithOpenNc;
             ncrQtyToUpdate = ncrQtyToUpdate + serialWithoutOpenNc;
         }
-        
+
         //Handle Adding on NC update
         List<String> addedSerials = new ArrayList<>();
         if(!serialMaster.isEmpty() && !isCreating && isUpdating) {
@@ -2893,7 +2896,7 @@ public class NonconformanceService {
                         isNew = true;
                     }
                     if(isNew) {
-                        addedSerials.add(serialRecord.getSn());
+                        addedSerials.add(element.getSerialNumber());
                     }
                 }
             }   
@@ -2908,11 +2911,11 @@ public class NonconformanceService {
         List<String> deletedSerials = new ArrayList<>();
         if(!isCreating && isUpdating) {
             boolean serialIsExits = false;
-            List<NcSerialMaster> ncSerialMasters = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
-            for (NcSerialMaster ncSerialMaster : ncSerialMasters) {
+
+            for (NcSerialMaster ncSerialMaster : ncSerialMasterBeforeSave) {
                 if(serialMaster != null && !serialMaster.isEmpty()) {
                     for (int i = 0; i < serialMaster.size(); i++) {
-                        if (serialMaster.get(i).getTransactSn() == ncSerialMaster.getNcTransactSn()) {
+                        if (serialMaster.get(i).getTransactSn() == ncSerialMaster.getNcTransactSn() || addedSerials.contains(ncSerialMaster.getSn())) {
                             serialIsExits = true;
                             break;
                         } else {
