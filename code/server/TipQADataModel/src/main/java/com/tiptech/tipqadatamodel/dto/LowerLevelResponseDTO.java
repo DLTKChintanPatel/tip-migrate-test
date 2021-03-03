@@ -1,4 +1,4 @@
-// LINT_TAG BAD9F9D9FB2670A9634AC36CE8AF0D937E6A26F9B9DEDA9B05B487862BC89DCE
+// LINT_TAG 27DAD5E1BF9BA3B0453372633EA77FF7CD4B0F20E751BAEC4E4933BF741E0975
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -140,6 +140,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String tcmOverConsumptionValid;
     private String temperatureControlledItem;
     private String suppressMatAllocToHost;
+    private String treatInventoryAsSingleItem;
 
     //From WO Operation Step
     private boolean alterOperation;
@@ -238,6 +239,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.cureStepOrder = queryResult[89] != null ? ((Number) queryResult[89]).longValue() : null;
         this.cureSubStepOrder = queryResult[90] != null ? ((Number) queryResult[90]).longValue() : null;
         this.llSupplyType = queryResult[91] != null ? queryResult[91].toString() : null;
+        this.treatInventoryAsSingleItem = queryResult[92] != null ? queryResult[92].toString() : null;
         this.isDeleted = false;
         this.isModified = false;
         this.isInserted = false;
@@ -1041,5 +1043,13 @@ public class LowerLevelResponseDTO extends BaseDTO {
 
     public void setAlterOperation(boolean alterOperation) {
         this.alterOperation = alterOperation;
+    }
+
+    public String getTreatInventoryAsSingleItem() {
+        return treatInventoryAsSingleItem;
+    }
+
+    public void setTreatInventoryAsSingleItem(String treatInventoryAsSingleItem) {
+        this.treatInventoryAsSingleItem = treatInventoryAsSingleItem;
     }
 }

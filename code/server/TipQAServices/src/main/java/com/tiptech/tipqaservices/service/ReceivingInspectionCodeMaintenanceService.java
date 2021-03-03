@@ -305,7 +305,9 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     @Autowired
     private UtilService utilService;
-    
+
+    @Autowired
+    private AttachmentsService attachmentsService;
 
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
@@ -1934,7 +1936,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         RiReportMemoTextAttListDTO inspectorRemarks = new RiReportMemoTextAttListDTO();
         inspectorRemarks.setMemoText(getMemoHtmlForRI(riRecord.getLotResultMtsn(), riRecord.getBusinessUnit()));
         if (riRecord.getAttachmentGrp() != null && !riRecord.getAttachmentGrp().equals(BigDecimal.ZERO)) {
-            inspectorRemarks.setAttList(fillAttachments(request, riRecord.getAttachmentGrp(), "G"));
+            inspectorRemarks.setAttList(fillAttachments(request, riRecord.getAttachmentGrp(), "RI"));
             if(isTraceable && riRecord.getAttachmentGrp() != null) {
                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
                 atReq.setAttachmentGrp(riRecord.getAttachmentGrp().longValue());
@@ -2061,15 +2063,16 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (responses != null && responses.size() > 0) {
                 for (AttachmentResponseDTO response : responses) {
                     AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
-                
-                    tempRequest.setAtSn(response.getAtSn());
-                    tempRequest.setAtRev(response.getAtRev());
-                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
-                    tempRequest.setBusinessUnit(response.getBusinessUnit());
+                    copyProperties(response, tempRequest);
+
+//                        tempRequest.setAtSn(response.getAtSn());
+//                        tempRequest.setAtRev(response.getAtRev());
+//                        tempRequest.setAttachmentGrp(response.getAttachmentGrp());
+//                        tempRequest.setBusinessUnit(response.getBusinessUnit());
 
                     tempRequest.setModuleType(aRequest.getModuleType());
                     tempRequest.setrStatus(aRequest.getrStatus());
-                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                    responseList.add(attachmentsService.getAttachment(tempRequest));
                 }
                 
             } 

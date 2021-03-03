@@ -622,15 +622,13 @@ public class WorkOrderService {
         SfeWorkOrderPriority sfeWorkOrderPriority;
         if(!isNull(sfePriority)) {
             sfeWorkOrderPriority = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(sfePriority.getPriority());
-            if(!isNull(sfeWorkOrderPriority)) {
-                response.setSfePriority(sfePriority);
-                response.setPrioritySequence(sfeWorkOrderPriority.getPrioritySequence());
-            } else {
-                response.setMessage("INVALID_SFE_PRIORITY");
-            }
+            response.setPrioritySequence(isNull(sfeWorkOrderPriority) ? 0L : sfeWorkOrderPriority.getPrioritySequence());
         } else {
-            response.setMessage("INVALID_SFE_PRIORITY");
+            sfePriority = new SfePriority();
+            sfePriority.setPriority("");
+            response.setPrioritySequence(0L);
         }
+        response.setSfePriority(sfePriority);
         return response;
     }
 
@@ -642,7 +640,7 @@ public class WorkOrderService {
                 request.getBusinessUnit());
         SfeWorkOrderPriority sfeWorkOrderPriority = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(sfePriority.getPriority());
         response.setSfePriority(sfePriority);
-        response.setPrioritySequence(sfeWorkOrderPriority.getPrioritySequence());
+        response.setPrioritySequence(sfeWorkOrderPriority == null ? 0L : sfeWorkOrderPriority.getPrioritySequence());
         return response;
     }
 
@@ -871,6 +869,7 @@ public class WorkOrderService {
                         gWorkOrderOperationSteps.setChangeEventNum(workOrderNew.getChangeEventNum());
                         gWorkOrderOperationSteps.setStepSn(0L);
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
+                        updateSpecificInstruction(workOrderNew, op, request, businessUnits);
                     }
                 }
             }
@@ -2002,5 +2001,39 @@ public class WorkOrderService {
 
         response.setWoOpStepList(woOpStepList);
         return response;
+    }
+
+    public void updateSpecificInstruction(GWorkOrders workOrderNew, WoOpStepResultTextDTO woOpStepResult, SaveWorkOrderDataRequestDTO request, List<String> businessUnits) {
+
+        List<WoOpStepResultTextDTO> existingWoOperationStepsList = request.getInitWoOperationStepsList();
+        List<SnSpecInstructions> newInstructionList = new ArrayList<>();
+        long stepOrder = 0;
+        long stepOrderSub = 0;
+
+        if(existingWoOperationStepsList != null && !existingWoOperationStepsList.isEmpty()){
+            for(WoOpStepResultTextDTO initAddstep : existingWoOperationStepsList){
+                if(initAddstep.getGWorkOrderOperStepsPk() == woOpStepResult.getGWorkOrderOperStepsPk() && (initAddstep.getStepOrder() != woOpStepResult.getStepOrder() || initAddstep.getStepOrderSub() != woOpStepResult.getStepOrderSub())){
+                    stepOrder = initAddstep.getStepOrder();
+                    stepOrderSub = initAddstep.getStepOrderSub();
+                    break;
+                }
+            }
+
+            if(stepOrder != 0 && stepOrderSub != 0){
+                List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(woOpStepResult.getOperationCode(), workOrderNew.getPartNumber(), workOrderNew.getPartRevision(), workOrderNew.getWorkOrder(), stepOrder, stepOrderSub, businessUnits, null, null);
+
+                if (!instructionList.isEmpty()) {
+                    for (SnSpecInstructions instruction : instructionList) {
+                        SnSpecInstructions instructionExt = snSpecInstDAO.getSpecificInstructionDetails(instruction.getSpecInstSn(),instruction.getBusinessUnit(), null);
+                        BeanUtils.copyProperties(instructionExt, instruction);
+                        instruction.setStepOrder(woOpStepResult.getStepOrder());
+                        instruction.setStepOrderSub(woOpStepResult.getStepOrderSub());
+                        newInstructionList.add(instruction);
+                    }
+
+                    shopFloorDAO.saveOrUpdateSpecificInstructionList(newInstructionList);
+                }
+            }
+        }
     }
 }

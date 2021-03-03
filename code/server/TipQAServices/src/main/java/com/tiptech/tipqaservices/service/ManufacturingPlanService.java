@@ -1,4 +1,4 @@
-// LINT_TAG 95E6737BCEFF7DAECB86D97C81A0A11FEC5968627FA010B3BEF17B12D56D7A8C
+// LINT_TAG 643E138B279BFB8668B416B6F725A259996982BB23B52C5CE0E10193C998DCC8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -2648,7 +2648,7 @@ public class ManufacturingPlanService {
                             }
 
 
-                            List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionListForWorkOrder(request.getItemValue(), request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
+                            List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionListForWorkOrderSpecific(request.getItemValue(), null, null, businessUnitList, changeEventNum);
                             for(SnSpecInstructions instruction : instructionList) {
                                 manufacturingPlanDAO.revertGInstruction(
                                         instruction.getSpecInstSn(),
@@ -3958,9 +3958,7 @@ public class ManufacturingPlanService {
                     }
                 }
 
-                if(stepOrder != 0 && stepOrderSub != 0){
-                    cloneSpecInstWithDataSegmentIntoWorkOrder(oldStep, newStep, copyFromWorkOrder, workOrder, now, businessUnitList, stepOrder, stepOrderSub, false);
-                }
+                cloneSpecInstWithDataSegmentIntoWorkOrder(oldStep, newStep, copyFromWorkOrder, workOrder, now, businessUnitList, stepOrder, stepOrderSub, false);
             }
 
             workOrderDAO.saveGWorkOrderOperationSteps(newStep, true);
@@ -3981,19 +3979,18 @@ public class ManufacturingPlanService {
         }
 
         List<SnSpecInstructions> instructionList = new ArrayList<>();
-        WorkInstructionListRequestDTO request = new WorkInstructionListRequestDTO();
-        WorkInstructionListResponseDTO responseDTO = null;
-        if (isCopyFromWorkOrder) {
-            request = new WorkInstructionListRequestDTO(oldStep.getOperationCode(), copyFromWorkOrder.getPartNumber(), copyFromWorkOrder.getPartRevision(), copyFromWorkOrder.getWorkOrder(), oldStep.getBusinessUnit(), stepOrder, stepOrderSub, oldStep.getPlanNumber(), oldStep.getPlanRevision(), false);
-            responseDTO = shopFloorService.getWorkInstructionList(request);
-        } else {
-            request = new WorkInstructionListRequestDTO(oldStep.getOperationCode(), copyToWorkOrder.getPartNumber(), copyToWorkOrder.getPartRevision(), copyToWorkOrder.getWorkOrder(), oldStep.getBusinessUnit(), stepOrder, stepOrderSub, oldStep.getPlanNumber(), oldStep.getPlanRevision(), false);
-            responseDTO = shopFloorService.getWorkInstructionList(request);
-        }
-        if (responseDTO != null) {
-            instructionList = responseDTO.getSpecInstructionList();
-        }
 
+        if (isCopyFromWorkOrder) {
+            WorkInstructionListRequestDTO request = new WorkInstructionListRequestDTO(oldStep.getOperationCode(), copyFromWorkOrder.getPartNumber(), copyFromWorkOrder.getPartRevision(), copyFromWorkOrder.getWorkOrder(), oldStep.getBusinessUnit(), stepOrder, stepOrderSub, oldStep.getPlanNumber(), oldStep.getPlanRevision(), false);
+            WorkInstructionListResponseDTO responseDTO = shopFloorService.getWorkInstructionList(request);
+            if (responseDTO != null) {
+                instructionList = responseDTO.getSpecInstructionList();
+            }
+        } else {
+            boolean isEmptyPlanNumber = oldStep.getPlanNumber() == 0;
+            instructionList = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(oldStep.getPlanNumber(), oldStep.getPlanRevision(), businessUnitList, oldStep.getOperationCode(), null,isEmptyPlanNumber,stepOrder, stepOrderSub, isEmptyPlanNumber);
+        }
+        
         // preparing new instructions to clone
         List<SnSpecInstructions> instListToClone = new ArrayList<>();
         Map<Long, SnSpecInstructions> instructionRelList = new HashMap<>();
@@ -4285,8 +4282,6 @@ public class ManufacturingPlanService {
         instCopy.setSpecInstRev(1);
         instCopy.setRecordChanged("F");
         instCopy.setWorkOrder(workOrder.getWorkOrder());
-        instCopy.setPlanNumber(workOrder.getPlanNumber());
-        instCopy.setPlanRevision(workOrder.getPlanRevision());
         instCopy.setChangeEventNum(workOrder.getChangeEventNum());
         instCopy.setPartNumber(workOrder.getPartNumber());
         instCopy.setPartRevision(workOrder.getPartRevision());

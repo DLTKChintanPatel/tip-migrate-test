@@ -1,4 +1,4 @@
-// LINT_TAG B5A50BE3BD609BF29E1588D0068E19420EDA52490923614DF5434B9220DF8EF8
+// LINT_TAG 8E47F3B07B09AF2811451C547B26F1E8142BD4D767BF075C927049520403620D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaAssociatedParts;
+import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaLetter;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
@@ -4256,5 +4257,13 @@ public class CorrectiveActionDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         List<GItemMaster> gItemMasterList = query.list();
         return gItemMasterList;
+    }
+
+    public CaCategory getCaCategoryCode(String caCategory, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "caCategory", caCategory));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(CaCategory.class, conditions);
     }
 }

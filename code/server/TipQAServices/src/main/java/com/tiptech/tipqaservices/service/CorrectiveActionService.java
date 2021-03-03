@@ -1575,6 +1575,19 @@ public class CorrectiveActionService extends BaseDAO {
             });
         }
 
+        // Validate fields
+        CalineDDTO currentCalineD = calineDList.stream().filter(x -> x.getCaLetter().equals(req.getCurrentLetter())).findFirst().orElse(null);
+        if (!isNull(currentCalineD) && !req.isUserAcceptedAllWarnings()) {
+            Correct caRecord = req.getCorrect();
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
+            String message = validateCaDiscrepancyData(currentCalineD, caType);
+            if (!isNullorEmpty(message)) {
+                response.setMessage(message);
+                return response;
+            }
+        }
+
         for (CalineDDTO calineD : calineDList) {
             CalineD calineDUpdate = null;
             CalineD fetchedCalineD = null;
@@ -4225,5 +4238,37 @@ public class CorrectiveActionService extends BaseDAO {
             correctiveActionDAO.deleteObject(caAssociatedParts);
         }
         return response;
+    }
+
+    private String validateCaDiscrepancyData(CalineDDTO calineD, CaType caType) throws Exception {
+        ValidationType validation;
+        ResultAndMessage resultPair;
+        Map<String, String> fails = new HashMap();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(calineD.getBusinessUnit());
+
+        validation = ValidationType.fromString(caType.getCategoryValidate());
+        resultPair = validationService.validateCategoryCodeForCA(calineD.getCaCategory(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, false)) {
+            fails.put("caCategory", validation.getText());
+        }
+
+        validation = ValidationType.fromString(caType.getProcessValidate());
+        resultPair = validationService.validateProcessCode(calineD.getProcessCode(), businessUnitList, validation, EnumTypes.MODULE_NAME.CA, false);
+        if (addThisFailure(resultPair, validation, false)) {
+            fails.put("processCode", validation.getText());
+        }
+
+        validation = ValidationType.fromString(caType.getDefLocValidate());
+        resultPair = validationService.validateGDefectLocation(calineD.getDefectLocation(), businessUnitList, EnumTypes.MODULE_NAME.CA, validation);
+        if (addThisFailure(resultPair, validation, false)) {
+            fails.put("defectLocation", validation.getText());
+        }
+
+        String warningMessages = "";
+        if (fails.size() > 0) {
+            warningMessages = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return warningMessages;
     }
 }

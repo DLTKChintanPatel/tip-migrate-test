@@ -1,4 +1,4 @@
-// LINT_TAG 34B57147A69A5993393700E259B7EF5E5D1157C1C25A41DDA741440173E8F00A
+// LINT_TAG F1EC3EDEB2BDB1A6A4CC19DE946559BE79E011086A4897D8AE5B9616CB1A7D6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -355,9 +355,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setAlternate((String) item[64]);
             dto.setLotCode((String) item[65]);
             dto.setProjectPriorityRating((String) item[66]);
-            if(item[67] != null) {
-                dto.setPrioritySequence(((BigDecimal)item[67]).longValue());
-            }
+            dto.setPrioritySequence((item[67] != null) ? ((BigDecimal) item[67]).longValue() : 0L);
             if(item[68] != null) {
                 dto.setHostWorkOrderPriority(((BigDecimal)item[68]).longValue());
             }
@@ -485,9 +483,7 @@ public class ShopFloorDAO extends BaseDAO {
 
             dto.setWorkOrder( (String) item[0] );
             dto.setPriority( (String) item[1] );
-            if ( item[2] != null ) {
-                dto.setPrioritySequence( ( (BigDecimal) item[2] ).longValue() );
-            }
+            dto.setPrioritySequence((item[2] != null) ? ((BigDecimal) item[2]).longValue() : 0L);
             dto.setSchCompleteDate( (Date) item[3] );
             dto.setSerialnum( (String) item[4] );
             dto.setOperator( (String) item[5] );
@@ -2256,9 +2252,13 @@ public class ShopFloorDAO extends BaseDAO {
         List<GLotTransactions> results = session.createQuery(query).list();
         return results;
     }
-    
 
     public List<SnSpecInstructions> getWorkinstructionListForWorkOrder(String workOrder, Long planNumber, Long planRevision, List<String> businessUnitList) {
+        return getWorkinstructionListForWorkOrderSpecific(workOrder, planNumber, planRevision, businessUnitList, null);
+    }
+    
+
+    public List<SnSpecInstructions> getWorkinstructionListForWorkOrderSpecific(String workOrder, Long planNumber, Long planRevision, List<String> businessUnitList, Long changeEventNum) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.SN_SPEC_INSTRUCTIONS_PK,\n"
                 + "A.SPEC_INST_SN,\n"
@@ -2299,15 +2299,32 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
         sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND A.WORK_ORDER = :workOrder");
-        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
-        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+
+        if (planNumber != null){
+            sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
+        }
+        if(planRevision != null){
+            sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+        }
+        if(changeEventNum != null){
+            sql.append("        AND A.CHANGE_EVENT_NUM = :changeEventNum");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("planNumber", planNumber);
         query.setParameter("workOrder", workOrder);
-        query.setParameter("planRevision", planRevision);
         query.setParameter("businessUnitList", businessUnitList);
+
+        if (planNumber != null){
+            query.setParameter("planNumber", planNumber);
+        }
+        if(planRevision != null){
+            query.setParameter("planRevision", planRevision);
+        }
+        if(changeEventNum != null){
+            query.setParameter("changeEventNum", changeEventNum);
+        }
+        
         List<Object[]> queryResult = query.list();
         List<SnSpecInstructions> specificInstructions = new ArrayList<>();
         

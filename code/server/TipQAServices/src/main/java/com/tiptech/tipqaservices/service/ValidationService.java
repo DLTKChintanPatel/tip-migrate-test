@@ -11,9 +11,11 @@ import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
+import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
+import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
@@ -55,6 +57,7 @@ import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
@@ -65,6 +68,7 @@ import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
@@ -363,6 +367,12 @@ public class ValidationService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+
+    @Autowired
+    private CorrectiveActionDAO correctiveActionDAO;
+
+    @Autowired
+    private DefectLocationDAO defectLocationDAO;
 
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -3562,4 +3572,31 @@ public class ValidationService {
         return resultPair;
     }
 
+    public ResultAndMessage validateCategoryCodeForCA(String value, List<String> businessUnitList, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            CaCategory caCategory = correctiveActionDAO.getCaCategoryCode(value, businessUnitList);
+            resultPair.isSuccessful = (!isNull(caCategory) && value.equals(caCategory.getCaCategory()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Category Code", value);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validateGDefectLocation(String value, List<String> businessUnitList, EnumTypes.MODULE_NAME moduleName,  ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GDefectLocation gDefectLocation = defectLocationDAO.getGDefectLocationByModuleName(value, moduleName, businessUnitList);
+            resultPair.isSuccessful = (!isNull(gDefectLocation) && value.equals(gDefectLocation.getDefectLocation()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Defect Location", value);
+            }
+        }
+        return resultPair;
+    }
 }

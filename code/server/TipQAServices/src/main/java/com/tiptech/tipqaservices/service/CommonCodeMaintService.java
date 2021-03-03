@@ -397,6 +397,7 @@ import com.tiptech.tipqadatamodel.dto.LocCodeBinRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginIdRelResponseDTO;
@@ -5162,6 +5163,14 @@ public class CommonCodeMaintService {
             response.getClassCode().setDateRevised(ext.getDateRevised());
         }
 
+        return response;
+    }
+
+    public ManufacturerUpdateResponseDTO getManufacturer(ManufacturerRequestDTO request) throws Exception {
+        ManufacturerUpdateResponseDTO response = new ManufacturerUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GManufacturer manufacturer = gManufacturerDAO.getManufacturer(request.getManufacturer(), businessUnits);
+        response.setManufacturer(manufacturer);
         return response;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG BFB5D1ABAB8E073A8F0CB685C83EA1CB082072BBA8880BAD2C2AAEF202F1729C
+// LINT_TAG 8E5AA748AB9B153B186CFEB823560B9A6095051E63EF660062EFC8803B3B507C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -348,7 +348,8 @@ public class ItemDAO extends BaseDAO {
         sb.append(" G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST, ");
         sb.append(" SN_LOWER_LEVEL_EXT.CURE_STEP_ORDER, ");
         sb.append(" SN_LOWER_LEVEL_EXT.CURE_SUB_STEP_ORDER, ");
-        sb.append(" SN_LOWER_LEVEL.LL_SUPPLY_TYPE ");
+        sb.append(" SN_LOWER_LEVEL.LL_SUPPLY_TYPE, ");
+        sb.append(" G_ITEM_MASTER_EXT.TREAT_INVENTORY_AS_SINGLE_ITEM ");
         sb.append(" FROM SN_LOWER_LEVEL  ");
         sb.append(" LEFT JOIN SN_LOWER_LEVEL_EXT ");
         sb.append("        ON (SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL_EXT.SN_LOWER_LEVEL_PK)  ");

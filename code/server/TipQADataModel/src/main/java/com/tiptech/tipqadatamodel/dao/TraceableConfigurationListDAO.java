@@ -1,4 +1,4 @@
-// LINT_TAG 72725BD0E9B3DA84DF8B1D01C565A5876FEADBD63C7D8C381BFE7CA66D600D76
+// LINT_TAG 4D6AA60BFFB8FA122086883216B5F025CB52FC2464050201349AB35415D2CC61
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -947,8 +947,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(6144);
 
         sql.append("SELECT SN_UPPER_LEVEL.UL_PART_NUMBER, \n");
-        sql.append("       SN_LOWER_LEVEL.LL_SERIAL_NUMBER, \n");
-        sql.append("       SN_LOWER_LEVEL.WORK_ORDER, \n");
+        sql.append("       SN_UPPER_LEVEL.UL_SERIAL_NUMBER, \n");
+        sql.append("       SN_UPPER_LEVEL.WORK_ORDER, \n");
         sql.append("       SN_LOWER_LEVEL.LOT_CODE, \n");
         sql.append("       SN_LOWER_LEVEL_EXT.INVENTORY_ITEM_NUMBER \n");
         sql.append("FROM SN_LOWER_LEVEL \n");
@@ -982,7 +982,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             DuplicateInventoryForSingleUseItemNumberResultDTO addItem = new DuplicateInventoryForSingleUseItemNumberResultDTO();
             int index = 0;
             addItem.setUlPartNumber((String) item[index++]);
-            addItem.setLlSerialNumber((String) item[index++]);
+            addItem.setUlSerialNumber((String) item[index++]);
             addItem.setWorkOrder((String) item[index++]);
             addItem.setLotCode((String) item[index++]);
             addItem.setInventoryItemNumber((String) item[index++]);

@@ -1,4 +1,4 @@
-// LINT_TAG D98A18E51EAB80B37C70F4BED1D6303D257134532BCD44A1A6AB50F9360390AE
+// LINT_TAG C8B5F08203C831F91B4F1B42200EC160751AB2AAC083DA6E2F301FF9294C6581
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
     private String critCode;
     private String operationCode;
     private String skillLevel;
+    private String accountability;
     private Long stepOrder;
     private Long stepOrderSub;
     private String partNumber;
@@ -76,6 +77,14 @@ public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
 
     public void setSkillLevel(String skillLevel) {
         this.skillLevel = skillLevel;
+    }
+
+    public String getAccountability() {
+        return accountability;
+    }
+
+    public void setAccountability(String accountability) {
+        this.accountability = accountability;
     }
 
     public Long getStepOrder() {
