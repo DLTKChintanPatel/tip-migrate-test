@@ -15,7 +15,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}"> {{vm.vari[0].SFE_WORK_ORDER_PRIORITY}} </label>
                 <select class="form-control input-sm" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || (!vm.isSfePriorityExist() && !vm.recordEdited )"
-                ng-model="vm.sfePriority.priority" ng-change="vm.dataChanged()" ng-disabled="" ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"
+                ng-model="vm.sfePriority.priority" ng-change="vm.dataChanged()" ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"
                 ng-focus="vm.helpModalListener(vm.vari[0].SFE_WORK_ORDER_PRIORITY, 'Work_Order_Priority', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:0')" ></select>
             </div>
         </div>
