@@ -1,4 +1,4 @@
-// LINT_TAG 4D6AA60BFFB8FA122086883216B5F025CB52FC2464050201349AB35415D2CC61
+// LINT_TAG E3D01446BF6519B54E5C66FB9F88CA1D48A32FE083FCF1DDBEA77F8D63D2B263
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -943,7 +943,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<DuplicateInventoryForSingleUseItemNumberResultDTO> getDuplicateInventoryForLowerTCWarning(List<String> businessUnitList, String inventoryItemNumber, String partNumber, long ulsn, BigDecimal ulRev) {
+    public List<DuplicateInventoryForSingleUseItemNumberResultDTO> getDuplicateInventoryForLowerTCWarning(List<String> businessUnitList, String inventoryItemNumber, String partNumber) {
         StringBuilder sql = new StringBuilder(6144);
 
         sql.append("SELECT SN_UPPER_LEVEL.UL_PART_NUMBER, \n");
@@ -956,14 +956,12 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append("    ON SN_UPPER_LEVEL.ULSN = SN_LOWER_LEVEL.LL_ULSN \n");
         sql.append("    AND SN_UPPER_LEVEL.UL_REV = SN_LOWER_LEVEL.UL_REV \n");
         sql.append("    AND SN_UPPER_LEVEL.BUSINESS_UNIT = SN_LOWER_LEVEL.BUSINESS_UNIT \n");
-        sql.append("    AND SN_UPPER_LEVEL.R_STATUS = 'A' \n");
         sql.append("LEFT JOIN SN_LOWER_LEVEL_EXT \n");
         sql.append("    ON SN_LOWER_LEVEL_EXT.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK \n");
         sql.append("WHERE SN_LOWER_LEVEL_EXT.INVENTORY_ITEM_NUMBER = :inventoryItemNumber \n");
         sql.append("AND SN_LOWER_LEVEL.LL_PART_NUMBER = :partNumber \n");
-        sql.append("AND SN_LOWER_LEVEL.LL_ULSN = :ulsn \n");
-        sql.append("AND SN_LOWER_LEVEL.UL_REV = :ulRev \n");
         sql.append("AND SN_LOWER_LEVEL.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append("AND SN_UPPER_LEVEL.R_STATUS = 'A' \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -971,8 +969,6 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         query.setParameter("inventoryItemNumber", inventoryItemNumber);
         query.setParameter("partNumber", partNumber);
         query.setParameter("businessUnitList", businessUnitList);
-        query.setParameter("ulsn", ulsn);
-        query.setParameter("ulRev", ulRev);
 
         List<Object[]> queryResponse = query.list();
 
