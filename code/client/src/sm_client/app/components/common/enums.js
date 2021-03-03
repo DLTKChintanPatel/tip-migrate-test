@@ -1,5 +1,5 @@
 
-// LINT_TAG E089A45B0175E091EFA936DF1AC940E5E368722EF7354F6DE8F77D300EFCB810
+// LINT_TAG 53124A5EDE05D03007E9316003F841519871974851DE487273430199EB0629DB
 'use strict';
 
 class Enums {
@@ -139,6 +139,8 @@ class Enums {
         this.SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER = 'sfetimelapsecompeltiongridcontainer';
         this.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER = 'sfetimelapsecommencementgridcontainer';
         this.SFE_TRANSACTION_MATERIAL_GRID_CONTAINER = 'sfeTransactMaterialGridContainer';
+        this.MFG_PLAN_REPORT_OP_STEP_GRID_CONTAINER = 'mfgPlanReportOpStepGridContainer';
+        this.MFG_PLAN_REPORT_OP_STEP_GRID_GENERIC_NAME = 'mfgPlanReportOpStepGridGenericName';
 
         this.MATERIAL_ALLOCATION_UPPER_GRID = 'materialAllocationUpperGrid';
         this.MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid';
@@ -1494,8 +1496,8 @@ class Enums {
 
         this.CUSTOMER_MASTER_SITE_CODE_GRID_CONTAINER = 'customerMasterSiteCodeGridContainer';
         this.CUSTOMER_MASTER_SITE_CODE_GRID_GENERIC_NAME = 'customerMasterSiteCodeGridGenericName';
-    
-	//TC Mass Completion Approval Grod
+
+        //TC Mass Completion Approval Grod
         this.TC_COMPLETION_APPROVAL_GRID_CONTAINER = "tcCompletionApprovalGridContainer";
         this.TC_COMPLETION_APPROVA_GRID_GENERIC_NAME = "tcCompletionApprovalGridGenericName";
     }

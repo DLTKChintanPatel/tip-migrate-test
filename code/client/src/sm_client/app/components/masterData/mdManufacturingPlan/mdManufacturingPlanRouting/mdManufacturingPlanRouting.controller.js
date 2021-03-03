@@ -1,4 +1,4 @@
-// LINT_TAG B770F96907BDD7321A53B77D93F8D13C39B126E202E61BF88C16F55C403110ED
+// LINT_TAG 37F57697AD303EC02E2F42003475E41A672FEC4F96648A5FF948D09045075A85
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -596,6 +596,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             this.getRouteCodeData(routeCode).then(data => {
                 if (data) {
                     this.domain.routingData.operationSteps = data.operationSteps;
+                    this.domain.mfgPlanReportOpStepGridData = angular.copy(this.domain.routingData.operationSteps);
                     this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
                     this.scope.$broadcast('ROUTING_CHANGED');
                 }
