@@ -1,4 +1,4 @@
-// LINT_TAG E3776774D613B176232DD3EFB80AC77DCE82621DFB86394C1E4C004AE6594C5B
+// LINT_TAG BA260E0AB02B335CF24CF09734B1031204159EBC4D0E37503BBFD70DDFAD68A6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -3335,7 +3335,7 @@ public class ManufacturingPlanService {
         parameters.put("routingData", fillManufacturingPlanRouteData(request, attachmentList, false));
         parameters.put("routingListData", fillManufacturingPlanRouteData(request, attachmentList, true));
         parameters.put("operationCodeData", fillManufacturingPlanOperationData(request, businessUnits));
-        parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnits, attachmentList));
+        parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnits));
         parameters.put("planComments", planComments.toString());
         parameters.put("changeComments", changeComments.toString());
 
@@ -3696,13 +3696,11 @@ public class ManufacturingPlanService {
         }
     }
     
-    private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetManufacturingPlanReportRequestDTO request, List<String> businessUnits, List <AttachmentRequestDTO> attachmentList) {
+    private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetManufacturingPlanReportRequestDTO request, List<String> businessUnits) {
         if(!request.getPrintSpecificInsDetail()) {
             return null;
         }
         List<SnSpecInstructionsReportDTO> specificInstructionData = new ArrayList<>();
-        attachmentList = new ArrayList<>();
-        attachmentList.size();// To fix lint issue
         List<SnSpecInstructions> specificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
         if (!request.getIsWasReport()) {
             specificInstructionData = populateSpecificInstructionDTO(specificInstructionList, null, false);
