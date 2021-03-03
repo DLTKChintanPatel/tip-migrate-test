@@ -1,4 +1,4 @@
-// LINT_TAG A7D78771815C9A04C354F2D5A6477CF71C4FD742308F9087739C9FBEBA74BB52
+// LINT_TAG C87670F3448B8617AF8FA8F2E7034DE28CBD8BBDFDDA0358B4E727E822D9DB16
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2640,7 +2640,7 @@ public class ManufacturingPlanService {
                             }
 
 
-                            List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionListForWorkOrder(request.getItemValue(), request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
+                            List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionListForWorkOrderSpecific(request.getItemValue(), null, null, businessUnitList, changeEventNum);
                             for(SnSpecInstructions instruction : instructionList) {
                                 manufacturingPlanDAO.revertGInstruction(
                                         instruction.getSpecInstSn(),

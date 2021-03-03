@@ -1,4 +1,4 @@
-// LINT_TAG 125366B99DCD2DEB2A85F7C5886631FD684E7458343D76FC81061ACF337678FE
+// LINT_TAG 6CFEEE6BF5251D7B314352C9F844D87E4215B6942F11FFFCD1AE0ACB3139EE1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2252,9 +2252,13 @@ public class ShopFloorDAO extends BaseDAO {
         List<GLotTransactions> results = session.createQuery(query).list();
         return results;
     }
-    
 
     public List<SnSpecInstructions> getWorkinstructionListForWorkOrder(String workOrder, Long planNumber, Long planRevision, List<String> businessUnitList) {
+        return getWorkinstructionListForWorkOrderSpecific(workOrder, planNumber, planRevision, businessUnitList, null);
+    }
+    
+
+    public List<SnSpecInstructions> getWorkinstructionListForWorkOrderSpecific(String workOrder, Long planNumber, Long planRevision, List<String> businessUnitList, Long changeEventNum) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.SN_SPEC_INSTRUCTIONS_PK,\n"
                 + "A.SPEC_INST_SN,\n"
@@ -2295,15 +2299,32 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
         sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND A.WORK_ORDER = :workOrder");
-        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
-        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+
+        if (planNumber != null){
+            sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
+        }
+        if(planRevision != null){
+            sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+        }
+        if(changeEventNum != null){
+            sql.append("        AND A.CHANGE_EVENT_NUM = :changeEventNum");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("planNumber", planNumber);
         query.setParameter("workOrder", workOrder);
-        query.setParameter("planRevision", planRevision);
         query.setParameter("businessUnitList", businessUnitList);
+
+        if (planNumber != null){
+            query.setParameter("planNumber", planNumber);
+        }
+        if(planRevision != null){
+            query.setParameter("planRevision", planRevision);
+        }
+        if(changeEventNum != null){
+            query.setParameter("changeEventNum", changeEventNum);
+        }
+        
         List<Object[]> queryResult = query.list();
         List<SnSpecInstructions> specificInstructions = new ArrayList<>();
         
