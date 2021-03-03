@@ -6207,7 +6207,7 @@ public class InspectionService {
         }
         
         JRBeanCollectionDataSource ipReportDataSource = new JRBeanCollectionDataSource(ipRecordDataSource);
-        parameters.put("reportHeader", "First Pass Yield Report");
+        parameters.put("reportHeader", "In-Process Inspection");
         
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ipReportDataSource);

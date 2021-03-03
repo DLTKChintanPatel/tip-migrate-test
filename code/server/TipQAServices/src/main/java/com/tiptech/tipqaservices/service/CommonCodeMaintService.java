@@ -1,4 +1,4 @@
-// LINT_TAG 236CE3B24D5865166B82D152BCA1D6FECE1B8DAB629753B2E33FB4C257B973C5
+// LINT_TAG A70545597174A9F7FC18B2BC84779558513DD7FC56FBBD2ACF2F7E4CF8CFF1F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -397,6 +397,7 @@ import com.tiptech.tipqadatamodel.dto.LocCodeBinRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginIdRelResponseDTO;
@@ -5162,6 +5163,14 @@ public class CommonCodeMaintService {
             response.getClassCode().setDateRevised(ext.getDateRevised());
         }
 
+        return response;
+    }
+
+    public ManufacturerUpdateResponseDTO getManufacturer(ManufacturerRequestDTO request) throws Exception {
+        ManufacturerUpdateResponseDTO response = new ManufacturerUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GManufacturer manufacturer = gManufacturerDAO.getManufacturer(request.getManufacturer(), businessUnits);
+        response.setManufacturer(manufacturer);
         return response;
     }
 

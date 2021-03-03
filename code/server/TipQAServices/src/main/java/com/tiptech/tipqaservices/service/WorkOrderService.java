@@ -1,4 +1,4 @@
-// LINT_TAG 1C84349E85C67933FC9D030B99CC3FAF3409F44B1B8E50C9E1AD67C5D2165C8F
+// LINT_TAG 45E56F699756BA55E4E32688D718DE689A5E369741E79BE081F6955D306CB113
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -871,6 +871,7 @@ public class WorkOrderService {
                         gWorkOrderOperationSteps.setChangeEventNum(workOrderNew.getChangeEventNum());
                         gWorkOrderOperationSteps.setStepSn(0L);
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
+                        updateSpecificInstruction(workOrderNew, op, request, businessUnits);
                     }
                 }
             }
@@ -2002,5 +2003,39 @@ public class WorkOrderService {
 
         response.setWoOpStepList(woOpStepList);
         return response;
+    }
+
+    public void updateSpecificInstruction(GWorkOrders workOrderNew, WoOpStepResultTextDTO woOpStepResult, SaveWorkOrderDataRequestDTO request, List<String> businessUnits) {
+
+        List<WoOpStepResultTextDTO> existingWoOperationStepsList = request.getInitWoOperationStepsList();
+        List<SnSpecInstructions> newInstructionList = new ArrayList<>();
+        long stepOrder = 0;
+        long stepOrderSub = 0;
+
+        if(existingWoOperationStepsList != null && !existingWoOperationStepsList.isEmpty()){
+            for(WoOpStepResultTextDTO initAddstep : existingWoOperationStepsList){
+                if(initAddstep.getGWorkOrderOperStepsPk() == woOpStepResult.getGWorkOrderOperStepsPk() && (initAddstep.getStepOrder() != woOpStepResult.getStepOrder() || initAddstep.getStepOrderSub() != woOpStepResult.getStepOrderSub())){
+                    stepOrder = initAddstep.getStepOrder();
+                    stepOrderSub = initAddstep.getStepOrderSub();
+                    break;
+                }
+            }
+
+            if(stepOrder != 0 && stepOrderSub != 0){
+                List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(woOpStepResult.getOperationCode(), workOrderNew.getPartNumber(), workOrderNew.getPartRevision(), workOrderNew.getWorkOrder(), stepOrder, stepOrderSub, businessUnits, null, null);
+
+                if (!instructionList.isEmpty()) {
+                    for (SnSpecInstructions instruction : instructionList) {
+                        SnSpecInstructions instructionExt = snSpecInstDAO.getSpecificInstructionDetails(instruction.getSpecInstSn(),instruction.getBusinessUnit(), null);
+                        BeanUtils.copyProperties(instructionExt, instruction);
+                        instruction.setStepOrder(woOpStepResult.getStepOrder());
+                        instruction.setStepOrderSub(woOpStepResult.getStepOrderSub());
+                        newInstructionList.add(instruction);
+                    }
+
+                    shopFloorDAO.saveOrUpdateSpecificInstructionList(newInstructionList);
+                }
+            }
+        }
     }
 }
