@@ -1,4 +1,4 @@
-// LINT_TAG 92D7530F324A57F1699550FF0FBF59ED36DA8543F6572B14E0D63C7BDF3BB8D2
+// LINT_TAG 22CDD3C9CD0FBF70795DDDE052AACFBBEE9BE7C0A1AA4809A5E241E7EB4FC558
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRelController from '../internalCustSerialNumRel.controller';
@@ -27,6 +27,8 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
         this.repaintGrid = false;
         this.firstLoad = true;
         this.multipleSelection = false;
+        this.filter = null;
+        this.sortOptions = null;
 
         var self = this;
 
@@ -104,47 +106,47 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
-            if ( this.domain.internalCustSerialNumRelGridData && this.domain.internalCustSerialNumRelGridData.length > 0 && this.firstLoad ) {
-                this.firstLoad = false;
-                var dataGrid = getGridInstance( self.internalCustSerialNumRelListGridContainer );
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                var lastSelectedRow = self.domain.getSelectedListRow();
-                var keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && lastSelectedRow == null ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.internalCustSerialNumRelRowData = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.setSelectedListRow( self.internalCustSerialNumRelRowData );
-                    this.domain.currentInternalCustSerialNumRelRecordIndex = this.domain.currentGridResults.indexOf( self.internalCustSerialNumRelRowData );
-                    // self.updateHeaderInfo(self.critRowData);
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
+            if (this.domain.internalCustSerialNumRelGridData && this.domain.internalCustSerialNumRelGridData.length > 0) {
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
+                    self.sortOptions = newSortOptions;
+                    self.filter = newFilter;
+                    if (self.mapSource) {
+                        self.mapSource.filter(self.filter ? self.filter : null);
+                        self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                        self.domain.setCurrentGridResults(self.mapSource.store()._array);
+                        let self_ = self;
+                        if (newFilter || newSortOptions) {
+                            self.mapSource.load()
+                                .done(function (items) {
+                                    $log.info('My filtered datasource', items);
+                                    self_.domain.setCurrentGridResults(items);
+                                    if (!self_.firstLoad) {
+                                        self_.domain.currentInternalCustSerialNumRelRecordIndex = 0;
+                                        self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentInternalCustSerialNumRelRecordIndex]), this.parentScope, false);
+                                        self_.changeSelectedRow();
+                                        self_.domain.createNewDisable = true;
+                                    }
+                                });
+                        }
+                    }
                 }
 
-                self.mapSource.filter( filter ? filter : null );
-                self.mapSource.sort( sortOptions ? sortOptions : null );
+                if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.firstLoad) {
+                    this.firstLoad = false;
 
-                self.domain.setCurrentGridResults( self.mapSource.store()._array );
-
-                let self_ = this;
-                if ( filter || sortOptions ) {
-                    self_.mapSource.load()
-                        .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
-                            self_.domain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true;
-                            // } else {
-                            //     self_.firstLoad = false;
-                            }
-                        } );
-                // } else {
-                //     self_.firstLoad = false;
+                    var lastSelectedRow = self.domain.getSelectedListRow();
+                    var keys = e.component.getSelectedRowKeys();
+                    if ( keys.length == 0 && lastSelectedRow == null ) {
+                        e.component.selectRowsByIndexes( 0 );
+                        self.internalCustSerialNumRelRowData = e.component.getSelectedRowsData( 0 )[0];
+                        self.domain.setSelectedListRow( self.internalCustSerialNumRelRowData );
+                        this.domain.currentInternalCustSerialNumRelRecordIndex = this.domain.currentGridResults.indexOf( self.internalCustSerialNumRelRowData );
+                        // self.updateHeaderInfo(self.critRowData);
+                    } else if ( lastSelectedRow ) {
+                        this.changeSelectedRow();
+                    }
                 }
 
                 // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
@@ -153,7 +155,7 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
 
                 if ( self.repaintGrid ) { // grid isn't always loading showing all data
                     self.repaintGrid = false;
-                    dataGrid.repaint();
+                    e.component.repaint();
                 }
             }
         };

@@ -1,4 +1,4 @@
-// LINT_TAG 4E043B9EF49C599D1327579F36C3703EDC33435FE75DD21E7657CC20200627B8
+// LINT_TAG 47671A480FF9E8A648A929118B6581CF3567E2CFF1F275F32906547EDBFA0DF8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -48,7 +48,7 @@ class SnProcReportTypeController extends ComponentController {
         return this.domain.saveDataDisable;
     }
 
-    setRecord ( record, scope ) {
+    setRecord (record, scope, doBroadcast = true) {
         // this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
@@ -58,7 +58,9 @@ class SnProcReportTypeController extends ComponentController {
         this.domain.createNewDisable =  false;
         this.domain.saveDataDisable = true;
         // this.domain.headerDisable = false;
-        this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        if (doBroadcast) {
+            this.parentScope.$broadcast('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+        }
     }
 
     // Navigation
@@ -112,12 +114,12 @@ class SnProcReportTypeController extends ComponentController {
         this.saveDataToDb(true);
     }
 
-    allowPrev () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSnProcReportTypeRecordIndex > 0 ) ? true : false;
+    allowPrev() {
+        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSnProcReportTypeRecordIndex > 0;
     }
 
-    allowNext () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSnProcReportTypeRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+    allowNext() {
+        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSnProcReportTypeRecordIndex < (this.domain.currentGridResults.length - 1);
     }
 
     isSnProcReportTypeViewOnly() {
