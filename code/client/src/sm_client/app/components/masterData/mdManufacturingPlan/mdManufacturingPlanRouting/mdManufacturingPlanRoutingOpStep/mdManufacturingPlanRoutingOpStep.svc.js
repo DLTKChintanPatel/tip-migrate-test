@@ -31,6 +31,7 @@ class MdManufacturingPlanRoutingOpStepService {
         {
             "alignment": 'center',
             "dataField": 'operationDesc',
+            "allowEditing":       false,
             "caption":   lang.OPERATION_CODE_DESCRIPTION
         },
         {
