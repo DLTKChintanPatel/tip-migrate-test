@@ -1,4 +1,4 @@
-// LINT_TAG 29852F55F14E41C1C58B7E6C12AFE3DF2AF0511B8A0C5BF7AA2C009B477CE9B0
+// LINT_TAG 9326A98540D71068103050337949C25B90245CA18A5189B265A5C042F73F919E
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
@@ -64,15 +64,6 @@ class AssetLimitationListController extends AssetLimitationController {
                 $log.info('filter', e.component);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes(0);
-                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
-                }
-
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
                 self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
@@ -84,6 +75,15 @@ class AssetLimitationListController extends AssetLimitationController {
                     });
                 } else {
                     self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                }
+
+                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
+                    e.component.selectRowsByIndexes(0);
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    e.component.selectRowsByIndexes(self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord));
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord)];
                 }
             }
         };

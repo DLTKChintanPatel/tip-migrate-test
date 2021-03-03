@@ -26,6 +26,7 @@ class TmPersonnelMasterController extends ComponentController {
         this.tmPmHistoryListGenericName = "tmPmHistoryListGenericName";
         this.commentSectionShow = true;
         this.tmPmModalHeaderLable = "";
+        this.isDeleteLoginIdRecords = null;
         this.messageDialogBoxService = messageDialogBoxService;
         this.getSetupParams();
         if ( !this.vari ) {
@@ -82,18 +83,32 @@ class TmPersonnelMasterController extends ComponentController {
             let params = {
                 "isNew":          this.domain.newRecord,
                 "tmPersonnelDTO": recordToSave,
-                "businessUnit":   this.userData.businessUnit
+                "businessUnit":   this.userData.businessUnit,
+                "isDeleteLoginIdRecords":  this.isDeleteLoginIdRecords
             };
             params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
             this.saveOrUpdatePersonnelMaster( params )
                 .then( data => {
                     $log.info( 'saveOrUpdatePersonnelMaster: ', data );
                     if ( data.message ) {
-                        this.handleValidationErrors(data.message, record);
+                        if (data.message == "WARN_LOGIN_ID_PERSONNEL_MASTER") {
+                            let warningMessage = this.vari[0].WARN_LOGIN_ID_PERSONNEL_MASTER;
+                            warningMessage = warningMessage.replace('%1%', record.loginid);
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                .then(response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        this.isDeleteLoginIdRecords = true;
+                                        this.saveData(record);
+                                    }
+                                });
+                        } else {
+                            this.handleValidationErrors(data.message, record);
+                        }
                         // this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         // angular.element("#warningMessTmPersonnelMaster").modal("show");
                     } else {
                     //DDD 2/15/19: this creating and updating code does not work, when it is fixed the code for prompting user to skill relation update will be working
+                        this.isDeleteLoginIdRecords = null;
                         if (this.domain.loginIdModified && !this.domain.newRecord) {
                             let oldRecord = this.domain.currentSelectedRecord;
                             this.showPersonnelToSkillRelPrompt(oldRecord, params.tmPersonnelDTO);

@@ -547,24 +547,27 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     initializeRiIdentificationFields() {
-        let params = {
-            "risn":         this.domain.currentSelectedRI.risn,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.receivingInspectionListService.getRIIdent(params).then(data => {
-            $log.info("getRIIdent results: ", data);
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.formatDate(data.riRecord);
-                this.domain.riIdentRec = data;
-                if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+        if(this.domain && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
+            let params = {
+                "risn":         this.domain.currentSelectedRI.risn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.receivingInspectionListService.getRIIdent(params).then(data => {
+                $log.info("getRIIdent results: ", data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.formatDate(data.riRecord);
+                    this.domain.riIdentRec = data;
+                    if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                    }
+                    this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 }
-                this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
-            }
-        });
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
+            });
+        }
+            this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
+        
     }
 
     formatDate(riRecord) {

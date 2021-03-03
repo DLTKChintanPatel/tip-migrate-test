@@ -1,4 +1,4 @@
-// LINT_TAG 40F150C561E692F2911B91A3BF29A431F8B19B70233E365CA0DA432C086CABB4
+// LINT_TAG 48D657955410EF88C75B02044F62732CF2A57584A10101826DA26BC3C6F14A35
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -34,7 +34,8 @@ class MaterialAllocationController extends ComponentController {
         this.allocationStatusList = [];
         this.tcmSetup = {};
         this.duplicateInventoryModalWarningMessage = "";
-        this.duplicateInventoryModalGridContainerForMatAlloc = this.enums.DUPLICATE_INVENTORY_WARNING_MODAL_GRID_FOR_MAT_ALLOC;
+        this.duplicateInventoryForMatAllocGridContainer = this.enums.DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_CONTAINER;
+        this.duplicateInventoryForMatAllocGridGenericName = this.enums.DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_GENERIC_NAME;
         this.duplicateInventoryModalGridData = [];
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -1123,8 +1124,19 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.columns = this.materialAllocationService.getDuplicateInventoryWarningGridConfigColumns(this.vari[0]);
 
         gridConfig.height = 300;
-        gridConfig.editing = {
-            "allowUpdating": false
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(this, this.duplicateInventoryForMatAllocGridContainer,
+            this.duplicateInventoryForMatAllocGridGenericName);
+
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.duplicateInventoryForMatAllocGridContainer,
+                this.duplicateInventoryForMatAllocGridGenericName, this.gridConfigList, this.vari[0]);
         };
 
         return gridConfig;

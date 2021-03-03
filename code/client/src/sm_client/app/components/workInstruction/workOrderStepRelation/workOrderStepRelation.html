@@ -142,13 +142,16 @@
 <!-- Copy step select modal -->
 <div class="modal" id="selectCopyStepsGridForWo" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document">
-        <div class="modal-content">
+        <div class="modal-content" style="min-width: 750px;">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.selectCopyStepsGridModalHeader}}</h5>
             </div>
             <div class="modal-header">
                 <div class="row">
                     <div class="col-sm-12">
+                        <div class="pull-left">
+                            <h5 class="text-center">{{vm.vari[0].STEP_ORDER_AND_SUB_STEP_ORDER_CAN_BE_EDITED}}</h5>
+                        </div>
                         <div class="pull-right">
                             <button class="btn btn-md btn-sm btn-primary" ng-disabled = "!vm.enableEditOption" ng-click="vm.saveTempCopySteps()">{{vm.vari[0].SAVE}}</button>
                             <button class="btn btn-md btn-sm btn-primary" ng-disabled = "!vm.enableEditOption" ng-click="vm.cancelTempCopySteps()">{{vm.vari[0].CANCEL}}</button>

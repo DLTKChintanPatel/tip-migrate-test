@@ -1,4 +1,4 @@
-// LINT_TAG F0794C5140D0A1F4E881C865AAABF27BB6802A8F28519DF9D3C4BE938814FCA9
+// LINT_TAG 4C5BB0767D81511B6337D8C27310162375C62588017D1B9948DEA57ECBBBEAC3
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -649,12 +649,13 @@ class dmProcessController extends ComponentController {
     }
 
     linkDmAttachmentsToRI(attachedDocuments, index) {
-        let params = {
-            'risn':         this.createDm.risn,
-            'businessUnit': this.userData.businessUnit
-        };
         if (index < attachedDocuments.length) {
-            this.dataService.linkDmAttachmentToRi(attachedDocuments[index], params)
+            let params = {
+                'risn':         this.createDm.risn,
+                'businessUnit': this.userData.businessUnit,
+                "dmDocument":   attachedDocuments[index]
+            };
+            this.dataService.linkDmAttachmentToRi(params)
                 .then(data => {
                     index++;
                     this.linkDmAttachmentsToRI(attachedDocuments, index);
@@ -706,7 +707,7 @@ class dmProcessController extends ComponentController {
                             angular.element("#warningMessDm").modal("show");
                         } else {
                             if (this.createDm.risn) {
-                                this.linkDmAttachmentsToRI(attachedDocuments, 0);
+                                this.linkDmAttachmentsToRI(data.data.documentList, 0);
                             }
                             if (data.data.documentList.length > 0) {
                                 for (var i = 0; i < data.data.documentList.length; i++) {

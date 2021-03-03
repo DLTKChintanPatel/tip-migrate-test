@@ -1,4 +1,4 @@
-// LINT_TAG 42265C92D825020FCBBC266D3D41821F470379BC2BE6DB033ECD426187E95CE1
+// LINT_TAG 329C96546260BF9D4376B650056872640922FB62D132D9571EC386CD2933A7C7
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -470,9 +470,11 @@ class WorkInstructionController extends ComponentController {
                 this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" &&
                 this.domain.workInstructions.selectedWo.changeEventParentWorkOrder == null) {
                 this.changeEventMassUpdateData = {
-                    "workOrder":    this.domain.workInstructions.selectedWo.workOrder,
-                    "planNumber":   this.domain.workInstructions.selectedWo.planNumber,
-                    "planRevision": this.domain.workInstructions.selectedWo.planRevision
+                    "workOrder":         this.domain.workInstructions.selectedWo.workOrder,
+                    "planNumber":        this.domain.workInstructions.selectedWo.planNumber,
+                    "planRevision":      this.domain.workInstructions.selectedWo.planRevision,
+                    "woMaxStepOrder":    this.domain.woMaxStepOrder,
+                    "woMaxStepOrderSub": this.domain.woMaxStepOrderSub
                 };
             } else {
                 this.changeEventMassUpdateData = null;
@@ -944,6 +946,26 @@ class WorkInstructionController extends ComponentController {
         return this.domain.workInstructions &&
                this.domain.workInstructions.selectedWo &&
                !this.isNullOrEmpty(this.domain.workInstructions.selectedWo.changeEventParentWorkOrder);
+    }
+
+    setWorkOrderMaxStepAndSubStep(opStepsList) {
+        this.domain.woMaxStepOrder = 0;
+        this.domain.woMaxStepOrderSub = 0;
+        if (opStepsList && opStepsList.length > 0) {
+            let tmpOpStepsList = angular.copy(opStepsList);
+            tmpOpStepsList.sort((a, b) => {
+                if (a.stepOrder == b.stepOrder) {
+                    return a.stepOrderSub > b.stepOrderSub ? -1 : 1;
+                } else {
+                    return a.stepOrder > b.stepOrder ? -1 : 1;
+                }
+            });
+            let opStep = tmpOpStepsList.find(item => item.operationStatus != 'W' && item.operationStatus != 'A');
+            if (opStep) {
+                this.domain.woMaxStepOrder = opStep.stepOrder;
+                this.domain.woMaxStepOrderSub = opStep.stepOrderSub;
+            }
+        }
     }
 }
 

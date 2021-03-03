@@ -1,4 +1,4 @@
-// LINT_TAG CD094F9D8D38BC54934F09EF263989D92AD530D88986D2072D4CA634E13EAB38
+// LINT_TAG 402232ABDC1A62342011D0C8C606921AFE613EDBA2E59C14FBD294481CE00BE3
 'use strict';
 import $log from 'hlog';
 
@@ -468,7 +468,7 @@ class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'issuedQuantity',
                 "dataType":     'number',
-                "allowEditing": userCanEdit,
+                "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang.ISSUED_QUANTITY
             },
             {
@@ -1277,14 +1277,14 @@ class ShopFloorExecutionService {
         },
         {
             "alignment":    "center",
-            "dataField":    "llSerialNumber",
-            "caption":      lang.SERIAL_NUMBER,
+            "dataField":    "ulSerialNumber",
+            "caption":      lang.UPPER_LEVEL_SERIAL_NUMBER,
             "allowEditing": false,
         },
         {
             "alignment":    "center",
             "dataField":    "workOrder",
-            "caption":      lang.WORK_ORDER,
+            "caption":      lang.UPPER_LEVEL_WORK_ORDER,
             "allowEditing": false,
         },
         {

@@ -1,5 +1,5 @@
 
-// LINT_TAG 38F95A70BC6CB11F7333544C5363D0A207762D6E38BF418850DB05661F298287
+// LINT_TAG 7521A31D17E3FF48B141EDEB2434CEFF9F06E16C4ED134796A534F793871FDD4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7206,6 +7206,10 @@ class DataService {
         return this.doPut('ri/deleteCriteriaRow', params);
     }
 
+    getManufacturer(params, hideLoadPanel = false) {
+        return this.doPut('cm/getManufacturer', params, hideLoadPanel);
+    }
+
     getManufacturerListForCodeMaintenance(params) {
         return this.doPut('cm/getManufacturerList', params);
     }
@@ -8878,6 +8882,10 @@ class DataService {
         return this.doPut("ip/getFaiReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
+    getFirstPassYieldReport(params) {
+        return this.doPut("ip/getFirstPassYieldReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     getRiFaiReport(params) {
         return this.doPut("ri/getFaiReport", params, undefined, { "responseType": "arraybuffer" });
     }
@@ -9592,8 +9600,8 @@ class DataService {
         return this.doPut('nc/checkSerialsForNcHoldStatusWorkflow', params);
     }
 
-    linkDmAttachmentToRi(files, params) {
-        return this.uploadFileMultipart('dm/linkDmAttachmentToRi', files, params, "attachmentFile");
+    linkDmAttachmentToRi(params) {
+        return this.doPut('dm/linkDmAttachmentToRi', params);
     }
 
     getSupplierAddressForReport(params) {
@@ -9642,6 +9650,10 @@ class DataService {
 
     getLowerLevelListByUlsnList(params) {
         return this.doPut('tc/getLowerLevelListByUlsnList', params);
+    }
+
+    getDataSegmentExportListing(params) {
+        return this.doPut('sf/getDataSegmentExportListing', params);
     }
 
     static factory($q, $http, restService) {

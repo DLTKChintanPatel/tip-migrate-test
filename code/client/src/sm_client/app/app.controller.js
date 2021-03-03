@@ -2845,6 +2845,13 @@ class AppController extends ComponentController {
                                     "url":        "app.ipfai",
                                     "parentName": "app.ipfai",
                                     "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpFirstArticleRpt1092 ? this.userData.menuAccessMap.IPfrmIpFirstArticleRpt1092.accessType : "N"
+                                },
+                                {
+                                    "isVisible":  this.userCanViewPage("IPfrmIpFirstPassYieldRpt1092"),
+                                    "name":       lang.FIRST_PASS_YIELD,
+                                    "url":        "app.firstpassyield",
+                                    "parentName": "app.firstpassyield",
+                                    "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpFirstPassYieldRpt1092 ? this.userData.menuAccessMap.IPfrmIpFirstPassYieldRpt1092.accessType : "N"
                                 }
                             ]
                         } ]

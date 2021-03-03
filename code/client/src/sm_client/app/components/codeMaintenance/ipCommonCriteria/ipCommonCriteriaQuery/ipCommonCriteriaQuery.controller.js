@@ -45,6 +45,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
         //     "completedBy":       ""
         // };
         this.critStatusArray = [ "", "N", "W", "A" ];
+        this.accountabilityArray = [ "", "C", "P", "F", "A"];
 
         let self = this;
         $scope.$on( 'tip:logout', () => {
@@ -77,6 +78,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             "businessUnit":          this.userData.businessUnit,
             "critCode":              this.ipcommoncriteriadomain.query.critCode,
             "skillLevel":            this.ipcommoncriteriadomain.query.skillLevel,
+            "accountabilityType":    this.ipcommoncriteriadomain.query.accountabilityType,
             "defectLocation":        this.ipcommoncriteriadomain.query.defectLocation,
             "referenceLocation":     this.ipcommoncriteriadomain.query.referenceLocation,
             "critDate":              this.ipcommoncriteriadomain.query.critDate ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.critDate ) : null,
@@ -130,7 +132,8 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             "dateApproved":          null,
             "approvedBy":            "",
             "dateCompleted":         null,
-            "completedBy":           ""
+            "completedBy":           "",
+            "accountabilityType":    ""
         };
         // this.ipcommoncriteriadomain.clear();
     }

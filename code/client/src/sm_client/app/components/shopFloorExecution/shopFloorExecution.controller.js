@@ -1,4 +1,4 @@
-// LINT_TAG F6A2BD08D316A568BE9D316A018739A6740B929B2AEA58EA8709057F39F861DB
+// LINT_TAG BBD3736CE85E315626CED22F0FF5C27B158171D2B58C974FE0EE75ADC259281C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -94,7 +94,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.sfeSerialListingForGroupCreationGridContainer = this.enums.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_CONTAINER;
         this.domain.sfeSerialListingForGroupCreationGenericName = this.enums.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_GENERIC_NAME;
         this.witnessHistContainer = this.enums.SFE_WITNESS_HISTORY_GRID_CONTAINER;
-        this.duplicateInventoryModalGridContainerForTcLower = this.enums.DUPLICATE_INVENTORY_WARNING_MODAL_GRID_FOR_TC_LOWER;
+        this.duplicateInventoryForTcLowerGridContainer = this.enums.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_CONTAINER;
+        this.duplicateInventoryForTcLowerGridGenericName = this.enums.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_GENERIC_NAME;
         this.duplicateInventoryModalGridData = [];
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData = [];
@@ -173,7 +174,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.warnInvalidPnSnL = false;
         this.domain.opQuickGridDoNotSelectRow = false;
         this.productIdentReport = {};
-        this.restrictTcLowerGridMultiselect = false;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -265,7 +265,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         $(document).ready(() => {
             $("#supervisorOverride").keyup((event) => {
-                if (!self.expirationWarningFromMaterialAllocationLoad && "shopfloorexecution" === self.name) {
+                if ("shopfloorexecution" === self.name) {
                     self.checkAuthenticationModalEvent(self, event, document.activeElement.id, 'supervisorOverride');
                 }
             });
@@ -1829,6 +1829,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.drawRedBorder = false;
         this.materialExpirSupOverrideFlag = true;
         angular.element("#supervisorOverride").modal("show");
+        $("#loginIdInput").trigger("focus");
+        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            $("#loginIdInput").select();
+        }
     }
 
     openSupervisorOverrideModal() {
@@ -7795,18 +7799,23 @@ class ShopFloorExecutionController extends ComponentController {
         return strA == strB || (this.isNullOrEmptyString(strA) && this.isNullOrEmptyString(strB));
     }
 
+    shouldTreatInventoryAsSingleItem(record) {
+        return record.traceByInventoryItemNumber == "T" && record.treatInventoryAsSingleItem == "T";
+    }
+
     checkIfSelectedLowerLevelReocrdsAreAllowedToBeSelected(selectedRows, selectedRowKeys) {
         let allowedSelectedRows = [];
         let deniedSelectedRowsKeys = [];
         if (!this.objectIsEmpty(selectedRows)) {
             let firstRow = selectedRows[0];
-            if (this.restrictTcLowerGridMultiselect) {
+            if (this.shouldTreatInventoryAsSingleItem(firstRow)) {
                 allowedSelectedRows.push(firstRow);
-                deniedSelectedRowsKeys = selectedRowKeys.slice();
-                deniedSelectedRowsKeys.splice(0, 1);
+                deniedSelectedRowsKeys = selectedRowKeys.slice(1);
             } else {
                 selectedRows.forEach((row, index) => {
-                    if (row.llPartNumber == firstRow.llPartNumber && this.checkIfTraceableInformationIsSame(row, firstRow)) {
+                    if (row.llPartNumber == firstRow.llPartNumber
+                        && !this.shouldTreatInventoryAsSingleItem(row)
+                        && this.checkIfTraceableInformationIsSame(row, firstRow)) {
                         allowedSelectedRows.push(row);
                     } else {
                         deniedSelectedRowsKeys.push(selectedRowKeys[index]);
@@ -10682,6 +10691,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.cancelRecordTraceability();
         }
         this.clearInventoryItemNumberdata();
+        this.clearTransactMaterialSerialLotCodeData();
         angular.element("#transactMaterialModal").modal("hide");
     }
 
@@ -11186,6 +11196,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     openInventoryItemNumberPrompt () {
+        this.originalLowerTcInventoryItemNumber = this.currentLowerRecord.inventoryItemNumber;
         if (!this.isNullOrEmpty(this.currentLowerRecord.inventoryItemNumber)) {
             this.selectedInventoryItemNumber = this.currentLowerRecord.inventoryItemNumber;
             angular.element('#inventoryItemNumberPrompt').modal('show');
@@ -11303,40 +11314,60 @@ class ShopFloorExecutionController extends ComponentController {
                     //     });
                     //     return;
                     // }
-                    let params = {
-                        "inventoryItemNumber": this.tempInventoryItemData.inventoryItemNumber,
-                        "partNumber":          this.tempInventoryItemData.partNumber,
-                        "businessUnit":        this.currentLowerRecord.businessUnit,
-                        "ulsn":                this.currentLowerRecord.llUlsn,
-                        "ulRev":               this.currentLowerRecord.ulRev
-                    };
-                    this.shopFloorExecutionService.validateLowerTcForSingleUseItemNumber(params).then(data => {
-                        if (data.message) {
-                            this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else if (data.duplicateInventoryForSingleUseItemNumberList.length > 0) {
-                            this.duplicateInventoryModalGridData = data.duplicateInventoryForSingleUseItemNumberList;
-                            this.duplicateInventoryModalGridConfig = this.getDuplicateInventoryWarningGridConfig();
-                            this.warningMessage = this.getVariMessage(' DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_TRACEABLE_CONFIGURATION');
-                            this.warningMessage = this.warningMessage.replace('%1%', this.currentLowerRecord.inventoryItemNumber);
-                            angular.element("#duplicateInventoryWarningModalForTCLower").modal("show");
-                        } else {
-                            let params = {
-                                "businessUnit": this.currentLowerRecord.businessUnit,
-                                "partNumber":   this.currentLowerRecord.llPartNumber
-                            };
-                            this.shopFloorExecutionService.getItemMaster( params )
-                                .then( result => {
-                                    this.lowerItemMaster = result.itemMaster;
-                                    this.suppressingMatAllocForInventory = (result.itemMaster && result.itemMaster.suppressMatAllocToHost == 'T') ? true : false ;
-                                    this.processInventoryItem(inventoryList[0]);
-                                });
-                        }
-                    });
+
+                    if (this.selectedInventoryItemNumber != this.originalLowerTcInventoryItemNumber) {
+                        this.duplicateInventoryValidated = true;
+                        this.validateDuplicateInventoryItemNumber().then(validInventory => {
+                            if (validInventory) {
+                                this.continueSelectInventoryItemNumber(inventoryList);
+                            }
+                        });
+                    } else {
+                        this.duplicateInventoryValidated = false;
+                        this.continueSelectInventoryItemNumber(inventoryList);
+                    }
                 } else {
                     this.domain.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         });
+    }
+
+    validateDuplicateInventoryItemNumber() {
+        let params = {
+            "inventoryItemNumber": this.tempInventoryItemData.inventoryItemNumber,
+            "partNumber":          this.tempInventoryItemData.partNumber,
+            "businessUnit":        this.currentLowerRecord.businessUnit
+        };
+
+        return this.shopFloorExecutionService.validateLowerTcForSingleUseItemNumber(params).then(data => {
+            let isSelectedInventoryDuplicateCheckPassed = false;
+            if (data.message) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.duplicateInventoryForSingleUseItemNumberList.length > 0) {
+                this.duplicateInventoryModalGridData = data.duplicateInventoryForSingleUseItemNumberList;
+                this.duplicateInventoryModalGridConfig = this.getDuplicateInventoryWarningGridConfig();
+                this.warningMessage = this.getVariMessage(' DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_TRACEABLE_CONFIGURATION');
+                this.warningMessage = this.warningMessage.replace('%1%', this.currentLowerRecord.inventoryItemNumber);
+                angular.element("#duplicateInventoryWarningModalForTCLower").modal("show");
+            } else {
+                isSelectedInventoryDuplicateCheckPassed = true;
+            }
+            return isSelectedInventoryDuplicateCheckPassed;
+        });
+    }
+
+    continueSelectInventoryItemNumber(inventoryList) {
+        let params = {
+            "businessUnit": this.currentLowerRecord.businessUnit,
+            "partNumber":   this.currentLowerRecord.llPartNumber
+        };
+        this.shopFloorExecutionService.getItemMaster( params )
+            .then( result => {
+                this.lowerItemMaster = result.itemMaster;
+                this.suppressingMatAllocForInventory = (result.itemMaster && result.itemMaster.suppressMatAllocToHost == 'T') ? true : false ;
+                this.processInventoryItem(inventoryList[0]);
+            });
     }
 
     prepareTempInventoryItemDataOnBlur() {
@@ -11499,7 +11530,7 @@ class ShopFloorExecutionController extends ComponentController {
             });
             return;
         }
-        if (((this.snSetup.cnfgLSnValidate != 'O' && this.snSetup.cnfgLSnValidate != 'N') && !this.selectedSerialNumber) || !this.selectedLotCode) {
+        if (((this.snSetup.cnfgLSnValidate != 'O' && this.snSetup.cnfgLSnValidate != 'N') && !this.selectedSerialNumber) || (!this.selectedLotCode && this.currentLowerRecord.traceByLotCode == 'T')) {
             this.domain.messageDialogBoxService.show(this.getVariMessage('THE_ASSOCIATED_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_CAN_OCCUR'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let rowdata = this.currentLowerRecord;
@@ -11601,7 +11632,18 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
             };
-            testRow();
+
+            if (this.duplicateInventoryValidated) {
+                testRow();
+            } else {
+                this.validateDuplicateInventoryItemNumber().then(validInventory => {
+                    if (validInventory) {
+                        testRow();
+                    } else {
+                        angular.element("#transactMaterialModal").modal("hide");
+                    }
+                });
+            }
         }
         return true;
     }
@@ -12782,15 +12824,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 angular.element('#sfeWarningMess').modal('show');
             } else {
-                let params = {
-                    "partNumber":   this.domain.selectedWorkOrderData.partNumber,
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.shopFloorExecutionService.getItemMaster( params )
-                    .then( result => {
-                        this.restrictTcLowerGridMultiselect = result.itemMaster.treatInventoryAsSingleItem == "T";
-                        this.recordTraceability();
-                    });
+                this.recordTraceability();
             }
         });
     }
@@ -16603,8 +16637,19 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.columns = this.shopFloorExecutionService.getDuplicateInventoryWarningGridConfigColumns(this.vari[0]);
 
         gridConfig.height = 300;
-        gridConfig.editing = {
-            "allowUpdating": false
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(this, this.duplicateInventoryForTcLowerGridContainer,
+            this.duplicateInventoryForTcLowerGridGenericName);
+
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.duplicateInventoryForTcLowerGridContainer,
+                this.duplicateInventoryForTcLowerGridGenericName, this.gridConfigList, this.vari[0]);
         };
 
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 9CDFD986AA2A245A4AC3E77646D482D92743F9E35A31DB800F38A83F41BBEF29
+// LINT_TAG DB6AF3DDFE1752A91EB3F38BEF5590FEBAF06B75A333DB203F2B69160CA22CB9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -79,7 +79,7 @@ class TraceableConfigurationController extends ComponentController {
         }
     }
 
-    completeValadations (self, snUpperLevel, massComplete, singleComplete) {
+    completeValidations (self, snUpperLevel, massComplete, singleComplete) {
         let deferred = this.$q.defer();
         let failSilent = !singleComplete;
         let list = [];

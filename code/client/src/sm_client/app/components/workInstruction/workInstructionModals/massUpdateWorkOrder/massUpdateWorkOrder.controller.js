@@ -1,4 +1,4 @@
-// LINT_TAG 862321CDC8C134140083AA59DD4082A0EAE57A80EB1EAD67E6D71E8EB7FE94F0
+// LINT_TAG 65F83F7E55357AF7839990D9698D54784662995FC58E1BF335D68B9A70DF5258
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -158,18 +158,22 @@ class MassUpdateWorkOrderController {
     }
 
     loadWorkOrder() {
-        let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "stepOrder":     this.specificInstruction.stepOrder,
-            "stepOrderSub":  this.specificInstruction.stepOrderSub,
-            "operationCode": this.specificInstruction.operationCode,
-        };
+        let params = {};
         if (this.changeEventMassUpdateData) {
             params = {
-                ...params,
-                "planNumber": this.changeEventMassUpdateData.planNumber,
-                "planRevision": this.changeEventMassUpdateData.planRevision,
+                "businessUnit":             this.userData.businessUnit,
+                "stepOrder":                this.changeEventMassUpdateData.woMaxStepOrder,
+                "stepOrderSub":             this.changeEventMassUpdateData.woMaxStepOrderSub,
+                "planNumber":               this.changeEventMassUpdateData.planNumber,
+                "planRevision":             this.changeEventMassUpdateData.planRevision,
                 "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
+            };
+        } else {
+            params = {
+                "businessUnit":  this.userData.businessUnit,
+                "stepOrder":     this.specificInstruction.stepOrder,
+                "stepOrderSub":  this.specificInstruction.stepOrderSub,
+                "operationCode": this.specificInstruction.operationCode,
             };
         }
         return this.dataService.getOpenWorkOrdersForWorkInstructionMassUpdate(params).then(result => result.data)
@@ -210,12 +214,13 @@ class MassUpdateWorkOrderController {
             this.lowerGridData = this.upperToLowerMap[this.currentWorkOrder.workOrder];
         } else {
             let params = {
-                "workOrder":     this.currentWorkOrder.workOrder,
-                "stepOrder":     this.specificInstruction.stepOrder,
-                "stepOrderSub":  this.specificInstruction.stepOrderSub,
-                "routeRev":      this.currentWorkOrder.routeRev,
-                "operationCode": this.specificInstruction.operationCode,
-                "businessUnit":  this.userData.businessUnit
+                "workOrder":                this.currentWorkOrder.workOrder,
+                "stepOrder":                this.specificInstruction.stepOrder,
+                "stepOrderSub":             this.specificInstruction.stepOrderSub,
+                "routeRev":                 this.currentWorkOrder.routeRev,
+                "operationCode":            this.specificInstruction.operationCode,
+                "businessUnit":             this.userData.businessUnit,
+                "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
             };
             this.dataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {

@@ -28,6 +28,10 @@ class LetterDistributionFormViewController extends LetterDistributionController 
             this.updateSiteCode();
         }
 
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.rStatus != 'A') {
+            this.domain.readOnly = true;
+        }
+
         $scope.$on('UPDATE_LANG', (event, arg) => {
             this.vari = this.dataService.returnLanguage();
         });

@@ -1,4 +1,4 @@
-// LINT_TAG FC7250DC1E2ABFF8801ECE6ECFF027A5B895AC1DB4151D05440CD5758A1BA04A
+// LINT_TAG 854ABA72D8E9910B318FB8464C3F18CA087D4EB74ABCA2F673E7AE42E9E5B2EB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1491,7 +1491,6 @@ class SmGeneralController extends SupplierMasterController {
     }
 
     setDefaultValues() {
-        this.smRecord.supplier = 'NEW';
         this.smRecord.vstatus = 'U';
         this.smRecord.rstatus = 'A';
         this.smRecord.businessUnit = this.userData.businessUnit;

@@ -1,4 +1,4 @@
-// LINT_TAG C80E98F663698C09498076A718FEF0A46AF736565E8DED91996BE94B28342A68
+// LINT_TAG 37F57697AD303EC02E2F42003475E41A672FEC4F96648A5FF948D09045075A85
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -596,6 +596,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             this.getRouteCodeData(routeCode).then(data => {
                 if (data) {
                     this.domain.routingData.operationSteps = data.operationSteps;
+                    this.domain.mfgPlanReportOpStepGridData = angular.copy(this.domain.routingData.operationSteps);
                     this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
                     this.scope.$broadcast('ROUTING_CHANGED');
                 }
@@ -836,6 +837,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 this.messageDialogBoxService.show("STEP_EXIST_MFG_PLAN_COPY_OVER", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.doCopy(routeSteps);
+                    } else {
+                        angular.element("#selectRouteStepsGrid").modal('show');
                     }
                 });
             } else {
@@ -886,6 +889,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         this.hasEditedSelectedStep = false;
         this.currentSelectedStep = null;
         this.enableEditOption = false;
+        let dataGrid = getGridInstance(this.selectRouteStepsGridContainer);
+        dataGrid.refresh();
     }
 
     saveTempCopySteps() {
@@ -894,7 +899,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             this.saveCopyStepsGridData = angular.copy(this.selectRouteStepsGridData);
             this.clearSelectedStep();
         });
-        dataGrid.refresh();
     }
 
     cancelTempCopySteps() {
@@ -902,7 +906,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         dataGrid.cancelEditData();
         this.selectRouteStepsGridData = angular.copy(this.saveCopyStepsGridData);
         this.clearSelectedStep();
-        dataGrid.refresh();
     }
 }
 
