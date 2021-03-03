@@ -1,4 +1,4 @@
-// LINT_TAG BA260E0AB02B335CF24CF09734B1031204159EBC4D0E37503BBFD70DDFAD68A6
+// LINT_TAG 95E6737BCEFF7DAECB86D97C81A0A11FEC5968627FA010B3BEF17B12D56D7A8C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -3392,7 +3392,7 @@ public class ManufacturingPlanService {
         return true;
     }
 
-    private void removeUnselectedOperationSteps(List<GRouteOperationStepsDetailsDTO> routeOpStepData, List<OperationStepForFilter>selectedOperationSteps) {
+    private void removeUnselectedActiveOperationSteps(List<GRouteOperationStepsDetailsDTO> routeOpStepData, List<OperationStepForFilter>selectedOperationSteps) {
         for(int i = 0; i < routeOpStepData.size(); i++){
             if(isRouteOpStepInTheList(routeOpStepData.get(i), selectedOperationSteps) && !routeOpStepData.get(i).isDeleted()) {
                 routeOpStepData.remove(i);
@@ -3487,7 +3487,7 @@ public class ManufacturingPlanService {
                 routeOpStepData = mergeOpStepWithPreviousPlanRevOpCodes(request, routeCode.getRouteCode(), routeOpStepData);
             }
             Collections.sort(routeOpStepData);
-            removeUnselectedOperationSteps(routeOpStepData, request.getSelectedRouteOpSteps());
+            removeUnselectedActiveOperationSteps(routeOpStepData, request.getSelectedRouteOpSteps());
             if(isRoutingListData){
                 convertOperationStepDataForMFGReport(routeOpStepData);
             }
@@ -3651,7 +3651,7 @@ public class ManufacturingPlanService {
         return false;
     }
 
-    private void removeUnselectedOperationData(GetManufacturingPlanReportRequestDTO request, List<MfgOperationCodeForReportDTO> operationCodeData) {
+    private void removeUnselectedActiveOperationData(GetManufacturingPlanReportRequestDTO request, List<MfgOperationCodeForReportDTO> operationCodeData) {
         for(int i = 0; i < operationCodeData.size(); i++) {
             if(!isOperationSelected(operationCodeData.get(i), request.getSelectedRouteOpSteps()) && !operationCodeData.get(i).isDeleted()) {
                 operationCodeData.remove(i);
@@ -3668,7 +3668,7 @@ public class ManufacturingPlanService {
         if(request.getIsWasReport()) {
             operationCodeData = mergeOldPlanRevisionDataWithCurrentOperation(request, operationCodeData,businessUnits);
         }
-        removeUnselectedOperationData(request, operationCodeData);
+        removeUnselectedActiveOperationData(request, operationCodeData);
         if (!isNull(operationCodeData) && operationCodeData.size() > 0) {
             for (MfgOperationCodeForReportDTO operationCode: operationCodeData) {
                 operationCode.convertOperationMethodKeyToValue();
@@ -3687,7 +3687,7 @@ public class ManufacturingPlanService {
         return false;
     }
 
-    private void removeUnselectedSpecificInstructionData(List<SnSpecInstructionsReportDTO> specificInstructions, List<OperationStepForFilter> selectedOperationStep) {
+    private void removeUnselectedActiveSpecificInstructionData(List<SnSpecInstructionsReportDTO> specificInstructions, List<OperationStepForFilter> selectedOperationStep) {
         for(int i = 0; i < specificInstructions.size(); i++) {
             if(!isSpecificInstructionSelected(specificInstructions.get(i), selectedOperationStep) && !specificInstructions.get(i).isDeleted()) {
                 specificInstructions.remove(i);
@@ -3707,7 +3707,7 @@ public class ManufacturingPlanService {
         } else if(request.getPlanRevision() > 1){
             specificInstructionData = getSpecificInstructionDTOForIsWasReport(request, specificInstructionList, businessUnits);
         }
-        removeUnselectedSpecificInstructionData(specificInstructionData, request.getSelectedRouteOpSteps());
+        removeUnselectedActiveSpecificInstructionData(specificInstructionData, request.getSelectedRouteOpSteps());
 
         return new JRBeanCollectionDataSource(specificInstructionData);
     }
