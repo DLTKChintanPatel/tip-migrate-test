@@ -1,5 +1,5 @@
 
-// LINT_TAG 63942B5B6832A469A00822C403F4F8F4DC6CFE0ED6213C5BAAAD70C98BF1F502
+// LINT_TAG 4F7CC982A114E43DA5ABB396099A0231A7309745FB0B09D6BDD44BAC19CF2593
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7204,6 +7204,10 @@ class DataService {
 
     riDeleteCriteriaRow(params) {
         return this.doPut('ri/deleteCriteriaRow', params);
+    }
+
+    getManufacturer(params, hideLoadPanel = false) {
+        return this.doPut('cm/getManufacturer', params, hideLoadPanel);
     }
 
     getManufacturerListForCodeMaintenance(params) {
