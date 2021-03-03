@@ -1,4 +1,4 @@
-// LINT_TAG 79828D8049D01B9441ADF5B1C32879D1829E15E1D9EFE74C81934175283C43F
+// LINT_TAG 2024F3F238F4847EBDB0C4C5DACBBC38BF8FC0F12CDA1B38C2745BEDC9D35A6B
 package com.tiptech.tipqadatamodel.dto;
 
 import java.awt.image.BufferedImage;
@@ -18,6 +18,9 @@ public class MemoTextForReportDTO {
 
     public MemoTextForReportDTO(String text) {
         this.text = text;
+    }
+    public MemoTextForReportDTO(Long customElementId) {
+        this.customeElementId = customElementId;
     }
 
     public String getText() {
