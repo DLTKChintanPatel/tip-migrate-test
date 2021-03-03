@@ -489,9 +489,14 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tipgrid 
-                            gridcontainer="vm.duplicateInventoryModalGridContainerForMatAlloc" 
+                            gridcontainer="vm.duplicateInventoryForMatAllocGridContainer" 
                             gridconfig="vm.duplicateInventoryModalGridConfig"
-                            results="vm.duplicateInventoryModalGridData" 
+                            results="vm.duplicateInventoryModalGridData"
+                            stategenericname="vm.duplicateInventoryForMatAllocGridGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.duplicateInventoryForMatAllocGridContainer]"
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick"
                             lang="vm.vari[0]"
                             pagescope="vm">
                         </tipgrid>
