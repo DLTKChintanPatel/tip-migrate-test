@@ -1,5 +1,5 @@
 
-// LINT_TAG 2150CEE6C47E286270E0BCBAD618DDCAE061C054753714D316E2F2614E34748D
+// LINT_TAG 43EEC80D22A67AD46137A58878F432D4871F863EDA8D6FC8186FC7937461218B
 'use strict';
 
 class Enums {
@@ -1502,6 +1502,10 @@ class Enums {
         //TC Mass Completion Approval Grod
         this.TC_COMPLETION_APPROVAL_GRID_CONTAINER = "tcCompletionApprovalGridContainer";
         this.TC_COMPLETION_APPROVA_GRID_GENERIC_NAME = "tcCompletionApprovalGridGenericName";
+
+        //Data Segment Export Listing Grid
+        this.DATA_SGEMENT_EXPORT_GRID_CONTAINER = "dataSegmentExportGridContainer";
+        this.DATA_SEGMENT_EXPORT_GRID_GENERIC_NAME = "dataSegmentExportGridGenericName";
     }
 }
 

@@ -1,5 +1,5 @@
 
-// LINT_TAG 4F7CC982A114E43DA5ABB396099A0231A7309745FB0B09D6BDD44BAC19CF2593
+// LINT_TAG 7521A31D17E3FF48B141EDEB2434CEFF9F06E16C4ED134796A534F793871FDD4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9650,6 +9650,10 @@ class DataService {
 
     getLowerLevelListByUlsnList(params) {
         return this.doPut('tc/getLowerLevelListByUlsnList', params);
+    }
+
+    getDataSegmentExportListing(params) {
+        return this.doPut('sf/getDataSegmentExportListing', params);
     }
 
     static factory($q, $http, restService) {
