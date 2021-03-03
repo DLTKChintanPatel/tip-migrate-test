@@ -1,4 +1,4 @@
-// LINT_TAG 82B1974ACBFE278859B7B60EA42309A37A67F38AE60900384DF6BFDB1F9E3CB5
+// LINT_TAG 1A2D2FC1276822BF62FEA0E97CCB6BFAAFC8C6FA88233166FC1440F4C14C5C26
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -244,6 +244,15 @@ public class OperationDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         return querySingle(session, GOperation.class, conditions);
+    }
+
+    public List<GOperation> getActiveOperationListByPlanNumber(Long planNumber, Long planRevision, List<String> businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return queryList(GOperation.class, conditions);
     }
     
     public List<GOperation> getOperationListByPlanNumber(Long planNumber, Long planRevision, List<String> businessUnit) {

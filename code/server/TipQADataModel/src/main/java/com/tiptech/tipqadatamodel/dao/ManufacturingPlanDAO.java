@@ -1,4 +1,4 @@
-// LINT_TAG F779A4D072A15CC12F9F3DF341888C91C74CEDFEDE062C3AB3D05255E44162F9
+// LINT_TAG 42CD1D7CA64A0DED604EF49C3A4DAC4B4B60EFDD034390945D53FD1DDD2ADCF8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -592,6 +592,42 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         return querySingle(session, GOperation.class, conditions);
     }
+
+
+    public List<SnSpecInstructions> getSpecificInstructionWithFirstRevisionForPlan(long planNumber, long planRevision, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
+        sql.append("        JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
+        sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
+        sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
+        sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
+        sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
+        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+        sql.append("        AND EXT.SPEC_INST_REV = 1");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+
+        List<SnSpecInstructions> specificInstructions = query.list();
+        GManufacturingPlan manufacturingPlan = getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
+        if(specificInstructions != null && manufacturingPlan != null) {
+            specificInstructions = specificInstructions
+                    .stream()
+                    .map(item -> {
+                        item.setPlanNumber(manufacturingPlan.getPlanNumber());
+                        item.setPlanRevision(manufacturingPlan.getPlanRevision());
+                        item.setPlanApprovalStatus(manufacturingPlan.getPlanApprovalStatus());
+                        item.setPlanningApprovalType(manufacturingPlan.getPlanningApprovalType());
+                        return item;
+                    })
+                    .collect(Collectors.toList());
+        }
+        return specificInstructions;
+    }
     
     public List<SnSpecInstructions> getSpecificInstructiosForPlan(long planNumber, long planRevision, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(1024);
@@ -609,7 +645,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         sql.append("        AND A.R_STATUS = 'A'");
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
         query.setParameter("businessUnitList", businessUnitList);
@@ -617,9 +653,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         query.setParameter("planRevision", planRevision);
         
         List<SnSpecInstructions> specificInstructions = query.list();
-        
+        return getSpecificInstructiosForPlan(specificInstructions, planNumber, planRevision, businessUnitList);
+    }
+
+    public List<SnSpecInstructions> getSpecificInstructiosForPlan (List<SnSpecInstructions> specificInstructions, long planNumber, long planRevision, List<String> businessUnitList) {
         GManufacturingPlan manufacturingPlan = getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
-        
         if(manufacturingPlan != null && specificInstructions != null) {
             specificInstructions = specificInstructions.stream()
                     .map(item -> {
@@ -632,15 +670,42 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     .collect(Collectors.toList());
             for(SnSpecInstructions row: specificInstructions) {
                 SnSpecInstructions instruction = snSpecInstDAO.getSpecificInstructionDetails(
-                    row.getSpecInstSn(),
-                    row.getBusinessUnit(),
-                    null
+                        row.getSpecInstSn(),
+                        row.getBusinessUnit(),
+                        null
                 );
                 BeanUtils.copyProperties(instruction, row);
             }
         }
-        
+
         return specificInstructions;
+    }
+
+    public SnSpecInstructions getSnSpecificInstructionAtFirstRevision(SnSpecInstructions snSpecInstructions, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
+        sql.append("        JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
+        sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
+        sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
+        sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
+        sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        AND EXT.SPEC_INST_REV = 1");
+        sql.append("        AND A.SPEC_INST_SN = :specInstSn");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("specInstSn", snSpecInstructions.getSpecInstSn());
+
+        SnSpecInstructions specInstructions = (SnSpecInstructions) query.uniqueResult();
+        GManufacturingPlan manufacturingPlan = getManufacturingPlan(snSpecInstructions.getPlanNumber(), snSpecInstructions.getPlanRevision(), businessUnitList, null);
+        if(specInstructions != null && manufacturingPlan != null) {
+            specInstructions.setPlanNumber(manufacturingPlan.getPlanNumber());
+            specInstructions.setPlanRevision(manufacturingPlan.getPlanRevision());
+            specInstructions.setPlanApprovalStatus(manufacturingPlan.getPlanApprovalStatus());
+            specInstructions.setPlanningApprovalType(manufacturingPlan.getPlanningApprovalType());
+        }
+        return specInstructions;
     }
     
     public List<GManufacturingChangeRecord> getSummaryChangeEventRecord(Long planNumber, Long planRevision, List<String> businessUnitList, String changeEvent) {

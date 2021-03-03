@@ -1,4 +1,4 @@
-// LINT_TAG 4E9110F879C70BF94110D45AB75933C37519E242DBAB39DD415105DA04BBAE72
+// LINT_TAG A4170116839E68F271F6C999ED894968E92A7E790142FA72D08FEA16D0D53E37
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -31,6 +31,7 @@ import com.tiptech.tipqaservices.dto.GdProgramToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.GdProjectToLoginListRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProjectToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetManufacturingPlanReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteCodeByPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanResponseDTO;
@@ -674,7 +675,7 @@ public class ManufacturingPlanController {
     }
     
     @RequestMapping(value = "gd/getManufacturingPlanReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> getManufacturingPlanReport(@ModelAttribute GetSpecificInstructiosForPlanRequestDTO req) {
+    public ResponseEntity<byte[]> getManufacturingPlanReport(@ModelAttribute GetManufacturingPlanReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {
