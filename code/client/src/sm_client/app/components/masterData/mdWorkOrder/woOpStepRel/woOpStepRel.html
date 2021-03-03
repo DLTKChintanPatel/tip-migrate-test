@@ -6,7 +6,7 @@
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdRoutingNum">{{vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-            <input type="text" validate-number class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-disabled="true" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV, 'Route_Revision')">
+            <input type="text" validate-number class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-disabled="true" min="1" max="{{vm.maxRouteRev}}" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV, 'Route_Revision')">
         </div>  
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div style="padding-bottom: 10px" class="pull-right">

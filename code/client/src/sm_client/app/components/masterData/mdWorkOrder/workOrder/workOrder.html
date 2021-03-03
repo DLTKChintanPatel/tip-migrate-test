@@ -127,7 +127,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="project">{{vm.vari[0].PROJECT}}</label>
-                <input class="form-control input-sm" maxlength="50" ng-change="vm.dataChanged()" ng-blur="vm.getProjectData()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.project"
+                <input class="form-control input-sm" maxlength="50" ng-change="vm.dataChanged()" ng-blur="vm.getProjectData(true)" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.project"
                 ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:16')" >
                 <span ng-click="vm.openProjectFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>

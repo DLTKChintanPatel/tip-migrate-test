@@ -1,5 +1,5 @@
 
-// LINT_TAG 63942B5B6832A469A00822C403F4F8F4DC6CFE0ED6213C5BAAAD70C98BF1F502
+// LINT_TAG 7521A31D17E3FF48B141EDEB2434CEFF9F06E16C4ED134796A534F793871FDD4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7206,6 +7206,10 @@ class DataService {
         return this.doPut('ri/deleteCriteriaRow', params);
     }
 
+    getManufacturer(params, hideLoadPanel = false) {
+        return this.doPut('cm/getManufacturer', params, hideLoadPanel);
+    }
+
     getManufacturerListForCodeMaintenance(params) {
         return this.doPut('cm/getManufacturerList', params);
     }
@@ -9646,6 +9650,10 @@ class DataService {
 
     getLowerLevelListByUlsnList(params) {
         return this.doPut('tc/getLowerLevelListByUlsnList', params);
+    }
+
+    getDataSegmentExportListing(params) {
+        return this.doPut('sf/getDataSegmentExportListing', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7408F958EDE880606FF94BA4FAAD87BC5BE75A6D48351102831E067D21C6ABF2
+// LINT_TAG 4C5BB0767D81511B6337D8C27310162375C62588017D1B9948DEA57ECBBBEAC3
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -649,12 +649,12 @@ class dmProcessController extends ComponentController {
     }
 
     linkDmAttachmentsToRI(attachedDocuments, index) {
-        let params = {
-            'risn':         this.createDm.risn,
-            'businessUnit': this.userData.businessUnit,
-            "dmDocument":   attachedDocuments[index]
-        };
         if (index < attachedDocuments.length) {
+            let params = {
+                'risn':         this.createDm.risn,
+                'businessUnit': this.userData.businessUnit,
+                "dmDocument":   attachedDocuments[index]
+            };
             this.dataService.linkDmAttachmentToRi(params)
                 .then(data => {
                     index++;

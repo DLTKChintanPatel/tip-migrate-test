@@ -3027,9 +3027,14 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tipgrid 
-                            gridcontainer="vm.duplicateInventoryModalGridContainerForTcLower" 
+                            gridcontainer="vm.duplicateInventoryForTcLowerGridContainer" 
                             gridconfig="vm.duplicateInventoryModalGridConfig"
-                            results="vm.duplicateInventoryModalGridData" 
+                            results="vm.duplicateInventoryModalGridData"
+                            stategenericname="vm.duplicateInventoryForTcLowerGridGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.duplicateInventoryForTcLowerGridContainer]"
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick" 
                             lang="vm.vari[0]"
                             pagescope="vm">
                         </tipgrid>

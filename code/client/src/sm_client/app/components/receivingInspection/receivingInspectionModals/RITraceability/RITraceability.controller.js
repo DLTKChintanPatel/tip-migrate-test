@@ -1,4 +1,4 @@
-// LINT_TAG 20C1D440EFEFA71460151AF5FC13B5D4A3984E800E9A9E77BB7F7FD657A614AF
+// LINT_TAG C575897C50968DB77E7BE76C3794CC5E6F61B62DA271EE5E70FFACFB14534D36
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -60,7 +60,7 @@ class RITraceabilityController extends ReceivingInspectionController {
             this.traceability();
             let promise;
             if (this.domain && this.domain.modifiedRiIdentRec) {
-                if (this.domain.modifiedRiIdentRec.riRecord) {
+                if (this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.transactList) {
                     let params = {
                         'receiverNum':  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                         'businessUnit': this.domain.modifiedRiIdentRec.riRecord.businessUnit

@@ -1,5 +1,5 @@
 
-// LINT_TAG E089A45B0175E091EFA936DF1AC940E5E368722EF7354F6DE8F77D300EFCB810
+// LINT_TAG 43EEC80D22A67AD46137A58878F432D4871F863EDA8D6FC8186FC7937461218B
 'use strict';
 
 class Enums {
@@ -139,10 +139,13 @@ class Enums {
         this.SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER = 'sfetimelapsecompeltiongridcontainer';
         this.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER = 'sfetimelapsecommencementgridcontainer';
         this.SFE_TRANSACTION_MATERIAL_GRID_CONTAINER = 'sfeTransactMaterialGridContainer';
+        this.MFG_PLAN_REPORT_OP_STEP_GRID_CONTAINER = 'mfgPlanReportOpStepGridContainer';
+        this.MFG_PLAN_REPORT_OP_STEP_GRID_GENERIC_NAME = 'mfgPlanReportOpStepGridGenericName';
 
         this.MATERIAL_ALLOCATION_UPPER_GRID = 'materialAllocationUpperGrid';
         this.MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid';
-        this.DUPLICATE_INVENTORY_WARNING_MODAL_GRID_FOR_MAT_ALLOC = 'duplicateInventoryWarningModalGridForMatAlloc';
+        this.DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_CONTAINER = 'duplicateInventoryForMatAllocGridContainer';
+        this.DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_GENERIC_NAME = 'duplicateInventoryForMatAllocGridGenericName';
 
         // GT grids
         this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
@@ -1482,7 +1485,8 @@ class Enums {
         this.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_CONTAINER = "sfeSerialListingForGroupCreationGridContainer";
         this.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_GENERIC_NAME = "sfeSerialListingForGroupCreationGridGenericName";
         this.SFE_WITNESS_HISTORY_GRID_CONTAINER = "sfeWitnessHistoryGridContainer";
-        this.DUPLICATE_INVENTORY_WARNING_MODAL_GRID_FOR_TC_LOWER = "duplicateInventoryModalGridContainerForTcLower";
+        this.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_CONTAINER = "duplicateInventoryForTcLowerGridContainer";
+        this.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_GENERIC_NAME = "duplicateInventoryForTcLowerGridGenericName";
 
         // CA Associated Part Numbers
         this.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER = "associatedPartNumbersListContainer";
@@ -1494,10 +1498,14 @@ class Enums {
 
         this.CUSTOMER_MASTER_SITE_CODE_GRID_CONTAINER = 'customerMasterSiteCodeGridContainer';
         this.CUSTOMER_MASTER_SITE_CODE_GRID_GENERIC_NAME = 'customerMasterSiteCodeGridGenericName';
-    
-	//TC Mass Completion Approval Grod
+
+        //TC Mass Completion Approval Grod
         this.TC_COMPLETION_APPROVAL_GRID_CONTAINER = "tcCompletionApprovalGridContainer";
         this.TC_COMPLETION_APPROVA_GRID_GENERIC_NAME = "tcCompletionApprovalGridGenericName";
+
+        //Data Segment Export Listing Grid
+        this.DATA_SGEMENT_EXPORT_GRID_CONTAINER = "dataSegmentExportGridContainer";
+        this.DATA_SEGMENT_EXPORT_GRID_GENERIC_NAME = "dataSegmentExportGridGenericName";
     }
 }
 

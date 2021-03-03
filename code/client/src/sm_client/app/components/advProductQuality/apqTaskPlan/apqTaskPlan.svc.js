@@ -257,12 +257,11 @@ class ApqTaskPlanService {
                 "dataField":    'dateCompleted',
                 "dataType":     "date",
                 "caption":      lang.DATE_COMPLETED,
-                "cssClass":     'readonly',
                 "allowEditing": function (data) {
-                    let cellvalue = (this.domain.apqData.apqType.editTaskPlanDateComplete ='T') ? true : false;
+                    let cellvalue = (self.domain.apqData.apqType.editTaskPlanDateComplete ='T') ? true : false;
                     console.log('cellvalue', cellvalue);
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment":    'center',

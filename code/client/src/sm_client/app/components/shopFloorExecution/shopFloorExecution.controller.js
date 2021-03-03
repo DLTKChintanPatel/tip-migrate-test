@@ -1,4 +1,4 @@
-// LINT_TAG 5D9BD268B78E417CFA007A8E86322444E25CDE45A9727DDCABC130EB16E26506
+// LINT_TAG BBD3736CE85E315626CED22F0FF5C27B158171D2B58C974FE0EE75ADC259281C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -94,7 +94,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.sfeSerialListingForGroupCreationGridContainer = this.enums.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_CONTAINER;
         this.domain.sfeSerialListingForGroupCreationGenericName = this.enums.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_GENERIC_NAME;
         this.witnessHistContainer = this.enums.SFE_WITNESS_HISTORY_GRID_CONTAINER;
-        this.duplicateInventoryModalGridContainerForTcLower = this.enums.DUPLICATE_INVENTORY_WARNING_MODAL_GRID_FOR_TC_LOWER;
+        this.duplicateInventoryForTcLowerGridContainer = this.enums.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_CONTAINER;
+        this.duplicateInventoryForTcLowerGridGenericName = this.enums.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_GENERIC_NAME;
         this.duplicateInventoryModalGridData = [];
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData = [];
@@ -7798,17 +7799,22 @@ class ShopFloorExecutionController extends ComponentController {
         return strA == strB || (this.isNullOrEmptyString(strA) && this.isNullOrEmptyString(strB));
     }
 
+    shouldTreatInventoryAsSingleItem(record) {
+        return record.traceByInventoryItemNumber == "T" && record.treatInventoryAsSingleItem == "T";
+    }
+
     checkIfSelectedLowerLevelReocrdsAreAllowedToBeSelected(selectedRows, selectedRowKeys) {
         let allowedSelectedRows = [];
         let deniedSelectedRowsKeys = [];
         if (!this.objectIsEmpty(selectedRows)) {
             let firstRow = selectedRows[0];
-            if (firstRow.treatInventoryAsSingleItem == "T") {
+            if (this.shouldTreatInventoryAsSingleItem(firstRow)) {
                 allowedSelectedRows.push(firstRow);
-                deniedSelectedRowsKeys = selectedRowKeys.splice(0, 1);
+                deniedSelectedRowsKeys = selectedRowKeys.slice(1);
             } else {
                 selectedRows.forEach((row, index) => {
-                    if (row.llPartNumber == firstRow.llPartNumber && row.treatInventoryAsSingleItem == "F"
+                    if (row.llPartNumber == firstRow.llPartNumber
+                        && !this.shouldTreatInventoryAsSingleItem(row)
                         && this.checkIfTraceableInformationIsSame(row, firstRow)) {
                         allowedSelectedRows.push(row);
                     } else {
@@ -11331,9 +11337,7 @@ class ShopFloorExecutionController extends ComponentController {
         let params = {
             "inventoryItemNumber": this.tempInventoryItemData.inventoryItemNumber,
             "partNumber":          this.tempInventoryItemData.partNumber,
-            "businessUnit":        this.currentLowerRecord.businessUnit,
-            "ulsn":                this.currentLowerRecord.llUlsn,
-            "ulRev":               this.currentLowerRecord.ulRev
+            "businessUnit":        this.currentLowerRecord.businessUnit
         };
 
         return this.shopFloorExecutionService.validateLowerTcForSingleUseItemNumber(params).then(data => {
@@ -16633,8 +16637,19 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.columns = this.shopFloorExecutionService.getDuplicateInventoryWarningGridConfigColumns(this.vari[0]);
 
         gridConfig.height = 300;
-        gridConfig.editing = {
-            "allowUpdating": false
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(this, this.duplicateInventoryForTcLowerGridContainer,
+            this.duplicateInventoryForTcLowerGridGenericName);
+
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.duplicateInventoryForTcLowerGridContainer,
+                this.duplicateInventoryForTcLowerGridGenericName, this.gridConfigList, this.vari[0]);
         };
 
         return gridConfig;

@@ -39,7 +39,7 @@
         
         <div class="panel panel-default panel-border" id="panel1">
             <ul class="nav nav-tabs" role="tablist">
-                <li id="QueryFinderTab" role="presentation" class="querytablinks active" ng-click="vm.moveToQueryTab($event)">
+                <li id="QueryFinderTab" role="presentation" class="querytablinks active" ng-click="vm.moveToQueryTab($event)" ng-hide="vm.qbContext.disableQuickFind">
                     <a id="queryFindTab" ng-attr-title="{{vm.vari[0].FIND}}" class="inner_tab wrap-lablel " aria-controls="">
                         {{vm.vari[0].FIND}}
                     </a>
@@ -51,7 +51,7 @@
                 </li>
             </ul>
             <!-- Find Panel-->
-            <div id="queryFind" class="querytabcontent white-bk" style="display: block;">
+            <div id="queryFind" class="querytabcontent white-bk" style="display: block;" ng-if="!vm.qbContext.disableQuickFind">
                 <div class="row">
                     <div class="form-group {{element.width}}" ng-class="{'col-xs-3': element.width == null}" ng-repeat="element in vm.quickFindView">
                         <tipqaui element="element" lang="vm.lang"></tipqaui>
@@ -241,7 +241,10 @@
 <tipkeywordfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.keyword"></tipkeywordfindform>
 <tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.productSubGroup"></tipproductsubgroupfindform>
 <tippartgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.partGroup"></tippartgroupfindform>
-
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.assetNumber"></tipassetnumberfindform>
+<tipassetfamilyfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.assetFamily"></tipassetfamilyfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.operationCode"></tipoperationfindform>
+<tipworkshiftfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.workShift"></tipworkshiftfindform>
 
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">

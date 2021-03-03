@@ -17,7 +17,7 @@ import { openProjectFindForm } from '../../../common/projectFindForm/projectFind
 
 class FirstPassYieldController extends ComponentController {
     constructor(firstPassYieldService, dataService, $state, firstPassYieldDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('ipfai', dataService, $state, $q, $scope, firstPassYieldDomain);
+        super('firstpassyield', dataService, $state, $q, $scope, firstPassYieldDomain);
 
         this.dataService = dataService;
         this.firstPassYieldService = firstPassYieldService;
@@ -85,7 +85,7 @@ class FirstPassYieldController extends ComponentController {
     clearFields() {
         this.params = {};
         this.params.dateTo = new Date();
-        let millis = this.params.dateTo.getTime() - 2629800000;
+        let millis = this.params.dateTo.getTime() - 2592000000; //30 day window
         this.params.dateFrom = new Date(millis);
         this.params.businessUnit = this.userData.businessUnit;
         this.params.loginId = this.userData.loginId;
@@ -121,10 +121,13 @@ class FirstPassYieldController extends ComponentController {
             "unsetAll":  true,
             "appliesTo": [ "APPLIES_TO_IP" ]
         };
-        openOperationFindForm(this, params);
-        setTimeout(() => {
-            angular.element("#OperationFind").modal("show");
-        }, 0);
+        this.findFormLoaded.operation = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openOperationFindForm(this, params);
+            setTimeout(() => {
+                angular.element("#OperationFind").modal("show");
+            }, 0);
+        }, 0);   
     }
 
     selectOperationFind(selectRow) {
@@ -135,8 +138,11 @@ class FirstPassYieldController extends ComponentController {
     }
     
     openFactoryCodeFindForm () {
-        angular.element( '#factoryQuery' ).modal( 'show' );
-        openFactoryFindForm( this );
+        this.findFormLoaded.factoryCode = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element( '#factoryQuery' ).modal( 'show' );
+            openFactoryFindForm( this );
+        }, 0);
     }
 
     factoryFindFormGridClickOK ( selectedRow ) {
@@ -145,8 +151,11 @@ class FirstPassYieldController extends ComponentController {
     }
 
     openWorkCenterFindForm() {
-        angular.element( '#workCenterFormQuery' ).modal( 'show' );
-        openWorkCenterFindForm(this);
+        this.findFormLoaded.workCenter = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element( '#workCenterFormQuery' ).modal( 'show' );
+            openWorkCenterFindForm(this);
+        }, 0);
     }
 
     workCenterFindFormGridClickOK(row) {
@@ -157,14 +166,17 @@ class FirstPassYieldController extends ComponentController {
     }
 
     openCommodityFindForm () {
-        angular.element( '#commodityQuery' ).modal( 'show' );
-        openCommodityFindForm( this, false );
+        this.findFormLoaded.commodityCode = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element( '#commodityQuery' ).modal( 'show' );
+            openCommodityFindForm( this, false );
+        }, 0);
     }
 
     commodityFindFormGridClickOK ( selectedRow ) {
         angular.element( '#commodityQuery' ).modal( 'hide' );
         if (selectedRow && selectedRow[0] && selectedRow[0].commRefNum) {
-            this.params.commidityCode = selectedRow[0].commRefNum;
+            this.params.commodityCode = selectedRow[0].commRefNum;
         }
     }
 
@@ -181,10 +193,13 @@ class FirstPassYieldController extends ComponentController {
     }
 
     openLocationFindForm() {
-        angular.element('#locationQuery').modal('show');
-        let findFormParams = {};
-        findFormParams.moduleType = "IP";
-        openLocationFindForm(this, findFormParams, false);
+        this.findFormLoaded.locationCode = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#locationQuery').modal('show');
+            let findFormParams = {};
+            findFormParams.moduleType = "IP";
+            openLocationFindForm(this, findFormParams, false);
+        }, 0);
     }
 
     locationFindFormGridClickOK(selectedRow) {
@@ -195,8 +210,11 @@ class FirstPassYieldController extends ComponentController {
     }
 
     openProgramFindForm () {
-        angular.element( '#programQuery' ).modal( 'show' );
-        openProgramFindForm( this, null, false );
+        this.findFormLoaded.programCode = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element( '#programQuery' ).modal( 'show' );
+            openProgramFindForm( this, null, false );
+        }, 0);
     }
 
     programFindFormGridClickOK ( selectedRow ) {
@@ -207,8 +225,11 @@ class FirstPassYieldController extends ComponentController {
     }
 
     openProjectFindForm () {
-        angular.element( '#projectQuery' ).modal( 'show' );
-        openProjectFindForm( this, null, false );
+        this.findFormLoaded.project = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element( '#projectQuery' ).modal( 'show' );
+            openProjectFindForm( this, null, false );
+        }, 0);
     }
 
     projectFindFormGridClickOK ( selectedRow ) {
