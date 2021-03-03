@@ -1,4 +1,4 @@
-// LINT_TAG 294C0A846CCCFAC93DCEAD4B835C89446DB348C5D9417969174B8C3E3F473924
+// LINT_TAG E05553E40F2A50230267D234450AF05A7DE9EBB604B76D261C7170462C592D34
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -333,7 +333,11 @@ class IpInspectInspectController extends IpInspectController {
                             };
                         },
                         "valueExpr":   'defectCode',
-                        "displayExpr": 'defectCode',
+                        "displayExpr": (item) => {
+                            if (item) {
+                                return item.defectCode + (item.defLongDesc ? " - " + item.defLongDesc : "");
+                            }
+                        }
                     };
                 }
                 if ( col.dataField === 'serialNumber' ) {
