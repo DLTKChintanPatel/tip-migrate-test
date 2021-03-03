@@ -946,6 +946,15 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     createNewCrit () {
+        if (!this.accountabilityValues) {
+            this.accountabilityValues = [
+                { "label": "", "value": "" },
+                { "label": "C - Characteristic", "value": "C" },
+                { "label": "P - Product", "value": "P" },
+                { "label": "F - Functional Test", "value": "F" },
+                { "label": "A - Acceptance Report", "value": "A" }
+            ];
+        }
         this.ipcommoncriteriadomain.doCreateNew = false;
         this.ipcommoncriteriadomain.recordCreationInProcess = true;
         this.ipcommoncriteriadomain.saveDataDisable = false;
