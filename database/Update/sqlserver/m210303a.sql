@@ -1,6 +1,6 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
+   Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
        date: 03/03/2021
    versions: 10.0.0.16
@@ -29,7 +29,7 @@ Begin
     select @cnt = count(1) from ac_menu_web where menu_id = 1095;
     if @cnt < 1
     BEGIN
-        insert into ac_menu_web (menu_id,module_type,module_seq,parent_menu_id,menu_type,menu_item,menu_item_desc) values (1095,'SFE',19,858,'F','frmSfeDataSegmentExport','Data Segment Export');
+        insert into ac_menu_web (menu_id,module_type,module_seq,parent_menu_id,menu_type,menu_item,menu_item_desc) values (1096,'SFE',19,858,'F','frmSfeDataSegmentExport','Data Segment Export');
     End;
 
 	-- ----------------------------------------------------------------------
