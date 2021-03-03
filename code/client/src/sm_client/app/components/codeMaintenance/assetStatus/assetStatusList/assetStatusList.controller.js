@@ -1,4 +1,4 @@
-// LINT_TAG D25E6EFDAB7DE6E26F15EF824392A4BAEB49EF8D6AEB2E985DC4FC773AE540BA
+// LINT_TAG E502E6A554490550C693E5F0823DFD6B0371E68522D57A8B0E4CF60A6CB20D3C
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller';
@@ -63,16 +63,6 @@ class AssetStatusListController extends AssetStatusController {
                 let filter = e.component.getCombinedFilter();
                 $log.info('filter', e.component);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes(0);
-                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
-                }
-
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
                 self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
@@ -84,6 +74,15 @@ class AssetStatusListController extends AssetStatusController {
                     });
                 } else {
                     self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                }
+
+                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
+                    e.component.selectRowsByIndexes(0);
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    e.component.selectRowsByIndexes(self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord));
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord)];
                 }
             }
         };

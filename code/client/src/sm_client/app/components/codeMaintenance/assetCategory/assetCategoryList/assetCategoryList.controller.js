@@ -1,4 +1,4 @@
-// LINT_TAG B9FDC9DD85283DDFC57179B47357B3026F7F304D021948D83D2E27D77D201AA4
+// LINT_TAG F5471087019D463D29B8E2D04384CBD1A848D7F05318EA23BEB412C810F78906
 'use strict';
 import $log from 'hlog';
 import AssetCategoryController from '../assetCategory.controller';
@@ -67,15 +67,6 @@ class AssetCategoryListController extends AssetCategoryController {
                 $log.info('filter', filter);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes(0);
-                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
-                }
-
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
                 self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
@@ -87,6 +78,15 @@ class AssetCategoryListController extends AssetCategoryController {
                     });
                 } else {
                     self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                }
+
+                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
+                    e.component.selectRowsByIndexes(0);
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    e.component.selectRowsByIndexes(self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord));
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord)];
                 }
             }
         };
