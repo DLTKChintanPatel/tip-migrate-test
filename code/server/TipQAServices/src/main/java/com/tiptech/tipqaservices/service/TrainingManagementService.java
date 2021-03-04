@@ -1540,14 +1540,20 @@ public class TrainingManagementService {
         } else if(personnelList != null && personnelList.size() > 0 && request.isDeleteLoginIdRecords()!= null && request.isDeleteLoginIdRecords()){
             TmPersonnelBum tmPersonnelBum = null;
             List<TmPersonnelBumAudit> tmPersonnelBumAudit = new ArrayList<>();
+            List<TmPersonnelBumJob> tmPersonnelBumJob = new ArrayList<>();
             for (TmPersonnel tmPersonnel : personnelList) {
                 tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(tmPersonnel.getPisn(), request.getBusinessUnit());
                 if (tmPersonnelBum != null) {
                     trainingManagementDAO.deleteObject(tmPersonnelBum);
                 }
                 tmPersonnelBumAudit = trainingManagementDAO.getTmPersonalBumAudit(tmPersonnel.getPisn(), request.getBusinessUnit());
-                if (tmPersonnelBumAudit != null) {
+                if (tmPersonnelBumAudit != null && tmPersonnelBumAudit.size() > 0) {
                     trainingManagementDAO.deleteObjects(tmPersonnelBumAudit);
+                }
+
+                tmPersonnelBumJob = trainingManagementDAO.getTmPersonnelBumJobList(tmPersonnel.getPisn(), request.getBusinessUnit());
+                if (tmPersonnelBumJob != null && tmPersonnelBumJob.size() > 0) {
+                    trainingManagementDAO.deleteObjects(tmPersonnelBumJob);
                 }
             }
             trainingManagementDAO.deleteObjects(personnelList);

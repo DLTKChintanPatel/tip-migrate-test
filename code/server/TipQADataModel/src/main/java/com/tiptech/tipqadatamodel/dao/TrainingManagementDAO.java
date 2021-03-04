@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
 import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
@@ -1327,6 +1328,15 @@ public class TrainingManagementDAO extends BaseDAO {
            
             response.add(record);
         }
+        return response;
+    }
+
+    public List<TmPersonnelBumJob> getTmPersonnelBumJobList (long pisn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnelBumJob.class);
+        cr.add(Restrictions.eq("pisn", pisn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<TmPersonnelBumJob> response = cr.list();
         return response;
     }
     
