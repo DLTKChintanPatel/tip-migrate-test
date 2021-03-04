@@ -1,4 +1,4 @@
-// LINT_TAG 8119A405DF237DCE5BD2237A7D0D4F1B782A9D189425EEF4CD514D23B9B970A6
+// LINT_TAG 6A5AF363C321C3F9CF77239C20983B105F5208D520A677419388626000F61A39
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -3176,7 +3176,7 @@ public class ManufacturingPlanService {
         return response;
     }
     
-    private void updateSnInstructionsDataSegments(SnSpecInstructions inst, SnSpecInstructions origInst) throws Throwable{
+    public void updateSnInstructionsDataSegments(SnSpecInstructions inst, SnSpecInstructions origInst) throws Throwable{
         EnableCustomDataCaptureRequestDTO dataCapture = new EnableCustomDataCaptureRequestDTO(inst.getSnSpecInstructionsPk(), inst.getSpecInstRev(), "SN", "specificInstructions", true, inst.getWhoModified(), inst.getBusinessUnit());
         List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
         CustomElementGetResponseDTO allElements = customDataCaptureService.getElementsByCustomRecord(new CustomElementGetRequestDTO(origInst.getSnSpecInstructionsPk(), origInst.getSpecInstRev(), origInst.getBusinessUnit(), "SN", "specificInstructions"));
@@ -3999,6 +3999,8 @@ public class ManufacturingPlanService {
                 SnSpecInstructions copiedSnSpecInstruction = getCopiedSnSpecInstruction(instruction, copyToWorkOrder, "NEW", now, instructionRelList);
                 copiedSnSpecInstruction.setStepOrder(oldStep.getStepOrder());
                 copiedSnSpecInstruction.setStepOrderSub(oldStep.getStepOrderSub());
+                copiedSnSpecInstruction.setPlanNumber(newStep.getPlanNumber());
+                copiedSnSpecInstruction.setPlanRevision(newStep.getPlanRevision());
                 instListToClone.add(copiedSnSpecInstruction);
             }
         }
@@ -4270,7 +4272,7 @@ public class ManufacturingPlanService {
         }
     }
 
-    private SnSpecInstructions getCopiedSnSpecInstruction(SnSpecInstructions parentSpecInst, GWorkOrders workOrder, String planApprovalStatus, Date now, Map<Long, SnSpecInstructions> instructionRelList) {
+    public SnSpecInstructions getCopiedSnSpecInstruction(SnSpecInstructions parentSpecInst, GWorkOrders workOrder, String planApprovalStatus, Date now, Map<Long, SnSpecInstructions> instructionRelList) {
         SnSpecInstructions instCopy = new SnSpecInstructions();
         ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", parentSpecInst.getBusinessUnit(), "SPEC_INST_SN");
         BeanUtils.copyProperties(parentSpecInst, instCopy);
@@ -4429,5 +4431,44 @@ public class ManufacturingPlanService {
                 session.saveOrUpdate(childApprRec);
             }
         }
+    }
+
+    /**
+     * The Instructions associated to the Operation code depend on the Operation Code
+     *  a. Common Operation Code Plan Number = '0' Clone = 'F', then don't copy/clone
+     *  b. Common Operation Code Plan Number = '0' Clone = 'T', then copy/clone if Specific Instructions exist
+     *  c. Operation Code (not common) Plan Number = '0' copy/clone if Specific Instruction exist for the Operation Code, Plan Number = '0' ignoring Step and Sub-Step Order
+     *  c. Operation Code (not common) Plan Number <> '0' copy/clone any associated instructions using the Operation Code, Plan Number, Plan Revision selected if only a single Instruction exists.
+     *     If multiple Step Sub Step Combination exist, only copy the matching Step Sub Step Instruction record. If multiple and no matching Step Order Sub Step exist, then do not copy
+     * @param operation
+     * @param businessUnits
+     * @param stepOrder
+     * @param stepOrderSub
+     * @return List of SnSpecInstructions
+     */
+    public List <SnSpecInstructions> getSpecificInstructionsByOperationForCopy(GOperation operation, List<String> businessUnits, Long stepOrder, Long stepOrderSub){
+        List <SnSpecInstructions> instructions = new ArrayList<>();
+        boolean ignoreCloningSpecInst = ignoreCloningSpecInstForThisOperation(operation);
+
+        if(operation != null){
+            if("T".equals(operation.getCommonOperation())){
+                if(operation.getPlanNumber() == 0 && !ignoreCloningSpecInst){
+                    instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(operation.getPlanNumber(), operation.getPlanRevision(), businessUnits, operation.getOperationCode(), null,false,null, null, false, true);
+                }
+
+            } else{
+                if(operation.getPlanNumber() == 0){
+                    instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(operation.getPlanNumber(), operation.getPlanRevision(), businessUnits, operation.getOperationCode(), null,false,null, null, true, true);
+                } else {
+                    instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(operation.getPlanNumber(), operation.getPlanRevision(), businessUnits, operation.getOperationCode(), null,false,null, null, false, true);
+
+                    if(instructions != null && instructions.size() > 1){
+                        instructions = instructions.stream().filter( instruction -> instruction.getStepOrder().equals(stepOrder) && instruction.getStepOrderSub().equals(stepOrderSub)).collect(Collectors.toList());
+                    }
+                }
+            }
+        }
+
+        return instructions;
     }
 }
