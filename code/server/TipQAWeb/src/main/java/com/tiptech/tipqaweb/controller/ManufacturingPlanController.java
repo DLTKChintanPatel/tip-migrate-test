@@ -1,4 +1,4 @@
-// LINT_TAG A4170116839E68F271F6C999ED894968E92A7E790142FA72D08FEA16D0D53E37
+// LINT_TAG AAEA43AEF911583DE2F23B402E106503E47CD1A8D3F90B03908BE1985B0E2DE7
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -63,17 +63,16 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
 @RestController(value = "ManufacturingPlanController")
 public class ManufacturingPlanController {
@@ -673,33 +672,31 @@ public class ManufacturingPlanController {
         }
         return response;
     }
-    
-    @RequestMapping(value = "gd/getManufacturingPlanReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> getManufacturingPlanReport(@ModelAttribute GetManufacturingPlanReportRequestDTO req) {
+
+    @RequestMapping(value = "gd/getManufacturingPlanReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getManufacturingPlanReport(@RequestBody GetManufacturingPlanReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
-            if (req != null && req.validate()) {
-
+            if (req != null) {
                 ReportResponseDTO attachment = manufacturingPlanService.generateManufacturingPlanReport(req);
-
                 byte[] contents = attachment.getAttachment();
-
                 HttpHeaders headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
-
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
-            //response.setMessage("Service failed due to unexpected exception.");
-
         }
         return response;
     }
