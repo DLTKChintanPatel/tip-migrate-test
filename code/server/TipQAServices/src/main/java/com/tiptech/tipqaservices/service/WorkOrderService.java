@@ -1,4 +1,4 @@
-// LINT_TAG 45E56F699756BA55E4E32688D718DE689A5E369741E79BE081F6955D306CB113
+// LINT_TAG 1C84349E85C67933FC9D030B99CC3FAF3409F44B1B8E50C9E1AD67C5D2165C8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -622,15 +622,13 @@ public class WorkOrderService {
         SfeWorkOrderPriority sfeWorkOrderPriority;
         if(!isNull(sfePriority)) {
             sfeWorkOrderPriority = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(sfePriority.getPriority());
-            if(!isNull(sfeWorkOrderPriority)) {
-                response.setSfePriority(sfePriority);
-                response.setPrioritySequence(sfeWorkOrderPriority.getPrioritySequence());
-            } else {
-                response.setMessage("INVALID_SFE_PRIORITY");
-            }
+            response.setPrioritySequence(isNull(sfeWorkOrderPriority) ? 0L : sfeWorkOrderPriority.getPrioritySequence());
         } else {
-            response.setMessage("INVALID_SFE_PRIORITY");
+            sfePriority = new SfePriority();
+            sfePriority.setPriority("");
+            response.setPrioritySequence(0L);
         }
+        response.setSfePriority(sfePriority);
         return response;
     }
 
@@ -642,7 +640,7 @@ public class WorkOrderService {
                 request.getBusinessUnit());
         SfeWorkOrderPriority sfeWorkOrderPriority = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(sfePriority.getPriority());
         response.setSfePriority(sfePriority);
-        response.setPrioritySequence(sfeWorkOrderPriority.getPrioritySequence());
+        response.setPrioritySequence(sfeWorkOrderPriority == null ? 0L : sfeWorkOrderPriority.getPrioritySequence());
         return response;
     }
 

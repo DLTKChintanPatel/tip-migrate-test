@@ -1,4 +1,4 @@
-// LINT_TAG D211A08D9741C763482CE0A13A8F2F626608199CEBD051987E02D3BC094A06CA
+// LINT_TAG 6EBD08F0A3DB1A4E8421186AD41D670F00CC47456E569979EF4B33BF5269AA32
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.DataSegmentExportListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsByPksResponseDTO;
@@ -1440,6 +1441,20 @@ public class ShopFloorController {
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
 
+        }
+        return response;
+    }
+    @RequestMapping(value = "sf/getDataSegmentExportListing", method = RequestMethod.PUT)
+    public DataSegmentExportListResponseDTO getViewTransactionQueryList(@RequestBody QueryRequestDTO request) {
+        DataSegmentExportListResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.getDataSegmentExportListing(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DataSegmentExportListResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

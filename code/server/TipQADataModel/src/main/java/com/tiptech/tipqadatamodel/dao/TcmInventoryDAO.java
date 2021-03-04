@@ -1,4 +1,4 @@
-// LINT_TAG 7322C58789E747D662125BF8C795DBF7BAA9FC2CBFD52F82FC6682B68C5E97DE
+// LINT_TAG 87E219614F2B91AA41DFB5282D18DCF2FE2306B7660C61A1143C7351086C421A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1627,19 +1627,19 @@ public class TcmInventoryDAO extends BaseDAO{
     public List<DuplicateInventoryForSingleUseItemNumberResultDTO> getDuplicateInventoryForMatAllocWarning(List<String> businessUnitList, String inventoryItemNumber, String partNumber) {
         StringBuilder sql = new StringBuilder(6144);
 
-        sql.append("SELECT TCM_INVENTORY.WORK_ORDER, \n");
+        sql.append("SELECT IM_MATERIAL_ALLOCATION.WORK_ORDER, \n");
         sql.append("    G_WORK_ORDERS.PART_NUMBER AS WORK_ORDER_PART_NUMBER, \n");
         sql.append("    TCM_INVENTORY.PART_NUMBER AS INVENTORY_PART_NUMBER \n");
-        sql.append("FROM TCM_INVENTORY \n");
-        sql.append("LEFT JOIN IM_MATERIAL_ALLOCATION \n");
+        sql.append("FROM IM_MATERIAL_ALLOCATION \n");
+        sql.append("LEFT JOIN TCM_INVENTORY \n");
         sql.append("    ON IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER \n");
         sql.append("    AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN G_WORK_ORDERS \n");
-        sql.append("    ON G_WORK_ORDERS.WORK_ORDER = TCM_INVENTORY.WORK_ORDER \n");
-        sql.append("    AND G_WORK_ORDERS.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
+        sql.append("    ON G_WORK_ORDERS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER \n");
+        sql.append("    AND G_WORK_ORDERS.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT \n");
         sql.append("WHERE IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = :inventoryItemNumber \n");
         sql.append("AND TCM_INVENTORY.PART_NUMBER = :partNumber \n");
-        sql.append("AND TCM_INVENTORY.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append("AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN :businessUnitList \n");
         sql.append("AND TCM_INVENTORY.R_STATUS = 'A' ");
 
         Session session = sessionFactory.getCurrentSession();

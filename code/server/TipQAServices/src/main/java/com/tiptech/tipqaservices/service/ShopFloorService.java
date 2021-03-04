@@ -1,4 +1,4 @@
-// LINT_TAG 6047D4A253F87EE6DA110BDDB295A00B9034E3F08EC73E3BDCB081408C91EA6F
+// LINT_TAG 430D68672CD96A6654BD11866A8D9FC91E70FA24481AAFA1F5D688FF3430CCCB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,6 +102,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
@@ -193,7 +194,10 @@ import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DataSegmentExportListResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListResponseDTO;
@@ -210,6 +214,7 @@ import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionRouteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnRequestDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
@@ -4052,10 +4057,10 @@ public class ShopFloorService {
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         if (req.isFromRoutingScreen()) {
             response.setWorkOrderOperationStepList(workOrderDAO.getWoOpStepRelForMassUpdate(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
-                    req.getStepOrderSub(), req.getRouteRev(), buList, req.getBusinessUnit(), true));
+                    req.getStepOrderSub(), req.getRouteRev(), buList, req.getBusinessUnit(), true, false));
         } else {
             response.setWorkOrderOperationStepList(workOrderDAO.getWoOpStepRelForMassUpdate(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
-                    req.getStepOrderSub(), req.getRouteRev(), buList, req.getBusinessUnit(), false));
+                    req.getStepOrderSub(), req.getRouteRev(), buList, req.getBusinessUnit(), false, req.isForChangeEventMassUpdate()));
         }
         return response;
     }
@@ -5956,6 +5961,73 @@ public class ShopFloorService {
         }
         workOrderDAO.saveOrUpdateObjects(childWorkOrderList);
         workOrderDAO.saveOrUpdateObjects(workOrdersAuditList);
+    }
+
+    public DataSegmentExportListResponseDTO getDataSegmentExportListing(QueryRequestDTO request) throws Exception{
+        DataSegmentExportListResponseDTO response = new DataSegmentExportListResponseDTO();
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+        List<DataSegmentExportDTO> segmentListing = shopFloorDAO.getDataSegmentExportListing(qOptions, userInfo.getBusinessUnit());
+        deriveDataSegmentSpecificFieldsFromSegmentListing(segmentListing);
+        response.setDataSegmentListing(segmentListing);
+        return response;
+    }
+
+    private void deriveDataSegmentSpecificFieldsFromSegmentListing(List<DataSegmentExportDTO> segmentListing) throws Exception {
+        if(segmentListing.size() > 0) {
+            long stepSn;
+            for(DataSegmentExportDTO segmentRecord : segmentListing) {
+                if("customDataCalculation".equals(segmentRecord.getElementType())) {
+                    stepSn = shopFloorDAO.getMinStepSn(segmentRecord.getWorkOrder(), segmentRecord.getOperationCode(), segmentRecord.getStepOrder(), segmentRecord.getStepOrderSub(), segmentRecord.getBusinessUnit());
+                    handleCustomDataCalculationSegmentTypeForDataSegmentExport(segmentRecord, stepSn);
+                } else if("timeLapseEvent".equals(segmentRecord.getElementType())) {
+                    stepSn = shopFloorDAO.getMinStepSn(segmentRecord.getWorkOrder(), segmentRecord.getOperationCode(), segmentRecord.getStepOrder(), segmentRecord.getStepOrderSub(), segmentRecord.getBusinessUnit());
+                    handleTimeLapseEventTypeForDataSegmentExport(segmentRecord, stepSn);
+                } else if("spcDataEntry".equals(segmentRecord.getElementType())) {
+                    handleSpcDataEntryTypeForDataSegmentExport(segmentRecord);
+                }
+            }
+        }
+    }
+
+    private void handleCustomDataCalculationSegmentTypeForDataSegmentExport(DataSegmentExportDTO segmentRecord, long stepSn) throws Exception {
+        GetCustomDataCalcRunTimeDataForSnRequestDTO customDataCalcRunTimeReq = new GetCustomDataCalcRunTimeDataForSnRequestDTO();
+        customDataCalcRunTimeReq.setSnsn(stepSn);
+        customDataCalcRunTimeReq.setBatchNumber(segmentRecord.getBatchNumber());
+        customDataCalcRunTimeReq.setElementId(segmentRecord.getElementId());
+        customDataCalcRunTimeReq.setBusinessUnit(segmentRecord.getBusinessUnit());
+        GetCustomDataCalcRunTimeDataForSnResponseDTO customDataCalcRes = customDataCaptureService.getCustomDataCalcRunTimeDataForSn(customDataCalcRunTimeReq);
+        if(customDataCalcRes.getCustomData() != null) {
+            segmentRecord.setCustomDataCalcGrid(customDataCalcRes.getCustomData().getCustomDataCalc());
+        }
+    }
+
+    private void handleTimeLapseEventTypeForDataSegmentExport(DataSegmentExportDTO segmentRecord, long stepSn) throws Exception {
+        TimeLapseOperationDataRequestDTO timeLapseOperationDataReq = new TimeLapseOperationDataRequestDTO();
+        timeLapseOperationDataReq.setgOperationPk(segmentRecord.getgOperationPk());
+        timeLapseOperationDataReq.setgUiElementPk(segmentRecord.getgUiElementsPk());
+        timeLapseOperationDataReq.setOpCodeRevision(segmentRecord.getOpCodeRevision());
+        timeLapseOperationDataReq.setSnsn(stepSn);
+        timeLapseOperationDataReq.setScreenName(segmentRecord.getScreenName());
+        timeLapseOperationDataReq.setBusinessUnit(segmentRecord.getBusinessUnit());
+        timeLapseOperationDataReq.setWorkOrder(segmentRecord.getWorkOrder());
+        TimeLapseOperationDataForAllBatchesResponseDTO timeLapseOpResponse =  getTimeLapseOperationDataForAllBatches(timeLapseOperationDataReq, false);
+        if(timeLapseOpResponse.getTimeLapseOperationDataList().size() > 0) {
+            TimeLapseOperationDataResponseDTO timeLapseBatchData = timeLapseOpResponse.getTimeLapseOperationDataList().stream().filter(record -> record.getBatchNumber() != null
+                    && segmentRecord.getBatchNumber() != null && segmentRecord.getBatchNumber().equals(record.getBatchNumber())).findAny().orElse(null);
+            if(timeLapseBatchData != null) {
+                segmentRecord.setTimeLapseDateTimeRowCompletionDate(timeLapseBatchData.getCompletionDate());
+            }
+        }
+    }
+
+    private void handleSpcDataEntryTypeForDataSegmentExport(DataSegmentExportDTO segmentRecord) {
+        MemoRequestDTO memoReq = new MemoRequestDTO();
+        memoReq.setMtsn(segmentRecord.getTextMtsn());
+        memoReq.setModuleType("SN");
+        memoReq.setrStatus("A");
+        memoReq.setBusinessUnit(segmentRecord.getBusinessUnit());
+        MemoResponseDTO memoRes = memoService.getMemoText(memoReq, segmentRecord.getBusinessUnit());
+        segmentRecord.setSpcDataEntryText(memoRes.getText());
     }
 }
 

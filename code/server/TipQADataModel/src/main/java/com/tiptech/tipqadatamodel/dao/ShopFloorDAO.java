@@ -1,4 +1,4 @@
-// LINT_TAG 34B57147A69A5993393700E259B7EF5E5D1157C1C25A41DDA741440173E8F00A
+// LINT_TAG 962B24660DE1860CB2BA3E050F4AF7ABE1BCF21A3E7556DB4C0E93C8F4D5E7FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,12 +38,14 @@ import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
@@ -355,9 +357,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setAlternate((String) item[64]);
             dto.setLotCode((String) item[65]);
             dto.setProjectPriorityRating((String) item[66]);
-            if(item[67] != null) {
-                dto.setPrioritySequence(((BigDecimal)item[67]).longValue());
-            }
+            dto.setPrioritySequence((item[67] != null) ? ((BigDecimal) item[67]).longValue() : 0L);
             if(item[68] != null) {
                 dto.setHostWorkOrderPriority(((BigDecimal)item[68]).longValue());
             }
@@ -485,9 +485,7 @@ public class ShopFloorDAO extends BaseDAO {
 
             dto.setWorkOrder( (String) item[0] );
             dto.setPriority( (String) item[1] );
-            if ( item[2] != null ) {
-                dto.setPrioritySequence( ( (BigDecimal) item[2] ).longValue() );
-            }
+            dto.setPrioritySequence((item[2] != null) ? ((BigDecimal) item[2]).longValue() : 0L);
             dto.setSchCompleteDate( (Date) item[3] );
             dto.setSerialnum( (String) item[4] );
             dto.setOperator( (String) item[5] );
@@ -2256,9 +2254,13 @@ public class ShopFloorDAO extends BaseDAO {
         List<GLotTransactions> results = session.createQuery(query).list();
         return results;
     }
-    
 
     public List<SnSpecInstructions> getWorkinstructionListForWorkOrder(String workOrder, Long planNumber, Long planRevision, List<String> businessUnitList) {
+        return getWorkinstructionListForWorkOrderSpecific(workOrder, planNumber, planRevision, businessUnitList, null);
+    }
+    
+
+    public List<SnSpecInstructions> getWorkinstructionListForWorkOrderSpecific(String workOrder, Long planNumber, Long planRevision, List<String> businessUnitList, Long changeEventNum) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.SN_SPEC_INSTRUCTIONS_PK,\n"
                 + "A.SPEC_INST_SN,\n"
@@ -2299,15 +2301,32 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
         sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND A.WORK_ORDER = :workOrder");
-        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
-        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+
+        if (planNumber != null){
+            sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
+        }
+        if(planRevision != null){
+            sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+        }
+        if(changeEventNum != null){
+            sql.append("        AND A.CHANGE_EVENT_NUM = :changeEventNum");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("planNumber", planNumber);
         query.setParameter("workOrder", workOrder);
-        query.setParameter("planRevision", planRevision);
         query.setParameter("businessUnitList", businessUnitList);
+
+        if (planNumber != null){
+            query.setParameter("planNumber", planNumber);
+        }
+        if(planRevision != null){
+            query.setParameter("planRevision", planRevision);
+        }
+        if(changeEventNum != null){
+            query.setParameter("changeEventNum", changeEventNum);
+        }
+        
         List<Object[]> queryResult = query.list();
         List<SnSpecInstructions> specificInstructions = new ArrayList<>();
         
@@ -2876,5 +2895,196 @@ public class ShopFloorDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(SnCustomData.class, conditions);
+    }
+
+    public List<DataSegmentExportDTO> getDataSegmentExportListing(QueryOptionsDTO qOptions, String businessUnit) {
+        StringBuilder sql = new StringBuilder(4096);
+        getSelectListForDataSegmentExportQuery(sql);
+
+        for(SelectDTO s : qOptions.getSelects()) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+
+        getFromListForDataSegmentExportQuery(sql);
+
+
+        for(String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+
+        sql.append(" WHERE SN_CUSTOM_DATA.BUSINESS_UNIT = :businessUnit ");
+
+        for(String crit : qOptions.getCriteria()) {
+            crit = handleAdditionalCriteriaForRecordAssetSegment(crit, sql);
+            sql.append(crit);
+            sql.append("\n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+
+        Map<String, List> vars = qOptions.getLists();
+        for(String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+
+        Map<String, Date> dates = qOptions.getDates();
+        for(String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+
+        List<Object[]> queryResponse = query.list();
+        List<DataSegmentExportDTO> response = new ArrayList();
+
+        for(Object[] element : queryResponse) {
+            DataSegmentExportDTO dataSegmentExportDto = new DataSegmentExportDTO(element);
+            response.add(dataSegmentExportDto);
+        }
+
+        return response;
+    }
+
+    private String handleAdditionalCriteriaForRecordAssetSegment(String crit, StringBuilder sql) {
+        if(crit.contains("DUMMY_ASSET_NUM_FIELD")) {
+            sql.append("( G_UI_ELEMENTS.ATTRIBUTES LIKE '%assetNumber%') AND\n");
+            crit = crit.replace("DUMMY_ASSET_NUM_FIELD", "ASSET_VALUE");
+        } else if(crit.contains("DUMMY_ASSET_FAMILY_FIELD")) {
+            sql.append("( G_UI_ELEMENTS.ATTRIBUTES LIKE '%assetFamily%') AND\n");
+            crit = crit.replace("DUMMY_ASSET_FAMILY_FIELD", "ASSET_VALUE");
+        }
+        return crit;
+    }
+
+    private void getSelectListForDataSegmentExportQuery(StringBuilder sql) {
+        sql.append(" SELECT SN_TRANS_HIST.WORK_ORDER, \n"); //0
+        sql.append(" SN_TRANS_HIST.PART_NUMBER, \n");
+        sql.append(" SN_TRANS_HIST.PART_REV, \n");
+        sql.append(" G_WORK_ORDERS.MRP_ROUTE_REV, \n");
+        sql.append(" G_WORK_ORDERS.ALTERNATE, \n"); //4
+        sql.append(" SN_TRANS_HIST.STEP_ORDER, \n");
+        sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC, \n");
+        sql.append(" SN_TRANS_HIST.STEP_ORDER_SUB, \n");
+        sql.append(" G_OPERATION.OPERATION_CODE, \n"); //8
+        sql.append(" G_OPERATION.OPERATION_DESC, \n");
+        sql.append(" SN_CUSTOM_DATA.SN_TRANS_HIST_SNSN, \n");
+        sql.append(" SN_TRANS_HIST.SERIALNUM, \n");
+        sql.append(" SN_TRANS_HIST.LOT_CODE, \n"); //12
+        sql.append(" SN_TRANS_HIST.OPERATOR, \n");
+        sql.append(" SN_TRANS_HIST.OPDATETIME, \n");
+        sql.append(" SN_TRANS_HIST.WORK_SHIFT, \n");
+        sql.append(" G_UI_ELEMENTS.MACHINE_DATA_DEVICE_ID, \n"); //16
+        sql.append(" G_UI_ELEMENTS.ELEMENT_TYPE, \n");
+        sql.append(" G_UI_ELEMENTS.REVISION, \n");
+        sql.append(" G_UI_ELEMENTS.LABEL, \n");
+        sql.append(" G_UI_ELEMENTS.ATTRIBUTES, \n"); //20
+        sql.append(" SN_CUSTOM_DATA.TEXT_VALUE, \n");
+        sql.append(" SN_CUSTOM_DATA.NUMBER_VALUE, \n");
+        sql.append(" SN_CUSTOM_DATA.DATE_VALUE, \n");
+        sql.append(" SN_CUSTOM_DATA.TEXT_MTSN, \n"); //24
+        sql.append(" SN_ASSET_CUSTOM_DATA.ASSET_VALUE,  \n");
+        sql.append(" SN_CUSTOM_DATA.BATCH_NUMBER,  \n");
+        sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_SN,  \n");
+        sql.append(" SN_CUSTOM_DATA.ELEMENT_ID,  \n"); //28
+        sql.append(" SN_CUSTOM_DATA.BUSINESS_UNIT,  \n");
+        sql.append(" G_OPERATION.G_OPERATION_PK,\n");
+        sql.append(" SN_CUSTOM_DATA.G_UI_ELEMENTS_FK,\n");
+        sql.append(" SN_CUSTOM_DATA.SCREEN_NAME, \n"); //32
+        sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION \n");
+    }
+
+    private void getFromListForDataSegmentExportQuery(StringBuilder sql) {
+        sql.append(" FROM \n");
+        sql.append(" 	SN_CUSTOM_DATA SN_CUSTOM_DATA \n");
+        sql.append(" JOIN SN_TRANS_HIST ON \n");
+        sql.append(" 	SN_CUSTOM_DATA.SN_TRANS_HIST_SNSN = SN_TRANS_HIST.SNSN \n");
+        sql.append(" 	AND SN_CUSTOM_DATA.BUSINESS_UNIT = SN_TRANS_HIST.BUSINESS_UNIT \n");
+        sql.append(" JOIN G_WORK_ORDERS G_WORK_ORDERS ON \n");
+        sql.append(" 	SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sql.append(" 	AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sql.append(" JOIN G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS ON \n");
+        sql.append(" 	SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
+        sql.append(" 	AND SN_TRANS_HIST.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
+        sql.append(" 	AND SN_TRANS_HIST.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
+        sql.append(" 	AND G_WORK_ORDERS.ROUTE_REV = G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV \n");
+        sql.append(" 	AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sql.append(" JOIN G_OPERATION G_OPERATION ON \n");
+        sql.append(" 	G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
+        sql.append(" 	AND G_OPERATION.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sql.append(" 	AND ((G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER \n");
+        sql.append(" 	AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n");
+        sql.append(" 	OR (G_OPERATION.PLAN_NUMBER = 0 \n");
+        sql.append(" 	AND G_OPERATION.PLAN_REVISION = 0 \n");
+        sql.append(" 	AND G_OPERATION.OPERATION_CODE not in ( \n");
+        sql.append(" 	SELECT \n");
+        sql.append(" 		go3.OPERATION_CODE \n");
+        sql.append(" 	FROM \n");
+        sql.append(" 		G_OPERATION go3 \n");
+        sql.append(" 	WHERE \n");
+        sql.append(" 		go3.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
+        sql.append(" 		AND go3.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sql.append(" 		AND go3.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER \n");
+        sql.append(" 		AND go3.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION))) \n");
+        sql.append(" JOIN G_UI_ELEMENTS G_UI_ELEMENTS ON \n");
+        sql.append(" 	SN_CUSTOM_DATA.ELEMENT_ID = G_UI_ELEMENTS.ELEMENT_ID \n");
+        sql.append(" 	AND ((G_UI_ELEMENTS.REVISION = ( \n");
+        sql.append(" 	SELECT \n");
+        sql.append(" 		gurte.G_UI_ELEMENTS_REVISION \n");
+        sql.append(" 	FROM \n");
+        sql.append(" 		G_UI_RECORDS_TO_ELEMENTS gurte \n");
+        sql.append(" 	JOIN G_UI_CUSTOM_RECORDS gucr on \n");
+        sql.append(" 		gucr.G_UI_CUSTOM_RECORDS_PK = gurte.G_UI_CUSTOM_RECORDS_PK \n");
+        sql.append(" 		AND G_UI_ELEMENTS.ELEMENT_ID = gurte.G_UI_ELEMENTS_PK \n");
+        sql.append(" 		AND gurte.SCREEN_NAME = 'shopData' \n");
+        sql.append(" 	WHERE \n");
+        sql.append(" 		gucr.MODULE_NAME = 'SN' \n");
+        sql.append(" 		AND gucr.MODULE_FK = G_OPERATION.G_OPERATION_PK \n");
+        sql.append(" 		AND gucr.MODULE_REV <= G_OPERATION.REVISION \n");
+        sql.append(" 		AND gucr.REVISION = ( \n");
+        sql.append(" 		SELECT \n");
+        sql.append(" 			MAX(REVISION) \n");
+        sql.append(" 		FROM \n");
+        sql.append(" 			G_UI_CUSTOM_RECORDS gucr2 \n");
+        sql.append(" 			WHERE gucr2.MODULE_NAME = 'SN' \n");
+        sql.append(" 			AND gucr2.MODULE_FK = G_OPERATION.G_OPERATION_PK \n");
+        sql.append(" 			AND gucr2.MODULE_REV <= G_OPERATION.REVISION ))) \n");
+        sql.append(" 	OR (G_UI_ELEMENTS.REVISION in ( \n");
+        sql.append(" 	SELECT \n");
+        sql.append(" 		gurte.G_UI_ELEMENTS_REVISION \n");
+        sql.append(" 	FROM \n");
+        sql.append(" 		G_UI_RECORDS_TO_ELEMENTS gurte \n");
+        sql.append(" 	JOIN G_UI_CUSTOM_RECORDS gucr on \n");
+        sql.append(" 		gucr.G_UI_CUSTOM_RECORDS_PK = gurte.G_UI_CUSTOM_RECORDS_PK \n");
+        sql.append(" 		AND G_UI_ELEMENTS.ELEMENT_ID = gurte.G_UI_ELEMENTS_PK \n");
+        sql.append(" 		AND gurte.SCREEN_NAME = 'specificInstructions' \n");
+        sql.append(" 	JOIN SN_SPEC_INSTRUCTIONS ssi ON \n");
+        sql.append(" (ssi.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER OR ssi.WORK_ORDER  = 'N/A') \n");
+        sql.append(" AND (ssi.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER OR ssi.PART_NUMBER  = 'N/A') \n");
+        sql.append(" 		AND ssi.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
+        sql.append(" 		AND ssi.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sql.append(" 		AND ssi.R_STATUS = 'A' \n");
+        sql.append(" AND (ssi.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER OR ssi.STEP_ORDER = 0 OR ssi.STEP_ORDER is NULL) \n");
+        sql.append(" AND (ssi.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB OR ssi.STEP_ORDER_SUB = 0 OR ssi.STEP_ORDER_SUB is NULL) \n");
+        sql.append(" AND (ssi.PART_REVISION = G_WORK_ORDERS.PART_REVISION  OR ssi.PART_REVISION = 'N/A') \n");
+        sql.append(" 	WHERE \n");
+        sql.append(" 		gucr.MODULE_NAME = 'SN' \n");
+        sql.append(" 		AND gucr.MODULE_FK = ssi.SN_SPEC_INSTRUCTIONS_PK \n");
+        sql.append(" 		AND gucr.MODULE_REV <= ssi.SPEC_INST_REV \n");
+        sql.append(" 		AND gucr.REVISION = ( \n");
+        sql.append(" 		SELECT \n");
+        sql.append(" 			MAX(REVISION) \n");
+        sql.append(" 		FROM \n");
+        sql.append(" 			G_UI_CUSTOM_RECORDS gucr2  \n");
+        sql.append(" 			WHERE gucr2.MODULE_NAME = 'SN' \n");
+        sql.append(" 			AND gucr2.MODULE_FK = ssi.SN_SPEC_INSTRUCTIONS_PK \n");
+        sql.append(" 			AND gucr2.MODULE_REV <= ssi.SPEC_INST_REV ) ))) \n");
+        sql.append("  LEFT JOIN SN_ASSET_CUSTOM_DATA SN_ASSET_CUSTOM_DATA ON \n");
+        sql.append("  SN_ASSET_CUSTOM_DATA.SN_CUSTOM_DATA_PK  = SN_CUSTOM_DATA.SN_CUSTOM_DATA_PK \n");
     }
 }

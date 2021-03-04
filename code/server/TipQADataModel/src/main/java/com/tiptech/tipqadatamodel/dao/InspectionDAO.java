@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostTransactStatus;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
@@ -45,6 +46,7 @@ import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpFirstPassYieldReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
+import com.tiptech.tipqadatamodel.dto.ProcesCodeIPCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
@@ -3958,5 +3960,36 @@ public class InspectionDAO extends BaseDAO {
 
         int result = query.executeUpdate();
         return result;
+    }
+
+    public List<ProcesCodeIPCriteriaDTO> getProcessCodeIpCritria(String[] processCodes, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        List<ProcesCodeIPCriteriaDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(128);
+        sql.append(" SELECT c.crit_code, x.process_code, p.process_spec, p.process_category FROM  IP_COMM_CRIT  c , ip_process_to_crit x, g_process_codes p, ip_process_to_crit_ext x1  \n");
+        sql.append("WHERE (c.crit_code = x.crit_code)  \n");
+        sql.append(" AND (x.process_code in (:PROCESS_CODE)) " );
+        sql.append(" AND (x.process_code = p.process_code) " );
+        sql.append(" AND (x.IP_PROCESS_TO_CRIT_PK = x1.IP_PROCESS_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
+        sql.append(" AND x.BUSINESS_UNIT in (:BUSINESS_UNITS) ");
+        sql.append(" AND c.BUSINESS_UNIT in (:BUSINESS_UNITS) ");
+        sql.append(" AND p.BUSINESS_UNIT in (:BUSINESS_UNITS) ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("PROCESS_CODE", processCodes);
+        query.setParameterList("BUSINESS_UNITS", buList);
+
+        List<Object[]> resultList = query.list();
+        if(resultList.size() > 0) {
+            for (Object result[] : resultList) {
+                ProcesCodeIPCriteriaDTO dto = new ProcesCodeIPCriteriaDTO();
+                dto.setCritCode((String)result[0]);
+                dto.setProcessCode((String)result[1]);
+                dto.setProcessSpec((String)result[2]);
+                dto.setProcessCategory((String)result[3]);
+                response.add(dto);
+            }
+        }
+        return response;
     }
 }

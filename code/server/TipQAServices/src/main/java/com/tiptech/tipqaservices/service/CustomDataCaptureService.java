@@ -1,4 +1,4 @@
-// LINT_TAG 253810071CEE983A1434F9D1EE642BAA59FEA85E92104E408E2F413394CC4EDA
+// LINT_TAG FDF31296F788DF408B16E2FBF98746D10537F18589BC11B421656A7AA5D5934B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1848,7 +1848,24 @@ public class CustomDataCaptureService {
                                 java.util.logging.Logger.getLogger(CustomDataCaptureService.class.getName()).log(Level.SEVERE, null, ex);
                                 throw ex;
                             }
-                        } 
+                        }
+
+                        //Create corresponding sn_asset_custom_data record for new sn_custom_data
+                        List<SnAssetCustomData> oldAssetCustomDataList = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(snCustomDataOld.getSnCustomDataPk());
+                        if(oldAssetCustomDataList != null && oldAssetCustomDataList.size() > 0) {
+                            List<SnAssetCustomData> newSnAssetCustomList = new ArrayList<>();
+                            for(SnAssetCustomData assetCustomData : oldAssetCustomDataList) {
+                                SnAssetCustomData newAssetCustomData = new SnAssetCustomData();
+                                PropertyHelper.copyProperties(assetCustomData, newAssetCustomData);
+                                newAssetCustomData.setSnCustomDataPk(snCustomDataTrans.getSnCustomDataPk());
+                                newAssetCustomData.setSnAssetCustomDataPk(0);
+                                newAssetCustomData.setWhoModified(userInfo.getLoginId());
+                                newAssetCustomData.setDateModified(now);
+                                newSnAssetCustomList.add(newAssetCustomData);
+                            }
+                            shopFloorDAO.saveOrUpdateObjects(newSnAssetCustomList);
+                        }
+
                     }
                 }
             }
