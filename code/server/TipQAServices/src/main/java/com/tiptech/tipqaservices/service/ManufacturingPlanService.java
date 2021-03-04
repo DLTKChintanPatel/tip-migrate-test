@@ -1,4 +1,4 @@
-// LINT_TAG 643E138B279BFB8668B416B6F725A259996982BB23B52C5CE0E10193C998DCC8
+// LINT_TAG 21D0232E9D2FB774BB3303F28A8DF77C7C4E74169E5641254E4EEB3A666F835E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -3911,7 +3911,7 @@ public class ManufacturingPlanService {
             newStep.setPlanApprovalStatus("NEW");
             if(null != newStep.getAltOperation() && "Y".equals(newStep.getAltOperation())){
                 newStep.setOperationStatus("A");
-            } else if(isNullorEmpty(newStep.getOperationStatus())) {
+            } else {
                 newStep.setOperationStatus("W");
             }
             if(newStep.getQtyAccepted() == null) {
