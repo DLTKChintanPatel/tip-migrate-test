@@ -1,4 +1,4 @@
-// LINT_TAG 21D0232E9D2FB774BB3303F28A8DF77C7C4E74169E5641254E4EEB3A666F835E
+// LINT_TAG 8119A405DF237DCE5BD2237A7D0D4F1B782A9D189425EEF4CD514D23B9B970A6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -4298,7 +4298,6 @@ public class ManufacturingPlanService {
             Map<Long, SnSpecInstructions> instructionRelList = new HashMap<>();
             try {
                 tx = session.beginTransaction();
-                tx.setTimeout(3000);
                 actualProcessChildWorkOrdersToApproved(session, parentWorkOrder, instructionRelList);
                 tx.commit();
                 session.close();
@@ -4337,7 +4336,7 @@ public class ManufacturingPlanService {
                 workOrder.getWorkOrder(),
                 workOrder.getPlanNumber(),
                 workOrder.getPlanRevision(),
-                String.valueOf(workOrder.getChangeEventParentWorkOrder()),
+                String.valueOf(workOrder.getChangeEventNum()),
                 workOrder.getBusinessUnit());
 
         List<GWorkOrders> childWOList = workOrderDAO.getChildWorkOrders(session,
