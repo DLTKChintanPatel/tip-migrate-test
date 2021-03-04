@@ -1,4 +1,4 @@
-// LINT_TAG 321F57ABFB73E42BAF8C5C27796681E0659EDCE285F33896873BA79C1E64734B
+// LINT_TAG 14C6A46BF736F01B948F42200F7C40FCED9FC35AC355EA41525C725382F0EFBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -711,7 +711,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     }
 
     public void setPrioritySequence(Long prioritySequence) {
-        this.prioritySequence = prioritySequence;
+        this.prioritySequence = (prioritySequence == null) ? 0L : prioritySequence;
     }
 
     public Long getHostWorkOrderPriority() {

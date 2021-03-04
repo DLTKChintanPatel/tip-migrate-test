@@ -1,4 +1,4 @@
-// LINT_TAG E09A964F893E1532B7F76A6E748736B15D2F9037382D771BC823F5BD5F80A9E0
+// LINT_TAG 214AF63A2F2DBFA17ADC974A0DE30C3F7FA57773BFF2933FE92BCE1F31A7DFD0
 
 package com.tiptech.tipqaservices.dto;
 
@@ -44,6 +44,10 @@ public class MfgOperationCodeForReportDTO {
     private Date approvalDateModified;
     private List<MfgOperationSkillDefectForReportDTO> skillLevelRelationData;
     private List<MfgOperationSkillDefectForReportDTO> defectCodeRelationData;
+
+    /// Non Db field for isWas Report identification
+    private String isWas;
+    private boolean deleted;
 
     public String getOperationCode() {
         return operationCode;
@@ -348,7 +352,23 @@ public class MfgOperationCodeForReportDTO {
     public void setDefectCodeRelationData(List<MfgOperationSkillDefectForReportDTO> defectCodeRelationData) {
         this.defectCodeRelationData = defectCodeRelationData;
     }
-    
+
+    public String getIsWas() {
+        return isWas;
+    }
+
+    public void setIsWas(String isWas) {
+        this.isWas = isWas;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
+    }
+
     /**
      * This function converts the Operation Method key to its appropriate values.
      * Used to get the values directly in Operation Method field.

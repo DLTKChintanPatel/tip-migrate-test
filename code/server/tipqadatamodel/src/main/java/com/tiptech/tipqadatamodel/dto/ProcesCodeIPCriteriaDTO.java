@@ -1,0 +1,41 @@
+package com.tiptech.tipqadatamodel.dto;
+
+public class ProcesCodeIPCriteriaDTO {
+
+    private String critCode;
+    private String processSpec;
+    private String processCategory;
+    private String processCode;
+
+    public String getCritCode() {
+        return critCode;
+    }
+
+    public void setCritCode(String critCode) {
+        this.critCode = critCode;
+    }
+
+    public String getProcessSpec() {
+        return processSpec;
+    }
+
+    public void setProcessSpec(String processSpec) {
+        this.processSpec = processSpec;
+    }
+
+    public String getProcessCategory() {
+        return processCategory;
+    }
+
+    public void setProcessCategory(String processCategory) {
+        this.processCategory = processCategory;
+    }
+
+    public String getProcessCode() {
+        return processCode;
+    }
+
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
+    }
+}

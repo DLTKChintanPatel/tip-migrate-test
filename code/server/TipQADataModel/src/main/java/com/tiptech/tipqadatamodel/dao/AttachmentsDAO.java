@@ -1,4 +1,4 @@
-// LINT_TAG D043C9D0D2E0FD0330D4974D7296798CBD42978931EB549CDF64C7D404CB12BB
+// LINT_TAG 80E9F71FBF3BD6EC20D99B648C48631FBBDCF870BA886F21A382BABDED29A04E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -693,7 +693,8 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("  AND (d.DM_STATUS <> 'OBS') ");
         sql.append("  AND (d.DM_STATUS <> 'VD') ");
         sql.append("  AND ((t.ALW_VIEW_EXP_REVIEW_DATE_DOC <> 'P') ");
-        sql.append("        OR (d.DOC_REVIEW_DATE < CURRENT_TIMESTAMP)) ");
+        sql.append("        OR (d.DOC_REVIEW_DATE < CURRENT_TIMESTAMP) ");
+        sql.append("        OR ((d.DOC_REVIEW_DATE IS NULL) AND (t.REQ_REVIEW_SCHEDULED = 'F')))");
         sql.append("  AND ((t.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (d.DOC_SUPERSEDED = 'F')) ");
         sql.append("  AND (d.BUSINESS_UNIT IN :businessUnits) ");
         if(req.getDmsn() != null) {

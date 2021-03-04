@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Form2Sub1" pageWidth="752" pageHeight="60" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="13cd5867-f6e4-430a-982e-eb4fef9ea386">
 	<queryString>
 		<![CDATA[]]>
@@ -132,7 +132,7 @@
 	<detail>
 		<band height="15" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="0" y="0" width="157" height="15" backcolor="#C4E7FF" uuid="0b86cb83-e194-4f09-94aa-1ccc067090a7">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b6219373-907e-455b-add1-705b0cd37a5b"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -150,7 +150,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{processName}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="157" y="0" width="136" height="15" backcolor="#C4E7FF" uuid="f65dab69-69fb-4c92-be3e-0180059c38db">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1f1316d4-8383-4626-876a-418952c45d3e"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -168,7 +168,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{processSpec}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement x="293" y="0" width="92" height="15" uuid="6023eb9a-285f-4d60-bcd7-4b958750b3e6">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f8184d0c-6ff2-48af-8909-3195b1f0e194"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -186,7 +186,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{processCategory}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="385" y="0" width="107" height="15" backcolor="#C4E7FF" uuid="cc649ed0-f5da-4f10-bd4f-a53308e2bebb">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="42d37b3c-7f16-4c67-8dbd-15b676af2737"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -204,7 +204,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{specialProcess}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="492" y="0" width="112" height="15" backcolor="#C4E7FF" uuid="c82fcfa6-cb39-44c8-8bd7-2bd9db989c78">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8d64ce08-94c4-4953-9244-860f12235d3c"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -222,7 +222,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{customerApproval}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="604" y="0" width="148" height="15" backcolor="#C4E7FF" uuid="6255b5de-3e85-457a-9e08-2459824313b2">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="fcf60217-c8e9-4467-b807-ff92df416764"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>

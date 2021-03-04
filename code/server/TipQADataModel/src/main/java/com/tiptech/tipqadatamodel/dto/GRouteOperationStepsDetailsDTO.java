@@ -1,9 +1,9 @@
-// LINT_TAG 15FAADE77C3665BC0F6D3FDF616A36E04EE87EEE43C85D3E2A6C93F47F30383D
+// LINT_TAG DCC456D7D5F52ECA90B39830A5B06EC3E3A40D12E30E0D24CBC452A5E50E950F
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 
-public class GRouteOperationStepsDetailsDTO {
+public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperationStepsDetailsDTO> {
 
     private Long stepOrder;
     private String stepOrderDesc;
@@ -29,6 +29,10 @@ public class GRouteOperationStepsDetailsDTO {
     private String priorityOverrideType;
     private String mrpRouteRev;
     private String alternate;
+
+    // Non DB Field. Will be used for report preparation.
+    private String isWas;
+    private boolean deleted;
 
     public GRouteOperationStepsDetailsDTO() {
     }
@@ -258,5 +262,31 @@ public class GRouteOperationStepsDetailsDTO {
     public void setAlternate(String alternate) {
         this.alternate = alternate;
     }
-    
+
+    public String getIsWas() {
+        return isWas;
+    }
+
+    public void setIsWas(String isWas) {
+        this.isWas = isWas;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
+    }
+
+    public int compareTo(GRouteOperationStepsDetailsDTO comparingObject) {
+        if(((comparingObject.getStepOrder().equals(this.getStepOrder())) && comparingObject.getStepOrderSub() > this.getStepOrderSub()) ||
+                comparingObject.getStepOrder() > this.getStepOrder()) {
+            return -1;
+        }
+        if((comparingObject.getStepOrder().equals(this.getStepOrder()))  && (comparingObject.getStepOrderSub().equals(this.getStepOrderSub()))){
+            return 0;
+        }
+        return 1;
+    }
 }

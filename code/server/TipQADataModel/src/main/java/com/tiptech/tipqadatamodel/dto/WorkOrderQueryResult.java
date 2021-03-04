@@ -1,4 +1,4 @@
-// LINT_TAG D3E30FA3696ACD5BC54061F85124EC68D80D02E34E3BA12E86E343EF93D73FFA
+// LINT_TAG 8CEA520BA154BBBCC3EBAB75F63EF2FA2DFD9BA63CA72E40763106DD7B1958C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -662,7 +662,7 @@ public class WorkOrderQueryResult extends BaseDTO{
     }
 
     public void setPrioritySequence(Long prioritySequence) {
-        this.prioritySequence = prioritySequence;
+        this.prioritySequence = (prioritySequence == null) ? 0L : prioritySequence;
     }
 
     public Long getHostWorkOrderPriority() {

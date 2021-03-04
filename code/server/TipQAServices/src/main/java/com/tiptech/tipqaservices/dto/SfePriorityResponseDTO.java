@@ -17,7 +17,7 @@ public class SfePriorityResponseDTO extends BaseDTO {
     }
 
     public void setPrioritySequence(Long prioritySequence) {
-        this.prioritySequence = prioritySequence;
+        this.prioritySequence = (prioritySequence == null) ? 0L : prioritySequence;
     }
 
     public void setSfePriority(SfePriority sfePriority) {

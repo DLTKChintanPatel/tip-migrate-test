@@ -1,4 +1,4 @@
-// LINT_TAG A52475C1E7EB59CE42A56B65F7908915C375FFED86220B67702A375CF5AD5DD4
+// LINT_TAG 6A6787AFD8140BA8E269A6E8EAF83C8BB9B599583FBDC63C8A22F10F332D4043
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -4173,7 +4173,7 @@ public class TraceableConfigurationListService {
         List<DuplicateInventoryForSingleUseItemNumberResultDTO> duplicateInventoryForMatAllocList = new ArrayList<>();
         if("T".equals(itemMasterExt.getTreatInventoryAsSingleItem())) {
             duplicateInventoryForMatAllocList = traceableConfigurationListDAO.getDuplicateInventoryForLowerTCWarning(businessUnitList,
-                                                    request.getInventoryItemNumber(), request.getPartNumber(), request.getUlsn(), request.getUlRev());
+                                                    request.getInventoryItemNumber(), request.getPartNumber());
         }
         response.setDuplicateInventoryForSingleUseItemNumberList(duplicateInventoryForMatAllocList);
 
