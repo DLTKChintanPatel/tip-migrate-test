@@ -1,4 +1,4 @@
-// LINT_TAG 6BC20ADECD8C8C1B9897302C6A3A76C2B84BA6147D7DBEC08512C30CDB7FF7AD
+// LINT_TAG BBD19C2C721DA9128A1DB713B17268028799E7BD91C46FCEB5828FA1BA8A40F4
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2585,7 +2585,7 @@ class TcDetailController extends TraceableConfigurationController {
         var self = this;
         if ( this.massDataEntry || this.configurationComplete != true ) {
             if (!this.massDataEntry) {
-                this.completeValadations(self, self.snUpperLevel, false, true).then( e => {
+                this.completeValidations(self, self.snUpperLevel, false, true).then( e => {
                     console.log( self.snUpperLevel );
                     let params = {
                         "snUpperLevel": self.snUpperLevel,
@@ -2635,7 +2635,7 @@ class TcDetailController extends TraceableConfigurationController {
             } else {
                 this.getRealSelectedUpperLevels(true).then(results => {
                     let promises = results.map(upperLevel => {
-                        return this.completeValadations(self, upperLevel.snUpperLevel, false, false).then(success => {
+                        return this.completeValidations(self, upperLevel.snUpperLevel, false, false).then(success => {
                             upperLevel.validated = success;
                             return upperLevel;
                         });

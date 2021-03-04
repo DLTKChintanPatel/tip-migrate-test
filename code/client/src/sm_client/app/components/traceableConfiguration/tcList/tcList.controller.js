@@ -1,4 +1,4 @@
-// LINT_TAG DD77EFD42E57C9116DCBF13602E3D687E7A89F647D908F2F36E2EA214FE1685B
+// LINT_TAG 9923CF3B9DC50696BB2D3C5D38D3696B5A667B6F8A6CE447FE9E2847717EBA87
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -541,7 +541,7 @@ class TcListController extends TraceableConfigurationController {
         let message = this.getVariMessage("ALL_ELIGIBLE_TC_NOT_APPROVED_WILL_BE_APPROVED_UPON_SUCCESSFUL_VALIDATION");
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.clearPassFailCoolumn();
+                this.clearPassFailColumn();
                 this.massApprove();
             }
         });
@@ -602,7 +602,7 @@ class TcListController extends TraceableConfigurationController {
         let message = this.getVariMessage("ALL_ELIGIBLE_TC_NOT_COMPLETE_WILL_COMPLETE_UPON_SUCCESSFUL_VALIDATION");
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.clearPassFailCoolumn();
+                this.clearPassFailColumn();
                 this.massComplete();
             }
         });
@@ -616,7 +616,7 @@ class TcListController extends TraceableConfigurationController {
 
             this.getLowerLevelListForMassCompleteTc(listToComplete).then(() => {
                 listToComplete.forEach(record => {
-                    validationPromises.push(this.completeValadations(this, record, true, false).then( e => {
+                    validationPromises.push(this.completeValidations(this, record, true, false).then( e => {
                         if (e) {
                             tcToCompleteList.push(record);
                         } else {
@@ -678,7 +678,7 @@ class TcListController extends TraceableConfigurationController {
         }
     }
 
-    clearPassFailCoolumn() {
+    clearPassFailColumn() {
         this.domain.tcCompletionApprovalGridData.forEach(record => {
             record.passFail = null;
         });

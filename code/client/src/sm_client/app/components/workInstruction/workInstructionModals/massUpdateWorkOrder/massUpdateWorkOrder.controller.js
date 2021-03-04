@@ -1,4 +1,4 @@
-// LINT_TAG 247B187ED16CD3D0FA241C2E4D8F82E9E4F241EBBCB6F585665EF24E933BE55
+// LINT_TAG 65F83F7E55357AF7839990D9698D54784662995FC58E1BF335D68B9A70DF5258
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -214,12 +214,13 @@ class MassUpdateWorkOrderController {
             this.lowerGridData = this.upperToLowerMap[this.currentWorkOrder.workOrder];
         } else {
             let params = {
-                "workOrder":     this.currentWorkOrder.workOrder,
-                "stepOrder":     this.specificInstruction.stepOrder,
-                "stepOrderSub":  this.specificInstruction.stepOrderSub,
-                "routeRev":      this.currentWorkOrder.routeRev,
-                "operationCode": this.specificInstruction.operationCode,
-                "businessUnit":  this.userData.businessUnit
+                "workOrder":                this.currentWorkOrder.workOrder,
+                "stepOrder":                this.specificInstruction.stepOrder,
+                "stepOrderSub":             this.specificInstruction.stepOrderSub,
+                "routeRev":                 this.currentWorkOrder.routeRev,
+                "operationCode":            this.specificInstruction.operationCode,
+                "businessUnit":             this.userData.businessUnit,
+                "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
             };
             this.dataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {

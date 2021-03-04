@@ -1,4 +1,4 @@
-// LINT_TAG F1E2614484C8E965FF1DA7687AA271B7F51AB418B3C173A3FBA8D77330304A92
+// LINT_TAG AEE3406D70937E9A77990E0F039A2D4AA4E70B78A027EC17EC11C8C223AA0609
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1832,6 +1832,8 @@ class WOOpStepRelController extends WorkInstructionController {
         this.hasEditedSelectedStep = false;
         this.currentSelectedStep = null;
         this.enableEditOption = false;
+        let dataGrid = getGridInstance(this.selectCopyStepsGridContainer);
+        dataGrid.refresh();
     }
 
     saveTempCopySteps() {
@@ -1840,7 +1842,6 @@ class WOOpStepRelController extends WorkInstructionController {
             this.saveCopyStepsGridData = angular.copy(this.selectCopyStepsGridData);
             this.clearSelectedStep();
         });
-        dataGrid.refresh();
     }
 
     cancelTempCopySteps() {
@@ -1848,7 +1849,6 @@ class WOOpStepRelController extends WorkInstructionController {
         dataGrid.cancelEditData();
         this.selectCopyStepsGridData = angular.copy(this.saveCopyStepsGridData);
         this.clearSelectedStep();
-        dataGrid.refresh();
     }
 }
 
