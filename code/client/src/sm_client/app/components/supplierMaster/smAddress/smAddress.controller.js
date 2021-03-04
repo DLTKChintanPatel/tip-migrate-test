@@ -1,4 +1,4 @@
-// LINT_TAG 31CB45BD0F64D350163D1E274ADB4BFC8F147FF7B9886F0E52673447EAAA767
+// LINT_TAG 8D545106A3C3A09D2E4BDA3000F45C9A285F6320E4D63312D884D7BAC559EE73
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -355,7 +355,7 @@ class SmAddressController extends SupplierMasterController {
             {
                 "id":                "add1",
                 "elementType":       "mixedcaseinput",
-                "displayLabelID":    "ADDRESS",
+                "displayLabelID":    "ADDRESS_LINE_1",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,
@@ -398,7 +398,7 @@ class SmAddressController extends SupplierMasterController {
             {
                 "id":                "add2",
                 "elementType":       "mixedcaseinput",
-                "displayLabelID":    " ",
+                "displayLabelID":    "ADDRESS_LINE_2",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,
@@ -441,7 +441,7 @@ class SmAddressController extends SupplierMasterController {
             {
                 "id":                "add3",
                 "elementType":       "mixedcaseinput",
-                "displayLabelID":    " ",
+                "displayLabelID":    "ADDRESS_LINE_3",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,
@@ -484,7 +484,7 @@ class SmAddressController extends SupplierMasterController {
             {
                 "id":                "add4",
                 "elementType":       "mixedcaseinput",
-                "displayLabelID":    " ",
+                "displayLabelID":    "ADDRESS_LINE_4",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,
@@ -527,7 +527,7 @@ class SmAddressController extends SupplierMasterController {
             {
                 "id":                "add5",
                 "elementType":       "mixedcaseinput",
-                "displayLabelID":    " ",
+                "displayLabelID":    "ADDRESS_LINE_5",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,
@@ -570,7 +570,7 @@ class SmAddressController extends SupplierMasterController {
             {
                 "id":                "add6",
                 "elementType":       "mixedcaseinput",
-                "displayLabelID":    " ",
+                "displayLabelID":    "ADDRESS_LINE_6",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,
