@@ -1,4 +1,4 @@
-// LINT_TAG 49A59E8E971364AAE58127DEADF44E4BEE7B8E34BE6325B6D88BA1B9B8050D74
+// LINT_TAG D75EE2E43EBB0847DB9F3A26465219195BFF56239DCFC62828B25327431E5B0
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -33,9 +33,8 @@ class WOListController extends MasterDataController {
         }
 
         if (this.domain.getCurrentGridResults()) {
-            this.woListGridData = this.domain.getCurrentGridResults();
             this.mapSource = new DevExpress.data.DataSource( {
-                "store":    this.woListGridData,
+                "store":    this.domain.getOriginalGridData().splice(),
                 "paginate": false
             } );
         } else {
@@ -111,7 +110,7 @@ class WOListController extends MasterDataController {
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e, true);
             var dataGrid = getGridInstance( this.woListGridContainer );
-            if ( this.domain.getCurrentGridResults().length > 0 ) {
+            if ( this.domain.getOriginalGridData().length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -245,7 +244,7 @@ class WOListController extends MasterDataController {
             }
         });
 
-        this.woListGridData.forEach(item => {
+        this.domain.originalGridData.forEach(item => {
             let found = workOrderList.find(item2 => item.workOrder == item2);
             if (found) {
                 item.priority = null;
@@ -263,7 +262,7 @@ class WOListController extends MasterDataController {
             }
         });
 
-        this.woListGridData.forEach(item => {
+        this.domain.originalGridData.forEach(item => {
             let found = sfePriorityList.find(item2 => item.workOrder == item2.workOrder);
             if (found) {
                 item.priority = found.priority;

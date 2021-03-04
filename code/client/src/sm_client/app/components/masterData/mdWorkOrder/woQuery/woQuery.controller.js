@@ -1,4 +1,4 @@
-// LINT_TAG FE0544D9FD6975D31F33F964AB9B8BB49FB269B2C0ED16FE819FC19BC735DDF8
+// LINT_TAG 7AA7601F952F413FFC5D9C8BB791E9B0537021BE757CBB8236B7867E87BDA4E6
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -172,7 +172,8 @@ class WOQueryController extends MasterDataController {
                 self.workOrderQueryResult.forEach( function(elem) {
                     self.convertDates(elem);
                 } );
-                self.domain.setCurrentGridResults(self.workOrderQueryResult);
+                self.domain.setOriginalGridData(self.workOrderQueryResult);
+                self.domain.setCurrentGridResults(angular.copy(self.workOrderQueryResult));
                 self.domain.setIsWoUpdating(false);
                 self.domain.setIsWoCreating(false);
                 self.domain.active = self.dataObject.mdActive;

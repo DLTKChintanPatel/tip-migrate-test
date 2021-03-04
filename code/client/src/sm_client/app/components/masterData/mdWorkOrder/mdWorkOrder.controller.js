@@ -1,4 +1,4 @@
-// LINT_TAG CFEF28B6AD0892A0CC859501B5772605D3216AA3AC23EC68ADB93CAC8D4E4A71
+// LINT_TAG 72180558343CBFA753AE6DFE08F9760309C96E7A0B7502525CEDB7CAD4B7070D
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -198,6 +198,10 @@ class MDWorkOrderController extends MasterDataController {
                         this.warningMessage = data.data.message;
                         angular.element('#workOrderDetailsWarningModal').modal('show');
                     } else {
+                        let index = this.domain.originalGridData.indexOf(this.domain.selectedListRow);
+                        if (index >= 0) {
+                            this.domain.originalGridData.splice(index, 1);
+                        }
                         this.domain.currentGridResults.splice(this.domain.currentWoRecordIndex, 1);
                         if (this.domain.currentGridResults.length == 0) {
                             this.domain.currentWoRecordIndex = -1;
@@ -373,6 +377,10 @@ class MDWorkOrderController extends MasterDataController {
                             this.warningMessage = data.data.message;
                             angular.element("#workOrderDetailsWarningModal").modal("show");
                         } else {
+                            let index = this.domain.originalGridData.indexOf(this.domain.selectedListRow);
+                            if (index >= 0) {
+                                this.domain.originalGridData.splice(index, 1);
+                            }
                             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
                                 let rowIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
                                 if (rowIndex > -1) {
