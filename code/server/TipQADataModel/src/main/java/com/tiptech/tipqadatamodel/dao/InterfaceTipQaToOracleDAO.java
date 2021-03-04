@@ -2235,13 +2235,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    private List<Object[]> getSpecificSubInvList(Session session, Object[] locationControlRecord, RiPoDistributions riPoDistributions, Date now, Long orgId, String subInvLoc) {
+    private List<Object[]> getSpecificSubInvList(Session session, Object[] locationControlRecord, RiPoDistributions riPoDistributions, Date now, Long orgId, String subInvLoc, String subInventoryLocBin) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append(" select INVENTORY_LOCATION_ID, PHYSICAL_LOCATION_ID ");
         sql.append(" from APPS.MTL_ITEM_LOCATIONS ");
         sql.append(" where ORGANIZATION_ID = :orgId ");
         sql.append(" and SUBINVENTORY_CODE = :subInvLoc ");
-        if(locationControlRecord[4] != null) {
+        if(locationControlRecord[4] != null || subInventoryLocBin != null) {
             sql.append(" and SEGMENT1 = :segment1 ");
             sql.append(" and (DISABLE_DATE is null or DISABLE_DATE > :now) ");
         }
@@ -2268,6 +2268,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         query.setParameter("orgId", orgId);
         if(locationControlRecord[4] != null) {
             query.setParameter("segment1", locationControlRecord[4]);
+            query.setParameter("now", now);
+        } else if (subInventoryLocBin != null) {
+            query.setParameter("segment1", subInventoryLocBin);
             query.setParameter("now", now);
         }
         if(locationControlRecord[5] != null) {
@@ -2317,7 +2320,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     private Long populateTaskProjectLocator(Session session, Object[] locationControlRecord, Date now, String pLocDelimiter, String subInvLoc, boolean useProjectTask,
                                             Object[] baseSubInv, RiPoDistributions riPoDistributions, String subInventoryLocBin ,Long orgId, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
 //        BigDecimal locatorId = null;
-        List<Object[]> specificSubInv = getSpecificSubInvList(session, locationControlRecord, riPoDistributions, now, orgId, subInvLoc);
+        List<Object[]> specificSubInv = getSpecificSubInvList(session, locationControlRecord, riPoDistributions, now, orgId, subInvLoc, subInventoryLocBin);
         Long locatorIdForProject = 0L;
 //        if(!specificSubInv.isEmpty()) {
 //            locatorId = (BigDecimal) specificSubInv.get(0)[0];
