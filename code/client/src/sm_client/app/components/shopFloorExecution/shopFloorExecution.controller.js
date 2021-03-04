@@ -1,4 +1,4 @@
-// LINT_TAG BBD3736CE85E315626CED22F0FF5C27B158171D2B58C974FE0EE75ADC259281C
+// LINT_TAG 5B7A93E2D915703B66DA75648EDBA3A3119B898E38CBC92088B5F2F637FDC98C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1467,6 +1467,13 @@ class ShopFloorExecutionController extends ComponentController {
                                         if (this.stepOrderChangeNotification) {
                                             this.refreshSfeOperationQuickGrid();
                                         }
+                                    });
+                                } else {
+                                    let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
+                                    message = message.replace('%wo%', selectedWorkOrderData.workOrder);
+                                    this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                        this.domain.sfeViewOnly = true;
+                                        this.domain.disableWOButtons = true;
                                     });
                                 }
                             }
