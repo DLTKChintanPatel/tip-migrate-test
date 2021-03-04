@@ -1,5 +1,5 @@
 
-// LINT_TAG 7521A31D17E3FF48B141EDEB2434CEFF9F06E16C4ED134796A534F793871FDD4
+// LINT_TAG AB223885FBEC85B17F1F01F9FB01600908BCA39F9EDE209432F812734BEED2F7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8425,6 +8425,10 @@ class DataService {
 
     updateManufacturingPlanForMfg(params) {
         return this.doPut("gd/updateManufacturingPlan", params);
+    }
+
+    downloadMfgPlanReport(params) {
+        return this.doPut("gd/getManufacturingPlanReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
     getSummaryChangesForPlan(params) {
