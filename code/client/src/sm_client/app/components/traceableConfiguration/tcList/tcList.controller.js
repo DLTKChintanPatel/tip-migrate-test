@@ -1,4 +1,4 @@
-// LINT_TAG 4CD8029877FDDE170B76727EAA9D28230476E7441165335D190AB3F70470F32A
+// LINT_TAG 9923CF3B9DC50696BB2D3C5D38D3696B5A667B6F8A6CE447FE9E2847717EBA87
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -541,7 +541,7 @@ class TcListController extends TraceableConfigurationController {
         let message = this.getVariMessage("ALL_ELIGIBLE_TC_NOT_APPROVED_WILL_BE_APPROVED_UPON_SUCCESSFUL_VALIDATION");
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.clearPassFailCollumn();
+                this.clearPassFailColumn();
                 this.massApprove();
             }
         });
@@ -602,7 +602,7 @@ class TcListController extends TraceableConfigurationController {
         let message = this.getVariMessage("ALL_ELIGIBLE_TC_NOT_COMPLETE_WILL_COMPLETE_UPON_SUCCESSFUL_VALIDATION");
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.clearPassFailCollumn();
+                this.clearPassFailColumn();
                 this.massComplete();
             }
         });
@@ -678,7 +678,7 @@ class TcListController extends TraceableConfigurationController {
         }
     }
 
-    clearPassFailCollumn() {
+    clearPassFailColumn() {
         this.domain.tcCompletionApprovalGridData.forEach(record => {
             record.passFail = null;
         });
