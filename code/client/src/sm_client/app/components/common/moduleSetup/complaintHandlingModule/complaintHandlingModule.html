@@ -113,6 +113,12 @@
                     <div>
                         <div class="row">
                             <label>
+                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.complaintHandling.allowProcWc"></div>
+                                {{vm.vari[0].ALLOW_PROCESS_FROM_NEW}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
                                 <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.complaintHandling.allowProcWe"></div>
                                 {{vm.vari[0].ALLOW_PROCESS_FROM_WE}}
                             </label>
