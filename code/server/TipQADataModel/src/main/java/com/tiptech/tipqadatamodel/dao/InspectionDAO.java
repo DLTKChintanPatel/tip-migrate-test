@@ -1808,16 +1808,24 @@ public class InspectionDAO extends BaseDAO {
         sb.append( tableName + " c " );
         switch ( criteriaType ) {
             case "C":
-                sb.append( " , ip_comm_to_crit x,  ip_comm_to_crit_ext x1 " );
+                sb.append( " , ip_comm_to_crit x " );
+                sb.append(" LEFT JOIN  ip_comm_to_crit_ext x1 on ");
+                sb.append(" (x.IP_COMM_TO_CRIT_PK = x1.IP_COMM_TO_CRIT_PK) ");
                 break;
             case "P":
-                sb.append( " , ip_pgrp_to_crit x,  ip_pgrp_to_crit_ext x1 " );
+                sb.append( " , ip_pgrp_to_crit x " );
+                sb.append(" LEFT JOIN  ip_pgrp_to_crit_ext x1 on ");
+                sb.append(" (x.IP_PGRP_TO_CRIT_PK = x1.IP_PGRP_TO_CRIT_PK) ");
                 break;
             case "R":
-                sb.append( " , ip_process_to_crit x,  ip_process_to_crit_ext x1 " );
+                sb.append( " , ip_process_to_crit x " );
+                sb.append(" LEFT JOIN  ip_process_to_crit_ext x1 on ");
+                sb.append(" (x.IP_PROCESS_TO_CRIT_PK = x1.IP_PROCESS_TO_CRIT_PK) ");
                 break;
             case "O":
-                sb.append( " , ip_operation_to_crit x,  ip_operation_to_crit_ext x1 " );
+                sb.append( " , ip_operation_to_crit x" );
+                sb.append(" LEFT JOIN  ip_operation_to_crit_ext x1 on ");
+                sb.append(" (x.IP_OPERATION_TO_CRIT_PK = x1.IP_OPERATION_TO_CRIT_PK) ");
                 break;
             default:
                 break;
@@ -1839,7 +1847,7 @@ public class InspectionDAO extends BaseDAO {
                 } else {
                     sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
                 }
-                sb.append(" AND (x.IP_COMM_TO_CRIT_PK = x1.IP_COMM_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
+                sb.append(" AND (x1.R_STATUS = 'A' or x1.R_STATUS IS NULL or x1.R_STATUS = '') ");
                 break;
             case "P":
                 sb.append( " AND (x.part_group = :PART_GROUP)  " );
@@ -1854,7 +1862,7 @@ public class InspectionDAO extends BaseDAO {
                     sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
                 }
 
-                sb.append(" AND (x.IP_PGRP_TO_CRIT_PK = x1.IP_PGRP_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
+                sb.append(" AND (x1.R_STATUS = 'A' or x1.R_STATUS IS NULL or x1.R_STATUS = '') ");
                 break;
             case "R":
                 sb.append( " AND (x.process_code in (:PROCESS_CODE)) " );
@@ -1863,11 +1871,11 @@ public class InspectionDAO extends BaseDAO {
                 } else {
                     sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
                 }
-                sb.append(" AND (x.IP_PROCESS_TO_CRIT_PK = x1.IP_PROCESS_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
+                sb.append(" AND (x1.R_STATUS = 'A' or x1.R_STATUS IS NULL or x1.R_STATUS = '') ");
                 break;
             case "O":
                 sb.append( " AND (x.operation_code = :OPERATION_CODE) " );
-                sb.append(" AND (x.IP_OPERATION_TO_CRIT_PK = x1.IP_OPERATION_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
+                sb.append(" AND (x1.R_STATUS = 'A' or x1.R_STATUS IS NULL or x1.R_STATUS = '') ");
                 break;
             default:
                 break;
