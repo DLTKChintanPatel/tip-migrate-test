@@ -1,4 +1,4 @@
-// LINT_TAG 1C84349E85C67933FC9D030B99CC3FAF3409F44B1B8E50C9E1AD67C5D2165C8F
+// LINT_TAG 4EDCFAD390CB2216437FFF9F8398658E80DDCD94895532C18755E7DC0993BFCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -153,7 +153,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedList;
@@ -1242,29 +1241,7 @@ public class WorkOrderService {
         ObjectMapper objectMapper = new ObjectMapper();
         List<File> cleanupList = new ArrayList<>();
         List<GWorkOrderOperationStepsDTO> stepList = objectMapper.readValue(req.getSelectedWorkOrderSteps(), new TypeReference<List<GWorkOrderOperationStepsDTO>>() {});
-        Comparator<GWorkOrderOperationStepsDTO> comparator = new Comparator<GWorkOrderOperationStepsDTO>() {
-            @Override
-            public int compare(GWorkOrderOperationStepsDTO left, GWorkOrderOperationStepsDTO right) {
-                long retval  = left.getChangeEventNum() - right.getChangeEventNum();
-                if ( retval == 0 ) {
-                    retval = left.getStepOrder() - right.getStepOrder();
-                    if ( retval == 0 ) {
-                        retval = left.getStepOrderSub() - right.getStepOrderSub();
-                        if ( retval == 0 ) {
-                            retval = -1 * left.getRStatus().compareTo(right.getRStatus()); // I before A
-                        }
-                    }
-                }
-                int result = 0;
-                if (retval > 0) {
-                    result = 1;
-                } else if (retval < 0) {
-                    result = -1;
-                }
-                return result;
-            }
-        };
-        Collections.sort(stepList, comparator);
+        Collections.sort(stepList, GWorkOrderOperationStepsDTO.opStepComparatorByStepSubStepAndChangeEvent);
         if (stepList.size() == req.getAllStepCount()) {
             isAllStepInclude = true;
         }
@@ -1952,6 +1929,7 @@ public class WorkOrderService {
                 }
             } // end of for across changeEvents
         }
+        resList.sort(GWorkOrderOperationStepsDTO.opStepComparatorByStepSubStepAndChangeEvent);
         response.setOpSteps(resList);
         return response;
     }
