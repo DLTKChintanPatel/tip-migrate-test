@@ -9588,6 +9588,13 @@ class DataService {
         return this.doPut('nc/checkSerialsForNcHoldStatus', params);
     }
 
+    getOperatorStatus(params) {
+        return this.doPut('SFEDashboard/getOperatorStatus', params);
+    }
+
+    getDashboardTrendData(params) {
+        return this.doPut('SFEDashboard/getDashboardTrendData', params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

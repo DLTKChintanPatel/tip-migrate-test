@@ -24,7 +24,7 @@ System.config({
 
   map: {
     "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@0.9.3",
-    "DevExpress": "npm:devextreme@20.2.5",
+    "DevExpress": "npm:devextreme@20.1.4",
     "angular": "github:angular/bower-angular@1.6.4",
     "angular-animate": "github:angular/bower-angular-animate@1.6.4",
     "angular-mocks": "npm:angular-mocks@1.6.4",
@@ -468,28 +468,14 @@ System.config({
     "npm:devexpress-diagram@1.0.5": {
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
-    "npm:devextreme-quill@0.9.8": {
-      "buffer": "github:jspm/nodelibs-buffer@0.1.1",
-      "core-js": "npm:core-js@3.8.3",
-      "eventemitter3": "npm:eventemitter3@4.0.7",
-      "lodash.clonedeep": "npm:lodash.clonedeep@4.5.0",
-      "lodash.isequal": "npm:lodash.isequal@4.5.0",
-      "lodash.merge": "npm:lodash.merge@4.6.2",
-      "parchment": "npm:parchment@2.0.0-dev.2",
-      "process": "github:jspm/nodelibs-process@0.1.2",
-      "quill-delta": "npm:quill-delta@4.2.2"
-    },
-    "npm:devextreme@20.2.5": {
-      "crypto": "github:jspm/nodelibs-crypto@0.1.0",
+    "npm:devextreme@20.1.4": {
       "devexpress-diagram": "npm:devexpress-diagram@1.0.5",
       "devexpress-gantt": "npm:devexpress-gantt@1.0.3",
-      "devextreme-quill": "npm:devextreme-quill@0.9.8",
       "fs": "github:jspm/nodelibs-fs@0.1.2",
       "jszip": "npm:jszip@3.4.0",
       "path": "github:jspm/nodelibs-path@0.1.0",
-      "preact": "npm:preact@10.5.12",
       "process": "github:jspm/nodelibs-process@0.1.2",
-      "rrule": "npm:rrule@2.6.6",
+      "quill": "npm:quill@1.3.7",
       "showdown": "npm:showdown@1.9.1",
       "systemjs-json": "github:systemjs/plugin-json@0.1.2",
       "turndown": "npm:turndown@6.0.0"
@@ -1008,10 +994,20 @@ System.config({
       "process": "github:jspm/nodelibs-process@0.1.2",
       "yargs": "npm:yargs@12.0.5"
     },
-    "npm:quill-delta@4.2.2": {
-      "fast-diff": "npm:fast-diff@1.2.0",
-      "lodash.clonedeep": "npm:lodash.clonedeep@4.5.0",
-      "lodash.isequal": "npm:lodash.isequal@4.5.0"
+    "npm:quill-delta@3.6.3": {
+      "deep-equal": "npm:deep-equal@1.1.1",
+      "extend": "npm:extend@3.0.2",
+      "fast-diff": "npm:fast-diff@1.1.2"
+    },
+    "npm:quill@1.3.7": {
+      "buffer": "github:jspm/nodelibs-buffer@0.1.1",
+      "clone": "npm:clone@2.1.2",
+      "deep-equal": "npm:deep-equal@1.1.1",
+      "eventemitter3": "npm:eventemitter3@2.0.3",
+      "extend": "npm:extend@3.0.2",
+      "parchment": "npm:parchment@1.1.4",
+      "process": "github:jspm/nodelibs-process@0.1.2",
+      "quill-delta": "npm:quill-delta@3.6.3"
     },
     "npm:randombytes@2.1.0": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
@@ -1099,11 +1095,6 @@ System.config({
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "hash-base": "npm:hash-base@3.0.4",
       "inherits": "npm:inherits@2.0.1"
-    },
-    "npm:rrule@2.6.6": {
-      "luxon": "npm:luxon@1.25.0",
-      "process": "github:jspm/nodelibs-process@0.1.2",
-      "tslib": "npm:tslib@1.14.1"
     },
     "npm:safe-buffer@5.1.2": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1"

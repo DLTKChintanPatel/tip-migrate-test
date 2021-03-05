@@ -1295,7 +1295,12 @@ class AppController extends ComponentController {
 
     updateDocumentTitleDefault() {
         document.title = "TIPQA";
-        this.$state.go("app.dashboard");
+        if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+            this.$state.go("app.sfedashboard");
+        } else {
+            this.$state.go("app.dashboard");
+        }
+
     }
 
     switchApplication(moduleId, confirm) {
