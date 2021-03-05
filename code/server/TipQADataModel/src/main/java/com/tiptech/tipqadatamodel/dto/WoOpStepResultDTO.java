@@ -77,7 +77,7 @@ public class WoOpStepResultDTO {
     private String preventIfPriorIncomplete;
     private String commonOperation;
     private String cloneAssociatedSpecInst;
-    private String Operator;
+    private String operator;
 
 
     public WoOpStepResultDTO () {
@@ -529,16 +529,16 @@ public class WoOpStepResultDTO {
     }
 
     public String getOperator() {
-        return Operator;
+        return operator;
     }
 
     public void setOperator(String operator) {
-        Operator = operator;
+        this.operator = operator;
     }
 
     @Override
     public String toString() {
-        return "WoOpStepResultDTO{" + "workOrder=" + workOrder + ", stepSn=" + stepSn + ", groupId=" + groupId + ", routeRev=" + routeRev + ", operationCode=" + operationCode + ", stepOrder=" + stepOrder + ", altOperation=" + altOperation + ", operationHours=" + operationHours + ", businessUnit=" + businessUnit + ", workCenter=" + workCenter + ", operationStatus=" + operationStatus + ", deptCode=" + deptCode + ", reworkType=" + reworkType + ", processCode=" + processCode + ", toolNum=" + toolNum + ", priorityOverrideType=" + priorityOverrideType + ", skillLevel=" + skillLevel + ", launchExternalType=" + launchExternalType + ", stepOrderDesc=" + stepOrderDesc + ", RStatus=" + RStatus + ", whoModifiedStep=" + whoModifiedStep + ", dateModifiedStep=" + dateModifiedStep + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", hostItemid=" + hostItemid + ", stepOrderSub=" + stepOrderSub + ", fromHost=" + fromHost + ", reworkStep=" + reworkStep + ", stepOrderMtsn=" + stepOrderMtsn + ", stepOrderAttachmentGrp=" + stepOrderAttachmentGrp + ", opControlInspection=" + opControlInspection + ", opControlManufacturing=" + opControlManufacturing + ", opControlOsp=" + opControlOsp + ", qtyAccepted=" + qtyAccepted + ", qtyScrap=" + qtyScrap + ", qtyNcr=" + qtyNcr + ", qtyMfg=" + qtyMfg + ", GWorkOrderOperStepsPk=" + GWorkOrderOperStepsPk + ", opcodeRevision=" + opcodeRevision + ", preventIfPriorIncomplete=" + preventIfPriorIncomplete + ", operationDesc=" + operationDesc + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", planApprovalStatus=" + planApprovalStatus + '}';
+        return "WoOpStepResultDTO{" + "workOrder=" + workOrder + ", stepSn=" + stepSn + ", groupId=" + groupId + ", routeRev=" + routeRev + ", operationCode=" + operationCode + ", stepOrder=" + stepOrder + ", altOperation=" + altOperation + ", operationHours=" + operationHours + ", businessUnit=" + businessUnit + ", workCenter=" + workCenter + ", operationStatus=" + operationStatus + ", deptCode=" + deptCode + ", reworkType=" + reworkType + ", processCode=" + processCode + ", toolNum=" + toolNum + ", priorityOverrideType=" + priorityOverrideType + ", skillLevel=" + skillLevel + ", launchExternalType=" + launchExternalType + ", stepOrderDesc=" + stepOrderDesc + ", RStatus=" + RStatus + ", whoModifiedStep=" + whoModifiedStep + ", dateModifiedStep=" + dateModifiedStep + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", hostItemid=" + hostItemid + ", stepOrderSub=" + stepOrderSub + ", fromHost=" + fromHost + ", reworkStep=" + reworkStep + ", stepOrderMtsn=" + stepOrderMtsn + ", stepOrderAttachmentGrp=" + stepOrderAttachmentGrp + ", opControlInspection=" + opControlInspection + ", opControlManufacturing=" + opControlManufacturing + ", opControlOsp=" + opControlOsp + ", qtyAccepted=" + qtyAccepted + ", qtyScrap=" + qtyScrap + ", qtyNcr=" + qtyNcr + ", qtyMfg=" + qtyMfg + ", GWorkOrderOperStepsPk=" + GWorkOrderOperStepsPk + ", opcodeRevision=" + opcodeRevision + ", preventIfPriorIncomplete=" + preventIfPriorIncomplete + ", operationDesc=" + operationDesc + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", planApprovalStatus=" + planApprovalStatus +  ", operator=" + operator +'}';
     }
     
     

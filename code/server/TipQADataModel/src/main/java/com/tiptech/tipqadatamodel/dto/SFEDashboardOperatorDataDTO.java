@@ -4,102 +4,94 @@ package com.tiptech.tipqadatamodel.dto;
 import java.math.BigDecimal;
 
 public class SFEDashboardOperatorDataDTO {
-    private Long LoginId;
-    private String Supervisor;
-    private Long PartNumber;
-    private Long WorkOrder;
-    private Long CLOCK_IN_OUT_TIME;
-    private Long Operator;
-    private Long Operator_Code;
-    private Long Operation_Status;
-    private Long Duration;
-    private Long Standard;
+    private Long loginId;
+    private String supervisor;
+    private Long partNumber;
+    private Long workOrder;
+    private Long clock_In_Out_Time;
+    private Long operator;
+    private Long operatorCode;
+    private Long operationStatus;
+    private Long duration;
+    private Long standard;
 
     public Long getLoginId() {
-        return LoginId;
+        return loginId;
     }
 
     public void setLoginId(Long loginId) {
-        LoginId = loginId;
+        this.loginId = loginId;
     }
 
     public String getSupervisor() {
-        return Supervisor;
+        return supervisor;
     }
 
     public void setSupervisor(String supervisor) {
-        Supervisor = supervisor;
+        this.supervisor = supervisor;
     }
 
     public Long getPartNumber() {
-        return PartNumber;
+        return partNumber;
     }
 
     public void setPartNumber(Long partNumber) {
-        PartNumber = partNumber;
+        this.partNumber = partNumber;
     }
 
     public Long getWorkOrder() {
-        return WorkOrder;
+        return workOrder;
     }
 
     public void setWorkOrder(Long workOrder) {
-        WorkOrder = workOrder;
+        this.workOrder = workOrder;
     }
 
-    public Long getCLOCK_IN_OUT_TIME() {
-        return CLOCK_IN_OUT_TIME;
+    public Long getClock_In_Out_Time() {
+        return clock_In_Out_Time;
     }
 
-    public void setCLOCK_IN_OUT_TIME(Long CLOCK_IN_OUT_TIME) {
-        this.CLOCK_IN_OUT_TIME = CLOCK_IN_OUT_TIME;
+    public void setClock_In_Out_Time(Long clock_In_Out_Time) {
+        this.clock_In_Out_Time = clock_In_Out_Time;
     }
 
     public Long getOperator() {
-        return Operator;
+        return operator;
     }
 
     public void setOperator(Long operator) {
-        Operator = operator;
+        this.operator = operator;
     }
 
-    public Long getOperator_Code() {
-        return Operator_Code;
+    public Long getOperatorCode() {
+        return operatorCode;
     }
 
-    public void setOperator_Code(Long operator_Code) {
-        Operator_Code = operator_Code;
+    public void setOperatorCode(Long operatorCode) {
+        this.operatorCode = operatorCode;
     }
 
-    public Long getOperation_Status() {
-        return Operation_Status;
+    public Long getOperationStatus() {
+        return operationStatus;
     }
 
-    public void setOperation_Status(Long operation_Status) {
-        Operation_Status = operation_Status;
+    public void setOperationStatus(Long operationStatus) {
+        this.operationStatus = operationStatus;
     }
 
     public Long getDuration() {
-        return Duration;
+        return duration;
     }
 
     public void setDuration(Long duration) {
-        Duration = duration;
+        this.duration = duration;
     }
 
     public Long getStandard() {
-        return Standard;
+        return standard;
     }
 
     public void setStandard(Long standard) {
-        Standard = standard;
+        this.standard = standard;
     }
-
-    public SFEDashboardOperatorDataDTO(){}
-
-    public SFEDashboardOperatorDataDTO ( Object[] element ) {
-//
-    }
-
-
 }
