@@ -1,4 +1,4 @@
-// LINT_TAG 2588D39A9990AF23844F0172CE1326A764D22FE3146A17E53B8A033CB11CA7A2
+// LINT_TAG 9C33C459D4C5822A5E1B6C2149BB66D34191D61C3B8A199454F3EB7679F3ED47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,13 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GDllCodes;
 import com.tiptech.tipqadatamodel.dto.GDllCodeTypesDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -27,6 +20,14 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -129,12 +130,18 @@ public class GDllCodesDAO {
     
     public List<GDllCodeTypesDTO> getGDllCodeTypes(String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT GDFR.DLL_FORM_SN, GDCT.* \n"
-                + "FROM G_DLL_FORMCODE_REL GDFR, G_DLL_CODETYPES GDCT \n"
-                + "WHERE GDFR.CODETYPE_SN = GDCT.CODETYPE_SN \n"
-                + "AND GDFR.BUSINESS_UNIT = GDCT.BUSINESS_UNIT \n"
-                + "AND GDFR.BUSINESS_UNIT = :BU \n"
-                + "ORDER BY GDCT.CODE_NAME");
+        sql.append("SELECT GDFR.DLL_FORM_SN, \n");
+        sql.append("       GDCT.CODE_TYPE_SN, \n");
+        sql.append("       GDCT.CODE_NAME, \n");
+        sql.append("       GDCT.CODE_LENGTH, \n");
+        sql.append("       GDCT.DESC_LENGTH, \n");
+        sql.append("       GDCT.BUSINESS_UNIT, \n");
+        sql.append("       GDCT.G_DLL_CODE_TYPES_PK \n");
+        sql.append("FROM G_DLL_FORMCODE_REL GDFR, G_DLL_CODETYPES GDCT \n");
+        sql.append("WHERE GDFR.CODETYPE_SN = GDCT.CODETYPE_SN \n");
+        sql.append("AND GDFR.BUSINESS_UNIT = GDCT.BUSINESS_UNIT \n");
+        sql.append("AND GDFR.BUSINESS_UNIT = :BU \n");
+        sql.append("ORDER BY GDCT.CODE_NAME");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

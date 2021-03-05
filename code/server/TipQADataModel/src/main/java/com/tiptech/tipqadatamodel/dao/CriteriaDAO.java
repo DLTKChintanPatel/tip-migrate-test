@@ -1,4 +1,4 @@
-// LINT_TAG F860A7854929F065683ABF954AE29CE9D2FE1BAE210FACA58A3CD80DDB0124F6
+// LINT_TAG F7A9DC2D495E495B0EE0B05E0C809EC2AF38519BB04EED0E96D7B95E913876B7
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -59,6 +59,10 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -68,10 +72,6 @@ import java.util.List;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 
 @Repository(value = "CriteriaDAO")
 @Transactional
@@ -369,7 +369,30 @@ public class CriteriaDAO extends BaseDAO{
     
     public List<AmCriteria> getSpecificCritForAudit(List<String> businessUnits, String supplier, String siteCode, String location, String auditType, List<String> partNumbers){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT * \n");
+        sql.append("SELECT AM_CRITERIA.AUDIT_TYPE, \n");
+        sql.append("       AM_CRITERIA.SUPPLIER, \n");
+        sql.append("       AM_CRITERIA.PROCESS_CODE, \n");
+        sql.append("       AM_CRITERIA.LOCATION, \n");
+        sql.append("       AM_CRITERIA.PART_NUMBER, \n");
+        sql.append("       AM_CRITERIA.CRIT_SN, \n");
+        sql.append("       AM_CRITERIA.CRIT_CODE, \n");
+        sql.append("       AM_CRITERIA.CRIT_DESC, \n");
+        sql.append("       AM_CRITERIA.CRIT_REV, \n");
+        sql.append("       AM_CRITERIA.CRIT_DATE, \n");
+        sql.append("       AM_CRITERIA.CRIT_CODE_ORDER, \n");
+        sql.append("       AM_CRITERIA.WHO_MODIFIED, \n");
+        sql.append("       AM_CRITERIA.SKILL_LEVEL, \n");
+        sql.append("       AM_CRITERIA.INST_MTSN, \n");
+        sql.append("       AM_CRITERIA.MIN_SCORE, \n");
+        sql.append("       AM_CRITERIA.MAX_SCORE, \n");
+        sql.append("       AM_CRITERIA.WEIGHT, \n");
+        sql.append("       AM_CRITERIA.PASS_FAIL_REQUIRED, \n");
+        sql.append("       AM_CRITERIA.R_STATUS, \n");
+        sql.append("       AM_CRITERIA.ATTACHMENT_GRP, \n");
+        sql.append("       AM_CRITERIA.BUSINESS_UNIT, \n");
+        sql.append("       AM_CRITERIA.ATTACHMENT_GRP_TEMPLATE, \n");
+        sql.append("       AM_CRITERIA.SITE_CODE, \n");
+        sql.append("       AM_CRITERIA.AM_CRITERIA_PK \n");
         sql.append(" FROM AM_CRITERIA \n");
         sql.append(" WHERE ( \n");
         if(!isNullorEmpty(auditType)){
