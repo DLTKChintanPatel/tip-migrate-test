@@ -1,4 +1,4 @@
-// LINT_TAG 932C29699C6D70FDD41A4B0B8FC7FA4E1F21CBD811041FAEC7C329C4E33BC1FA
+// LINT_TAG F2F70818F794480AC9DF55F31D2B8C42E2434D6EB09E0E6505FEE8C52C353171
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -48,13 +48,17 @@ class MassUpdateWorkOrderController {
                     this.instructionData = data;
                     this.setAttachment();
                     this.timeout(() => {
-                        if (initializing) {
-                            this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
-                            this.instructionToUpdate = this.instructionData.instructionConcatenated.memoText;
+                        if (this.changeEventMassUpdateData == null) {
+                            if (initializing) {
+                                this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
+                                this.instructionToUpdate = this.instructionData.instructionConcatenated.memoText;
+                            } else {
+                                let instruction = this.instructionData.instructionConcatenated.memoText;
+                                instruction += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>";
+                                this.specificInstructionText = instruction + this.instructionToUpdate;
+                            }
                         } else {
-                            let instruction = this.instructionData.instructionConcatenated.memoText;
-                            instruction += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>";
-                            this.specificInstructionText = instruction + this.instructionToUpdate;
+                            this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
                         }
                     }, 0);
                     this.attachmentSettings.attachmentGrp = 0;
@@ -113,8 +117,10 @@ class MassUpdateWorkOrderController {
         this.mtsnToHtmlMap = {};
         this.specificInstructionText = "";
         this.instructionToUpdate = "";
-        this.workOrder = this.specificInstruction.workOrder;
-        this.getSpecificInstructions(this.specificInstruction, true);
+        if (this.specificInstruction) {
+            this.workOrder = this.specificInstruction.workOrder;
+            this.getSpecificInstructions(this.specificInstruction, true);
+        }
         this.loadWorkOrder();
         this.setAttachment(0, this.userData.businessUnit);
     }
