@@ -180,7 +180,11 @@
         <comment>Detect alternate BOM items associated to an Alternate Operation</comment>
       </column>
     </property>
-  </class>
+    <property name="operator" type="string">
+      <column length="8" name="OPERATOR" >
+        <comment>Operator: The reference login id of the operator.</comment>
+      </column>
+    </property>  </class>
 
   <database-object>
     <create>
@@ -188,7 +192,6 @@
     </create>
     <drop></drop>
   </database-object>
-
 
   <database-object>
     <create>
