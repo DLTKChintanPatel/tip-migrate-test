@@ -1,4 +1,4 @@
-// LINT_TAG D75EE2E43EBB0847DB9F3A26465219195BFF56239DCFC62828B25327431E5B0
+// LINT_TAG 6AC8AF6A5CCE26EA822FBD4DEB64F13C1DFF0821848B2ECC870F60DC85D61C31
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -32,14 +32,10 @@ class WOListController extends MasterDataController {
             } );
         }
 
-        if (this.domain.getCurrentGridResults()) {
-            this.mapSource = new DevExpress.data.DataSource( {
-                "store":    this.domain.getOriginalGridData().splice(),
-                "paginate": false
-            } );
-        } else {
-            this.woListGridData = [];
-        }
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.getOriginalGridData().slice(),
+            "paginate": false
+        });
 
         $scope.$on( 'tip:logout', () => {
             $log.info("woList tip:logout");
@@ -120,7 +116,7 @@ class WOListController extends MasterDataController {
                     e.component.selectRowsByIndexes( 0 );
                     if ( e.component.getSelectedRowsData( 0 )[0] ) {
                         self.domain.setSelectedListRow( e.component.getSelectedRowsData( 0 )[0] );
-                        this.woRowData = e.component.getSelectedRowsData( 0 )[0];
+                        self.domain.currentWoRecordIndex = 0;
                     }
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
@@ -137,13 +133,8 @@ class WOListController extends MasterDataController {
                         .done( function ( items ) {
                             $log.info( 'My filtered datasource', items );
                             self_.domain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.domain.currentWoRecordIndex = 0;
-                                //self_.setRecord( ( self_.domain.getCurrentGridResults()[self_.domain.currentWoRecordIndex] ), self_.parentScope );
-                                self.changeSelectedRow();
-                            } else {
-                                self_.firstLoad = false;
-                            }
+                            self_.domain.setSelectedListRow(self_.domain.getCurrentGridResults()[self_.domain.currentWoRecordIndex]);
+                            self_.changeSelectedRow();
                         } );
                 }
             }
