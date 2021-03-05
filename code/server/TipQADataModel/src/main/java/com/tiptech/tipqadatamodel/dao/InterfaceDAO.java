@@ -1,4 +1,4 @@
-// LINT_TAG 387D48B4677F7981A2C46BBDF6B676B6C2DC642555551787DD47609DB8F5354D
+// LINT_TAG F4B061E28925251751B72D7337874CAE1A1C9713963AB096F113F336623FB1D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -592,7 +592,7 @@ public class InterfaceDAO {
             sql.append("V.AGENT_OPTIONS_PK, ");
             sql.append("V.AGENT_OPTIONS, ");
             sql.append("V.REVISED_BY, ");
-            sql.append("V.DATE_REVISED ");
+            sql.append("V.DATE_REVISED, ");
             sql.append("P.MRP_VERSION, ");
             sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append(" from G_AGENT_STATUS_V V");
@@ -620,7 +620,7 @@ public class InterfaceDAO {
             sql.append("V.AGENT_OPTIONS_PK, ");
             sql.append("V.AGENT_OPTIONS, ");
             sql.append("V.REVISED_BY, ");
-            sql.append("V.DATE_REVISED ");
+            sql.append("V.DATE_REVISED, ");
             sql.append("P.MRP_VERSION, ");
             sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
@@ -764,7 +764,7 @@ public class InterfaceDAO {
             sql.append("V.AGENT_OPTIONS_PK, ");
             sql.append("V.AGENT_OPTIONS, ");
             sql.append("V.REVISED_BY, ");
-            sql.append("V.DATE_REVISED ");
+            sql.append("V.DATE_REVISED, ");
             sql.append("P.MRP_VERSION, ");
             sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append(" from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
