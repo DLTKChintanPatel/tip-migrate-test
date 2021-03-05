@@ -5088,7 +5088,7 @@ class IpInspectController extends ComponentController {
     }
 
     openOperationCodeFindForm() {
-        if ((this.myType && this.myType.filterOpcodeFindForm === 'T') || !this.isNullOrEmpty(this.newRec.workOrder)) {
+        if ((this.myType && this.myType.filterOpcodeFindForm === 'T') && !this.isNullOrEmpty(this.newRec.workOrder)) {
             this.openStepOrderFindForm(true);
         } else {
             this.openOperationFind();
