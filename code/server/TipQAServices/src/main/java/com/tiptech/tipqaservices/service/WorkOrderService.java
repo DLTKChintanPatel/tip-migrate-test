@@ -1,4 +1,4 @@
-// LINT_TAG 69633E37B112CFCF539336BD375E0D1D56E8C684146EBA2D3F1A289A4BF3E853
+// LINT_TAG 7644F36040D79AF6A90E862C550A097E692A53C66B9766CDE1EF209956A9E7CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderOperationStepsDTO;
 import com.tiptech.tipqadatamodel.dto.GworkOrderOperationStepListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
@@ -67,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnSpecInstructionsDTO;
+import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
@@ -1303,7 +1305,7 @@ public class WorkOrderService {
                     if(instruction.getSpecInstMtsn() != null) {
                         memoReq.setMtsn(instruction.getSpecInstMtsn());
                         MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
-                        iDto.setInstructionCommentsDTO(utilService.getMemoTextForReportDTO(memo.getMemoHtml()));
+                        List<MemoTextForReportDTO> memoTextForReportDTOList = utilService.getMemoTextForReportDTO(memo.getMemoHtml());
                         CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(instruction.getSnSpecInstructionsPk(),
                                 instruction.getSpecInstRev(), instruction.getBusinessUnit(), "SN", "specificInstructions");
                         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
@@ -1315,6 +1317,10 @@ public class WorkOrderService {
                             }
                             iDto.setSegmentList(sb.toString());
                         }
+                        long operationPkForOperationTimeLapse = (op != null) ? op.getGOperationPk() : 0;
+                        List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = reportService.prepareTextImageAndCustomDataOfSpecificInstForReport(memoTextForReportDTOList,
+                                customElementResponse, operationPkForOperationTimeLapse);
+                        iDto.setSpecInstructionEditorDTO(specificInstructionEditorDTOList);
                     }
                 }
                 specialList.add(iDto);
