@@ -1,4 +1,4 @@
-// LINT_TAG 4556754C41FA4189B9D0F98B21962A76C3873245E321448C28C5C72609F9BF7C
+// LINT_TAG 3CCDA67CFEF3528B89FA0EFB8345D79CF8AF97A1A4F8F8CF1D15A0172E4496B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -160,7 +160,11 @@ public class DefectCodesDAO {
             planRevision = 0L;
         }
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT * FROM G_DEFECT_CODES \n");
+        sql.append(" SELECT DEFECT_CODE, DEF_LONG_DESC, R_STATUS, EXCLUDE_FROM_DPM, BUSINESS_UNIT, " +
+                "APPLIES_TO_FRACAS, APPLIES_TO_NC, APPLIES_TO_SN, FORCE_FAIL_CHAIN, COMPONENT_DEFECT, " +
+                "ASSEMBLY, OPER_ERROR_DEFECT, FORCE_NC_CREATION, APPLIES_TO_SPR, USE_FOR_EXCESSIVE_REWORK, " +
+                "USE_FOR_EXCESSIVE_DELIDDING, APPLIES_TO_IP, FORCE_COMP_DETAILS, APPLIES_TO_CH, G_DEFECT_CODES_PK " +
+                "FROM G_DEFECT_CODES \n");
         sql.append(" WHERE BUSINESS_UNIT IN (:businessUnitList) and APPLIES_TO_SN = 'T' \n");
         if("T".equals(snSetup.getUseOperationToDefectRel())){
                 sql.append(" AND DEFECT_CODE IN (  \n");
@@ -226,7 +230,11 @@ public class DefectCodesDAO {
             String aParentBusinessUnit) {
 
         StringBuilder sql = new StringBuilder(256);
-        sql.append("SELECT * FROM G_DEFECT_CODES \n");
+        sql.append("SELECT DEFECT_CODE, DEF_LONG_DESC, R_STATUS, EXCLUDE_FROM_DPM, BUSINESS_UNIT, " +
+                "APPLIES_TO_FRACAS, APPLIES_TO_NC, APPLIES_TO_SN, FORCE_FAIL_CHAIN, COMPONENT_DEFECT, ASSEMBLY, " +
+                "OPER_ERROR_DEFECT, FORCE_NC_CREATION, APPLIES_TO_SPR, USE_FOR_EXCESSIVE_REWORK, USE_FOR_EXCESSIVE_DELIDDING, " +
+                "APPLIES_TO_IP, FORCE_COMP_DETAILS, APPLIES_TO_CH, G_DEFECT_CODES_PK " +
+                "FROM G_DEFECT_CODES \n");
         sql.append("WHERE BUSINESS_UNIT in (:businessUnitList) and (APPLIES_TO_NC = 'T') \n");
         sql.append(" AND (R_STATUS = 'A') \n");  
         if ("T".equals(useDefToTypRel)) {
