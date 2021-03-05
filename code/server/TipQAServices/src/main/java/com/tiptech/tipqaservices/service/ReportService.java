@@ -1,4 +1,4 @@
-// LINT_TAG B13260D63C1DB012FBB125D86D575496FEB77D8428F13B1C5FD7ADF32EAD88F2
+// LINT_TAG 7F7FB60207977998300B6AAC3E6DC4BDE27391A0738D9AF97699CD58DE741EB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1083,9 +1083,9 @@ public class ReportService {
                 specInstructEditorDTO.setText(memoTextForReportDTO.getText());
             } else if (memoTextForReportDTO.getImage() != null) {
                 specInstructEditorDTO.setImage(memoTextForReportDTO.getImage());
-            } else if (memoTextForReportDTO.getCustomeElementId() != null) {
+            } else if (memoTextForReportDTO.getCustomElementId() != null) {
                 CustomElementDTO element = customElementResponse.getElements().stream()
-                        .filter(record -> record.getElementId() == memoTextForReportDTO.getCustomeElementId())
+                        .filter(record -> record.getElementId() == memoTextForReportDTO.getCustomElementId())
                         .findFirst().orElse(null);
                 if (element != null) {
                     specInstructEditorDTO = getFormattedCustomDataForReport(element, operationPkForOperationTimeLapse);
