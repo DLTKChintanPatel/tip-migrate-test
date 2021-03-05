@@ -1,4 +1,4 @@
-// LINT_TAG BF1ED46EB5A4F2BA8D036FFEF86295873DDCC7E36CF5F45CF68FD146B09D7D37
+// LINT_TAG CE3ACD2437DBDEBE2898457812922C8326BAF0CAB0C58C61E2E4C9BB5DFD0036
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.OperationStepForFilter;
@@ -17,7 +17,6 @@ public class GetManufacturingPlanReportRequestDTO extends BaseRequestDTO{
     private boolean printRoutingDetail;
     private boolean printSumRoutingList;
     private boolean printPlanApprovals;
-    private String selectedRouteOpStepsString;
     private List<OperationStepForFilter> selectedRouteOpSteps;
 
     public void setPlanNumber(long planNumber) {
@@ -82,14 +81,6 @@ public class GetManufacturingPlanReportRequestDTO extends BaseRequestDTO{
 
     public void setPrintPlanApprovals(boolean printPlanApprovals) {
         this.printPlanApprovals = printPlanApprovals;
-    }
-
-    public String getSelectedRouteOpStepsString() {
-        return selectedRouteOpStepsString;
-    }
-
-    public void setSelectedRouteOpStepsString(String selectedRouteOpStepsString) {
-        this.selectedRouteOpStepsString = selectedRouteOpStepsString;
     }
 
     public List<OperationStepForFilter> getSelectedRouteOpSteps() {

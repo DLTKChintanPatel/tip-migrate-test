@@ -10231,3 +10231,5 @@ DATA_SEGMENT_CUSTOM_VALUE_DESCRIPTION = Data Segment Custom Value Description
 DATA_SEGMENT_CUSTOM_FORMULA = Data Segment Custom Formula
 DATA_SEGMENT_CUSTOM_RETRIEVAL_METHOD = Data Segment Custom Retrieval Methodsf/validateRecordAssetInput
 SFE_DS_EXP_GRP = Data Segment Export
+ADDRESS_LINE_5 = Address Line 5
+ADDRESS_LINE_6 = Address Line 6
