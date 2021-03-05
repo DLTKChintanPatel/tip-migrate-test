@@ -2834,7 +2834,6 @@ public class WorkOrderDAO extends BaseDAO {
 
     public List<WoOpStepResultDTO> getWorkOrderOpStepRelationWithOperationPlan(String workOrder, String businessUnit, List<String> businessUnitList, Long routeRev) {
         StringBuilder sb = new StringBuilder(2048);
-
         sb.append(" SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.*, G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE \n");
         sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append(" LEFT JOIN G_WORK_ORDERS ");

@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.Optional;
 
 /**
  *
@@ -76,6 +77,7 @@ public class WoOpStepResultDTO {
     private String preventIfPriorIncomplete;
     private String commonOperation;
     private String cloneAssociatedSpecInst;
+    private String Operator;
 
 
     public WoOpStepResultDTO () {
@@ -83,7 +85,7 @@ public class WoOpStepResultDTO {
     }
     
     public WoOpStepResultDTO ( Object[] element ) {
-        
+
         this.workOrder = (String) element[0];
         this.stepSn = ( element[1] != null ) ? ( (BigDecimal) element[1] ).longValue() : 0;
         this.groupId = ( element[2] != null ) ? ( (BigDecimal) element[2] ).longValue() : 0;
@@ -131,6 +133,7 @@ public class WoOpStepResultDTO {
         this.alternateGrp = element[44] == null ? null : ((BigDecimal) element[44]).longValue();
         this.operationDesc = (String) element[45];
         this.preventIfPriorIncomplete = ((element[46] != null) ? ((String)element[46]) : "F");
+        this.Operator = (String) element[47];
     }
 
     public long getGWorkOrderOperStepsPk() {
@@ -523,6 +526,14 @@ public class WoOpStepResultDTO {
 
     public void setCloneAssociatedSpecInst(String cloneAssociatedSpecInst) {
         this.cloneAssociatedSpecInst = cloneAssociatedSpecInst;
+    }
+
+    public String getOperator() {
+        return Operator;
+    }
+
+    public void setOperator(String operator) {
+        Operator = operator;
     }
 
     @Override
