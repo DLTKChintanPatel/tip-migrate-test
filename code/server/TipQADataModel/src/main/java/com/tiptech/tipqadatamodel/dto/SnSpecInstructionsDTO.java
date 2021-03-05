@@ -1,4 +1,4 @@
-// LINT_TAG D92EA05D924AAD375A06BB360F0FDBEF12AF0AD5532BB3F3D13048AF187932D9
+// LINT_TAG D7E690EB7F4AB2AC390B79BD622C175C272CD2FCFA6F9CCD10F7600F5B8985D2
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -27,6 +27,7 @@ public class SnSpecInstructionsDTO {
     private String segmentList;
     private Long changeEventNum;
     private List<MemoTextForReportDTO> instructionCommentsDTO;
+    private List<SpecificInstructionEditorDTO> specInstructionEditorDTO;
 
     public SnSpecInstructionsDTO() {
     }
@@ -133,5 +134,13 @@ public class SnSpecInstructionsDTO {
 
     public void setInstructionCommentsDTO(List<MemoTextForReportDTO> instructionCommentsDTO) {
         this.instructionCommentsDTO = instructionCommentsDTO;
+    }
+
+    public List<SpecificInstructionEditorDTO> getSpecInstructionEditorDTO() {
+        return specInstructionEditorDTO;
+    }
+
+    public void setSpecInstructionEditorDTO(List<SpecificInstructionEditorDTO> specInstructionEditorDTO) {
+        this.specInstructionEditorDTO = specInstructionEditorDTO;
     }
 }
