@@ -1,4 +1,4 @@
-// LINT_TAG 37F57697AD303EC02E2F42003475E41A672FEC4F96648A5FF948D09045075A85
+// LINT_TAG 19CF6E3C59BAA4E98DAFE8237D07D91EFA578725BA319382FB9D059D174C2AC8
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -565,6 +565,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 angular.element("#routeCodeQuery").modal('show');
                 this.fromCopyPlan = true;
+                this.currentSelectedIndex = null;
+                this.defaultSelectAll = true;
                 openRouteCodeFindForm(this, false, false);
             }
         });
@@ -778,14 +780,21 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
             if (e.column && !this.isNullOrEmptyString(e.column.dataField)) {
-                if (this.hasEditedSelectedStep == false && !e.component.hasEditData()) {
-                    let index = e.component.getVisibleRows().map(x => x.data).indexOf(e.data);
-                    e.component.selectRowsByIndexes(index, false);
-                    this.hasEditedSelectedStep = true;
-                    this.currentSelectedStep = e.data;
-                    this.enableEditOption = true;
-                } else {
-                    e.cancel = true;
+                this.currentSelectedIndex = e.component.getVisibleRows().map(vrow => vrow.data).indexOf(e.data);
+                e.component.selectRowsByIndexes(this.currentSelectedIndex, false);
+            }
+        };
+
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            if ( e.parentType == 'dataRow' ) {
+                if (e.dataField == 'stepOrder' || e.dataField == 'stepOrderDesc' || e.dataField == 'stepOrderSub') {
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.setValue(args.value);
+                        this.hasEditedSelectedStep = true;
+                        this.currentSelectedStep = e.row.data;
+                        this.enableEditOption = true;
+                    };
                 }
             }
         };
@@ -798,12 +807,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 }
             }
         };
-        gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
-            if (this.hasEditedSelectedStep == true && !angular.equals(e.data, this.currentSelectedStep)) {
-                e.cancel = true;
-            }
-        };
 
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -811,6 +814,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             if (this.defaultSelectAll) {
                 this.defaultSelectAll = false;
                 e.component.selectAll();
+            } else if (this.currentSelectedIndex != null) {
+                e.component.selectRowsByIndexes(this.currentSelectedIndex, false);
             }
         };
 

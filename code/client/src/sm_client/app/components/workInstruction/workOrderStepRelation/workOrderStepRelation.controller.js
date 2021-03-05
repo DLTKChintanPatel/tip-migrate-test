@@ -1,4 +1,4 @@
-// LINT_TAG 7A92B54638A0C79C4E3812478E361EC3B1CE0D50061443332FEF038C61D73F92
+// LINT_TAG FFB0D6CB9B1D1EC6A179A6C9DEE371066A3BDBB6616030FCDC15AD253D347296
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1377,6 +1377,8 @@ class WOOpStepRelController extends WorkInstructionController {
 
     chooseCopyStepsOption() {
         angular.element('#copyStepsOptionModal').modal('show');
+        this.currentSelectedIndex = null;
+        this.defaultSelectAll = true;
     }
 
     initCopySteps() {
@@ -1447,14 +1449,21 @@ class WOOpStepRelController extends WorkInstructionController {
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
             if (e.column && !this.isNullOrEmptyString(e.column.dataField)) {
-                if (this.hasEditedSelectedStep == false && !e.component.hasEditData()) {
-                    let index = e.component.getVisibleRows().map(x => x.data).indexOf(e.data);
-                    e.component.selectRowsByIndexes(index, false);
-                    this.hasEditedSelectedStep = true;
-                    this.currentSelectedStep = e.data;
-                    this.enableEditOption = true;
-                } else {
-                    e.cancel = true;
+                this.currentSelectedIndex = e.component.getVisibleRows().map(vrow => vrow.data).indexOf(e.data);
+                e.component.selectRowsByIndexes(this.currentSelectedIndex, false);
+            }
+        };
+
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            if ( e.parentType == 'dataRow' ) {
+                if (e.dataField == 'stepOrder' || e.dataField == 'stepOrderDesc' || e.dataField == 'stepOrderSub') {
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.setValue(args.value);
+                        this.hasEditedSelectedStep = true;
+                        this.currentSelectedStep = e.row.data;
+                        this.enableEditOption = true;
+                    };
                 }
             }
         };
@@ -1467,12 +1476,6 @@ class WOOpStepRelController extends WorkInstructionController {
                 }
             }
         };
-        gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
-            if (this.hasEditedSelectedStep == true && !angular.equals(e.data, this.currentSelectedStep)) {
-                e.cancel = true;
-            }
-        };
 
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -1480,6 +1483,8 @@ class WOOpStepRelController extends WorkInstructionController {
             if (this.defaultSelectAll) {
                 this.defaultSelectAll = false;
                 e.component.selectAll();
+            } else if (this.currentSelectedIndex != null) {
+                e.component.selectRowsByIndexes(this.currentSelectedIndex, false);
             }
         };
 
