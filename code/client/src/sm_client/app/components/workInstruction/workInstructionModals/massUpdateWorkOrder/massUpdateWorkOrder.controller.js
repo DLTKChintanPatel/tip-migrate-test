@@ -1,4 +1,4 @@
-// LINT_TAG 65F83F7E55357AF7839990D9698D54784662995FC58E1BF335D68B9A70DF5258
+// LINT_TAG 932C29699C6D70FDD41A4B0B8FC7FA4E1F21CBD811041FAEC7C329C4E33BC1FA
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -30,6 +30,8 @@ class MassUpdateWorkOrderController {
                 "partRevision":   this.currentWorkOrder.partRevision,
                 "workOrder":      this.currentStep.workOrder,
                 "stepOrder":      this.currentStep.stepOrder,
+                "planNumber":     this.currentStep.planNumber,
+                "planRevision":   this.currentStep.planRevision,
                 "subStepOrder":   this.currentStep.stepOrderSub,
                 "opcodeRevision": this.currentStep.opcodeRevision ? this.currentStep.opcodeRevision : 0,
                 "routeCode":      this.currentWorkOrder.templateRouteCodeUsed,
@@ -185,8 +187,9 @@ class MassUpdateWorkOrderController {
                     if (this.changeEventMassUpdateData) {
                         data.workOrderList.forEach(record => {
                             let row = record;
-                            if (row.workOrder !== this.changeEventMassUpdateData.workOrder &&
-                                (row.changeEventParentWorkOrder == null || row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder)) {
+                            if (row.workOrder !== this.changeEventMassUpdateData.workOrder && (
+                                (row.changeEventParentWorkOrder == null && row.planApprovalStatus == 'APPROVED') ||
+                                (row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder))) {
                                 row.selected = (row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder);
                                 this.upperGridData.push(row);
                             }
