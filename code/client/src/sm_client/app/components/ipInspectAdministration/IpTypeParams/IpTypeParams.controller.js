@@ -1,4 +1,4 @@
-// LINT_TAG D8DB6CC04088D2122FD291BDC2CA71B33EEDB61CC07DB19696181A87381515A
+// LINT_TAG 14997A2C89F2F3EE74BACFD3F158AA61337397F475CDF8A0B1095246F9E9EF4A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -137,6 +137,8 @@ class IpTypeParamsController extends ComponentController {
         this.domain.saveDataDisable = true;
         this.domain.isReactivating  = false;
         this.domain.deleteDisable  = false;
+        this.domain.currentRecordReportMemoFetched = false;
+        this.domain.currentRecordCommentMemoFetched = false;
     }
 
     checkSaveDataFlag () {

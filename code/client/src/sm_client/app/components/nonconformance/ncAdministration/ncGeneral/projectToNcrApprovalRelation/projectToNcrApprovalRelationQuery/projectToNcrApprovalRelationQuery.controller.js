@@ -1,4 +1,4 @@
-// LINT_TAG D7AB47C3D5EF857F3512591B6A60401E7B7C3B4EA17603611F2E79344DF15468
+// LINT_TAG 7D6651E3E95B0199A778537ECD769A05A3714D9945DB7B5F80EB98A52A78482A
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -45,7 +45,7 @@ class projectToNcrApprovalRelationQueryController extends projectToNcrApprovalRe
                     this.warningMessage = data.data.message;
                     angular.element('#generalProjectWarningModal').modal('show');
                 } else {
-                    this.domain.projectList = data.data.projectList;
+                    this.domain.originalGridData = data.data.projectList;
                     this.domain.selectedProject = null;
                     this.navigateToListTab();
                 }

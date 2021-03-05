@@ -1,4 +1,4 @@
-// LINT_TAG FCD437CE9A95CF5290F85C3089B3539B43C28BD972DEA0F2D5D7E1C829627CE6
+// LINT_TAG 974C8B8BE6B485FC535EC527DCE760F59641B7C5AF1BE5C2231C4E8A22C89D4C
 'use strict';
 import $log from 'hlog';
 
@@ -11,7 +11,7 @@ class NcVoidDomain {
         this.voidGridData = [];
         this.currentVoidRecord = {};
         this.currentVoidIndex = -1;
-        
+        this.originalGridData = [];
     }
 
     static factory () {

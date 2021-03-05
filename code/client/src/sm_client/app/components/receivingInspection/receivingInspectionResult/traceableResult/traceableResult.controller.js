@@ -1,4 +1,4 @@
-// LINT_TAG A6597FA8AEE8C1357258861AC509340F31F45277A5ABBFBF993107B339796706
+// LINT_TAG 8BAF971B34C18B9CC51B4E108E87BAC79D5C60CD772D00D5912B1EE23239973B
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -31,7 +31,7 @@ class TraceableResultController extends RIResultController {
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.Timeout = $timeout;
-        this.canCreateConfig = true;
+        this.canCreateConfig = false;
         this.$compile = $compile;
         this.uidEnabled = false;
         this.RITraceableResultGridContainer = this.enums.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
@@ -251,9 +251,6 @@ class TraceableResultController extends RIResultController {
                 }
             }
         };
-        // gridConfig.onSelectionChanged = ( selectedRows ) => {
-        //     self.canCreateConfig = self.canCreateConfiguration( selectedRows.selectedRowsData );
-        // };
         gridConfig.stateStoring = initGridStateStoring(self, self.RITraceableResultGridContainer, self.RITraceableResultGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.RITraceableResultGridContainer, self.RITraceableResultGenericName, self.gridConfigList, self.vari[0]);
@@ -269,6 +266,7 @@ class TraceableResultController extends RIResultController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             self.updateUidEnabled();
+            self.canCreateConfig = self.canCreateConfiguration( e.selectedRowsData );
             // superOnRowScroll(e);
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -920,11 +918,14 @@ class TraceableResultController extends RIResultController {
     canCreateConfiguration ( selectedRows ) {
         let canUpdate = false;
         let canCreate = false;
-        if ( selectedRows.length > 1 ) {
-            canCreate = ( !this.inspectionViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
-        } else if ( selectedRows.length == 1 ) {
-            canCreate = ( !this.inspectionViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
-            canUpdate = ( selectedRows[0].configCreated === 'T' && this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.snPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T' ) ? true : false;
+        if (!(this.domain.riPwAdmin && this.domain.riSetup && this.snPwadmin && this.snSetup)) {
+            return false;
+        }
+        if ( selectedRows.length >= 1 ) {
+            canCreate = ( !this.inspectionViewOnly && this.hasAllSerialsWithoutConfiguration( selectedRows ) && this.domain.riPwAdmin.allowConfigCreate === 'T'  && this.snPwadmin.allowConfigCreate === 'T' ) ? true : false;
+        }
+        if ( selectedRows.length == 1 ) {
+            canUpdate = ( selectedRows[0].configCreated === 'T' && this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.domain.riSetup.enableConfigUpdate == 'T' && this.snPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T' ) ? true : false;
         }
         return canCreate || canUpdate;
     }
@@ -938,14 +939,6 @@ class TraceableResultController extends RIResultController {
             createConfig = false;
         }
         return createConfig;
-    }
-
-    isConfigurationRequired () {
-        if ( this.domain.riPwAdmin.allowConfigCreate === 'T' ) {
-            return true;
-        } else {
-            return false;
-        }
     }
 
     navigateToTc ( selectedRow ) {
@@ -1252,6 +1245,7 @@ class TraceableResultController extends RIResultController {
                         }
                     }
                 }
+                self.canCreateConfig = self.canCreateConfiguration( getGridInstance(self.RITraceableResultGridContainer).getSelectedRowsData() );
             }
         } );
     }

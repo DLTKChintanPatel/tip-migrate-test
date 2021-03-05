@@ -1,4 +1,4 @@
-// LINT_TAG EB2A8046AD669378469D2AA7A518EE623DDE160EFE09BAB1F8ED5B20B7146658
+// LINT_TAG 402232ABDC1A62342011D0C8C606921AFE613EDBA2E59C14FBD294481CE00BE3
 'use strict';
 import $log from 'hlog';
 
@@ -468,7 +468,7 @@ class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'issuedQuantity',
                 "dataType":     'number',
-                "allowEditing": userCanEdit,
+                "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang.ISSUED_QUANTITY
             },
             {
@@ -1262,6 +1262,44 @@ class ShopFloorExecutionService {
 
     getAllCustomElementsInBatch(params) {
         return this.dataService.getAllCustomElementsInBatch(params).then(result => result.data);
+    }
+
+    validateLowerTcForSingleUseItemNumber(params) {
+        return this.dataService.validateLowerTcForSingleUseItemNumber(params).then(result => result.data);
+    }
+
+    getDuplicateInventoryWarningGridConfigColumns(lang) {
+        return [ {
+            "alignment":    "center",
+            "dataField":    "ulPartNumber",
+            "caption":      lang.UPPER_LEVEL_PART_NUMBER,
+            "allowEditing": false
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "ulSerialNumber",
+            "caption":      lang.UPPER_LEVEL_SERIAL_NUMBER,
+            "allowEditing": false,
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "workOrder",
+            "caption":      lang.UPPER_LEVEL_WORK_ORDER,
+            "allowEditing": false,
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "lotCode",
+            "caption":      lang.LOT_CODE,
+            "allowEditing": false,
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "inventoryItemNumber",
+            "caption":      lang.INVENTORY_ITEM_NUMBER,
+            "allowEditing": false,
+        }
+        ];
     }
 
     static factory(dataService) {

@@ -1,5 +1,5 @@
 
-// LINT_TAG 63ABE8663C96C16ECF8F8E9D36BCBD5F84AFFD49D9341C80E0421CFDDC65C99F
+// LINT_TAG 43EEC80D22A67AD46137A58878F432D4871F863EDA8D6FC8186FC7937461218B
 'use strict';
 
 class Enums {
@@ -55,6 +55,7 @@ class Enums {
         this.SUPPLIER_BID_CALCULATOR_GENERIC_NAME = 'supplierbidcalc';
         this.SUPPLIER_LETTER_DISTRIBUTION_GRID_CONTAINER = "smLetterDistributionGridContainer";
         this.SUPPLIER_LETTER_DISTRIBUTION_GENERIC_NAME = "smLetterDistributionGenericName";
+        this.SM_LETTER_TYPE_GENERIC_NAME = "smLetterTypeGenericName";
 
         //DM Grids
         this.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME = 'dmlist';
@@ -138,9 +139,13 @@ class Enums {
         this.SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER = 'sfetimelapsecompeltiongridcontainer';
         this.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER = 'sfetimelapsecommencementgridcontainer';
         this.SFE_TRANSACTION_MATERIAL_GRID_CONTAINER = 'sfeTransactMaterialGridContainer';
+        this.MFG_PLAN_REPORT_OP_STEP_GRID_CONTAINER = 'mfgPlanReportOpStepGridContainer';
+        this.MFG_PLAN_REPORT_OP_STEP_GRID_GENERIC_NAME = 'mfgPlanReportOpStepGridGenericName';
 
         this.MATERIAL_ALLOCATION_UPPER_GRID = 'materialAllocationUpperGrid';
         this.MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid';
+        this.DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_CONTAINER = 'duplicateInventoryForMatAllocGridContainer';
+        this.DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_GENERIC_NAME = 'duplicateInventoryForMatAllocGridGenericName';
 
         // GT grids
         this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
@@ -1330,7 +1335,7 @@ class Enums {
         this.SFE_BATCH_PARTIAL_COMPLETION_GRID_CONTAINER = "sfeBatchPartialCompletionGridContainer";
         this.SFE_BATCH_PARTIAL_COMPLETION_GRID_GENERIC_NAME = "sfeBatchPartialCompletionGridGenericName";
 
-        this.SELECT_ROUTE_STEPS_FOR_WO_COPY_GRID_CONTAINER = "selectRouteStepsForWoCopyGridContainer";
+        this.SELECT_COPY_STEPS_FOR_WO_COPY_GRID_CONTAINER = "selectCopyStepsForWoCopyGridContainer";
 
         //Receiving Inspection Select Completed Source Inspection
         this.RI_SELECT_SI_LIST_GRID_CONTAINER = "riSelectSIListGridContainer";
@@ -1480,6 +1485,8 @@ class Enums {
         this.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_CONTAINER = "sfeSerialListingForGroupCreationGridContainer";
         this.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_GENERIC_NAME = "sfeSerialListingForGroupCreationGridGenericName";
         this.SFE_WITNESS_HISTORY_GRID_CONTAINER = "sfeWitnessHistoryGridContainer";
+        this.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_CONTAINER = "duplicateInventoryForTcLowerGridContainer";
+        this.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_GENERIC_NAME = "duplicateInventoryForTcLowerGridGenericName";
 
         // CA Associated Part Numbers
         this.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER = "associatedPartNumbersListContainer";
@@ -1488,6 +1495,17 @@ class Enums {
         //NC Workflow Hold Status Prompt Grid
         this.NC_WORKFLOW_HOLD_STATUS_GRID_CONTAINER = "ncWorkflowHoldStatusGridContainer";
         this.NC_WORKFLOW_HOLD_STATUS_GRID_GENERIC_NAME = "ncWorkflowHoldStatusGridGenericName";
+
+        this.CUSTOMER_MASTER_SITE_CODE_GRID_CONTAINER = 'customerMasterSiteCodeGridContainer';
+        this.CUSTOMER_MASTER_SITE_CODE_GRID_GENERIC_NAME = 'customerMasterSiteCodeGridGenericName';
+
+        //TC Mass Completion Approval Grod
+        this.TC_COMPLETION_APPROVAL_GRID_CONTAINER = "tcCompletionApprovalGridContainer";
+        this.TC_COMPLETION_APPROVA_GRID_GENERIC_NAME = "tcCompletionApprovalGridGenericName";
+
+        //Data Segment Export Listing Grid
+        this.DATA_SGEMENT_EXPORT_GRID_CONTAINER = "dataSegmentExportGridContainer";
+        this.DATA_SEGMENT_EXPORT_GRID_GENERIC_NAME = "dataSegmentExportGridGenericName";
     }
 }
 

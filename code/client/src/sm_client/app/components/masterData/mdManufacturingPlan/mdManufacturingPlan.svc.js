@@ -1,4 +1,4 @@
-// LINT_TAG C5F95A14265331116DCC0D6E1C540D83E7A39E78212A6DF72C4CDAE0A7B0779E
+// LINT_TAG 80419D98FE3E5F9328BC0C17672881C9D9E663CE204C01075B895CAD4A9FA8D
 'use strict';
 
 class MdManufacturingPlanService {
@@ -26,11 +26,15 @@ class MdManufacturingPlanService {
         return this.dataService.getPlanningApprovalTypeList(params).then(result => result.data);
     }
 
+    downloadMfgPlanReport( params ) {
+        return this.dataService.downloadMfgPlanReport(params);
+    }
+
     static factory(dataService) {
         return new MdManufacturingPlanService(dataService);
     }
 }
 
-MdManufacturingPlanService.factory.$inject = ["dataService"];
+MdManufacturingPlanService.factory.$inject = [ "dataService" ];
 
 export default MdManufacturingPlanService;

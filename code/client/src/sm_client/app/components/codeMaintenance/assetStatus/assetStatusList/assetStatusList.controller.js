@@ -1,4 +1,4 @@
-// LINT_TAG C528F678DE0C7914E4FF2286D5DA1D0132A51A5155D5CAFB4EA24D911687E1E9
+// LINT_TAG E502E6A554490550C693E5F0823DFD6B0371E68522D57A8B0E4CF60A6CB20D3C
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller';
@@ -63,12 +63,6 @@ class AssetStatusListController extends AssetStatusController {
                 let filter = e.component.getCombinedFilter();
                 $log.info('filter', e.component);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes(0);
-                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                }
-
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
                 self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
@@ -80,6 +74,15 @@ class AssetStatusListController extends AssetStatusController {
                     });
                 } else {
                     self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                }
+
+                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
+                    e.component.selectRowsByIndexes(0);
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    e.component.selectRowsByIndexes(self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord));
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord)];
                 }
             }
         };

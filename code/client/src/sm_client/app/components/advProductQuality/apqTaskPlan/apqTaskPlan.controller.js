@@ -68,10 +68,16 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.taskPlanTemplateLower = [];
         this.gridCanEdit = !this.isScreenReadOnly() && this.apqRecord.apqStatus === "WP";
         this.isScreenViewOnly = !this.gridCanEdit;
+        this.isTaskPlanRestrictToClose = false;
 
         if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
             this.lockApq(this.apqRecord.apqsn);
             this.subscribeApqRecord();
+        }
+
+        if(this.domain.apqData.apqType.restrictTaskCompletion === 'T' && (this.userData.loginId !== this.apqRecord.apqWhoResp))
+        {
+            this.isTaskPlanRestrictToClose = true;
         }
 
         this.taskDescriptionComment = {
@@ -197,6 +203,17 @@ class ApqTaskPlanController extends AdvProductQualityController {
             }
 
             e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key );
+        };
+
+        gridConfig.onCellClick = (e) => {
+            if (e.data) {
+                $log.info( 'onCellClick', e );
+                if (self.domain.apqData.apqType.editTaskPlanDateComplete =='T') {
+                    e.component.columnOption("dateCompleted", "allowEditing", true);
+                } else {
+                    e.component.columnOption("dateCompleted", "allowEditing", false);
+                }
+            }
         };
 
         gridConfig.onRowUpdated = ( e ) =>{
@@ -542,6 +559,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 this.apqTaskCodeAttachSettings.attachmentGrp = apqTaskCodeRowData.attachGrpTaskPlan;
             }
         };
+
         gridConfig.onSelectionChanged = (e) => {
             this.loadApqTaskCodeMemoText(e);
         };
@@ -736,6 +754,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 this.apqTaskTemplateAttachSettings.attachmentGrp = apqTaskCodeRowData.attachGrpTaskPlan;
             }
         };
+
         gridConfig.onSelectionChanged = (e) => {
             this.loadApqTaskTemplateMemoText(e);
         };

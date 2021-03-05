@@ -1,4 +1,4 @@
-// LINT_TAG 3CE76DD1DFD1BB27987CE1E96EB0DF6E58F6C81FA299C336ED9B31D7A9535829
+// LINT_TAG DDDC998B51DE9CF007D267D83ED77A22721E6A737FDE0178C0C0DF8139D0C59E
 'use strict';
 import AssetStatusController from '../assetStatus.controller';
 
@@ -24,17 +24,6 @@ class AssetStatusFormViewController extends AssetStatusController {
             // this.record.recalcCalDueChkOutSup = this.record.recalcCalDueChkOutSup,
             // this.record.recalcCalDueTransOut = this.record.recalcCalDueTransOut,
             // this.record.preventToolsFromReport = this.record.preventToolsFromReport
-        } else {
-            this.record = {
-                "businessUnit":           this.userData.businessUnit,
-                "preventModUsage":        "F",
-                "preventTransChkOut":     "F",
-                "recalcCalDueChkOutEmp":  "F",
-                "recalcCalDueChkOutSup":  "F",
-                "recalcCalDueTransOut":   "F",
-                "preventToolsFromReport": "F",
-                "preventCalib":           "F"
-            };
         }
 
         let self = this;

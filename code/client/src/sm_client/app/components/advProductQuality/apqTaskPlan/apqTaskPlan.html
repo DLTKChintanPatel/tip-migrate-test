@@ -76,7 +76,7 @@
             </div>
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickComplete()"
-                    ng-disabled="vm.isScreenViewOnly">{{vm.vari[0].COMPLETE_REOPEN}}</button>
+                   ng-disabled="vm.isScreenViewOnly || vm.isTaskPlanRestrictToClose">{{vm.vari[0].COMPLETE_REOPEN}}</button>
             </div>
         </div>
     </div>
@@ -130,7 +130,7 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid 
+                                <tipgrid
                                     gridcontainer="vm.taskPlanTemplateUpperGridContainer"
                                     gridconfig="vm.taskPlanTemplateUpperGridConfig"
                                     results="vm.taskPlanTemplateUpper">
@@ -196,7 +196,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <select class="form-control" ng-model="vm.riskAssessmentLevel" ng-change="vm.setRiskModalModified()" 
+                        <select class="form-control" ng-model="vm.riskAssessmentLevel" ng-change="vm.setRiskModalModified()"
                         ng-options="x for x in vm.domain.riskAssessmentLevelList" ng-disabled="vm.calculateRiskNumber() === 0"> </select>
                     </div>
                 </div>
@@ -226,11 +226,11 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <select class="form-control" ng-model="vm.occurrence" ng-change="vm.setRiskModalModified()" 
+                        <select class="form-control" ng-model="vm.occurrence" ng-change="vm.setRiskModalModified()"
                             ng-options="x for x in [1, 2, 3, 4, 5]"> </select>
                     </div>
                     <div class="col-md-6">
-                        <select class="form-control" ng-model="vm.effectiveness" ng-change="vm.setRiskModalModified()"  
+                        <select class="form-control" ng-model="vm.effectiveness" ng-change="vm.setRiskModalModified()"
                             ng-options="x for x in [1, 2, 3, 4, 5]"> </select>
                     </div>
                 </div>
@@ -244,7 +244,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <select class="form-control" ng-model="vm.organization" ng-change="vm.setRiskModalModified()"  
+                        <select class="form-control" ng-model="vm.organization" ng-change="vm.setRiskModalModified()"
                             ng-options="x for x in [1, 2, 3, 4, 5]"> </select>
                     </div>
                     <div class="col-md-6">

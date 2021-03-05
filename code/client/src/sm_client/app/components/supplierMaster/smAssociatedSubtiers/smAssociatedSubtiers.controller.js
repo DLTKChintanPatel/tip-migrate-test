@@ -1,4 +1,4 @@
-// LINT_TAG 400F45EE0BBCA22C0808CB49EF32ABE7D0B3BFE1C4790180130718A6E4EB9398
+// LINT_TAG 3DB4AAD4DC40D39546720F91348038E0BAF8F3B4D3B23FB82903936D696798F4
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -36,7 +36,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { "data": this.warningMessage });
-        } else if (this.domain.accessMap.tsSubtierlist7 == "E") {
+        } else if (this.domain.accessMap.tsSubtierlist7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;

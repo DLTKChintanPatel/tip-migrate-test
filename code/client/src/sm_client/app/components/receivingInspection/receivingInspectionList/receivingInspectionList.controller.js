@@ -1,4 +1,4 @@
-// LINT_TAG FE1E3236F1B5D374E3613EF07816FECEFAF1F9E4C26D50BFBC172C8AB2B46AD0
+// LINT_TAG 265BE35EECDF63C5C7DA93DA4CBF21A14863307A06D6908F6D58459177F7D1F3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -547,24 +547,27 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     initializeRiIdentificationFields() {
-        let params = {
-            "risn":         this.domain.currentSelectedRI.risn,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.receivingInspectionListService.getRIIdent(params).then(data => {
-            $log.info("getRIIdent results: ", data);
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.formatDate(data.riRecord);
-                this.domain.riIdentRec = data;
-                if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+        if(this.domain && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
+            let params = {
+                "risn":         this.domain.currentSelectedRI.risn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.receivingInspectionListService.getRIIdent(params).then(data => {
+                $log.info("getRIIdent results: ", data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.formatDate(data.riRecord);
+                    this.domain.riIdentRec = data;
+                    if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                    }
+                    this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 }
-                this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
-            }
-        });
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
+            });
+        }
+            this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
+        
     }
 
     formatDate(riRecord) {
@@ -591,7 +594,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     canReProcessForAutomation() {
-        return (this.userData.businessUnitObj && !this.domain.isScreenReadOnly && (this.userData.businessUnitObj.autoProcessRiSkipClose == 'T' || this.userData.businessUnitObj.autoProcessRiCertClose == 'T' || this.userData.businessUnitObj.autoProcessRiSrcClose == 'T'));
+        return (this.userData.businessUnitObj && !this.domain.isScreenReadOnly && this.domain.riPwAdmin && this.domain.riPwAdmin.allowReprocessAutomation == 'T' && (this.userData.businessUnitObj.autoProcessRiSkipClose == 'T' || this.userData.businessUnitObj.autoProcessRiCertClose == 'T' || this.userData.businessUnitObj.autoProcessRiSrcClose == 'T'));
     }
 
     canMassReassign() {

@@ -5,10 +5,14 @@
             ng-focus="vm.helpModalListener(vm.vari[0].MANAGE_BY_ROUTING, 'MANAGE_BY_ROUTING', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:0')">
             <label> {{vm.vari[0].MANAGE_BY_ROUTING}}</label>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-2">
             <input type="radio" ng-change="vm.updateQueryData(vm.domain.workInstructions.queryType)" ng-model="vm.domain.workInstructions.queryType" value="workOrder"
             ng-focus="vm.helpModalListener(vm.vari[0].MANAGE_BY_WORK_ORDER, 'MANAGE_BY_WORK_ORDER', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:1')">
             <label> {{vm.vari[0].MANAGE_BY_WORK_ORDER}}</label>
+        </div>
+        <div class="col-md-2">
+            <div id="changeEventParent" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.changeEventParent"></div>
+            <label>{{vm.vari[0].CHANGE_EVENT_PARENT}}</label>
         </div>
     </div>
     <div id="routeCodeForm" ng-hide="vm.domain.workInstructions.queryType != 'routing'">

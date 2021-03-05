@@ -1,10 +1,11 @@
-// LINT_TAG 9E3971478465DEA636983594C57B911785C97503E07157FE8D4AC77905A0BE8F
+// LINT_TAG 9637FAD366A444381DA82D69D7AE813022B2105605CC9B0B3D4360EDF4E744A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick } from '../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick, getToolBarConfig,
+    initGridStateStoring } from '../grid/grid.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 
@@ -57,11 +58,14 @@ class SupplierCategoryController extends ComponentController {
         this.commodityCodeValidations = [ "O", "L", "V", "N" ];
 
         this.ncScaleGridContainer = 'ncScaleGridContainer';
+        this.ncScaleGridGenericName = 'ncScaleGridGenericName';
         this.categoryListGridContainer = 'categoryListGridContainer';
         this.recDeliveryGridContainer = 'recDeliveryGridContainer';
         this.poDeliveryGridContainer = 'poDeliveryGridContainer';
+        this.poDeliveryGridGenericName = 'poDeliveryGridGenericName';
         this.historyGridContainer = 'historyGridContainer';
         this.qicWeightsGridContainer = 'qicWeightsGridContainer';
+        this.historyGridGenericName = 'supplierCategoryHistoryGridGenericName';
 
         this.ta = {};
 
@@ -341,6 +345,12 @@ class SupplierCategoryController extends ComponentController {
             this.isNcScaleUpdating = true;
             this.ncScaleData.length == 0 ? this.ncScaleData.push(e.data) : this.ncScaleData;
         };
+
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.ncScaleGridContainer, this.ncScaleGridGenericName);
+
+        gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, this, this.ncScaleGridContainer, this.ncScaleGridGenericName, this.gridConfigList, this.vari[0]);
+        };
         return gridConfig;
     }
 
@@ -455,6 +465,7 @@ class SupplierCategoryController extends ComponentController {
         this.useInSkipLotOriginal = this.srCategorySpecificData.supplierCategory.useInSkipLot;
         this.setResetCategoryForSkipLot = this.srCategorySpecificData.supplierCategory.setResetCategoryForSkipLot;
         this.setOrResetFlag = this.srCategorySpecificData.supplierCategory.setOrResetFlag;
+        this.skipLotRequiredRating = this.srCategorySpecificData.supplierCategory.skipLotRequiredRating;
         this.skipLotUseRating = this.srCategorySpecificData.supplierCategory.skipLotUseRating;
         this.skipFrequency = this.srCategorySpecificData.supplierCategory.skipFrequency;
         this.qualLotsReq = this.srCategorySpecificData.supplierCategory.qualLotsReq;
@@ -748,6 +759,12 @@ class SupplierCategoryController extends ComponentController {
             this.isPoScaleUpdating = true;
         };
 
+        let self = this;
+        poGridConfig.stateStoring = initGridStateStoring(self, self.poDeliveryGridContainer, self.poDeliveryGridGenericName);
+        poGridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.poDeliveryGridContainer, self.poDeliveryGridGenericName, self.gridConfigList, self.vari[0]);
+        };
+
         return poGridConfig;
     }
 
@@ -763,8 +780,10 @@ class SupplierCategoryController extends ComponentController {
             'editing.allowDeleting': 'vm.gridcanedit',
             'editing.allowAdding':   'vm.gridcanedit',
         };
+        let superOnContentReady = historyGridConfig.onContentReady;
         historyGridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.historyGridContainer);
             if (dataGrid) {
                 var keys = dataGrid.getSelectedRowKeys();
@@ -787,6 +806,11 @@ class SupplierCategoryController extends ComponentController {
                 this.historyAttachSettings.attachmentGrp = e.data.attachmentGrp;
                 this.getHistoryComments(e.data);
             }
+        };
+
+        historyGridConfig.stateStoring = initGridStateStoring(this, this.historyGridContainer, this.historyGridGenericName);
+        historyGridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.historyGridContainer, this.historyGridGenericName, this.gridConfigList, this.vari[0]);
         };
 
         return historyGridConfig;
@@ -1506,10 +1530,10 @@ class SupplierCategoryController extends ComponentController {
 
     openHistoryTab(event2) {
         this.uiConfigTabActive = false;
-        var dataGrid = getGridInstance(this.historyGridContainer);
-        dataGrid.refresh();
+        let dataGrid = getGridInstance(this.historyGridContainer);
         this.$state.go("app.suppliercategory");
         this.$timeout(()=> {
+            dataGrid.refresh();
             openTab(event2, 'history');
         }, 300);
     }

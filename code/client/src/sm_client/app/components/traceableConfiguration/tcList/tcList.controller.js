@@ -1,4 +1,4 @@
-// LINT_TAG FA40AA0E0196B2B4A30C09C8AFD94E7BE5F9638D1BA327692A0896216951948E
+// LINT_TAG 9923CF3B9DC50696BB2D3C5D38D3696B5A667B6F8A6CE447FE9E2847717EBA87
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStorin
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class TcListController extends TraceableConfigurationController {
-    constructor ( tcListService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
-        super( 'tcList', dataService, traceableconfigurationdomain, tcListService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( tcListService, traceableconfigurationservice, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, messageDialogBoxService ) {
+        super( 'tcList', dataService, traceableconfigurationdomain, traceableconfigurationservice, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -19,7 +19,19 @@ class TcListController extends TraceableConfigurationController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.tcListGridContainer = this.enums.TC_LIST_GRID_CONTAINER;
         this.tcListConfigGenericName = this.enums.TC_LIST_GRID_GENERIC_NAME;
+        this.tcCompletionApprovalGridContainer = this.enums.TC_LIST_GRID_CONTAINER;
+        this.tcCompletionApprovalGridGenericName = this.enums.TC_LIST_GRID_GENERIC_NAME;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.isScreenViewOnly = this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType != "E";
+        this.traceableConfigurationService = traceableconfigurationservice;
+
         var self = this;
+
+        if (!this.objectIsEmpty(this.domain.snUpperLevelFromModal)) {
+            this.openTcCompletionApprovalModal();
+        } else {
+            this.domain.tcCompletionApprovalGridData = [];
+        }
 
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
@@ -452,6 +464,224 @@ class TcListController extends TraceableConfigurationController {
         if (row && row[0].partNumber) {
             this.processReport.partNumber = row[0].partNumber;
         }
+    }
+
+    massCompletionClicked() {
+        let message = this.getVariMessage("CREATE_LIST_OF_TRACEABLE_CONFIGURATIONS_ELIGIBLE_FOR_COMPLETION_APPROVAL");
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                this.openTcCompletionApprovalModal();
+            }
+        });
+    }
+
+    openTcCompletionApprovalModal() {
+        this.tcCompletionApprovalGridConfig = this.getTcCompletionApprovalGridConfig();
+
+        if (!this.objectIsEmpty(this.domain.snUpperLevelFromModal)) {
+            if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData.length > 0) {
+                let index = this.domain.tcCompletionApprovalGridData.findIndex(row =>
+                    row.ulsn == this.domain.snUpperLevelFromModal.ulsn );
+                if (index > -1) {
+                    if (this.domain.tcCompletionApprovalGridData[index].passFail == "FAIL") {
+                        this.domain.tcCompletionApprovalGridData[index].passFail = null;
+                    }
+                    this.domain.tcCompletionApprovalGridData[index].deviceApproved = this.domain.snUpperLevelFromModal.deviceApproved;
+                    this.domain.tcCompletionApprovalGridData[index].isConfigComplete = this.domain.snUpperLevelFromModal.isConfigComplete;
+                }
+                this.domain.snUpperLevelFromModal = {};
+            }
+        } else {
+            this.getTcCompletionApprovalGridData();
+        }
+        angular.element('#tcCompletionApprovalModal').modal('show');
+    }
+
+    getTcCompletionApprovalGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.tcListService.getTcCompletionApprovalGridColumns(this.vari[0], this);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info("TC Mass Completeion onContentReady");
+            superOnContentReady(e, true);
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(this, this.tcCompletionApprovalGridContainer, this.tcCompletionApprovalGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.tcCompletionApprovalGridContainer, this.tcCompletionApprovalGridGenericName, this.gridConfigList, this.vari[0]);
+        };
+        return gridConfig;
+    }
+
+    getTcCompletionApprovalGridData() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.tcListService.getTcCompletionApprovalRecords(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.tcCompletionApprovalGridData = data.snUpperLevelHistList ?  data.snUpperLevelHistList : [];
+            }
+        });
+    }
+
+    massCompleteEnabled() {
+        return this.domain.tcCompletionApprovalGridData.filter(row => row.isConfigComplete == 'F').length > 0;
+    }
+
+    massApproveEnabled() {
+        return this.domain.tcCompletionApprovalGridData.filter(row => row.deviceApproved == 'F').length > 0;
+    }
+
+    massApproveClicked() {
+        let message = this.getVariMessage("ALL_ELIGIBLE_TC_NOT_APPROVED_WILL_BE_APPROVED_UPON_SUCCESSFUL_VALIDATION");
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.clearPassFailColumn();
+                this.massApprove();
+            }
+        });
+    }
+
+    massApprove() {
+        if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData.length > 0) {
+            let tcToApproveList = [];
+            this.domain.tcCompletionApprovalGridData.forEach(record => {
+                if (record.deviceApproved != 'T') {
+                    tcToApproveList.push({
+                        "loginId":             this.userData.loginId,
+                        "businessUnit":        this.userData.businessUnit,
+                        "masterBusinessUnit":  this.userData.masterBusinessUnit,
+                        "orderNum":            record.workOrder,
+                        "partNumber":          record.ulPartNumber,
+                        "serialNumber":        record.ulSerialNumber,
+                        "dateCode":            record.ulDateCode,
+                        "heatCode":            record.ulHeatCode,
+                        "lotCode":             record.ulLotCode,
+                        "traceCode":           record.ulTraceCode,
+                        "inventoryItemNumber": record.inventoryItemNumber,
+                        "checkException":      true,
+                        "isSerialised":        record.ulSerialNumber ? true : false,
+                        "ulsn":                record.ulsn
+                    });
+                }
+            });
+            let params = {
+                "deviceApprovalListToApprove": tcToApproveList,
+                "businessUnit":                this.userData.businessUnit
+            };
+            this.tcListService.massApproveTc(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.tcApproveList && data.tcApproveList.length > 0) {
+                        let message = this.getVariMessage("APPROVAL_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_APPROVED_INDIVIDUALLY");
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        data.tcApproveList.forEach(record => {
+                            let index = this.domain.tcCompletionApprovalGridData.findIndex(row => row.ulsn == record.ulsn);
+                            if (index > -1) {
+                                if (record.passed) {
+                                    this.domain.tcCompletionApprovalGridData[index].passFail = "PASS";
+                                    this.domain.tcCompletionApprovalGridData[index].deviceApproved = "T";
+                                } else {
+                                    this.domain.tcCompletionApprovalGridData[index].passFail = "FAIL";
+                                }
+                            }
+                        });
+                    }
+                }
+            });
+        }
+    }
+
+    massCompleteClicked() {
+        let message = this.getVariMessage("ALL_ELIGIBLE_TC_NOT_COMPLETE_WILL_COMPLETE_UPON_SUCCESSFUL_VALIDATION");
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.clearPassFailColumn();
+                this.massComplete();
+            }
+        });
+    }
+
+    massComplete() {
+        if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData.length > 0) {
+            let tcToCompleteList = [];
+            let validationPromises = [];
+            let listToComplete = this.domain.tcCompletionApprovalGridData.filter(row => row.isConfigComplete != 'T');
+
+            this.getLowerLevelListForMassCompleteTc(listToComplete).then(() => {
+                listToComplete.forEach(record => {
+                    validationPromises.push(this.completeValidations(this, record, true, false).then( e => {
+                        if (e) {
+                            tcToCompleteList.push(record);
+                        } else {
+                            record.passFail = "FAIL";
+                        }
+                    }));
+                });
+                Promise.all(validationPromises).then(() => {
+                    let params = {
+                        "upperLevelListToComplete": tcToCompleteList,
+                        "businessUnit":             this.userData.businessUnit
+                    };
+                    this.tcListService.massCompleteTc(params).then(data => {
+                        if (data.message) {
+                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            if (data.tcApproveList && data.tcApproveList.length > 0) {
+                                let message = this.getVariMessage("COMPLETION_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_COMPLETE_INDIVIDUALLY");
+                                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                data.tcApproveList.forEach(record => {
+                                    let index = this.domain.tcCompletionApprovalGridData.findIndex(row => row.ulsn == record.ulsn);
+                                    if (index > -1) {
+                                        if (record.passed) {
+                                            this.domain.tcCompletionApprovalGridData[index].passFail = "PASS";
+                                            this.domain.tcCompletionApprovalGridData[index].isConfigComplete = "T";
+                                        } else {
+                                            this.domain.tcCompletionApprovalGridData[index].passFail = "FAIL";
+                                        }
+                                    }
+                                });
+                            }
+                        }
+                    });
+                });
+            });
+        }
+    }
+
+    getLowerLevelListForMassCompleteTc(listToComplete) {
+        let params = {
+            "ulsnList":     listToComplete.map(row => row.ulsn),
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.tcListService.getLowerLevelListByUlsnList(params).then(data =>{
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.tcDetailListForUpperLevel && data.tcDetailListForUpperLevel.length > 0) {
+                this.domain.tcDetailListForUpperLevel = data.tcDetailListForUpperLevel;
+            }
+        });
+    }
+
+    getTcLowerLevelListForUpperLevel(ulsn) {
+        let index = this.domain.tcDetailListForUpperLevel.findIndex(row => row.snUpperLevel.ulsn == ulsn);
+        if (index > -1) {
+            return this.domain.tcDetailListForUpperLevel[index].lowerConfigurationList ? this.domain.tcDetailListForUpperLevel[index].lowerConfigurationList : [];
+        } else {
+            return [];
+        }
+    }
+
+    clearPassFailColumn() {
+        this.domain.tcCompletionApprovalGridData.forEach(record => {
+            record.passFail = null;
+        });
     }
 }
 

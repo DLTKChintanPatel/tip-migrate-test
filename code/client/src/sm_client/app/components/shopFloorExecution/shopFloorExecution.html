@@ -264,8 +264,8 @@
 	    <button id="reverseButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableReverseFunction()"  ng-click="vm.reverseOperationStatusFromStarted()"> {{ vm.vari[0].REVERSE }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
             <button id="multiTimeClockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || vm.userData.businessUnitObj.allowMultiTime != 'T'"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performMultiClock()"> <span class="glyphicon glyphicon-time"></button>
-            <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
-            <button id="clockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || (vm.domain.sfeClockState && vm.domain.sfeClockState.transactType != 'O')"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
+            <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()" ng-disabled="!vm.domain.userHasSkill"> <span class="glyphicon glyphicon-time"></button>
+            <button id="clockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons || !vm.domain.userHasSkill" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || (vm.domain.sfeClockState && vm.domain.sfeClockState.transactType != 'O')"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
             <button id="viewTimeButton" class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].LEGEND}}" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
@@ -386,19 +386,19 @@
                         <label >{{ vm.vari[0].LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" ng-model="vm.supervisorLoginId" class="form-control" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
+                        <input type="text" id="loginIdInput" ng-model="vm.supervisorLoginId" class="form-control" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <label >{{ vm.vari[0].PASSWORD }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="password" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:7')">
+                        <input type="password" id="passwordInput" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:7')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class=" col-sm-offset-9 col-sm-2">
-                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.validateSupervisor()">{{vm.vari[0].AUTHENTICATE }}</button>
+                        <button type="button" id="authenticateSupervisor" class="btn btn-sm btn-primary" ng-click="vm.validateSupervisor()">{{vm.vari[0].AUTHENTICATE }}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -1214,7 +1214,7 @@
                                     <label >{{ vm.vari[0].PASSWORD }}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="password" ng-model="vm.witnessPassword" class="form-control">
+                                    <input type="password" id="witnessPassword" ng-model="vm.witnessPassword" class="form-control">
                                 </div>
                             </div>
                         </div>
@@ -1229,10 +1229,10 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label>{{vm.vari[0].AUTHORIZED_APPROVAL_GROUP}}</label>
-                            <input type="text" id="approvalGrp" class="form-control" ng-readonly="true" ng-model="vm.domain.currentOperationInfo.operation.approvalGroup"  name="approvalGrp" autocomplete="off">
+                            <input type="text" tabindex="-1" id="approvalGrp" class="form-control" ng-readonly="true" ng-model="vm.domain.currentOperationInfo.operation.approvalGroup"  name="approvalGrp" autocomplete="off">
                         </div>
                         <div class="col-sm-offset-3 col-sm-2" style="padding-top:25px">
-                            <button type="button" class="btn btn-sm btn-primary" ng-click="vm.authWitnessLogin()">{{vm.vari[0].AUTHENTICATE }}</button>
+                            <button type="button" id="witnessAuthenticate" class="btn btn-sm btn-primary" ng-click="vm.authWitnessLogin()">{{vm.vari[0].AUTHENTICATE }}</button>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -3014,5 +3014,38 @@
     </div>
 </div>
 
+<!-- Duplicate inventory for single use part number warning modal for TC Lower Level -->
+<div class="modal" id="duplicateInventoryWarningModalForTCLower" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 100px; margin-bottom: 5px; width: 80%;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div style="margin-left: 20px;">
+                        <span>{{ vm.warningMessage }}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid 
+                            gridcontainer="vm.duplicateInventoryForTcLowerGridContainer" 
+                            gridconfig="vm.duplicateInventoryModalGridConfig"
+                            results="vm.duplicateInventoryModalGridData"
+                            stategenericname="vm.duplicateInventoryForTcLowerGridGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.duplicateInventoryForTcLowerGridContainer]"
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick" 
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.duplicateInventoryModalClickOk()" data-dismiss="modal" ng-disable="false" style="margin-right: 15px;">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <tipncworkflowholdstatusprompt lang="vm.vari[0]" pagescope="vm" ng-if="vm.formLoaded.ncWorkFlowHoldStatus"></tipncworkflowholdstatusprompt>

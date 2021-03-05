@@ -16,19 +16,19 @@
                     <div class="col-md-12" style="border:1px solid #dddddd;">
                         <div class="col-md-3">
                             <label class="radio-inline">
-                                <input type="radio" ng-model="vm.record.status" value="IN"  ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].IN, 'Status_Type', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:1')"/>
+                                <input type="radio" ng-model="vm.record.status" value="IN"  ng-change="vm.outStatusChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].IN, 'Status_Type', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:1')"/>
                                 {{ vm.vari[0].IN }}
                             </label>
                         </div>
                         <div class="col-md-3">
                             <label class="radio-inline">
-                                <input type="radio" ng-model="vm.record.status" value="OUT" ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].OUT, 'Status_Type', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:2')"/>
+                                <input type="radio" ng-model="vm.record.status" value="OUT" ng-change="vm.outStatusChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].OUT, 'Status_Type', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:2')"/>
                                 {{ vm.vari[0].OUT }}
                             </label>
                         </div>
                         <div class="col-md-3">
                             <label class="radio-inline">
-                                <input type="radio" ng-model="vm.record.status" value="INV" ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY, 'Status_Type', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:3')"/>
+                                <input type="radio" ng-model="vm.record.status" value="INV" ng-change="vm.outStatusChanged()" ng-disabled="vm.disabledState.inventoryStatusDesc" ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY, 'Status_Type', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:3')"/>
                                 {{ vm.vari[0].INVENTORY }}
                             </label>
                         </div>
@@ -45,7 +45,7 @@
                     </div>
                     <div class="col-md-10">
                         <label class="checkbox-inline">
-                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventCheckOut" ng-disabled="vm.disabledState.inventoryStatusDesc"
+                            <input type="checkbox"  ng-change="vm.preventCheckOutValueChanged()" ng-model="vm.preventCheckOut" ng-disabled="vm.disabledState.inventoryStatusDesc"
                             ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_TRANSACTION_CHECKOUT, 'Prevent_Transaction_Checkout', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:5')"/>
                             {{ vm.vari[0].PREVENT_TRANSACTION_CHECKOUT }}
                         </label>
@@ -84,7 +84,13 @@
                             ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_OPEN_CONTAINER_TRANSACTION_VALUE, 'Default_Open_Container_Transaction_Value', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:11')"/>
                             {{ vm.vari[0].DEFAULT_OPEN_CONTAINER_TRANSACTION_VALUE}}
                         </label>
-                </div>
+                    </div>
+                    <div class="col-md-10">
+                        <label class="checkbox-inline">
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-disabled="vm.isDefaultForTraceDisable()" ng-model="vm.defaultForTraceConfig"/>
+                            {{ vm.vari[0].DEFAULT_FOR_TRACEABLE_CONFIGURATION_COMPLETION }}
+                        </label>
+                    </div>
                 </div>
             </div>
             <div class=" white-bk col-sm-6 col-md-6" style="padding:20px">

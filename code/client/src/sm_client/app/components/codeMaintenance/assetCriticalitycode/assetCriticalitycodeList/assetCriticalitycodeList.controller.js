@@ -1,4 +1,4 @@
-// LINT_TAG 5BD1BC1430A226EB38B712633046F80F797539B25CCFFC0ADAC6DA5B05DC7B9D
+// LINT_TAG BFAF14E5BB437E58F99EB52939699336D4636331EDF3CA50642BD3286A0F98E9
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../AssetCriticalitycode.controller';
@@ -64,15 +64,9 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
                 $log.info('filter', e.component);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes(0);
-                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                }
-
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
                 self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
-
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {
                         self.domain.currentGridResults = items;
@@ -80,6 +74,15 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
                     });
                 } else {
                     self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                }
+
+                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
+                    e.component.selectRowsByIndexes(0);
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    e.component.selectRowsByIndexes(self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord));
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord)];
                 }
             }
         };

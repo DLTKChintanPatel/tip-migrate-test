@@ -378,8 +378,8 @@ class IpInspectInspectController extends IpInspectController {
         gridConfig.onRowPrepared = ( e ) => {
             $log.info( 'onRowPrepared', e );
             if ( e.rowType == 'data' ) {
-                if (  self.inspectionData && self.inspectionData.ipTypeObj && self.inspectionData.ipTypeObj.activateFaiButton && self.inspectionData.ipTypeObj.activateFaiButton == 'T' && e.data.firstarticle == 'T' ) {
-                    $log.info( 'firstarticle', e );
+                if (  self.inspectionData && self.inspectionData.ipTypeObj && self.inspectionData.ipTypeObj.activateFaiButton && self.inspectionData.ipTypeObj.activateFaiButton == 'T' && e.data.faiComplete == 'T' ) {
+                    $log.info( 'faiComplete', e );
                     e.rowElement.addClass('tip-yellow-background');
                 }
             }
@@ -583,6 +583,17 @@ class IpInspectInspectController extends IpInspectController {
                             }
                         }
                     }
+                    if (e.dataField == "faiComplete") {
+                        $log.info('onValueChanged', args);
+                        e.row.data.faiComplete = args.value ? 'T' : 'F';
+                        self.dataModified();
+                        self.setHasChanged();
+                        for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
+                            if ( self.ipInspectInspectionGridData[i].pk == e.row.data.pk ) {
+                                self.ipInspectInspectionGridData[i].defectCode = args.value;
+                            }
+                        }
+                    }
                 } else {
                     if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.pk) && (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
                         let params = {
@@ -626,13 +637,14 @@ class IpInspectInspectController extends IpInspectController {
                     let opStatus = self.inspectionData.gOperationStatusList.find( item => {
                         return item.statusCode == statusCode;
                     });
-                    if ( opStatus.suppressCriteriaMeasureIp == 'T') {
+                    if ( opStatus && opStatus.suppressCriteriaMeasureIp == 'T') {
                         overrideNoEdit = true;
                     }
                 }
-                if (self.inspectionData.ipRec.isSerialized == 'T' && !overrideNoEdit) {
-                    e.cancel = true;
-                }
+                // 42913 - This condition preventing user to enter Pass/Fail Qty for serialize IP
+                // if (self.inspectionData.ipRec.isSerialized == 'T' && !overrideNoEdit) {
+                //     e.cancel = true;
+                // }
                 if ((e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1 || e.data.sampleSize == 1)))
                             && !overrideNoEdit) {
                     e.cancel = true;
@@ -641,19 +653,21 @@ class IpInspectInspectController extends IpInspectController {
             // this.timeout(() => {
             //     e.component.selectRows([ e.data ], false);
             // }, 100);
-            if (e.cancel != true) {
-                if (e.component.hasEditData()) {
-                    e.component.saveEditData();
-                }
-                if (!self.hasTriedValidation(e.data.critCode, e.data.pk)) {
-                    if (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
-                        let params = {
-                            "value":     e.data.critCode,
-                            "valueSn":   e.data.pk,
-                            "valueType": "ipCriteria"
-                        };
-                        this.validationData = e.data;
-                        self.checkSkillValidation(params);
+            if (e.column.dataField != 'faiComplete') {
+                if (e.cancel != true) {
+                    if (e.component.hasEditData()) {
+                        e.component.saveEditData();
+                    }
+                    if (!self.hasTriedValidation(e.data.critCode, e.data.pk)) {
+                        if (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
+                            let params = {
+                                "value":     e.data.critCode,
+                                "valueSn":   e.data.pk,
+                                "valueType": "ipCriteria"
+                            };
+                            this.validationData = e.data;
+                            self.checkSkillValidation(params);
+                        }
                     }
                 }
             }

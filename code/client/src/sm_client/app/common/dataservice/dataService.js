@@ -1,5 +1,5 @@
 
-// LINT_TAG E61AFE9489C94A6BE958C1ED9D057F448E2747A4F5DC9848DBD8C953A5BF3E3A
+// LINT_TAG AB223885FBEC85B17F1F01F9FB01600908BCA39F9EDE209432F812734BEED2F7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5163,6 +5163,10 @@ class DataService {
         return this.doPut('wo/getWoOpStepRel', params);
     }
 
+    getGWorkOrderOperationStepList(params) {
+        return this.doPut('wo/getGWorkOrderOperationStepList', params);
+    }
+
     getRoutingStepRelation(params) {
         return this.doPut('getRoutingStepRelation', params);
     }
@@ -7202,6 +7206,10 @@ class DataService {
         return this.doPut('ri/deleteCriteriaRow', params);
     }
 
+    getManufacturer(params, hideLoadPanel = false) {
+        return this.doPut('cm/getManufacturer', params, hideLoadPanel);
+    }
+
     getManufacturerListForCodeMaintenance(params) {
         return this.doPut('cm/getManufacturerList', params);
     }
@@ -8419,6 +8427,10 @@ class DataService {
         return this.doPut("gd/updateManufacturingPlan", params);
     }
 
+    downloadMfgPlanReport(params) {
+        return this.doPut("gd/getManufacturingPlanReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     getSummaryChangesForPlan(params) {
         return this.doPut("gd/getSummaryChangesForPlan", params);
     }
@@ -8874,6 +8886,10 @@ class DataService {
         return this.doPut("ip/getFaiReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
+    getFirstPassYieldReport(params) {
+        return this.doPut("ip/getFirstPassYieldReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     getRiFaiReport(params) {
         return this.doPut("ri/getFaiReport", params, undefined, { "responseType": "arraybuffer" });
     }
@@ -9052,8 +9068,8 @@ class DataService {
         return this.uploadFileMultipart('updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
     }
 
-    copyRouteStepsToWorkOrder(params) {
-        return this.doPut('gd/copyRouteStepsToWorkOrder', params);
+    copyStepsToWorkOrder(params) {
+        return this.doPut('gd/copyStepsToWorkOrder', params);
     }
 
     getModelNumberInfo(params) {
@@ -9588,8 +9604,8 @@ class DataService {
         return this.doPut('nc/checkSerialsForNcHoldStatusWorkflow', params);
     }
 
-    linkDmAttachmentToRi(files, params) {
-        return this.uploadFileMultipart('dm/linkDmAttachmentToRi', files, params, "attachmentFile");
+    linkDmAttachmentToRi(params) {
+        return this.doPut('dm/linkDmAttachmentToRi', params);
     }
 
     getSupplierAddressForReport(params) {
@@ -9614,6 +9630,34 @@ class DataService {
 
     downloadRiLabel(params) {
         return this.doPut("ri/downloadLabel", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    validateMatAllocForSingleUseItemNumber(params) {
+        return this.doPut('tcm/validateMatAllocForSingleUseItemNumber', params);
+    }
+
+    validateLowerTcForSingleUseItemNumber(params) {
+        return this.doPut('tc/validateLowerTcForSingleUseItemNumber', params);
+    }
+
+    getTcCompletionApprovalRecords(params) {
+        return this.doPut('tc/getTcCompletionApprovalRecords', params);
+    }
+
+    massApproveTc(params) {
+        return this.doPut('tc/massApproveTc', params);
+    }
+
+    massCompleteTc(params) {
+        return this.doPut('tc/massCompleteTc', params);
+    }
+
+    getLowerLevelListByUlsnList(params) {
+        return this.doPut('tc/getLowerLevelListByUlsnList', params);
+    }
+
+    getDataSegmentExportListing(params) {
+        return this.doPut('sf/getDataSegmentExportListing', params);
     }
 
     static factory($q, $http, restService) {

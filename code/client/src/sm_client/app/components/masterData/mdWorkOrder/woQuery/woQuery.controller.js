@@ -1,4 +1,4 @@
-// LINT_TAG 21FE9680BC28A2EA2E76DF510F3BD9084EB790869317B7DAB5553C26A2DE5151
+// LINT_TAG FE0544D9FD6975D31F33F964AB9B8BB49FB269B2C0ED16FE819FC19BC735DDF8
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -401,6 +401,7 @@ class WOQueryController extends MasterDataController {
         this.dataObject.planningGroup = "";
         this.dataObject.lotCode = "";
         this.dataObject.groupNumber = "";
+        this.dataObject.priority = "";
     }
 
     selectAllOpenStatus() {

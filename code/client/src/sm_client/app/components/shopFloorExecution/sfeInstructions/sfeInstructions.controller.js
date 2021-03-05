@@ -1,4 +1,4 @@
-// LINT_TAG 5A2DBCE28C7AF50AB78FEF74061E151051071FA1D85188DF708A77125A1D16A5
+// LINT_TAG 4A8DC561588996A63D024B6535EE1A0A4E80043868C9EAC296497FF6F84A081D
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -133,8 +133,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 "routeCode":            this.domain.selectedWorkOrderData.templateRouterCodeUsed,
                 "routeNumber":          this.domain.selectedWorkOrderData.templateRouteNumberUsed,
                 "businessUnit":         this.userData.businessUnit,
-                'planNumber':           this.domain.current.gridData[this.domain.current.recordIndex].planNumber ? this.domain.current.gridData[this.domain.current.recordIndex].planNumber : null,
-                'planRevision':         this.domain.current.gridData[this.domain.current.recordIndex].planRevision ? this.domain.current.gridData[this.domain.current.recordIndex].planRevision : null,
+                'planNumber':           this.domain.currentOperationInfo.woOperationStepRecord.planNumber,
+                'planRevision':         this.domain.currentOperationInfo.woOperationStepRecord.planRevision,
                 'isFromSFEInstruction': true
             };
 
@@ -1259,10 +1259,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             batchNumber = batchRecord.batchNumber;
         }
         //this.customElementInstData = {};
+        let customDataCaptureInstViewIndexsThatHaveData = new Set();
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let j = 0; j < this.customDataCaptureInstView.length; j++) {
                     if (dataFromDb[i].elementId == this.customDataCaptureInstView[j].elementId && this.customDataCaptureInstView[j].dataCaptureLevel == 'O' && dataFromDb[i].batchNumber == batchNumber) { //Do this only for operation level elements
+                        customDataCaptureInstViewIndexsThatHaveData.add(j);
                         switch (this.customDataCaptureInstView[j].elementType) {
                             case 'input':
                             case 'checkbox':
@@ -1297,6 +1299,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                         this.customDataCaptureInstView[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
                                         this.customDataCaptureInstView[j].spcDataEntryList = fields.spcDataEntryList || [];
                                     });
+                                } else {
+                                    this.customDataCaptureInstView[j].showSpcDataEntryGrid = false;
+                                    this.customDataCaptureInstView[j].spcDataEntryList = [];
                                 }
                                 break;
                             }
@@ -1349,6 +1354,13 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 }
             }
         }
+
+        this.customDataCaptureInstView.forEach((dataCapture, j) => {
+            if (!customDataCaptureInstViewIndexsThatHaveData.has(j)) {
+                this.clearCustomDataCaptureElementValues(dataCapture);
+            }
+        });
+
         this.assignUILayoutDataSources(this.customDataCaptureInstView);
 
         if (this.customDataCaptureInstView.length > 0) {
@@ -1376,6 +1388,39 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         }
         this.customDataCalcIndex = 0;
         this.customDataCalc(snTransHistSn);
+    }
+
+    clearCustomDataCaptureElementValues(customDataCaptureInst) {
+        let elementId = customDataCaptureInst.elementId;
+        switch (customDataCaptureInst.elementType) {
+            case 'textarea':
+            case 'attachmentbarWithTextarea': {
+                customDataCaptureInst.memoTextOriginal = "";
+                customDataCaptureInst.attachmentSettings.attachmentGrp = 0;
+                break;
+            }
+            case 'spcDataEntry': {
+                customDataCaptureInst.memoTextOriginal = "";
+                customDataCaptureInst.showSpcDataEntryGrid = false;
+                customDataCaptureInst.spcDataEntryList = [];
+                break;
+            }
+            case 'timeControlled': {
+                // confused. What to clear? no data came for batch but element id
+                break;
+            }
+            case 'timeLapseEvent': {
+                this.populateTimeLapseSegmentFieldsWithSavedValue({ "elementId": elementId }, customDataCaptureInst, this.customElementInstData);
+                break;
+            }
+            case 'customDataCalculation': {
+                this.customDataCalculationElements[this.elementIdtoCustomElement[elementId]].gridGenerated = true;
+                break;
+            }
+            default: {
+                break;
+            }
+        }
     }
 
     allowPrevInstDataCapture () {

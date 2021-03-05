@@ -1,4 +1,4 @@
-// LINT_TAG FE63B5F5FB4E1BC7A95E041BE64DFD7CCFBC20E2548B217816293B7E0C850BF0
+// LINT_TAG C575897C50968DB77E7BE76C3794CC5E6F61B62DA271EE5E70FFACFB14534D36
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -60,7 +60,7 @@ class RITraceabilityController extends ReceivingInspectionController {
             this.traceability();
             let promise;
             if (this.domain && this.domain.modifiedRiIdentRec) {
-                if (this.domain.modifiedRiIdentRec.riRecord) {
+                if (this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.transactList) {
                     let params = {
                         'receiverNum':  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                         'businessUnit': this.domain.modifiedRiIdentRec.riRecord.businessUnit
@@ -86,16 +86,16 @@ class RITraceabilityController extends ReceivingInspectionController {
 
                     if (self.isSerialized()) {
                         dataGrid.columnOption("beginningSn", "visible", true);
-                        dataGrid.columnOption("manufacturer", "visible", false);
-                        dataGrid.columnOption("manufacturerDesc", "visible", false);
-                        dataGrid.columnOption("systemLot", "visible", false);
-                        dataGrid.columnOption("traceCode", "visible", false);
+                        // dataGrid.columnOption("manufacturer", "visible", false);
+                        // dataGrid.columnOption("manufacturerDesc", "visible", false);
+                        // dataGrid.columnOption("systemLot", "visible", false);
+                        // dataGrid.columnOption("traceCode", "visible", false);
                     } else {
                         dataGrid.columnOption("beginningSn", "visible", false);
-                        dataGrid.columnOption("manufacturer", "visible", true);
-                        dataGrid.columnOption("manufacturerDesc", "visible", true);
-                        dataGrid.columnOption("systemLot", "visible", true);
-                        dataGrid.columnOption("traceCode", "visible", true);
+                        // dataGrid.columnOption("manufacturer", "visible", true);
+                        // dataGrid.columnOption("manufacturerDesc", "visible", true);
+                        // dataGrid.columnOption("systemLot", "visible", true);
+                        // dataGrid.columnOption("traceCode", "visible", true);
                     }
                     dataGrid.columnOption("dateCode", "allowEditing", !self.hostDate);
                     dataGrid.columnOption("heatCode", "allowEditing", !self.hostHeat);
@@ -287,43 +287,43 @@ class RITraceabilityController extends ReceivingInspectionController {
             "mode": 'virtual'
         };
         let self = this;
-        // let superCustomizeColumns = gridConfig.customizeColumns;
-        // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-        //     superCustomizeColumns(columns);
-        //     if (refreshColumnOnly) {
-        //         return;
-        //     }
-        //     $.each(columns, function (index, col) {
-        //         if (col.dataField === 'manufacturer') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.manufacturer) {
-        //                     container.append(`${options.data.manufacturer} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //                 container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openManufacturerFindForm(${options.rowIndex})"></i>`)(self.scope));
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":     options.data.manufacturer,
-        //                         "inputAttr": {
-        //                             'style': "text-transform: uppercase"
-        //                         },
-        //                         "onValueChanged": (e) => {
-        //                             options.setValue(e.value ? e.value.toUpperCase() : '');
-        //                         }
-        //                     });
-        //                 let template = "";
-        //                 template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openManufacturerFindForm(${options.rowIndex})">`;
-        //                 template += `</i>`;
-        //                 cellElement.append(self.$compile(template)(self.scope));
-        //             };
-        //         }
-        //     });
-        // };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'manufacturer') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.manufacturer) {
+                            container.append(`${options.data.manufacturer} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openManufacturerFindForm(${options.rowIndex})"></i>`)(self.scope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.manufacturer,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openManufacturerFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
+                    };
+                }
+            });
+        };
 
         gridConfig.onRowUpdating = ( e ) => {
             if ( e.newData.lotCode ) {
@@ -421,17 +421,29 @@ class RITraceabilityController extends ReceivingInspectionController {
         }
     }
 
-    openManufacturerFindForm() {
+    openManufacturerFindForm(rowIndex = null) {
         if (!this.isViewOnly) {
+            if (rowIndex != null) {
+                this.clickedRow = this.riTraceGridData[rowIndex];
+            } else {
+                this.clickedRow = null;
+            }
             openManufacturerFindForm(this);
             angular.element('#manufacturerQuery').modal('show');
         }
     }
     manufacturerFindFormGridClickOK(data) {
-        let record = data[0];
-        this.manufacturer = record.manufacturer;
-        this.manufacturerDesc = record.manufacturerDesc;
-        angular.element('#manufacturerQuery').modal('hide');
+        if (data && data.length > 0) {
+            let record = data[0];
+            if (this.clickedRow) {
+                this.clickedRow.manufacturer = record.manufacturer;
+                this.clickedRow.manufacturerDesc = record.manufacturerDesc;
+            } else {
+                this.manufacturer = record.manufacturer;
+                this.manufacturerDesc = record.manufacturerDesc;
+            }
+            angular.element('#manufacturerQuery').modal('hide');
+        }
     }
 
     cantDeleteTrace() {

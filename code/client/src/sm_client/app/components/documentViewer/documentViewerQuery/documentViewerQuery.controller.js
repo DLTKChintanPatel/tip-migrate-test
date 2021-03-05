@@ -1,4 +1,4 @@
-// LINT_TAG 46F19BE5FB4B75AF943DA1EEA49EA4FFE357BF47B069F9E23FE87E8FFB30330
+// LINT_TAG B336838919DE2377BA8BA1B3B0173493D5BADC11A1457F2339974131A101D782
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -366,6 +366,13 @@ class DocumentViewerQueryController extends DocumentViewerController {
         this.dataObject.showWhereUsed = undefined;
         this.dataObject.parentDoc = undefined;
         this.dataObject.isOwnedByparent = undefined;
+        this.dataObject.assignedTo = "";
+        this.dataObject.dateCreatedFrom = undefined;
+        this.dataObject.dateCreatedTo = undefined;
+        this.dataObject.dateReleasedFrom = undefined;
+        this.dataObject.dateReleasedTo = undefined;
+        this.dataObject.docReviewDateFrom = undefined;
+        this.dataObject.docReviewDateTo = undefined;
     }
 }
 export default DocumentViewerQueryController;

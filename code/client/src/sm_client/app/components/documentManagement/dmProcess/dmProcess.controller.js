@@ -1,4 +1,4 @@
-// LINT_TAG A4816245F81CBD7E4AA777E6EF769CD76DD9EC7DEE630B220B6281918B3F8DF8
+// LINT_TAG 4C5BB0767D81511B6337D8C27310162375C62588017D1B9948DEA57ECBBBEAC3
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -649,12 +649,13 @@ class dmProcessController extends ComponentController {
     }
 
     linkDmAttachmentsToRI(attachedDocuments, index) {
-        let params = {
-            'risn':         this.createDm.risn,
-            'businessUnit': this.userData.businessUnit
-        };
         if (index < attachedDocuments.length) {
-            this.dataService.linkDmAttachmentToRi(attachedDocuments[index], params)
+            let params = {
+                'risn':         this.createDm.risn,
+                'businessUnit': this.userData.businessUnit,
+                "dmDocument":   attachedDocuments[index]
+            };
+            this.dataService.linkDmAttachmentToRi(params)
                 .then(data => {
                     index++;
                     this.linkDmAttachmentsToRI(attachedDocuments, index);
@@ -706,7 +707,7 @@ class dmProcessController extends ComponentController {
                             angular.element("#warningMessDm").modal("show");
                         } else {
                             if (this.createDm.risn) {
-                                this.linkDmAttachmentsToRI(attachedDocuments, 0);
+                                this.linkDmAttachmentsToRI(data.data.documentList, 0);
                             }
                             if (data.data.documentList.length > 0) {
                                 for (var i = 0; i < data.data.documentList.length; i++) {
@@ -1601,6 +1602,7 @@ class dmProcessController extends ComponentController {
 
     cancelCommentsClick() {
         this.unlockDm();
+        angular.element('#reverseCommentsModal').modal('hide');
     }
 
     reverseCommentsClick() {
@@ -1759,6 +1761,7 @@ class dmProcessController extends ComponentController {
     }
 
     cancelReassignClick() {
+        angular.element('#reassignCommentsModal').modal('hide');
         this.showHideLoginIdWarning(true, false);
         this.showHideLoginIdWarning(false, false);
         this.unlockDm();

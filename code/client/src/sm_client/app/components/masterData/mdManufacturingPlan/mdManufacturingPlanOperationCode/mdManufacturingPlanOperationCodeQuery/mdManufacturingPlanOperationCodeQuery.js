@@ -1,4 +1,4 @@
-// LINT_TAG B31E815A320F8A89ED03AE76F3AE7DA92592B949390A70C79904DE2EF5B210B0
+// LINT_TAG 5AD68375BC1D1ECA180EF7822415FCCDEC6EA0DB47F7AB6880669BDB1EA3C32A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -26,6 +26,8 @@ let mdManufacturingPlanOperationCodeQuery = angular.module('mdManufacturingPlanO
                 "params":   {
                     "accessType":    null,
                     "operationCode": null,
+                    "planNumber":    null,
+                    "planRevision":  null
                 }
             });
     })

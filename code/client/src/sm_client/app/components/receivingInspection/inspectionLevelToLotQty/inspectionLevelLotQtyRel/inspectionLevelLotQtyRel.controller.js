@@ -1,4 +1,4 @@
-// LINT_TAG B0F1E6C2D992EA3FF0631CB90A90DD55A4D581E888583CD2692BB5F051D26AC0
+// LINT_TAG 5AE5465A83D286AD67E40698CC02C1576629EE7626AC8FB55215E746A3B97152
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
@@ -200,11 +200,12 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
 
     createNew() {
         const newRecord = {
-            "codeLetter":      '',
-            "rStatus":         'A',
-            "businessUnit":    this.userData.businessUnit,
-            "tipDefault":      'F',
-            "inspectionLevel": this.domain.currentSelectedRecord.inspectionLevel
+            "codeLetter":       '',
+            "rStatus":          'A',
+            "businessUnit":     this.userData.businessUnit,
+            "tipDefault":       'F',
+            "inspectionLevel":  this.domain.currentSelectedRecord.inspectionLevel,
+            "gSampleLettersPk": 0
         };
         this.domain.inspectionLevelLotQtyRelGridData.push(newRecord);
         this.currentSelectedRecord = newRecord;
@@ -214,18 +215,50 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
         this.changeSelectedRow();
     }
 
+    isSameSampleLetters(oldSampleRecord, newSampleRecord) {
+        return oldSampleRecord.codeLetter == newSampleRecord.codeLetter
+                    && oldSampleRecord.businessUnit == newSampleRecord.businessUnit
+                        && oldSampleRecord.inspectionLevel == newSampleRecord.inspectionLevel
+                            && oldSampleRecord.gSampleLettersPk != newSampleRecord.gSampleLettersPk;
+    }
+
+    duplicateRecordExist() {
+        let valueExist = false;
+        this.originalGridData.forEach((data) => {
+            valueExist = valueExist || this.isSameSampleLetters(data, this.currentSelectedRecord);
+        });
+        return valueExist;
+    }
+
     saveInspectionLevelToLotQtyRel() {
         let params = {
             "sampleLetter":    this.currentSelectedRecord,
             "inspectionLevel": this.domain.currentSelectedRecord.inspectionLevel,
             "isNew":           this.domain.newRecord,
-            "useHistory":      false,
-            "businessUnit":    this.userData.businessUnit,
+            "useHistory":      this.useHistory ? this.useHistory : false,
+            "businessUnit":    this.userData.businessUnit
         };
+        if (this.duplicateRecordExist()) {
+            this.warningMessage = this.getVariMessage("DUPLICATE_LOT_EXIST");
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         this.inspectionLevelLotQtyRelService.inspToLotQtySaveOrUpdate(params).then(data =>{
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] || data.message;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.message == 'DUPLICATE_LOT_EXISTS_REACTIVATE') {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then ((response) => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.useHistory = true;
+                            this.saveInspectionLevelToLotQtyRel();
+                        } else {
+                            this.useHistory = false;
+                        }
+                    });
+                } else {
+                    this.warningMessage = this.vari[0][data.message] || data.message;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             } else {
                 this.domain.relationDataEdited = false;
                 this.domain.newRecord = false;
@@ -235,6 +268,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
                 this.refreshMapSource();
                 getGridInstance(this.inspectionLevelLotQtyRelListGridContainer).refresh();
                 this.changeSelectedRow();
+                this.useHistory = false;
             }
         });
     }

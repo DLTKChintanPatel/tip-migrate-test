@@ -1,4 +1,4 @@
-// LINT_TAG F73469B61B0D9B0FD0B2B34CD4AE2E728B161EDACC142FF1F8A2C0B9BAADE923
+// LINT_TAG C02DFFF144E844E3A660152722ECDB29008CFD0DF52D3AA8FC6B7C9A7CC757E6
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -507,6 +507,11 @@ class WorkInstructionListController extends WorkInstructionController {
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
             },
+            {
+                "alignment": 'center',
+                "dataField": 'changeEventParentWorkOrder',
+                "caption":   lang.PARENT_WORK_ORDER
+            }
         ];
         return columns;
     }

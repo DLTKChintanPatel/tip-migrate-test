@@ -1,4 +1,4 @@
-// LINT_TAG 2DFC7B497467CEE6563643445C9DEB7781B81E82C347C30EF71500BF55728333
+// LINT_TAG 6362B54C08CA7FD96B1FC4F5C8C52AC48EA97E2F9AAF19BE4BE19DB0F9087DC6
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -64,16 +64,29 @@ class StandardDispositionController extends CodeMaintenanceController {
                     }
                 } else {
                     this.domain.currentSelectedRecord = data.data.dispositionRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.data.dispositionRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.data.dispositionRecord;
-                    }
+                    this.addOrUpdateToGridList();
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
+    }
+
+    addOrUpdateToGridList() {
+        if ( this.domain.newRecord ) {
+            this.domain.originalGridData.push(this.domain.currentSelectedRecord);
+            this.domain.currentStandardDispositionGridResults.push(this.domain.currentSelectedRecord);
+            this.domain.currentRecordIndex = ( this.domain.currentStandardDispositionGridResults.length - 1 );
+        } else {
+            let index = this.findIndexFromList(this.domain.originalGridData, this.domain.currentSelectedRecord, 'gstandardDispPk');
+            if (index >= 0) {
+                this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
+            }
+
+            this.domain.currentRecordIndex = this.findIndexFromList(this.domain.currentStandardDispositionGridResults, this.domain.currentSelectedRecord, 'gstandardDispPk');
+            if (this.domain.currentRecordIndex >= 0) {
+                this.domain.currentStandardDispositionGridResults[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
+            }
+        }
     }
 
     cancelData() {
@@ -117,14 +130,9 @@ class StandardDispositionController extends CodeMaintenanceController {
                     this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
+                    this.removeFromGrid();
+                    if (this.domain.currentStandardDispositionGridResults.length > 0) {
+                        this.setRecord(this.domain.currentStandardDispositionGridResults[this.domain.currentRecordIndex]);
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
                     } else {
@@ -134,6 +142,20 @@ class StandardDispositionController extends CodeMaintenanceController {
                     }
                 }
             } );
+    }
+
+    removeFromGrid() {
+        this.domain.currentStandardDispositionGridResults.splice(this.domain.currentRecordIndex, 1);
+        let deleteIndex = this.findIndexFromList(this.domain.originalGridData, this.domain.currentSelectedRecord, 'gstandardDispPk');
+        if (deleteIndex >= 0) {
+            this.domain.originalGridData.splice(deleteIndex, 1);
+            if (this.domain.currentStandardDispositionGridResults.length == 0) {
+                this.domain.currentRecordIndex = -1;
+                this.domain.currentSelectedRecord = null;
+            } else if (this.domain.currentRecordIndex == this.domain.currentStandardDispositionGridResults.length) {
+                this.domain.currentRecordIndex--;
+            }
+        }
     }
 
     reactivateSegment() {
@@ -151,14 +173,9 @@ class StandardDispositionController extends CodeMaintenanceController {
                     this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
+                    this.removeFromGrid();
+                    if (this.domain.currentStandardDispositionGridResults.length > 0) {
+                        this.setRecord(this.domain.currentStandardDispositionGridResults[this.domain.currentRecordIndex]);
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
                     } else {
@@ -171,30 +188,30 @@ class StandardDispositionController extends CodeMaintenanceController {
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentStandardDispositionGridResults && this.domain.currentStandardDispositionGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentStandardDispositionGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.currentStandardDispositionGridResults && this.domain.currentStandardDispositionGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentStandardDispositionGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentStandardDispositionGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.currentStandardDispositionGridResults && this.domain.currentStandardDispositionGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentStandardDispositionGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.currentStandardDispositionGridResults && this.domain.currentStandardDispositionGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentStandardDispositionGridResults.length - 1;
+            this.setRecord(this.domain.currentStandardDispositionGridResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -204,11 +221,11 @@ class StandardDispositionController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentStandardDispositionGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.currentStandardDispositionGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentStandardDispositionGridResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {

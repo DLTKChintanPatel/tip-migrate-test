@@ -36,10 +36,10 @@
                 <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEXT_SUPPLIER}}" ng-disabled="vm.domain.dataEdited || !vm.hasNextSup()" ng-click="vm.moveToNextSupplier()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
                 <button class="btn btn-default" ng-attr-title="{{vm.vari[0].LAST_SUPPLIER}}" ng-disabled="vm.domain.dataEdited || !vm.hasNextSup()" ng-click="vm.moveToLastSupplier()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn btn-primary" type="button" name="button" ng-hide="!vm.viewReactivateButton()"  ng-click="vm.reactivateSupplier()">{{vm.vari[0].REACTIVATE}}</button>
-                <button class="btn btn-default" ng-attr-title="{{vm.vari[0].CREATE}}" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || vm.domain.dataEdited" ng-click="vm.createSupplier()"><span class="glyphicon glyphicon-plus"></span></button>
-                <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E'  || vm.domain.dataEdited || vm.domain.currentSupplier == null || vm.domain.viewOnly || vm.domain.currentSupplier.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSupplier.RStatus == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || !vm.domain.dataEdited" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || !vm.domain.dataEdited" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn btn-default" ng-attr-title="{{vm.vari[0].CREATE}}" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || vm.domain.dataEdited || vm.domain.accessMap.qic == 'V'" ng-click="vm.createSupplier()"><span class="glyphicon glyphicon-plus"></span></button>
+                <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E'  || vm.domain.dataEdited || vm.domain.currentSupplier == null || vm.domain.viewOnly || vm.domain.currentSupplier.businessUnit != vm.userData.businessUnit || vm.domain.accessMap.qic == 'V'" ng-hide="vm.domain.currentSupplier.RStatus == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || !vm.domain.dataEdited || vm.domain.accessMap.qic == 'V'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || !vm.domain.dataEdited || vm.domain.accessMap.qic == 'V'" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </span>
         </div>
     </div>
@@ -61,11 +61,11 @@
         </li>
         <li id="supplierGeneral" role="presentation" ui-sref-active="active" style="max-width:8em" ng-if="vm.domain.accessMap.tsGeneralInfo7">
             <a id="tab_2" ng-attr-title="{{vm.vari[0].SM_GENERAL}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smgeneral"
-                ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                ng-if="vm.domain.supplierSelected || vm.domain.isCreating" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_GENERAL}}
             </a>
             <a id="tab_2" ng-attr-title="{{vm.vari[0].SM_GENERAL}}" class="inner_tab wrap-lablel"
-                ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
+                ng-if="!vm.domain.supplierSelected && !vm.domain.isCreating" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_GENERAL}}
             </a>
         </li>

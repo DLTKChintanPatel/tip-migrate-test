@@ -1,4 +1,4 @@
-// LINT_TAG 98CDF0E2B9EECE792E56F34C89274BD3F8D9AD5FAD185F725205854DF9BFEED
+// LINT_TAG 472A96BCA97199EA970C570F30E876AE3395A8D1CC28E968BCFAD03A8A2ABA9F
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -38,6 +38,9 @@ class LocationCodeBinLocationController extends LocationCodeController {
             self_.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self_.loadLocationCodeBinLocationList();
+        } );
+        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self_.loadLocationCodeBinLocationList();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
@@ -123,7 +126,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value.trim().toUpperCase());
                                     self.domain.recordEdited = true;
                                     self.domain.saveDataDisable = false;
                                 }
@@ -270,39 +273,41 @@ class LocationCodeBinLocationController extends LocationCodeController {
     saveData () {
         if ( this.domain.recordEdited ) {
             let dataGrid = getGridInstance(this.locationCodeBinLocationListGridContainer);
-            dataGrid.byKey(this.selectedRelationKey).then(keyData => {
-                let locList = [];
-                locList.push(keyData);
-                let params = {
-                    "isDeleting":     false,
-                    "locationCode":   this.domain.currentSelectedRecord,
-                    "locToBinLocRel": locList,
-                    "businessUnit":   this.userData.businessUnit
-                };
-                let repeatCount = 0;
-                for (var i = 0; i < this.locationCodeBinLocationListData.length; i++) {
-                    if (this.locationCodeBinLocationListData[i].binLocationCode == keyData.binLocationCode) {
-                        repeatCount++;
-                    }
-                }
-                if (repeatCount <= 1) {
-                    this.saveUpdateLocationCodeBinLocation(params).then(data => {
-                        if (data.message) {
-                            this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                            angular.element("#locationCodeBinLocationWarningModal").modal("show");
-                        } else {
-                            this.locationCodeBinLocationListData = data.locToBinLocRel;
-                            this.originalBinRelationData = angular.copy(this.locationCodeBinLocationListData);
-                            this.domain.recordEdited = false;
-                            this.domain.saveDataDisable = true;
-                            this.selectedRelationKey = null;
-                            this.newRelation = false;
+            dataGrid.saveEditData().then( () => {
+                dataGrid.byKey(this.selectedRelationKey).then(keyData => {
+                    let locList = [];
+                    locList.push(keyData);
+                    let params = {
+                        "isDeleting": false,
+                        "locationCode": this.domain.currentSelectedRecord,
+                        "locToBinLocRel": locList,
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    let repeatCount = 0;
+                    for (var i = 0; i < this.locationCodeBinLocationListData.length; i++) {
+                        if (this.locationCodeBinLocationListData[i].binLocationCode.trim().toUpperCase() == keyData.binLocationCode.trim().toUpperCase()) {
+                            repeatCount++;
                         }
-                    });
-                } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_BIN_LOCATION;
-                    angular.element("#locationCodeBinLocationWarningModal").modal("show");
-                }
+                    }
+                    if (repeatCount <= 1) {
+                        this.saveUpdateLocationCodeBinLocation(params).then(data => {
+                            if (data.message) {
+                                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                angular.element("#locationCodeBinLocationWarningModal").modal("show");
+                            } else {
+                                this.locationCodeBinLocationListData = data.locToBinLocRel;
+                                this.originalBinRelationData = angular.copy(this.locationCodeBinLocationListData);
+                                this.domain.recordEdited = false;
+                                this.domain.saveDataDisable = true;
+                                this.selectedRelationKey = null;
+                                this.newRelation = false;
+                            }
+                        });
+                    } else {
+                        this.warningMessage = this.vari[0].DUPLICATE_BIN_LOCATION;
+                        angular.element("#locationCodeBinLocationWarningModal").modal("show");
+                    }
+                });
             });
         }
     }

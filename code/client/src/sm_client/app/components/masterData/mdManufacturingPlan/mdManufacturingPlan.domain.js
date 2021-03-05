@@ -1,4 +1,4 @@
-// LINT_TAG D0B6BB3A2A5F1135E08EDE2D7D4707CEF4917A493FBFFEC78C074EA8DE357575
+// LINT_TAG BB079CDA2134C584F6BD2E73D48A6676752BA8CAA023061D23B207482F6D2C03
 'use strict';
 const AP = new WeakMap();
 class MdManufacturingPlanDomain {
@@ -29,13 +29,15 @@ class MdManufacturingPlanDomain {
 
         this.planApprovalGridData = [];
         this.routingData = {};
+        this.routeCodeDataLoaded = false;
 
         this.summeryChanges = [];
+        this.selectedRouteStepForNavigationPurpose = null;
     }
 
     ifMfgPlanLatest() {
         let isLatest = false;
-        if(this.currentSelectedRecord) {
+        if (this.currentSelectedRecord) {
             isLatest = this.currentSelectedRecord.planRevision == this.currentSelectedRecord.latestPlanRevision;
         }
         return isLatest;

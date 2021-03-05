@@ -74,7 +74,8 @@ class dmEscalationQueryController extends dmEscalationController {
     dateChanged(dateField) {
         if (this.domain.queryData.nextEscDateFrom && this.domain.queryData.nextEscDateTo && this.domain.queryData.nextEscDateFrom > this.domain.queryData.nextEscDateTo) {
             this.domain.queryData[dateField] = null;
-            this.showWarningMessage("FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE");
+            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 

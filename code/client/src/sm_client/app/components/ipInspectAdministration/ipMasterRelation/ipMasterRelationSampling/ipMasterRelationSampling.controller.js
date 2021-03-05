@@ -1,4 +1,4 @@
-// LINT_TAG C4377C8965B5630037F9AD9F0BE17A7376154218A24CA4B31AE38FDAE5CC3549
+// LINT_TAG 8A1F7BCA2E294CA87289D76387C2FA0FCC57F2DE01B44D287E19EB338B905406
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -333,22 +333,23 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
 
     addRow() {
         let row = {
-            "ipMasterPk":   0,
-            "planCode":     "",
-            "currLevel":    "",
-            "prevLevel":    "",
-            "changeId":     this.userData.loginId,
-            "changeDate":   null,
-            "changeSource": "",
-            "changeReason": "",
-            "currLvlRev":   1,
-            "useAsSamp":    "T",
-            "rStatus":      "A",
-            "businessUnit": this.domain.selectedIpMasterRec.businessUnit,
-            "discontinue":  "T",
-            "changeEvent":  null,
-            "isEdited":     "F",
-            "isNew":        "T"
+            "ipMasterPk":      0,
+            "planCode":        "",
+            "currLevel":       "",
+            "prevLevel":       "",
+            "changeId":        this.userData.loginId,
+            "changeDate":      null,
+            "changeSource":    "",
+            "changeReason":    "",
+            "currLvlRev":      1,
+            "useAsSamp":       "T",
+            "rStatus":         "A",
+            "businessUnit":    this.domain.selectedIpMasterRec.businessUnit,
+            "discontinue":     "T",
+            "changeEvent":     null,
+            "isEdited":        "F",
+            "isNew":           "T",
+            "changeDirection": "R"
         };
         this.ipMasterRelationSamplingList.push(row);
         this.selectedRelationIndex = this.ipMasterRelationSamplingList.length - 1;
@@ -390,66 +391,74 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
         }
     }
 
-    validateOperationCodeAndSave () {
-        let paramForOpCode = {
-            "operationCode": this.domain.selectedIpMasterRec.operationCode,
-            "businessUnit":  this.domain.selectedIpMasterRec.businessUnit,
-            "rStatus":       "A"
-        };
-        let self = this;
-        this.ipMasterRelationSamplingService.findOperationList(paramForOpCode).then((data) => {
-            let opCodeList = data.data.operationCodeList;
-            if (opCodeList && opCodeList.length > 0) {
-                self.saveToDatabase();
-            } else {
-                let message = self.getVariMessage("YES_NO_OP_CODE");
-                self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
-                    if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                        self.saveToDatabase();
-                    }
-                });
+    handleValidationErrors(message) {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            let savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors = JSON.parse(message);
+            let validData = true;
+            let str = "";
+            let errorMsg = "";
+            for (let i = 0; i < errors.length; i++) {
+                if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
+                    validData = false;
+                    let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
+                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", element) + '\n';
+                } else if (errors[i].validationType == 'L') {
+                    savedDataWarningMsgs.push( errors[i].fieldName );
+                }
             }
-        });
+
+            if (!validData) {
+                // If there are Errors, user cannot continue.
+                savedDataWarningMsgs = [];
+                this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
+                    this.showNextWarningMessage(savedDataWarningMsgs);
+                }
+            }
+        }
     }
 
-    populateHeaderData() {
-        if (this.isNullOrEmpty(this.domain.selectedIpMasterRec.partNumber)) {
-            this.domain.selectedIpMasterRec.partNumber = "N/A";
+    getElementByBindValueForValidationOnly(bindValue) {
+        if (bindValue == "partNumber") {
+            return this.vari[0].PART_NUMBER;
         }
-        if (this.isNullOrEmpty(this.domain.selectedIpMasterRec.operationCode)) {
-            this.domain.selectedIpMasterRec.operationCode = "N/A";
+        if (bindValue == "operationCode") {
+            return this.vari[0].OPERATION_CODE;
         }
+        return {};
     }
 
-    validateHeaderDataAndSave() {
-        this.populateHeaderData();
-        let parmsForPartNumber = {
-            "partNumber":   this.domain.selectedIpMasterRec.partNumber,
-            "businessUnit": this.domain.selectedIpMasterRec.businessUnit
-        };
-        let self = this;
-        this.ipMasterRelationSamplingService.getPartNumberList(parmsForPartNumber).then((data) => {
-            let partNumberList = data.data.gItemMasterList;
-            if (partNumberList && partNumberList.length > 0) {
-                self.validateOperationCodeAndSave();
-            } else {
-                let message = self.getVariMessage("YES_NO_PART_NUMBER");
-                self.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
-                    if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                        self.validateOperationCodeAndSave();
+    showNextWarningMessage(savedDataWarningMsgs) {
+        if (savedDataWarningMsgs.length) {
+            let fieldName = savedDataWarningMsgs.pop();
+            let errorMsg = this.vari[0].YES_NO_VARIABLE;
+            errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.showNextWarningMessage(savedDataWarningMsgs);
                     }
                 });
-            }
-        });
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.saveData();
+        }
     }
 
     saveData() {
-        let isCreating = ( this.domain.selectedIpMasterRec.ipMasterPk != 0 && this.domain.selectedIpMasterRec.ipMasterPk > 0 ) ? false : true;
-        if (isCreating) {
-            this.validateHeaderDataAndSave();
-        } else {
-            this.saveToDatabase();
-        }
+        let dataGrid = getGridInstance( this.ipMasterRelationSamplingListGridContainer );
+        let self = this;
+        dataGrid.saveEditData().then( () => {
+            self.saveToDatabase();
+        });
     }
 
     validateSamplingData() {
@@ -492,15 +501,20 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
         if (!error) {
             let editedSamplingLevelList = this.ipMasterRelationSamplingList.filter(item => (item.isEdited == "T" || item.ipMasterPk == 0) );
             let params = {
-                "ipMaster":        this.domain.selectedIpMasterRec,
-                "isCreating":      ( this.domain.selectedIpMasterRec.ipMasterPk != 0 && this.domain.selectedIpMasterRec.ipMasterPk > 0 ) ? false : true,
-                "ipSampLevelList": editedSamplingLevelList,
-                "businessUnit":    this.domain.selectedIpMasterRec.businessUnit
+                "ipMaster":             this.domain.selectedIpMasterRec,
+                "isCreating":           ( this.domain.selectedIpMasterRec.ipMasterPk != 0 && this.domain.selectedIpMasterRec.ipMasterPk > 0 ) ? false : true,
+                "ipSampLevelList":      editedSamplingLevelList,
+                "businessUnit":         this.domain.selectedIpMasterRec.businessUnit,
+                "userAcceptedWarnings": this.userAcceptedAllWarnings
             };
             this.ipMasterRelationSamplingService.saveUpdateIpSampleLevelList(params).then(data =>{
                 if ( data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element( "#ipMasterRelationSamplingWarningMess" ).modal( "show" );
+                    if (data.message == 'ACTIVE_IP_MASTER_EXIST' || data.message == 'DEACTIVE_IP_MASTER_EXIST') {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element( "#ipMasterRelationSamplingWarningMess" ).modal( "show" );
+                    } else {
+                        this.handleValidationErrors(data.message);
+                    }
                 } else {
                     if (params.isCreating) {
                         this.domain.ipMasterRelGridData.push( data.ipMaster );
@@ -523,6 +537,7 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
                         this.isGridDataModified = false;
                         this.loadGridData();
                     }
+                    this.userAcceptedAllWarnings = false;
                 }
             });
         }
@@ -590,6 +605,43 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.samplingHistoryList );
         };
         return gridConfig;
+    }
+
+    checkGoingToStateToSaveModifiedData () {
+        let goingToState = super.getGoingToState();
+        if (goingToState == "app.ipmasterrelation.ipmasterrelationsampling") {
+            return false;
+        }
+        return true;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordCreationInProcess && this.checkGoingToStateToSaveModifiedData()) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

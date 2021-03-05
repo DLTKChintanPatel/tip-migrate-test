@@ -1,4 +1,4 @@
-// LINT_TAG B07F675DFA07FDD24B60ED9AE9D8F2C86A23A3FA6C2D300661475094B95668A0
+// LINT_TAG 65F83F7E55357AF7839990D9698D54784662995FC58E1BF335D68B9A70DF5258
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -158,26 +158,50 @@ class MassUpdateWorkOrderController {
     }
 
     loadWorkOrder() {
-        let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "stepOrder":     this.specificInstruction.stepOrder,
-            "stepOrderSub":  this.specificInstruction.stepOrderSub,
-            "operationCode": this.specificInstruction.operationCode,
-        };
+        let params = {};
+        if (this.changeEventMassUpdateData) {
+            params = {
+                "businessUnit":             this.userData.businessUnit,
+                "stepOrder":                this.changeEventMassUpdateData.woMaxStepOrder,
+                "stepOrderSub":             this.changeEventMassUpdateData.woMaxStepOrderSub,
+                "planNumber":               this.changeEventMassUpdateData.planNumber,
+                "planRevision":             this.changeEventMassUpdateData.planRevision,
+                "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
+            };
+        } else {
+            params = {
+                "businessUnit":  this.userData.businessUnit,
+                "stepOrder":     this.specificInstruction.stepOrder,
+                "stepOrderSub":  this.specificInstruction.stepOrderSub,
+                "operationCode": this.specificInstruction.operationCode,
+            };
+        }
         return this.dataService.getOpenWorkOrdersForWorkInstructionMassUpdate(params).then(result => result.data)
             .then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.workOrderList) {
                     this.upperGridData = [];
-                    data.workOrderList.forEach(record => {
-                        if (record.workOrder !== this.workOrder) {
+                    if (this.changeEventMassUpdateData) {
+                        data.workOrderList.forEach(record => {
                             let row = record;
-                            row.selected = false;
-                            row.updated = false;
-                            this.upperGridData.push(row);
-                        }
-                    });
+                            if (row.workOrder !== this.changeEventMassUpdateData.workOrder &&
+                                (row.changeEventParentWorkOrder == null || row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder)) {
+                                row.selected = (row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder);
+                                this.upperGridData.push(row);
+                            }
+                        });
+                    } else {
+                        data.workOrderList.forEach(record => {
+                            if (record.workOrder !== this.workOrder) {
+                                let row = record;
+                                row.selected = false;
+                                row.updated = false;
+                                this.upperGridData.push(row);
+                            }
+                        });
+                    }
+
                     this.upperGridData.sort((a, b) => a.workOrder < b.workOrder ? -1 : 1);
                     this.lowerGridData = [];
                     this.upperToLowerMap = {};
@@ -190,12 +214,13 @@ class MassUpdateWorkOrderController {
             this.lowerGridData = this.upperToLowerMap[this.currentWorkOrder.workOrder];
         } else {
             let params = {
-                "workOrder":     this.currentWorkOrder.workOrder,
-                "stepOrder":     this.specificInstruction.stepOrder,
-                "stepOrderSub":  this.specificInstruction.stepOrderSub,
-                "routeRev":      this.currentWorkOrder.routeRev,
-                "operationCode": this.specificInstruction.operationCode,
-                "businessUnit":  this.userData.businessUnit
+                "workOrder":                this.currentWorkOrder.workOrder,
+                "stepOrder":                this.specificInstruction.stepOrder,
+                "stepOrderSub":             this.specificInstruction.stepOrderSub,
+                "routeRev":                 this.currentWorkOrder.routeRev,
+                "operationCode":            this.specificInstruction.operationCode,
+                "businessUnit":             this.userData.businessUnit,
+                "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
             };
             this.dataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {
@@ -494,7 +519,26 @@ class MassUpdateWorkOrderController {
     }
 
     done() {
-        if (this.applyOnce) {
+        if (this.changeEventMassUpdateData) {
+            let selectedRows = [];
+            this.upperGridData.forEach(row => {
+                if ((row.selected && row.changeEventParentWorkOrder != this.changeEventMassUpdateData.workOrder) ||
+                    (!row.selected && row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder)) {
+                    selectedRows.push(row);
+                }
+            });
+            if (selectedRows.length > 0) {
+                this.messageDialogBoxService.show(this.getVariMessage('CHANEG_EVENT_MASS_UPDATE_WARNING'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.applyUpdates(selectedRows);
+                    } else {
+                        angular.element('#massUpdateWorkOrderWorkInstruction').modal('hide');
+                    }
+                });
+            } else {
+                angular.element('#massUpdateWorkOrderWorkInstruction').modal('hide');
+            }
+        } else if (this.applyOnce) {
             angular.element('#massUpdateWorkOrderWorkInstruction').modal('hide');
         } else {
             this.messageDialogBoxService.show(this.getVariMessage('NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
@@ -521,13 +565,23 @@ class MassUpdateWorkOrderController {
         });
     }
 
-    applyUpdates() {
-        let selectedRows = this.upperGridData.filter(row => row.selected == true);
-        let params = {
-            "workOrderList":       selectedRows,
-            "specificInstruction": this.specificInstruction,
-            "businessUnit":        this.userData.businessUnit
-        };
+    applyUpdates(changeEventMassUpdateRows) {
+        let params = {};
+        let selectedRows = [];
+        if (changeEventMassUpdateRows != null) {
+            params = {
+                "workOrderList":              changeEventMassUpdateRows,
+                "businessUnit":               this.userData.businessUnit,
+                "changeEventParentWorkOrder": this.changeEventMassUpdateData.workOrder,
+            };
+        } else {
+            selectedRows = this.upperGridData.filter(row => row.selected == true);
+            params = {
+                "workOrderList":       selectedRows,
+                "specificInstruction": this.specificInstruction,
+                "businessUnit":        this.userData.businessUnit
+            };
+        }
         this.dataService.massUpdateWorkInstructionForWorkOrder(params).then(result => result.data)
             .then(data => {
                 if (data.message) {
@@ -538,6 +592,9 @@ class MassUpdateWorkOrderController {
                         row.selected = false;
                     });
                     this.applyOnce = true;
+                    if (this.changeEventMassUpdateData) {
+                        angular.element('#massUpdateWorkOrderWorkInstruction').modal('hide');
+                    }
                 }
             });
     }
@@ -579,6 +636,7 @@ class MassUpdateWorkOrderController {
 
 export function openMassUpdateWorkOrder(pageScope, specificInstruction) {
     parentScope = pageScope;
+    childScope.changeEventMassUpdateData = pageScope.changeEventMassUpdateData;
     childScope.specificInstruction = specificInstruction;
     childScope.initialize();
     angular.element('#massUpdateWorkOrderWorkInstruction').modal('show');

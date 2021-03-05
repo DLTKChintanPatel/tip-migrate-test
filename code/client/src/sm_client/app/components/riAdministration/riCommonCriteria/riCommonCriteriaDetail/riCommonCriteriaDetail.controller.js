@@ -204,7 +204,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.accountabilityValues = [
             { "label": "", "value": "" },
             { "label": "C - Characteristic", "value": "C" },
-            { "label": "P - Product", "value": "P" }
+            { "label": "P - Product", "value": "P" },
+            { "label": "F - Functional Test", "value": "F" },
+            { "label": "A - Acceptance Report", "value": "A" }
         ];
         // this.critRecord = this.domain.modifiedCritRecord ? angular.copy( this.domain.modifiedCritRecord ) : angular.copy( this.domain.selectedListRow );
         if ( this.domain.selectedListRow ) {

@@ -1,4 +1,4 @@
-// LINT_TAG C7227EEFFFD60F6619D3E6CA00DC640DB37BCE893E5B60FC608CA7CE76864734
+// LINT_TAG 48D657955410EF88C75B02044F62732CF2A57584A10101826DA26BC3C6F14A35
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -33,6 +33,10 @@ class MaterialAllocationController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.allocationStatusList = [];
         this.tcmSetup = {};
+        this.duplicateInventoryModalWarningMessage = "";
+        this.duplicateInventoryForMatAllocGridContainer = this.enums.DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_CONTAINER;
+        this.duplicateInventoryForMatAllocGridGenericName = this.enums.DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_GENERIC_NAME;
+        this.duplicateInventoryModalGridData = [];
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -55,9 +59,21 @@ class MaterialAllocationController extends ComponentController {
             }
         });
 
+        $(document).ready(() => {
+            $("#supervisorOverride").keyup((event) => {
+                let currentlyFocusedId = document.activeElement.id;
+                if (event.keyCode == 13) {
+                    self.carriageReturnPressed(self, currentlyFocusedId);
+                } else if (event.keyCode == 9) {
+                    self.tabPressed(self, currentlyFocusedId);
+                }
+            });
+        });
+
         self.setAccess();
         self.init();
         this.getTcmSetup();
+        this.duplicateInventoryModalGridConfig = this.getDuplicateInventoryWarningGridConfig();
         self.upperGridConfig = self.getListUpperGridConfig(this);
         self.lowerGridConfig = self.getListLowerGridConfig(this);
         self.tempInventoryGridData = {};
@@ -125,6 +141,7 @@ class MaterialAllocationController extends ComponentController {
         this.domain.canSubmit = false;
         this.pnList = [];
         this.submitData.partNumber = "";
+        this.duplicateInventoryModalGridData = [];
     }
 
     cancelButtonDisabled() {
@@ -439,39 +456,56 @@ class MaterialAllocationController extends ComponentController {
         this.getPnListByInventoryNumber(this.submitData.invItemNumber).then(data =>{
             if (this.submitData.invItemNumber != null && this.submitData.invItemNumber != '' && this.submitData.partNumber) {
                 let params = {
-                    "workOrder":           this.domain.currentUpperSelectedRecord.workOrder,
                     "inventoryItemNumber": this.submitData.invItemNumber,
                     "businessUnit":        this.userData.businessUnit,
                     "partNumber":          this.submitData.partNumber
                 };
-                this.materialAllocationService.getLowerGridDataListByInvItemNumber(params).then(result => {
-                    if (result.message || this.objectIsEmpty(result.materialAllocation) ) {
-                        let msg = result.message;
-                        if (msg === 'MATERIAL_PROJECT_VALIDATION_FAILED') {
-                            let warningMessage = this.vari[0].MATERIAL_PROJECT_VALIDATION_FAILED;
-                            warningMessage = warningMessage.replace('%1%', this.domain.currentUpperSelectedRecord.project);
-                            this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else if (msg == 'PLEASE_ENTER_OUT_STATUS_INVENTORY') {
-                            let warningMessage = this.vari[0].PLEASE_ENTER_OUT_STATUS_INVENTORY;
-                            warningMessage = warningMessage.replace('%1%', this.submitData.invItemNumber);
-                            this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(clickKey => {
-                                this.focusId('invItemNumberMaterialAllocation');
-                            });
-                        } else {
-                            let warningMessage = this.vari[0][msg] ? this.vari[0][msg] : msg;
-                            this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(clickKey => {
-                                this.focusId('invItemNumberMaterialAllocation');
-                                if (msg == "THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT") {
-                                    this.submitData.invItemNumber = "";
-                                }
-                            });
-                        }
+                this.materialAllocationService.validateMatAllocForSingleUseItemNumber(params).then(data => {
+                    if (data.message) {
+                        let warningMessage = this.getVariMessage(data.message);
+                        this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.duplicateInventoryForSingleUseItemNumberList.length > 0) {
+                        this.duplicateInventoryModalGridData = data.duplicateInventoryForSingleUseItemNumberList;
+                        let warningMessage = this.vari[0].DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_MATERIAL_ALLOCATION;
+                        this.duplicateInventoryModalWarningMessage = warningMessage.replace('%1%', this.submitData.invItemNumber);
+                        angular.element("#duplicateInventoryWarningModalForMatAlloc").modal("show");
                     } else {
-                        this.lowerGridDataListByInvItemNumber = result;
-                        this.addToLowerGrid(this.lowerGridDataListByInvItemNumber);
+                        let params = {
+                            "workOrder":           this.domain.currentUpperSelectedRecord.workOrder,
+                            "inventoryItemNumber": this.submitData.invItemNumber,
+                            "businessUnit":        this.userData.businessUnit,
+                            "partNumber":          this.submitData.partNumber
+                        };
+                        this.materialAllocationService.getLowerGridDataListByInvItemNumber(params).then(result => {
+                            if (result.message || this.objectIsEmpty(result.materialAllocation) ) {
+                                let msg = result.message;
+                                if (msg === 'MATERIAL_PROJECT_VALIDATION_FAILED') {
+                                    let warningMessage = this.vari[0].MATERIAL_PROJECT_VALIDATION_FAILED;
+                                    warningMessage = warningMessage.replace('%1%', this.domain.currentUpperSelectedRecord.project);
+                                    this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else if (msg == 'PLEASE_ENTER_OUT_STATUS_INVENTORY') {
+                                    let warningMessage = this.vari[0].PLEASE_ENTER_OUT_STATUS_INVENTORY;
+                                    warningMessage = warningMessage.replace('%1%', this.submitData.invItemNumber);
+                                    this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(clickKey => {
+                                        this.focusId('invItemNumberMaterialAllocation');
+                                    });
+                                } else {
+                                    let warningMessage = this.vari[0][msg] ? this.vari[0][msg] : msg;
+                                    this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(clickKey => {
+                                        this.focusId('invItemNumberMaterialAllocation');
+                                        if (msg == "THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT") {
+                                            this.submitData.invItemNumber = "";
+                                        }
+                                    });
+                                }
+                            } else {
+                                this.lowerGridDataListByInvItemNumber = result;
+                                this.addToLowerGrid(this.lowerGridDataListByInvItemNumber);
+                            }
+                            this.clearInventoryItemNumber();
+                            this.focusId('invItemNumberMaterialAllocation');
+                        });
                     }
-                    this.clearInventoryItemNumber();
-                    this.focusId('invItemNumberMaterialAllocation');
                 });
             } else {
                 if (!this.submitData.partNumber) {
@@ -882,6 +916,10 @@ class MaterialAllocationController extends ComponentController {
         this.drawRedBorder = false;
         this.materialExpirSupOverrideFlag = true;
         angular.element("#supervisorOverride").modal("show");
+        $("#loginIdInput").trigger("focus");
+        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            $("#loginIdInput").select();
+        }
     }
 
     openOverConsumptionAuthorizationModal() {
@@ -924,6 +962,7 @@ class MaterialAllocationController extends ComponentController {
         } else {
             this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_PASS;
             this.errorMessageShow = true;
+            $("#loginIdInput").trigger("focus");
         }
     }
 
@@ -1078,6 +1117,34 @@ class MaterialAllocationController extends ComponentController {
         this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] = this.unassigned;
         this.workingQty = this.assigned.length;
         this.domain.currentUpperSelectedRecord.workingQty = this.workingQty;
+    }
+
+    getDuplicateInventoryWarningGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();  //Load default config from Grid Component
+        gridConfig.columns = this.materialAllocationService.getDuplicateInventoryWarningGridConfigColumns(this.vari[0]);
+
+        gridConfig.height = 300;
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(this, this.duplicateInventoryForMatAllocGridContainer,
+            this.duplicateInventoryForMatAllocGridGenericName);
+
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.duplicateInventoryForMatAllocGridContainer,
+                this.duplicateInventoryForMatAllocGridGenericName, this.gridConfigList, this.vari[0]);
+        };
+
+        return gridConfig;
+    }
+
+    duplicateInventoryModalClickOk() {
+        this.focusId('invItemNumberMaterialAllocation');
+        angular.element("#duplicateInventoryWarningModalForMatAlloc").modal("hide");
     }
 }
 export default MaterialAllocationController;

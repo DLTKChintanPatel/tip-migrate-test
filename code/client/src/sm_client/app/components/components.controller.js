@@ -1,4 +1,4 @@
-// LINT_TAG 474C6614BCBFEAAEEEEE3C52974445ADBBDDE0D743D2B6838B03C8FCA90E5154
+// LINT_TAG 8BA8AE80E7C58D13241FAB160512059FA7BAAC13BFF3924BD798E22631BF0CD4
 /**
  * Base controller class
  */
@@ -2315,6 +2315,44 @@ class ComponentController {
         } else {
             return value;
         }
+    }
+
+    carriageReturnPressed(scope = this, id) {
+        switch (id) {
+            case "loginIdInput":
+                $("#passwordInput").trigger("focus");
+                break;
+            case "passwordInput":
+            case "authenticateSupervisor":
+                scope.validateSupervisor();
+                break;
+            default:
+                $("#loginIdInput").trigger("focus");
+                break;
+        }
+    }
+
+    tabPressed(scope = this, id) {
+        switch (id) {
+            case "passwordInput":
+                break;
+            case "authenticateSupervisor":
+                scope.validateSupervisor();
+                break;
+            default:
+                break;
+        }
+    }
+
+    // Finds index of currentObj from a given sourceList based on the matchingKey and combinationKey (if needed)
+    // Ideally combinationKey should be businessUnit to form a unique key combination with the matching key
+    findIndexFromList(sourceList, currentObj, matchingKey, combinationKey) {
+        return sourceList.findIndex(item => {
+            if (combinationKey) {
+                return item[matchingKey] == currentObj[matchingKey] && item[combinationKey] == currentObj[combinationKey];
+            }
+            return item[matchingKey] == currentObj[matchingKey];
+        });
     }
 }
 

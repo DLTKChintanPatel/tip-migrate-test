@@ -1,4 +1,4 @@
-// LINT_TAG F0909DAD111EACC1B3087FA2BE499B3F3FA9F61035794B06A83C4A823CF66651
+// LINT_TAG AC41ECD6BD320CF0103DB4DB13C26EFB39172F4D1AE26497BC8EE24FD41E250E
 
 'use strict';
 import $log from 'hlog';
@@ -40,16 +40,16 @@ class ManufacturerFindFormController {
         angular.element('#fmanufacResult').trigger('click');
         this.manufacturerListGridData = [];
         let params = {
-            "manufacturer": this.findForm.manufacturer ? this.findForm.manufacturer.toUpperCase() : "",
-            "description":  this.findForm.description,
-            "businessUnit": this.userData.businessUnit,
-            "city":         this.findForm.city,
-            "state":        this.findForm.state,
-            "country":      this.findForm.country,
-            "doDaac":       this.findForm.doDaac,
-            "cageCode":     this.findForm.cageCode,
-            "duns":         this.findForm.duns,
-            "caoAdp":       this.findForm.cageCode
+            "manufacturer":     this.findForm.manufacturer ? this.findForm.manufacturer.toUpperCase() : "",
+            "manufacturerDesc": this.findForm.description,
+            "businessUnit":     this.userData.businessUnit,
+            "city":             this.findForm.city,
+            "state":            this.findForm.state,
+            "country":          this.findForm.country,
+            "doDaac":           this.findForm.doDaac,
+            "cageCode":         this.findForm.cageCode,
+            "duns":             this.findForm.duns,
+            "caoAdp":           this.findForm.caoAdp
         };
         this.dataService.findManufacturerList(params).then(data =>{
             if (data.data.message) {

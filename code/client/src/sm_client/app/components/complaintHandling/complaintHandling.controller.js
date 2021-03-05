@@ -1,4 +1,4 @@
-// LINT_TAG 7978601202A6C0FDE9F35C2B19643C9455264C91223F74ECBB11A0C723E93E4B
+// LINT_TAG 7766E92025B9FF6AA65F77308109F79E72E99F1F475E2205D948169386B365EC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1433,26 +1433,16 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     showChSubscription() {
+        this.chSubscriptionModified = false;
+        this.chSubscriptionModifiedRow = null;
+        this.chSubscriptionSavedRow = null;
         if (this.chSubscriptionChsn) {
+            let subscriptIndentifierPromise = this.getSubscriptionIdentifiers();
             if (!this.chSubsriptionGridConfig) {
                 this.chSubscriptionGridConfig = this.getChSubscriptionGridConfig();
             }
-            this.chSubscriptionModified = false;
-            this.chSubscriptionModifiedRow = null;
-            this.chSubscriptionSavedRow = null;
-            let params = {
-                "chsn":         this.chSubscriptionChsn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.complainthandlingservice.getChSubscriptionList(params).then(data => {
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessCh').modal('show');
-                } else {
-                    this.chSubscriptionGridData = data.subscriptions;
-                    angular.element('#chSubscriptionModal').modal('show');
-                }
-                getGridInstance(this.chSubscriptionGridContainer).refresh();
+            subscriptIndentifierPromise.then(() => {
+                this.loadChSubscriptionList();
             });
         }
     }
@@ -1485,26 +1475,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     getChSubscriptionGridConfig() {
-        this.subscriptionIdentifiers = [];
-        let params = {
-            "subscriptionIdent": null,
-            "subscriptionDesc":  null,
-            "rStatus":           'A',
-            "businessUnit":      this.userData.businessUnit,
-            "includeChild":      false
-        };
         let self = this;
-        this.complainthandlingservice.getSubscriptionIdentifierList(params).then(data => {
-            if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element('#warningMessCh').modal('show');
-            } else {
-                this.subscriptionIdentifiers = [];
-                for (let subscriptionIdentifier of data.subscriptionIdentifierList) {
-                    this.subscriptionIdentifiers.push(subscriptionIdentifier);
-                }
-            }
-        });
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.complainthandlingservice.getChSubscriptionGridColumns(this.vari[0], self);
         gridConfig.columnAutoWidth = true;
@@ -1641,7 +1612,10 @@ class ComplaintHandlingController extends ComponentController {
     columnValueChanged(e, fieldName) {
         e.editorOptions.onValueChanged = (args) => {
             $log.info('onValueChanged', args);
+            this.keepOrigSubscriptionRowBeforeModify(e.row.data);
             e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
+            this.chSubscriptionModified = true;
+            this.chSubscriptionModifiedRow = e.row.data;
         };
     }
 
@@ -1891,6 +1865,7 @@ class ComplaintHandlingController extends ComponentController {
             } else {
                 let params = {
                     "chSubscriptionRelationPk": this.chSubscriptionModifiedRow.chSubscriptionRelationPk,
+                    "chsn":                     this.chSubscriptionModifiedRow.chsn,
                     "loginId":                  this.chSubscriptionModifiedRow.loginId,
                     "subscriptionIdent":        this.chSubscriptionModifiedRow.subscriptionIdent,
                     "businessUnit":             this.userData.businessUnit
@@ -2306,6 +2281,7 @@ class ComplaintHandlingController extends ComponentController {
             dataGrid.byKey(dataGrid.getKeyByRowIndex(this.loginIdRowIndex)).then(data => {
                 for (let i = 0; i < this.chSubscriptionGridData.length; i++) {
                     if (this.chSubscriptionGridData[i].chSubscriptionRelationPk === data.chSubscriptionRelationPk) {
+                        this.keepOrigSubscriptionRowBeforeModify(this.chSubscriptionGridData[i]);
                         if (!this.chSubscriptionModifiedRow) {
                             this.chSubscriptionModified = true;
                             this.chSubscriptionModifiedRow = this.chSubscriptionGridData[i];
@@ -3055,6 +3031,7 @@ class ComplaintHandlingController extends ComponentController {
         }
         this.getLoginIdList().then(() => {
             let loginIdDetail = this.loginIdList.find(item => item.loginId == loginId);
+            this.keepOrigSubscriptionRowBeforeModify(this.chSubscriptionGridData[this.currentChSubIndex]);
             if (!this.chSubscriptionModifiedRow) {
                 this.chSubscriptionModified = true;
                 this.chSubscriptionModifiedRow = this.chSubscriptionGridData[this.currentChSubIndex];
@@ -3090,6 +3067,51 @@ class ComplaintHandlingController extends ComponentController {
                 this.loginIdList = angular.copy(data.loginIdList);
             }
         });
+    }
+
+    getSubscriptionIdentifiers() {
+        this.subscriptionIdentifiers = [];
+        let params = {
+            "subscriptionIdent": null,
+            "subscriptionDesc":  null,
+            "rStatus":           'A',
+            "businessUnit":      this.userData.businessUnit,
+            "includeChild":      false
+        };
+        return this.complainthandlingservice.getSubscriptionIdentifierList(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessCh').modal('show');
+            } else {
+                this.subscriptionIdentifiers = [];
+                for (let subscriptionIdentifier of data.subscriptionIdentifierList) {
+                    this.subscriptionIdentifiers.push(subscriptionIdentifier);
+                }
+            }
+        });
+    }
+
+    loadChSubscriptionList() {
+        let params = {
+            "chsn":         this.chSubscriptionChsn,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.complainthandlingservice.getChSubscriptionList(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessCh').modal('show');
+            } else {
+                this.chSubscriptionGridData = data.subscriptions;
+                angular.element('#chSubscriptionModal').modal('show');
+            }
+            getGridInstance(this.chSubscriptionGridContainer).refresh();
+        });
+    }
+
+    keepOrigSubscriptionRowBeforeModify(row) {
+        if (!this.chSubscriptionModified && this.isNullOrUndefined(this.chSubscriptionSavedRow)) {
+            this.chSubscriptionSavedRow = angular.copy(row);
+        }
     }
 }
 

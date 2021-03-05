@@ -1,4 +1,4 @@
-// LINT_TAG B0E08AB28CB8191ACE95A9CE7DA1AB21102D3330856BDE270A69646D31DC2E8B
+// LINT_TAG E561E19961055CE3E3FD524B37AAFD2FA0C8BCE8D2A6EA21A668EAFC28E4D7C0
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -153,7 +153,6 @@ class InventoryMasterListController extends InventoryMasterController {
     }
 
     changeSelectedRow() {
-        this.domain.currentSelectedIM.shelfLifeExpirationDate = new Date(this.domain.currentSelectedIM.shelfLifeExpirationDate);
         let dataGrid = getGridInstance(this.inventoryMasterListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedIM, false);
 

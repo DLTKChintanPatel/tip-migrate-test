@@ -1,4 +1,4 @@
-// LINT_TAG 5E8062819FEA74629C878866E3F3BBD4F627C2C7901209B3D3E8C8A42B082743
+// LINT_TAG C53B17005EDCE69144837E59F6D1DA09892D473A1F5366AE2E3034B51ECF4850
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -49,7 +49,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             this.$state.go( 'error', { "data": this.warningMessage } );
-        } else if ( this.domain.accessMap.tsAssocDox7 == "E" ) {
+        } else if ( this.domain.accessMap.tsAssocDox7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;

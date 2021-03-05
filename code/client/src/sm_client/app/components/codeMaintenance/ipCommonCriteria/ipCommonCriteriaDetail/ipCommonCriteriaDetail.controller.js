@@ -199,6 +199,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         let self = this;
         this.dataLoading = true;
         this.isToleranceTypeCustom = false;
+        this.accountabilityValues = [
+            { "label": "", "value": "" },
+            { "label": "C - Characteristic", "value": "C" },
+            { "label": "P - Product", "value": "P" },
+            { "label": "F - Functional Test", "value": "F" },
+            { "label": "A - Acceptance Report", "value": "A" }
+        ];
         this.critRecord = this.ipcommoncriteriadomain.modifiedCritRecord ? angular.copy( this.ipcommoncriteriadomain.modifiedCritRecord ) : angular.copy( this.ipcommoncriteriadomain.selectedListRow );
         if ( this.critRecord ) {
             // this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
@@ -939,6 +946,15 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     createNewCrit () {
+        if (!this.accountabilityValues) {
+            this.accountabilityValues = [
+                { "label": "", "value": "" },
+                { "label": "C - Characteristic", "value": "C" },
+                { "label": "P - Product", "value": "P" },
+                { "label": "F - Functional Test", "value": "F" },
+                { "label": "A - Acceptance Report", "value": "A" }
+            ];
+        }
         this.ipcommoncriteriadomain.doCreateNew = false;
         this.ipcommoncriteriadomain.recordCreationInProcess = true;
         this.ipcommoncriteriadomain.saveDataDisable = false;

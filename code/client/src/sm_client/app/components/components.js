@@ -1,4 +1,4 @@
-// LINT_TAG E8E1D94A74980A95A4757D53B99042F9174EF6DAFB850B17BE85D2B251FCBD0A
+// LINT_TAG D170F92779DEF742633BBB5BF644629DCADA5C8FF391429163D8099605550A04
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -177,6 +177,7 @@ import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/is
 // import './fracas/fracas';
 import './accessControl/acAdministration/acGeneral/motd/motd';
 import './ipInspect/ipReport/ipFai/ipFai';
+import './ipInspect/ipReport/firstPassYield/firstPassYield';
 import './receivingInspection/riReports/riFaiReport/riFaiReport';
 
 //Module specific angular modules
@@ -196,6 +197,7 @@ import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
+import './dataSegmentExport/dataSegmentExport';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -375,6 +377,7 @@ export default angular.module('app.components', [
     amNotificationTemplate.name,
     "app.motd",
     "app.ipfai",
+    "app.firstpassyield",
     "app.rifai",
     // "rifaireport",
     "app.rifaireport",
@@ -386,6 +389,7 @@ export default angular.module('app.components', [
     aqpReports.name,
     apqProcessReportType.name,
     apqEscalation.name,
-    ipSkipLot.name
+    ipSkipLot.name,
+    "app.datasegmentexport"
 ])
     .controller('ComponentController', ComponentController);

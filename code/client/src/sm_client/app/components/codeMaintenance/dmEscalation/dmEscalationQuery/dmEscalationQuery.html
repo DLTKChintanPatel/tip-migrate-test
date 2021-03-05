@@ -38,7 +38,7 @@
                                 <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
                             </div>
                             <div class="col-sm-5">
-                                <input type="date" class="form-control" ng-change="vm.dateChanged('nextEscDateFrom')"
+                                <input type="date" class="form-control" max="9999-12-31" ng-blur="vm.dateChanged('nextEscDateFrom')"
                                     ng-model="vm.domain.queryData.nextEscDateFrom"
                                     ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'DATE_FROM', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:3')"/>
                             </div>
@@ -46,7 +46,7 @@
                                 <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
                             </div>
                             <div class="col-sm-5" style="padding-left: 0 !important;">
-                                <input type="date" class="form-control" ng-change="vm.dateChanged('nextEscDateTo')"
+                                <input type="date" class="form-control" max="9999-12-31" ng-blur="vm.dateChanged('nextEscDateTo')"
                                     ng-model="vm.domain.queryData.nextEscDateTo"
                                     ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'DATE_TO', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:4')"/>
                             </div>

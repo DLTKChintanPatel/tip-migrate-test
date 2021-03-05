@@ -1,4 +1,4 @@
-// LINT_TAG 75232D23B34CA1E60F06D6AD9150E646AD3C29A957D7C4E6C86C66651320447D
+// LINT_TAG 8CE574485A016CD789527340867B384233C2610F57B5DAC35F3003C1AECE92CC
 
 'use strict';
 import $log from 'hlog';
@@ -110,6 +110,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CADiscrepancyParentId", displayAdminPane);
+        this.userAcceptedAllWarnings = false;
     }
 
     activate () {
@@ -966,6 +967,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                             ...angular.copy(this.caRecord),
                             "nextEscDate": this.dateToFrmtDate(this.caRecord.nextEscDate)
                         },
+                        "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
+                        "currentLetter":           this.getLetterFromNumber(this.scope.currentNumber)
                     };
 
                     params.riskInitiated = this.caLineItem.riskInitiated ? true : false;
@@ -985,8 +988,12 @@ class caDiscrepancyController extends CorrectiveActionController {
                                     } else {
                                         this.warningMessage = this.vari[0][message];
                                     }
-                                    angular.element( '#warningMessCaDis' ).modal( 'show' );
-                                    resolve(true);
+                                    if (this.IsJsonString(message)) {
+                                        this.handleLookUpWarningMessages(message);
+                                    } else {
+                                        angular.element( '#warningMessCaDis' ).modal( 'show' );
+                                    }
+                                    resolve(false);
                                 } else {
                                     if (data.caLineCls) {
                                         this.domain.caData.caClosure = data.caLineCls;
@@ -1151,11 +1158,17 @@ class caDiscrepancyController extends CorrectiveActionController {
                 if (this.shouldLoadDefaultDiscrepancyText()) {
                     this.handleCaDiscrepancyLineLoad();
                     this.handleDefaultDiscrepanyDesc(this.caType.caTypeExt).then(()=>{
-                        this.saveData();
+                        this.userAcceptedAllWarnings = true;
+                        this.saveData().then(() => {
+                            this.userAcceptedAllWarnings = false;
+                        });
                     });
                 } else {
                     this.handleCaDiscrepancyLineLoad();
-                    this.saveData();
+                    this.userAcceptedAllWarnings = true;
+                    this.saveData().then(() => {
+                        this.userAcceptedAllWarnings = false;
+                    });
                 }
             }
         } );
@@ -1330,6 +1343,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.timeout(() => {
             this.loadMemoTextForLetter( this.caLineItem );
         }, 100);
+        this.userAcceptedAllWarnings = false;
     }
 
     updateViewsSave () {
@@ -2515,6 +2529,44 @@ class caDiscrepancyController extends CorrectiveActionController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    handleLookUpWarningMessages(message) {
+        let errors = JSON.parse(message);
+        let validWarningMessage = "";
+        this.lookUpFieldsForWarning = [];
+        for (const key in errors) {
+            if (errors[key] == 'L') {
+                this.lookUpFieldsForWarning.push(key);
+            } else {
+                let msg = this.getVariMessage("ENTER_VALID_VARIABLE");
+                validWarningMessage += msg.replace("%1%", this.getVariMessage(this.lookUpUIElementById[key].displayLabelID)) + '\n';
+            }
+        }
+        if (validWarningMessage.length > 0) {
+            this.messageDialogBoxService.show(this.validWarningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.showLookUpWarningMessage();
+        }
+    }
+
+    showLookUpWarningMessage() {
+        if (this.lookUpFieldsForWarning.length == 0) {
+            this.saveData();
+        } else {
+            let key = this.lookUpFieldsForWarning[0];
+            let warningMessage = this.vari[0].YES_NO_VARIABLE;
+            warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.lookUpUIElementById[key].displayLabelID));
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.lookUpFieldsForWarning.splice(0, 1);
+                    this.showLookUpWarningMessage();
+                } else {
+                    this.userAcceptedAllWarnings = false;
+                }
+            });
+        }
     }
 }
 
