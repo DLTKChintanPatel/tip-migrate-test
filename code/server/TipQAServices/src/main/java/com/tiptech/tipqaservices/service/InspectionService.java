@@ -4384,7 +4384,7 @@ public class InspectionService {
         tx.setTimeout(10000);
         try {
         List<String> warningsAccepted = new ArrayList<>();
-        IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
+        IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( session, req.getIpFirstReceiptPk() );
 
         if (!isNullorEmpty(req.getFaiComplete())
                 && "T".equals(req.getFaiComplete())
