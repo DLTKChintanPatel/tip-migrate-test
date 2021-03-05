@@ -62,7 +62,7 @@ class StepOrderFindFormController {
                     angular.element('#stepOrderQuery').modal('show');
                     this.stepOrderListGridData = data.data.operationCodeList;
                 } else {
-                    this.warningMessage = this.vari[0].INVALID_OPERATION_ROUTING_COMBINATION;
+                    this.warningMessage = this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER_STEP;
                     angular.element('#stepOrderWarning').modal('show');
                 }
             }
