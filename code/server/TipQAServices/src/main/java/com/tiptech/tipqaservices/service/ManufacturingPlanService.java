@@ -1,4 +1,4 @@
-// LINT_TAG 5C913BABAB22E7DD08159694C61FACAF05CE5B05CCDFC0B2E5114A26ABFEC2DF
+// LINT_TAG 96AE5D26E085267C9257F9750C47F5E2B7D9D8713F0E9216641DCB9600D9F226
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -55,6 +55,7 @@ import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
@@ -63,6 +64,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
@@ -3714,7 +3716,7 @@ public class ManufacturingPlanService {
         }
     }
     
-    private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetManufacturingPlanReportRequestDTO request, List<String> businessUnits) {
+    private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetManufacturingPlanReportRequestDTO request, List<String> businessUnits) throws SQLException {
         if(!request.getPrintSpecificInsDetail()) {
             return null;
         }
@@ -3731,7 +3733,7 @@ public class ManufacturingPlanService {
     }
 
     private List<SnSpecInstructionsReportDTO> getSpecificInstructionDTOForIsWasReport(GetManufacturingPlanReportRequestDTO request,
-                                                                                      List<SnSpecInstructions> currentSpecificInstructionList, List<String> businessUnits) {
+                                                                                      List<SnSpecInstructions> currentSpecificInstructionList, List<String> businessUnits) throws SQLException {
         List<SnSpecInstructions> previousSpecificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision() - 1, businessUnits);
         List<SnSpecInstructions> currentSpecificInstructionWithFirstRevision = manufacturingPlanDAO.getSpecificInstructionWithFirstRevisionForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
         List<SnSpecInstructionsReportDTO> specificInstructionList = new ArrayList<>();
@@ -3754,7 +3756,7 @@ public class ManufacturingPlanService {
     }
 
 
-    private List<SnSpecInstructionsReportDTO> getEditedSpecificInstructionList(List<SnSpecInstructions> currentSpecificInstructionList, List<SnSpecInstructions> previousSpecificInstructionList, List<String> businessUnits) {
+    private List<SnSpecInstructionsReportDTO> getEditedSpecificInstructionList(List<SnSpecInstructions> currentSpecificInstructionList, List<SnSpecInstructions> previousSpecificInstructionList, List<String> businessUnits) throws SQLException {
         Map<String, Boolean> previousSpecificInstructionMap = populateSpecificInstructionMapFromList(previousSpecificInstructionList);
         List<SnSpecInstructions> editedSnSpecInstructionList = new ArrayList<>();
         List<SnSpecInstructions> prevPlanRevSnSpecInstructionThatWasEdited = new ArrayList<>();
@@ -3834,13 +3836,20 @@ public class ManufacturingPlanService {
         return map;
     }
 
-    private List<SnSpecInstructionsReportDTO> populateSpecificInstructionDTO(List<SnSpecInstructions> specificInstructionList , String isWasValue, boolean isDeleted) {
+    private List<SnSpecInstructionsReportDTO> populateSpecificInstructionDTO(List<SnSpecInstructions> specificInstructionList, String isWasValue, boolean isDeleted) throws SQLException {
         List<SnSpecInstructionsReportDTO> specificInstructionData = new ArrayList<>();
         for(SnSpecInstructions specInstructions : specificInstructionList){
             SnSpecInstructionsReportDTO specInstructionsReportDTO = new SnSpecInstructionsReportDTO();
             copyProperties(specInstructions, specInstructionsReportDTO);
             String specInstComment = getTextForMfgReport(specInstructionsReportDTO.getSpecInstMtsn(), specInstructionsReportDTO.getBusinessUnit());
-            specInstructionsReportDTO.setInstructionCommentsDTO(utilService.getMemoTextForReportDTO(specInstComment));
+            List<MemoTextForReportDTO> memoTextForReportDTOList = utilService.getMemoTextForReportDTO(specInstComment);
+            CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(specInstructions.getSnSpecInstructionsPk(),
+                    specInstructions.getSpecInstRev(), specInstructions.getBusinessUnit(), "SN", "specificInstructions");
+            CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
+            long operationPkForOperationTimeLapse = getOperationPkForOperationTimeLaspse(specInstructions);
+            List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = reportService.prepareTextImageAndCustomDataOfSpecificInstForReport(memoTextForReportDTOList,
+                    customElementResponse, operationPkForOperationTimeLapse);
+            specInstructionsReportDTO.setSpecInstructionEditorDTO(specificInstructionEditorDTOList);
             specInstructionsReportDTO.setDeleted(isDeleted);
             specInstructionsReportDTO.setIsWas(isWasValue);
             specificInstructionData.add(specInstructionsReportDTO);
@@ -4512,5 +4521,17 @@ public class ManufacturingPlanService {
         }
 
         return instructions;
+    }
+
+    private long getOperationPkForOperationTimeLaspse(SnSpecInstructions specInstructions) {
+        long operationPkForOperationTimeLapse = 0;
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(specInstructions.getBusinessUnit());
+        GOperation operationRecord = operationCodeService.getPlanSpecificOperation(specInstructions.getOperationCode(),
+                specInstructions.getPlanNumber(), specInstructions.getPlanRevision(), businessUnitList);
+        if (operationRecord != null) {
+            operationPkForOperationTimeLapse = operationRecord.getGOperationPk();
+        }
+        return operationPkForOperationTimeLapse;
     }
 }

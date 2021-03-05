@@ -226,8 +226,8 @@ public class InspectionDAO extends BaseDAO {
         session.save( ipResultAudit );
     }
     
-    public IpFirstReceipt getIpFirstReceipt( long ipFirstReceiptPk ) {
-        Session session = sessionFactory.getCurrentSession();
+    public IpFirstReceipt getIpFirstReceipt(Session session, long ipFirstReceiptPk ) {
+//        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpFirstReceipt.class );
         cr.add( Restrictions.eq( "ipFirstReceiptPk", ipFirstReceiptPk ) );
         
@@ -289,9 +289,9 @@ public class InspectionDAO extends BaseDAO {
         IpFirstReceiptAudit ipFirstReceiptAudit = new IpFirstReceiptAudit();
         PropertyHelper.copyProperties( ipFirstReceipt, ipFirstReceiptAudit, PropertyHelper.getNullPropertyNames( ipFirstReceipt ) );
         session.saveOrUpdate( ipFirstReceipt );
-        session.evict(ipFirstReceipt);
+//        session.evict(ipFirstReceipt);
         session.save( ipFirstReceiptAudit );
-        session.evict(ipFirstReceiptAudit);
+//        session.evict(ipFirstReceiptAudit);
     }
 
     public boolean deleteIpFirstReceipt( long pk ) {

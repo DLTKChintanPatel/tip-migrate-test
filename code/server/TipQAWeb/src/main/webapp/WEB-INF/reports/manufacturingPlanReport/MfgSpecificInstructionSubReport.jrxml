@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MfgSpecificInstructionSubReport" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MfgSpecificInstructionSubReport" pageWidth="555" pageHeight="752" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.6105100000000079"/>
 	<property name="ireport.x" value="0"/>
@@ -23,12 +23,13 @@
 	<field name="planRevision" class="java.lang.Long"/>
 	<field name="planApprovalStatus" class="java.lang.String"/>
 	<field name="specInstText" class="java.lang.String"/>
-	<field name="instructionCommentsDTO" class="java.util.ArrayList"/>
+	<field name="specInstructionEditorDTO" class="java.util.ArrayList"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
 		<band height="122">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<frame>
 				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="122" uuid="e0934ace-1eba-429f-ab04-aaae49511d5f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -194,12 +195,17 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$F{planNumber}]]></textFieldExpression>
 				</textField>
-				<subreport>
-					<reportElement positionType="Float" x="1" y="100" width="554" height="22" isRemoveLineWhenBlank="true" uuid="035b0a03-eab1-4506-b168-7ffacaa2e5a9"/>
-					<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{instructionCommentsDTO})]]></dataSourceExpression>
-					<subreportExpression><![CDATA["MemoTextReport.jasper"]]></subreportExpression>
-				</subreport>
 			</frame>
+			<subreport>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="4" y="100" width="547" height="22" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="11c2910b-797d-467b-9df2-a3f38a335b13">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{specInstructionEditorDTO})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["SpecInstructionEditorSubReport.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</detail>
 </jasperReport>

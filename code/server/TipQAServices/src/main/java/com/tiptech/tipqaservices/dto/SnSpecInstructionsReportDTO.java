@@ -1,8 +1,9 @@
-// LINT_TAG 8BD945AAFC5FFE59FA1394E96DD8417EF6BE4206218AE8EDFB374776D71C8FF7
+// LINT_TAG 343BD48365843A1377BE14DB89406240C5905D10835D744FA1E48BB4EB51FFC5
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
+import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
 
 import java.util.List;
 
@@ -11,6 +12,7 @@ public class SnSpecInstructionsReportDTO extends SnSpecInstructions {
     private List<MemoTextForReportDTO> instructionCommentsDTO;
     private String isWas;
     private boolean deleted;
+    private List<SpecificInstructionEditorDTO> specInstructionEditorDTO;
 
     public String getSpecInstText() {
         return specInstText;
@@ -42,5 +44,13 @@ public class SnSpecInstructionsReportDTO extends SnSpecInstructions {
 
     public void setDeleted(boolean deleted) {
         this.deleted = deleted;
+    }
+
+    public List<SpecificInstructionEditorDTO> getSpecInstructionEditorDTO() {
+        return specInstructionEditorDTO;
+    }
+
+    public void setSpecInstructionEditorDTO(List<SpecificInstructionEditorDTO> specInstructionEditorDTO) {
+        this.specInstructionEditorDTO = specInstructionEditorDTO;
     }
 }

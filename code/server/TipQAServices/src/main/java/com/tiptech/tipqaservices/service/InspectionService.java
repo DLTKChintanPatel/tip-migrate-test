@@ -4384,7 +4384,7 @@ public class InspectionService {
         tx.setTimeout(10000);
         try {
         List<String> warningsAccepted = new ArrayList<>();
-        IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
+        IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( session, req.getIpFirstReceiptPk() );
 
         if (!isNullorEmpty(req.getFaiComplete())
                 && "T".equals(req.getFaiComplete())
@@ -6821,12 +6821,12 @@ public class InspectionService {
                     dto3.setRefLocation(crit.getReferenceLocation());
                     dto3.setDesignator(crit.getClassification());
                     dto3.setRequirement(crit.getCritDesc());
-                    String toolNum = toolList.stream()
-                            .filter( item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritsn())
-                            .map(obj -> obj.getAssetNum() )
-                            .findFirst().orElse("");
-                    dto3.setTooling(toolNum);
-                    if("T".equals(ipTypeObj.getActivateFaiRslt())) {
+                    List<String>  toolNumList = toolList.stream()
+                            .filter( item -> crit.getCritCode().equals(item.getCritCode()))
+                            .map(obj -> obj.getAssetNum()).collect(Collectors.toList());
+                    String toolNums = String.join(", ", toolNumList);
+                    dto3.setTooling(toolNums);
+                    if(ipTypeObj != null && "T".equals(ipTypeObj.getActivateFaiRslt())) {
                         dto3.setResults(res.getFaiResultTrace());
                     } else {
                         String comment = memoService.getMemoText(new MemoRequestDTO("IP", "A", res.getResultMtsn()), res.getBusinessUnit()).getText();
@@ -6867,12 +6867,12 @@ public class InspectionService {
                     dto3.setRefLocation(crit.getReferenceLocation());
                     dto3.setDesignator(crit.getClassification());
                     dto3.setRequirement(crit.getCritDesc());
-                    String toolNum = toolList.stream()
-                            .filter( item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritsn())
-                            .map(obj -> obj.getAssetNum() )
-                            .findFirst().orElse("");
-                    dto3.setTooling(toolNum);
-                    if("T".equals(ipTypeObj.getActivateFaiRslt())) {
+                    List<String>  toolNumList = toolList.stream()
+                            .filter( item -> crit.getCritCode().equals(item.getCritCode()))
+                            .map(obj -> obj.getAssetNum()).collect(Collectors.toList());
+                    String toolNums = String.join(", ", toolNumList);
+                    dto3.setTooling(toolNums);
+                    if( ipTypeObj != null && "T".equals(ipTypeObj.getActivateFaiRslt())) {
                         dto3.setResults(res.getFaiResultTrace());
                     } else {
                         String comment = memoService.getMemoText(new MemoRequestDTO("IP", "A", res.getResultMtsn()), res.getBusinessUnit()).getText();

@@ -26,7 +26,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
     
-    select @cnt = count(1) from ac_menu_web where menu_id = 1095;
+    select @cnt = count(1) from ac_menu_web where menu_id = 1096;
     if @cnt < 1
     BEGIN
         insert into ac_menu_web (menu_id,module_type,module_seq,parent_menu_id,menu_type,menu_item,menu_item_desc) values (1096,'SFE',19,858,'F','frmSfeDataSegmentExport','Data Segment Export');
