@@ -49,24 +49,4 @@ public class SFEDashboardController {
         }
         return response;
     }
-
-//    @RequestMapping(value = "SFEDashboard/getDashboardTrendData", method = RequestMethod.PUT)
-//    public @ResponseBody
-//    DashboardTrendDataListResponseDTO getDashboardTrendData(@RequestBody DashboardCountRequestDTO request) {
-//        DashboardTrendDataListResponseDTO response = null;
-//        try{
-//            if (request != null && request.validate()) {
-//                response = dashboardService.getDashboardTrendData(request);
-//                return response;
-//            } else if (request == null) {
-//                response = new DashboardTrendDataListResponseDTO();
-//                response.setMessage("No request information received.");
-//            }
-//        } catch (Throwable e) {
-//            LOGGER.error(e.getMessage(), e);
-//            response = new DashboardTrendDataListResponseDTO();
-//            response.setMessage(e.getMessage());
-//        }
-//        return response;
-//    }
 }
