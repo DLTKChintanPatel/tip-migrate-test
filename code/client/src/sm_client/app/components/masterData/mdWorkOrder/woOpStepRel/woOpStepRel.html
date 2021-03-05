@@ -6,35 +6,28 @@
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdRoutingNum">{{vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-            <input type="text" validate-number class="form-control input-sm" ng-model="vm.auditTrailRouteRev"  ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV, 'Route_Revision')">
-            <!--ng-disabled="vm.isScreenReadOnly" -->
+            <input type="text" validate-number class="form-control input-sm" ng-model="vm.auditTrailRouteRev"  ng-disabled="vm.isScreenReadOnly" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV, 'Route_Revision')">
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div style="padding-bottom: 10px" class="pull-right">
-                <button class="btn btn-md btn-primary"  ng-mousedown="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
-                <!--ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly"-->
-                <button class="btn btn-md btn-primary" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
-                <!--ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly" -->
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}"
+                <button class="btn btn-md btn-primary"  ng-mousedown="vm.cancelRequest()" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly">{{vm.vari[0].CANCEL}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.applyRequest()" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly">{{vm.vari[0].APPLY}}</button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.selectedListRow.planNumber != 0 || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly"
                     ng-click="vm.addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <!--ng-disabled="vm.domain.selectedListRow.planNumber != 0 || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly" -->
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}"
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.selectedListRow.planNumber != 0 || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly"
                     ng-click="vm.deleteStepRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <!--ng-disabled="vm.domain.selectedListRow.planNumber != 0 || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly" -->
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}"
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly"
                     ng-click="vm.saveStepRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <!--ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly"-->
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}"
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly"
                     ng-click="vm.rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <!--ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly" -->
             </div>
         </div>
     </div>
@@ -60,14 +53,12 @@
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12">
-            <textarea ng-change="vm.updateText()" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER_NOTES, 'Step_Order_Notes')"></textarea>
-            <!--ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || vm.preventPriorCompleteForOperationSteps(vm.domain.workInstructions.selectedOperationStep)))" -->
+            <textarea ng-change="vm.updateText()" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER_NOTES, 'Step_Order_Notes')" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || vm.preventPriorCompleteForOperationSteps(vm.domain.workInstructions.selectedOperationStep)))"></textarea>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12">
-            <attachmentbar settings="vm.stepOrderAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
-            <!--ng-disabled="vm.isScreenReadOnly"-->
+            <attachmentbar settings="vm.stepOrderAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)" ng-disabled="vm.isScreenReadOnly"></attachmentbar>
         </div>
     </div>
 </div>
