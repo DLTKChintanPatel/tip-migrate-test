@@ -1,4 +1,4 @@
-// LINT_TAG F4B061E28925251751B72D7337874CAE1A1C9713963AB096F113F336623FB1D9
+// LINT_TAG 378D43184EE10CCB2985473FA0259DC243BA904B95468BEE89ED9F1CDC8EF4C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -561,7 +561,7 @@ public class InterfaceDAO {
             sql.append("V.AGENT_SERVER, ");
             sql.append("V.AGENT_PK, ");
             sql.append("V.BUSINESS_UNIT, ");
-            sql.append("V.MRP_TYPE, ");
+            sql.append("V.SERVICE_TYPE, ");
             sql.append("V.INTERFACE_TYPE, ");
             sql.append("V.AGENT_TYPE, ");
             sql.append("V.AGENT_STATUS, ");
@@ -581,7 +581,7 @@ public class InterfaceDAO {
             sql.append("V.AGENT_SERVER, ");
             sql.append("V.AGENT_PK, ");
             sql.append("V.BUSINESS_UNIT, ");
-            sql.append("V.MRP_TYPE, ");
+            sql.append("V.SERVICE_TYPE, ");
             sql.append("V.INTERFACE_TYPE, ");
             sql.append("V.AGENT_TYPE, ");
             sql.append("V.AGENT_STATUS, ");
@@ -609,7 +609,7 @@ public class InterfaceDAO {
             sql.append("V.AGENT_SERVER, ");
             sql.append("V.AGENT_PK, ");
             sql.append("V.BUSINESS_UNIT, ");
-            sql.append("V.MRP_TYPE, ");
+            sql.append("V.SERVICE_TYPE, ");
             sql.append("V.INTERFACE_TYPE, ");
             sql.append("V.AGENT_TYPE, ");
             sql.append("V.AGENT_STATUS, ");
@@ -730,7 +730,7 @@ public class InterfaceDAO {
             sql.append("V.AGENT_SERVER, ");
             sql.append("V.AGENT_PK, ");
             sql.append("V.BUSINESS_UNIT, ");
-            sql.append("V.MRP_TYPE, ");
+            sql.append("V.SERVICE_TYPE, ");
             sql.append("V.INTERFACE_TYPE, ");
             sql.append("V.AGENT_TYPE, ");
             sql.append("V.AGENT_STATUS, ");
@@ -753,7 +753,7 @@ public class InterfaceDAO {
             sql.append("V.AGENT_SERVER, ");
             sql.append("V.AGENT_PK, ");
             sql.append("V.BUSINESS_UNIT, ");
-            sql.append("V.MRP_TYPE, ");
+            sql.append("V.SERVICE_TYPE, ");
             sql.append("V.INTERFACE_TYPE, ");
             sql.append("V.AGENT_TYPE, ");
             sql.append("V.AGENT_STATUS, ");

@@ -1,4 +1,4 @@
-// LINT_TAG F7A9DC2D495E495B0EE0B05E0C809EC2AF38519BB04EED0E96D7B95E913876B7
+// LINT_TAG AE68A7EA16EAC018BCB58323D775E6D1CEED894E0B95EC6EF84DB7225DBACB87
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1062,10 +1062,30 @@ public class CriteriaDAO extends BaseDAO{
     
     public List<AmCommCrit> getAmCommonCriteriaList(List<String> businessUnits, String critCode, String critDesc, String RStatus){
 
-        StringBuilder sb = new StringBuilder();    
-        sb.append(" Select crit.* FROM AM_COMM_CRIT crit \n " +
-                " WHERE 1 = 1 \n" + 
-                " AND crit.BUSINESS_UNIT IN :businessUnitList \n");
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("SELECT \n");
+        sb.append("CRIT_SN, \n");
+        sb.append("CRIT_CODE, \n");
+        sb.append("CRIT_DESC, \n");
+        sb.append("CRIT_REV, \n");
+        sb.append("CRIT_DATE, \n");
+        sb.append("CRIT_CODE_ORDER, \n");
+        sb.append("WHO_MODIFIED, \n");
+        sb.append("SKILL_LEVEL, \n");
+        sb.append("INST_MTSN, \n");
+        sb.append("MIN_SCORE, \n");
+        sb.append("MAX_SCORE, \n");
+        sb.append("WEIGHT, \n");
+        sb.append("PASS_FAIL_REQUIRED, \n");
+        sb.append("R_STATUS, \n");
+        sb.append("ATTACHMENT_GRP, \n");
+        sb.append("BUSINESS_UNIT, \n");
+        sb.append("ATTACHMENT_GRP_TEMPLATE, \n");
+        sb.append("AM_COMM_CRIT_PK \n");
+        sb.append(" FROM AM_COMM_CRIT \n");
+        sb.append(" WHERE 1 = 1 \n");
+        sb.append(" AND crit.BUSINESS_UNIT IN :businessUnitList \n");
         
         if(!isNullorEmpty(RStatus)){ 
             sb.append(" AND crit.R_STATUS = :RStatus \n");
