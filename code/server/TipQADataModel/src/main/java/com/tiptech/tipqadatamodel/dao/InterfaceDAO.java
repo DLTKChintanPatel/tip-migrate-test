@@ -924,7 +924,10 @@ public class InterfaceDAO {
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
         List<Object[]> queryResult = sqlQuery.list();
         if (queryResult.size() > 0) {
-            response = ((BigDecimal) queryResult.get(0)[0]).longValue();
+            Object agentServerPkObj = queryResult.get(0)[0];
+            if(agentServerPkObj instanceof Number) {
+                response = ((Number)agentServerPkObj).longValue();
+            }
         }
         return response;
     }
