@@ -1,4 +1,4 @@
-// LINT_TAG C631C234B0C2F5639704E126A90AF5C4534F7141EFA3FAF182143155C7C1CA62
+// LINT_TAG 438C16A0D6A2E04DA87E1FBA855741C4B0334FBB3A433CA7129B36A51913F5EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -408,7 +408,7 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append("rc.ALTERNATE, ");
         sql.append("rc.G_ROUTE_CODE_PK, ");
         sql.append("rc.PLAN_NUMBER, ");
-        sql.append("rc.PLAN_REVISION, ");
+        sql.append("rc.PLAN_REVISION ");
         sql.append(" FROM G_ROUTE_CODE rc ");
 
 //        if(!StringHelper.isNullorEmpty(req.getOperationCode()) 
