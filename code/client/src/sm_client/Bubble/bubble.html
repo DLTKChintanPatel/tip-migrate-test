@@ -2,56 +2,9 @@
   <head>
     <script src="createjs.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.min.js"></script>
-    <script src="https://unpkg.com/tesseract.js@2.0.0-beta.1/dist/tesseract.min.js"></script>
+    <script src="tesseract.min.js"></script>
   </head>
-  <style>
-    /* The Modal (background) */
-    .modal {
-      display: none; /* Hidden by default */
-      position: fixed; /* Stay in place */
-      z-index: 1; /* Sit on top */
-      padding-top: 100px; /* Location of the box */
-      padding-left: 25%;
-      padding-right: 25%;
-      left: 0;
-      top: 0;
-      height: 100%; /* Full height */
-      width: 50%; /* Full height */
-      overflow: auto; /* Enable scroll if needed */
-      background-color: rgb(109, 78, 78); /* Fallback color */
-      background-color: rgb(0, 0, 0, 0.4); /* Fallback color */
-    }
-    
-    /* Modal Content */
-    .modal-content {
-      background-color: #fefefe;
-      margin: auto;
-      padding: 20px;
-      border: 1px solid #888;
-      width: 80%;
-    }
-    
-    /* The Close Button */
-    .close {
-      color: #aaaaaa;
-      float: right;
-      font-size: 28px;
-      font-weight: bold;
-    }
-    
-    .close:hover,
-    .close:focus {
-      color: #000;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    @font-face {
-        font-family: 'verisurfgdt';
-        src: url("./fonts/verisurf-webfont.woff2") format("woff2"), url("./fonts/verisurf-webfont.woff") format("woff");
-        font-weight: normal;
-        font-style: normal; }
-    </style>
+  <link rel="stylesheet" href="style.css">
   <body>
     <input id="fileInput" type="file" onchange="fileChanged(this.value)"/>  
     <label style="font-family: verisurfgdt;" id="instruction" > Choose a pdf file. </label>
@@ -69,39 +22,37 @@
     </div>
 
     <div id="myModal" class="modal">
-
-        <!-- Modal content -->
         <div class="modal-content">
           <span class="close">&times;</span>
           <p><textarea id="modalText" style="font-family: verisurfgdt;" rows="3" columns="50"></textarea></p>
         </div>
-      
-      </div>
+    </div>
 
-      <div id="recModal" class="modal">
-
-        <!-- Modal content -->
-        <div class="modal-content">
-          <span class="close">&times;</span>
-          <label>Recognized Text:</label>
-          <p><textarea type="text" id="recModalText" style="font-family: verisurfgdt;" readonly></textarea></p>
-        </div>
-      </div>
-
-      <div id="detectModal" class="modal">
-
-        <!-- Modal content -->
+    <div id="detectModal" class="modal">
         <div class="modal-content">
             <span class="close">&times;</span>
-            <canvas id="cropped"></canvas><br />
-            <div style="margin-top: 10px; margin-bottom: 10px;">
-                <label>Rotate:</label><br />
-                <button id="resetButton" onclick="rotate(-90)">Left</button>
-                <button id="resetButton" onclick="rotate(90)">Right</button><br />
+            <div style="width: 100%;">
+                <div style="width: 50%; float: left;">
+                    <canvas id="cropped"></canvas><br/>
+                    <div style="margin-top: 10px; margin-bottom: 10px;">
+                        <label>Rotate:</label><br/>
+                        <button onclick="rotate(-90)">Left</button>
+                        <button onclick="rotate(90)">Right</button><br/>
+                    </div>
+                    <button onclick="detect()">Detect</button>
+                </div>
+                <div id="recDiv" style="width: 50%; float: left;" >
+                    <label>Recognized Text:</label>
+                    <p><textarea type="text" id="recognizedText" style="font-family: verisurfgdt;" rows="3" columns="80"></textarea></p>
+                    <div style="margin-top: 10px;">
+                        <button onclick="postDetection()">Accept</button>
+                    </div>
+                </div>
             </div>
-            <button id="resetButton" onclick="detect()">Detect</button>
+            
+            <br/>
         </div>
-      </div>
+    </div>
     
     
     <script>   
@@ -116,14 +67,13 @@
         var savedBlob;
         var closeButtons = [...document.getElementsByClassName("close")];
         var modal = document.getElementById("myModal");
-        var recModal = document.getElementById("recModal");
         var detectModal = document.getElementById("detectModal");
         var balloons = [];
         var balloonCnt = 0;
         var fileName = "";
         var currentBalloon = -1;
-        var fromRecModal = false;
         var detectionParams = {};
+        var recDiv = document.getElementById("recDiv");
 
         const worker = Tesseract.createWorker({
             langPath: './langs',
@@ -132,8 +82,8 @@
         });
         (async () => {
             await worker.load();
-            await worker.loadLanguage('gdt_model_6');
-            await worker.initialize('gdt_model_6');
+            await worker.loadLanguage('gdt_model_8');
+            await worker.initialize('gdt_model_8');
         })();
 
         closeButtons.forEach(button => {
@@ -142,7 +92,7 @@
                     detectModal.style.display = "none";
                     removeRectangle(detectionParams.rectangle);
                     detectionParams = {};
-                }else if (!fromRecModal) {
+                } else {
                     var modalText = document.getElementById("modalText");
                     if (modalText.value != balloons[currentBalloon].value) {
                         balloons[currentBalloon].rectText.text = modalText.value;
@@ -150,10 +100,7 @@
                     }
                     stage.update();
                     modal.style.display = "none";
-                } else {
-                    fromRecModal = false;
-                    recModal.style.display = "none";
-                }
+                } 
             }
         });
 
@@ -239,11 +186,12 @@
                 "rectangle": rectangle,
                 "selectCommand": selectCommand
             }   
+            recDiv.style.display = "none";
             detectModal.style.display = "block";
         }
 
         function detect() {
-            detectModal.style.display = "none";
+            // detectModal.style.display = "none";
             // window.Tesseract = Tesseract.create({
             //     workerPath: window.location.origin + "./tesseract.js/dist/worker.min.js", //tesseract.js-1.0.10
             //     langPath: window.location.origin + "/langs/",
@@ -253,35 +201,40 @@
             worker.recognize(bufferCanvas.toDataURL())
                     .then(({ data: { text } }) => {
                         if (text) {
+                            let recText = document.getElementById("recognizedText")
                             text = text.replaceAll("À", ":");
-                            recModal.style.display = "block";
-                            var modalText = document.getElementById("recModalText");
-                            modalText.value = text; 
+                            recText.value = text; 
                             setTimeout('', 5000);
-                            fromRecModal = true;
-                            let rectText = prepareText(text, detectionParams.x + detectionParams.width/2, 
-                                detectionParams.y + detectionParams.height/2, '#000000', 'bottom');
-                            let newRectangle = new createjs.Shape();
-                            newRectangle.graphics.beginStroke("black").setStrokeStyle(2);
-                            newRectangle.alpha = .9;
-                            newRectangle.graphics.beginFill('#EBBB39');
-                            newRectangle.text = text;
-                            detectionParams.selectCommand = newRectangle.graphics.
-                            drawRect(detectionParams.x, detectionParams.y, detectionParams.width, detectionParams.height).command;
-                            detectionParams.selectCommand.alpha = 1;
-                            let container = new createjs.Container();
-                            container.addChild(newRectangle, rectText);
-                            // stage.addChild(container);
-                            createBalloon(text, detectionParams.x - 15, detectionParams.y - 15, detectionParams.width, container, rectText);
+                            recDiv.style.display = "block";
+                        } else {
+                            removeRectangle(detectionParams.rectangle);
+                            detectionParams = {};
                         }
-                        removeRectangle(detectionParams.rectangle);
-                        detectionParams = {};
                 })
                 .catch((error) => {
                     alert("Not recognized: " + error );
                     removeRectangle(detectionParams.rectangle);
                     detectionParams = {};
                 })
+        }
+
+        function postDetection() {
+            detectModal.style.display = "none";
+            let text = document.getElementById("recognizedText").value;
+            let rectText = prepareText(text, detectionParams.x + detectionParams.width/2, 
+                                detectionParams.y + detectionParams.height/2, '#000000', 'bottom');
+            let newRectangle = new createjs.Shape();
+            newRectangle.graphics.beginStroke("black").setStrokeStyle(2);
+            newRectangle.alpha = .9;
+            newRectangle.graphics.beginFill('#EBBB39');
+            newRectangle.text = text;
+            detectionParams.selectCommand = newRectangle.graphics.
+            drawRect(detectionParams.x, detectionParams.y, detectionParams.width, detectionParams.height).command;
+            detectionParams.selectCommand.alpha = 1;
+            let container = new createjs.Container();
+            container.addChild(newRectangle, rectText);
+            // stage.addChild(container);
+            createBalloon(text, detectionParams.x - 15, detectionParams.y - 15, detectionParams.width, container, rectText);
         }
 
         function removeRectangle(rectangle) {
