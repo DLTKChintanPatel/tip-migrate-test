@@ -126,7 +126,7 @@ public class IpSetupDAO extends BaseDAO{
         if (!resultList.isEmpty()) {
             Object[] obj = resultList.get(0);
             ipSetup.setIpSetupPk(((BigDecimal) obj[0]).longValue());
-            ipSetup.setIgnorePartRev((String) obj[2]);
+            ipSetup.setIgnorePartRev((String) obj[1]);
             // Need to set other fields too
         }
 
