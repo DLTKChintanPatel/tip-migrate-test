@@ -1083,7 +1083,7 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("BUSINESS_UNIT, \n");
         sb.append("ATTACHMENT_GRP_TEMPLATE, \n");
         sb.append("AM_COMM_CRIT_PK \n");
-        sb.append(" FROM AM_COMM_CRIT \n");
+        sb.append(" FROM AM_COMM_CRIT  crit\n");
         sb.append(" WHERE 1 = 1 \n");
         sb.append(" AND crit.BUSINESS_UNIT IN :businessUnitList \n");
         
