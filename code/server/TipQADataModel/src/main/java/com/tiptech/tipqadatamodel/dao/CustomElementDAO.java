@@ -1,4 +1,4 @@
-// LINT_TAG C8EB794E6BDB4DEB295F16CC612D59C863DE7A8F971118F335D5D467A6BE768B
+// LINT_TAG 5AEE1CD445E07D632E6509BCE1340082FF08C3FEAF77632045547B33B261556D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,8 +30,6 @@ import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.collections4.ListUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -53,11 +51,8 @@ import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -1021,7 +1016,10 @@ public class CustomElementDAO extends BaseDAO {
                     "   AND A.REVISION = B.REVISION ");
         if (!StringHelper.isNullorEmpty(RStatus)) {
             sql.append("   AND A.R_STATUS = :rStatus\n");
+        } else {
+            sql.append("   AND A.R_STATUS = 'A'\n");
         }
+
         if(isFromDataSegmentQuery){
             sql.append(" AND NOT (A.ELEMENT_TYPE = 'customDataCalculation' AND A.APPLIES_TO_OPERATION = 'F') ");
         }
