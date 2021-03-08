@@ -32,9 +32,6 @@ class SfeDashboardController extends ComponentController {
         }
         this.timeout = $timeout;
 
-        // this.actionCountGridContainter = this.enums.DASHBOARD_CNT_GRID_CONTAINER;
-        // this.actionCountGridGenericName = this.enums.DASHBOARD_CNT_GRID_GENERIC_NAME;
-        // this.actionCountGridCanEdit = false;
         this.trendGridContainter = this.enums.DASHBOARD_TREND_GRID_CONTAINER;
         this.trendGridGenericName = this.enums.DASHBOARD_TREND_GRID_GENERIC_NAME;
         this.trendGridCanEdit = false;

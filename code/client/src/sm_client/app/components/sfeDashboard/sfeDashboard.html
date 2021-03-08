@@ -8,21 +8,8 @@
                     {{vm.vari[0].DASHBOARD}}
                 </a>
             </li>
-            <!-- <li id="dashboardChartingTab" role="presentation" class="tablinks"
-                onclick="openTab(event, 'dashboardCharting')" ng-click="vm.reRenderChart()">
-                <a id="dashboardChartingLink" ng-attr-title="{{vm.vari[0].CHARTING}}" class="inner_tab wrap-lablel "
-                    aria-controls="">
-                    {{vm.vari[0].CHARTING}}
-                </a>
-            </li> -->
         </ul>
         <div id="dashboardSummary" class="tabcontent white-bk"  style="display: block;">
-            <!-- <div class="form-horizontal">
-                <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showDataForCurrentUser();">{{vm.vari[0].CURRENTLY_LOGGED_IN_USER}}</button>
-                <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showDataForCurrentSupervisor();">{{vm.userSupervisedBy}}</button>
-                <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showLoginFindFormModal();">{{vm.vari[0].CHANGE_LOGIN_ID}}</button>
-                <button type="button" class="btn btn-primary ng-binding" ng-click="vm.refreshQueries();">{{vm.vari[0].REFRESH_QUERIES}}</button>
-            </div> -->
             <div class="white-bk">
                 <div class="row">
                 </br>
@@ -106,54 +93,9 @@
             </div>
             </br>
 
-            <div class="white-bk">
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-12">
-                        <label>{{vm.vari[0].TOTAL}}:</label>
-
-                        <label style="padding-left: 15px;" ng-attr-title="{{vm.vari[0].NC}}">{{vm.vari[0].NC_ABBR}}:</label>
-                        <label>{{vm.totalDashboardAssingedRecord['ncCount']}}</label>
-                        <label style="padding-left: 15px;">{{vm.vari[0].NC_TASKS}}:</label>
-                        <label>{{vm.totalDashboardAssingedRecord['ncTaskCount']}}</label>
-
-                        <label style="padding-left: 15px;" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">{{vm.vari[0].CA_ABBR}}:</label>
-                        <label>{{vm.totalDashboardAssingedRecord['caCount']}}</label>
-                        <label style="padding-left: 15px;">{{vm.vari[0].CA_TASKS}}:</label>
-                        <label>{{vm.totalDashboardAssingedRecord['caTaskCount']}}</label>
-
-                        <label style="padding-left: 15px;" ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}">{{vm.vari[0].CH_ABBR}}:</label>
-                        <label>{{vm.totalDashboardAssingedRecord['chCount']}}</label>
-
-                        <label style="padding-left: 15px;" ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}">{{vm.vari[0].AM_ABBR}}:</label>
-                        <label>{{vm.totalDashboardAssingedRecord['amCount']}}</label>
-
-                        <label style="padding-left: 15px;" ng-attr-title="{{vm.vari[0].DOCUMENT_MANAGEMENT}}">{{vm.vari[0].DM_ABBR}}:</label>
-                        <label>{{vm.totalDashboardAssingedRecord['dmCount']}}</label>
-
-                        <!--
-                        <label style="padding-left: 15px;">{{vm.vari[0].IP_COMM_CRIT}}:</label>
-                        <label>{{vm.totalDashboardAssingedRecord['ipCommCritCount']}}</label>
-                        <label style="padding-left: 15px;">{{vm.vari[0].IP_CRITERIA}}:</label>
-                        <label>{{vm.totalDashboardAssingedRecord['ipCriteriaCount']}}</label>
-
-                        <label style="padding-left: 15px;">{{vm.vari[0].MANUFACTURING_PLAN}}:</label>
-                        <label>{{vm.totalDashboardAssingedRecord['manufacturingPlanCount']}}</label>
-
-                        <label style="padding-left: 15px;">{{vm.vari[0].RI_COMM_CRIT}}:</label>
-                        <label>{{vm.totalDashboardAssingedRecord['riCommCritCount']}}</label>
-                        <label style="padding-left: 15px;">{{vm.vari[0].RI_CRITERIA}}:</label>
-                        <label>{{vm.totalDashboardAssingedRecord['riCriteriaCount']}}</label>
-
-                        <label style="padding-left: 15px;">{{vm.vari[0].WORK_ORDER}}:</label>
-                        <label>{{vm.totalDashboardAssingedRecord['workOrderCount']}}</label>
-                        -->
-                    </div>
-                </div>
-            </div>
         </div>
 
         <div id="dashboardCharting" class="tabcontent white-bk">
-            <!-- <div class="form-horizontal" style="width: 600px;" ng-show="!vm.domain.allowDashboardConfig && !vm.userData.isSupplier"> -->
             <br>
             <div class="form-horizontal" style="width: 600px;" ng-show="!vm.userData.isSupplier">
                 <div class="form-group">
@@ -280,7 +222,7 @@
     </div>
 </div>
 
-<div class="modal" id="DeleteChartFromDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
+<!-- <div class="modal" id="DeleteChartFromDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -298,9 +240,9 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
-<div class="modal" id="DuplicateChartModal" tabindex="-1" role="dialog" data-backdrop="static">
+<!-- <div class="modal" id="DuplicateChartModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -316,9 +258,9 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
-<div class="modal" id="AddChartToDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
+<!-- <div class="modal" id="AddChartToDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -327,20 +269,7 @@
             <div class="modal-body">
                 <select ng-model="vm.newChartId" class="form-control chart-type-select"
                     ng-options="chart.chartId as chart.chartName for chart in vm.allChartsAvailable | orderBy: 'chartName' "></select>
-                <!-- <form class="form-horizontal offset-top">
-            <div class="form-group">
-                <label for="addChartModalChartTitle" class="col-sm-3 control-label">{{ vm.vari[0].TITLE }}</label>
-                <div class="col-sm-9">
-                    <input ng-model="vm.addChart.title" type="text" class="form-control" id="addChartModalChartTitle" placeholder="title" name="addChartModalChartTitle" autocomplete="off">
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="addChartModalChartType" class="col-sm-3 control-label">{{ vm.vari[0].ADD_CHART_TYPE }}</label>
-                <div class="col-sm-9">
-                    <select ng-model="vm.addChart.chartType" class="form-control chart-type-select" ng-options="type.value as type.label disable when type.value !== vm.addChart.chartType for type in vm.addChartTypes | orderBy: 'label'"></select>
-                </div>
-            </div>
-        </form> -->
+
             </div>
             <div class="modal-footer">
                 <!-- <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.addNewChart();" ng-class="{ 'disable-cursor': vm.isAddChartModalSubmitBtnDisabled() }" ng-disabled="vm.isAddChartModalSubmitBtnDisabled();">{{ vm.vari[0].ADD_CHART_BTN_TEXT }}</button> -->
@@ -353,14 +282,11 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
 <div class="modal" id="DrillDownModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
         <div class="modal-content">
-            <!-- <div class="modal-header">
-        <h5 class="modal-title">{{ vm.vari[0].REMOVE_CHART_TITLE }}</h5>
-    </div> -->
             <br /> <b> NOTE: </b>The results below are based on most recent datapoint.<br />
             <div class="modal-body">
                 <div id="drillDownMiniChart" class="pointer-on-bars"
@@ -494,16 +420,3 @@
 </div>
 
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<!-- <div id="shopFloorUi" style="margin: 0px; transition: 0.5s;">
-<div id="shopFloorUiTop" ng-hide="!vm.domain.showSfeHeader">
-<div class="header-contents row white-bk" style="margin: 0px;">
-    <div class="col-sm-12">
-            <div class="row">
-                <div>
-                   <p>Test Content ! Test Content ! !</p>
-                </div>
-            </div>
-    </div>
-</div>
-</div>
-</div> -->
