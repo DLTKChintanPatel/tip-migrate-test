@@ -685,7 +685,7 @@ public class InterfaceDAO {
         sql.append("AGENT_SERVER, ");
         sql.append("AGENT_PK, ");
         sql.append("BUSINESS_UNIT, ");
-        sql.append("MRP_TYPE, ");
+        sql.append("SERVICE_TYPE, ");
         sql.append("INTERFACE_TYPE, ");
         sql.append("AGENT_TYPE, ");
         sql.append("AGENT_STATUS, ");
@@ -1009,7 +1009,7 @@ public class InterfaceDAO {
         sql.append("AGENT_SERVER, ");
         sql.append("AGENT_PK, ");
         sql.append("BUSINESS_UNIT, ");
-        sql.append("MRP_TYPE, ");
+        sql.append("SERVICE_TYPE, ");
         sql.append("INTERFACE_TYPE, ");
         sql.append("AGENT_TYPE, ");
         sql.append("AGENT_STATUS, ");
