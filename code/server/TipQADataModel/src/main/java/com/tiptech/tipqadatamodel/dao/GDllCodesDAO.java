@@ -131,12 +131,12 @@ public class GDllCodesDAO {
     public List<GDllCodeTypesDTO> getGDllCodeTypes(String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT GDFR.DLL_FORM_SN, \n");
-        sql.append("       GDCT.CODE_TYPE_SN, \n");
+        sql.append("       GDCT.CODETYPE_SN, \n");
         sql.append("       GDCT.CODE_NAME, \n");
         sql.append("       GDCT.CODE_LENGTH, \n");
         sql.append("       GDCT.DESC_LENGTH, \n");
         sql.append("       GDCT.BUSINESS_UNIT, \n");
-        sql.append("       GDCT.G_DLL_CODE_TYPES_PK \n");
+        sql.append("       GDCT.G_DLL_CODETYPES_PK \n");
         sql.append("FROM G_DLL_FORMCODE_REL GDFR, G_DLL_CODETYPES GDCT \n");
         sql.append("WHERE GDFR.CODETYPE_SN = GDCT.CODETYPE_SN \n");
         sql.append("AND GDFR.BUSINESS_UNIT = GDCT.BUSINESS_UNIT \n");

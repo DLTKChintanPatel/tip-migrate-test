@@ -68,6 +68,7 @@ public class GDllFormsDAO extends BaseDAO{
         sql.append("       G_DLL_FORMS.APPLIES_TO_DIS, \n");
         sql.append("       G_DLL_FORMS.APPLIES_TO_WCA, \n");
         sql.append("       G_DLL_FORMS.APPLIES_TO_WPD, \n");
+        sql.append("       G_DLL_FORMS.APPLIES_TO_WD, \n");
         sql.append("       G_DLL_FORMS.APPLIES_TO_WCL, \n");
         sql.append("       G_DLL_FORMS.APPLIES_TO_PUR, \n");
         sql.append("       G_DLL_FORMS.APPLIES_TO_FLW, \n");
