@@ -5645,8 +5645,8 @@ public class InterfaceToTipQaDataService {
                     if (processRO) {
                         for (GRouteOperationSteps op : gRouteOperationStepsList) {
                             if (!newRecord && (stgRouting.getStepOrderDesc() != null && stgRouting.getStepOrderDesc().equals(
-                                    op.getStepOrderDesc()) || stgRouting.getOperationCode() != null && stgRouting.getOperationCode().equals(
-                                    op.getOperationCode()) || stgRouting.getDeptCode() != null && stgRouting.getDeptCode().equals(
+                                    op.getStepOrderDesc()) && stgRouting.getOperationCode() != null && stgRouting.getOperationCode().equals(
+                                    op.getOperationCode()) && stgRouting.getDeptCode() != null && stgRouting.getDeptCode().equals(
                                     op.getDeptCode()))) {
                                 continue;
                             }
