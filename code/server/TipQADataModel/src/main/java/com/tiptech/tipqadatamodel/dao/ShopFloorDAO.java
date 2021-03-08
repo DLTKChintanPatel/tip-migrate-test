@@ -1093,7 +1093,6 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append("                SI.PART_NUMBER, \n");
         sql.append("                SI.OPERATION_CODE, \n");
         sql.append("                SI.SPEC_INST_ORDER, \n");
-        sql.append("                SI.SPEC_INST_REV, \n");
         sql.append("                SI.SPEC_INST_MTSN, \n");
         sql.append("                SI.ATTACHMENT_GRP, \n");
         sql.append("                SI.DATE_MODIFIED, \n");
@@ -1102,7 +1101,6 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append("                SI.BUSINESS_UNIT, \n");
         sql.append("                SI.ROUTE_CODE, \n");
         sql.append("                SI.WORK_ORDER, \n");
-        sql.append("                SI.SPEC_INST_REV, \n");
         sql.append("                SI.STEP_ORDER, \n");
         sql.append("                SI.ATTACHMENT_GRP_VIEWABLE, \n");
         sql.append("                SI.STEP_ORDER_SUB, \n");
