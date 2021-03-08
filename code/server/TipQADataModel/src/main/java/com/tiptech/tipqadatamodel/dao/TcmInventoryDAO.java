@@ -781,7 +781,7 @@ public class TcmInventoryDAO extends BaseDAO{
             MaterialAllocationDTO matAlloc = new MaterialAllocationDTO();
             if(!isNull(queryResponse) && !queryResponse.isEmpty()) {
                 Object item[] = queryResponse.get(0);
-                matAlloc.setInventoryItemNumber((String) item[2]);
+                matAlloc.setInventoryItemNumber((String) item[0]);
                 return matAlloc;
             } else {
                 return null;
