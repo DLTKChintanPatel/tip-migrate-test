@@ -1,4 +1,4 @@
-// LINT_TAG 65F83F7E55357AF7839990D9698D54784662995FC58E1BF335D68B9A70DF5258
+// LINT_TAG F2F70818F794480AC9DF55F31D2B8C42E2434D6EB09E0E6505FEE8C52C353171
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -30,6 +30,8 @@ class MassUpdateWorkOrderController {
                 "partRevision":   this.currentWorkOrder.partRevision,
                 "workOrder":      this.currentStep.workOrder,
                 "stepOrder":      this.currentStep.stepOrder,
+                "planNumber":     this.currentStep.planNumber,
+                "planRevision":   this.currentStep.planRevision,
                 "subStepOrder":   this.currentStep.stepOrderSub,
                 "opcodeRevision": this.currentStep.opcodeRevision ? this.currentStep.opcodeRevision : 0,
                 "routeCode":      this.currentWorkOrder.templateRouteCodeUsed,
@@ -46,13 +48,17 @@ class MassUpdateWorkOrderController {
                     this.instructionData = data;
                     this.setAttachment();
                     this.timeout(() => {
-                        if (initializing) {
-                            this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
-                            this.instructionToUpdate = this.instructionData.instructionConcatenated.memoText;
+                        if (this.changeEventMassUpdateData == null) {
+                            if (initializing) {
+                                this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
+                                this.instructionToUpdate = this.instructionData.instructionConcatenated.memoText;
+                            } else {
+                                let instruction = this.instructionData.instructionConcatenated.memoText;
+                                instruction += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>";
+                                this.specificInstructionText = instruction + this.instructionToUpdate;
+                            }
                         } else {
-                            let instruction = this.instructionData.instructionConcatenated.memoText;
-                            instruction += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>";
-                            this.specificInstructionText = instruction + this.instructionToUpdate;
+                            this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
                         }
                     }, 0);
                     this.attachmentSettings.attachmentGrp = 0;
@@ -111,8 +117,10 @@ class MassUpdateWorkOrderController {
         this.mtsnToHtmlMap = {};
         this.specificInstructionText = "";
         this.instructionToUpdate = "";
-        this.workOrder = this.specificInstruction.workOrder;
-        this.getSpecificInstructions(this.specificInstruction, true);
+        if (this.specificInstruction) {
+            this.workOrder = this.specificInstruction.workOrder;
+            this.getSpecificInstructions(this.specificInstruction, true);
+        }
         this.loadWorkOrder();
         this.setAttachment(0, this.userData.businessUnit);
     }
@@ -185,8 +193,9 @@ class MassUpdateWorkOrderController {
                     if (this.changeEventMassUpdateData) {
                         data.workOrderList.forEach(record => {
                             let row = record;
-                            if (row.workOrder !== this.changeEventMassUpdateData.workOrder &&
-                                (row.changeEventParentWorkOrder == null || row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder)) {
+                            if (row.workOrder !== this.changeEventMassUpdateData.workOrder && (
+                                (row.changeEventParentWorkOrder == null && row.planApprovalStatus == 'APPROVED') ||
+                                (row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder))) {
                                 row.selected = (row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder);
                                 this.upperGridData.push(row);
                             }
