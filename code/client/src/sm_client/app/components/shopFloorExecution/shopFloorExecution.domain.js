@@ -87,6 +87,7 @@ class ShopFloorExecutionDomain {
         this.revisionChangeWarningInitializationInProgress = false;
         this.tcLowerLevelDataChanged = true;
         this.woNotificationSet = {};
+        this.reloadExistingGridData = false;
     }
 
     clear () {

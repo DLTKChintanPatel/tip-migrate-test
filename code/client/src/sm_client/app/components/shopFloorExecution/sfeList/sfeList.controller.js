@@ -130,6 +130,12 @@ class SfeListController extends ShopFloorExecutionController {
                     });
                 });
             }
+            if(self.domain.reloadExistingGridData) {
+                self.domain.reloadExistingGridData = false;
+                if(!self.objectIsEmpty(self.domain.current.lastQuery)) {
+                    self.executeQuery(self.domain.current.lastQuery)
+                }
+            }
         });
 
         $scope.$on('SFE_RECORD_CHANGED', function () {
@@ -144,6 +150,9 @@ class SfeListController extends ShopFloorExecutionController {
             $log.info("CONDITIONFORMAT_READY: ", event, val);
             setupConditionFormat(self, "SN");
         });
+        if(this.$state.previousState && !this.$state.previousState.name.includes("app.shopfloorexecution") && !this.objectIsEmpty(this.domain.current.lastQuery)) {
+            this.domain.reloadExistingGridData = true;
+        }
 
         super.activate();
 

@@ -433,7 +433,25 @@ class ShopFloorExecutionController extends ComponentController {
                         this.processWOAfterNotification(data);
                     }
                 }
+            } else if(this.$state.current.name.includes("app.shopfloorexecution")){
+                this.updateOtherWorkOrdersOnNotificationArrived(data)
             }
+        }
+    }
+
+    updateOtherWorkOrdersOnNotificationArrived(data) {
+        if(this.domain.current.gridResults) {
+            this.domain.current.gridResults.forEach(workOrderObj => {
+                if(workOrderObj.workOrder ==  data.workOrder && workOrderObj.businessUnit == data.businessUnit) {
+                    if (data.forApprStatus) {
+                        workOrderObj.routeRev = data.routingRev;
+                        workOrderObj.planApprovalStatus = 'APPROVED';
+                    } else if(data.fromChangeEvent) {
+                        workOrderObj.planApprovalStatus = 'NEW';
+                        workOrderObj.routeRev = data.routingRev;
+                    }
+                }
+            })
         }
     }
 
