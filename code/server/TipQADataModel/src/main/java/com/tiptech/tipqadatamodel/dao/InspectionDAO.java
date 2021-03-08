@@ -46,7 +46,7 @@ import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpFirstPassYieldReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
-import com.tiptech.tipqadatamodel.dto.ProcesCodeIPCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeIPCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
@@ -3970,9 +3970,9 @@ public class InspectionDAO extends BaseDAO {
         return result;
     }
 
-    public List<ProcesCodeIPCriteriaDTO> getProcessCodeIpCritria(String[] processCodes, List<String> buList) {
+    public List<ProcessCodeIPCriteriaDTO> getProcessCodeIpCritria(String[] processCodes, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
-        List<ProcesCodeIPCriteriaDTO> response = new ArrayList<>();
+        List<ProcessCodeIPCriteriaDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(128);
         sql.append(" SELECT c.crit_code, x.process_code, p.process_spec, p.process_category FROM  IP_COMM_CRIT  c , ip_process_to_crit x, g_process_codes p, ip_process_to_crit_ext x1  \n");
         sql.append("WHERE (c.crit_code = x.crit_code)  \n");
@@ -3990,7 +3990,7 @@ public class InspectionDAO extends BaseDAO {
         List<Object[]> resultList = query.list();
         if(resultList.size() > 0) {
             for (Object result[] : resultList) {
-                ProcesCodeIPCriteriaDTO dto = new ProcesCodeIPCriteriaDTO();
+                ProcessCodeIPCriteriaDTO dto = new ProcessCodeIPCriteriaDTO();
                 dto.setCritCode((String)result[0]);
                 dto.setProcessCode((String)result[1]);
                 dto.setProcessSpec((String)result[2]);
