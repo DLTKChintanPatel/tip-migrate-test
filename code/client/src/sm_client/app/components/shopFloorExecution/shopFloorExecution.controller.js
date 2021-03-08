@@ -1,4 +1,4 @@
-// LINT_TAG 5B7A93E2D915703B66DA75648EDBA3A3119B898E38CBC92088B5F2F637FDC98C
+// LINT_TAG 6F4DA50B3A4588A15880355B8DB4108854472D97816150A95A5C051A4F155478
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -433,25 +433,25 @@ class ShopFloorExecutionController extends ComponentController {
                         this.processWOAfterNotification(data);
                     }
                 }
-            } else if(this.$state.current.name.includes("app.shopfloorexecution")){
-                this.updateOtherWorkOrdersOnNotificationArrived(data)
+            } else if (this.$state.current.name.includes("app.shopfloorexecution")) {
+                this.updateOtherWorkOrdersOnNotificationArrived(data);
             }
         }
     }
 
     updateOtherWorkOrdersOnNotificationArrived(data) {
-        if(this.domain.current.gridResults) {
+        if (this.domain.current.gridResults) {
             this.domain.current.gridResults.forEach(workOrderObj => {
-                if(workOrderObj.workOrder ==  data.workOrder && workOrderObj.businessUnit == data.businessUnit) {
+                if (workOrderObj.workOrder ==  data.workOrder && workOrderObj.businessUnit == data.businessUnit) {
                     if (data.forApprStatus) {
                         workOrderObj.routeRev = data.routingRev;
                         workOrderObj.planApprovalStatus = 'APPROVED';
-                    } else if(data.fromChangeEvent) {
+                    } else if (data.fromChangeEvent) {
                         workOrderObj.planApprovalStatus = 'NEW';
                         workOrderObj.routeRev = data.routingRev;
                     }
                 }
-            })
+            });
         }
     }
 
