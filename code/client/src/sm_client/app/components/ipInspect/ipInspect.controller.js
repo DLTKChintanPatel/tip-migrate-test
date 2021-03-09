@@ -1,4 +1,4 @@
-// LINT_TAG EC8EC67C44F63AB7D8B0DDFB6EFA827AEFFF318B62F753DF3992E4AC888655BE
+// LINT_TAG D929F5940DA34755EF2875CA5DE43D43F75D528FF3B967C326C3F5CAB80B01FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2256,7 +2256,7 @@ class IpInspectController extends ComponentController {
         let response = null;
         this.failedOpCodeList = [];
         if ( row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" ) {
-            let selectedRowIndex = gridData.indexOf( row );
+            let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
             for ( let i = 0;i < selectedRowIndex;i++ ) {
                 if (this.isIncompletePriorStepOrder(gridData[i], gridData) && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp)) {
                     response = gridData[i].operationCode;
@@ -2269,8 +2269,7 @@ class IpInspectController extends ComponentController {
     }
 
     isIncompletePriorStepOrder(operationStep, operationStepList) {
-        return (!(operationStep.preventIfPriorIncomplete == "T" && this.isAlternateGroupComplete(operationStep, operationStepList))
-            && (operationStep.operationStatus != "C" && operationStep.launchExternalType != "P"));
+        return (!this.isAlternateGroupComplete(operationStep, operationStepList) && (operationStep.operationStatus != "C" && operationStep.launchExternalType != "P"));
     }
 
     isAlternateGroupComplete(operationStep, operationStepList) {
