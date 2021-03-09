@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRiRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderStepRoutingDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -40,6 +42,8 @@ import static java.util.Objects.isNull;
 public class DeviceApprovalDAO {
     @Autowired
     private SessionFactory sessionFactory;
+
+    final static Logger logger = LogManager.getLogger(DeviceApprovalDAO.class);
 
     private static boolean nullOrEmpty(String s) {
         return s == null || s.isEmpty();
@@ -613,8 +617,11 @@ public class DeviceApprovalDAO {
                 sb.append("and (rs.INVENTORY_ITEM_NUMBER = :INVENTORY_ITEM_NUMBER) ");
             }
         }
-
         sb.append("ORDER BY ri.DATE_INSP desc");
+
+        logger.error("DEBUG SNUpper Level is : " + snUpperLevel.toString());
+        logger.error("DEBUG SN SETUP is : " + snSetup.toString());
+        logger.error("DEBUG:The device approval query for receivers is : " + sb.toString());
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
@@ -709,9 +716,9 @@ public class DeviceApprovalDAO {
         if (!isNullorEmpty(snUpperLevel.getUlPartNumber())) {
             sb.append("and (ip.PART_NUMBER = :PART_NUMBER) ");
         }
-
-
-
+        logger.error("DEBUG SNUpper Level is : " + snUpperLevel.toString());
+        logger.error("DEBUG SN SETUP is : " + snSetup.toString());
+        logger.error("DEBUG:The device approval query for IP is : " + sb.toString());
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
