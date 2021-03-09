@@ -10231,3 +10231,4 @@ DATA_SEGMENT_CUSTOM_VALUE_DESCRIPTION = Data Segment Custom Value Description
 DATA_SEGMENT_CUSTOM_FORMULA = Data Segment Custom Formula
 DATA_SEGMENT_CUSTOM_RETRIEVAL_METHOD = Data Segment Custom Retrieval Methodsf/validateRecordAssetInput
 SFE_DS_EXP_GRP = Data Segment Export
+DUPLICATE_APPROVAL_GROUP = Login ID or Approval Group already exist
