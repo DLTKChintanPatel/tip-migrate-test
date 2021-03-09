@@ -1,4 +1,4 @@
-// LINT_TAG D53D885CD0D078CC72165939503684F8998BF2BC89EC1E46DAA905CD4A33E1B3
+// LINT_TAG 8A39F94FFB2BC55FF6C469B6D0F6A0710A34D9D80E3C4D5CFE9A290E885F0F54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2914,7 +2914,7 @@ public class ShopFloorDAO extends BaseDAO {
         return queryList(SnCustomData.class, conditions);
     }
 
-    public List<DataSegmentExportDTO> getDataSegmentExportListing(QueryOptionsDTO qOptions, String businessUnit) {
+    public List<DataSegmentExportDTO> getDataSegmentExportListing(QueryOptionsDTO qOptions, String businessUnit) throws SQLException {
         StringBuilder sql = new StringBuilder(4096);
         getSelectListForDataSegmentExportQuery(sql);
 

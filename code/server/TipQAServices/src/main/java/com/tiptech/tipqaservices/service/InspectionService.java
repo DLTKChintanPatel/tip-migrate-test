@@ -121,7 +121,7 @@ import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ProcesCodeIPCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeIPCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.as9102DTO;
@@ -1484,15 +1484,15 @@ public class InspectionService {
 
         List<GProcessCodes> gProcessCodeList= new ArrayList<>();
         List<String> businessUnits = businessUnitService.getBusinessUnitList( ipRecord.getBusinessUnit() );
-        List<ProcesCodeIPCriteriaDTO> commonCiteriaFromProcess = new ArrayList();
-        Map<String, ProcesCodeIPCriteriaDTO> commoncriteriaByProcessCode = new HashMap();
+        List<ProcessCodeIPCriteriaDTO> commonCriteriaFromProcess = new ArrayList();
+        Map<String, ProcessCodeIPCriteriaDTO> commonCriteriaByProcessCode = new HashMap();
 
         String[] processCodes = new String[0];
         if ( processCodeList != null && processCodeList.size() > 0) {
             processCodes = processCodeList.toArray( processCodes );
-            commonCiteriaFromProcess = inspectionDAO.getProcessCodeIpCritria(processCodes, businessUnits);
-            for (int i = 0; i < commonCiteriaFromProcess.size(); i++) {
-                commoncriteriaByProcessCode.put(commonCiteriaFromProcess.get(i).getCritCode(), commonCiteriaFromProcess.get(i));
+            commonCriteriaFromProcess = inspectionDAO.getProcessCodeIpCritria(processCodes, businessUnits);
+            for (int i = 0; i < commonCriteriaFromProcess.size(); i++) {
+                commonCriteriaByProcessCode.put(commonCriteriaFromProcess.get(i).getCritCode(), commonCriteriaFromProcess.get(i));
             }
         }
 
@@ -1525,9 +1525,9 @@ public class InspectionService {
             ipResult.setIsTextRevised( "F" );
             ipResult.setResultMtsn( 0L );
             if("R".equals( ipResult.getCritType() )) {
-                if (commoncriteriaByProcessCode != null) {
-                    ipResult.setProcessSpec(commoncriteriaByProcessCode.get(ipResult.getCritCode()).getProcessSpec());
-                    ipResult.setProcessCategory(commoncriteriaByProcessCode.get(ipResult.getCritCode()).getProcessCategory());
+                if (commonCriteriaByProcessCode != null) {
+                    ipResult.setProcessSpec(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessSpec());
+                    ipResult.setProcessCategory(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessCategory());
                 }
             }
             if ("S".equals( ipResult.getCritType() )) {
