@@ -4992,8 +4992,10 @@ public class ShopFloorService {
         
         GUiElements eventElement = customElementDao.getUiElementByPk(request.getgUiElementPk());
         Clob clob = eventElement.getAttributes();
-        String clobString = clob.getSubString(1, (int) clob.length());
-        response.setAttribute(clobString);
+        if(clob != null ) {
+            String clobString = clob.getSubString(1, (int) clob.length());
+            response.setAttribute(clobString);
+        }
         response.setgOperationPk(request.getgOperationPk());
         response.setgUiElementsPk(request.getgUiElementPk());
         timeLapseDataListForBatch.forEach((n) -> n.setGridRows(gridRows));

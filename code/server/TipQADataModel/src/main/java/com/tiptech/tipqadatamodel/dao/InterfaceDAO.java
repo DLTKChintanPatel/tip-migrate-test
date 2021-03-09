@@ -432,7 +432,7 @@ public class InterfaceDAO {
         sql.append("AGENT_SERVER, ");
         sql.append("AGENT_PK, ");
         sql.append("BUSINESS_UNIT, ");
-        sql.append("MRP_TYPE, ");
+        sql.append("SERVICE_TYPE, ");
         sql.append("INTERFACE_TYPE, ");
         sql.append("AGENT_TYPE, ");
         sql.append("AGENT_STATUS, ");
@@ -479,7 +479,7 @@ public class InterfaceDAO {
         sql.append("AGENT_SERVER, ");
         sql.append("AGENT_PK, ");
         sql.append("BUSINESS_UNIT, ");
-        sql.append("MRP_TYPE, ");
+        sql.append("SERVICE_TYPE, ");
         sql.append("INTERFACE_TYPE, ");
         sql.append("AGENT_TYPE, ");
         sql.append("AGENT_STATUS, ");
@@ -685,7 +685,7 @@ public class InterfaceDAO {
         sql.append("AGENT_SERVER, ");
         sql.append("AGENT_PK, ");
         sql.append("BUSINESS_UNIT, ");
-        sql.append("MRP_TYPE, ");
+        sql.append("SERVICE_TYPE, ");
         sql.append("INTERFACE_TYPE, ");
         sql.append("AGENT_TYPE, ");
         sql.append("AGENT_STATUS, ");
@@ -924,7 +924,10 @@ public class InterfaceDAO {
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
         List<Object[]> queryResult = sqlQuery.list();
         if (queryResult.size() > 0) {
-            response = ((BigDecimal) queryResult.get(0)[0]).longValue();
+            Object agentServerPkObj = queryResult.get(0)[0];
+            if(agentServerPkObj instanceof Number) {
+                response = ((Number)agentServerPkObj).longValue();
+            }
         }
         return response;
     }
@@ -1009,7 +1012,7 @@ public class InterfaceDAO {
         sql.append("AGENT_SERVER, ");
         sql.append("AGENT_PK, ");
         sql.append("BUSINESS_UNIT, ");
-        sql.append("MRP_TYPE, ");
+        sql.append("SERVICE_TYPE, ");
         sql.append("INTERFACE_TYPE, ");
         sql.append("AGENT_TYPE, ");
         sql.append("AGENT_STATUS, ");

@@ -167,7 +167,6 @@ public class GInspSkillLevelDAO extends BaseDAO{
         sb.append("SL.CERTIFICATE_REQ, ");
         sb.append("SL.ATTACHMENT_GRP2, ");
         sb.append("SL.SKILL_TRAIN_MTSN, ");
-        sb.append("SL.SKILL_TRAIN_MTSN, ");
         sb.append("SL.APPLIES_TO_NC, ");
         sb.append("SL.CLASSES_REQ, ");
         sb.append("SL.APPLIES_TO_CA, ");

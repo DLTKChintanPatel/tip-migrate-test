@@ -1,6 +1,6 @@
 package com.tiptech.tipqadatamodel.dto;
 
-public class ProcesCodeIPCriteriaDTO {
+public class ProcessCodeIPCriteriaDTO {
 
     private String critCode;
     private String processSpec;

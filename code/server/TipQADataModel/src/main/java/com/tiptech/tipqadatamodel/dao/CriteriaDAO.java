@@ -1065,46 +1065,46 @@ public class CriteriaDAO extends BaseDAO{
         StringBuilder sb = new StringBuilder();
 
         sb.append("SELECT \n");
-        sb.append("CRIT_SN, \n");
-        sb.append("CRIT_CODE, \n");
-        sb.append("CRIT_DESC, \n");
-        sb.append("CRIT_REV, \n");
-        sb.append("CRIT_DATE, \n");
-        sb.append("CRIT_CODE_ORDER, \n");
-        sb.append("WHO_MODIFIED, \n");
-        sb.append("SKILL_LEVEL, \n");
-        sb.append("INST_MTSN, \n");
-        sb.append("MIN_SCORE, \n");
-        sb.append("MAX_SCORE, \n");
-        sb.append("WEIGHT, \n");
-        sb.append("PASS_FAIL_REQUIRED, \n");
-        sb.append("R_STATUS, \n");
-        sb.append("ATTACHMENT_GRP, \n");
-        sb.append("BUSINESS_UNIT, \n");
-        sb.append("ATTACHMENT_GRP_TEMPLATE, \n");
-        sb.append("AM_COMM_CRIT_PK \n");
-        sb.append(" FROM AM_COMM_CRIT \n");
+        sb.append("ACC.CRIT_SN, \n");
+        sb.append("ACC.CRIT_CODE, \n");
+        sb.append("ACC.CRIT_DESC, \n");
+        sb.append("ACC.CRIT_REV, \n");
+        sb.append("ACC.CRIT_DATE, \n");
+        sb.append("ACC.CRIT_CODE_ORDER, \n");
+        sb.append("ACC.WHO_MODIFIED, \n");
+        sb.append("ACC.SKILL_LEVEL, \n");
+        sb.append("ACC.INST_MTSN, \n");
+        sb.append("ACC.MIN_SCORE, \n");
+        sb.append("ACC.MAX_SCORE, \n");
+        sb.append("ACC.WEIGHT, \n");
+        sb.append("ACC.PASS_FAIL_REQUIRED, \n");
+        sb.append("ACC.R_STATUS, \n");
+        sb.append("ACC.ATTACHMENT_GRP, \n");
+        sb.append("ACC.BUSINESS_UNIT, \n");
+        sb.append("ACC.ATTACHMENT_GRP_TEMPLATE, \n");
+        sb.append("ACC.AM_COMM_CRIT_PK \n");
+        sb.append(" FROM AM_COMM_CRIT  ACC \n");
         sb.append(" WHERE 1 = 1 \n");
-        sb.append(" AND crit.BUSINESS_UNIT IN :businessUnitList \n");
+        sb.append(" AND ACC.BUSINESS_UNIT IN :businessUnitList \n");
         
         if(!isNullorEmpty(RStatus)){ 
-            sb.append(" AND crit.R_STATUS = :RStatus \n");
+            sb.append(" AND ACC.R_STATUS = :RStatus \n");
         } else {
-            sb.append(" AND crit.R_STATUS = 'A' \n");
+            sb.append(" AND ACC.R_STATUS = 'A' \n");
         }
-        sb.append(" AND crit.CRIT_REV = (select max(tr.CRIT_REV) from AM_COMM_CRIT tr where crit.CRIT_CODE = tr.CRIT_CODE and crit.BUSINESS_UNIT = tr.BUSINESS_UNIT) \n");
+        sb.append(" AND ACC.CRIT_REV = (select max(tr.CRIT_REV) from AM_COMM_CRIT tr where ACC.CRIT_CODE = tr.CRIT_CODE and ACC.BUSINESS_UNIT = tr.BUSINESS_UNIT) \n");
         if(!isNullorEmpty(critCode)){
            if(critCode.contains("%") || critCode.contains("_")){
-                sb.append(" AND crit.CRIT_CODE like :critCode \n");
+                sb.append(" AND ACC.CRIT_CODE like :critCode \n");
            }else{
-               sb.append(" AND crit.CRIT_CODE = :critCode \n");
+               sb.append(" AND ACC.CRIT_CODE = :critCode \n");
            }
         }
         if(!isNullorEmpty(critDesc)){ 
            if(critDesc.contains("%") || critDesc.contains("_")){
-               sb.append(" AND crit.CRIT_DESC like :critDesc \n");
+               sb.append(" AND ACC.CRIT_DESC like :critDesc \n");
            }else{
-               sb.append(" AND crit.CRIT_DESC = :critDesc \n");
+               sb.append(" AND ACC.CRIT_DESC = :critDesc \n");
            }
         }
         Session session = sessionFactory.getCurrentSession();

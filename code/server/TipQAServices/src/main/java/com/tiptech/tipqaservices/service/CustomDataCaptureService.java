@@ -1,4 +1,4 @@
-// LINT_TAG FDF31296F788DF408B16E2FBF98746D10537F18589BC11B421656A7AA5D5934B
+// LINT_TAG 29D39E3E22DCFA8973AD34C4E3692CAFE4122C851806DA65181EBCE94935A88B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2515,8 +2515,10 @@ public class CustomDataCaptureService {
             String[] propertiesToIgnore = {"customDataCalc"};
             PropertyHelper.copyProperties(customData, responseDto, propertiesToIgnore);
             Clob clobObject = customData.getCustomDataCalc();
-            String clobString = clobObject.getSubString(1, (int) clobObject.length());
-            responseDto.setCustomDataCalc(clobString);
+            if(clobObject != null) {
+                String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                responseDto.setCustomDataCalc(clobString);
+            }
             response.setCustomData(responseDto);
         } else {
             response.setCustomData(null);
