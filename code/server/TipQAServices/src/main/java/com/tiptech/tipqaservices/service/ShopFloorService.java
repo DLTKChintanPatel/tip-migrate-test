@@ -1,4 +1,4 @@
-// LINT_TAG 8B9994D068AA033378F6713EE81AF27FCFCCF7ABBAE348542FBDB264EE703664
+// LINT_TAG 2BCCD8511E5A92173BF76E9B2AADA2D4E480A36B79EFAEAE7BD5EF36C9551271
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4991,8 +4991,10 @@ public class ShopFloorService {
         
         GUiElements eventElement = customElementDao.getUiElementByPk(request.getgUiElementPk());
         Clob clob = eventElement.getAttributes();
-        String clobString = clob.getSubString(1, (int) clob.length());
-        response.setAttribute(clobString);
+        if(clob != null ) {
+            String clobString = clob.getSubString(1, (int) clob.length());
+            response.setAttribute(clobString);
+        }
         response.setgOperationPk(request.getgOperationPk());
         response.setgUiElementsPk(request.getgUiElementPk());
         timeLapseDataListForBatch.forEach((n) -> n.setGridRows(gridRows));

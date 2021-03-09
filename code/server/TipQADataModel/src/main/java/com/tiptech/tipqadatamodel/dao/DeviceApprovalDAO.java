@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRiRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderStepRoutingDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -40,6 +42,8 @@ import static java.util.Objects.isNull;
 public class DeviceApprovalDAO {
     @Autowired
     private SessionFactory sessionFactory;
+
+    final static Logger logger = LogManager.getLogger(DeviceApprovalDAO.class);
 
     private static boolean nullOrEmpty(String s) {
         return s == null || s.isEmpty();
@@ -569,16 +573,16 @@ public class DeviceApprovalDAO {
 
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
-        sb.append("select ri.RISN, ri.RECEIVER_NUM, ");
-        sb.append("ri.QTY_ACCEPTED, ri.QTY_REJECTED, ri.DATE_COMPLETED, ");
-        sb.append("ri.INSP_BY, ri.DATE_INSP, ri.PART_NUMBER, rs.ACTION, rs.LOT_CODE, rs.HEAT_CODE, rs.DATE_CODE, ri.INSP_STATUS, rs.BEGINNING_SN, rs.INVENTORY_ITEM_NUMBER ");
-        sb.append("from RI_RECORD RI, RI_TRANSACT rs ");
-        sb.append("where (ri.RECEIVER_NUM = rs.RECEIVER_NUM) ");
-        sb.append("and (ri.BUSINESS_UNIT = rs.BUSINESS_UNIT) ");
-        sb.append("and (ri.R_STATUS = 'A') and (rs.R_STATUS = 'A') ");
-        sb.append("and (ri.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        sb.append(" select ri.RISN, ri.RECEIVER_NUM, ");
+        sb.append(" ri.QTY_ACCEPTED, ri.QTY_REJECTED, ri.DATE_COMPLETED, ");
+        sb.append(" ri.INSP_BY, ri.DATE_INSP, ri.PART_NUMBER, rs.ACTION, rs.LOT_CODE, rs.HEAT_CODE, rs.DATE_CODE, ri.INSP_STATUS, rs.BEGINNING_SN, rs.INVENTORY_ITEM_NUMBER ");
+        sb.append(" from RI_RECORD RI, RI_TRANSACT rs ");
+        sb.append(" where (ri.RECEIVER_NUM = rs.RECEIVER_NUM) ");
+        sb.append(" and (ri.BUSINESS_UNIT = rs.BUSINESS_UNIT) ");
+        sb.append(" and (ri.R_STATUS = 'A') and (rs.R_STATUS = 'A') ");
+        sb.append(" and (ri.BUSINESS_UNIT = :BUSINESS_UNIT) ");
         if(!isNullorEmpty(snUpperLevel.getUlPartNumber())) {
-            sb.append("and (rs.PART_NUMBER = :PART_NUMBER) ");
+            sb.append(" and (rs.PART_NUMBER = :PART_NUMBER) ");
         }
 
         if (!nullOrEmpty(snUpperLevel.getUlSerialNumber())) { // Check "Prevent Device Approval for Serial Number without Accept RI Disposition", if true then check combinations else no
@@ -593,8 +597,11 @@ public class DeviceApprovalDAO {
             }
             else if(snSetup.getPvtDvaprSerialNoAcptRidis().equals("T")) //Check "Prevent Device Approval for Serial Number without Accept RI Disposition" if true, else Check "Allow Device Approval for Serial Number with RTV Disposition and subsequent Accept Receipt"
             {
-                sb.append("and (rs.BEGINNING_SN = :BEGINNING_SN) ");
+                sb.append(" and (rs.BEGINNING_SN = :BEGINNING_SN) ");
             }
+        }
+        if (!nullOrEmpty(snUpperLevel.getInventoryItemNumber())) {
+            sb.append(" and (rs.INVENTORY_ITEM_NUMBER = :INVENTORY_ITEM_NUMBER) ");
         }
         if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){ // Check "Show all Non-Unique Receipt Trace by Exceptions in Device Approval", if true then check combinations else no
             if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
@@ -609,12 +616,13 @@ public class DeviceApprovalDAO {
             if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
                 sb.append("and (rs.TRACE_CODE = :TRACE_CODE) ");
             }
-            if (!nullOrEmpty(snUpperLevel.getInventoryItemNumber())) {
-                sb.append("and (rs.INVENTORY_ITEM_NUMBER = :INVENTORY_ITEM_NUMBER) ");
-            }
-        }
 
+        }
         sb.append("ORDER BY ri.DATE_INSP desc");
+
+        logger.error("DEBUG SNUpper Level is : " + snUpperLevel.toString());
+        logger.error("DEBUG SN SETUP is : " + snSetup.toString());
+        logger.error("DEBUG:The device approval query for receivers is : " + sb.toString());
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
@@ -623,6 +631,10 @@ public class DeviceApprovalDAO {
                         //&& (isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T"))) {
             query.setParameter("BEGINNING_SN", snUpperLevel.getUlSerialNumber());
         }
+        if (!nullOrEmpty(snUpperLevel.getInventoryItemNumber())) {
+            query.setParameter("INVENTORY_ITEM_NUMBER", snUpperLevel.getInventoryItemNumber());
+        }
+
         if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){
             if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
                 query.setParameter("LOT_CODE", snUpperLevel.getUlLotCode());
@@ -636,9 +648,7 @@ public class DeviceApprovalDAO {
             if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
                 query.setParameter("TRACE_CODE", snUpperLevel.getUlTraceCode());
             }
-            if (!nullOrEmpty(snUpperLevel.getInventoryItemNumber())) {
-                query.setParameter("INVENTORY_ITEM_NUMBER", snUpperLevel.getInventoryItemNumber());
-            }
+
         }
 
         if (!isNullorEmpty(snUpperLevel.getUlPartNumber())) {
@@ -709,9 +719,9 @@ public class DeviceApprovalDAO {
         if (!isNullorEmpty(snUpperLevel.getUlPartNumber())) {
             sb.append("and (ip.PART_NUMBER = :PART_NUMBER) ");
         }
-
-
-
+        logger.error("DEBUG SNUpper Level is : " + snUpperLevel.toString());
+        logger.error("DEBUG SN SETUP is : " + snSetup.toString());
+        logger.error("DEBUG:The device approval query for IP is : " + sb.toString());
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());

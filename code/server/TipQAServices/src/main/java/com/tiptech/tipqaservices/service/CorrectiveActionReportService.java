@@ -1,4 +1,4 @@
-// LINT_TAG 1DAD6C58967928A43BD3D00F1B0F3C18B955FDCA0A7EB09075F884BAB7292A9E
+// LINT_TAG 8CB60372338B5FD282591554DB5B19259BDE8B5CE5CC22C730FC71B4BD380372
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -635,7 +635,7 @@ public class CorrectiveActionReportService {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
             causeCustRec.add(copy);
         }
-        fillCaCauseCorrectiveData(session, caCauseCorrectiveData, caRecord, reportLabels, attachMgr, request, causeCustRec, custData);
+        fillCaCauseCorrectiveData(session, caCauseCorrectiveData, caRecord, reportLabels, attachMgr, request, causeCustRec, custData, caType);
         if ("T".equals(reportType.getShowBlankWca()) && (isNull(
                 caCauseCorrectiveData) || caCauseCorrectiveData.size() == 0)) {
             ProcessReportDTO showBlankWca = new ProcessReportDTO();
@@ -1037,7 +1037,7 @@ public class CorrectiveActionReportService {
     private void fillCaCauseCorrectiveData(Session session, List<ProcessReportDTO> response, Correct caRecord,
                                            Map<String, String> reportLabels, AttachmentManager attachMgr,
                                            CaReportRequestDTO request, List<UiElemRecDTO> custRec,
-                                           List<CaCustomData> custData) throws IllegalArgumentException,
+                                           List<CaCustomData> custData, CaType caType) throws IllegalArgumentException,
                                             IllegalAccessException, SQLException {
 
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(session, "caCauseCorrectiveAction", caRecord.getCaType(),
@@ -1100,6 +1100,10 @@ public class CorrectiveActionReportService {
                 reportService.buildCustFields(caRecord.getBusinessUnit(), viewCustRec, caCustomData, attachMgr, "CA", request.isPrintRelatedAttachments());
                 sect.setCustomData(caCustomData);
             } else {
+                //remove rca defined if not tops
+                if(!"T".equals(caType.getTypeStyle())) {
+                    reportLabels.remove("cca.rca.rcaDefined");
+                }
                 reportService.createLableValuePairForReport(letterContent, caLetter, reportLabels, "cca.rca");
             }
             sect.setContents(letterContent);
@@ -1128,6 +1132,10 @@ public class CorrectiveActionReportService {
                 reportService.buildCustFields(caRecord.getBusinessUnit(), viewCustRec, caCustomData, attachMgr, "CA", request.isPrintRelatedAttachments());
                 sect.setCustomData(caCustomData);
             } else {
+                //remove pca Defined if not tops
+                if(!"T".equals(caType.getTypeStyle())) {
+                    reportLabels.remove("cca.pca.pcaDefined");
+                }
                 reportService.createLableValuePairForReport(letterContent, caLetter, reportLabels, "cca.pca");
             }
             sect.setContents(letterContent);

@@ -6530,6 +6530,8 @@ public class InterfaceToTipQaDataService {
             //receiver can not be combined. so get existing ri record if exist
             riRecord = riRecordDAO.getRiRecordByReceiverNum(stgReceiver.getReceiverNum(), businessUnit,
                     stgReceiver.getHostOrderNumber());
+        } else if (riRecord.getReceiverNum().equals(stgReceiver.getReceiverNum())) {
+            isCombined = false;
         }
 
         if(riRecord == null || (riRecord != null && "W".equals(riRecord.getInspStatus()))) {
@@ -6569,7 +6571,7 @@ public class InterfaceToTipQaDataService {
                     riRecord.setStepOrder(BigDecimal.ONE.longValue());
                     riRecord.setDateCreated(dateUtils.getDateTime());
                     riRecord.setRevision(1);
-                    if(srReceiver != null) {
+                    if(isCombined && srReceiver != null) {
                         riRecord.setLotQty(stgReceiver.getLotQty().subtract(srReceiver.getLotQty()));
                     } else {
                         riRecord.setLotQty(stgReceiver.getLotQty());
@@ -6601,7 +6603,7 @@ public class InterfaceToTipQaDataService {
                     } else if (!isCombined) {
                         totalLot = lotQty;
                     }
-                    if(srReceiver != null) {
+                    if(isCombined && srReceiver != null) {
                         riRecord.setLotQty(totalLot.subtract(srReceiver.getLotQty()));
                     } else {
                         riRecord.setLotQty(totalLot);
