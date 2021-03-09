@@ -1,4 +1,4 @@
-// LINT_TAG 8B9994D068AA033378F6713EE81AF27FCFCCF7ABBAE348542FBDB264EE703664
+// LINT_TAG 2BF39D159289B6B194F27B1C2C9C9E6FE9CC2AED4064F0F7709F3C8CBC39CEE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3766,6 +3766,7 @@ public class ShopFloorService {
                     .filter(operationStep -> operationStep.getOperationCode().equals(req.getOperation()) && operationStep.getStepOrder() == req.getStepOrder() && operationStep.getStepOrderSub() == req.getSubStepOrder())
                     .findFirst()
                     .orElse(null);
+            boolean isPreventProcessingIfPriorOperationIncomplete = selectedWorkOrderOperationStep != null && "T".equals(selectedWorkOrderOperationStep.getPreventIfPriorIncomplete());
 
             for (int i =0; i< woOpStepRelList.size(); i++) {
                 //We only care about previous operations
@@ -3788,7 +3789,7 @@ public class ShopFloorService {
                         }
                     }
                     //Capture the incomplete operation for a serial
-                    if(!isPriorOperationCompleteForSerial && isIncompletePriorStepOrder(woOpStepRelList.get(i), woOpStepRelList)
+                    if(!isPriorOperationCompleteForSerial && isPreventProcessingIfPriorOperationIncomplete && isIncompletePriorStepOrder(woOpStepRelList.get(i), woOpStepRelList)
                             && !isSameAlternateGroup(selectedWorkOrderOperationStep, woOpStepRelList.get(i))) {
                         SerialNumberListDTO serialNumberListDTO = new SerialNumberListDTO(req.getSerialNumbers().get(k));
                         serialNumberList.add(serialNumberListDTO);
@@ -3829,8 +3830,7 @@ public class ShopFloorService {
     }
 
     private Boolean isIncompletePriorStepOrder(WoOpStepResultDTO woOpStep, List<WoOpStepResultDTO> woOpStepRelList) {
-        return (!("T".equals(woOpStep.getPreventIfPriorIncomplete()) && isAlternateGroupComplete(woOpStep, woOpStepRelList) )
-                && (!"C".equals(woOpStep.getOperationStatus())  && !"P".equals(woOpStep.getLaunchExternalType())));
+        return (!isAlternateGroupComplete(woOpStep, woOpStepRelList) && (!"C".equals(woOpStep.getOperationStatus())  && !"P".equals(woOpStep.getLaunchExternalType())));
     }
 
     private boolean isAlternateGroupComplete(WoOpStepResultDTO woOpStep, List<WoOpStepResultDTO> woOpStepRelList) {
