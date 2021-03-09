@@ -1,4 +1,4 @@
-// LINT_TAG 2BF39D159289B6B194F27B1C2C9C9E6FE9CC2AED4064F0F7709F3C8CBC39CEE2
+// LINT_TAG 572A190AE5E234C49350C13B921CE188D529C0967EC2E4BCB546C5BAB9546152
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3807,6 +3807,7 @@ public class ShopFloorService {
                     operationCodeFailedRec.setStepOrder(woOpStepRelList.get(i).getStepOrder());
                     operationCodeFailedRec.setStepOrderDesc(woOpStepRelList.get(i).getStepOrderDesc());
                     operationCodeFailedRec.setSerialList(serialNumberList);
+                    operationCodeFailedRec.setStepOrderSub(woOpStepRelList.get(i).getStepOrderSub());
                     failedOpList.add(operationCodeFailedRec);
                 }
                 //Since we started from first operation, we can exit right away if we find incomplete operation for any serial number
