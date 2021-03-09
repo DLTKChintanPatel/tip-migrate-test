@@ -631,6 +631,10 @@ public class DeviceApprovalDAO {
                         //&& (isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T"))) {
             query.setParameter("BEGINNING_SN", snUpperLevel.getUlSerialNumber());
         }
+        if (!nullOrEmpty(snUpperLevel.getInventoryItemNumber())) {
+            query.setParameter("INVENTORY_ITEM_NUMBER", snUpperLevel.getInventoryItemNumber());
+        }
+
         if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){
             if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
                 query.setParameter("LOT_CODE", snUpperLevel.getUlLotCode());
@@ -644,9 +648,7 @@ public class DeviceApprovalDAO {
             if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
                 query.setParameter("TRACE_CODE", snUpperLevel.getUlTraceCode());
             }
-            if (!nullOrEmpty(snUpperLevel.getInventoryItemNumber())) {
-                query.setParameter("INVENTORY_ITEM_NUMBER", snUpperLevel.getInventoryItemNumber());
-            }
+
         }
 
         if (!isNullorEmpty(snUpperLevel.getUlPartNumber())) {
