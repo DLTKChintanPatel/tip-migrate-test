@@ -1,5 +1,4 @@
-
-// LINT_TAG E2F342B41DF365CD82297FB84D8D20F33295E8C0146F274D9C0D322215D204F4
+// LINT_TAG 69643CB2D8C17AF7BE24E08EFBB77E090392B09EAF78340D745877BB4E29D937
 'use strict';
 
 class Enums {
@@ -1471,6 +1470,21 @@ class Enums {
         //NC Workflow Hold Status Prompt Grid
         this.NC_WORKFLOW_HOLD_STATUS_GRID_CONTAINER = "ncWorkflowHoldStatusGridContainer";
         this.NC_WORKFLOW_HOLD_STATUS_GRID_GENERIC_NAME = "ncWorkflowHoldStatusGridGenericName";
+
+        this.CUSTOMER_MASTER_SITE_CODE_GRID_CONTAINER = 'customerMasterSiteCodeGridContainer';
+        this.CUSTOMER_MASTER_SITE_CODE_GRID_GENERIC_NAME = 'customerMasterSiteCodeGridGenericName';
+
+        //TC Mass Completion Approval Grod
+        this.TC_COMPLETION_APPROVAL_GRID_CONTAINER = "tcCompletionApprovalGridContainer";
+        this.TC_COMPLETION_APPROVA_GRID_GENERIC_NAME = "tcCompletionApprovalGridGenericName";
+
+        //Data Segment Export Listing Grid
+        this.DATA_SGEMENT_EXPORT_GRID_CONTAINER = "dataSegmentExportGridContainer";
+        this.DATA_SEGMENT_EXPORT_GRID_GENERIC_NAME = "dataSegmentExportGridGenericName";
+
+        //FME Void Grid
+        this.FME_VOID_LIST_GRID_CONTAINER = "fmeVoidListGridContainer";
+        this.FME_VOID_LIST_GENERIC_NAME =  "fmeVoidListGenericName";
     }
 }
 
