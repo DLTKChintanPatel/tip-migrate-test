@@ -1,4 +1,4 @@
-// LINT_TAG 2024FF0A4A08FD3F759C5FBA8C0F5663EB4B8F8E8D965BF0943BE3E77730C66B
+// LINT_TAG D62037356E1CE603214787A045FD59899C44B35B4E4D81E1F9C4AE4802B5C8B8
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -864,6 +864,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             return;
         }
         let self = this;
+        this.setFocusAtCursorPosition();
         let newElementToAdd = angular.copy( row[0] );
         if (newElementToAdd.elementType === 'recordAsset') {
             this.processRecordAssetGroupInfo(newElementToAdd);
@@ -931,7 +932,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             if (!existsInCapture) {
                 this.customDataCaptureView.push(elementToView);
             }
-            let htmlCode = '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp';
+            let htmlCode = '&nbsp<br><span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span><br>&nbsp';
             $('#summernote').summernote('pasteHTML', htmlCode);
             setTimeout(() => {
                 let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
@@ -1801,6 +1802,12 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     this.updateSpecificInstructionText();
                 }
             });
+    }
+
+    setFocusAtCursorPosition() {
+        $('#summernote').summernote('editor.saveRange');
+        $('#summernote').summernote('editor.restoreRange');
+        $('#summernote').summernote('editor.focus');
     }
 }
 
