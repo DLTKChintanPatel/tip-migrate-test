@@ -1,4 +1,4 @@
-// LINT_TAG CA1F5BA8BD3DB1749EFB191CBBC6EE31E48F21F9805264EC5CCBB720DE73D955
+// LINT_TAG 794973B7A3AB11202F6F73D08C2BEDBAA828848F43FAD715A3A8F5F2E8CFF291
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -64,7 +64,7 @@ public final class EnumTypes {
     };
 
     public enum MODULE_NAME {
-        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM, SN, CA_SUPREC, APQ
+        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM, SN, CA_SUPREC, APQ, FME
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
@@ -174,7 +174,7 @@ public final class EnumTypes {
     };
     
     public static enum SUPPORTED_ATTACHMENT_MODULETYPES {
-        AC, AM, CA, CH, DM, G, GT, IP, NC, RI, SN, SPC, SR, TM, TCM, APQ;
+        AC, AM, CA, CH, DM, G, GT, IP, NC, RI, SN, SPC, SR, TM, TCM, APQ, FME;
         public String toString(SUPPORTED_ATTACHMENT_MODULETYPES moduleType) {
             return moduleType.toString();
         }
@@ -198,6 +198,7 @@ public final class EnumTypes {
                 case "TM":
                 case "TCM":
                 case "APQ":
+                case "FME":
                     isSupported = true;
                 default:
                     break;
@@ -789,6 +790,22 @@ public final class EnumTypes {
         private final String value;
 
         private APQ_SCREEN_NAME(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum FME_SCREEN_NAME {
+        FME_IDENTIFICATION("fmeIdentification"),
+        FME_PROCESSING("fmeProcessing"),
+        FME_CLOSURE("fmeClosure");
+
+        private final String value;
+
+        private FME_SCREEN_NAME(String value) {
             this.value = value;
         }
 

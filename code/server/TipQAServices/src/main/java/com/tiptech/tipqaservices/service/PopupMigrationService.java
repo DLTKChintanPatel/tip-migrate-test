@@ -1,4 +1,4 @@
-// LINT_TAG 59CE40266CCAFB148A663B4A996F1AE9CFD8A24738CB5A95A8E40932F392E990
+// LINT_TAG 96C0523EEDD009E6DEBC1B0F8576380C37659E35FAC88693EEEE64CD127E0C91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,14 +31,6 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.PopupMigrationRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -47,6 +39,15 @@ import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service(value = "PopupMigrationService")
 @Scope("singleton")
@@ -249,13 +250,13 @@ public class PopupMigrationService {
 
     private List<GUiElements> generateUiElementRecordsForNcPopUp21(String businessUnit, Date dateNow, Session session, Map<String, Long> elementByPopupField) {
         List<GUiElements> uiElements = new ArrayList<>();
-        GUiElements element1 = new GUiElements("Spec Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element2 = new GUiElements("Para Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F","O", "T");
-        GUiElements element3 = new GUiElements("W/O Required", "checkbox", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element4 = new GUiElements("W/O Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F","O", "T");
-        GUiElements element5 = new GUiElements("Code", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element6 = new GUiElements("Hours", "number", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element7 = new GUiElements("Cost", "number", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element1 = new GUiElements("Spec Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element2 = new GUiElements("Para Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element3 = new GUiElements("W/O Required", "checkbox", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element4 = new GUiElements("W/O Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element5 = new GUiElements("Code", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element6 = new GUiElements("Hours", "number", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element7 = new GUiElements("Cost", "number", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
         customElementDao.createCustomElement(session, element1, "{}");
         session.flush();
         customElementDao.createCustomElement(session, element2, "{}");
@@ -370,22 +371,22 @@ public class PopupMigrationService {
     private List<GUiElements> generateUiElementRecordsForNcPopUp32(String businessUnit, Date dateNow, Session session, Map<String, Long> elementByPopupField) {
         List<GUiElements> uiElements = new ArrayList<>();
 
-        GUiElements element1 = new GUiElements("Date Defect Discovered", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element2 = new GUiElements("Discovery Oper", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element3 = new GUiElements("Part Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element4 = new GUiElements("Drawing Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element5 = new GUiElements("Drawing Revision", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element6 = new GUiElements("Dwg Sht Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element7 = new GUiElements("Dwg Zone Location", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element8 = new GUiElements("Drawing Attachments 1", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element9 = new GUiElements("Drawing Attachments 2", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element10 = new GUiElements("Drawing Attachments 3", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element11 = new GUiElements("Drawing Attachments 4", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element12 = new GUiElements("Location", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element13 = new GUiElements("Factory", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element14 = new GUiElements("Work Center", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element15 = new GUiElements("Discrepant Characteristic", "textarea", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element16 = new GUiElements("Extent of Discrepancy", "textarea", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element1 = new GUiElements("Date Defect Discovered", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element2 = new GUiElements("Discovery Oper", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element3 = new GUiElements("Part Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element4 = new GUiElements("Drawing Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element5 = new GUiElements("Drawing Revision", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element6 = new GUiElements("Dwg Sht Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element7 = new GUiElements("Dwg Zone Location", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element8 = new GUiElements("Drawing Attachments 1", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element9 = new GUiElements("Drawing Attachments 2", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element10 = new GUiElements("Drawing Attachments 3", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element11 = new GUiElements("Drawing Attachments 4", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element12 = new GUiElements("Location", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element13 = new GUiElements("Factory", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element14 = new GUiElements("Work Center", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element15 = new GUiElements("Discrepant Characteristic", "textarea", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element16 = new GUiElements("Extent of Discrepancy", "textarea", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "O", "T");
 
         customElementDao.createCustomElement(session, element1, "{}");
         session.flush();
@@ -613,22 +614,22 @@ public class PopupMigrationService {
 
     private List<GUiElements> generateUiElementRecordsForCaPopUp34(String businessUnit, Date dateNow, Session session, Map<String, Long> elementByPopupField) {
         List<GUiElements> uiElements = new ArrayList<>();
-        GUiElements element1 = new GUiElements("Date Defect Discovered", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element2 = new GUiElements("Discovery Oper", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element3 = new GUiElements("Part Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element4 = new GUiElements("Drawing Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element5 = new GUiElements("Drawing Revision", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element6 = new GUiElements("Dwg Sht Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element7 = new GUiElements("Dwg Zone Location", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element8 = new GUiElements("Drawing Attachments 1", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element9 = new GUiElements("Drawing Attachments 2", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element10 = new GUiElements("Drawing Attachments 3", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element11 = new GUiElements("Drawing Attachments 4", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element12 = new GUiElements("Location", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element13 = new GUiElements("Factory", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element14 = new GUiElements("Work Center", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element15 = new GUiElements("Discrepant Characteristic", "textarea", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element16 = new GUiElements("Extent of Discrepancy", "textarea", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element1 = new GUiElements("Date Defect Discovered", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element2 = new GUiElements("Discovery Oper", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element3 = new GUiElements("Part Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element4 = new GUiElements("Drawing Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element5 = new GUiElements("Drawing Revision", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element6 = new GUiElements("Dwg Sht Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element7 = new GUiElements("Dwg Zone Location", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element8 = new GUiElements("Drawing Attachments 1", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element9 = new GUiElements("Drawing Attachments 2", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element10 = new GUiElements("Drawing Attachments 3", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element11 = new GUiElements("Drawing Attachments 4", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element12 = new GUiElements("Location", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element13 = new GUiElements("Factory", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element14 = new GUiElements("Work Center", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element15 = new GUiElements("Discrepant Characteristic", "textarea", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element16 = new GUiElements("Extent of Discrepancy", "textarea", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
 
         customElementDao.createCustomElement(session, element1, "{}");
         session.flush();
@@ -774,32 +775,32 @@ public class PopupMigrationService {
 
     private List<GUiElements> generateUiElementRecordsForCaPopUp35(String businessUnit, Date dateNow, Session session, Map<String, Long> elementByPopupField) {
         List<GUiElements> uiElements = new ArrayList<>();
-        GUiElements element1 = new GUiElements("Reference Document Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element2 = new GUiElements("Found Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element3 = new GUiElements("Response Complete Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element4 = new GUiElements("Followup Complete Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element5 = new GUiElements("Point of Contact", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element6 = new GUiElements("Follow Up Auditor", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element7 = new GUiElements("Customer Point of Contact", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element8 = new GUiElements("Change Document Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element9 = new GUiElements("Charge Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element10 = new GUiElements("Change Document Start Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element11 = new GUiElements("Planned Project Engineer Approval Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element12 = new GUiElements("Required Release Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element13 = new GUiElements("Planned Mfg Release Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element14 = new GUiElements("Starting Effectivity", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element15 = new GUiElements("Project Engineer Approval Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element16 = new GUiElements("Customer Submittal", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element17 = new GUiElements("Customer Disposition Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element18 = new GUiElements("Drafting Submittal", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element19 = new GUiElements("Advance Release Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element20 = new GUiElements("Attachment Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element21 = new GUiElements("Reference Document #1", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element22 = new GUiElements("Change Document Status", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element23 = new GUiElements("New Revision", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element24 = new GUiElements("Affects Ils", "checkbox", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element25 = new GUiElements("Change Documentation Complete Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element26 = new GUiElements("Reference Document #2", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element1 = new GUiElements("Reference Document Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element2 = new GUiElements("Found Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element3 = new GUiElements("Response Complete Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element4 = new GUiElements("Followup Complete Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element5 = new GUiElements("Point of Contact", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element6 = new GUiElements("Follow Up Auditor", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element7 = new GUiElements("Customer Point of Contact", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element8 = new GUiElements("Change Document Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element9 = new GUiElements("Charge Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element10 = new GUiElements("Change Document Start Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element11 = new GUiElements("Planned Project Engineer Approval Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element12 = new GUiElements("Required Release Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element13 = new GUiElements("Planned Mfg Release Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element14 = new GUiElements("Starting Effectivity", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element15 = new GUiElements("Project Engineer Approval Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element16 = new GUiElements("Customer Submittal", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element17 = new GUiElements("Customer Disposition Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element18 = new GUiElements("Drafting Submittal", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element19 = new GUiElements("Advance Release Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element20 = new GUiElements("Attachment Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element21 = new GUiElements("Reference Document #1", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element22 = new GUiElements("Change Document Status", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element23 = new GUiElements("New Revision", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element24 = new GUiElements("Affects Ils", "checkbox", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element25 = new GUiElements("Change Documentation Complete Date", "date", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element26 = new GUiElements("Reference Document #2", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "O", "T");
 
         customElementDao.createCustomElement(session, element1, "{}");
         session.flush();

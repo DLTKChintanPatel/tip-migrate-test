@@ -1,4 +1,4 @@
-// LINT_TAG 12E20A96CE0DC22CAB693C39B218870C7B7DD3F93B1B7D37B98E2D58A4C9B4B6
+// LINT_TAG 135C14666FA039CC5CE3D795801E72F7B7A2F01982F8A6FFC98963ABD698A1DE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -36,7 +36,6 @@ import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1123,6 +1122,38 @@ public class SecurityDAO extends BaseDAO {
         return userAPQTypesCloseList;
     }
 
+    public List getUserFMETypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userFMETypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_DENY_FME_TYPE", "ALLOW_VIEW", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "FME_TYPE_HIST", "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_VIEW", "ALLOW_DENY_FME_TYPE", true);
+        temp.removeAll(userFMETypesViewList);
+        userFMETypesViewList.addAll(temp);
+        return userFMETypesViewList;
+    }
+
+    public List getUserFMETypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userFMETypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_DENY_FME_TYPE", "ALLOW_CREATE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "FME_TYPE_HIST", "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_CREATE", "ALLOW_DENY_FME_TYPE", true);
+        temp.removeAll(userFMETypesCreateList);
+        userFMETypesCreateList.addAll(temp);
+        return userFMETypesCreateList;
+    }
+
+    public List getUserFMETypesEdit(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userFMETypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_DENY_FME_TYPE", "ALLOW_EDIT", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "FME_TYPE_HIST", "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_EDIT", "ALLOW_DENY_FME_TYPE", true);
+        temp.removeAll(userFMETypesEditList);
+        userFMETypesEditList.addAll(temp);
+        return userFMETypesEditList;
+    }
+
+    public List getUserFMETypesClose(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userFMETypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_DENY_FME_TYPE", "ALLOW_CLOSE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "FME_TYPE_HIST", "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_FME_TYPE", true);
+        temp.removeAll(userFMETypesCloseList);
+        userFMETypesCloseList.addAll(temp);
+        return userFMETypesCloseList;
+    }
+
     public List<GridConfigAccessDTO> getGridConfigPermission(String loginId, String businessUnit) {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("select SECURITY_GROUP, ALLOW_MAINTAIN_PUBLIC_GRIDS from AC_ID_SECGRP_REL\n"
@@ -1419,6 +1450,7 @@ public class SecurityDAO extends BaseDAO {
         modulePropertyMap.put("mdAccess", "MD");
         modulePropertyMap.put("tcmAccess", "TCM");
         modulePropertyMap.put("apqAccess", "APQ");
+        modulePropertyMap.put("fmeAccess", "FME");
 
         return modulePropertyMap;
     }
