@@ -1,4 +1,4 @@
-// LINT_TAG F2844C2049D67B932B3F6F905386CD563219A3DD60D2DF96A6F98E382284433
+// LINT_TAG 36BC840B96DD169335748643D459D6C212AEA9EA6783E99B04527997FC18E7F1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.FmeTaskPlanTemplateDAO;
@@ -163,7 +163,7 @@ public class FmeTaskPlanTemplateService {
             fmeTaskPlanTemplateUpper.setWhoModified(userInfo.getLoginId());
             if(req.isIsNew()) {
                 ZNextId fmeTaskPlanTemplateUpperNext = null;
-                fmeTaskPlanTemplateUpperNext = fmeTaskPlanTemplateDAO.getNext("G_TASK_PLAN_TEMPLATE_UPPER", fmeTaskPlanTemplateUpper.getBusinessUnit(), "TEMPLATE_ULSN");
+                fmeTaskPlanTemplateUpperNext = fmeTaskPlanTemplateDAO.getNext("FME_TASK_PLAN_TEMPLATE_UPPER", fmeTaskPlanTemplateUpper.getBusinessUnit(), "TEMPLATE_ULSN");
                 fmeTaskPlanTemplateUpper.setTemplateULSN(fmeTaskPlanTemplateUpperNext.getNextId());
                 fmeTaskPlanTemplateDAO.saveOrUpdate(fmeTaskPlanTemplateUpper);
             } else {  
@@ -205,7 +205,7 @@ public class FmeTaskPlanTemplateService {
                 lowerRecord.setWhoModified(userInfo.getLoginId());
                 if (req.isIsNew()) {
                     ZNextId fmeTaskPlanTemplateLowerNext = null;
-                    fmeTaskPlanTemplateLowerNext = fmeTaskPlanTemplateDAO.getNext("G_TASK_PLAN_TEMPLATE_LOWER", lowerRecord.getBusinessUnit(), "TEMPLATE_LLSN");
+                    fmeTaskPlanTemplateLowerNext = fmeTaskPlanTemplateDAO.getNext("FME_TASK_PLAN_TEMPLATE_LOWER", lowerRecord.getBusinessUnit(), "TEMPLATE_LLSN");
                     lowerRecord.setTemplateLLSN(fmeTaskPlanTemplateLowerNext.getNextId());
                     fmeTaskPlanTemplateDAO.saveOrUpdate(lowerRecord);
                 } else {
