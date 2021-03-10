@@ -1,4 +1,4 @@
-// LINT_TAG 6F4DA50B3A4588A15880355B8DB4108854472D97816150A95A5C051A4F155478
+// LINT_TAG 47F8D87240F9117725443D4271CD3AA534216B8755842D8422A4A49D85B4B51B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -448,7 +448,9 @@ class ShopFloorExecutionController extends ComponentController {
                         workOrderObj.planApprovalStatus = 'APPROVED';
                     } else if (data.fromChangeEvent) {
                         workOrderObj.planApprovalStatus = 'NEW';
-                        workOrderObj.routeRev = data.routingRev;
+                        if (data.routingRev) {
+                            workOrderObj.routeRev = data.routingRev;
+                        }
                     }
                 }
             });
