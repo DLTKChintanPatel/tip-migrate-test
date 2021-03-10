@@ -1,4 +1,4 @@
-// LINT_TAG 51A60FF5ED421CC8AA9701A0BDB36222911FDD1E1A920352D4061110BD88C3DA
+// LINT_TAG 8DFFFC13C0FECECA894149FAD96F30B8E9D44DDF73A64272D3E2A659F0C4180
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -130,6 +130,12 @@ class SfeListController extends ShopFloorExecutionController {
                     });
                 });
             }
+            if (self.domain.reloadExistingGridData) {
+                self.domain.reloadExistingGridData = false;
+                if (!self.objectIsEmpty(self.domain.current.lastQuery)) {
+                    self.executeQuery(self.domain.current.lastQuery);
+                }
+            }
         });
 
         $scope.$on('SFE_RECORD_CHANGED', function () {
@@ -144,6 +150,9 @@ class SfeListController extends ShopFloorExecutionController {
             $log.info("CONDITIONFORMAT_READY: ", event, val);
             setupConditionFormat(self, "SN");
         });
+        if (this.$state.previousState && !this.$state.previousState.name.includes("app.shopfloorexecution") && !this.objectIsEmpty(this.domain.current.lastQuery)) {
+            this.domain.reloadExistingGridData = true;
+        }
 
         super.activate();
 
@@ -1191,7 +1200,7 @@ class SfeListController extends ShopFloorExecutionController {
     populateWoToBatchData() {
         this.domain.workOrderHasBatch = {};
         this.domain.completeGroupListingData = [];
-        if(this.domain.current.woBatches) {
+        if (this.domain.current.woBatches) {
             this.domain.current.woBatches.forEach(workOrderBatch => {
                 let showBatchPrompt = false;
                 if (!this.isNullOrEmpty(workOrderBatch.batchesUnderWo) && workOrderBatch.batchesUnderWo.length > 0) {
