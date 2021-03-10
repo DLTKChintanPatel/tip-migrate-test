@@ -8,7 +8,7 @@
                         ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT, 'Allow_Access_to_Current_Business_Unit', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:0')">
                     </div>
                     <div class="col-sm-9 col-md-9">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.allowBuAccessValue"></div>
+                        <div id="buAccessCheck" dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.buAccessChange()" ng-model="vm.domain.currentBusinessUnitDetail.allowBuAccessValue"></div>
                         <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}">{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}</label>
                     </div>
                 </div>
