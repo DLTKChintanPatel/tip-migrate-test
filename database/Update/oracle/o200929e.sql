@@ -8,6 +8,8 @@
        desc: New Table G_CATEGORY and migrate all CA_CATEGORY into G_CATGROY
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

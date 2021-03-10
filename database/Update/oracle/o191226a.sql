@@ -7,6 +7,8 @@
        desc: Make OPERATION_CODE uppercase in G_ROUTE_OPERATION_STEPS, G_OPERATION, G_OPERATION_HIST, G_OPERATION_EXT, SN_SPEC_INSTRUCTIONS, G_WORK_ORDER_OPERATION_STEPS
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

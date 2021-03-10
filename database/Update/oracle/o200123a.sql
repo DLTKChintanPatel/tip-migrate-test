@@ -8,6 +8,8 @@
        desc: Add new columns in GT_TYPE and GT_STATUS tables.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

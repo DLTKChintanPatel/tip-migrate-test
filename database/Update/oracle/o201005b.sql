@@ -8,6 +8,8 @@
        desc: Altering table APQ_APPR's unique index
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

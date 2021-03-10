@@ -8,6 +8,8 @@
        desc: Adding menu item for data segment export
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: Add field for CH_APPR.PRESP so we can 'query' correctly from info button on dashboard
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

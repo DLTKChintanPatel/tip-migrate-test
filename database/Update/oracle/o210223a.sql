@@ -8,6 +8,8 @@
        desc: Adding new CHANGE_EVENT_PARENT_WORK_ORDER column to G_WORK_ORDERS table.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

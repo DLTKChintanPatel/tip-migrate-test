@@ -8,6 +8,8 @@
    desc: Increase Personnel ID to 50 character
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

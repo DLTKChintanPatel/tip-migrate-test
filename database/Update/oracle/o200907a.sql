@@ -8,6 +8,8 @@
        desc: Add column APPLIES_TO_SR in G_UI_ELEMENTS table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: Increase column length of MESSAGENUM from 25 to 40 
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

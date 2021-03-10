@@ -8,6 +8,8 @@
        desc: Add new column NOTI_TEMPLT_ASSIGNED in tables CA_TYPE_EXT and CA_TYPE_EXT_HIST
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

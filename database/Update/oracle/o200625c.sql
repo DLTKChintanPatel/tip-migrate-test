@@ -8,6 +8,8 @@
        desc: Add new columns in G_SETUP, AC_SECURITY_GROUP, G_DASHBOARD_CONFIG_WEB to accommodate dashboard freeform dataset and scheduling functionality
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

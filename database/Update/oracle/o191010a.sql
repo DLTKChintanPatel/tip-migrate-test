@@ -8,6 +8,8 @@
        desc: Add STEP_ORDER column to STG_BOM_LOWER table. 
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

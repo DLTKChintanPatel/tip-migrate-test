@@ -8,6 +8,8 @@
    desc: ADD NEW Q_CHOICE for checkbox type
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

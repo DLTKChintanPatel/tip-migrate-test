@@ -8,6 +8,8 @@
        desc: Update G_ROUTE_OPERATION_STEPS001 constraint
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

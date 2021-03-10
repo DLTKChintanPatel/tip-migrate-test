@@ -8,6 +8,8 @@
        desc: Add AUTO_GEN_LABEL column in TCM_SETUP table.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

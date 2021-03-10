@@ -9,6 +9,8 @@
  New Fields: G_UI_ELEMENTS_REVISION
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

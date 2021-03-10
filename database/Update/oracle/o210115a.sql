@@ -8,6 +8,8 @@
        desc: Add PO_NUMBER in RI Query Find Drop-Down Menu
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

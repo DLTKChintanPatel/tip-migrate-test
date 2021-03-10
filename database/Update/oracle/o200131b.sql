@@ -7,6 +7,8 @@
        desc: new stating table for Receiver Dates subagent
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

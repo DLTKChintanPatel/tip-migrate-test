@@ -8,6 +8,8 @@
    desc: Increase field size for SCHEMA_PASSWORD to 128 in G_INTERFACE_PROFILE table.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: Need fields for Manufacturing Plan to be put in SFE PwAdmin
  New Fields: ALW_EDIT_MFG_PLAN, ALW_PRIOR_RLS_PLAN, ALW_RMV_HOLD, ALW_ASSOC_MFG_PLAN, ALW_ADD_REQUIREMENT
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

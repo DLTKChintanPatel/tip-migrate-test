@@ -8,6 +8,8 @@
        desc: Add primary key to CA_6M_POPUP_CODES_REL
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

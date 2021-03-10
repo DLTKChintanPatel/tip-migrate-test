@@ -8,6 +8,8 @@
        desc: Add ROUTE_NUMBER in STG_ROUTE_CODE to uniquely identify different records with same part number
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

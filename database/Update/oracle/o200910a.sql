@@ -8,6 +8,8 @@
        desc: Add DATE_LAST_SURVEYED search fields in QueryBuilder/QuickFind for SM
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

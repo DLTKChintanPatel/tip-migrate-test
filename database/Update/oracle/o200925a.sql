@@ -8,6 +8,8 @@
        desc: New column APPLIES_TO_APQ in Table G_UI_ELEMENTS
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

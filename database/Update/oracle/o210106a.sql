@@ -7,6 +7,8 @@
    issue: N/A
    desc: Increase the size of db version field
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

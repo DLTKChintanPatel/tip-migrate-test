@@ -8,6 +8,8 @@
        desc: Droping Unnecessary Columns PO_DELIVERY_LOTS and PO_DELIVERY_PIECES From SR_SETUP and SR_SETUP_HIST
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

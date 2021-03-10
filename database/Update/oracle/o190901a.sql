@@ -8,6 +8,8 @@
        desc: Add MISSING COLUMN TO STG_PROJECT
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

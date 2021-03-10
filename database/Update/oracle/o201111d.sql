@@ -8,6 +8,8 @@
        desc: Change Label_Ip_Insp table's Accepted_qty to Qty_accepted.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

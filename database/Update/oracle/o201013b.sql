@@ -8,6 +8,8 @@
        desc: INSERT FOR APQ_CUSTOM_DATA IN Q_JOIN
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

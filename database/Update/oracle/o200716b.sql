@@ -8,6 +8,8 @@
        desc: Adding new query builder field and removing unused query builder field for supplier master
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

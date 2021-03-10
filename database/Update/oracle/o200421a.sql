@@ -8,6 +8,8 @@
        desc: Adding Query Builder field LOT_CODE for Nonconformance 
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

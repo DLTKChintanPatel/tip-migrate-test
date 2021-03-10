@@ -8,6 +8,8 @@
        desc: Adding Lot Code and Host Work Order Priority to Work Order Audit table
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);
