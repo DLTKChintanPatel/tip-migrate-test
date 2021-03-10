@@ -129,6 +129,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     this.critRowData = e.component.getSelectedRowsData( 0 )[0];
                     this.ipcommoncriteriadomain.setSelectedListRow( this.critRowData );
                     this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( this.critRowData );
+                    this.updateHeaderInfo( this.ipcommoncriteriadomain.selectedListRow );
                     dataGrid.option("focusedRowIndex", this.ipcommoncriteriadomain.currentCritRecordIndex );
                 } else if ( lastSelectedRow ) {
                     this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( lastSelectedRow );
