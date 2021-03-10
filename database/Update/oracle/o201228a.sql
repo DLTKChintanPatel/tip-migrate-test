@@ -8,6 +8,8 @@
    desc: Added new column CLONE_ASSOCIATED_SPEC_INST into table G_OPERATION_EXT
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

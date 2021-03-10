@@ -8,6 +8,8 @@
        desc: Add additional fields to the G_HOST_VENDOR... tables for capturing errors
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

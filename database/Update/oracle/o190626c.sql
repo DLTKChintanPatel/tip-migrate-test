@@ -8,6 +8,8 @@
        desc: New column for store VENDOR_SITE_ID
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

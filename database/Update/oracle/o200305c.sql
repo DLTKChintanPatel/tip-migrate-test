@@ -8,6 +8,8 @@
        desc: Create GT Calibration agent's stage table and add agent column in base table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: Adding query builder fields for Data Segment Export listing
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

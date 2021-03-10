@@ -8,6 +8,8 @@
        desc: New column SPLIT_TO_NCNUMBER in Table NC_LINE and NC_LINE_HIST
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

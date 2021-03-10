@@ -8,6 +8,8 @@
        desc: Add STG_PERSONNEL_BUM_JOB table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

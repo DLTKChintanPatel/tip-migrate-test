@@ -8,6 +8,8 @@
        desc: Adding SN Lower Level PK to IM MATERIAL ALLOCATION table
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

@@ -8,6 +8,8 @@
        desc: Add new columns in G_ITEM_MASTER_EXT, TCM_INVENTORY, TCM_INVENTORY_HIST tables.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

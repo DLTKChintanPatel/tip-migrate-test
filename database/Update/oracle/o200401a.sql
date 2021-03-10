@@ -8,6 +8,8 @@
        desc: Add DATE_ASSESSED, NEXT_ASSESSMENT_DATE to STG_PERSONNEL
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

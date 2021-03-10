@@ -8,6 +8,8 @@
    desc: Add TREAT_INVENTORY_AS_SINGLE_ITEM column to G_ITEM_MASTER_EXT
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

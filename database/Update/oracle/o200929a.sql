@@ -8,6 +8,8 @@
        desc: Insert query for Tm Report, Skill Expiration and Skill Level by Personnel report in menu item access
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

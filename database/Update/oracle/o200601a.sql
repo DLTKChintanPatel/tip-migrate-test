@@ -8,6 +8,8 @@
        desc: Modifying unique index of G_WAREHOUSE_ITEM_REL table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

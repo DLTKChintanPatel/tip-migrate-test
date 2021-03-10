@@ -8,6 +8,8 @@
        desc: Adding a dropdown caType list for ca type, adding to ca quickfind and changing for ca type
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: Renaming identity column of STG_GT_CAL_RECORD
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

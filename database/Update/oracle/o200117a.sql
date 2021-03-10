@@ -8,6 +8,8 @@
        desc: Set Default value for HOST_MRP_TYPE column
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

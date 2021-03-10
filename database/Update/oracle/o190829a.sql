@@ -8,6 +8,8 @@
        desc: Add constraint for extension table so it lines up with its primary table and clean off any extraneous entries.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

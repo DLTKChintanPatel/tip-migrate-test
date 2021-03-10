@@ -8,6 +8,8 @@
        desc: Insert menu item for IP Skip Lot.
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

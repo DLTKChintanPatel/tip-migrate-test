@@ -8,6 +8,8 @@
        desc: New column DENY_APP_ACCESS in Table AC_SECURITY_GROUP_EXT
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

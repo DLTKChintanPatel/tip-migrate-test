@@ -8,6 +8,8 @@
        desc: Add new Q_FIELD and Q_TYPE_FIELDS for traceable configuratio lower level
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

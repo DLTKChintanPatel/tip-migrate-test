@@ -8,6 +8,8 @@
        desc: New column VIEW_ONLY_SECURITY_GROUP in Table AC_SECURITY_GROUP_EXT
 */
 
+set serveroutput on;
+
 DECLARE
     filename varchar(10);
     res NUMBER;

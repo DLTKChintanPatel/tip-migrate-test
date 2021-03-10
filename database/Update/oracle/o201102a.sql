@@ -8,6 +8,8 @@
        desc: SRR Eng Rev - RI Process -> Inspection process approval completion prior to overall inspection completion.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

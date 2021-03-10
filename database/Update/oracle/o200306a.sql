@@ -8,6 +8,8 @@
        desc: Add fields to query builder, add fields for GT quickfinds
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

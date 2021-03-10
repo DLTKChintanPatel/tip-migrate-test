@@ -8,6 +8,8 @@
        desc: Add Date revised and revised by columns in GModelNumber
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

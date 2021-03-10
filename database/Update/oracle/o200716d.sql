@@ -10,6 +10,8 @@
 			 in CA_TYPE_EXT amd CA_TYPE_EXT_HIST tables.
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

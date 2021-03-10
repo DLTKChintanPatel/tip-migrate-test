@@ -8,6 +8,8 @@
        desc: Adding Date Revised and Revised By fields to GT code maintenance
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

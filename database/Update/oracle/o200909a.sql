@@ -8,6 +8,8 @@
        desc: Add column DATE_MODIFIED and WHO_MODIFIED in NC_TYPE_TASK_PLAN_TEMPLATE table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

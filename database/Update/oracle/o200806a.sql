@@ -8,6 +8,8 @@
        desc: Add all missing inbound agents for DELTEK ERP
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

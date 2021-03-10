@@ -8,6 +8,8 @@
        desc: Bring over TCM_INVENTORY db changes from GD OTS so we can add on from here.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

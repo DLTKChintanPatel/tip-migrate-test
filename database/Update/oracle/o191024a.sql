@@ -8,6 +8,8 @@
        desc: Populate missing records in SN_SPEC_INSTRUCTIONS_EXT 
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

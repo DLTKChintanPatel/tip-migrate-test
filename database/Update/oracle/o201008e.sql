@@ -8,6 +8,8 @@
        desc: Populating NC_TYPE_EXT and NC_TYPE_EXT_HIST with missing records.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

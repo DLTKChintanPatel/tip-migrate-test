@@ -8,6 +8,8 @@
        desc: Add error code and error msg columns in StgBomLower
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -7,6 +7,8 @@
       issue: TWJ-573
        desc: Setting MRP_DISPOSITION_CODE default value for existing business units
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

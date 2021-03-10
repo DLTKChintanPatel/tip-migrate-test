@@ -8,6 +8,8 @@
        desc: Column INVENTORY_ITEM_NUMBER length limit be changed to 60 characters
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

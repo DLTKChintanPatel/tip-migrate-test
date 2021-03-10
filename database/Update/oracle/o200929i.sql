@@ -8,6 +8,8 @@
    desc: ADD NEW Q_JOIN_ROW FOR CA,CH,NC,IP,RI,AM,DM,GT CUSTOM_DATA table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

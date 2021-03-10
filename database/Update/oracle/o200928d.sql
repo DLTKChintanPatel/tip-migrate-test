@@ -8,6 +8,8 @@
        desc: Add Assigned To to the quickfind for Receiving Inspection
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: update for existing fields in query builder 'Approved By'
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

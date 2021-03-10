@@ -8,6 +8,8 @@
        desc: Add missing 1916 verification level letter
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

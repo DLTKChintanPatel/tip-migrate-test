@@ -9,6 +9,8 @@
  New Fields: Make the following fields Nullable
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

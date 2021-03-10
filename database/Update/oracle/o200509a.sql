@@ -8,6 +8,8 @@
        desc: force uppercase to Upper Part Number field in SN.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

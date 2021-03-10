@@ -8,6 +8,8 @@
        desc: updating Supplier Status and MRP Status fields of the Supplier query grid to use the new subquery data
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

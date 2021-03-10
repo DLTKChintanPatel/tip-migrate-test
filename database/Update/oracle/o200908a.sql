@@ -8,6 +8,8 @@
        desc:  Add new column ALLOW_ASSOCIATION_EXISTING_CA in table CH_TYPE_EXT
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

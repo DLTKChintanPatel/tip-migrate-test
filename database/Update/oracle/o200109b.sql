@@ -10,6 +10,8 @@
              Fix incorrect op group for GT
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

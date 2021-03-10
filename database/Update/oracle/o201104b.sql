@@ -8,6 +8,8 @@
        desc: TIPWEB GT Module - Tool Serial Number or Manufacturer are not among the basic Query drop down menu.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

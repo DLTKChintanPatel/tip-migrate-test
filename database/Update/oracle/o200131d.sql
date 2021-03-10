@@ -8,6 +8,8 @@
        desc: Script to increase size of PRIMARY_LOGINS field from G_EMAIL_MSG table from 200 to 255.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
