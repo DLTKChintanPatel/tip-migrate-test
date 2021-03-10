@@ -1,4 +1,4 @@
-// LINT_TAG AE986576A6A78D63946EC2D9C08E6E19895140E3948C25D2E86C2BE9416EF198
+// LINT_TAG D71538F9ED81DF313000E93B63C04371EB14FF6600A05BF3814CA6859C4F3119
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -689,8 +689,6 @@ class QueryBuilderController extends ComponentController {
             $log.info("defaultQueryId: " + this.defaultQueryId);
             if (this.defaultQuery) {
                 this.runQuery(this.defaultQuery, 'QB');
-            } else {
-                this.loadData();
             }
         }
     }

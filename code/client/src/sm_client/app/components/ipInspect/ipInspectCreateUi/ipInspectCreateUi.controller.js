@@ -305,7 +305,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "displayLabelID":    "OPERATION_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
-                "isRequired":        true,
+                "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "newRec",
                 "bindValue":         "operationCode",
