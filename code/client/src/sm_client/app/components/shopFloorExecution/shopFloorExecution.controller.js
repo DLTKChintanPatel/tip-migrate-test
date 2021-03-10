@@ -11371,7 +11371,7 @@ class ShopFloorExecutionController extends ComponentController {
             let isSelectedInventoryDuplicateCheckPassed = false;
             if (data.message) {
                 this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.duplicateInventoryForSingleUseItemNumberList.length > 0) {
+            } else if (data.duplicateInventoryForSingleUseItemNumberList && data.duplicateInventoryForSingleUseItemNumberList.length > 0) {
                 this.duplicateInventoryModalGridData = data.duplicateInventoryForSingleUseItemNumberList;
                 this.duplicateInventoryModalGridConfig = this.getDuplicateInventoryWarningGridConfig();
                 this.warningMessage = this.getVariMessage(' DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_TRACEABLE_CONFIGURATION');
@@ -11663,13 +11663,18 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.duplicateInventoryValidated) {
                 testRow();
             } else {
-                this.validateDuplicateInventoryItemNumber().then(validInventory => {
-                    if (validInventory) {
-                        testRow();
-                    } else {
-                        angular.element("#transactMaterialModal").modal("hide");
-                    }
-                });
+                if(this.tempInventoryItemData.inventoryItemNumber) {
+                    //Only validate if there is an inventory item number.
+                    this.validateDuplicateInventoryItemNumber().then(validInventory => {
+                        if (validInventory) {
+                            testRow();
+                        } else {
+                            angular.element("#transactMaterialModal").modal("hide");
+                        }
+                    });
+                } else {
+                    angular.element("#transactMaterialModal").modal("hide");
+                }
             }
         }
         return true;
