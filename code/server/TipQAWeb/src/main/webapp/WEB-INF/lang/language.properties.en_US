@@ -10234,4 +10234,5 @@ SFE_DS_EXP_GRP = Data Segment Export
 ADDRESS_LINE_5 = Address Line 5
 ADDRESS_LINE_6 = Address Line 6
 NO_ROUTING_EXISTS_FOR_WORK_ORDER_STEP = No Routing exists for this Work Order to validate the required Operation Code, Step Order, & Sub Step fields.
+CHANGE_DEFAULT_BU_FIRST = Please change default business unit before changing access settings.
 
