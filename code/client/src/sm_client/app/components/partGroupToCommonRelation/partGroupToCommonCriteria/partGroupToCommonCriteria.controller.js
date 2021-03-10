@@ -209,10 +209,10 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
-                                // "onValueChanged": (e) => {
-                                //     options.setValue(e.value ? e.value.toUpperCase() : '');
-                                //     self.relationDataEdited = true;
-                                // }
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
                                     if (options.data.operationCode != value && (options.data.operationCode != null && value != "")) {
@@ -236,7 +236,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly && !self.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };
