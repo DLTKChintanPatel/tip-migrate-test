@@ -1,4 +1,4 @@
-// LINT_TAG 96AE5D26E085267C9257F9750C47F5E2B7D9D8713F0E9216641DCB9600D9F226
+// LINT_TAG 8A01638CBC35FECE8D6860695DCE9D03A4500BA584FD8AAEDB271E9189550082
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3316,7 +3316,7 @@ public class ManufacturingPlanService {
         
         parameters.put("planData", fillManufacturingPlanPlanHeaderData(request, planComments, changeComments, planApproval, businessUnits, attachmentList));
         parameters.put("summaryChangeData", fillManufacturingPlanSummaryChangeData(request, businessUnits));
-        if(request.getPrintPlanApprovals()) {
+        if(request.getPrintPlanApprovals() && !planApproval.getApprovalList().isEmpty()) {
             parameters.put("approvalData", reportService.convertSingleObjectToJRBeanCollection(planApproval));
         } else {
             parameters.put("approvalData", null);
@@ -3481,8 +3481,14 @@ public class ManufacturingPlanService {
                 routeOpStepData = mergeOpStepWithPreviousPlanRevOpSteps(request, routeCode.getRouteCode(), routeOpStepData);
             }
             Collections.sort(routeOpStepData);
-            removeUnselectedActiveOperationSteps(routeOpStepData, request.getSelectedRouteOpSteps());
+            if(!isNull(request.getSelectedRouteOpSteps()) && !request.getSelectedRouteOpSteps().isEmpty()){
+                removeUnselectedActiveOperationSteps(routeOpStepData, request.getSelectedRouteOpSteps());
+            }
+
             if(isRoutingListData){
+                if(isRoutingListData && routeOpStepData.isEmpty()){
+                    return null;
+                }
                 convertOperationStepDataForMFGReport(routeOpStepData);
             }
             routeData.setRoutingStep(new JRBeanCollectionDataSource(routeOpStepData));
@@ -3681,6 +3687,7 @@ public class ManufacturingPlanService {
     }
     
     private JRBeanCollectionDataSource fillManufacturingPlanOperationData(GetManufacturingPlanReportRequestDTO request, List<String> businessUnits) throws Exception {
+        JRBeanCollectionDataSource response = null;
         if(!request.getPrintOpCodeDetail()) {
             return null;
         }
@@ -3688,13 +3695,17 @@ public class ManufacturingPlanService {
         if(request.getIsWasReport()) {
             operationCodeData = mergeOldPlanRevisionDataWithCurrentOperation(request, operationCodeData,businessUnits);
         }
-        removeUnselectedActiveOperationData(request, operationCodeData);
+        if(!isNull(request.getSelectedRouteOpSteps()) && !request.getSelectedRouteOpSteps().isEmpty()){
+            removeUnselectedActiveOperationData(request, operationCodeData);
+        }
+
         if (!isNull(operationCodeData) && operationCodeData.size() > 0) {
             for (MfgOperationCodeForReportDTO operationCode: operationCodeData) {
                 operationCode.convertOperationMethodKeyToValue();
             }
+            response = new JRBeanCollectionDataSource(operationCodeData);
         }
-        return new JRBeanCollectionDataSource(operationCodeData);
+        return response;
     }
 
     private boolean isSpecificInstructionSelected(SnSpecInstructionsReportDTO currentSpecificIns, List<OperationStepForFilter> selectedOpSteps) {
@@ -3717,6 +3728,7 @@ public class ManufacturingPlanService {
     }
     
     private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetManufacturingPlanReportRequestDTO request, List<String> businessUnits) throws SQLException {
+        JRBeanCollectionDataSource response = null;
         if(!request.getPrintSpecificInsDetail()) {
             return null;
         }
@@ -3727,9 +3739,13 @@ public class ManufacturingPlanService {
         } else if(request.getPlanRevision() > 1){
             specificInstructionData = getSpecificInstructionDTOForIsWasReport(request, specificInstructionList, businessUnits);
         }
-        removeUnselectedActiveSpecificInstructionData(specificInstructionData, request.getSelectedRouteOpSteps());
-
-        return new JRBeanCollectionDataSource(specificInstructionData);
+        if(!isNull(request.getSelectedRouteOpSteps()) && !request.getSelectedRouteOpSteps().isEmpty()){
+            removeUnselectedActiveSpecificInstructionData(specificInstructionData, request.getSelectedRouteOpSteps());
+        }
+        if(!specificInstructionData.isEmpty()){
+            response = new JRBeanCollectionDataSource(specificInstructionData);
+        }
+        return response;
     }
 
     private List<SnSpecInstructionsReportDTO> getSpecificInstructionDTOForIsWasReport(GetManufacturingPlanReportRequestDTO request,
