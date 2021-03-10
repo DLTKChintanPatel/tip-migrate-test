@@ -1397,7 +1397,7 @@ public class InspectionService {
 
             //
             // create ip_setup records
-            if ( isCreate || (!isNull(req.getIsInitiating()) && req.getIsInitiating())) {
+            if ( (isCreate && "S".equals(req.getIpRec().getInspStatus())) || (!isNull(req.getIsInitiating()) && req.getIsInitiating())) {
                 String[] sList = new String[list.size()];
                 for ( int i = 0; i < list.size(); i++ ) {
                     sList[i] = list.get( i ).getSerialNum();
