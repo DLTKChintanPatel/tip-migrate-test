@@ -1,4 +1,4 @@
-// LINT_TAG E7571821E7E91714D8A2CDD4B91187850DBE53AA1456A546066A61CD037287AB
+// LINT_TAG 9E7540A435890541F7DF3B2BDD755421C4B265729F16ADC039020D77CC380ED4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -96,7 +96,7 @@ class ReassigneeFindFormController {
         if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CH_APPROVALS") ||
             (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") ||
             (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") ||
-            (fromModuleScreen == "PLANNING_APPROVAL_TYPE") || (fromModuleScreen == "LOGIN_OR_APPROVAL_GROUP") ||
+            (fromModuleScreen == "FME_VOID_DOCUMENT") || (fromModuleScreen == "PLANNING_APPROVAL_TYPE") || (fromModuleScreen == "LOGIN_OR_APPROVAL_GROUP") ||
             (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "DM_OWNER") || (fromModuleScreen == "NC_TYPE_FIELD") || (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION") ||
             (fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "APQ_APPROVAL")) {
             angular.element('#reassignModel').modal('hide');
@@ -697,7 +697,7 @@ class ReassigneeFindFormController {
                         parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
                         angular.element('#findAssigneeModel').modal('hide');
                     }
-                } else if (fromModuleScreen == 'DM_VOID_DOCUMENT' || fromModuleScreen == "CA_TYPE") {
+                } else if (fromModuleScreen == 'DM_VOID_DOCUMENT' || fromModuleScreen == 'FME_VOID_DOCUMENT' || fromModuleScreen == "CA_TYPE") {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (fromModuleScreen == 'DM') {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
