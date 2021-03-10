@@ -1124,6 +1124,44 @@ class IpInspectResultController extends IpInspectController {
             }
         }
 
+        //validate Measurement
+        let failedMeasurementCritCodes = this.measurementsValidation(specificCriteriaDTOList);
+        if (failedMeasurementCritCodes.length > 0) {
+
+            this.warningMessage = this.vari[0].MEASUREMENT_REQUIRED.replace("%1%", failedMeasurementCritCodes) + "\n\n" + this.warningMessage;
+            ok = false;
+
+        }
+
+        //Check for Req Pass Fail Validation
+        if (("M" == this.inspectionData.ipTypeObj.reqPassFail) || ("P" == this.inspectionData.ipTypeObj.reqPassFail)) {
+
+            let failedCritCodes = this.requirePassFailValidation(specificCriteriaDTOList);
+            if (failedCritCodes.length > 0) {
+                if ("M" == this.inspectionData.ipTypeObj.reqPassFail) {
+                    let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCritCodes);
+                    ok = false;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            if (!this.warningMessage) {
+                                ok = true;
+                            } else {
+                                ok = false; //Previous messages exist. Hence need to account for them
+                            }
+                        } else {
+                            this.warningMessage = message + "\n\n" + this.warningMessage;
+                            ok = false;
+                        }
+                    });
+                } else if ("P" == this.inspectionData.ipTypeObj.reqPassFail) {
+                    this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCritCodes) + "\n\n" + this.warningMessage;
+                    ok = false;
+                }
+
+            }
+
+        }
+
         return ok;
     }
 
