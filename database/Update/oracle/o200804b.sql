@@ -8,6 +8,8 @@
        desc: force uppercase to Supplier fields in SM find query.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

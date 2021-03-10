@@ -8,6 +8,8 @@
        desc: Bring over G_ITEM_MASTER_EXT db changes from GD OTS so we can add on from here and add new fields to G_ITEM_MASTER_EXT and TCM_INVENTORY
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -9,6 +9,8 @@
        			 and RI_INIT_AUTO_LEVEL, RI_DFLT_INSP_LEVEL, SAMP_MTHD_DFLT, INSP_LEVEL_DFLT in RI_SETUP table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

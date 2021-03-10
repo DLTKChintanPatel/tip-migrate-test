@@ -8,6 +8,8 @@
        desc: Renaming column name of STG_GAGE_MASTER table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

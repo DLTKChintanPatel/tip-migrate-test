@@ -9,6 +9,8 @@
  New Fields: Add NC Type settings for custom email notifications
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

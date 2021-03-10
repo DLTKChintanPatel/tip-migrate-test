@@ -8,6 +8,8 @@
        desc: altering UL_WORK_ORDER column to nullable
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

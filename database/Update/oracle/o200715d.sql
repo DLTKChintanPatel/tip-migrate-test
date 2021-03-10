@@ -8,6 +8,8 @@
        desc: Add ENTID_LD_DO_DAAC, ENTID_UN_DUNS, ENTID_D_CAGE_CODE columns to STG_VENDOR_SITES table 
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

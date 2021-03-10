@@ -8,6 +8,8 @@
        desc: Resolving Frequency type query to be editable
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

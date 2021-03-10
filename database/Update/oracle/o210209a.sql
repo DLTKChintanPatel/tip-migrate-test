@@ -8,6 +8,8 @@
    desc: Add new parameter AllowOrgIdFilteringWorkCenter in Json Field data FOR DELTEK
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

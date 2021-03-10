@@ -8,6 +8,8 @@
        desc: Remove bad data from SN_UPPER_LEVEL table 
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

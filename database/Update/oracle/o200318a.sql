@@ -8,6 +8,8 @@
        desc: Add text fields in STG_NC_DETAIL
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

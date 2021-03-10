@@ -8,6 +8,8 @@
        desc: Add DISCREPANCY_DESC and FOLLOW_UP_DESC column to CA_TYPE_EXT and CA_TYPE_EXT_HIST table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

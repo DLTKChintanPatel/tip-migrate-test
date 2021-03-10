@@ -8,6 +8,8 @@
        desc: add flag on business unit to allow multiple users to login from the same station, record that station
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

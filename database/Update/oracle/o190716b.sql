@@ -8,6 +8,8 @@
        desc: Add additional field for attachment and purchasing detail logging 
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

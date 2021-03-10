@@ -8,6 +8,8 @@
        desc: Request maximum description text limit be increased to 80 characters for all fields listed in the ticket
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

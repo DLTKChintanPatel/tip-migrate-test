@@ -8,6 +8,8 @@
        desc: TIPWEB How do you Query for Inactive Types when there is no Inactive type check box or choice in Query Builder? (e.g CA Types, NC Types)
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

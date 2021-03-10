@@ -8,6 +8,8 @@
        desc: Add TRACE_CODE to staging table for serial number interface
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

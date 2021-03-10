@@ -9,6 +9,8 @@
  New Fields: REVISED_BY, DATE_REVISED, RI_RECORD_REVISION and R_STATUS
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

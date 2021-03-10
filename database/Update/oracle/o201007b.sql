@@ -8,6 +8,8 @@
    desc: Cleaning up data for G_VENDOR s that were updated via vendor status but v_status and supplier_status was not updated
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

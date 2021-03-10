@@ -8,6 +8,8 @@
        desc: Add  ATTACHMENT_GRP column into CA_AGING, CH_AGING, DM_AGING and NC_AGING table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

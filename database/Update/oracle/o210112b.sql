@@ -9,6 +9,8 @@
          to be NOT NULL and DEFAULT 'F' for IP_CRITERIA and IP_CRITERIA_HIST table.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

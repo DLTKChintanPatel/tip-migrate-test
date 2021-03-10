@@ -8,6 +8,8 @@
        desc: Modification of stage table for Repair order agent
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

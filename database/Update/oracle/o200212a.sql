@@ -7,6 +7,8 @@
        desc: Remove all the route operation steps which have the plan number/ plan revision but the related MFG Plan does not exist
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

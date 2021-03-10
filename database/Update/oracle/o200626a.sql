@@ -8,6 +8,8 @@
        desc: Updating RI_SETUP and IP_SETUP to include the column AUTO_EXP_CRIT_INSTR, defaulting to 'F'
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

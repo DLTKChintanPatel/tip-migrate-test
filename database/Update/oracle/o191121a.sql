@@ -8,6 +8,8 @@
        desc: Change SUBINVENTORY field data type from varchar to nvarchar.
  New Fields:
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

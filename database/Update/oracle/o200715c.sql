@@ -8,6 +8,8 @@
       desc: Add Auto Close Below Extended Cost column into NC_TYPE_EXT and NC_TYPE_EXT_HIST
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

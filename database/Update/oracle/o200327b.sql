@@ -8,6 +8,8 @@
        desc: Migrate SR Attachments to SR_CRIT_ATTACH
 */
 
+set serveroutput on;
+
 DECLARE
   filename varchar(10);
   res NUMBER;

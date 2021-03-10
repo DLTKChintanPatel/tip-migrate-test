@@ -8,6 +8,8 @@
        desc: Add field to control security access to the Transaction Log screen 
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: add product sub group to query builder
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

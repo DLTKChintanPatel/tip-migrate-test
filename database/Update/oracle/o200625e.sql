@@ -6,6 +6,8 @@
       issue: TWJ-245
        desc: Added Location Comments to GT > Master / Process > Query Quick Find and GT > Process > Query Query Builder.
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

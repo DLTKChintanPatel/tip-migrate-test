@@ -1582,7 +1582,9 @@ public class InterfaceService {
         nonEditableColumns.add("operationId");
         nonEditableColumns.add("personnelBumId");
         nonEditableColumns.add("personnelBumJobId");
-        nonEditableColumns.add("personnelId");
+        if(tableType != "gHostTransDeltek") {
+            nonEditableColumns.add("personnelId");
+        }
         nonEditableColumns.add("picklistSeqNo");
         nonEditableColumns.add("poLineItemClauseId");
         nonEditableColumns.add("poLineItemId");

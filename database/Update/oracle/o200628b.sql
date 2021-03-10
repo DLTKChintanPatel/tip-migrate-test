@@ -8,6 +8,8 @@
        desc: Add Menu item for end use part / model number
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

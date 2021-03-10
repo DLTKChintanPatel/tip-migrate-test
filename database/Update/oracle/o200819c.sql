@@ -8,6 +8,8 @@
        desc: Populate the CA_TYPE_PK column in CA_TYPE_HIST where it is blank
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: Create STG_GAGE_MASTER table and added agent columns in base tables of GAGE agent
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

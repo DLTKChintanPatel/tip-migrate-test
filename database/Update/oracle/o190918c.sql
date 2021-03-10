@@ -9,6 +9,8 @@
  New Fields: PROJECT_ID
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

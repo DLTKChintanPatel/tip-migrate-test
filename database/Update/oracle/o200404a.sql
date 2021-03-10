@@ -8,6 +8,8 @@
        desc: Problem with 'field not empty' in QueryBuilder
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
