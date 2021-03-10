@@ -5230,6 +5230,38 @@ class IpInspectController extends ComponentController {
         this.domain.ncHoldStatusWorkflow = false;
         return this.checkSerialsForNcHoldStatusWorkflow(this.domain.inspectDetails.ipRec, this.domain.inspectDetails.serialList);
     }
+
+    requirePassFailValidation(rows) {
+        //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
+
+
+        let failedcriteriaCodes = [];
+
+        for (var i = 0; i < rows.length; i++) {
+            if ((rows[i].passQty + rows[i].failQty) < rows[i].sampleSize) {
+                failedcriteriaCodes = rows[i].critCode;
+            }
+        }
+        return failedcriteriaCodes;
+
+    }
+
+    measurementsValidation(rows) {
+        //Suppress required Criteria Measurements when used
+        let failedMeasureCriteriaCodes = [];
+
+        for (var i = 0; i < rows.length; i++) {
+            if (rows[i].measurementRequired == true) {
+                if (rows[i].measure == '' || rows[i].measure == null) {
+                    failedMeasureCriteriaCodes = rows[i].critCode;
+                }
+            }
+        }
+
+        return failedMeasureCriteriaCodes;
+
+
+    }
 }
 
 export default IpInspectController;
