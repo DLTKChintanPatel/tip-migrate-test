@@ -1,4 +1,4 @@
-// LINT_TAG 3CA0189C6690A2B30D8D1BDD7073207A7B46FCBF454DDCF5EE1AAD08E74ADD63
+// LINT_TAG CD6F515056A911F243D37BC3CFE65008DBB381D7F8D065A9DADED4698FEEA1AE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -57,6 +57,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
     private String planApprovalStatus;
     private long changeEventNum;
     private Long alternateGrp;
+    private String operator;
 
     public GWorkOrderOperationSteps() {
     }
@@ -145,7 +146,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
                                     String RStatus, long hostItemid, long stepOrderSub, String fromHost,
                                     String reworkStep, long stepOrderMtsn, long stepOrderAttachmentGrp,
                                     String opControlInspection, String opControlManufacturing, String opControlOsp,
-                                    long opcodeRevision) {
+                                    long opcodeRevision, String operator) {
         this.GWorkOrderOperStepsPk = GWorkOrderOperStepsPk;
         this.workOrder = workOrder;
         this.stepSn = stepSn;
@@ -168,6 +169,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
         this.opControlManufacturing = opControlManufacturing;
         this.opControlOsp = opControlOsp;
         this.opcodeRevision = opcodeRevision;
+        this.operator = operator;
     }
 
     public GWorkOrderOperationSteps(long GWorkOrderOperStepsPk, String workOrder, long stepSn, long groupId,
@@ -181,7 +183,8 @@ public class GWorkOrderOperationSteps extends DomainBase {
                                     long stepOrderSub, String fromHost, String reworkStep, long stepOrderMtsn,
                                     long stepOrderAttachmentGrp, String opControlInspection,
                                     String opControlManufacturing, String opControlOsp, BigDecimal qtyAccepted,
-                                    BigDecimal qtyScrap, BigDecimal qtyNcr, BigDecimal qtyMfg, long opcodeRevision) {
+                                    BigDecimal qtyScrap, BigDecimal qtyNcr, BigDecimal qtyMfg, long opcodeRevision,
+                                    String operator) {
         this.GWorkOrderOperStepsPk = GWorkOrderOperStepsPk;
         this.workOrder = workOrder;
         this.stepSn = stepSn;
@@ -222,6 +225,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
         this.qtyNcr = qtyNcr;
         this.qtyMfg = qtyMfg;
         this.opcodeRevision = opcodeRevision;
+        this.operator = operator;
     }
 
     public long getGWorkOrderOperStepsPk() {
@@ -582,6 +586,14 @@ public class GWorkOrderOperationSteps extends DomainBase {
 
     public void setAlternateGrp(Long alternateGrp) {
         this.alternateGrp = alternateGrp;
+    }
+
+    public String getOperator() {
+        return operator;
+    }
+
+    public void setOperator(String operator) {
+        this.operator = operator;
     }
 }
 

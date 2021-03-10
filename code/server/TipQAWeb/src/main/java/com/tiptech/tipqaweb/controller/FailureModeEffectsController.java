@@ -1,7 +1,9 @@
-// LINT_TAG 75B5370CB773155E8AD07CE8BA619B9974DD74FFE834B3779E2F5F018C992CF4
+// LINT_TAG F015CF587CA6187CBC69033D237DE34383C2FF33E88D42EAC4469E0E16956158
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeApprovalCommentsAttachRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeApprovalCommentsAttachResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeListEscalationRequestDTO;
@@ -14,8 +16,6 @@ import com.tiptech.tipqadatamodel.dto.FmeTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeVoidRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveFmeEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
@@ -43,7 +43,6 @@ import com.tiptech.tipqaservices.dto.FmeReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTaskPlanSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.GanttChartExportRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignFmeRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -533,27 +532,27 @@ public class FailureModeEffectsController {
         return response;
     }
 
-    @RequestMapping(value = "/exportGanttChart", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> exportGanttChart(@RequestBody GanttChartExportRequestDTO req) {
-        ResponseEntity<byte[]> response = null;
-        try {
-            ReportResponseDTO attachment = reportService.exportGanttChart(req);
-            byte[] contents = attachment.getAttachment();
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentDispositionFormData("", "");
-            byte[] contents = new byte[0];
-            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-        return response;
-    }
+//    @RequestMapping(value = "/exportGanttChart", method = RequestMethod.PUT)
+//    public ResponseEntity<byte[]> exportGanttChart(@RequestBody GanttChartExportRequestDTO req) {
+//        ResponseEntity<byte[]> response = null;
+//        try {
+//            ReportResponseDTO attachment = reportService.exportGanttChart(req);
+//            byte[] contents = attachment.getAttachment();
+//            HttpHeaders headers = new HttpHeaders();
+//            headers.setContentType(MediaType.APPLICATION_PDF);
+//            String filename = attachment.getFilename();
+//            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
+//            headers.setContentDisposition(contentDisposition);
+//            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+//            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+//            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            HttpHeaders headers = new HttpHeaders();
+//            headers.setContentDispositionFormData("", "");
+//            byte[] contents = new byte[0];
+//            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+//        }
+//        return response;
+//    }
  }

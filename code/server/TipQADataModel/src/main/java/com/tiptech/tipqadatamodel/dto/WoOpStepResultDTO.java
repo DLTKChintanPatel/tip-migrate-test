@@ -1,4 +1,4 @@
-// LINT_TAG FB61E79271ADABD1EB2EC87E67326547DAB0424D98D5AAD5A6CBB58F22B46799
+// LINT_TAG 907A87A76F4146A0A901537B4A6C1C9A5B019E97201BCC2DA381F43B4D82C84A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,9 +11,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
-import java.util.Optional;
 
 /**
  *
@@ -133,7 +133,7 @@ public class WoOpStepResultDTO {
         this.alternateGrp = element[44] == null ? null : ((BigDecimal) element[44]).longValue();
         this.operationDesc = (String) element[45];
         this.preventIfPriorIncomplete = ((element[46] != null) ? ((String)element[46]) : "F");
-        this.Operator = (String) element[47];
+        this.operator = (String) element[47];
     }
 
     public long getGWorkOrderOperStepsPk() {
