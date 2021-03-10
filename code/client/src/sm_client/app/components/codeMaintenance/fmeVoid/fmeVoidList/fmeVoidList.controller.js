@@ -1,4 +1,4 @@
-// LINT_TAG 701A5C3CB529CD12438874C03AFC51D5A1C7D60FDDAEF60130853A036226BABC
+// LINT_TAG 1F66627DFD0911D6BCCD6F6E681C8C8E3E6F8987041AE07CA85E40775FE376FD
 'use strict';
 import $log from 'hlog';
 import fmeVoidController from '../fmeVoid.controller';
@@ -75,13 +75,13 @@ class fmeVoidListController extends fmeVoidController {
                     self.isFilteredOrSorted = filter || sortOptions;
                     self.domain.mapSource.load().done(items => {
                         self.domain.currentGridResults = items;
-                        let prevCurrentVoidIndex = self.domain.currentVoidIndex;
+                        let oldCurrentVoidIndex = self.domain.currentVoidIndex;
                         self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(self.domain.currentVoidRecord);
                         if (self.domain.currentVoidIndex < 0) {
                             self.domain.currentVoidIndex = 0;
                         }
                         self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
-                        if (self.domain.currentVoidIndex != prevCurrentVoidIndex) {
+                        if (self.domain.currentVoidIndex != oldCurrentVoidIndex) {
                             self.changeSelectedRow();
                         }
                     });
@@ -89,7 +89,6 @@ class fmeVoidListController extends fmeVoidController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab(e);
@@ -101,7 +100,6 @@ class fmeVoidListController extends fmeVoidController {
         };
         let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             superOnRowScroll(e);
         };
 
@@ -114,7 +112,6 @@ class fmeVoidListController extends fmeVoidController {
     }
 
     changeSelectedRow() {
-        $log.info("changeSelectedRow: ", this.domain.currentVoidIndex);
         let dataGrid = getGridInstance(this.fmeVoidGridContainer);
         dataGrid.selectRows([ this.domain.currentVoidRecord ]);
         this.scrollToSelectedListRow(dataGrid, this.domain.currentVoidIndex);

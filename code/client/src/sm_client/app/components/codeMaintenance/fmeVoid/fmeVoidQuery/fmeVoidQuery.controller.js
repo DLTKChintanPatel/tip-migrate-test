@@ -1,4 +1,4 @@
-// LINT_TAG D970F23E04948B1717ABD55FB4FA4A148795DCBDE77C1A74DF766EC80F07F65C
+// LINT_TAG E9F33953CDA8719F9492D8020BC518B37DCF70AAF460B8E70C873D2EF884778E
 'use strict';
 import $log from 'hlog';
 import FMEVoidController from '../fmeVoid.controller';
@@ -30,8 +30,8 @@ class FMEVoidQueryController extends FMEVoidController {
     buildStatusList() {
         let list = [
             { "id": "NEW", "name": this.getVariMessage('NEW') },
-            { "id": "WA", "name": this.getVariMessage('WA') },
             { "id": "WP", "name": this.getVariMessage('WP') },
+            { "id": "WA", "name": this.getVariMessage('WA') },
             { "id": "WCL", "name": this.getVariMessage('WCL') },
             { "id": "CLS", "name": this.getVariMessage('CLS') }
         ];

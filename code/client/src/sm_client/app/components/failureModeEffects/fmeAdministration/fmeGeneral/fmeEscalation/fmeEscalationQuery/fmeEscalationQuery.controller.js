@@ -1,4 +1,4 @@
-// LINT_TAG D6B1F6FF3CF70896B9AB7CD4AC9FA951FAD648182100F16CD1D9CD7F36A1BD40
+// LINT_TAG CC0BEE40B5C6E0EE66E173B2A628E790A91439A4ACC306FA6A476EB8F87D5D5E
 'use strict';
 import $log from 'hlog';
 import fmeEscalationController from '../fmeEscalation.controller';
@@ -70,8 +70,8 @@ class fmeEscalationQueryController extends fmeEscalationController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.originalGridData = angular.copy(data.fmeList);
-                        this.domain.EscalationList = data.fmeList;
-                        this.domain.selectedEscalation = null;
+                        this.domain.currentGridResults = data.fmeList;
+                        this.domain.currentSelectedRecord = null;
                         this.navigateToListTab();
                     }
                 });

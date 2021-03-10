@@ -1,4 +1,4 @@
-// LINT_TAG 20BADB5AD5AF3782D0F3C4DEAD476F9E24FF98D3B0B61C53E9769D463347BF2B
+// LINT_TAG C58266AFCB9E2B7238C5F93FEA4CEB09CE94C40DFC815E3292203E96A0D4FAC0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13,6 +13,7 @@ class FMEEscalationController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.scope = $scope;
+        this.timeout = $timeout;
         this.domain.escalationDataEdited = false;
         this.domain.disabledNavigationBar = false;
         this.vari = this.dataService.returnLanguage();
@@ -53,45 +54,50 @@ class FMEEscalationController extends ComponentController {
 
     //navigation
     prevRecord() {
-        if (this.domain.EscalationList && this.domain.EscalationList.length > 1 && this.domain.selectedEscalationIndex > 0) {
-            this.domain.selectedEscalationIndex--;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
             this.scope.$broadcast('FME_CHANGED');
         }
     }
 
     nextRecord() {
-        if (this.domain.EscalationList && this.domain.EscalationList.length > 1 && this.domain.selectedEscalationIndex < this.domain.EscalationList.length - 1) {
-            this.domain.selectedEscalationIndex++;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
             this.scope.$broadcast('FME_CHANGED');
         }
     }
 
     firstRecord() {
-        if (this.domain.EscalationList && this.domain.EscalationList.length > 1) {
-            this.domain.selectedEscalationIndex = 0;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
             this.scope.$broadcast('FME_CHANGED');
         }
     }
 
     lastRecord() {
-        if (this.domain.EscalationList && this.domain.EscalationList.length > 1) {
-            this.domain.selectedEscalationIndex = this.domain.EscalationList.length - 1;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
             this.scope.$broadcast('FME_CHANGED');
         }
     }
 
     allowPrev() {
-        return (this.domain.EscalationList && this.domain.EscalationList.length > 0 && !this.domain.disabledNavigationBar
-            && this.domain.selectedEscalationIndex > 0 );
+        return (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && !this.domain.disabledNavigationBar
+            && this.domain.currentRecordIndex > 0 );
     }
 
     allowNext() {
-        return (this.domain.EscalationList && this.domain.EscalationList.length > 0 && !this.domain.disabledNavigationBar
-            && this.domain.selectedEscalationIndex < (this.domain.EscalationList.length - 1)  );
+        return (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && !this.domain.disabledNavigationBar
+            && this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1)  );
+    }
+
+    allowSaveCancel () {
+        return this.domain.escalationDataEdited && !this.domain.screenIsViewOnly
+            && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
     }
 }
 

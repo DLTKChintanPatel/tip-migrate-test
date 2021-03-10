@@ -1,4 +1,4 @@
-// LINT_TAG 47A7B0AA253B86D677D5A00371117329DC6F136C5934E0374B67214C0A826C2E
+// LINT_TAG BA00CC5C687FFAE74D5FCE939BD2865DEC0EB597D69411004D13B81BC9A0A47D
 'use strict';
 import $log from 'hlog';
 import fmeVoidController from '../fmeVoid.controller';
@@ -59,7 +59,7 @@ class fmeVoidFormController extends fmeVoidController {
                 "dataSourceName": "query",
                 "maxlength":      10,
                 "bindValue":      "fmeType",
-                "helpdoc_key":    "FME_TYPE"
+                // "helpdoc_key":    "FME_TYPE"
             },
             {
                 "id":             "fmeStatus",
@@ -73,7 +73,7 @@ class fmeVoidFormController extends fmeVoidController {
                 "dataSourceName": "query",
                 "maxlength":      3,
                 "bindValue":      "fmeStatus",
-                "helpdoc_key":    "FME_STATUS"
+                // "helpdoc_key":    "FME_STATUS"
             },
             {
                 "id":             "fmePn",

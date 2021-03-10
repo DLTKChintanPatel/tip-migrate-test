@@ -1,4 +1,4 @@
-// LINT_TAG 87D8A918B884FB3D4AC21E8C840D206D5139EF368A1415E78673A9147E6215C9
+// LINT_TAG BDD390B0D7B3BCF8CD61AB744E363BA8B6F09FE07F152D94386EFB951D662440
 'use strict';
 import $log from 'hlog';
 import fmeEscalationController from '../fmeEscalation.controller';
@@ -10,13 +10,13 @@ class fmeEscalationResultController extends fmeEscalationController {
         this.$compile = $compile;
         this.fmeEscalationResultService = fmeEscalationResultService;
         this.messageDialogBoxService = messageDialogBoxService;
-        if (this.domain.selectedEscalation) {
-            this.resultObject = angular.copy(this.domain.selectedEscalation);
-            this.copySelectedEscalation = angular.copy(this.domain.selectedEscalation);
+        if (this.domain.currentSelectedRecord) {
+            this.resultObject = angular.copy(this.domain.currentSelectedRecord);
+            this.copySelectedEscalation = angular.copy(this.domain.currentSelectedRecord);
             this.nextEscDate = this.frmtDateToDate( this.resultObject.nextEscDate, true);
             this.lastEscLoginid = this.resultObject.lastEscLoginid;
         }
-        var self = this;
+        let self = this;
         $scope.$on('FME_CHANGED', function () {
             self.fmeChanged(self);
         });
@@ -28,6 +28,12 @@ class fmeEscalationResultController extends fmeEscalationController {
 
         $scope.$on('CANCEL_ESCALATION_UPDATE', function (event, arg) {
             self.resultObject = angular.copy(self.copySelectedEscalation);
+            let index = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
+            if (index >= 0) {
+                self.domain.originalGridData.splice(index, 1, self.resultObject);
+            }
+            self.domain.currentGridResults.splice(self.currentRecordIndex, 1, self.resultObject);
+            self.domain.currentSelectedRecord = self.resultObject;
             self.nextEscDate = self.frmtDateToDate( self.resultObject.nextEscDate, true );
             self.lastEscLoginid = self.resultObject.lastEscLoginid;
             self.domain.escalationDataEdited = false;
@@ -40,14 +46,14 @@ class fmeEscalationResultController extends fmeEscalationController {
                 let warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (toState.name.includes('fmeescalationlist')) {
-                self.domain.selectedEscalation = angular.copy(self.copySelectedEscalation);
+                self.domain.currentSelectedRecord = angular.copy(self.copySelectedEscalation);
             }
         });
 
         $scope.$on('tip:logout', () => {
             $log.info("fmeEscalationResult tip:logout");
             self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
+            let doLogout = self.cleanup("tip:logout");
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
@@ -60,7 +66,8 @@ class fmeEscalationResultController extends fmeEscalationController {
     }
 
     fmeChanged(self) {
-        self.resultObject = self.domain.selectedEscalation;
+        self.copySelectedEscalation = angular.copy(self.domain.currentSelectedRecord);
+        self.resultObject = self.domain.currentSelectedRecord;
         self.nextEscDate = self.frmtDateToDate( self.resultObject.nextEscDate, true );
         self.lastEscLoginid = self.resultObject.lastEscLoginid;
         self.domain.escalationDataEdited = false;
@@ -71,33 +78,41 @@ class fmeEscalationResultController extends fmeEscalationController {
         this.domain.disabledNavigationBar = true;
     }
 
+    allowUpdate () {
+        return !this.domain.screenIsViewOnly && this.domain.currentSelectedRecord
+            && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
+    }
+
     saveEscalationResultData() {
-        let deffered = $.Deferred();
-        this.validateEscalationId(deffered);
-        deffered.then(() => {
-            this.domain.selectedEscalation.lastEscLoginid = this.lastEscLoginid;
-            this.domain.selectedEscalation.nextEscDate =  this.dateToFrmtDate(this.nextEscDate);
-            let params = {
-                "fmeRecord":      this.domain.selectedEscalation,
-                "fmeType":        this.domain.queriedData.fmeType ? this.domain.queriedData.fmeType : null,
-                "fmeNumber":      this.domain.queriedData.fmeNumber ? this.domain.queriedData.fmeNumber : null,
-                "nextEscDate":    this.domain.queriedData.nextEscDate ? this.dateToFrmtDate(this.domain.queriedData.nextEscDate) : null,
-                "businessUnit":   this.userData.businessUnit,
-                "selectedStatus": this.domain.queriedData.selectedStatus,
-            };
-            this.fmeEscalationResultService.saveFmeEscalationData(params)
-                .then(data => {
-                    $log.info('saveFmeEscalationData: ', data);
-                    if (data.message) {
-                        let warningMessage = data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.EscalationList = data.fmeList;
-                        this.domain.originalGridData = angular.copy(data.fmeList);
-                        this.fmeChanged(this);
-                        this.domain.disabledNavigationBar = false;
+        this.validateEscalationId().then(success => {
+            if (success) {
+                this.validateNextEscDate().then(success => {
+                    if (success) {
+                        this.domain.currentSelectedRecord.lastEscLoginid = this.lastEscLoginid;
+                        this.domain.currentSelectedRecord.nextEscDate =  this.dateToFrmtDate(this.nextEscDate);
+                        let params = {
+                            "fmeRecord":      this.domain.currentSelectedRecord,
+                            "fmeType":        this.domain.queriedData.fmeType ? this.domain.queriedData.fmeType : null,
+                            "fmeNumber":      this.domain.queriedData.fmeNumber ? this.domain.queriedData.fmeNumber : null,
+                            "nextEscDate":    this.domain.queriedData.nextEscDate ? this.dateToFrmtDate(this.domain.queriedData.nextEscDate) : null,
+                            "businessUnit":   this.userData.businessUnit,
+                            "selectedStatus": this.domain.queriedData.selectedStatus,
+                        };
+                        this.fmeEscalationResultService.saveFmeEscalationData(params).then(data => {
+                            $log.info('saveFmeEscalationData: ', data);
+                            if (data.message) {
+                                let warningMessage = data.message;
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                // this.domain.currentGridResults = data.fmeList;
+                                // this.domain.originalGridData = angular.copy(data.fmeList);
+                                this.fmeChanged(this);
+                                this.domain.disabledNavigationBar = false;
+                            }
+                        });
                     }
                 });
+            }
         });
     }
 
@@ -117,34 +132,54 @@ class fmeEscalationResultController extends fmeEscalationController {
     }
     //Find Form End
 
-    validateEscalationId(deffered) {
-        if (this.domain.escalationDataEdited && this.lastEscLoginid) {
-            let params = {
-                "loginId":      this.lastEscLoginid,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.fmeEscalationResultService.validateAssignToData( params ).then( data =>{
-                if ( data.message ) {
-                    if ( data.message.includes( "INVALID" ) ) {
-                        let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        deffered.reject();
+    validateEscalationId() {
+        return this.$q((resolve, reject) => {
+            if (this.domain.escalationDataEdited && this.lastEscLoginid) {
+                let params = {
+                    "loginId":      this.lastEscLoginid,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.fmeEscalationResultService.validateAssignToData( params ).then( data =>{
+                    if ( data.message ) {
+                        if ( data.message.includes( "INVALID" ) ) {
+                            this.messageDialogBoxService.show(this.getVariMessage('ENTER_VALID_LOGINID'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                this.timeout(() => {
+                                    $('#lastEscLoginid').focus();
+                                    resolve(false);
+                                }, 100);
+                            });
+                        } else {
+                            this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                resolve(false);
+                            });
+                        }
+                    } else {
+                        resolve(true);
                     }
-                } else {
-                    deffered.resolve();
-                }
-            } );
-        } else {
-            deffered.resolve();
-        }
+                } );
+            } else {
+                resolve(true);
+            }
+        });
+    }
+
+    validateNextEscDate () {
+        return this.$q((resolve, reject) => {
+            if (this.nextEscDate) {
+                resolve(true);
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage('INVALID_DATE_TIME_ENTERED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.timeout(() => {
+                        $('#nextEscDate').focus();
+                        resolve(false);
+                    }, 100);
+                });
+            }
+        });
     }
 
     drilldownEscalationId () {
         this.viewInfoDrilldown( this.lastEscLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-    }
-
-    disableInput() {
-        return this.domain.screenIsViewOnly || !this.domain.selectedEscalation;
     }
 }
 
