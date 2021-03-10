@@ -209,10 +209,10 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
-                                // "onValueChanged": (e) => {
-                                //     options.setValue(e.value ? e.value.toUpperCase() : '');
-                                //     self.relationDataEdited = true;
-                                // }
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
                                     if (options.data.operationCode != value && (options.data.operationCode != null && value != "")) {
