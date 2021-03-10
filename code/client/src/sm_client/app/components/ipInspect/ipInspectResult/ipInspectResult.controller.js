@@ -1125,7 +1125,7 @@ class IpInspectResultController extends IpInspectController {
         }
 
         //validate Measurement
-        let failedMeasurementCritCodes = this.measurementsValidation(specificCriteriaDTOList);
+        let failedMeasurementCritCodes = this.measurementsValidation(this.inspectionData.specificCriteriaDTOList);
         if (failedMeasurementCritCodes.length > 0) {
 
             this.warningMessage = this.vari[0].MEASUREMENT_REQUIRED.replace("%1%", failedMeasurementCritCodes) + "\n\n" + this.warningMessage;
@@ -1136,7 +1136,7 @@ class IpInspectResultController extends IpInspectController {
         //Check for Req Pass Fail Validation
         if (("M" == this.inspectionData.ipTypeObj.reqPassFail) || ("P" == this.inspectionData.ipTypeObj.reqPassFail)) {
 
-            let failedCritCodes = this.requirePassFailValidation(specificCriteriaDTOList);
+            let failedCritCodes = this.requirePassFailValidation(this.inspectionData.specificCriteriaDTOList);
             if (failedCritCodes.length > 0) {
                 if ("M" == this.inspectionData.ipTypeObj.reqPassFail) {
                     let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCritCodes);
