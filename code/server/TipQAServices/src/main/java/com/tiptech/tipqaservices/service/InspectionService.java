@@ -4189,7 +4189,7 @@ public class InspectionService {
             resultPair.setMessage( "PARTTYPE_REQUIRED" );
             addThisFailure( fails, resultPair, validationType, "partType", warningsAccepted );
         }
-        if ( StringUtils.isEmpty( rec.getOperationCode() ) || !defVal.equals( rec.getOperationCode() )  ) {
+        if ( StringUtils.isEmpty( rec.getOperationCode() ) || defVal.equals( rec.getOperationCode() )  ) {
             List<IpType>  list = new ArrayList<>();
             if(!isNullorEmpty(typeCode) && !isNull(typeRev)) {
                 list = inspectionDAO.getIpTypes(rec.getBusinessUnit(), typeCode, typeRev);
