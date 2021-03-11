@@ -1,4 +1,4 @@
-// LINT_TAG 6AC8AF6A5CCE26EA822FBD4DEB64F13C1DFF0821848B2ECC870F60DC85D61C31
+// LINT_TAG 9CCE64C12150EB7750D8414C09518075F5FC6473F2B72035FA183EC72976CBF
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -32,10 +32,15 @@ class WOListController extends MasterDataController {
             } );
         }
 
-        this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.getOriginalGridData().slice(),
-            "paginate": false
-        });
+        if (this.domain.getCurrentGridResults()) {
+            this.woListGridData = this.domain.getCurrentGridResults();
+            this.mapSource = new DevExpress.data.DataSource( {
+                "store":    this.woListGridData,
+                "paginate": false
+            } );
+        } else {
+            this.woListGridData = [];
+        }
 
         $scope.$on( 'tip:logout', () => {
             $log.info("woList tip:logout");
@@ -106,7 +111,7 @@ class WOListController extends MasterDataController {
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e, true);
             var dataGrid = getGridInstance( this.woListGridContainer );
-            if ( this.domain.getOriginalGridData().length > 0 ) {
+            if ( this.domain.getCurrentGridResults().length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -116,7 +121,7 @@ class WOListController extends MasterDataController {
                     e.component.selectRowsByIndexes( 0 );
                     if ( e.component.getSelectedRowsData( 0 )[0] ) {
                         self.domain.setSelectedListRow( e.component.getSelectedRowsData( 0 )[0] );
-                        self.domain.currentWoRecordIndex = 0;
+                        this.woRowData = e.component.getSelectedRowsData( 0 )[0];
                     }
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
@@ -133,8 +138,17 @@ class WOListController extends MasterDataController {
                         .done( function ( items ) {
                             $log.info( 'My filtered datasource', items );
                             self_.domain.setCurrentGridResults( items );
-                            self_.domain.setSelectedListRow(self_.domain.getCurrentGridResults()[self_.domain.currentWoRecordIndex]);
-                            self_.changeSelectedRow();
+                            if ( !self_.firstLoad ) {
+                                self_.domain.currentWoRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.getSelectedListRow());
+                                if (self_.domain.currentWoRecordIndex < 0) {
+                                    self_.domain.currentWoRecordIndex = 0;
+                                }
+                                let record = self_.domain.getCurrentGridResults()[self_.domain.currentWoRecordIndex];
+                                self_.domain.setSelectedListRow(record ? record : null);
+                                self_.changeSelectedRow();
+                            } else {
+                                self_.firstLoad = false;
+                            }
                         } );
                 }
             }
@@ -235,7 +249,7 @@ class WOListController extends MasterDataController {
             }
         });
 
-        this.domain.originalGridData.forEach(item => {
+        this.woListGridData.forEach(item => {
             let found = workOrderList.find(item2 => item.workOrder == item2);
             if (found) {
                 item.priority = null;
@@ -253,7 +267,7 @@ class WOListController extends MasterDataController {
             }
         });
 
-        this.domain.originalGridData.forEach(item => {
+        this.woListGridData.forEach(item => {
             let found = sfePriorityList.find(item2 => item.workOrder == item2.workOrder);
             if (found) {
                 item.priority = found.priority;

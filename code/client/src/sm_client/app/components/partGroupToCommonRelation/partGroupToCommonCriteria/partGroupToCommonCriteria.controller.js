@@ -1,4 +1,4 @@
-// LINT_TAG B5DE5DF6BB742808067B673A87C41D327980C900A07D95ACF0C9BAE5C749BD31
+// LINT_TAG 281C76C1BAB0E303E060B0F1002CAE2EE37260361B6382AEAAD3BB8F8E652D0B
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -209,10 +209,10 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
-                                // "onValueChanged": (e) => {
-                                //     options.setValue(e.value ? e.value.toUpperCase() : '');
-                                //     self.relationDataEdited = true;
-                                // }
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
                                     if (options.data.operationCode != value && (options.data.operationCode != null && value != "")) {
@@ -236,7 +236,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly && !self.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };

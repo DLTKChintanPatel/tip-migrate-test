@@ -1,4 +1,4 @@
-// LINT_TAG BBD3736CE85E315626CED22F0FF5C27B158171D2B58C974FE0EE75ADC259281C
+// LINT_TAG 66F7C807564589D679FECD6D7100F574FC10FBDF3494E6C544A5CA1D3D94BCE6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -433,7 +433,27 @@ class ShopFloorExecutionController extends ComponentController {
                         this.processWOAfterNotification(data);
                     }
                 }
+            } else if (this.$state.current.name.includes("app.shopfloorexecution")) {
+                this.updateOtherWorkOrdersOnNotificationArrived(data);
             }
+        }
+    }
+
+    updateOtherWorkOrdersOnNotificationArrived(data) {
+        if (this.domain.current.gridResults) {
+            this.domain.current.gridResults.forEach(workOrderObj => {
+                if (workOrderObj.workOrder ==  data.workOrder && workOrderObj.businessUnit == data.businessUnit) {
+                    if (data.forApprStatus) {
+                        workOrderObj.routeRev = data.routingRev;
+                        workOrderObj.planApprovalStatus = 'APPROVED';
+                    } else if (data.fromChangeEvent) {
+                        workOrderObj.planApprovalStatus = 'NEW';
+                        if (data.routingRev) {
+                            workOrderObj.routeRev = data.routingRev;
+                        }
+                    }
+                }
+            });
         }
     }
 
@@ -1467,6 +1487,13 @@ class ShopFloorExecutionController extends ComponentController {
                                         if (this.stepOrderChangeNotification) {
                                             this.refreshSfeOperationQuickGrid();
                                         }
+                                    });
+                                } else {
+                                    let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
+                                    message = message.replace('%wo%', selectedWorkOrderData.workOrder);
+                                    this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                        this.domain.sfeViewOnly = true;
+                                        this.domain.disableWOButtons = true;
                                     });
                                 }
                             }
@@ -11344,7 +11371,7 @@ class ShopFloorExecutionController extends ComponentController {
             let isSelectedInventoryDuplicateCheckPassed = false;
             if (data.message) {
                 this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.duplicateInventoryForSingleUseItemNumberList.length > 0) {
+            } else if (data.duplicateInventoryForSingleUseItemNumberList && data.duplicateInventoryForSingleUseItemNumberList.length > 0) {
                 this.duplicateInventoryModalGridData = data.duplicateInventoryForSingleUseItemNumberList;
                 this.duplicateInventoryModalGridConfig = this.getDuplicateInventoryWarningGridConfig();
                 this.warningMessage = this.getVariMessage(' DUPLICATE_SINGLE_USE_INVENTORY_ITEM_NUMBER_FOUND_IN_TRACEABLE_CONFIGURATION');
@@ -11636,13 +11663,18 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.duplicateInventoryValidated) {
                 testRow();
             } else {
-                this.validateDuplicateInventoryItemNumber().then(validInventory => {
-                    if (validInventory) {
-                        testRow();
-                    } else {
-                        angular.element("#transactMaterialModal").modal("hide");
-                    }
-                });
+                if (this.tempInventoryItemData.inventoryItemNumber) {
+                    //Only validate if there is an inventory item number.
+                    this.validateDuplicateInventoryItemNumber().then(validInventory => {
+                        if (validInventory) {
+                            testRow();
+                        } else {
+                            angular.element("#transactMaterialModal").modal("hide");
+                        }
+                    });
+                } else {
+                    angular.element("#transactMaterialModal").modal("hide");
+                }
             }
         }
         return true;

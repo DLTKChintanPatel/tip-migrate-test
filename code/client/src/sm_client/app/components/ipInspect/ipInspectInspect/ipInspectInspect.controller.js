@@ -1,4 +1,4 @@
-// LINT_TAG E05553E40F2A50230267D234450AF05A7DE9EBB604B76D261C7170462C592D34
+// LINT_TAG 4D75E276E9383EEB78A144F2E8466CD4A22867F65A71908AE773F5920AE1E95D
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -155,7 +155,7 @@ class IpInspectInspectController extends IpInspectController {
 
         this.restrictCriteriaOpForNotWaitingInsp = this.domain.inspectDetails.ipRec.inspStatus != 'W' && this.domain.inspectDetails.ipPwadmin.insertCriteria == 'F';
 
-        this.ipInspectInspectiongridCanEdit = this.canEditIP() && this.domain.inspectDetails && (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') && !this.restrictCriteriaOpForNotWaitingInsp;
+        this.ipInspectInspectiongridCanEdit = this.canEditIP() && this.domain.inspectDetails && (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F');
         this.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
         // $('#resultRemarks').attr('contenteditable', this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'));
         this.ipFaiDetailGridData = [];

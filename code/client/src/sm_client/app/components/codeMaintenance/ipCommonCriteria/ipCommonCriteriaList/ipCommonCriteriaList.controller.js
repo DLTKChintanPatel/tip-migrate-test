@@ -1,4 +1,4 @@
-// LINT_TAG 865E4F1F324AA569191C13C9B5F10E4C8E685AD439F1525686546B8276BB17BB
+// LINT_TAG 957F6BC550A084944C8EE106BF1D03B36F1F67A0C07CDECE9714FC0F4B6ACB59
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -129,6 +129,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     this.critRowData = e.component.getSelectedRowsData( 0 )[0];
                     this.ipcommoncriteriadomain.setSelectedListRow( this.critRowData );
                     this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( this.critRowData );
+                    this.updateHeaderInfo( this.ipcommoncriteriadomain.selectedListRow );
                     dataGrid.option("focusedRowIndex", this.ipcommoncriteriadomain.currentCritRecordIndex );
                 } else if ( lastSelectedRow ) {
                     this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( lastSelectedRow );

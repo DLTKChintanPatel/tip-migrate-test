@@ -1,4 +1,4 @@
-// LINT_TAG EC8EC67C44F63AB7D8B0DDFB6EFA827AEFFF318B62F753DF3992E4AC888655BE
+// LINT_TAG F4B2D86CAC3B1CA99FE5C68843451BBE53181D4929A3131E937FE3A8A2F27C8C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5088,7 +5088,7 @@ class IpInspectController extends ComponentController {
     }
 
     openOperationCodeFindForm() {
-        if ((this.myType && this.myType.filterOpcodeFindForm === 'T') || !this.isNullOrEmpty(this.newRec.workOrder)) {
+        if ((this.myType && this.myType.filterOpcodeFindForm === 'T') && !this.isNullOrEmpty(this.newRec.workOrder)) {
             this.openStepOrderFindForm(true);
         } else {
             this.openOperationFind();
@@ -5229,6 +5229,34 @@ class IpInspectController extends ComponentController {
     checkNcWorkFlowValidation() {
         this.domain.ncHoldStatusWorkflow = false;
         return this.checkSerialsForNcHoldStatusWorkflow(this.domain.inspectDetails.ipRec, this.domain.inspectDetails.serialList);
+    }
+
+    requirePassFailValidation(rows) {
+        //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
+
+        let failedcriteriaCodes = [];
+
+        for (var i = 0; i < rows.length; i++) {
+            if ((rows[i].passQty + rows[i].failQty) < rows[i].sampleSize) {
+                failedcriteriaCodes = rows[i].critCode;
+            }
+        }
+        return failedcriteriaCodes;
+    }
+
+    measurementsValidation(rows) {
+        //Suppress required Criteria Measurements when used
+        let failedMeasureCriteriaCodes = [];
+
+        for (var i = 0; i < rows.length; i++) {
+            if (rows[i].measurementRequired == true) {
+                if (rows[i].measure == '' || rows[i].measure == null) {
+                    failedMeasureCriteriaCodes = rows[i].critCode;
+                }
+            }
+        }
+
+        return failedMeasureCriteriaCodes;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 83745C78CD4D72E2CC201C22F216FE4E874B71ED392C2BA28795F42E048D4EEF
+// LINT_TAG D7CA00DE68C8B61B9704485ED89FB7A00A3009ABA210B67B436C18B1B67418FB
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -125,10 +125,12 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.relationDataEdited) {
-                this.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!this.relationDataEdited) {
+                    this.currentSelectedRecord = e.data;
+                }
+                this.changeSelectedRow();
             }
-            this.changeSelectedRow();
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);

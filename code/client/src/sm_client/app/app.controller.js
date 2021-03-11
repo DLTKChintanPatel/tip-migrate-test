@@ -1,4 +1,4 @@
-// LINT_TAG F14D482A38F2273D78F98114410DB2E35403790593570006740E44BA5251A7B
+// LINT_TAG BFB0F560AE13A1E4D8CC62F3CAE554F9477E127B192F97A694B4BBD602B66A56
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2188,6 +2188,13 @@ class AppController extends ComponentController {
                                         "url":        "app.workordertraveller",
                                         "parentName": "app.workordertraveller",
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmSfeWOTravelerRpt858 ? this.userData.menuAccessMap.SFEfrmSfeWOTravelerRpt858.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SFEfrmSfeDataSegmentExport858'),
+                                        "name":       lang.DATA_SEGMENT_EXPORT,
+                                        "url":        "app.datasegmentexport.datasegmentexportlist",
+                                        "parentName": "app.datasegmentexport",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmSfeDataSegmentExport858 ? this.userData.menuAccessMap.SFEfrmSfeDataSegmentExport858.accessType : "N"
                                     }
                                 ]
                             }

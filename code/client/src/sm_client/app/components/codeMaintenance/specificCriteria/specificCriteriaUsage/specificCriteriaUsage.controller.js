@@ -1,4 +1,4 @@
-// LINT_TAG 2B59D0BFDD4BD627E4078EF35E93485786999A5359BF238FD7E43850F7934324
+// LINT_TAG 97E32BBA80DEBA78E769527C1B99B73F395A610FC01461E4ECC8C0CB603C7CDB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -76,7 +76,7 @@ class SpecificCriteriaUsageController extends SpecificCriteriaController {
             self.scope.$parent.vm.scope.$parent.vm.opStepListGridData = self.workinstructiondomain.workInstructions.opListGridData;
         });
 
-        this.domain.createNewDisable = true;
+        // this.domain.createNewDisable = true;
         this.critRecord = {};
         //     // this.domain.deleteDisable = true;
         this.loadListData();

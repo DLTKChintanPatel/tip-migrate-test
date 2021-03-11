@@ -1,4 +1,4 @@
-// LINT_TAG 96D69D66E774933C7E518C6253A38DCC2CA369716A0FDB7E83EAAAF7F9505130
+// LINT_TAG 759C8D86E75ABF841C73714727BC7E2800AD7D17376E21073B4757B40D4574FC
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -461,11 +461,7 @@ class MdManufacturingPlanController extends masterDataController {
 
     downloadManufacturingPlanReport() {
         if (this.validateRequestData()) {
-            let { form, allowPrint } = this.constructDownloadForm('ManufacturingPlanReport');
-            if (allowPrint) {
-                form.submit();
-            }
-            document.body.removeChild(form);
+            this.addFieldsToDownloadForm();
         }
         return;
     }
@@ -496,35 +492,35 @@ class MdManufacturingPlanController extends masterDataController {
         };
     }
 
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
-
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
-
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
-
-            form.appendChild(hiddenField);
+    addFieldsToDownloadForm () {
+        var params = this.prepParamsForReport();
+        this.mdManufacturingPlanService.downloadMfgPlanReport(params).then(result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            angular.element('#mfgPlanReportModal').modal('hide');
         });
-        return params && params.planNumber && params.planRevision;
     }
 
     prepParamsForReport() {
-        let selectedWOSteps = this.createOperationListForFilter();
+        let selectedRouteOpSteps = this.createOperationListForFilter();
         let params = {
-            'planNumber':                 this.domain.currentSelectedRecord.planNumber,
-            'planRevision':               this.domain.currentSelectedRecord.planRevision,
-            'businessUnit':               this.userData.businessUnit,
-            'isWasReport':                this.isWasReport,
-            'printSpecificInsDetail':     this.printSpecificInsDetail,
-            'printOpCodeDetail':          this.printOpCodeDetail,
-            'printRoutingDetail':         this.printRoutingDetail,
-            'printSumRoutingList':        this.printSumRoutingList,
-            'printPlanApprovals':         this.printPlanApprovals,
-            'selectedRouteOpStepsString': selectedWOSteps ? JSON.stringify(selectedWOSteps) : ""
+            'planNumber':             this.domain.currentSelectedRecord.planNumber,
+            'planRevision':           this.domain.currentSelectedRecord.planRevision,
+            'businessUnit':           this.userData.businessUnit,
+            'isWasReport':            this.isWasReport,
+            'printSpecificInsDetail': this.printSpecificInsDetail,
+            'printOpCodeDetail':      this.printOpCodeDetail,
+            'printRoutingDetail':     this.printRoutingDetail,
+            'printSumRoutingList':    this.printSumRoutingList,
+            'printPlanApprovals':     this.printPlanApprovals,
+            'selectedRouteOpSteps':   selectedRouteOpSteps ? selectedRouteOpSteps : null
 
         };
         return params;
