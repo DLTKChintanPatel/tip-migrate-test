@@ -1,4 +1,4 @@
-// LINT_TAG 60C3B9079A68DA72BA91D018B8FEBE0EB09C8EC55EDF1527089B72F8070C76CE
+// LINT_TAG 878519B6D1C283D813693EBEBB4A01ED649DA1B3B069432734484E7F7CF8FD8A
 'use strict';
 
 import $log from 'hlog';
@@ -257,8 +257,8 @@ class FmeTypeController extends ComponentController {
             "typeOrder":                 null,
             "autoAssignAuthorWa":        false,
             "autoAssignAuthorWcl":       false,
-            "approveAssignmnt":          null,
-            "waitClsAssignmnt":          null,
+            // "approveAssignmnt":          null,
+            // "waitClsAssignmnt":          null,
             "alwVdFromNew":              true,
             "alwVdFromWp":               true,
             "alwVdFromWa":               true,
@@ -305,8 +305,8 @@ class FmeTypeController extends ComponentController {
             "lockPoLineFld":             false,
             "lockSiteCode":              false,
             "lockBuyerFld":              false,
-            "poNumberValidate":          'O',
-            "snValidate":                'O',
+            // "poNumberValidate":          'O',
+            // "snValidate":                'O',
             "pnValidate":                'O',
             "contractValidate":          'O',
             "projectValidate":           'O',
@@ -314,7 +314,28 @@ class FmeTypeController extends ComponentController {
             "programValidate":           'O',
             "ownerValidate":             'O',
             "businessUnit":              this.userData.businessUnit,
-            "useEmailForFme":            'T'
+            "useEmailForFme":            'T',
+            "riskPriorityMedThres":      null,
+            "riskPriorityHighThres":     null,
+            "riskPriorityExtrThres":     null,
+            "riskPriorityLowColor":      '#00ff00',
+            "riskPriorityMedColor":      '#ffff00',
+            "riskPriorityHighColor":     '#ff7f7f',
+            "riskPriorityExtrColor":     '#ff0000',
+            "riskPriorityLowCaReq":      'F',
+            "riskPriorityMedCaReq":      'F',
+            "riskPriorityHighCaReq":     'T',
+            "riskPriorityExtrCaReq":     'T',
+            "limitTaskPlanComplete":     'N',
+            "specifiedRpn":              0,
+            "reqAllLinkedCaCls":         'F',
+            "alwTaskPlanCompleteWoCa":   'N',
+            "reqClsCaForTaskPlanComp":   'N',
+            "transferTextForCa":         'T',
+            "useFmeTypeToCaTypeRel":     'F',
+            "detectionControlVal":       'O',
+            "preventionControlVal":      'O',
+            "failureModeVal":            'O'
         };
     }
 

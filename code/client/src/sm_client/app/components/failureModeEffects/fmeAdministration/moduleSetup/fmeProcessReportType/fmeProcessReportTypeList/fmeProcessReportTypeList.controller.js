@@ -1,4 +1,4 @@
-// LINT_TAG 8E6BABD160D95B67108170E5F12ED6858134ACE73D5E764BC7B957D1CD3B045D
+// LINT_TAG C0526925B81D3637706F047E78CCE857E86266F03AFBE519A29D1D08690FBFA8
 'use strict';
 import $log from 'hlog';
 import { last } from 'lodash';
@@ -64,11 +64,9 @@ class FmeProcessReportTypeListController extends FmeProcessReportTypeController 
         gridConfig.columns = self.fmeProcessReportTypeListService.getFmeProcessReportTypeListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.scrolling = {
-            "mode": 'virtual'
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -133,6 +131,10 @@ class FmeProcessReportTypeListController extends FmeProcessReportTypeController 
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.fmeProcessReportTypeListGridContainer, self.fmeProcessReportTypeListGridGenericName, self.fmeProcessReportTypeListGridConfig, self.vari[0]);
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
+        };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
@@ -160,6 +162,17 @@ class FmeProcessReportTypeListController extends FmeProcessReportTypeController 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.fmeProcessReportTypeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+    }
+
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor( rowIndex / pgSize );
+            if ( pageIndex !== dataGrid.pageIndex() ) {
+                dataGrid.pageIndex( pageIndex );
+            }
+        }
     }
 }
 
