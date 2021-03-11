@@ -11557,7 +11557,7 @@ class ShopFloorExecutionController extends ComponentController {
             });
             return;
         }
-        if (((this.snSetup.cnfgLSnValidate != 'O' && this.snSetup.cnfgLSnValidate != 'N') && !this.selectedSerialNumber) || (!this.selectedLotCode && this.currentLowerRecord.traceByLotCode == 'T')) {
+        if (((this.snSetup.cnfgLSnValidate != 'O' && this.snSetup.cnfgLSnValidate != 'N') && !this.selectedSerialNumber) || (!this.selectedLotCode && this.currentLowerRecord && this.currentLowerRecord.traceByLotCode == 'T')) {
             this.domain.messageDialogBoxService.show(this.getVariMessage('THE_ASSOCIATED_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_CAN_OCCUR'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let rowdata = this.currentLowerRecord;
@@ -11567,10 +11567,10 @@ class ShopFloorExecutionController extends ComponentController {
                 let cont = this.tcDetailService.checkDupCount(rtn, rowdata, this);
                 rowdata.llSerialNumber = savedLlSerialNumber;
                 if (cont) {
-                    angular.element('#transactMaterialSerialLotCodePrompt').modal('hide');
                     this.appliedThroughInventoryItemNumber = false;
                     this.actualOpenTransactMaterialModal(this.selectedLotCode);
                 }
+                angular.element('#transactMaterialSerialLotCodePrompt').modal('hide');
             });
         }
     }
