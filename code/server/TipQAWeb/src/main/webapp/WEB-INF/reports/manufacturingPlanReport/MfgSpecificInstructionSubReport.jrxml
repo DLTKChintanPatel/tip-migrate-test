@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MfgSpecificInstructionSubReport" pageWidth="555" pageHeight="752" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MfgSpecificInstructionSubReport" pageWidth="752" pageHeight="555" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.6105100000000079"/>
 	<property name="ireport.x" value="0"/>
@@ -31,7 +31,7 @@
 		<band height="122">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<frame>
-				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="122" uuid="e0934ace-1eba-429f-ab04-aaae49511d5f">
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="752" height="122" uuid="e0934ace-1eba-429f-ab04-aaae49511d5f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -84,14 +84,14 @@
 					<text><![CDATA[Part Number]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="273" y="38" width="100" height="15" uuid="869b944b-5dce-4a49-a34d-aa133ea36857"/>
+					<reportElement x="491" y="38" width="100" height="15" uuid="869b944b-5dce-4a49-a34d-aa133ea36857"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font size="8" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Part Revision]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="383" y="38" width="111" height="15" uuid="f8039d42-4098-4ef5-a73a-9a7a01a704e4"/>
+					<reportElement x="601" y="38" width="111" height="15" uuid="f8039d42-4098-4ef5-a73a-9a7a01a704e4"/>
 					<textElement verticalAlignment="Middle">
 						<font size="8"/>
 					</textElement>
@@ -112,7 +112,7 @@
 					<textFieldExpression><![CDATA[$F{routeCode}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="273" y="68" width="100" height="15" uuid="da5c7b08-ce89-4921-b3b9-bf14624941fe"/>
+					<reportElement x="491" y="68" width="100" height="15" uuid="da5c7b08-ce89-4921-b3b9-bf14624941fe"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font size="8" isBold="true"/>
 					</textElement>
@@ -126,7 +126,7 @@
 					<text><![CDATA[Approval Type]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="383" y="68" width="111" height="15" uuid="e4a548af-fd37-428b-a3b7-4ec4f2dc5ac4"/>
+					<reportElement x="601" y="68" width="111" height="15" uuid="e4a548af-fd37-428b-a3b7-4ec4f2dc5ac4"/>
 					<textElement verticalAlignment="Middle">
 						<font size="8"/>
 					</textElement>
@@ -140,35 +140,35 @@
 					<textFieldExpression><![CDATA[$F{planningApprovalType}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="273" y="83" width="100" height="15" uuid="129a63b8-cf54-41f6-9531-bdb899b3a741"/>
+					<reportElement x="491" y="83" width="100" height="15" uuid="129a63b8-cf54-41f6-9531-bdb899b3a741"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font size="8" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Approval Status]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="383" y="83" width="111" height="15" uuid="005aa370-109d-403d-abb0-55738491b4d4"/>
+					<reportElement x="601" y="83" width="111" height="15" uuid="005aa370-109d-403d-abb0-55738491b4d4"/>
 					<textElement verticalAlignment="Middle">
 						<font size="8"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{planApprovalStatus}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="273" y="23" width="100" height="15" uuid="0a4cca23-bc0f-41b3-b51f-0953bcd043f7"/>
+					<reportElement x="491" y="23" width="100" height="15" uuid="0a4cca23-bc0f-41b3-b51f-0953bcd043f7"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font size="8" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Sub Step Order]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="383" y="23" width="126" height="15" uuid="cd98e46b-4d9b-47b6-87ec-b9448a7416e1"/>
+					<reportElement x="601" y="23" width="126" height="15" uuid="cd98e46b-4d9b-47b6-87ec-b9448a7416e1"/>
 					<textElement verticalAlignment="Middle">
 						<font size="8"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{stepOrderSub}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="273" y="53" width="100" height="15" uuid="6eac39b6-bbc2-4f10-a621-73b6d0466f73"/>
+					<reportElement x="491" y="53" width="100" height="15" uuid="6eac39b6-bbc2-4f10-a621-73b6d0466f73"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font size="8" isBold="true"/>
 					</textElement>
@@ -182,7 +182,7 @@
 					<text><![CDATA[Plan Number]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="383" y="53" width="111" height="15" uuid="13efed5f-39f6-4eb1-b1b6-822ca6c9df43"/>
+					<reportElement x="601" y="53" width="111" height="15" uuid="13efed5f-39f6-4eb1-b1b6-822ca6c9df43"/>
 					<textElement verticalAlignment="Middle">
 						<font size="8"/>
 					</textElement>
@@ -197,7 +197,7 @@
 				</textField>
 			</frame>
 			<subreport>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="4" y="100" width="547" height="22" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="11c2910b-797d-467b-9df2-a3f38a335b13">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="100" width="752" height="22" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="11c2910b-797d-467b-9df2-a3f38a335b13">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
