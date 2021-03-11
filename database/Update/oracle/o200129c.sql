@@ -7,6 +7,8 @@
        desc: Add ALTERNATE to the G_ROUTE_CODE table unique index.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -390,6 +390,50 @@ public class SnUpperLevel  extends DomainBase {
     public void setInventoryItemNumber(String inventoryItemNumber) {
         this.inventoryItemNumber = inventoryItemNumber;
     }
+
+    @Override
+    public String toString() {
+        return "SnUpperLevel{" +
+                "snUpperLevelPk=" + snUpperLevelPk +
+                ", ulsn=" + ulsn +
+                ", ulSerialNumber='" + ulSerialNumber + '\'' +
+                ", ulPartNumber='" + ulPartNumber + '\'' +
+                ", ulRev=" + ulRev +
+                ", ulOperation='" + ulOperation + '\'' +
+                ", RStatus='" + RStatus + '\'' +
+                ", whoModified='" + whoModified + '\'' +
+                ", dateModified=" + dateModified +
+                ", ulPartRev='" + ulPartRev + '\'' +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", attachmentGrp=" + attachmentGrp +
+                ", ulConfigMtsn=" + ulConfigMtsn +
+                ", deviceApproved='" + deviceApproved + '\'' +
+                ", isConfigComplete='" + isConfigComplete + '\'' +
+                ", ulLotCode='" + ulLotCode + '\'' +
+                ", ulDateCode='" + ulDateCode + '\'' +
+                ", ulHeatCode='" + ulHeatCode + '\'' +
+                ", ulTraceCode='" + ulTraceCode + '\'' +
+                ", uidConfirmed='" + uidConfirmed + '\'' +
+                ", dateConfirmed=" + dateConfirmed +
+                ", whoConfirmed='" + whoConfirmed + '\'' +
+                ", storedUid='" + storedUid + '\'' +
+                ", ulQuantity=" + ulQuantity +
+                ", configEffDate=" + configEffDate +
+                ", workOrder='" + workOrder + '\'' +
+                ", rawUid='" + rawUid + '\'' +
+                ", concatenatedUid='" + concatenatedUid + '\'' +
+                ", ulBomRev=" + ulBomRev +
+                ", systemVersion='" + systemVersion + '\'' +
+                ", systemRevision='" + systemRevision + '\'' +
+                ", lineReplaceableUnit='" + lineReplaceableUnit + '\'' +
+                ", drawingRev='" + drawingRev + '\'' +
+                ", drawingNumber='" + drawingNumber + '\'' +
+                ", ulReceiverNumber='" + ulReceiverNumber + '\'' +
+                ", customerReportable='" + customerReportable + '\'' +
+                ", ulPartPlanner='" + ulPartPlanner + '\'' +
+                ", inventoryItemNumber='" + inventoryItemNumber + '\'' +
+                '}';
+    }
 }
 
 

@@ -8,6 +8,8 @@
        desc: Add new menu item for NC Report
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

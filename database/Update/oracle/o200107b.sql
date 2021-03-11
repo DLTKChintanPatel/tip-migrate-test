@@ -8,6 +8,8 @@
        desc: Adding GT Side report related menu items in  AC_MENU_WEB
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

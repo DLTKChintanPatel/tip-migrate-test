@@ -8,6 +8,8 @@
        desc: Add SN Assign outbound agent of DELTEK ERP for all existing business unit
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: Add date capture and alpha-numeric data capture columns to IP_CRITERIA, IP_CRITERIA_HIST, and IP_NUM_RESULT tables
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

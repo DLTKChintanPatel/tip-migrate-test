@@ -8,6 +8,8 @@
    desc: Remove L_LIMIT_EDIT_USER_TO_CHANGE_IN column from AC_ITEM_MASTER_UI_CONFIG table 
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

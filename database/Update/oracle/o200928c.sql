@@ -8,6 +8,8 @@
        desc: Add ALLOW_MASS_UPDATE_RI to RI_PWADMIN table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

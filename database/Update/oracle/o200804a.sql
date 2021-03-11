@@ -7,6 +7,8 @@
       issue: TWJ-833
        desc: When searching for a Asset Status the dropdown should include the Asset Status Description
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

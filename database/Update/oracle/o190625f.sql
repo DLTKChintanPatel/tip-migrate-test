@@ -9,6 +9,8 @@
  New Fields: Create SPC_WECO_SETUP_EXT table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

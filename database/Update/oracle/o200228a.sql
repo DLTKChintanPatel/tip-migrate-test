@@ -7,6 +7,8 @@
        desc: change the issued_quantity column of sn_lower_level to have places to the right of the decimal point
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

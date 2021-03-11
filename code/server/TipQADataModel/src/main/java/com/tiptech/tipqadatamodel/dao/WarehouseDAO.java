@@ -17,6 +17,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -143,6 +144,26 @@ public class WarehouseDAO {
         }
         criteria.select(root).where(predicates.toArray(new Predicate[]{}));
         return session.createQuery(criteria).getResultList();
+    }
+
+    public boolean warehouseExists(String warehouse, List<String> businessUnitList){
+        boolean exists = false;
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("SELECT WAREHOUSE \n");
+        sb.append("FROM G_WAREHOUSE \n");
+        sb.append("WHERE G_WAREHOUSE.WAREHOUSE = :warehouse \n");
+        sb.append("AND G_WAREHOUSE.BUSINESS_UNIT in :businessUnits \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("warehouse", warehouse);
+        query.setParameter("businessUnits", businessUnitList);
+        List response = query.getResultList();
+        if(!response .isEmpty()){
+            exists = true;
+        }
+        return exists;
     }
 
     public GWarehouse saveOrUpdateWarehouseRecord(GWarehouse record, boolean isNew) throws Exception {

@@ -8,6 +8,8 @@
        desc: Update display name for cage code and duns number for supplier master in Q_FIELD
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

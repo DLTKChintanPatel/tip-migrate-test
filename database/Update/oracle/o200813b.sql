@@ -8,6 +8,8 @@
        desc: Add new opotion to query by Owner for NC and CA module
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

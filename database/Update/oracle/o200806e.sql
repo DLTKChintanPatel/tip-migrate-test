@@ -7,6 +7,8 @@
       issue: TWJ-817
        desc: CH Cases stuck on WC, unable to be processed or reversed
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

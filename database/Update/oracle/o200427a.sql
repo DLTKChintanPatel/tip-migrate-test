@@ -8,6 +8,8 @@
        desc: Create table (SN_SPEC_INST_REVIEW_HIST) to store acknowledgment of revision change warning in SFE
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

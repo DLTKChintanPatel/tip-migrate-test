@@ -994,14 +994,14 @@ public class ShopFloorController {
                         payload.setForApprStatus(false);
                         payload.setFromChangeEvent(true);
                         payload.setRoutingRev(r.getRouteRev() + 1);
-                        payload.setWorkOrderRevision(r.getRouteRev());
+                        payload.setWorkOrderRevision(r.getWorkOrderRevision() + 1);
                         payload.setChangeEventNum(r.getChangeEventNum() + 1);
                     } else {
                         // then the work order r was added to parent work order and its approval status is now Approved
                         payload.setForApprStatus(true);
                         payload.setFromChangeEvent(false);
                         payload.setRoutingRev(r.getRouteRev() + 1);
-                        payload.setWorkOrderRevision(r.getRouteRev());
+                        payload.setWorkOrderRevision(r.getWorkOrderRevision() + 1);
                     }
                     payload.setAuthorInfo(userInfo);
                     pushNotificationService.publish(businessUnit, payload);

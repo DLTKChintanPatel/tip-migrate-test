@@ -8,6 +8,8 @@
        desc: Insert associated rows from RI_TRANSACT to RI_SERIAL table if the row is not already present in RI_SERIAL table. 
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

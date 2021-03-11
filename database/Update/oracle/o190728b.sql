@@ -9,6 +9,8 @@
  New Fields: Add new menu item for Notification Templates
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

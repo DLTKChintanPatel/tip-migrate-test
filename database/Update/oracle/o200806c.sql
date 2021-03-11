@@ -8,6 +8,8 @@
        desc: Increase length of ERROR_MSG column to 4000 for table G_HOST_TRANS
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

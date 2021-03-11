@@ -8,6 +8,8 @@
        desc: Updating IP_SETUP to include the column INCL_IP_SPEC_CRIT_IN_SFE, defaulting to 'T'
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

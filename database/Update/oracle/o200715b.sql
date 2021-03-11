@@ -7,6 +7,8 @@
       issue: TWJ-530
        desc: Add POClause inbound agents for ORACLE, DELTEK, TIPQA ERP for all existing business unit
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

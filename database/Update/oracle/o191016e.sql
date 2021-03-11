@@ -9,6 +9,8 @@
  New Fields: CA_TO_AM_RELATION
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

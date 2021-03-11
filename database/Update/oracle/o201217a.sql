@@ -7,6 +7,8 @@
       issue: 39428
        desc: Modified STG_REPAIR_ORDER and STG_WORK_CENTER table fields
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

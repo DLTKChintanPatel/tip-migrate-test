@@ -8,6 +8,8 @@
    desc: Update PERCENT_COMPLETE column and Add RISK_DESC and RISK_MITIGATIONS to APQ_TASK_PLAN and APQ_TASK_PLAN_HIST
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

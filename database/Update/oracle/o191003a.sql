@@ -8,6 +8,8 @@
        desc: Drop the index (applicable only for oracle database)
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

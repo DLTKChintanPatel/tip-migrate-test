@@ -8,6 +8,8 @@
        desc: Add G_CONTRACT records to G_PROJECT if they don't already exist.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

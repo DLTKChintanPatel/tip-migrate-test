@@ -1,4 +1,4 @@
-// LINT_TAG 4D9F650988BCF100F2A1E5D66F8F7EA82BECE5F898EB031C9F7AC263958C9C42
+// LINT_TAG D1E4B0613028DB4B0F27242F936F9454C1D17A82DAAF512F7A2DA880AB2BE331
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2078,9 +2078,9 @@ public class ValidationService {
         resultPair.setIsSuccessful(found);
 
         if(valType == ValidationType.Lookup) {
-            resultPair.setMessage("OP_ROUTING_WARN");
+            resultPair.setMessage("OP_STEP_ROUTING_WARN");
         } else {
-            resultPair.setMessage("OP_ROUTING_ERROR");
+            resultPair.setMessage("OP_STEP_ROUTING_ERROR");
         }
 
         return resultPair;

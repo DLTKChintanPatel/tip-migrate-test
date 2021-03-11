@@ -8,6 +8,8 @@
        desc: Increase length of PART_REVISION and equivalent fields in all the tables listed in the issue
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

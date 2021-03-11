@@ -8,6 +8,8 @@
        desc: Add MATL_ALLOC_PROJECT_VALIDATE column to TCM_SETUP table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

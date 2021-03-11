@@ -8,6 +8,8 @@
       desc: Create new table IP_TYPE_EXT
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

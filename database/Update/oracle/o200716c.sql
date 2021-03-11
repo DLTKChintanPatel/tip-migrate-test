@@ -8,6 +8,8 @@
        desc: Add new column MRP_DISPOSITION_CODE in G_BUSINESS_UNIT
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

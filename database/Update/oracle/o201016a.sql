@@ -7,6 +7,8 @@
       issue: TWJ-783
        desc: Add missing columns in Table APQ_TYPE_HIST, modify business unit column length
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

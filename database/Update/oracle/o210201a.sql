@@ -8,6 +8,8 @@
    desc: Add QTY_CORRECTED to the RI_PO_DISTRIBUTIONS table
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

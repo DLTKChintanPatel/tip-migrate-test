@@ -8,6 +8,8 @@
        desc: Add new column EDIT_OWNER_WO_REVERSE in tables NC_TYPE_EXT, NC_TYPE_EXT_HIST, CA_TYPE_EXT and CA_TYPE_EXT_HIST
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

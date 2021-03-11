@@ -8,6 +8,8 @@
        desc: Adding menu item entry for APQ Void, Notification Templates and Escalation
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

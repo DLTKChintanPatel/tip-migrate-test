@@ -8,6 +8,8 @@
    desc:  ADD DATE_MODIFIED AND WHO_MODIFIED IN SN_ASSET_CUSTOM_DATA
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

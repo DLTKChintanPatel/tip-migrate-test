@@ -8,6 +8,8 @@
        desc: Add default IP_PWADMIN rows for security group and bu pair if not already exists
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

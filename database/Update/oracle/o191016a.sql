@@ -8,6 +8,8 @@
        desc: Add new query field for SFE Work Order
  New Fields: PRIORITY	
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
