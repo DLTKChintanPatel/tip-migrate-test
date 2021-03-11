@@ -1,4 +1,4 @@
-// LINT_TAG A1EAC63434E841846BD0B2D6BC9C4542A7AED4BAECD032167C92BE39C08A4AA1
+// LINT_TAG 44738935FFB3BBDFF65111ED94064511152544B656158459BADDF87D7D1622D4
 'use strict';
 
 class Enums {
@@ -1489,6 +1489,18 @@ class Enums {
         //Detection Control Grid
         this.DETECTION_CONTROL_LIST_GRID_CONTAINER = "detectionControlListGridContainer";
         this.DETECTION_CONTROL_LIST_GENERIC_NAME = "detectionControlListGenericName";
+
+        //FME Task Plan Template Upper List Grid
+        this.FME_TASK_TEMPLATE_UPPER_LIST_GRID_CONTAINER = "fmeTaskTemplateUpperListGridContainer";
+        this.FME_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "fmeTaskTemplateUpperListGenericName";
+
+        //FME Task Plan Template Lower List Grid
+        this.FME_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "fmeTaskTemplateLowerListGridContainer";
+        this.FME_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "fmeTaskTemplateLowerListGenericName";
+
+        //FME Process Report Type List Grid
+        this.FME_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "fmeProcessReportTypeListGridContainer";
+        this.FME_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "fmeProcessReportTypeListGridGenericName";
     }
 }
 
