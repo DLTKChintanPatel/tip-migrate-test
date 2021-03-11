@@ -1,4 +1,4 @@
-// LINT_TAG E725A60E24459194F567B1A76197518B576A152E1EC4B4780974B8202BA7AE13
+// LINT_TAG 5449DF894B4F17667B65A6AFF263F0AEEEBBABCB9428159A5796C647B2F08363
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -271,6 +271,10 @@ import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.DetectionControlListRequestDTO;
+import com.tiptech.tipqaservices.dto.DetectionControlListResponseDTO;
+import com.tiptech.tipqaservices.dto.DetectionControlUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.DetectionControlUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.EndUsePartModelListRequestDTO;
 import com.tiptech.tipqaservices.dto.EndUsePartModelListResponseDTO;
 import com.tiptech.tipqaservices.dto.EndUsePartModelUpdateRequestDTO;
@@ -284,6 +288,10 @@ import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.FailureModeListRequestDTO;
+import com.tiptech.tipqaservices.dto.FailureModeListResponseDTO;
+import com.tiptech.tipqaservices.dto.FailureModeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.FailureModeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GSkillLevelOverrideListRequestDTO;
@@ -358,6 +366,10 @@ import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.PreventionControlListRequestDTO;
+import com.tiptech.tipqaservices.dto.PreventionControlListResponseDTO;
+import com.tiptech.tipqaservices.dto.PreventionControlUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.PreventionControlUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.SampleAdjustListReponseDTO;
@@ -743,6 +755,102 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BinLocationUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getDetectionControlList", method = RequestMethod.PUT)
+    public DetectionControlListResponseDTO getDetectionControlList(@RequestBody DetectionControlListRequestDTO request) {
+        DetectionControlListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getDetectionControlList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DetectionControlListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveDetectionControl", method = RequestMethod.PUT)
+    public DetectionControlUpdateResponseDTO updateSaveDetectionControl(@RequestBody DetectionControlUpdateRequestDTO request) {
+        DetectionControlUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveDetectionControl(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DetectionControlUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getPreventionControlList", method = RequestMethod.PUT)
+    public PreventionControlListResponseDTO getPreventionControlList(@RequestBody PreventionControlListRequestDTO request) {
+        PreventionControlListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getPreventionControlList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PreventionControlListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSavePreventionControl", method = RequestMethod.PUT)
+    public PreventionControlUpdateResponseDTO updateSavePreventionControl(@RequestBody PreventionControlUpdateRequestDTO request) {
+        PreventionControlUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSavePreventionControl(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PreventionControlUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getFailureModeList", method = RequestMethod.PUT)
+    public FailureModeListResponseDTO getFailureModeList(@RequestBody FailureModeListRequestDTO request) {
+        FailureModeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getFailureModeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FailureModeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveFailureMode", method = RequestMethod.PUT)
+    public FailureModeUpdateResponseDTO updateSaveFailureMode(@RequestBody FailureModeUpdateRequestDTO request) {
+        FailureModeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveFailureMode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FailureModeUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }

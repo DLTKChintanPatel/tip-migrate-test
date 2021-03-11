@@ -10255,3 +10255,7 @@ ITEM=Item
 FUNCTIONS=Functions
 REQUIREMENTS=Requirements
 APPLIES_TO_FAILURE_MODE_EFFECTS=Applies to Failure Mode Effects
+DETECTION_CONTROL=Detection Control
+PREVENTION_CONTROL=Prevention Control
+FAILURE_MODE=Failure Mode
+PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING=Please enter a value before continuing.

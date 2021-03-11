@@ -1,4 +1,4 @@
-// LINT_TAG 56097F649FDAA3764626EB0ABA149925CA742B8CE146911F9AFEE382ED82FCB
+// LINT_TAG CD15B2B790039937623DCE9589575F6C464FCCAC048F85540001E0F3CEC9F4F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 /**
  *
- * @author rs
+ * @author tab
  */
 public class BinLocationListRequestDTO extends BaseRequestDTO{
     private String binLocationCode;
