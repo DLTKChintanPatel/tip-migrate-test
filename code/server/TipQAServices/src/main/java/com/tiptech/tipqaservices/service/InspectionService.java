@@ -4790,6 +4790,7 @@ public class InspectionService {
     public SaveMultipleIpSpecCritRequestDTO saveMultipleIpSpecCritViaCopyWiz(SaveMultipleIpSpecCritRequestDTO request) throws Exception { 
         SaveMultipleIpSpecCritRequestDTO response =  new SaveMultipleIpSpecCritRequestDTO();
         List<IpCriteria> ipCritList = new ArrayList<>();
+        IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
         if(request.getIpCritList() != null && !(request.getIpCritList().isEmpty()) && !isNullorEmpty(request.getBusinessUnit())){
             for(IpCriteria ipCritRecord: request.getIpCritList()){
                 ipCritRecord.setIpCriteriaPk(0);
@@ -4799,6 +4800,19 @@ public class InspectionService {
                 ipCritRecord.setCritDate(dateUtils.getCurrentDBDate());
                 ipCritRecord.setIsInstTextRevised("F");
                 ipCritRecord.setIsReviewTextRevised("F");
+                if ("F".equals(ipSetup.getReqCritApproval())) {
+                    ipCritRecord.setDateApproved(dateUtils.getCurrentDBDate());
+                    ipCritRecord.setCritStatus("A");
+                    ipCritRecord.setApprovedBy("system");
+                    ipCritRecord.setCompletedBy("system");
+                    ipCritRecord.setDateCompleted(dateUtils.getCurrentDBDate());
+                } else {
+                    ipCritRecord.setDateApproved(null);
+                    ipCritRecord.setCritStatus("W");
+                    ipCritRecord.setApprovedBy(null);
+                    ipCritRecord.setCompletedBy("system");
+                    ipCritRecord.setDateCompleted(dateUtils.getCurrentDBDate());
+                }
 
                 if (ipCritRecord.getInstMtsn() != null && ipCritRecord.getInstMtsn() > 0) {
                     MemoRequestDTO memoReq = new MemoRequestDTO("IP", "A", ipCritRecord.getInstMtsn(), ipCritRecord.getBusinessUnit());
