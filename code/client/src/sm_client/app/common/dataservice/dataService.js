@@ -1,4 +1,4 @@
-// LINT_TAG BE36A5E692FFE90AEE5BC6CC777F9EDA7F64CF088D6E5E0417AE5F40E6E4377F
+// LINT_TAG C957948168406DF50C82E654F5869E598E5112BB7152BE488928154504744291
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5226,6 +5226,30 @@ class DataService {
         return this.doPut('cm/updateSaveBinLocation', params);
     }
 
+    getDetectionControlList(params) {
+        return this.doPut('cm/getDetectionControlList', params);
+    }
+
+    saveUpdateDetectionControl(params) {
+        return this.doPut('cm/updateSaveDetectionControl', params);
+    }
+
+    getPreventionControlList(params) {
+        return this.doPut('cm/getPreventionControlList', params);
+    }
+
+    saveUpdatePreventionControl(params) {
+        return this.doPut('cm/updateSavePreventionControl', params);
+    }
+
+    getFailureModeList(params) {
+        return this.doPut('cm/getFailureModeList', params);
+    }
+
+    saveUpdateFailureMode(params) {
+        return this.doPut('cm/updateSaveFailureMode', params);
+    }
+
     getCauseCodeList(params) {
         return this.doPut('cm/getCauseCodeList', params);
     }
@@ -7682,7 +7706,7 @@ class DataService {
     }
 
     getMrpTypes() {
-        REturn this.doPut('interface/getMrpTypes');
+        return this.doPut('interface/getMrpTypes');
     }
 
     geMrpVersions(params) {
@@ -9799,9 +9823,9 @@ class DataService {
         return this.doPut('SFEDashboard/getOperatorStatus', params);
     }
 
-    getDashboardTrendData(params) {
-        return this.doPut('SFEDashboard/getDashboardTrendData', params);
-    }
+    //    getDashboardTrendData(params) {
+    //        return this.doPut('SFEDashboard/getDashboardTrendData', params);
+    //    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

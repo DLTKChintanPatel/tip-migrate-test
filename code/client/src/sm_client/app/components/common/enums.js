@@ -1,4 +1,4 @@
-// LINT_TAG 69643CB2D8C17AF7BE24E08EFBB77E090392B09EAF78340D745877BB4E29D937
+// LINT_TAG A1EAC63434E841846BD0B2D6BC9C4542A7AED4BAECD032167C92BE39C08A4AA1
 'use strict';
 
 class Enums {
@@ -1485,6 +1485,10 @@ class Enums {
         //FME Void Grid
         this.FME_VOID_LIST_GRID_CONTAINER = "fmeVoidListGridContainer";
         this.FME_VOID_LIST_GENERIC_NAME =  "fmeVoidListGenericName";
+
+        //Detection Control Grid
+        this.DETECTION_CONTROL_LIST_GRID_CONTAINER = "detectionControlListGridContainer";
+        this.DETECTION_CONTROL_LIST_GENERIC_NAME = "detectionControlListGenericName";
     }
 }
 
