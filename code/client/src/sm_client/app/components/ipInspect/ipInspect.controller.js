@@ -5239,8 +5239,6 @@ class IpInspectController extends ComponentController {
 
     requirePassFailValidation(rows) {
         //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
-
-
         let failedcriteriaCodes = [];
 
         for (var i = 0; i < rows.length; i++) {
