@@ -1,4 +1,4 @@
-// LINT_TAG 9C7DB4CA618D994C0B1B054E43650677E88374C6595EA695AC7B0E0D12CB3603
+// LINT_TAG AC8C1B17589A62C3E1B8B18CE8E7EEF5C4AA2FC134240B27DC2DE4BCAC1EF956
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1482,7 +1482,7 @@ public class InspectionService {
         BigDecimal quantityCount = new BigDecimal( 0L );
         Boolean isHistorical = null;
 
-        List<GProcessCodes> gProcessCodeList= new ArrayList<>();
+        //List<GProcessCodes> gProcessCodeList= new ArrayList<>(); commenting Unused variable causing lint issue
         List<String> businessUnits = businessUnitService.getBusinessUnitList( ipRecord.getBusinessUnit() );
         List<ProcessCodeIPCriteriaDTO> commonCriteriaFromProcess = new ArrayList();
         Map<String, ProcessCodeIPCriteriaDTO> commonCriteriaByProcessCode = new HashMap();
@@ -1524,21 +1524,16 @@ public class InspectionService {
             ipResult.setBlankInstMtsn( 0L );
             ipResult.setIsTextRevised( "F" );
             ipResult.setResultMtsn( 0L );
-            if("R".equals( ipResult.getCritType() )) {
-                if (commonCriteriaByProcessCode != null) {
-                    ipResult.setProcessSpec(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessSpec());
-                    ipResult.setProcessCategory(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessCategory());
-                }
+            if("R".equals( ipResult.getCritType() ) && commonCriteriaByProcessCode != null) {
+                ipResult.setProcessSpec(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessSpec());
+                ipResult.setProcessCategory(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessCategory());
             }
-            if ("S".equals( ipResult.getCritType() )) {
-                if (dto.getProcessCode() != null) {
-                    GProcessCodes processCodeDetails = gProcessCodesDAO.getProcessCode(dto.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false);
-                    if (processCodeDetails != null) {
-                        ipResult.setProcessSpec(processCodeDetails.getProcessSpec());
-                        ipResult.setProcessCategory(processCodeDetails.getProcessCategory());
-                    }
+            if ("S".equals( ipResult.getCritType() ) && dto.getProcessCode() != null) {
+                GProcessCodes processCodeDetails = gProcessCodesDAO.getProcessCode(dto.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false);
+                if (processCodeDetails != null) {
+                    ipResult.setProcessSpec(processCodeDetails.getProcessSpec());
+                    ipResult.setProcessCategory(processCodeDetails.getProcessCategory());
                 }
-
             }
             if ( !"H".equals( ipResult.getCritType() ) ) {
                 //TIPQA doesn't save hidden criteria in IP_RESULT
@@ -7064,7 +7059,7 @@ public class InspectionService {
                     groupByFieldValue = ipRecord.getPartNumber();
                     break;
             }
-            if(!StringHelper.isNullorEmpty(groupByFieldValue)) {
+            if(!isNullorEmpty(groupByFieldValue)) {
                 if(ipRecordsByGroup.get(groupByFieldValue) == null) {
                     ipRecordsByGroup.put(groupByFieldValue, new ArrayList<>());
                 }

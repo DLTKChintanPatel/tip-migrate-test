@@ -1,4 +1,4 @@
-// LINT_TAG 7F6ACE5469535FA0AB96F00A2BD09E4C908747C4DC7182E7249F16744B0E8F37
+// LINT_TAG C99682F7455E57C7CA19BF9B39597BB95306F583EFCC9A015A17DEE466561755
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -3195,34 +3195,34 @@ public class InspectionDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("inspStatus", "C"));
-        if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
+        if(!isNullorEmpty(req.getWorkOrder())) {
             cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
         }
-        if(!StringHelper.isNullorEmpty(req.getPartNumber())) {
+        if(!isNullorEmpty(req.getPartNumber())) {
             cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
         }
-        if(!StringHelper.isNullorEmpty(req.getOperationCode())) {
+        if(!isNullorEmpty(req.getOperationCode())) {
             cr.add(Restrictions.eq("operationCode", req.getOperationCode()));
         }
-        if(!StringHelper.isNullorEmpty(req.getFactoryCode())) {
+        if(!isNullorEmpty(req.getFactoryCode())) {
             cr.add(Restrictions.eq("factoryCode", req.getFactoryCode()));
         }
-        if(!StringHelper.isNullorEmpty(req.getWorkCenter())) {
+        if(!isNullorEmpty(req.getWorkCenter())) {
             cr.add(Restrictions.eq("workCenter", req.getWorkCenter()));
         }
-        if(!StringHelper.isNullorEmpty(req.getCommodityCode())) {
+        if(!isNullorEmpty(req.getCommodityCode())) {
             cr.add(Restrictions.eq("commRefNum", req.getCommodityCode()));
         }
-        if(!StringHelper.isNullorEmpty(req.getPartGroup())) {
+        if(!isNullorEmpty(req.getPartGroup())) {
             cr.add(Restrictions.eq("partGroup", req.getPartGroup()));
         }
-        if(!StringHelper.isNullorEmpty(req.getProject())) {
+        if(!isNullorEmpty(req.getProject())) {
             cr.add(Restrictions.eq("project", req.getProject()));
         }
-        if(!StringHelper.isNullorEmpty(req.getLocationCode())) {
+        if(!isNullorEmpty(req.getLocationCode())) {
             cr.add(Restrictions.eq("location", req.getLocationCode()));
         }
-        if(!StringHelper.isNullorEmpty(req.getProgramCode())) {
+        if(!isNullorEmpty(req.getProgramCode())) {
             cr.add(Restrictions.eq("programCode", req.getProgramCode()));
         }
         cr.add(Restrictions.ge("dateCompleted", req.getDateFrom()));
