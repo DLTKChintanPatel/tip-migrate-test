@@ -10,6 +10,8 @@
 			 as a fast find query for SR Master Query.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
    desc: show options for Contains In List for MRP Status, Supplier Status, Part Number Status, Capability code and Survey Approval Class in query builder of SM
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

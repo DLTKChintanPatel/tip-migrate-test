@@ -8,6 +8,8 @@
        desc: Add Inventory Item Number in Query Builder for traceable configuration upper level
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

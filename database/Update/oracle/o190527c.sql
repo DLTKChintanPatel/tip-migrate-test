@@ -9,6 +9,8 @@
  New Fields: Add additional items for Query Builder
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

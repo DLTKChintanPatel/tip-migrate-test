@@ -8,6 +8,8 @@
        desc: Add DISCREPANCY_DESC and DISPOSITION_DESC column to NC_TYPE_EXT and NC_TYPE_EXT_HIST table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: Add column ALLOW_SHOW_SQL_FOR_REPORT to the AC_SECURITY_GROUP_EXT 
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

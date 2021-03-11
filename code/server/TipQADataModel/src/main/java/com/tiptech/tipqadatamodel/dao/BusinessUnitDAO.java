@@ -301,8 +301,8 @@ public class BusinessUnitDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<MasterBUDTO> getBU(String loginId) {
-        
+    public List<MasterBUDTO> getBU(String loginId, boolean onlyBuAccess) {
+
         List<MasterBUDTO> response = new ArrayList();
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
@@ -313,6 +313,9 @@ public class BusinessUnitDAO extends BaseDAO {
                 + "       ON A.BUSINESS_UNIT   = B.BUSINESS_UNIT \n"
                 + "       AND B.R_STATUS = 'A' \n"
                 + "  WHERE A.LOGINID  = :loginId");
+        if(onlyBuAccess) {
+            sql.append(" AND A.ALLOW_BU_ACCESS = 'T' ");
+        }
 
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("loginId", loginId);

@@ -8,6 +8,8 @@
        desc: New column ALLOW_DENY_APQ_TYPE in Table AC_SECURITY_GROUP_EXT
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

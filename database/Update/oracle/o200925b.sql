@@ -8,6 +8,8 @@
        desc: Insert APQ_PWADMIN records for exisiting Security Groups from AC_SECURITY_GROUP
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

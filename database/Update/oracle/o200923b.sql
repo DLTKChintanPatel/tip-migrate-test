@@ -8,6 +8,8 @@
        desc: New process History Table APQ_RECORD_HIST
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -9,6 +9,8 @@
  New Fields: PROMPT_TO_ASSOCIATE_INVENTORY
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -1,4 +1,4 @@
-// LINT_TAG 962B24660DE1860CB2BA3E050F4AF7ABE1BCF21A3E7556DB4C0E93C8F4D5E7FC
+// LINT_TAG 8A39F94FFB2BC55FF6C469B6D0F6A0710A34D9D80E3C4D5CFE9A290E885F0F54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1088,17 +1088,34 @@ public class ShopFloorDAO extends BaseDAO {
         List<SnSpecInstructions> response = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder( 512 );
-        sql.append( "SELECT DISTINCT SI.* \n"
-                + " FROM SN_TRANS_SPEC_INST_REL SREL \n"
-                + " LEFT JOIN SN_SPEC_INSTRUCTIONS SI \n"
-                + " ON (    SI.SPEC_INST_SN = SREL.SPEC_INST_SN \n"
-                + " AND SI.SPEC_INST_REV = SREL.SPEC_INST_REV \n"
-                + " AND SI.BUSINESS_UNIT = SREL.BUSINESS_UNIT) \n"
-                + " LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT SIEXT \n"
-                + " ON (    SIEXT.SPEC_INST_SN = SREL.SPEC_INST_SN \n"
-                + " AND SIEXT.SPEC_INST_REV = SREL.SPEC_INST_REV \n"
-                + " AND SIEXT.BUSINESS_UNIT = SREL.BUSINESS_UNIT) \n"
-                + " WHERE SREL.SNSN = :snSn AND SREL.REVISION = :rev AND SREL.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("SELECT DISTINCT SI.SPEC_INST_SN, \n");
+        sql.append("                SI.SPEC_INST_REV, \n");
+        sql.append("                SI.PART_NUMBER, \n");
+        sql.append("                SI.OPERATION_CODE, \n");
+        sql.append("                SI.SPEC_INST_ORDER, \n");
+        sql.append("                SI.SPEC_INST_MTSN, \n");
+        sql.append("                SI.ATTACHMENT_GRP, \n");
+        sql.append("                SI.DATE_MODIFIED, \n");
+        sql.append("                SI.WHO_MODIFIED, \n");
+        sql.append("                SI.R_STATUS, \n");
+        sql.append("                SI.BUSINESS_UNIT, \n");
+        sql.append("                SI.ROUTE_CODE, \n");
+        sql.append("                SI.WORK_ORDER, \n");
+        sql.append("                SI.STEP_ORDER, \n");
+        sql.append("                SI.ATTACHMENT_GRP_VIEWABLE, \n");
+        sql.append("                SI.STEP_ORDER_SUB, \n");
+        sql.append("                SI.SN_SPEC_INSTRUCTIONS_PK, \n");
+        sql.append("                SI.PART_REVISION \n");
+        sql.append(" FROM SN_TRANS_SPEC_INST_REL SREL \n");
+        sql.append(" LEFT JOIN SN_SPEC_INSTRUCTIONS SI \n");
+        sql.append(" ON (    SI.SPEC_INST_SN = SREL.SPEC_INST_SN \n");
+        sql.append(" AND SI.SPEC_INST_REV = SREL.SPEC_INST_REV \n");
+        sql.append(" AND SI.BUSINESS_UNIT = SREL.BUSINESS_UNIT) \n");
+        sql.append(" LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT SIEXT \n");
+        sql.append(" ON (    SIEXT.SPEC_INST_SN = SREL.SPEC_INST_SN \n");
+        sql.append(" AND SIEXT.SPEC_INST_REV = SREL.SPEC_INST_REV \n");
+        sql.append(" AND SIEXT.BUSINESS_UNIT = SREL.BUSINESS_UNIT) \n");
+        sql.append(" WHERE SREL.SNSN = :snSn AND SREL.REVISION = :rev AND SREL.BUSINESS_UNIT = :businessUnit \n");
         
         if (isNull(planNumber)) {
             sql.append(" AND SIEXT.PLAN_NUMBER = 0 \n" );
@@ -2897,7 +2914,7 @@ public class ShopFloorDAO extends BaseDAO {
         return queryList(SnCustomData.class, conditions);
     }
 
-    public List<DataSegmentExportDTO> getDataSegmentExportListing(QueryOptionsDTO qOptions, String businessUnit) {
+    public List<DataSegmentExportDTO> getDataSegmentExportListing(QueryOptionsDTO qOptions, String businessUnit) throws SQLException {
         StringBuilder sql = new StringBuilder(4096);
         getSelectListForDataSegmentExportQuery(sql);
 

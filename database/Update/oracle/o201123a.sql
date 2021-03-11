@@ -8,6 +8,8 @@
        desc: Add columns to the SFE_WORK_ORDER_GROUPS, SFE_WORK_ORDER_GROUPS_HIST and SN_TRANS_HIST table
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

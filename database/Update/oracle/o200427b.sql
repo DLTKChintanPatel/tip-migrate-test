@@ -7,6 +7,8 @@
       issue: TQ-2345
        desc: Add REVISION_CHANGED column in sepcific instruction extension table
 */
+
+set serveroutput on;
 set define off;
 
 DECLARE 

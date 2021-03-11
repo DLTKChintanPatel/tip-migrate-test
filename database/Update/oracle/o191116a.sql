@@ -8,6 +8,8 @@
        desc: Add column to hold notification template for email change, WR 38440
  New Fields:
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

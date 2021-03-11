@@ -8,6 +8,8 @@
        desc: Added IS_LOCKED and CAN_FLOW_OVER field to the G_UI_RECORDS_TO_ELEMENTS table
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

@@ -8,6 +8,8 @@
        desc: Add QTY_RETURNED to support Oracle interface Returns functionality
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

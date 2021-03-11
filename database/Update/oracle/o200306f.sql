@@ -8,6 +8,8 @@
        desc: Add BATCH_NUMBER field in SN_TRANS_HIST, SN_CUSTOM_DATA, SN_CUST_DATA_CALC_HIST and SN_TRANS_HIST_AUDIT
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

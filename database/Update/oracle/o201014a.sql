@@ -8,6 +8,8 @@
    desc: ADD Task Assign to at APQ query builder
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

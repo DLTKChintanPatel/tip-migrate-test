@@ -8,6 +8,8 @@
        desc: Added STOCK_ROOM and GTYPE in TCM_SETUP table
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

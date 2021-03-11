@@ -8,6 +8,8 @@
        desc: Add APQ_TYPE_RPT_TYPE_REL Table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

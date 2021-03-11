@@ -1,4 +1,4 @@
-// LINT_TAG 6EBD08F0A3DB1A4E8421186AD41D670F00CC47456E569979EF4B33BF5269AA32
+// LINT_TAG FA817DBB2ECD46470EBF3D5EA3EA4251D6893A73EB1D125C68B05A10FFD736D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,6 +117,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -967,16 +968,42 @@ public class ShopFloorController {
         BaseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = shopFloorService.massUpdateWorkInstructionForWorkOrder(req);
-                String step = req.getSpecificInstruction().getStepOrder().toString();
+                List<GWorkOrders> requestWorkOrderList = new ArrayList<>();
                 for (GWorkOrders r : req.getWorkOrderList()) {
+                    GWorkOrders workOrder = new GWorkOrders();
+                    BeanUtils.copyProperties(r, workOrder);
+                    requestWorkOrderList.add(workOrder);
+                }
+                response = shopFloorService.massUpdateWorkInstructionForWorkOrder(req);
+                boolean updatingChangeEventParentWorkOrder = req.getChangeEventParentWorkOrder() != null && !req.getChangeEventParentWorkOrder().isEmpty();
+                if (!updatingChangeEventParentWorkOrder) {
+                    // To not changing previous behaviour
+                    requestWorkOrderList = req.getWorkOrderList();
+                }
+                String step = req.getSpecificInstruction() != null ? req.getSpecificInstruction().getStepOrder().toString(): "";
+                for (GWorkOrders r : requestWorkOrderList) {
                     final String businessUnit = r.getBusinessUnit();
-                    WorkOrderUpdateNotificationDTO payload = 
+                    WorkOrderUpdateNotificationDTO payload =
                             new WorkOrderUpdateNotificationDTO();
                     payload.setWorkOrderInfo(r);
-                    payload.setForWOInst(true);
+                    if (!updatingChangeEventParentWorkOrder) {
+                        payload.setForWOInst(true);
+                        payload.setOperationStep(step);
+                    } else if (r.getChangeEventParentWorkOrder() == null) {
+                        // then the work order r was added to parent work order and its approval status is now new
+                        payload.setForApprStatus(false);
+                        payload.setFromChangeEvent(true);
+                        payload.setRoutingRev(r.getRouteRev() + 1);
+                        payload.setWorkOrderRevision(r.getWorkOrderRevision() + 1);
+                        payload.setChangeEventNum(r.getChangeEventNum() + 1);
+                    } else {
+                        // then the work order r was added to parent work order and its approval status is now Approved
+                        payload.setForApprStatus(true);
+                        payload.setFromChangeEvent(false);
+                        payload.setRoutingRev(r.getRouteRev() + 1);
+                        payload.setWorkOrderRevision(r.getWorkOrderRevision() + 1);
+                    }
                     payload.setAuthorInfo(userInfo);
-                    payload.setOperationStep(step);
                     pushNotificationService.publish(businessUnit, payload);
                 }
             }

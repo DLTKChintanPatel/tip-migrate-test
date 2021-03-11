@@ -8,6 +8,8 @@
        desc: New Table APQ_GRP_TO_ATTACH
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

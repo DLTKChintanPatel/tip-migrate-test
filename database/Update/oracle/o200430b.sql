@@ -8,6 +8,8 @@
        desc: Adding Cure Step Order and Cure Sub Step Order to SN LOWER LEVEL EXT table
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

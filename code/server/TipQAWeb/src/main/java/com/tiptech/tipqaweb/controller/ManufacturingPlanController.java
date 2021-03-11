@@ -1,12 +1,14 @@
-// LINT_TAG AAEA43AEF911583DE2F23B402E106503E47CD1A8D3F90B03908BE1985B0E2DE7
+// LINT_TAG 83C1675944D490EAFB68F5702B552B3DB7E4884DBC66176177B89354497267D4
 package com.tiptech.tipqaweb.controller;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
@@ -406,14 +408,19 @@ public class ManufacturingPlanController {
     }
 
     @RequestMapping(value = "gd/cancelChangeEvent", method = RequestMethod.PUT)
-    public BaseDTO cancelChangeEvent(@RequestBody CancelChangeEventRequestDTO request) throws Throwable {
-        BaseDTO response = null;
+    public WorkInstChangeEventResponseDTO cancelChangeEvent(@RequestBody CancelChangeEventRequestDTO request) throws Throwable {
+        WorkInstChangeEventResponseDTO response = null;
         try{
             if(request != null && request.validate()) {
                 response = manufacturingPlanService.cancelChangeEvent(request);
+                if(response.getApprovedWorkOrders() != null) {
+                    for(GWorkOrders wo: response.getApprovedWorkOrders()) {
+                        publishWorkOrderApprovedNotification(wo);
+                    }
+                }
             }
         } catch(Exception e) {
-            response = new BaseDTO();
+            response = new WorkInstChangeEventResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }
@@ -507,13 +514,12 @@ public class ManufacturingPlanController {
                     workOrderRequest.setWorkOrder(request.getWorkOrder());
                     workOrderRequest.setBusinessUnit(request.getBusinessUnit());
                     GWorkOrders wo = workOrderService.getWorkOrder(workOrderRequest).getWorkOrder();
-                    String businessUnit = wo.getBusinessUnit();
-                    WorkOrderUpdateNotificationDTO payload
-                            = new WorkOrderUpdateNotificationDTO();
-                    payload.setWorkOrderInfo(wo);
-                    payload.setAuthorInfo(userInfo);
-                    payload.setForApprStatus(true);
-                    pushNotificationService.publish(businessUnit, payload);
+                    publishWorkOrderApprovedNotification(wo);
+                    if(response.getUpdatedChildWorkOrders() != null) {
+                        for(GWorkOrders childWo: response.getUpdatedChildWorkOrders()) {
+                            publishWorkOrderApprovedNotification(childWo);
+                        }
+                    }
                 }
             }
         } catch(Throwable e){
@@ -565,14 +571,12 @@ public class ManufacturingPlanController {
                     response = manufacturingPlanService.UpdateReadyForApprovalStatus(request);
                 }
                 if (request.getPlanItem().equals("WORK ORDER") && "APPROVED".equals(response.getgWorkOrderResponse().getPlanApprovalStatus())) {
-                    GWorkOrders wo = response.getgWorkOrderResponse();
-                    String businessUnit = wo.getBusinessUnit();
-                    WorkOrderUpdateNotificationDTO payload
-                            = new WorkOrderUpdateNotificationDTO();
-                    payload.setWorkOrderInfo(wo);
-                    payload.setAuthorInfo(userInfo);
-                    payload.setForApprStatus(true);
-                    pushNotificationService.publish(businessUnit, payload);
+                    publishWorkOrderApprovedNotification(response.getgWorkOrderResponse());
+                    if(response.getUpdatedChildWorkOrders() != null) {
+                        for(GWorkOrders wo: response.getUpdatedChildWorkOrders()) {
+                            publishWorkOrderApprovedNotification(wo);
+                        }
+                    }
                 }
                 manufacturingPlanService.applyApprovalToWOs(request, response);
             }
@@ -713,6 +717,16 @@ public class ManufacturingPlanController {
             logger.error(e.getMessage(), e);
         }
         return response;
+    }
+
+    private void publishWorkOrderApprovedNotification(GWorkOrders workOrder) throws JsonProcessingException {
+        String businessUnit = workOrder.getBusinessUnit();
+        WorkOrderUpdateNotificationDTO payload = new WorkOrderUpdateNotificationDTO();
+        payload.setWorkOrderInfo(workOrder);
+        payload.setAuthorInfo(userInfo);
+        payload.setForApprStatus(true);
+        payload.setWorkOrderRevision(workOrder.getWorkOrderRevision());
+        pushNotificationService.publish(businessUnit, payload);
     }
 
 }

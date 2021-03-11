@@ -1,4 +1,4 @@
-// LINT_TAG 7A85DBA380C3C97E0DD9789ACDA82DCECB4BC89094902464D9B3414AACDFA162
+// LINT_TAG 2834A443FCBCA9B52420989ED62D55EFCE72AF840E1359693AF3CA78D365C5E0
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -7,6 +7,8 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
 import java.math.BigDecimal;
+import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.Date;
 
 public class DataSegmentExportDTO {
@@ -58,7 +60,7 @@ public class DataSegmentExportDTO {
 
     }
 
-    public DataSegmentExportDTO(Object[] element) {
+    public DataSegmentExportDTO(Object[] element) throws SQLException {
         int i = 0;
         this.workOrder = (String) element[i++];
         this.partNumber = (String) element[i++];
@@ -85,7 +87,16 @@ public class DataSegmentExportDTO {
         this.elementRevision = element[i] != null ? ((BigDecimal) element[i]).longValue() : null;
         i++;
         this.elementLabel = (String) element[i++];
-        this.attributes = (String) element[i++];
+
+        //Attribute column value fetched as string in sql and fetched as clob in oracle
+        if(element[i] != null && element[i].getClass() == String.class) {
+            this.attributes = (String) element[i];
+        } else if(element[i] != null) {
+            Clob clobObject = (Clob) element[i];
+            String clobString = clobObject.getSubString(1, (int) clobObject.length());
+            this.attributes = clobString;
+        }
+        i++;
         this.textVal = (String) element[i++];
         this.numberVal = element[i] != null ? (BigDecimal) element[i] : null;
         i++;

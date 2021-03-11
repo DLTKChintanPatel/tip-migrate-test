@@ -8,6 +8,8 @@
        desc: Increse the size of a field
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

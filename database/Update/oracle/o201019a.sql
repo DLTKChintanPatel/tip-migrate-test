@@ -8,6 +8,8 @@
        desc: Populating CA_TYPE_EXT and CA_TYPE_EXT_HIST with missing records.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: Add APPLIES_TO_TC and APPLIES_TO_MFG_PLAN fields to G_OPERATION
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

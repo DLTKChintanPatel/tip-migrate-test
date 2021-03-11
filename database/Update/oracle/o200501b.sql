@@ -8,6 +8,8 @@
        desc: Remove erroneous data from and add Unique Index to RI_COMM_TO_CRIT_EXT
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

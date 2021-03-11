@@ -8,6 +8,8 @@
    desc: UPDATE JOIN_TEXT FOR SFE_WORK_ORDER_GROUPS IN Q_JOIN
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

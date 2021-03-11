@@ -8,6 +8,8 @@
        desc: Updating ALW_USR_TO_USE_FREEFORM_DATASET to match ALLOW_DASHBOARD_CONFIG field
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

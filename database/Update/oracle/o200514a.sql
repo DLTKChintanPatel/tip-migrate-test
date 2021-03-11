@@ -8,6 +8,8 @@
    desc:  Add ELEMENT_SPEC_DATA field in G_UI_RECORDS_TO_ELEMENTS
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

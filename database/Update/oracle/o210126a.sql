@@ -8,6 +8,8 @@
    desc: Add null constraint for PERSONNEL_ID column in STG_PERSONNEL_BUM_JOB column
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

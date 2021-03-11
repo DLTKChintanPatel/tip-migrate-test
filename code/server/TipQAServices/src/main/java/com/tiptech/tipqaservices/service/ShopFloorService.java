@@ -1,4 +1,4 @@
-// LINT_TAG BDEF1C64887D552FA73EED0E2FB30A69C9EB89F24A69566FE44A8E69F1FAC860
+// LINT_TAG 2BCCD8511E5A92173BF76E9B2AADA2D4E480A36B79EFAEAE7BD5EF36C9551271
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1212,33 +1212,14 @@ public class ShopFloorService {
             operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
         }
 
-        if (!instructions.isEmpty() && isNull(gWorkOrders) && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())
-                && !includeSpecInstWithPlanZeroForCommonOperation(operationCode)) {
-            final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(req.getPlanNumber(), req.getPlanRevision(), buList);
-            instructions = instructions.stream()                
-                .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
-                .collect(Collectors.toList());
+        if (!instructions.isEmpty()) {
+            List<SnSpecInstructions> filteredSnSpecInstructions = filterSpecInstByPlan(req.getPlanNumber(), req.getPlanRevision(), operationCode, instructions, buList);
+            if (!isNull(gWorkOrders) && filteredSnSpecInstructions.isEmpty()) {
+                filteredSnSpecInstructions = filterSpecInstByPlan(gWorkOrders.getPlanNumber(), gWorkOrders.getPlanRevision(), operationCode, instructions, buList);
+            }
+            instructions = filteredSnSpecInstructions;
         }
 
-        // Work Order, Step Order and Step Order Sub is enough to get Specific Instructions. Hence removing the usage of work order's plan number and plan revision.
-
-        /*if (!instructions.isEmpty() && !isNull(gWorkOrders)) {
-            List<Long> specInstSnList = instructions.stream().map(SnSpecInstructions::getSpecInstSn).collect(Collectors.toList());
-            final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecInstructionExtByInstSnAndPlan(gWorkOrders.getPlanNumber(), gWorkOrders.getPlanRevision(), specInstSnList, buList);
-            if (instructionsExt != null && !instructionsExt.isEmpty()) {
-                instructions = instructions.stream()
-                        .filter(inst -> instructionsExt.stream().filter(ext -> (ext.getSpecInstSn() == inst.getSpecInstSn() && ext.getSpecInstRev() == inst.getSpecInstRev())).findFirst().isPresent())
-                        .collect(Collectors.toList());
-                for(SnSpecInstructions inst: instructions) {
-                    for(SnSpecInstructionsExt ext: instructionsExt) {
-                        if(ext.getSpecInstSn() == inst.getSpecInstSn() && ext.getSpecInstRev() == inst.getSpecInstRev()) {
-                            PropertyHelper.copyProperties( ext, inst );
-                            break;
-            }
-        }
-                }
-            }
-        }*/
         List<SnSpecInstructions> filteredInstructions = new ArrayList<>();
         
         for (SnSpecInstructions temp : instructions) {
@@ -4024,16 +4005,13 @@ public class ShopFloorService {
             operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), businessUnitList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
         }
 
-        if (!instructionList.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())
-                && !includeSpecInstWithPlanZeroForCommonOperation(operationCode)) {
-            final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
-            instructionList = instructionList.stream()
-                    .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent())
-                    .collect(Collectors.toList());
-            instructionList.stream().forEach(inst -> {
-                inst.setPlanNumber(req.getPlanNumber());
-                inst.setPlanRevision(req.getPlanRevision());
-            });
+        if (!instructionList.isEmpty()) {
+            GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
+            List<SnSpecInstructions> filteredSnSpecInstructions = filterSpecInstByPlan(req.getPlanNumber(), req.getPlanRevision(), operationCode, instructionList, businessUnitList);
+            if (!isNull(workOrder) && filteredSnSpecInstructions.isEmpty()) {
+                filteredSnSpecInstructions = filterSpecInstByPlan(workOrder.getPlanNumber(), workOrder.getPlanRevision(), operationCode, instructionList, businessUnitList);
+            }
+            instructionList = filteredSnSpecInstructions;
         }
 
        response.setSpecInstructionList(instructionList);
@@ -5013,8 +4991,10 @@ public class ShopFloorService {
         
         GUiElements eventElement = customElementDao.getUiElementByPk(request.getgUiElementPk());
         Clob clob = eventElement.getAttributes();
-        String clobString = clob.getSubString(1, (int) clob.length());
-        response.setAttribute(clobString);
+        if(clob != null ) {
+            String clobString = clob.getSubString(1, (int) clob.length());
+            response.setAttribute(clobString);
+        }
         response.setgOperationPk(request.getgOperationPk());
         response.setgUiElementsPk(request.getgUiElementPk());
         timeLapseDataListForBatch.forEach((n) -> n.setGridRows(gridRows));
@@ -6032,6 +6012,43 @@ public class ShopFloorService {
         memoReq.setBusinessUnit(segmentRecord.getBusinessUnit());
         MemoResponseDTO memoRes = memoService.getMemoText(memoReq, segmentRecord.getBusinessUnit());
         segmentRecord.setSpcDataEntryText(memoRes.getText());
+    }
+
+    private List<SnSpecInstructions> filterSpecInstByPlan(long planNumber, long planRevision, GOperation operationCode, List<SnSpecInstructions> instructionList, List<String> businessUnitList) {
+        long filterPlanNumber = planNumber;
+        long filterPlanRevision = planRevision;
+
+        boolean includeSpecInstWithPlanZero = includeSpecInstWithPlanZeroForCommonOperation(operationCode);
+        if (includeSpecInstWithPlanZero) {
+            filterPlanNumber = 0;
+            filterPlanRevision = 0;
+        }
+
+        List<SnSpecInstructions> filteredSpecificInstructions = new ArrayList<>();
+        filterSpecInstBySpecInstSn(filterPlanNumber, filterPlanRevision, filteredSpecificInstructions, instructionList, businessUnitList);
+
+        if (filteredSpecificInstructions.isEmpty() && (planNumber != filterPlanNumber || planRevision != filterPlanRevision)) {
+            filterSpecInstBySpecInstSn(planNumber, planRevision, filteredSpecificInstructions, instructionList, businessUnitList);
+        }
+
+        return filteredSpecificInstructions;
+    }
+
+    private void filterSpecInstBySpecInstSn(long planNumber, long planRevision, List<SnSpecInstructions> filteredSpecificInstructions, List<SnSpecInstructions> instructionList, List<String> businessUnitList) {
+        final List<SnSpecInstructionsExt> instructionsExtList = shopFloorDAO.getSpecificInstructionExtByPlan(planNumber, planRevision, businessUnitList);
+        Set<Long> snSpecExtSet = new HashSet<>();
+        for (SnSpecInstructionsExt instExt : instructionsExtList) {
+            snSpecExtSet.add(instExt.getSpecInstSn());
+        }
+        for (SnSpecInstructions specInst : instructionList) {
+            if (snSpecExtSet.contains(specInst.getSpecInstSn())) {
+                filteredSpecificInstructions.add(specInst);
+            }
+        }
+        for (SnSpecInstructions inst : filteredSpecificInstructions) {
+            inst.setPlanNumber(planNumber);
+            inst.setPlanRevision(planRevision);
+        }
     }
 }
 

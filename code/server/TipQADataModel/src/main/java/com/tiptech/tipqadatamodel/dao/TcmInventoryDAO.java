@@ -1,4 +1,4 @@
-// LINT_TAG 87E219614F2B91AA41DFB5282D18DCF2FE2306B7660C61A1143C7351086C421A
+// LINT_TAG D1E4A1D676ECAFCBE9AD167EB6234ECDD938C5C2142F612D24A418688158BD2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
+import com.tiptech.tipqadatamodel.dto.ImMaterialAllocationTransactionInDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
@@ -26,15 +27,16 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
-import com.tiptech.tipqadatamodel.dto.ImMaterialAllocationTransactionInDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -53,8 +55,6 @@ import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
-import org.hibernate.Transaction;
-import org.springframework.beans.BeanUtils;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -768,7 +768,7 @@ public class TcmInventoryDAO extends BaseDAO{
                 return null;
             }
             StringBuilder sql = new StringBuilder(1024);
-            sql.append("SELECT *");
+            sql.append("SELECT INVENTORY_ITEM_NUMBER ");
             sql.append("    FROM   IM_MATERIAL_ALLOCATION ");
             sql.append(" WHERE INVENTORY_ITEM_NUMBER = :inventoryItemNumber");
             
@@ -781,7 +781,7 @@ public class TcmInventoryDAO extends BaseDAO{
             MaterialAllocationDTO matAlloc = new MaterialAllocationDTO();
             if(!isNull(queryResponse) && !queryResponse.isEmpty()) {
                 Object item[] = queryResponse.get(0);
-                matAlloc.setInventoryItemNumber((String) item[2]);
+                matAlloc.setInventoryItemNumber((String) item[0]);
                 return matAlloc;
             } else {
                 return null;

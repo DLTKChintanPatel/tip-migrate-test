@@ -8,6 +8,8 @@
        desc: Drop GROUP_NOTE_MTSN and GROUP_NOTE_ATTACH_GRP from SN_TRANS_HIST table
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

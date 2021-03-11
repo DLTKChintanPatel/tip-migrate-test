@@ -151,8 +151,11 @@ public class SupplierPerformanceNonconformanceService {
                                         !isNull(nc.getSiteCode()) && nc.getSiteCode().equals(supplierSite))
                                     .collect(Collectors.toList());
             if ((!isNull(ncSiteTransactions)) && (ncSiteTransactions.size() > 0)) {
+                spSiteRatingResult.getNcRate().setActivity(SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.ACTIVITY_NC);
                 calculateNcRating(srSetup, spSiteRatingResult, ncSiteTransactions);
 
+            } else {
+                spSiteRatingResult.getNcRate().setActivity(SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE);
             }
     }
     

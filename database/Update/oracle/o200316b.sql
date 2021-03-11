@@ -8,6 +8,8 @@
        desc: Adding NC Listing to NC Menu Item Access
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

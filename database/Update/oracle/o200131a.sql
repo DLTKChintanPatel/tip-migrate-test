@@ -9,6 +9,8 @@
  New Fields: HOST_MRP_TYPE
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

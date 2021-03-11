@@ -8,6 +8,8 @@
        desc: Add R_STATUS to STG_ASL_STATUS
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

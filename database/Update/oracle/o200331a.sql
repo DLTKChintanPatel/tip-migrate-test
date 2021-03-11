@@ -8,6 +8,8 @@
        desc: Add HOST_SERIAL_LOT_SUB_KEY to STG_SERIAL_NUM
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: Adding menu item entries for APQ parents
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

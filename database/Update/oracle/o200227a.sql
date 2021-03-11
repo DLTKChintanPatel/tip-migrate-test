@@ -8,6 +8,8 @@
        desc: Add DATE_REVISED, REVISED_BY column in SPC_MACHINES, G_FINDING_CODES table.  
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

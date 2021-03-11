@@ -8,6 +8,8 @@
    desc: UPDATE JOIN_TEXT FOR RI,GT CUSTOM_DATA table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

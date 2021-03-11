@@ -8,6 +8,8 @@
        desc: Sync G_ROUTE_OPERATION_STEPS records for Manufacturing Plans with G_OPERATION records
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -1,4 +1,4 @@
-// LINT_TAG 86BB12369FFF7503C00683B119D84878ABA389C2AF79A0628ABF056C8B2540F4
+// LINT_TAG DB8D59610871293F2AFB9D5214C3ABEF9A6C2166447164A362249D471A743C25
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -577,7 +577,7 @@ public class GtProcessDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(4096);
         
         if (isSelectAll) {
-            sql.append("SELECT GT_MASTER.*");
+            sql.append("SELECT GT_MASTER.*"); // We shouldn't be doing this, but this does not appear to be used anywhere except to provide visible SQL to the user
         } else {
             gtMasterDAO.gtMasterSelect(sql);
         }

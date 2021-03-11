@@ -1,4 +1,4 @@
-// LINT_TAG 7326A51B7431FBA902F28FFA42E5DEDDEFA411A30FAA191209BBA2E31529733B
+// LINT_TAG 231B95EED969BFE846E48406381727765F862FDFFCDA6F6C991EB0958A7C9215
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,7 +76,35 @@ public class GRouteCodeDAO extends BaseDAO{
         
     public List<GRouteCode> getRouteCodeList (FindFormRouteCodeRequestDTO req, List<String> businessUnitList){
         StringBuilder sql = new StringBuilder(4092);
-        sql.append(" SELECT DISTINCT rc.*");
+        sql.append(" SELECT DISTINCT rc.ROUTE_CODE, ");
+        sql.append("rc.ROUTE_DESC, ");
+        sql.append("rc.ROUTE_REV, ");
+        sql.append("rc.R_STATUS, ");
+        sql.append("rc.WHO_MODIFIED, ");
+        sql.append("rc.DATE_MODIFIED, ");
+        sql.append("rc.BUSINESS_UNIT, ");
+        sql.append("rc.NCSN, ");
+        sql.append("rc.NCNUMBER, ");
+        sql.append("rc.NC_LETTER, ");
+        sql.append("rc.LINE_NUMBER, ");
+        sql.append("rc.ORIG_ROUTE_CODE, ");
+        sql.append("rc.WORK_ORDER, ");
+        sql.append("rc.MRP_ROUTE_REV, ");
+        sql.append("rc.SUPERSEDE_PREV, ");
+        sql.append("rc.HOST_MRP_TYPE, ");
+        sql.append("rc.HOST_ORGANIZATION, ");
+        sql.append("rc.HOST_LAST_IMPORT_DATE, ");
+        sql.append("rc.ROUTE_TYPE, ");
+        sql.append("rc.ROUTE_RELEASED, ");
+        sql.append("rc.ROUTE_NUMBER, ");
+        sql.append("rc.ROUTING_SEQUENCE_ID, ");
+        sql.append("rc.ALTERNATE, ");
+        sql.append("rc.G_ROUTE_CODE_PK, ");
+        sql.append("rc.PLAN_NUMBER, ");
+        sql.append("rc.PLAN_REVISION, ");
+        sql.append("rc.PLAN_APPROVAL_STATUS, ");
+        sql.append("rc.APPROVAL_MTSN, ");
+        sql.append("rc.ATTACH_GRP_APPR ");
         sql.append(" FROM G_ROUTE_CODE rc ");
         getRouteMaxRevisionJoinSql(sql, "rc");
         sql.append(" WHERE rc.BUSINESS_UNIT IN (:businessUnitList) ");
@@ -355,7 +383,32 @@ public class GRouteCodeDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT ");
         sql.append(" '' EMPTY1, '' EMPTY2, ");
-        sql.append(" rc.*");
+        sql.append("rc.ROUTE_CODE, ");
+        sql.append("rc.ROUTE_DESC, ");
+        sql.append("rc.ROUTE_REV, ");
+        sql.append("rc.R_STATUS, ");
+        sql.append("rc.WHO_MODIFIED, ");
+        sql.append("rc.DATE_MODIFIED, ");
+        sql.append("rc.BUSINESS_UNIT, ");
+        sql.append("rc.NCSN, ");
+        sql.append("rc.NCNUMBER, ");
+        sql.append("rc.NC_LETTER, ");
+        sql.append("rc.LINE_NUMBER, ");
+        sql.append("rc.ORIG_ROUTE_CODE, ");
+        sql.append("rc.WORK_ORDER, ");
+        sql.append("rc.MRP_ROUTE_REV, ");
+        sql.append("rc.SUPERSEDE_PREV, ");
+        sql.append("rc.HOST_MRP_TYPE, ");
+        sql.append("rc.HOST_ORGANIZATION, ");
+        sql.append("rc.HOST_LAST_IMPORT_DATE, ");
+        sql.append("rc.ROUTE_TYPE, ");
+        sql.append("rc.ROUTE_RELEASED, ");
+        sql.append("rc.ROUTE_NUMBER, ");
+        sql.append("rc.ROUTING_SEQUENCE_ID, ");
+        sql.append("rc.ALTERNATE, ");
+        sql.append("rc.G_ROUTE_CODE_PK, ");
+        sql.append("rc.PLAN_NUMBER, ");
+        sql.append("rc.PLAN_REVISION ");
         sql.append(" FROM G_ROUTE_CODE rc ");
 
 //        if(!StringHelper.isNullorEmpty(req.getOperationCode()) 
@@ -1197,7 +1250,36 @@ public class GRouteCodeDAO extends BaseDAO{
     
     public List<RouteCodeDTO> getRouteCodeFindFormList (FindFormRouteCodeRequestDTO req, List<String> businessUnitList){
         StringBuilder sql = new StringBuilder(4092);
-        sql.append(" SELECT DISTINCT rc.*, ");
+        sql.append(" SELECT DISTINCT ");
+        sql.append("rc.ROUTE_CODE, ");
+        sql.append("rc.ROUTE_DESC, ");
+        sql.append("rc.ROUTE_REV, ");
+        sql.append("rc.R_STATUS, ");
+        sql.append("rc.WHO_MODIFIED, ");
+        sql.append("rc.DATE_MODIFIED, ");
+        sql.append("rc.BUSINESS_UNIT, ");
+        sql.append("rc.NCSN, ");
+        sql.append("rc.NCNUMBER, ");
+        sql.append("rc.NC_LETTER, ");
+        sql.append("rc.LINE_NUMBER, ");
+        sql.append("rc.ORIG_ROUTE_CODE, ");
+        sql.append("rc.WORK_ORDER, ");
+        sql.append("rc.MRP_ROUTE_REV, ");
+        sql.append("rc.SUPERSEDE_PREV, ");
+        sql.append("rc.HOST_MRP_TYPE, ");
+        sql.append("rc.HOST_ORGANIZATION, ");
+        sql.append("rc.HOST_LAST_IMPORT_DATE, ");
+        sql.append("rc.ROUTE_TYPE, ");
+        sql.append("rc.ROUTE_RELEASED, ");
+        sql.append("rc.ROUTE_NUMBER, ");
+        sql.append("rc.ROUTING_SEQUENCE_ID, ");
+        sql.append("rc.ALTERNATE, ");
+        sql.append("rc.G_ROUTE_CODE_PK, ");
+        sql.append("rc.PLAN_NUMBER, ");
+        sql.append("rc.PLAN_REVISION, ");
+        sql.append("rc.PLAN_APPROVAL_STATUS, ");
+        sql.append("rc.APPROVAL_MTSN, ");
+        sql.append("rc.ATTACH_GRP_APPR, ");
         sql.append(" gmp.PART_NUMBER, ");
         sql.append(" gmp.PART_REVISION ");
         sql.append(" FROM G_ROUTE_CODE rc ");

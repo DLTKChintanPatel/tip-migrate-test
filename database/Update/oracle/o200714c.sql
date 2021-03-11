@@ -8,6 +8,8 @@
        desc: Add column MINIMUM_EXTENDED_COST and MAXIMUM_EXTENDED_COST in table NC_APPROVALS
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: Add field for IP inspection deletion security 
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

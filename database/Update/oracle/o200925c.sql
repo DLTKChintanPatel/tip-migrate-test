@@ -8,6 +8,8 @@
        desc: Add new column DATE_EFFECTIVENESS_DUE,DFLT_EFFECTIVENESS_DAYS,USE_DATE_EFFECTIVENSS_DUE in table CORRECT, CORRECT_HIST, CA_TYPE_EXT, CA_TYPE_EXT_HIST
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

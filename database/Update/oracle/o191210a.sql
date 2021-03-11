@@ -9,6 +9,8 @@
  New Fields: SN_TRANS_HIST_SNSN	, SERIAL_NUM
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

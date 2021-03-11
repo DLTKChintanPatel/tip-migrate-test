@@ -8,6 +8,8 @@
        desc: Add new columns REVISED_BY, DATE_REVISED,REVISION to SR_QIC_RANKS table and add new table SR_QIC_RANKS_AUDIT.     
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

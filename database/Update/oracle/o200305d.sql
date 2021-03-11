@@ -8,6 +8,8 @@
        desc: Add fields to query builder q_type_fields
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

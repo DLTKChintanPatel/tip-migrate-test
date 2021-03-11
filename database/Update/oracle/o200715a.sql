@@ -8,6 +8,8 @@
        desc: Add new column APPLIES_TO_SFE_IP, APPLIES_TO_SFE_SN and APPLIES_TO_SHOP_FLOOR in tables NC_TYPE_EXT and NC_TYPE_EXT_HIST
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

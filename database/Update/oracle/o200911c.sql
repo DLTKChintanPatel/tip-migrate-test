@@ -8,6 +8,8 @@
        desc: Added a BUSINESS_UNIT field to the Q_SAVED_QUERY table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
