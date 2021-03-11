@@ -3839,7 +3839,6 @@ SELECT_NC_LETTER=Please Select an NC Letter
 FIND_WORK_CENTER=Find Work Center
 TASK_PLAN_REQUIRED=Detail Task Planning Required for this line item
 USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL=The Currently Logged in user is not assigned to the Program or Project to Approval Relation for the Program or Project entered on the Identification Tab
-CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS=The inspection cannot be completed no Criteria Status entry on Criteria Code  (%1%).
 ALLOW_UPDATE_OF_QUANTITIES_FROM_THE_RECEIVING_INSPECTION_MAINTENANCE_SCREEN=Allow Update of Quantities from the Receiving Inspection Maintenance Screen
 ASSET_NUMBER_INVALID=A valid Asset Number is required
 VALIDATION_LEGEND=Validation Legend
@@ -9923,7 +9922,6 @@ ACTIVATE_SAMPLE_SIZE__0_OVERRIDE_PROCESSING=Activate 'Sample Size \= 0' override
 STANDARD_CAUSE_TEXT=Standard Cause Text
 ENTER_CAPABILITY_CODE=Please enter a Capability Code
 ADMINISTRATORS_SECURITY_GROUP=Administrator's Security Group
-MEASUREMENT_REQUIRED=Measure is required on criteria (%1%).
 PLEASE_ENTER_SKILL_LEVEL=Please Enter Skill Level before continuing.
 STEP_ORDER_NOTES=Step Order Notes
 ACTIVE_SKILL_LEVEL_EXIST=A duplicate active Skill Level record already exist in the database. Please re-enter.
@@ -10237,3 +10235,6 @@ NO_ROUTING_EXISTS_FOR_WORK_ORDER_STEP = No Routing exists for this Work Order to
 CHANGE_DEFAULT_BU_FIRST = Please change default business unit before changing access settings.
 OP_STEP_ROUTING_WARN=This Step Order / Sub Step Order does not exist on the routing. Do you wish to continue?
 OP_STEP_ROUTING_ERROR=The Step Order / Sub Step Order entered does not exist on the Routing associated with the Work Order
+PLEASE_ENTER_VALID_WAREHOUSE = Please enter a valid Warehouse.MEASUREMENT_REQUIRED = Measurement is required on criteria (%1%).
+CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS=The inspection cannot be completed. No Criteria Status entry on Criteria Code  (%1%).
+
