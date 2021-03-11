@@ -1,4 +1,4 @@
-// LINT_TAG 2A0451CBE9CB9F6FB12D99978B759740E4403CE0F810F3C801CBE316CB471973
+// LINT_TAG 46D174FE3B90A7E10FC00156EB36704A7CD18182211FD94DF29278EC5CABB6A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,6 +77,11 @@ public class FaiDTO extends BaseDTO {
     private String factoryCode;
     private String rStatus;
     private String faiScope; // for sending memo text when changed
+
+    // For Creating FAI related to Ip record
+    private String typeCode;
+    private Long typeRev;
+
 
     public FaiDTO () {
     }
@@ -475,5 +480,21 @@ public class FaiDTO extends BaseDTO {
 
     public boolean validate () {
         return true;
+    }
+
+    public String getTypeCode() {
+        return typeCode;
+    }
+
+    public void setTypeCode(String typeCode) {
+        this.typeCode = typeCode;
+    }
+
+    public Long getTypeRev() {
+        return typeRev;
+    }
+
+    public void setTypeRev(Long typeRev) {
+        this.typeRev = typeRev;
     }
 }

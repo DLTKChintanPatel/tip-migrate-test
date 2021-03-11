@@ -1,4 +1,4 @@
-// LINT_TAG BFEC98C01B73DEA433DB2A5B5766C5FCDA48C2ADBAC037A158B349EE0FF089F9
+// LINT_TAG 9C7DB4CA618D994C0B1B054E43650677E88374C6595EA695AC7B0E0D12CB3603
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3029,6 +3029,7 @@ public class InspectionService {
         return response;
     }
 
+
     public SaveInspectionRowRequestDTO saveInspectionRow ( SaveInspectionRowRequestDTO req ) throws IllegalAccessException, InvocationTargetException, Exception {
         if ( isNull(req ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString(req, SaveInspectionRowRequestDTO.class ) );
@@ -3115,6 +3116,8 @@ public class InspectionService {
                     fai.setCompletedBy(req.getInspBy());
                     fai.setDateCompleted(currentDBDate);
                     fai.setFirstDate(currentDBDate);
+                    fai.setTypeCode(ipRecord.getTypeCode());
+                    fai.setTypeRev(ipRecord.getTypeRev());
 
                     FaiDTO newFai = saveFirstReceipt( fai );
                     if ( newFai != null && StringUtils.isEmpty( newFai.getMessage() ) ) {
@@ -4165,7 +4168,7 @@ public class InspectionService {
         return response;
     }
     
-    private String validateFirstReceipt ( IpFirstReceipt rec, List<String> warningsAccepted, IpSetup ipSetup ) throws Exception {
+    private String validateFirstReceipt ( IpFirstReceipt rec, List<String> warningsAccepted, IpSetup ipSetup , String typeCode, Long typeRev) throws Exception {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
         String businessUnit = rec.getBusinessUnit();
@@ -4191,7 +4194,12 @@ public class InspectionService {
             addThisFailure( fails, resultPair, validationType, "partType", warningsAccepted );
         }
         if ( StringUtils.isEmpty( rec.getOperationCode() ) || defVal.equals( rec.getOperationCode() )  ) {
-            List<IpType> list = inspectionDAO.getIpTypes( userInfo.getBusinessUnit() );
+            List<IpType>  list = new ArrayList<>();
+            if(!isNullorEmpty(typeCode) && !isNull(typeRev)) {
+                list = inspectionDAO.getIpTypes(rec.getBusinessUnit(), typeCode, typeRev);
+            } else {
+                list = inspectionDAO.getIpTypes(rec.getBusinessUnit());
+            }
             // WARNING_ENTER_VALID_OPERATION_CODE
             int cntO = 0;
             int cntP = 0;
@@ -4346,7 +4354,7 @@ public class InspectionService {
         copyProperties( req, rec );
         
         // check for duplicate / required
-        String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup );
+        String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup , req.getTypeCode(), req.getTypeRev());
         if ( StringUtils.isNotEmpty( errors ) ) {
             response.setMessage( errors ); 
             return response;
@@ -4395,7 +4403,7 @@ public class InspectionService {
         copyProperties( req, rec );
         
         // check for duplicate / required
-        String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup );
+        String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup , req.getTypeCode(), req.getTypeRev());
         if ( StringUtils.isNotEmpty( errors ) ) {
             response.setMessage( errors ); 
             return response;
@@ -4443,7 +4451,7 @@ public class InspectionService {
     @Transactional
     public FaiDTO saveFirstReceipt( FaiDTO req ) throws Exception {
         FaiDTO response = null;
-        if(req.getOperationCode() != null) {
+        if(req.getOperationCode() != null && (isNull(req.getIpsn()) || req.getIpsn()==0) ) {
             OperationCodeQueryRequestDTO opReq = new OperationCodeQueryRequestDTO();
             opReq.setOperationCode(req.getOperationCode());
             List<String> businessUnits = new ArrayList() {{

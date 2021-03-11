@@ -1,4 +1,4 @@
-// LINT_TAG 8A235C3FB7441CCA8DD109E61931F0984BBC58F2BFFC803E46DDE34A95366B7D
+// LINT_TAG 7F6ACE5469535FA0AB96F00A2BD09E4C908747C4DC7182E7249F16744B0E8F37
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -7,7 +7,6 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostTransactStatus;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
-import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
@@ -2161,6 +2160,23 @@ public class InspectionDAO extends BaseDAO {
         }
         List<IpTransact> ipTransacts = cr.list();
         return ipTransacts;
+    }
+
+    public List<IpType> getIpTypes ( String busUnit , String typeCode, Long typeRev) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit));
+        if(!isNullorEmpty(typeCode)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "typeCode", typeCode));
+        }
+        if(!isNull(typeRev)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", typeRev));
+        }
+        List<IpType> ipTypes = queryList(IpType.class, conditions, session);
+        if ( ipTypes == null ) {
+            ipTypes = new ArrayList<>();
+        }
+        return ipTypes;
     }
 
     public List<IpType> getIpTypes ( String busUnit ) {
