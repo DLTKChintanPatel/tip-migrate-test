@@ -28,6 +28,19 @@ class IpMainSerialController extends IpMainController {
         $scope.$on('IP_RECORD_SAVE', function() {
             self.saveSerials();
         });
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "ipMainSerial tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
     }
 
     activate() {

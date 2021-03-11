@@ -1,4 +1,4 @@
-// LINT_TAG E5BD7F9898B602C53F7645412F51D040BC1B122154254DFA4781570671CC390
+// LINT_TAG A177A4579CCA191EF1DACBA045C0051E102ED677412C137F21731ED66421489C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -288,9 +288,9 @@ class SpecificInstructionController extends ComponentController {
         let state = null;
         let stateParams = {
             "accessType":    this.domain.accessType,
-            "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null),
-            "planNumber":    lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planNumber", null),
-            "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null),
+            "operationCode": (this.domain.selectedStep ? this.domain.selectedStep.operationCode : null),
+            "planNumber":    lodash.get(this, "domain.selectedStep.planNumber", null),
+            "planRevision":  lodash.get(this, "domain.selectedStep.planRevision", null),
         };
         if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
             state = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery";

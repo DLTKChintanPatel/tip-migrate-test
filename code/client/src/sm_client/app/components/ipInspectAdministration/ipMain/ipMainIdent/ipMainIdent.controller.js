@@ -45,6 +45,19 @@ class IpMainIdentController extends IpMainController {
         $scope.$on('IP_RECORD_CANCEL', function() {
             self.cancelIpIdent();
         });
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "ipMainIdent tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
         if (this.domain.createIP) {
             this.createNewIpSetup();
         }
@@ -110,6 +123,7 @@ class IpMainIdentController extends IpMainController {
         this.domain.inspectDetails.ipRec.businessUnit = this.userData.businessUnit;
         this.domain.inspectDetails.processCodeRel = [];
         this.domain.inspectDetails.ipRec.ipTypes = [];
+        this.domain.inspectDetails.userAcceptedWarnings = [];
         this.domain.ipTypes.forEach(type => {
             this.domain.inspectDetails.ipRec.ipTypes.push({ "id":   type.typeCode,
                 "name": type.typeCode + ' - ' + type.typeDesc });
@@ -687,7 +701,8 @@ class IpMainIdentController extends IpMainController {
             "ipRec":           this.domain.inspectDetails.ipRec,
             "serialList":      this.domain.inspectDetails.serialList,
             "processCodeList": this.domain.inspectDetails.processCodeRel.map(obj => obj.processCode),
-            "updateComment":   (this.domain.createIP || this.domain.origDetails.ipRec.comments != this.domain.inspectDetails.ipRec.comments)
+            "updateComment":   (this.domain.createIP || this.domain.origDetails.ipRec.comments != this.domain.inspectDetails.ipRec.comments),
+            "userAcceptedWarnings": this.domain.inspectDetails.userAcceptedWarnings
         };
         this.ipIdentService.saveIpIdent(params, this.domain.createIP).then(data => {
             if (data.message) {
@@ -701,6 +716,20 @@ class IpMainIdentController extends IpMainController {
                         ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace("%1%", data.duplicateWarning.reinspectionWarnData);
                     }
                     this.messageDialogBoxService.show(ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.message == "TRACEABLE_WARNING") {
+                    let ipType = this.getIPType(  this.domain.inspectDetails.ipRec.typeCode );
+                    let validationType = "P";
+                    if (ipType.ipTypeExt) {
+                        validationType = ipType.ipTypeExt.invokeTraceabilityControlIp;
+                    }
+                    if (validationType == "P") {
+                        let warningMessage = data.traceableWarningMessage;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.ipInspectYesNoMessage = data.traceableWarningMessage;
+                        this.ynSelect = "traceableWarn";
+                        angular.element( '#warningMessYesNo' ).modal( 'show' );
+                    }
                 } else {
                     this.setLookupObj(this.lookUpCreateElementById);
                     this.handleValidationErrors(data.message);
@@ -1723,6 +1752,29 @@ class IpMainIdentController extends IpMainController {
             this.saveIpIdent();
             return true;
         }
+    }
+
+    clickWarningYes () {
+        angular.element( '#warningMessYesNo' ).modal( 'hide' );
+        switch ( this.ynSelect ) {
+            case "traceableWarn":
+                this.domain.inspectDetails.userAcceptedWarnings.push("TRACEABLE_WARNING");
+                this.saveIpIdent();
+                break;
+            default:
+                break;
+        }
+        this.ynSelect = "";
+    }
+
+    clickWarningNo () {
+        angular.element( '#warningMessYesNo' ).modal( 'hide' );
+        switch ( this.ynSelect ) {
+            default:
+                this.doFocus();
+                break;
+        }
+        this.ynSelect = "";
     }
 
     doFocus() {

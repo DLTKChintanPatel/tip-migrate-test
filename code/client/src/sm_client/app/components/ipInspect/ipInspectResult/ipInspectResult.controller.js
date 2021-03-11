@@ -930,16 +930,18 @@ class IpInspectResultController extends IpInspectController {
         this.setHasChanged();
     }
 
-    completionsClick (ignoreRequiredToolValidation) {
-        $log.info( "completionsClick openQuantity: ", this.quantities.openQuantity );
-        if ( this.quantities.openQuantity < 1 ) {
+    completionsClick(ignoreRequiredToolValidation, ignorePassFailValidation) {
+        $log.info("completionsClick openQuantity: ", this.quantities.openQuantity);
+        if (this.quantities.openQuantity < 1) {
             if (ignoreRequiredToolValidation || this.domain.ipSetup.toolNumbersEntered === 'N'
                 || this.validateRequiredTools(false)) {
-                if ( this.completionValidations() == true ) {
-                    //check Open nc's then save
-                    this.checkOpenNc();
-                } else {
-                    angular.element( '#ipWarningMessageResult' ).modal( 'show' );
+                if (ignorePassFailValidation || this.performPassFailValidation(false)) {
+                    if (this.completionValidations() == true) {
+                        //check Open nc's then save
+                        this.checkOpenNc();
+                    } else {
+                        angular.element('#ipWarningMessageResult').modal('show');
+                    }
                 }
             }
         } else {
@@ -954,6 +956,26 @@ class IpInspectResultController extends IpInspectController {
         this.setHasChanged();
     }
 
+    performPassFailValidation(warnContinue) {
+        let isValid = true;
+        //Check for Req Pass Fail Validation
+        if (("M" == this.inspectionData.ipTypeObj.reqPassFail)) {
+            let specificCriteriaList = this.domain.inspectDetails.specificCriteriaDTOList;
+            let failedCritCodes = this.requirePassFailValidation(specificCriteriaList);
+            if (failedCritCodes.length > 0) {
+                isValid = false;
+                let warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCritCodes);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.completionsClick(true, true);
+                        }
+                    });
+            }
+
+        }
+        return isValid;
+    }
     //Validate required tools usage
     validateRequiredTools(warnContinue) {
         let isValid = true;
@@ -1134,30 +1156,11 @@ class IpInspectResultController extends IpInspectController {
         }
 
         //Check for Req Pass Fail Validation
-        if (("M" == this.inspectionData.ipTypeObj.reqPassFail) || ("P" == this.inspectionData.ipTypeObj.reqPassFail)) {
-
+        if (("P" == this.inspectionData.ipTypeObj.reqPassFail)) {
             let failedCritCodes = this.requirePassFailValidation(this.inspectionData.specificCriteriaDTOList);
             if (failedCritCodes.length > 0) {
-                if ("M" == this.inspectionData.ipTypeObj.reqPassFail) {
-                    let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCritCodes);
-                    ok = false;
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            if (!this.warningMessage) {
-                                ok = true;
-                            } else {
-                                ok = false; //Previous messages exist. Hence need to account for them
-                            }
-                        } else {
-                            this.warningMessage = message + "\n\n" + this.warningMessage;
-                            ok = false;
-                        }
-                    });
-                } else if ("P" == this.inspectionData.ipTypeObj.reqPassFail) {
                     this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCritCodes) + "\n\n" + this.warningMessage;
                     ok = false;
-                }
-
             }
 
         }

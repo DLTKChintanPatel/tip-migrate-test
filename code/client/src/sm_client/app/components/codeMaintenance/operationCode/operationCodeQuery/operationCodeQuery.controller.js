@@ -1,4 +1,4 @@
-// LINT_TAG B534C7FE345E43C6CB726EC84D9689E55751D526C3167C616E368B5C559FC82B
+// LINT_TAG 77FF8EE8AF6961C8EF90BCA5F12C845010F81A92B1FA85363052725C9364AC76
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -129,7 +129,13 @@ class OperationCodeQueryController extends OperationCodeController {
                 this.domain.currentSelectedOperationRecord = {};
                 this.domain.showCurrentOperationSelected = false;
                 if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                    this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+                    if (this.domain.operationCodeGridData.length == 1) {
+                        this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
+                        this.domain.currentRecordIndex = 0;
+                        this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
+                    } else {
+                        this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+                    }
                 } else if (this.$stateParams.operationCode && this.domain.operationCodeGridData.length > 0) {
                     this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
                     this.domain.currentRecordIndex = 0;
