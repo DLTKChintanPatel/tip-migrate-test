@@ -1,4 +1,4 @@
-// LINT_TAG CA545D55FC1C004FBD3FC16995A7ECFA61D762EC0F0CC006661D8F52E10BF052
+// LINT_TAG 4EDFB9DF0CC064378D6F33A68957C49D3B6D999CB8E2DFB79AC3412320EF6F68
 'use strict';
 import $log from 'hlog';
 
@@ -425,12 +425,24 @@ class ipInspectInspectService {
                 "allowEditing":       true,
                 "cssClass":           '',
                 "calculateCellValue": function (rdata) {
-                    if ((ipType.defPassCritFaiComplete === 'T' && rdata.attribute == 'PASS') ||
-                        (ipType.prevFailCritFaiComplete === 'T' && (rdata.attribute == 'FAIL' || !rdata.attribute))
+                    let isCritPassed = false;
+                    let isCritFailedOrPassValEmpty = false;
+
+                    if (rdata.measurementType == 'A') {
+                        isCritPassed = rdata.attribute == 'PASS';
+                        isCritFailedOrPassValEmpty = rdata.attribute == 'FAIL' || !rdata.attribute;
+                    } else if (rdata.measurementType == 'V') {
+                        let isVariableActualPopulated = rdata.measure !== null && rdata.measure !== undefined;
+                        isCritPassed = isVariableActualPopulated && !rdata.isMeasurementFailed;
+                        isCritFailedOrPassValEmpty = (isVariableActualPopulated && rdata.isMeasurementFailed) || !isVariableActualPopulated;
+                    }
+
+                    if ((ipType.defPassCritFaiComplete === 'T' && isCritPassed)
+                        || (ipType.prevFailCritFaiComplete === 'T' && isCritFailedOrPassValEmpty)
                         || ipPwadmin.allowCheckFaiRecComplete == 'F') {
                         this.allowEditing = false;
                         this.cssClass = 'readonly';
-                        if (rdata.attribute == 'PASS') {
+                        if (isCritPassed) {
                             rdata.faiComplete = 'T';
                         } else {
                             rdata.faiComplete = 'F';

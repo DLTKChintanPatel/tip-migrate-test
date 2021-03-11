@@ -46,7 +46,7 @@ class IpTypeParamsCommentsController extends IpTypeParamsController {
             this.loadIpSetupCommentsData();
             this.domain.currentRecordCommentMemoFetched = true;
         } else {
-            this.ipTypeComments = this.domain.selectedListRow.commentsText;
+            this.ipTypeComments = this.domain.selectedListRow.commentsText ? this.domain.selectedListRow.commentsText : null;
             this.ipTypeAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             this.ipTypeAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
         }
