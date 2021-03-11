@@ -1,4 +1,4 @@
-// LINT_TAG 44738935FFB3BBDFF65111ED94064511152544B656158459BADDF87D7D1622D4
+// LINT_TAG 46FDC3B6A32D796A04FA5F204EE0404CC52916265B9DED0156C2EA989688A0A2
 'use strict';
 
 class Enums {
@@ -1501,6 +1501,18 @@ class Enums {
         //FME Process Report Type List Grid
         this.FME_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "fmeProcessReportTypeListGridContainer";
         this.FME_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "fmeProcessReportTypeListGridGenericName";
+
+        //Detection Control List Grid
+        this.DETECTION_CONTROL_LIST_GRID_CONTAINER = 'detectionControlListGridContainer';
+        this.DETECTION_CONTROL_LIST_GENERIC_NAME = 'detectionControlListGenericName';
+
+        //Prevention Control List Grid
+        this.PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer';
+        this.PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName';
+
+        //Failure Mode List Grid
+        this.FAILURE_MODE_LIST_GRID_CONTAINER = 'failureModeListGridContainer';
+        this.FAILURE_MODE_LIST_GENERIC_NAME = 'failureModeListGenericName';
     }
 }
 
