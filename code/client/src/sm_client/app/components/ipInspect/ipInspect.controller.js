@@ -1,4 +1,4 @@
-// LINT_TAG EC8EC67C44F63AB7D8B0DDFB6EFA827AEFFF318B62F753DF3992E4AC888655BE
+// LINT_TAG 1C5D573EEEC02DD4110C27819AD50E5879DC01C75ACB8632FFAE9D08DF5F1004
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3089,6 +3089,12 @@ class IpInspectController extends ComponentController {
                 return;
             }
         }
+
+        //TWJ-4371: if only one lot code entered and qty is empty, then quantity should default to lot quantity
+        if (this.ipTraceGridData.length == 1 && this.isNullOrEmpty(this.ipTraceGridData[0].quantity) && !this.isSerialized()) {
+            this.ipTraceGridData[0].quantity = this.newRec.lotQty;
+        }
+
         this.domain.ipDto.serialList = [];
         this.domain.ipDto.serialList = angular.copy( this.ipTraceGridData );
         this.domain.ipDto.serialList.forEach( function(elem) {
@@ -5229,6 +5235,38 @@ class IpInspectController extends ComponentController {
     checkNcWorkFlowValidation() {
         this.domain.ncHoldStatusWorkflow = false;
         return this.checkSerialsForNcHoldStatusWorkflow(this.domain.inspectDetails.ipRec, this.domain.inspectDetails.serialList);
+    }
+
+    requirePassFailValidation(rows) {
+        //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
+
+
+        let failedcriteriaCodes = [];
+
+        for (var i = 0; i < rows.length; i++) {
+            if ((rows[i].passQty + rows[i].failQty) < rows[i].sampleSize) {
+                failedcriteriaCodes = rows[i].critCode;
+            }
+        }
+        return failedcriteriaCodes;
+
+    }
+
+    measurementsValidation(rows) {
+        //Suppress required Criteria Measurements when used
+        let failedMeasureCriteriaCodes = [];
+
+        for (var i = 0; i < rows.length; i++) {
+            if (rows[i].measurementRequired == true) {
+                if (rows[i].measure == '' || rows[i].measure == null) {
+                    failedMeasureCriteriaCodes = rows[i].critCode;
+                }
+            }
+        }
+
+        return failedMeasureCriteriaCodes;
+
+
     }
 }
 
