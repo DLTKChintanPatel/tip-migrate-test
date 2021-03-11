@@ -3,6 +3,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.domain.IpCommToCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommToCritExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -43,6 +44,9 @@ public class CriteriaService {
 
     @Autowired
     DateUtils dateUtils;
+
+    @Autowired
+    private WarehouseDAO warehouseDAO;
 
     public CommonCriteriaLookupResponseDTO lookupCommonCriteria(CommonCriteriaLookupRequestDTO request) throws Exception{
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -104,6 +108,13 @@ public class CriteriaService {
             boolean opCodeExists = operationCodeService.doesOperationCodeExist(request.getOperationCode(), businessUnitList);
             if(!opCodeExists){
                 response.setMessage("INVALID_OPERATION");
+                return response;
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getWarehouse())) {
+            boolean warehouseExists = warehouseDAO.warehouseExists(request.getWarehouse(), businessUnitList);
+            if(!warehouseExists){
+                response.setMessage("WAREHOUSE_EXIST");
                 return response;
             }
         }

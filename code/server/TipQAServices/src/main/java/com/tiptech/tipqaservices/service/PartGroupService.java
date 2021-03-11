@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.domain.IpPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.IpPgrpToCritExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -49,6 +50,9 @@ public class PartGroupService {
     
     @Autowired
     private CriteriaDAO criteriaDAO;
+
+    @Autowired
+    private WarehouseDAO warehouseDAO;
 
     @Autowired
     private DateUtils dateUtils;
@@ -100,21 +104,29 @@ public class PartGroupService {
         if(request.isIsNew()){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
             if(!critExists){
-                response.setMessage("No Active Part Group Exists");
+                response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
                 return response;
             }
         }
         if(!StringHelper.isNullorEmpty(request.getOperationCode())){
             if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
-                response.setMessage("No Operation Exists");
+                response.setMessage("PLEASE_ENTER_VALID_OPERATION");
                 return response;
             }
             boolean opCodeExists = operationCodeService.doesOperationCodeExist(request.getOperationCode(), businessUnitList);
             if(!opCodeExists){
-                response.setMessage("No Operation Exists");
+                response.setMessage("PLEASE_ENTER_VALID_OPERATION");
                 return response;
             }
         }
+        if(!StringHelper.isNullorEmpty(request.getWarehouse())) {
+            boolean warehouseExists = warehouseDAO.warehouseExists(request.getWarehouse(), businessUnitList);
+            if(!warehouseExists){
+                response.setMessage("PLEASE_ENTER_VALID_WAREHOUSE");
+                return response;
+            }
+        }
+
         IpPgrpToCrit ipPgrpToCrit = new IpPgrpToCrit();
         IpPgrpToCritExt ipPgrpToCritExt = new IpPgrpToCritExt();
         BeanUtils.copyProperties(request, ipPgrpToCrit);

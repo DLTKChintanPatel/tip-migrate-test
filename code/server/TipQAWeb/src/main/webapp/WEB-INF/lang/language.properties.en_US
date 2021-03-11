@@ -10237,3 +10237,4 @@ NO_ROUTING_EXISTS_FOR_WORK_ORDER_STEP = No Routing exists for this Work Order to
 CHANGE_DEFAULT_BU_FIRST = Please change default business unit before changing access settings.
 OP_STEP_ROUTING_WARN=This Step Order / Sub Step Order does not exist on the routing. Do you wish to continue?
 OP_STEP_ROUTING_ERROR=The Step Order / Sub Step Order entered does not exist on the Routing associated with the Work Order
+PLEASE_ENTER_VALID_WAREHOUSE = Please enter a valid Warehouse.
