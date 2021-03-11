@@ -229,7 +229,7 @@ class IpInspectIdentController extends IpInspectController {
         self.iptypeparamsdomain.selectedListRow.programValidate = self.lookUpUIElementById.programCode.validationType;
         self.iptypeparamsdomain.selectedListRow.projectValidate = self.lookUpUIElementById.project.validationType;
         self.iptypeparamsdomain.selectedListRow.alwDtEntOnLot = self.lookUpUIElementById.dateInsp.isLocked ? "T" : "F";
-        self.iptypeparamsdomain.selectedListRow.editProject = self.lookUpUIElementById.partNumber.isLocked ? "T" : "F";
+        self.iptypeparamsdomain.selectedListRow.editProject = self.lookUpUIElementById.project.isLocked ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.editContract = self.lookUpUIElementById.contract.isLocked ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.requireStepOrder = self.lookUpUIElementById.stepOrder.forceRequired ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" : "F";
