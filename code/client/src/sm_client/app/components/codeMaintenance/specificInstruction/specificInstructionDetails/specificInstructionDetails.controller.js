@@ -1,4 +1,4 @@
-// LINT_TAG 38B0D7528CE0EEF80E2D4F5FB51D84BD3FC505D676E5DA8B5C58F3DA8AA27A34
+// LINT_TAG 653A15408C4CA840589D8414FB000B361F2E5191A015919FD4FE27606437EC46
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -2013,6 +2013,16 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     isDuplicateDataSegment(selectedElement) {
         let duplicateElement = this.customDataCaptureView.find(elem => elem.elementId == selectedElement.elementId);
+        if (duplicateElement) {
+            //If the added segment being cleared by backspace instead of clicking the x button at the top
+            //then the segment will be removed from spec inst text but will still be in the data capture array
+            //therefore checking only in the array will not be enough, need to double check in spec inst text also
+            let elemIdStr = '<span id="' + duplicateElement.elementId + '"';
+            if (!this.specificInstructionRecord.specificInstruction.includes(elemIdStr)) {
+                this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(duplicateElement), 1);
+                duplicateElement = null;
+            }
+        }
         return duplicateElement;
     }
 

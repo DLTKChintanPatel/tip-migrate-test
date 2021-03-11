@@ -1,4 +1,4 @@
-// LINT_TAG D62037356E1CE603214787A045FD59899C44B35B4E4D81E1F9C4AE4802B5C8B8
+// LINT_TAG B0A13CEE0C7FFAAA88561B93B53AC239EA33E16360556C575D4D364BE0FCBD8B
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -1609,13 +1609,18 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
     }
 
     isDuplicateDataSegment(selectedElement) {
-        return this.customDataCaptureView.find(x => {
-            if (x.elementId === selectedElement.elementId) {
-                return true;
-            } else {
-                return false;
+        let duplicateElement = this.customDataCaptureView.find(elem => elem.elementId == selectedElement.elementId);
+        if (duplicateElement) {
+            //If the added segment being cleared by backspace instead of clicking the x button at the top
+            //then the segment will be removed from spec inst text but will still be in the data capture array
+            //therefore checking only in the array will not be enough, need to double check in spec inst text also
+            let elemIdStr = '<span id="' + duplicateElement.elementId + '"';
+            if (!this.domain.workInstructions.specificInstructionsHeaderText.includes(elemIdStr)) {
+                this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(duplicateElement), 1);
+                duplicateElement = null;
             }
-        });
+        }
+        return duplicateElement;
     }
 
     updateAssetValueInGrid(value) {
