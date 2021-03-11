@@ -1693,6 +1693,10 @@ class IpMainIdentController extends IpMainController {
         }
     }
 
+    getLookupObj () {
+        return this.domain.lookupObj;
+    }
+
     handleValidationErrors (message) {
         let errors;
         let isJson = true;
@@ -1752,7 +1756,8 @@ class IpMainIdentController extends IpMainController {
         }
     }
 
-    saveIPChangesshowNextWarningMessage () {
+    showNextWarningMessage () {
+        let self = this;
         if (this.domain.savedDataWarningMsgs.length) {
             let key = this.domain.savedDataWarningMsgs[0][0];
             let ekey = this.domain.savedDataWarningMsgs[0][1];
