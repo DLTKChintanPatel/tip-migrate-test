@@ -45,6 +45,19 @@ class IpMainIdentController extends IpMainController {
         $scope.$on('IP_RECORD_CANCEL', function() {
             self.cancelIpIdent();
         });
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "ipMainIdent tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
         if (this.domain.createIP) {
             this.createNewIpSetup();
         }
