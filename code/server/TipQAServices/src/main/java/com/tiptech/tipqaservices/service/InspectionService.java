@@ -1,4 +1,4 @@
-// LINT_TAG AC8C1B17589A62C3E1B8B18CE8E7EEF5C4AA2FC134240B27DC2DE4BCAC1EF956
+// LINT_TAG DF2773BA7B76FC1CB01F2958BD73743201D48A305145D1F469F59ACB7AFAEA9C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -562,6 +562,7 @@ public class InspectionService {
             serialDTO.setChildNcsn( childNcsn );
             if ( !isNull( childNcsn ) && childNcsn > 0) {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance( childNcsn, (String) queryObject[10] );
+                serialDTO.setChildNcNumber(nonconform.getNcnumber());
                 serialDTO.setChildNcsnStatus( nonconform.getNcStatus() );
             } else {
                 serialDTO.setChildNcsnStatus( null );
