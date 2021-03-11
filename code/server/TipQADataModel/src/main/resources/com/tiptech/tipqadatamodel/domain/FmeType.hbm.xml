@@ -481,12 +481,12 @@
             </column>
         </property>
         <property name="riskPriorityHighCaReq" type="string">
-            <column length="1" name="RISK_PRIORITY_HIGH_CA_REQ" not-null="true" default="F">
+            <column length="1" name="RISK_PRIORITY_HIGH_CA_REQ" not-null="true" default="T">
                 <comment>The parameter indicates whether a CA is required for Risk Priority High.</comment>
             </column>
         </property>
         <property name="riskPriorityExtrCaReq" type="string">
-            <column length="1" name="RISK_PRIORITY_EXTR_CA_REQ" not-null="true" default="F">
+            <column length="1" name="RISK_PRIORITY_EXTR_CA_REQ" not-null="true" default="T">
                 <comment>The parameter indicates whether a CA is required for Risk Priority Extreme.</comment>
             </column>
         </property>
@@ -495,8 +495,8 @@
                 <comment>The parameter indicates an NMP value for whether to prevent Task Plan Row Completion when the Re-Evaluation RPN value is Greater Than Specified.</comment>
             </column>
         </property>
-        <property name="specifiedRpn" type="java.lang.Long">
-            <column name="SPECIFIED_RPN" precision="10" scale="0">
+        <property name="specifiedRpn" type="long">
+            <column name="SPECIFIED_RPN" precision="10" scale="0" not-null="true" default="0">
                 <comment>This parameter indicates the Specified RPN for preventing Task Plan Row Completion.</comment>
             </column>
         </property>
