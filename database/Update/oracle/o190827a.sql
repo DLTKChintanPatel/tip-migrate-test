@@ -8,6 +8,8 @@
        desc: Change the allowed description length for CA6M popup to 255 and add PARENT_PK to the G_DLL_CODES unique index
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

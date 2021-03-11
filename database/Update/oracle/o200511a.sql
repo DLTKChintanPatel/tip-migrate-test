@@ -8,6 +8,8 @@
        desc: force uppercase to [Upper Serial Number, Lower Serial Number, Upper Lot code, Lower Part Number] fields in SN Traceable configuration Find query.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

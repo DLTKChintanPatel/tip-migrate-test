@@ -8,6 +8,8 @@
     desc: Create Table G_UI_ASSET_SPEC_DATA
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

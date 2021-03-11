@@ -1,4 +1,4 @@
-// LINT_TAG 43BE50BDFF94A0EDC65B98CA461E9431E07A6B1C520D311C2E90B630BE72E7E9
+// LINT_TAG 5A5FFDB3A796083B07B7BD5D4E921C1C6975C1B3CB7D29535DD74F5FE1FEA31F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,14 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDllForms;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -23,6 +15,15 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -53,11 +54,33 @@ public class GDllFormsDAO extends BaseDAO{
     
     public List<GDllForms> getGDllForms(String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT * \n"
-                + "FROM G_DLL_FORMS \n"
-                + "WHERE DLL_FORM_SN IN (SELECT DLL_FORM_SN FROM G_DLL_FORMCODE_REL WHERE G_DLL_FORMS.BUSINESS_UNIT=G_DLL_FORMCODE_REL.BUSINESS_UNIT) \n"
-                + "AND BUSINESS_UNIT=:BU \n"
-                + "ORDER BY FORM_DESC");
+        sql.append("SELECT G_DLL_FORMS.DLL_FORM_SN, \n");
+        sql.append("       G_DLL_FORMS.DLL_TYPE, \n");
+        sql.append("       G_DLL_FORMS.DLL_NAME, \n");
+        sql.append("       G_DLL_FORMS.MODULE, \n");
+        sql.append("       G_DLL_FORMS.FORM_TYPE, \n");
+        sql.append("       G_DLL_FORMS.FORM_ID, \n");
+        sql.append("       G_DLL_FORMS.FORM_DESC, \n");
+        sql.append("       G_DLL_FORMS.R_STATUS, \n");
+        sql.append("       G_DLL_FORMS.WHO_MODIFIED, \n");
+        sql.append("       G_DLL_FORMS.DATE_MODIFIED, \n");
+        sql.append("       G_DLL_FORMS.APPLIES_TO_IDN, \n");
+        sql.append("       G_DLL_FORMS.APPLIES_TO_DIS, \n");
+        sql.append("       G_DLL_FORMS.APPLIES_TO_WCA, \n");
+        sql.append("       G_DLL_FORMS.APPLIES_TO_WPD, \n");
+        sql.append("       G_DLL_FORMS.APPLIES_TO_WD, \n");
+        sql.append("       G_DLL_FORMS.APPLIES_TO_WCL, \n");
+        sql.append("       G_DLL_FORMS.APPLIES_TO_PUR, \n");
+        sql.append("       G_DLL_FORMS.APPLIES_TO_FLW, \n");
+        sql.append("       G_DLL_FORMS.BUSINESS_UNIT, \n");
+        sql.append("       G_DLL_FORMS.APPLIES_TO_EVAL, \n");
+        sql.append("       G_DLL_FORMS.APPLIES_TO_COMP, \n");
+        sql.append("       G_DLL_FORMS.G_DLL_FORMS_PK, \n");
+        sql.append("       G_DLL_FORMS.ALLOW_NESTED_CODES \n");
+        sql.append("FROM G_DLL_FORMS \n");
+        sql.append("WHERE DLL_FORM_SN IN (SELECT DLL_FORM_SN FROM G_DLL_FORMCODE_REL WHERE G_DLL_FORMS.BUSINESS_UNIT=G_DLL_FORMCODE_REL.BUSINESS_UNIT) \n");
+        sql.append("AND BUSINESS_UNIT=:BU \n");
+        sql.append("ORDER BY FORM_DESC");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

@@ -8,6 +8,8 @@
        desc: Add field and type_fields so inspection status can be part of the saved query
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

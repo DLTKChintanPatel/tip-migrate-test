@@ -8,6 +8,8 @@
        desc: SET STG WORK ORDER STATUS IS NOT NULLABLE AND ADD DEFAULT VALUE 
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

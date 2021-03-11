@@ -1,4 +1,4 @@
-// LINT_TAG 79F2A77347CEC227800E0602079D9238AEE8D2234B197402D437D00F9CCCE23B
+// LINT_TAG C2812939A64CE994D474E64E06FF060F7F75961ADF06789B50EEA44AF0AACB5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1063,11 +1063,30 @@ public class AuditDAO extends BaseDAO{
     public AmCommCrit getAmCommonCriteria(String critCode, List<String> businessUnitList) {   
         StringBuilder sql = new StringBuilder(512);
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sql.append("SELECT * FROM AM_COMM_CRIT  \n");
+            sql.append("SELECT \n");
         }else{
-            sql.append("SELECT TOP 1 * FROM AM_COMM_CRIT  \n");
+            sql.append("SELECT TOP 1 \n");
         }
-        
+
+        sql.append("CRIT_SN, \n");
+        sql.append("CRIT_CODE, \n");
+        sql.append("CRIT_DESC, \n");
+        sql.append("CRIT_REV, \n");
+        sql.append("CRIT_DATE, \n");
+        sql.append("CRIT_CODE_ORDER, \n");
+        sql.append("WHO_MODIFIED, \n");
+        sql.append("SKILL_LEVEL, \n");
+        sql.append("INST_MTSN, \n");
+        sql.append("MIN_SCORE, \n");
+        sql.append("MAX_SCORE, \n");
+        sql.append("WEIGHT, \n");
+        sql.append("PASS_FAIL_REQUIRED, \n");
+        sql.append("R_STATUS, \n");
+        sql.append("ATTACHMENT_GRP, \n");
+        sql.append("BUSINESS_UNIT, \n");
+        sql.append("ATTACHMENT_GRP_TEMPLATE, \n");
+        sql.append("AM_COMM_CRIT_PK \n");
+        sql.append(" FROM AM_COMM_CRIT \n");
         sql.append(" WHERE AM_COMM_CRIT.BUSINESS_UNIT IN :businessUnitList \n");
         
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
@@ -3356,14 +3375,38 @@ public class AuditDAO extends BaseDAO{
     public List<AmCriteria> getAmSpecificCriteriaList(String critCode, String partNumber, String supplier, String siteCode, String location, String auditType, String orderBy, String rStatus, List<String> businessUnitList) {   
         
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT ct.* FROM AM_CRITERIA ct \n" + 
-                " INNER JOIN \n" +
-                "       (SELECT CRIT_SN, MAX(CRIT_REV) as maxRev, BUSINESS_UNIT \n" +
-                "       FROM AM_CRITERIA \n" +
-                "       GROUP BY CRIT_SN, BUSINESS_UNIT) mx \n" +
-                " ON ct.CRIT_SN = mx.CRIT_SN AND ct.BUSINESS_UNIT = mx.BUSINESS_UNIT AND ct.CRIT_REV = mx.maxRev \n" +
-                " WHERE 1=1 \n" +
-                " AND ct.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append(" SELECT ct.AUDIT_TYPE, ");
+        sql.append("ct.SUPPLIER, ");
+        sql.append("ct.PROCESS_CODE, ");
+        sql.append("ct.LOCATION, ");
+        sql.append("ct.PART_NUMBER, ");
+        sql.append("ct.CRIT_SN, ");
+        sql.append("ct.CRIT_CODE, ");
+        sql.append("ct.CRIT_DESC, ");
+        sql.append("ct.CRIT_REV, ");
+        sql.append("ct.CRIT_DATE, ");
+        sql.append("ct.CRIT_CODE_ORDER, ");
+        sql.append("ct.WHO_MODIFIED, ");
+        sql.append("ct.SKILL_LEVEL, ");
+        sql.append("ct.INST_MTSN, ");
+        sql.append("ct.MIN_SCORE, ");
+        sql.append("ct.MAX_SCORE, ");
+        sql.append("ct.WEIGHT, ");
+        sql.append("ct.PASS_FAIL_REQUIRED, ");
+        sql.append("ct.R_STATUS, ");
+        sql.append("ct.ATTACHMENT_GRP, ");
+        sql.append("ct.BUSINESS_UNIT, ");
+        sql.append("ct.ATTACHMENT_GRP_TEMPLATE, ");
+        sql.append("ct.SITE_CODE, ");
+        sql.append("ct.AM_CRITERIA_PK ");
+        sql.append(" FROM AM_CRITERIA ct \n");
+        sql.append(" INNER JOIN \n");
+        sql.append("       (SELECT CRIT_SN, MAX(CRIT_REV) as maxRev, BUSINESS_UNIT \n");
+        sql.append("       FROM AM_CRITERIA \n");
+        sql.append("       GROUP BY CRIT_SN, BUSINESS_UNIT) mx \n");
+        sql.append(" ON ct.CRIT_SN = mx.CRIT_SN AND ct.BUSINESS_UNIT = mx.BUSINESS_UNIT AND ct.CRIT_REV = mx.maxRev \n");
+        sql.append(" WHERE 1=1 \n");
+        sql.append(" AND ct.BUSINESS_UNIT IN :businessUnitList \n");
         
         if(!StringHelper.isNullorEmpty(critCode)){
            if(critCode.contains("_") || critCode.contains("%"))
@@ -3513,14 +3556,38 @@ public class AuditDAO extends BaseDAO{
     public AmCriteria getAmSpecificCriteria(String critCode, String partNumber, String supplier, String siteCode, String location, String auditType, List<String> businessUnitList) {   
         
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT ct.* FROM AM_CRITERIA ct \n" + 
-                " INNER JOIN \n" +
-                "       (SELECT CRIT_SN, MAX(CRIT_REV) as maxRev, BUSINESS_UNIT \n" +
-                "       FROM AM_CRITERIA \n" +
-                "       GROUP BY CRIT_SN, BUSINESS_UNIT) mx \n" +
-                " ON ct.CRIT_SN = mx.CRIT_SN AND ct.BUSINESS_UNIT = mx.BUSINESS_UNIT AND ct.CRIT_REV = mx.maxRev \n" +
-                " WHERE 1=1 \n" +
-                " AND ct.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append(" SELECT ct.AUDIT_TYPE, ");
+        sql.append("ct.SUPPLIER, ");
+        sql.append("ct.PROCESS_CODE, ");
+        sql.append("ct.LOCATION, ");
+        sql.append("ct.PART_NUMBER, ");
+        sql.append("ct.CRIT_SN, ");
+        sql.append("ct.CRIT_CODE, ");
+        sql.append("ct.CRIT_DESC, ");
+        sql.append("ct.CRIT_REV, ");
+        sql.append("ct.CRIT_DATE, ");
+        sql.append("ct.CRIT_CODE_ORDER, ");
+        sql.append("ct.WHO_MODIFIED, ");
+        sql.append("ct.SKILL_LEVEL, ");
+        sql.append("ct.INST_MTSN, ");
+        sql.append("ct.MIN_SCORE, ");
+        sql.append("ct.MAX_SCORE, ");
+        sql.append("ct.WEIGHT, ");
+        sql.append("ct.PASS_FAIL_REQUIRED, ");
+        sql.append("ct.R_STATUS, ");
+        sql.append("ct.ATTACHMENT_GRP, ");
+        sql.append("ct.BUSINESS_UNIT, ");
+        sql.append("ct.ATTACHMENT_GRP_TEMPLATE, ");
+        sql.append("ct.SITE_CODE, ");
+        sql.append("ct.AM_CRITERIA_PK ");
+        sql.append(" FROM AM_CRITERIA ct \n");
+        sql.append(" INNER JOIN \n");
+        sql.append("       (SELECT CRIT_SN, MAX(CRIT_REV) as maxRev, BUSINESS_UNIT \n");
+        sql.append("       FROM AM_CRITERIA \n");
+        sql.append("       GROUP BY CRIT_SN, BUSINESS_UNIT) mx \n");
+        sql.append(" ON ct.CRIT_SN = mx.CRIT_SN AND ct.BUSINESS_UNIT = mx.BUSINESS_UNIT AND ct.CRIT_REV = mx.maxRev \n");
+        sql.append(" WHERE 1=1 \n");
+        sql.append(" AND ct.BUSINESS_UNIT IN :businessUnitList \n");
         
         if(!StringHelper.isNullorEmpty(critCode)){
            if(critCode.contains("_") || critCode.contains("%"))

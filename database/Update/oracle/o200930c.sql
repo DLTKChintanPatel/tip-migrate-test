@@ -9,6 +9,8 @@
    New Fields: CHART_ORDER, X_LABEL, Y_LABEL
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

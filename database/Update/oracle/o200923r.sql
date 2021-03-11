@@ -8,6 +8,8 @@
        desc: Insert query for APQ Default Notification Templates for Existing Business Units in G_NOTIFICATION_TEMPLATE.
 */
 
+set serveroutput on;
+
 set define off;
 
 DECLARE 

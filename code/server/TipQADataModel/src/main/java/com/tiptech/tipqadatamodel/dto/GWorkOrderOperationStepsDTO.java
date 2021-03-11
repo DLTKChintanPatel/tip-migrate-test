@@ -1,7 +1,9 @@
-// LINT_TAG D1D9F98924D1F2F500656816BBA0A83E41A05DCCA736BC9E611C2BABD0FFF0E3
+// LINT_TAG FB921BFE9141C61D654948E458E1E28309DEAD8E7F12FE722876F92BE20437E1
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+
+import java.util.Comparator;
 
 public class GWorkOrderOperationStepsDTO extends GWorkOrderOperationSteps {
     //
@@ -27,4 +29,9 @@ public class GWorkOrderOperationStepsDTO extends GWorkOrderOperationSteps {
     public void setInsertEvent(long insertEvent) {
         this.insertEvent = insertEvent;
     }
+
+    public static Comparator<GWorkOrderOperationStepsDTO> opStepComparatorByStepSubStepAndChangeEvent = (workOrderOperationStep1, workOrderOperationStep2) -> Comparator.comparingLong(GWorkOrderOperationStepsDTO::getStepOrder)
+            .thenComparingLong(GWorkOrderOperationStepsDTO::getStepOrderSub)
+            .thenComparingLong(GWorkOrderOperationStepsDTO::getChangeEventNum)
+            .compare(workOrderOperationStep1, workOrderOperationStep2);
 }

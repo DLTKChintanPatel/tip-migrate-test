@@ -1,4 +1,4 @@
-// LINT_TAG 19CBD54F63243801FEAEBD484545D3141FE1BA303884785FF57AD3B313779353
+// LINT_TAG 942F1BB8BA1599BEAB1421FAF9A1E00FEA8942BD05F4E92B1A2B90AB74C8C66F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,22 +7,22 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtMaster;
-import com.tiptech.tipqadatamodel.dto.AssetHistoryGTypeDTO;
 import com.tiptech.tipqadatamodel.dto.AssetHistoryFactoryCodeDTO;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryGTypeDTO;
 import com.tiptech.tipqadatamodel.dto.AssetHistoryGTypeGroupDTO;
 import com.tiptech.tipqadatamodel.dto.AssetHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AssetHistoryResponseGroupDTO;
-import com.tiptech.tipqadatamodel.dto.AssetHistoryTransactionDTO;
-import com.tiptech.tipqadatamodel.dto.AssetHistoryWorkCenterDTO;
 import com.tiptech.tipqadatamodel.dto.AssetHistoryResult;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryTransactionDTO;
 import com.tiptech.tipqadatamodel.dto.AssetHistoryTransactionGroupDTO;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryWorkCenterDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubSubReportDTO;
-import com.tiptech.tipqadatamodel.dto.GtAssetHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
@@ -50,7 +50,13 @@ import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseSubSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseWorkCenterGroupByDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -60,14 +66,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.query.NativeQuery;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -1615,6 +1617,7 @@ public class GtReportsDAO {
     }
     
     public static String getSQLQueryForGtRRAnalysis() {
+        // This is only used for demonstration purposes
         return new StringBuilder().append("SELECT * FROM GT_RR_HEADER\n")
                 .append("where GTRRSN = :gtrrsn \n")
                 .append("and business_unit = :businessUnit\n")

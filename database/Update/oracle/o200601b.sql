@@ -9,6 +9,8 @@
  New Fields: For Removal unnecessary Json Field data FOR TIPQA, DELTEK
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

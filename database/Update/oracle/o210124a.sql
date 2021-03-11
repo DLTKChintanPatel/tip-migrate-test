@@ -8,6 +8,8 @@
        desc: Assoiciate PERSONNEL_ID linked to LOGINID in AC_IDS table where PERSONNEL_ID is null.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename VARCHAR(10);
   res NUMBER;

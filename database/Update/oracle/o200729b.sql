@@ -8,6 +8,8 @@
        desc: Add new column SESSION_ID in table G_LOCK_FILE
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

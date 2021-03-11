@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.SupplierPODelivery;
 import com.tiptech.tipqadatamodel.domain.SupplierPORecord;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -71,6 +72,9 @@ public class SupplierPerformancePoService {
 
     @Autowired
     SrSetupDAO srSetupDao;
+
+    @Autowired
+    DateUtils dateUtils;
     
 
     public List<SupplierPORecord> getSupplierPORecords(SpSupplierSearch spSupplierSearch, 
@@ -322,7 +326,7 @@ public class SupplierPerformancePoService {
                 childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, whichDueDate);
         
         if (!StringHelper.isNullorEmpty(srSetup.getPoRateMethod()) && (srSetup.getPoEarlyShipDays() != null || srSetup.getPoLateShipDays() != null)) {
-
+            Date now = dateUtils.getCurrentDBDate();
             for (SupplierPORecord po : poRecords) {
                 
                 Date dateDeadline = null;
@@ -345,7 +349,8 @@ public class SupplierPerformancePoService {
                     For current period, use date received
                     For prior outstanding period, use last day of the current reporting period
                 */
-                Date dateTarget = ("C".equals(po.getPoPeriod()) ? po.getDateRec() : endDateOfMonth);
+
+                Date dateTarget = ("C".equals(po.getPoPeriod()) ? (po.getDateRec() == null ? now : po.getDateRec()) : endDateOfMonth);
                 BigDecimal scaleFactor = supplierPerformanceService.getEarlyLateDays(poDelivery, 
                         srBaseScales, dateDeadline, dateTarget, srSetup.getBusinessUnit(), 
                             srSetup.getSrCategory(), srSetup.getPoRateMethod(), srSetup.getPoEarlyShipDays(), 

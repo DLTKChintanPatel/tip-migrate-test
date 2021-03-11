@@ -9,6 +9,8 @@
  Add  LIMIT_HOLD_OPERATIONS field in NC_PWADMIN table defaulting to False.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

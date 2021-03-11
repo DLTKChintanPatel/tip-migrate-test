@@ -8,6 +8,8 @@
        desc: Added a WORK_ORDER_NOTE_MTSN field to the STG_WORK_ORDER table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

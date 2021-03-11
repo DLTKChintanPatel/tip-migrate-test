@@ -8,6 +8,8 @@
        desc: Update STG_BOM_LOWER, STG_SN_CONFIG, SN_BOM_LOWER, and SN_LOWER_LEVEL to include LL_SUPPLY_TYPE
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

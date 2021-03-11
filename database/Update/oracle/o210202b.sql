@@ -8,6 +8,8 @@
    desc: Add INSPECTION_STATUS_CODE to the STG_RECEIVER table
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

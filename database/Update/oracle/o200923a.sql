@@ -8,6 +8,8 @@
        desc:  New process Table APQ_RECORD
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

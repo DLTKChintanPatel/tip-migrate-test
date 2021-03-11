@@ -8,6 +8,8 @@
        desc: Increase field size for Operation Remarks and Part Revision. Add Step Order Sub to interface tables.  
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

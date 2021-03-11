@@ -8,6 +8,8 @@
        desc: Add new column ALLOW_REASSIGN_EMAIL_CC in Table APQ_PWADMIN
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

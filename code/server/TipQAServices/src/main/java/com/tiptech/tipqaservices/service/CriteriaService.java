@@ -85,9 +85,7 @@ public class CriteriaService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<IpCommToCrit> existingCriteria = criteriaDAO.getIpCommtoCritList(request.getCommRefNum(), request.getCritCode(), request.getWarehouse(), businessUnitList);
-        if((request.isIsNew() && existingCriteria.size() > 0  && "A".equals(existingCriteria.get(0).getrStatus()))
-                || existingCriteria.size() > 0 && !StringHelper.isNullorEmpty(existingCriteria.get(0).getWarehouse())
-                || existingCriteria.size() > 1 ){
+        if((request.isIsNew() && existingCriteria.size() > 0  && "A".equals(existingCriteria.get(0).getrStatus())) || existingCriteria.size() > 1 ){
             response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
             return response;
         }

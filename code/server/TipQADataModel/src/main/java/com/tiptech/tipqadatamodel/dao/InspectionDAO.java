@@ -46,7 +46,7 @@ import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpFirstPassYieldReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
-import com.tiptech.tipqadatamodel.dto.ProcesCodeIPCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeIPCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
@@ -226,8 +226,8 @@ public class InspectionDAO extends BaseDAO {
         session.save( ipResultAudit );
     }
     
-    public IpFirstReceipt getIpFirstReceipt( long ipFirstReceiptPk ) {
-        Session session = sessionFactory.getCurrentSession();
+    public IpFirstReceipt getIpFirstReceipt(Session session, long ipFirstReceiptPk ) {
+//        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpFirstReceipt.class );
         cr.add( Restrictions.eq( "ipFirstReceiptPk", ipFirstReceiptPk ) );
         
@@ -289,9 +289,9 @@ public class InspectionDAO extends BaseDAO {
         IpFirstReceiptAudit ipFirstReceiptAudit = new IpFirstReceiptAudit();
         PropertyHelper.copyProperties( ipFirstReceipt, ipFirstReceiptAudit, PropertyHelper.getNullPropertyNames( ipFirstReceipt ) );
         session.saveOrUpdate( ipFirstReceipt );
-        session.evict(ipFirstReceipt);
+//        session.evict(ipFirstReceipt);
         session.save( ipFirstReceiptAudit );
-        session.evict(ipFirstReceiptAudit);
+//        session.evict(ipFirstReceiptAudit);
     }
 
     public boolean deleteIpFirstReceipt( long pk ) {
@@ -1808,16 +1808,24 @@ public class InspectionDAO extends BaseDAO {
         sb.append( tableName + " c " );
         switch ( criteriaType ) {
             case "C":
-                sb.append( " , ip_comm_to_crit x,  ip_comm_to_crit_ext x1 " );
+                sb.append( " , ip_comm_to_crit x " );
+                sb.append(" LEFT JOIN  ip_comm_to_crit_ext x1 on ");
+                sb.append(" (x.IP_COMM_TO_CRIT_PK = x1.IP_COMM_TO_CRIT_PK) ");
                 break;
             case "P":
-                sb.append( " , ip_pgrp_to_crit x,  ip_pgrp_to_crit_ext x1 " );
+                sb.append( " , ip_pgrp_to_crit x " );
+                sb.append(" LEFT JOIN  ip_pgrp_to_crit_ext x1 on ");
+                sb.append(" (x.IP_PGRP_TO_CRIT_PK = x1.IP_PGRP_TO_CRIT_PK) ");
                 break;
             case "R":
-                sb.append( " , ip_process_to_crit x,  ip_process_to_crit_ext x1 " );
+                sb.append( " , ip_process_to_crit x " );
+                sb.append(" LEFT JOIN  ip_process_to_crit_ext x1 on ");
+                sb.append(" (x.IP_PROCESS_TO_CRIT_PK = x1.IP_PROCESS_TO_CRIT_PK) ");
                 break;
             case "O":
-                sb.append( " , ip_operation_to_crit x,  ip_operation_to_crit_ext x1 " );
+                sb.append( " , ip_operation_to_crit x" );
+                sb.append(" LEFT JOIN  ip_operation_to_crit_ext x1 on ");
+                sb.append(" (x.IP_OPERATION_TO_CRIT_PK = x1.IP_OPERATION_TO_CRIT_PK) ");
                 break;
             default:
                 break;
@@ -1839,7 +1847,7 @@ public class InspectionDAO extends BaseDAO {
                 } else {
                     sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
                 }
-                sb.append(" AND (x.IP_COMM_TO_CRIT_PK = x1.IP_COMM_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
+                sb.append(" AND (x1.R_STATUS = 'A' or x1.R_STATUS IS NULL or x1.R_STATUS = '') ");
                 break;
             case "P":
                 sb.append( " AND (x.part_group = :PART_GROUP)  " );
@@ -1854,7 +1862,7 @@ public class InspectionDAO extends BaseDAO {
                     sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
                 }
 
-                sb.append(" AND (x.IP_PGRP_TO_CRIT_PK = x1.IP_PGRP_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
+                sb.append(" AND (x1.R_STATUS = 'A' or x1.R_STATUS IS NULL or x1.R_STATUS = '') ");
                 break;
             case "R":
                 sb.append( " AND (x.process_code in (:PROCESS_CODE)) " );
@@ -1863,11 +1871,11 @@ public class InspectionDAO extends BaseDAO {
                 } else {
                     sb.append( " AND (x.WAREHOUSE IS NULL or x.WAREHOUSE = '' ) " );
                 }
-                sb.append(" AND (x.IP_PROCESS_TO_CRIT_PK = x1.IP_PROCESS_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
+                sb.append(" AND (x1.R_STATUS = 'A' or x1.R_STATUS IS NULL or x1.R_STATUS = '') ");
                 break;
             case "O":
                 sb.append( " AND (x.operation_code = :OPERATION_CODE) " );
-                sb.append(" AND (x.IP_OPERATION_TO_CRIT_PK = x1.IP_OPERATION_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
+                sb.append(" AND (x1.R_STATUS = 'A' or x1.R_STATUS IS NULL or x1.R_STATUS = '') ");
                 break;
             default:
                 break;
@@ -3962,9 +3970,9 @@ public class InspectionDAO extends BaseDAO {
         return result;
     }
 
-    public List<ProcesCodeIPCriteriaDTO> getProcessCodeIpCritria(String[] processCodes, List<String> buList) {
+    public List<ProcessCodeIPCriteriaDTO> getProcessCodeIpCritria(String[] processCodes, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
-        List<ProcesCodeIPCriteriaDTO> response = new ArrayList<>();
+        List<ProcessCodeIPCriteriaDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(128);
         sql.append(" SELECT c.crit_code, x.process_code, p.process_spec, p.process_category FROM  IP_COMM_CRIT  c , ip_process_to_crit x, g_process_codes p, ip_process_to_crit_ext x1  \n");
         sql.append("WHERE (c.crit_code = x.crit_code)  \n");
@@ -3982,7 +3990,7 @@ public class InspectionDAO extends BaseDAO {
         List<Object[]> resultList = query.list();
         if(resultList.size() > 0) {
             for (Object result[] : resultList) {
-                ProcesCodeIPCriteriaDTO dto = new ProcesCodeIPCriteriaDTO();
+                ProcessCodeIPCriteriaDTO dto = new ProcessCodeIPCriteriaDTO();
                 dto.setCritCode((String)result[0]);
                 dto.setProcessCode((String)result[1]);
                 dto.setProcessSpec((String)result[2]);

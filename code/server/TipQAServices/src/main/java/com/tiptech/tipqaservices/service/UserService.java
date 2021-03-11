@@ -1037,7 +1037,7 @@ public class UserService {
     public ChangeBUResponseDTO getBU(ChangeBURequestDTO changeBURequestDTO) {
         String loginId = changeBURequestDTO.getLoginId();
         ChangeBUResponseDTO response = new ChangeBUResponseDTO();
-        List<MasterBUDTO> buTempList = businessUnitDAO.getBU(loginId);
+        List<MasterBUDTO> buTempList = businessUnitDAO.getBU(loginId, true);
         response.setMasterBUList(buTempList);
 
         return response;

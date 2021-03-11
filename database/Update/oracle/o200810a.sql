@@ -8,6 +8,8 @@
        desc: Add new column EDIT_CUSTOMER_WO_REVERSE in tables NC_TYPE_EXT and NC_TYPE_EXT_HIST
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

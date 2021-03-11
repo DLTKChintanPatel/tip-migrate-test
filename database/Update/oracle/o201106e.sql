@@ -8,6 +8,8 @@
        desc: Updated APPLIES_TO_FRACAS fields to be tfOnly rather than trueOnly.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

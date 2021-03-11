@@ -8,6 +8,8 @@
        desc: Add ALW_RVRS_RVS_CAL and ALW_RVRS_RVS_PM  to the GT_PWADMIN table and allow user to Reverse/Revise Calibration and Preventive Maintenance with a Status of 'S' Started.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

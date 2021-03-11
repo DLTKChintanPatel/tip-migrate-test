@@ -8,6 +8,8 @@
        desc: Add triggers to TCM attachment and memo tables
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

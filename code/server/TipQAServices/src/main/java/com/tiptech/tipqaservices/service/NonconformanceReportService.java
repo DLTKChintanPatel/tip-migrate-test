@@ -1,4 +1,4 @@
-// LINT_TAG AA28559CE5264541F4129180DE80852CFE9727825AF34CA63E1177412471D7B1
+// LINT_TAG D10AEF519CD09F9DA0C17B4A539020D111612D524449B7B4697E0453FABE8030
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2245,7 +2245,7 @@ public class NonconformanceReportService {
         String dateCreate = df.format(ncRecord.getNcDateCreat());
         ncLabel.setDate(dateCreate);
         
-        ncLabel.setNcQty(ncRecord.getNcQtyNc() != null ? ncRecord.getNcQtyNc().stripTrailingZeros().toString():"0");
+        ncLabel.setNcQty(ncRecord.getNcQtyNc() != null ? ncRecord.getNcQtyNc().stripTrailingZeros().toPlainString():"0");
         ncLabel.setWoNumber(ncRecord.getWorkOrder());
         ncLabel.setPartNumber(ncRecord.getNcPn());
         ncLabel.setRevision(ncRecord.getNcPnRev());

@@ -1,4 +1,4 @@
-// LINT_TAG 8020BB5862EEE590CF70810B042FD6C35DE9481CD89720561584BEC582590592
+// LINT_TAG 5ED78F0B90692A103697F281262BB4C1AE982468655914C29363106C96F4E820
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -784,7 +784,7 @@ public class AccessControlDAO extends BaseDAO {
 
     public List<GCountryCode> getCountryCodeByLoginId(String loginid) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT GCC.* FROM  G_COUNTRY_CODE GCC, AC_ID_COUNTRY_CODE_REL REL")
+        sql.append("SELECT GCC.COUNTRY_CODE, GCC.COUNTRY_NAME, GCC.G_COUNTRY_CODE_PK FROM  G_COUNTRY_CODE GCC, AC_ID_COUNTRY_CODE_REL REL")
                 .append(" WHERE (GCC.COUNTRY_CODE = REL.COUNTRY_CODE) and (REL.LOGINID =  :loginid )");
 
         Session session = sessionFactory.getCurrentSession();

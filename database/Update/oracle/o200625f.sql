@@ -8,6 +8,8 @@
        desc: Migrating data from G_DASHBOARD_CONFIG, G_DASHBOARD_USER and G_DASHBOARD_VALUE to their corresponding _WEB tables
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: Add new column for notification template in G_DASHBOARD_CONFIG_WEB
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

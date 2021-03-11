@@ -8,6 +8,8 @@
        desc: Increase length of PART_REVISION fields in STG_ALT
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

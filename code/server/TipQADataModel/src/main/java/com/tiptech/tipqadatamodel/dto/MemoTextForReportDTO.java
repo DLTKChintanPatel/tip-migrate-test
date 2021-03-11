@@ -1,4 +1,4 @@
-// LINT_TAG 4401C87EB6DD4D83117F7D51B525ED345DACDBAC8BAF3F563AAECE140025E5C0
+// LINT_TAG F1CBB14B2C045E79DB8168D077DC9F83AA23BDEE0D4CFA639799FBFE4E990507
 package com.tiptech.tipqadatamodel.dto;
 
 import java.awt.image.BufferedImage;
@@ -6,6 +6,7 @@ import java.awt.image.BufferedImage;
 public class MemoTextForReportDTO {
     private String text;
     private BufferedImage image;
+    private Long customElementId;
 
     public MemoTextForReportDTO() {
 
@@ -17,6 +18,9 @@ public class MemoTextForReportDTO {
 
     public MemoTextForReportDTO(String text) {
         this.text = text;
+    }
+    public MemoTextForReportDTO(Long customElementId) {
+        this.customElementId = customElementId;
     }
 
     public String getText() {
@@ -33,5 +37,13 @@ public class MemoTextForReportDTO {
 
     public void setImage(BufferedImage image) {
         this.image = image;
+    }
+
+    public Long getCustomElementId() {
+        return customElementId;
+    }
+
+    public void setCustomElementId(Long customElementId) {
+        this.customElementId = customElementId;
     }
 }

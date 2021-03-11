@@ -8,6 +8,8 @@
        desc: Increase LAST_CAL_BY field size to match the field size in GT_MASTER
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

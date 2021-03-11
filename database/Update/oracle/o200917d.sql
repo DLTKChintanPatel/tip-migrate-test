@@ -8,6 +8,8 @@
        desc: Adding menu item entry for APQ Task Plan Template, ADV. Product Quality, APQ Tracking, APQ PROCESS REPORT TYPE, APQ Type
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

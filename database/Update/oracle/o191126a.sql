@@ -8,6 +8,8 @@
        desc: Add additional Q_TYPE_FIELD for Manufacturing plan
  New Fields: 	
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

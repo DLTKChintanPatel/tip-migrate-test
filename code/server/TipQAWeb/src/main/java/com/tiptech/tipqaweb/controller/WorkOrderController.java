@@ -1,4 +1,4 @@
-// LINT_TAG E5F257C83A7B830D2017DBFDD8E6C81EE778D6D402166F3BA10444D96E311F6A
+// LINT_TAG 9410E04A0A879237E6EF716A5B26F43F97CB5DA3EA0042DAA129B37FDBCDB8E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -243,7 +243,7 @@ public class WorkOrderController {
     }
 
     @RequestMapping(value = "/saveOrUpdateWorkOrderData", method = RequestMethod.PUT)
-    public SaveWorkOrderResponseDTO saveOrUpdateWorkOrderData(@RequestBody SaveWorkOrderDataRequestDTO request) {
+    public SaveWorkOrderResponseDTO saveOrUpdateWorkOrderData(@RequestBody SaveWorkOrderDataRequestDTO request) throws Throwable {
         SaveWorkOrderResponseDTO response = null;
         try {
             if ( request != null && request.validate() ) {
@@ -656,6 +656,7 @@ public class WorkOrderController {
                 payload.setFromChangeEvent(true);
                 payload.setAuthorInfo(userInfo);
                 payload.setBusinessUnit(req.getBusinessUnit());
+                payload.setRoutingRev(req.getQryResult().getRouteRev() == null? 0: req.getQryResult().getRouteRev());
                 payload.setWorkOrderRevision(req.getQryResult().getWorkOrderRevision());
                 pushNotificationService.publish(req.getBusinessUnit(), payload);
             }

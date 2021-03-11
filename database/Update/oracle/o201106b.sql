@@ -9,6 +9,8 @@
 	   		 Finally delete DM_CUSTOM_DATA table and rename DM_CUSTOM_DATA_2 table as DM_CUSTOM_DATA
 			 We needed to do that because old table primary key column was not identity column
 */
+
+set serveroutput on;
 set define off;
 
 DECLARE 

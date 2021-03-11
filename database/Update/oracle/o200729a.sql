@@ -8,6 +8,8 @@
        desc: Added script to modify faulty join clause in Q_JOIN entity and remove duplicate data from Q_OPERATION entity
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

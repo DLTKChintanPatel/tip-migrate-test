@@ -9,6 +9,8 @@
  New Fields: MATERIAL_TRANSACTION	
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -9,6 +9,8 @@
  New Fields: PLAN_APPROVAL_STATUS
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

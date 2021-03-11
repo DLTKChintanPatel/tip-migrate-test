@@ -8,6 +8,8 @@
        desc: Adding ability to query nc_multiple_wo table in nc query
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

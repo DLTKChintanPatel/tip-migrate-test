@@ -1,4 +1,4 @@
-// LINT_TAG FFBD4C1F8CDF3B989A473147B2930E22E4E5A96FC13051B90A6AB9420635DDD4
+// LINT_TAG FC2F12DA80E473581BA4A1D8A5028B10C1CEB7C99425AE5721A27ABB8285C9D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,7 +60,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -1206,7 +1205,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     public Boolean processAgentWorkOrderBom(List<String> processedWorkOrder, AgentInfoDTO agentInfo, long logId, OracleToQAOptions agentOptions, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         try {
-            logger.log(Level.INFO, "TEMP-WOBOM log: Starting wo bom staging: " + dateUtils.getCurrentDBDate());
 
             StgBomUpper lastStgUpperProcessed = new StgBomUpper();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM", logs);
@@ -1217,12 +1215,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             Date currentDate = null;
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
-            logger.log(Level.INFO, "TEMP-WOBOM log: After fetching hostDate: " + dateUtils.getCurrentDBDate());
-
             if (!isNull(sessionFactoryORA)) {
                 Session session = null;
                 try {
-                    logger.log(Level.INFO, "TEMP-WOBOM log: Before hostDate: " + dateUtils.getCurrentDBDate());
 
                     session = sessionFactoryORA.openSession();
                     Boolean isMainViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_V", agentInfo);
@@ -1244,8 +1239,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String viewName = "TIPQA_WOBOM_DV";
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order BOM Deletion View: " + viewName + " is missing");        
                     }
-
-                    logger.log(Level.INFO, "TEMP-WOBOM log: After hostDate: " + dateUtils.getCurrentDBDate());
 
                     StringBuilder sql = new StringBuilder(1024);
                     sql.append("SELECT * FROM ( ");
@@ -1289,7 +1282,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
                     }
                     sql.append(" ) ORDER BY UL_PART_NUMBER, UL_PART_REV, WORK_ORDER, BOM_CONFIG_ID, TYPE_RECORD, TRANS_TYPE ");
-//                    Date hostRecordDate = null;
 
                     agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
                     Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
@@ -1315,11 +1307,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     //List<Object[]> hostWoBomList = query.list();
                     Object queryList = query.list();
 
-                    logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching ERP records: " + dateUtils.getCurrentDBDate());
-
                     List<Object[]> hostWoBomList = (List<Object[]>) queryList;
-                    logger.log(Level.INFO, "TEMP-WOBOM log: After fetching ERP records: " + dateUtils.getCurrentDBDate());
-                    int cnt = 1;
                     ProcessSubAgentDTO processAgentDTO = new ProcessSubAgentDTO(agentInfo, logId, logs, orgIdCodeMap, currentDate, lastStgUpperProcessed);
                     Map<String, Boolean> processedWorkOrderMap = convertListToMap(processedWorkOrder);
                     for (Object[] queryResult: hostWoBomList) {
@@ -1328,14 +1316,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             needToValidateWoBomList.add(queryResult);
                             continue;
                         }
-                        Date bomProcessStartDate = new Date();
-                        logger.log(Level.INFO, "TEMP-WOBOM log: Start Processing a BOM Record : " + bomProcessStartDate);
-                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, cnt);
-                        Date bomProcessEndDate = new Date();
-                        logger.log(Level.INFO, "TEMP-WOBOM log: Start Processing a BOM Record : " + bomProcessEndDate);
-                        logger.log(Level.INFO, "TEMP-WOBOM log: Total time to process a BOM Record : " + (bomProcessEndDate.getTime() - bomProcessStartDate.getTime()));
+                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult);
                         currentDate = processAgentDTO.getCurrentDate();
-                        cnt++;
                     }
 
                     List<String> needToValidateWorkOrderList = needToValidateWoBomList
@@ -1344,15 +1326,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             .distinct()
                             .collect(Collectors.toList());
 
-                    Date fetchingWorkOrderStartDate = new Date();
-                    logger.log(Level.INFO, "TEMP-WOBOM log: Fetching work order list start: " + fetchingWorkOrderStartDate);
-
                     List<String> validatedWorkOrders  = stgWorkOrderDAO.getWorkOrders(needToValidateWorkOrderList, agentInfo.getBusinessUnit());
                     Map<String, Boolean> validatedWorkOrderMap = convertListToMap(validatedWorkOrders);
-
-                    Date fetchingWorkOrderEndDate = new Date();
-                    logger.log(Level.INFO, "TEMP-WOBOM log: Fetching work order list Ends: " + fetchingWorkOrderEndDate);
-                    logger.log(Level.INFO, "TEMP-WOBOM log: Time to fetch work order list : " + (fetchingWorkOrderEndDate.getTime() - fetchingWorkOrderStartDate.getTime()));
 
                     for(Object[] queryResult: needToValidateWoBomList) {
                         String workOrder = (String) queryResult[5];
@@ -1362,14 +1337,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             processAgentDTO.setCurrentDate(currentDate);
                             continue;
                         }
-                        Date bomProcessStartDate = new Date();
-                        logger.log(Level.INFO, "TEMP-WOBOM log: Start Processing a BOM Record : " + bomProcessStartDate);
-                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, cnt);
-                        Date bomProcessEndDate = new Date();
-                        logger.log(Level.INFO, "TEMP-WOBOM log: Start Processing a BOM Record : " + bomProcessEndDate);
-                        logger.log(Level.INFO, "TEMP-WOBOM log: Total time to process a BOM Record : " + (bomProcessEndDate.getTime() - bomProcessStartDate.getTime()));
+                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult);
                         currentDate = processAgentDTO.getCurrentDate();
-                        cnt++;
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -1377,7 +1346,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         session.close();
                     }
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Bom", logs);
-                    logger.log(Level.DEBUG, "Finalizing staging " + dateUtils.getCurrentDBDate() );
                 }
             }
         } catch (Exception e) {
@@ -1389,7 +1357,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    private boolean processWorkOrderBOMRecordToStage(ProcessSubAgentDTO processSubAgentDTO, Object[] queryResult, int cnt) throws Exception{ //cnt is temporary variable
+    private boolean processWorkOrderBOMRecordToStage(ProcessSubAgentDTO processSubAgentDTO, Object[] queryResult) throws Exception{
         boolean response = false;
         AgentInfoDTO agentInfo = processSubAgentDTO.getAgentInfo();
         List<AgentLogDTO> logs = processSubAgentDTO.getLogs();
@@ -1398,19 +1366,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         StgBomUpper lastStgUpperProcessed = processSubAgentDTO.getLastStgBomUpperProcessed();
         Date currentDate = processSubAgentDTO.getCurrentDate();
 
-        logger.log(Level.INFO, "TEMP-WOBOM log: Starting staging loop records: " + new Date() +", for record no. " + cnt);
-        Date beforeFetchingWorkOrderDate = new Date();
-        logger.log(Level.INFO, "TEMP-WOBOM log: AgentLog size: " +  logs.size()  +", for record no. " + cnt);
-        logger.log(Level.INFO, "TEMP-WOBOM log: Before checking  wo exist : " +  beforeFetchingWorkOrderDate  +", for record no. " + cnt);
-        Date afterFetchingWorkOrderDate = new Date();
-        logger.log(Level.INFO, "TEMP-WOBOM log: After checking  wo exist: " +  afterFetchingWorkOrderDate  +", for record no. " + cnt);
-        logger.log(Level.INFO, "TEMP-WOBOM log: Time to check if wo exist : " +  (afterFetchingWorkOrderDate.getTime() - beforeFetchingWorkOrderDate.getTime()) +" ms, for record no. " + cnt);
         Date hostRecordDate = (Date) queryResult[0];
         String transType = queryResult[1] == null ? null : queryResult[1].toString();
         String typeRecord = queryResult[2].toString();
-        logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching stgbomUpper at " + new Date().getTime() +", for record no. " + cnt);
         StgBomUpper stgBomUpper = stgBomDAO.getStgWoBomUpper(queryResult, agentInfo, orgIdCodeMap);
-        logger.log(Level.INFO, "TEMP-WOBOM log: After fetching stgbomUpper at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
         stgBomUpper.setTransType("BILL".equals(typeRecord) ? transType : "A");
         stgBomUpper.setHostLastModifiedDate(hostRecordDate);
 
@@ -1422,29 +1381,22 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 && Objects.equals(stgBomUpper.getWorkOrder(), lastStgUpperProcessed.getWorkOrder())
                 && Objects.equals(stgBomUpper.getBomConfigId(), lastStgUpperProcessed.getBomConfigId());
         if (shouldInsertUpper && !isAlreadyInserted) {
-            logger.log(Level.INFO, "TEMP-WOBOM log: Before saving stgbomUpper at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
             response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
-            logger.log(Level.INFO, "TEMP-WOBOM log: Before saving stgbomUpper at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
             lastStgUpperProcessed = stgBomUpper;
             processSubAgentDTO.setLastStgBomUpperProcessed(stgBomUpper);
         }
-        logger.log(Level.INFO, "TEMP-WOBOM log: Before fetching stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
         StgBomLower stgBomLower = stgBomDAO.getStgWoBomLower(queryResult, agentInfo);
-        logger.log(Level.INFO, "TEMP-WOBOM log: After fetching stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
         stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
         stgBomLower.setTransType(transType);
 
         Boolean shouldSkipLower = "BILL".equals(typeRecord);
 
         if (!shouldSkipLower) {
-            logger.log(Level.INFO, "TEMP-WOBOM log: Before saving stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
             response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
-            logger.log(Level.INFO, "TEMP-WOBOM log: After saving stgbomLower at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
         }
         if (currentDate == null || (currentDate != null && hostRecordDate.after(currentDate))) {
             processSubAgentDTO.setCurrentDate(hostRecordDate);
         }
-        logger.log(Level.INFO, "TEMP-WOBOM log: Ending staging loop records at " + dateUtils.getCurrentDBDate() +", for record no. " + cnt);
         return response;
     }
 

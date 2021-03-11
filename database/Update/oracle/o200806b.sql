@@ -8,6 +8,8 @@
        desc: Increase length of PREV_LEVEL for table RI_SAMP_LEVEL
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

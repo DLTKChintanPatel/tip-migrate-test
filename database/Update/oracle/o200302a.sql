@@ -7,6 +7,8 @@
        desc: Added find form for Category Code and Keyword in DM query
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

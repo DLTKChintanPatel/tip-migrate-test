@@ -121,7 +121,7 @@ import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ProcesCodeIPCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeIPCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.as9102DTO;
@@ -1398,7 +1398,7 @@ public class InspectionService {
 
             //
             // create ip_setup records
-            if ( isCreate || (!isNull(req.getIsInitiating()) && req.getIsInitiating())) {
+            if ( (isCreate && "S".equals(req.getIpRec().getInspStatus())) || (!isNull(req.getIsInitiating()) && req.getIsInitiating())) {
                 String[] sList = new String[list.size()];
                 for ( int i = 0; i < list.size(); i++ ) {
                     sList[i] = list.get( i ).getSerialNum();
@@ -1484,15 +1484,15 @@ public class InspectionService {
 
         List<GProcessCodes> gProcessCodeList= new ArrayList<>();
         List<String> businessUnits = businessUnitService.getBusinessUnitList( ipRecord.getBusinessUnit() );
-        List<ProcesCodeIPCriteriaDTO> commonCiteriaFromProcess = new ArrayList();
-        Map<String, ProcesCodeIPCriteriaDTO> commoncriteriaByProcessCode = new HashMap();
+        List<ProcessCodeIPCriteriaDTO> commonCriteriaFromProcess = new ArrayList();
+        Map<String, ProcessCodeIPCriteriaDTO> commonCriteriaByProcessCode = new HashMap();
 
         String[] processCodes = new String[0];
         if ( processCodeList != null && processCodeList.size() > 0) {
             processCodes = processCodeList.toArray( processCodes );
-            commonCiteriaFromProcess = inspectionDAO.getProcessCodeIpCritria(processCodes, businessUnits);
-            for (int i = 0; i < commonCiteriaFromProcess.size(); i++) {
-                commoncriteriaByProcessCode.put(commonCiteriaFromProcess.get(i).getCritCode(), commonCiteriaFromProcess.get(i));
+            commonCriteriaFromProcess = inspectionDAO.getProcessCodeIpCritria(processCodes, businessUnits);
+            for (int i = 0; i < commonCriteriaFromProcess.size(); i++) {
+                commonCriteriaByProcessCode.put(commonCriteriaFromProcess.get(i).getCritCode(), commonCriteriaFromProcess.get(i));
             }
         }
 
@@ -1525,9 +1525,9 @@ public class InspectionService {
             ipResult.setIsTextRevised( "F" );
             ipResult.setResultMtsn( 0L );
             if("R".equals( ipResult.getCritType() )) {
-                if (commoncriteriaByProcessCode != null) {
-                    ipResult.setProcessSpec(commoncriteriaByProcessCode.get(ipResult.getCritCode()).getProcessSpec());
-                    ipResult.setProcessCategory(commoncriteriaByProcessCode.get(ipResult.getCritCode()).getProcessCategory());
+                if (commonCriteriaByProcessCode != null) {
+                    ipResult.setProcessSpec(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessSpec());
+                    ipResult.setProcessCategory(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessCategory());
                 }
             }
             if ("S".equals( ipResult.getCritType() )) {
@@ -4384,7 +4384,7 @@ public class InspectionService {
         tx.setTimeout(10000);
         try {
         List<String> warningsAccepted = new ArrayList<>();
-        IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
+        IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( session, req.getIpFirstReceiptPk() );
 
         if (!isNullorEmpty(req.getFaiComplete())
                 && "T".equals(req.getFaiComplete())
@@ -6821,12 +6821,12 @@ public class InspectionService {
                     dto3.setRefLocation(crit.getReferenceLocation());
                     dto3.setDesignator(crit.getClassification());
                     dto3.setRequirement(crit.getCritDesc());
-                    String toolNum = toolList.stream()
-                            .filter( item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritsn())
-                            .map(obj -> obj.getAssetNum() )
-                            .findFirst().orElse("");
-                    dto3.setTooling(toolNum);
-                    if("T".equals(ipTypeObj.getActivateFaiRslt())) {
+                    List<String>  toolNumList = toolList.stream()
+                            .filter( item -> crit.getCritCode().equals(item.getCritCode()))
+                            .map(obj -> obj.getAssetNum()).collect(Collectors.toList());
+                    String toolNums = String.join(", ", toolNumList);
+                    dto3.setTooling(toolNums);
+                    if(ipTypeObj != null && "T".equals(ipTypeObj.getActivateFaiRslt())) {
                         dto3.setResults(res.getFaiResultTrace());
                     } else {
                         String comment = memoService.getMemoText(new MemoRequestDTO("IP", "A", res.getResultMtsn()), res.getBusinessUnit()).getText();
@@ -6867,12 +6867,12 @@ public class InspectionService {
                     dto3.setRefLocation(crit.getReferenceLocation());
                     dto3.setDesignator(crit.getClassification());
                     dto3.setRequirement(crit.getCritDesc());
-                    String toolNum = toolList.stream()
-                            .filter( item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritsn())
-                            .map(obj -> obj.getAssetNum() )
-                            .findFirst().orElse("");
-                    dto3.setTooling(toolNum);
-                    if("T".equals(ipTypeObj.getActivateFaiRslt())) {
+                    List<String>  toolNumList = toolList.stream()
+                            .filter( item -> crit.getCritCode().equals(item.getCritCode()))
+                            .map(obj -> obj.getAssetNum()).collect(Collectors.toList());
+                    String toolNums = String.join(", ", toolNumList);
+                    dto3.setTooling(toolNums);
+                    if( ipTypeObj != null && "T".equals(ipTypeObj.getActivateFaiRslt())) {
                         dto3.setResults(res.getFaiResultTrace());
                     } else {
                         String comment = memoService.getMemoText(new MemoRequestDTO("IP", "A", res.getResultMtsn()), res.getBusinessUnit()).getText();

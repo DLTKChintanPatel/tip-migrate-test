@@ -1,4 +1,4 @@
-// LINT_TAG 778ADE8AACB5B6128EEFC0A9E3A6A4FDD05952D6120F5FB1572DCFAC33B3D1E0
+// LINT_TAG B2770437E088CE0684C9A929B75DA8EFAAA713EDEF06BF3066208364885CA3A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,15 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpSetup;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -25,6 +16,16 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -108,7 +109,7 @@ public class IpSetupDAO extends BaseDAO{
 
     public IpSetup getIpSetup(String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append("SELECT * FROM IP_SETUP \n");
+        sb.append("SELECT IP_SETUP_PK, IGNORE_PART_REV FROM IP_SETUP \n");
         sb.append("WHERE (BUSINESS_UNIT = :businessUnit) \n");
         sb.append("AND IPSETUP_SN = (SELECT MAX(IPSETUP_SN) FROM IP_SETUP \n");
         sb.append("WHERE (BUSINESS_UNIT = :businessUnit)) ");
@@ -125,7 +126,7 @@ public class IpSetupDAO extends BaseDAO{
         if (!resultList.isEmpty()) {
             Object[] obj = resultList.get(0);
             ipSetup.setIpSetupPk(((BigDecimal) obj[0]).longValue());
-            ipSetup.setIgnorePartRev((String) obj[2]);
+            ipSetup.setIgnorePartRev((String) obj[1]);
             // Need to set other fields too
         }
 

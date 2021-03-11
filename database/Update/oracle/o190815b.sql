@@ -8,6 +8,8 @@
        desc: Add new columns in SN_TRANS tables.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

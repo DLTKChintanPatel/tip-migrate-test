@@ -8,6 +8,8 @@
    desc: change Column type of tool_num column in GT_CUSTOM_DATA
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

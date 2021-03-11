@@ -8,6 +8,8 @@
        desc: Add column APPROVAL_GROUP to the G_OPERATION_EXT 
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

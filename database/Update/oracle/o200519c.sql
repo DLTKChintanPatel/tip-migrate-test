@@ -8,6 +8,8 @@
    desc: Rename column RESTRICT_ACCESS_AUDIT_TRAIL to ALLOW_ACCESS_AUDIT_TRAIL and RESTRICT_ACCESS_LABEL_PRINT to ALLOW_ACCESS_LABEL_PRINT and set "T" by default
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

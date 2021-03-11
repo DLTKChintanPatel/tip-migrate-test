@@ -8,6 +8,8 @@
        desc: Populate the NC_TYPE_PK column in NC_TYPE_HIST where it is blank
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

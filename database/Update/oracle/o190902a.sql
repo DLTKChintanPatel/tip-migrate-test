@@ -9,6 +9,8 @@
 	New Fields: HOST_TRANSACTION_TYPE_ID, TRANSACTION_TYPE, G_ITEM_MASTER_EXT
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

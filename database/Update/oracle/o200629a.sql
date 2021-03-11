@@ -8,6 +8,8 @@
        desc: changed value type [number] of nextEscDate field
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

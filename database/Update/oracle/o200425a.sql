@@ -10,6 +10,8 @@
       New Tables: AC_ITEM_MASTER_UI_CONFIG
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

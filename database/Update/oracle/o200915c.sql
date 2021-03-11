@@ -8,6 +8,8 @@
        desc: Add columns APPLIES_TO_APQ, HEADER and RISK_ASSESSMENT_REQ into G_TASK_CODE table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

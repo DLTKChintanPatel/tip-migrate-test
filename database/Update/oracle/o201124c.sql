@@ -8,6 +8,8 @@
        desc: Cleaning up old bad data in SR_VENDOR tables
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

@@ -8,6 +8,8 @@
    desc: ADD BATCH_NUMBER to SFE query builder
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

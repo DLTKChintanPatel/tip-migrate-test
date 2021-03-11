@@ -8,6 +8,8 @@
        desc: Remove default constraints and make HOST_MRP_TYPE nullable 
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -7,6 +7,8 @@
        desc: create table OP_TIME_LAPSE_BATCH_REL
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

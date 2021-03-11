@@ -1,4 +1,4 @@
-// LINT_TAG 9607A1BA68FC2BA628707CFB84F6592AF91A6D52D686B7EFF16CF571584DD5EA
+// LINT_TAG CE55CEDCC48F1E6AEBFA5B091CBB7198BE5CC1A5480A786ED08DDC0DA8F3B6AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,10 +19,6 @@ import com.tiptech.tipqadatamodel.dto.SkillRelationRecord;
 import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillToEmpTestRecord;
 import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -36,6 +32,12 @@ import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -132,7 +134,45 @@ public class GInspSkillLevelDAO extends BaseDAO{
     
     public List<GInspSkillLevel> getSkillLevelQueryResult ( List<String> businessUnits, String preSkillLevel, String skillLevel, String skillDesc, String appliesToAm, String appliesToCa, String appliesToGt, String appliesToIp, String appliesToRi, String appliesToSn, String appliesToTm, String appliesToNc, String rStatus ) {
         StringBuilder sb = new StringBuilder( 1024 );
-        sb.append( " SELECT SL.*");
+        sb.append("SELECT SL.SKILL_LEVEL, ");
+        sb.append("SL.SKILL_DESC, ");
+        sb.append("SL.APPLIES_TO_RI, ");
+        sb.append("SL.APPLIES_TO_IP, ");
+        sb.append("SL.APPLIES_TO_GT, ");
+        sb.append("SL.APPLIES_TO_AM, ");
+        sb.append("SL.BUSINESS_UNIT, ");
+        sb.append("SL.FREQUENCY_TYPE, ");
+        sb.append("SL.FREQUENCY, ");
+        sb.append("SL.WHO_MODIFIED, ");
+        sb.append("SL.DATE_MODIFIED, ");
+        sb.append("SL.SKILL_LEVEL_MTSN, ");
+        sb.append("SL.ATTACHMENT_GRP, ");
+        sb.append("SL.APPLIES_TO_SN, ");
+        sb.append("SL.REVISION, ");
+        sb.append("SL.APPLIES_TO_TM, ");
+        sb.append("SL.SKILL_SORT_CODE, ");
+        sb.append("SL.TRAINING_TYPE, ");
+        sb.append("SL.TRAINING_TYPE_CODE, ");
+        sb.append("SL.INIT_TRAINING_FREQ, ");
+        sb.append("SL.INIT_TRAINING_FREQ_TYPE, ");
+        sb.append("SL.REFRESH_REQ, ");
+        sb.append("SL.REFRESH_FREQ, ");
+        sb.append("SL.REFRESH_FREQ_TYPE, ");
+        sb.append("SL.REFRESH_GRACE, ");
+        sb.append("SL.REFRESH_TRAIN_DUR_FREQ, ");
+        sb.append("SL.REFRESH_TRAIN_DUR_FREQ_TYPE, ");
+        sb.append("SL.TESTING_REQ, ");
+        sb.append("SL.GRADE_REQ, ");
+        sb.append("SL.GRADE_PARAMS, ");
+        sb.append("SL.CERTIFICATE_REQ, ");
+        sb.append("SL.ATTACHMENT_GRP2, ");
+        sb.append("SL.SKILL_TRAIN_MTSN, ");
+        sb.append("SL.APPLIES_TO_NC, ");
+        sb.append("SL.CLASSES_REQ, ");
+        sb.append("SL.APPLIES_TO_CA, ");
+        sb.append("SL.SKILL_CLASS, ");
+        sb.append("SL.R_STATUS, ");
+        sb.append("SL.G_INSP_SKILL_LEVEL_PK ");
         if(!isNullorEmpty(preSkillLevel)){
                 sb.append(" , PS.PREREQ_SKILL \n");
         }
