@@ -1,4 +1,4 @@
-// LINT_TAG C99682F7455E57C7CA19BF9B39597BB95306F583EFCC9A015A17DEE466561755
+// LINT_TAG 7A3B8137C06372B16E810E8E2A00203452FE8F7F5F9F122C0D44BE7A4E823944
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpMaster;
 import com.tiptech.tipqadatamodel.domain.IpNumCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
+import com.tiptech.tipqadatamodel.domain.IpPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
@@ -79,9 +80,11 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -1790,6 +1793,22 @@ public class InspectionDAO extends BaseDAO {
                 warehouse);
 
         commonCriteriaList = query.list();
+
+        // Getting criteCodeOrder if criteriaType = "P"
+        if (commonCriteriaList != null && commonCriteriaList.size() > 0 && !isNullorEmpty(criteriaType) && "P".equals(criteriaType)) {
+            List<String> critCodes = commonCriteriaList.stream().map(x -> x.getCritCode()).collect(Collectors.toList());
+            List<IpPgrpToCrit> partGroupCriteriaRel = getPartGroupCriteriaRelByCritCodes(critCodes, partGroup, operation, warehouse, businessUnits);
+            Map<String, Long> critCodeOrderMap = new HashMap<>();
+            for (IpPgrpToCrit ipPgrpToCrit : partGroupCriteriaRel) {
+                String key = ipPgrpToCrit.getCritCode() + "#" + (isNull(operation) ? "" : operation) + "#" + (isNull(warehouse) ? "" : warehouse);
+                critCodeOrderMap.put(key, ipPgrpToCrit.getCritCodeOrder());
+            }
+            for (IpCommCritIntfc commCrit : commonCriteriaList) {
+                String key = commCrit.getCritCode() + "#" + (isNull(operation) ? "" : operation) + "#" + (isNull(warehouse) ? "" : warehouse);
+                commCrit.setCritCodeOrder(critCodeOrderMap.get(key));
+            }
+        }
+
         return commonCriteriaList;
     }
 
@@ -4015,5 +4034,48 @@ public class InspectionDAO extends BaseDAO {
             }
         }
         return response;
+    }
+
+    public List<IpPgrpToCrit> getPartGroupCriteriaRelByCritCodes(List<String> critCodes, String partGroup, String operation, String warehouse, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append(" SELECT * \n");
+        sql.append(" FROM \n");
+        sql.append("    IP_PGRP_TO_CRIT iptc \n");
+        sql.append(" LEFT JOIN IP_PGRP_TO_CRIT_EXT iptce ON \n");
+        sql.append("    iptce.IP_PGRP_TO_CRIT_PK = iptc.IP_PGRP_TO_CRIT_PK \n");
+        sql.append(" WHERE \n");
+        sql.append("    iptc.CRIT_CODE IN :critCodes \n");
+        sql.append("    AND iptc.PART_GROUP = :partGroup \n");
+        sql.append("    AND iptc.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append("    AND (iptce.R_STATUS = 'A' OR iptce.R_STATUS IS NULL OR iptce.R_STATUS = '') \n");
+
+        if (!isNullorEmpty(operation)) {
+            sql.append("    AND iptc.OPERATION_CODE = :operation \n");
+        } else {
+            sql.append("    AND (iptc.OPERATION_CODE IS NULL OR iptc.OPERATION_CODE = '') \n");
+        }
+
+        if (!isNullorEmpty(warehouse)) {
+            sql.append("    AND (iptc.WAREHOUSE = :warehouse OR iptc.WAREHOUSE IS NULL OR iptc.WAREHOUSE = '') \n");
+        } else {
+            sql.append("    AND (iptc.WAREHOUSE IS NULL OR iptc.WAREHOUSE = '') \n");
+        }
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(IpPgrpToCrit.class);
+        query.setParameterList("critCodes", critCodes);
+        query.setParameter("partGroup", partGroup);
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        if (!isNullorEmpty(operation)) {
+            query.setParameter("operation", operation);
+        }
+        if (!isNullorEmpty(warehouse)) {
+            query.setParameter("warehouse", warehouse);
+        }
+
+        return query.list();
     }
 }
