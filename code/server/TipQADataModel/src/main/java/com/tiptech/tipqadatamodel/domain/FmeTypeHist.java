@@ -1,4 +1,4 @@
-// LINT_TAG 2F48ADB94DB7561DED83D01EBF54CF74EBF1B7E7CA392DAD339B785F6E4BD9CC
+// LINT_TAG B1380367A7AB4E45713216BB34DFA98A9737C874C60CF5BE0AE259A879D7AA2E
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -15,8 +15,8 @@ public class FmeTypeHist extends DomainBase {
     private String type;
     private long typeRev;
     private String typeDesc;
-    private String approveAssignmnt;
-    private String waitClsAssignmnt;
+//    private String approveAssignmnt;
+//    private String waitClsAssignmnt;
     private String alwVdFromNew;
     private String alwVdFromWp;
     private String alwVdFromWa;
@@ -63,8 +63,8 @@ public class FmeTypeHist extends DomainBase {
     private String lockPoLineFld;
     private String lockSiteCode;
     private String lockBuyerFld;
-    private String poNumberValidate;
-    private String snValidate;
+//    private String poNumberValidate;
+//    private String snValidate;
     private String pnValidate;
     private String contractValidate;
     private String projectValidate;
@@ -81,6 +81,195 @@ public class FmeTypeHist extends DomainBase {
     private String autoAssignAuthorWcl;
     private String useEmailForFme;
     private long fmeTypeHistPk;
+    private Long riskPriorityMedThres;
+    private Long riskPriorityHighThres;
+    private Long riskPriorityExtrThres;
+    private String riskPriorityLowColor;
+    private String riskPriorityMedColor;
+    private String riskPriorityHighColor;
+    private String riskPriorityExtrColor;
+    private String riskPriorityLowCaReq;
+    private String riskPriorityMedCaReq;
+    private String riskPriorityHighCaReq;
+    private String riskPriorityExtrCaReq;
+    private String limitTaskPlanComplete;
+    private Long specifiedRpn;
+    private String reqAllLinkedCaCls;
+    private String alwTaskPlanCompleteWoCa;
+    private String reqClsCaForTaskPlanComp;
+    private String transferTextForCa;
+    private String useFmeTypeToCaTypeRel;
+    private String detectionControlVal;
+    private String preventionControlVal;
+    private String failureModeVal;
+
+    public String getFailureModeVal() {
+        return failureModeVal;
+    }
+
+    public void setFailureModeVal(String failureModeVal) {
+        this.failureModeVal = failureModeVal;
+    }
+
+    public String getPreventionControlVal() {
+        return preventionControlVal;
+    }
+
+    public void setPreventionControlVal(String preventionControlVal) {
+        this.preventionControlVal = preventionControlVal;
+    }
+
+    public String getDetectionControlVal() {
+        return detectionControlVal;
+    }
+
+    public void setDetectionControlVal(String detectionControlVal) {
+        this.detectionControlVal = detectionControlVal;
+    }
+
+    public String getUseFmeTypeToCaTypeRel() {
+        return useFmeTypeToCaTypeRel;
+    }
+
+    public void setUseFmeTypeToCaTypeRel(String useFmeTypeToCaTypeRel) {
+        this.useFmeTypeToCaTypeRel = useFmeTypeToCaTypeRel;
+    }
+
+    public String getTransferTextForCa() {
+        return transferTextForCa;
+    }
+
+    public void setTransferTextForCa(String transferTextForCa) {
+        this.transferTextForCa = transferTextForCa;
+    }
+
+    public String getReqClsCaForTaskPlanComp() {
+        return reqClsCaForTaskPlanComp;
+    }
+
+    public void setReqClsCaForTaskPlanComp(String reqClsCaForTaskPlanComp) {
+        this.reqClsCaForTaskPlanComp = reqClsCaForTaskPlanComp;
+    }
+
+    public String getAlwTaskPlanCompleteWoCa() {
+        return alwTaskPlanCompleteWoCa;
+    }
+
+    public void setAlwTaskPlanCompleteWoCa(String alwTaskPlanCompleteWoCa) {
+        this.alwTaskPlanCompleteWoCa = alwTaskPlanCompleteWoCa;
+    }
+
+    public String getReqAllLinkedCaCls() {
+        return reqAllLinkedCaCls;
+    }
+
+    public void setReqAllLinkedCaCls(String reqAllLinkedCaCls) {
+        this.reqAllLinkedCaCls = reqAllLinkedCaCls;
+    }
+
+    public Long getSpecifiedRpn() {
+        return specifiedRpn;
+    }
+
+    public void setSpecifiedRpn(Long specifiedRpn) {
+        this.specifiedRpn = specifiedRpn;
+    }
+
+    public String getLimitTaskPlanComplete() {
+        return limitTaskPlanComplete;
+    }
+
+    public void setLimitTaskPlanComplete(String limitTaskPlanComplete) {
+        this.limitTaskPlanComplete = limitTaskPlanComplete;
+    }
+
+    public String getRiskPriorityExtrCaReq() {
+        return riskPriorityExtrCaReq;
+    }
+
+    public void setRiskPriorityExtrCaReq(String riskPriorityExtrCaReq) {
+        this.riskPriorityExtrCaReq = riskPriorityExtrCaReq;
+    }
+
+    public String getRiskPriorityHighCaReq() {
+        return riskPriorityHighCaReq;
+    }
+
+    public void setRiskPriorityHighCaReq(String riskPriorityHighCaReq) {
+        this.riskPriorityHighCaReq = riskPriorityHighCaReq;
+    }
+
+    public String getRiskPriorityMedCaReq() {
+        return riskPriorityMedCaReq;
+    }
+
+    public void setRiskPriorityMedCaReq(String riskPriorityMedCaReq) {
+        this.riskPriorityMedCaReq = riskPriorityMedCaReq;
+    }
+
+    public String getRiskPriorityLowCaReq() {
+        return riskPriorityLowCaReq;
+    }
+
+    public void setRiskPriorityLowCaReq(String riskPriorityLowCaReq) {
+        this.riskPriorityLowCaReq = riskPriorityLowCaReq;
+    }
+
+    public String getRiskPriorityExtrColor() {
+        return riskPriorityExtrColor;
+    }
+
+    public void setRiskPriorityExtrColor(String riskPriorityExtrColor) {
+        this.riskPriorityExtrColor = riskPriorityExtrColor;
+    }
+
+    public String getRiskPriorityHighColor() {
+        return riskPriorityHighColor;
+    }
+
+    public void setRiskPriorityHighColor(String riskPriorityHighColor) {
+        this.riskPriorityHighColor = riskPriorityHighColor;
+    }
+
+    public String getRiskPriorityMedColor() {
+        return riskPriorityMedColor;
+    }
+
+    public void setRiskPriorityMedColor(String riskPriorityMedColor) {
+        this.riskPriorityMedColor = riskPriorityMedColor;
+    }
+
+    public String getRiskPriorityLowColor() {
+        return riskPriorityLowColor;
+    }
+
+    public void setRiskPriorityLowColor(String riskPriorityLowColor) {
+        this.riskPriorityLowColor = riskPriorityLowColor;
+    }
+
+    public Long getRiskPriorityExtrThres() {
+        return riskPriorityExtrThres;
+    }
+
+    public void setRiskPriorityExtrThres(Long riskPriorityExtrThres) {
+        this.riskPriorityExtrThres = riskPriorityExtrThres;
+    }
+
+    public Long getRiskPriorityHighThres() {
+        return riskPriorityHighThres;
+    }
+
+    public void setRiskPriorityHighThres(Long riskPriorityHighThres) {
+        this.riskPriorityHighThres = riskPriorityHighThres;
+    }
+
+    public Long getRiskPriorityMedThres() {
+        return riskPriorityMedThres;
+    }
+
+    public void setRiskPriorityMedThres(Long riskPriorityMedThres) {
+        this.riskPriorityMedThres = riskPriorityMedThres;
+    }
 
     public long getFmeTypePk() {
         return fmeTypePk;
@@ -114,21 +303,21 @@ public class FmeTypeHist extends DomainBase {
         this.typeDesc = typeDesc;
     }
 
-    public String getApproveAssignmnt() {
-        return approveAssignmnt;
-    }
-
-    public void setApproveAssignmnt(String approveAssignmnt) {
-        this.approveAssignmnt = approveAssignmnt;
-    }
-
-    public String getWaitClsAssignmnt() {
-        return waitClsAssignmnt;
-    }
-
-    public void setWaitClsAssignmnt(String waitClsAssignmnt) {
-        this.waitClsAssignmnt = waitClsAssignmnt;
-    }
+//    public String getApproveAssignmnt() {
+//        return approveAssignmnt;
+//    }
+//
+//    public void setApproveAssignmnt(String approveAssignmnt) {
+//        this.approveAssignmnt = approveAssignmnt;
+//    }
+//
+//    public String getWaitClsAssignmnt() {
+//        return waitClsAssignmnt;
+//    }
+//
+//    public void setWaitClsAssignmnt(String waitClsAssignmnt) {
+//        this.waitClsAssignmnt = waitClsAssignmnt;
+//    }
 
     public String getAlwVdFromNew() {
         return alwVdFromNew;
@@ -498,21 +687,21 @@ public class FmeTypeHist extends DomainBase {
         this.lockBuyerFld = lockBuyerFld;
     }
 
-    public String getPoNumberValidate() {
-        return poNumberValidate;
-    }
-
-    public void setPoNumberValidate(String poNumberValidate) {
-        this.poNumberValidate = poNumberValidate;
-    }
-
-    public String getSnValidate() {
-        return snValidate;
-    }
-
-    public void setSnValidate(String snValidate) {
-        this.snValidate = snValidate;
-    }
+//    public String getPoNumberValidate() {
+//        return poNumberValidate;
+//    }
+//
+//    public void setPoNumberValidate(String poNumberValidate) {
+//        this.poNumberValidate = poNumberValidate;
+//    }
+//
+//    public String getSnValidate() {
+//        return snValidate;
+//    }
+//
+//    public void setSnValidate(String snValidate) {
+//        this.snValidate = snValidate;
+//    }
 
     public String getPnValidate() {
         return pnValidate;

@@ -27,19 +27,19 @@
                 <comment>Adv. Product Quality Type Code Description.</comment>
             </column>
         </property>
-        <property name="approveAssignmnt" type="string">
-            <column name="APPROVE_ASSIGNMNT" length="8">
-                <comment>Automatically Reassign Document to Author when Status Equals: Waiting Approval</comment>
-            </column>
-        </property>
-        <property name="waitClsAssignmnt" type="string">
-            <column name="WAIT_CLS_ASSIGNMNT" length="8">
-                <comment>Waiting Close: Input of a Login ID or an Approval Group code will automatically route and assign this document type to the person or group indicated, when
-                    it is processed to a status of Waiting Close (CLS). Leaving the field blank causes the assignment to default to the last assignee of the document, unless the
-                    document type has been established with an approval relationship. If so, the document would remain assigned to the last approval relationship when it goes to the
-                    status of CLS.</comment>
-            </column>
-        </property>
+<!--        <property name="approveAssignmnt" type="string">-->
+<!--            <column name="APPROVE_ASSIGNMNT" length="8">-->
+<!--                <comment>Automatically Reassign Document to Author when Status Equals: Waiting Approval</comment>-->
+<!--            </column>-->
+<!--        </property>-->
+<!--        <property name="waitClsAssignmnt" type="string">-->
+<!--            <column name="WAIT_CLS_ASSIGNMNT" length="8">-->
+<!--                <comment>Waiting Close: Input of a Login ID or an Approval Group code will automatically route and assign this document type to the person or group indicated, when-->
+<!--                    it is processed to a status of Waiting Close (CLS). Leaving the field blank causes the assignment to default to the last assignee of the document, unless the-->
+<!--                    document type has been established with an approval relationship. If so, the document would remain assigned to the last approval relationship when it goes to the-->
+<!--                    status of CLS.</comment>-->
+<!--            </column>-->
+<!--        </property>-->
         <property name="alwVdFromNew" type="string">
             <column name="ALW_VD_FROM_NEW" length="1" not-null="true">
                 <comment>Allow Void Action From NEW: Sets up the system to allow a CA or NCdocument to be voided by authorized users even after a status of:NEW (New)</comment>
@@ -323,24 +323,24 @@
                     from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
             </column>
         </property>
-        <property name="poNumberValidate" type="string">
-            <column name="PO_NUMBER_VALIDATE" length="1" not-null="true">
-                <comment>PO Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
-                    field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
-                    query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
-                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
-                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
-            </column>
-        </property>
-        <property name="snValidate" type="string">
-            <column name="SN_VALIDATE" length="1" not-null="true">
-                <comment>Supplier Number Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
-                    field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
-                    query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
-                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
-                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
-            </column>
-        </property>
+<!--        <property name="poNumberValidate" type="string">-->
+<!--            <column name="PO_NUMBER_VALIDATE" length="1" not-null="true">-->
+<!--                <comment>PO Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the-->
+<!--                    field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will-->
+<!--                    query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =-->
+<!--                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is-->
+<!--                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>-->
+<!--            </column>-->
+<!--        </property>-->
+<!--        <property name="snValidate" type="string">-->
+<!--            <column name="SN_VALIDATE" length="1" not-null="true">-->
+<!--                <comment>Supplier Number Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the-->
+<!--                    field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will-->
+<!--                    query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =-->
+<!--                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is-->
+<!--                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>-->
+<!--            </column>-->
+<!--        </property>-->
         <property name="pnValidate" type="string">
             <column name="PN_VALIDATE" length="1" not-null="true">
                 <comment>Part Number Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the Part
@@ -435,6 +435,112 @@
         <property name="useEmailForFme" type="string">
             <column name="USE_EMAIL_FOR_FME" length="1" not-null="true"/>
         </property>
+        <property name="riskPriorityMedThres" type="java.lang.Long">
+            <column name="RISK_PRIORITY_MED_THRES" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Priority Medium threshold.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityHighThres" type="java.lang.Long">
+            <column name="RISK_PRIORITY_HIGH_THRES" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Priority High threshold.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityExtrThres" type="java.lang.Long">
+            <column name="RISK_PRIORITY_EXTR_THRES" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Priority Extreme threshold.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityLowColor" type="string">
+            <column length="7" name="RISK_PRIORITY_LOW_COLOR">
+                <comment>The parameter indicates the Risk Priority Low color.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityMedColor" type="string">
+            <column length="7" name="RISK_PRIORITY_MED_COLOR">
+                <comment>The parameter indicates the Risk Priority Medium color.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityHighColor" type="string">
+            <column length="7" name="RISK_PRIORITY_HIGH_COLOR">
+                <comment>The parameter indicates the Risk Priority High color.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityExtrColor" type="string">
+            <column length="7" name="RISK_PRIORITY_EXTR_COLOR">
+                <comment>The parameter indicates the Risk Priority Extreme color.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityLowCaReq" type="string">
+            <column length="1" name="RISK_PRIORITY_LOW_CA_REQ" not-null="true" default="F">
+                <comment>The parameter indicates whether a CA is required for Risk Priority Low.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityMedCaReq" type="string">
+            <column length="1" name="RISK_PRIORITY_MED_CA_REQ" not-null="true" default="F">
+                <comment>The parameter indicates whether a CA is required for Risk Priority Medium.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityHighCaReq" type="string">
+            <column length="1" name="RISK_PRIORITY_HIGH_CA_REQ" not-null="true" default="F">
+                <comment>The parameter indicates whether a CA is required for Risk Priority High.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityExtrCaReq" type="string">
+            <column length="1" name="RISK_PRIORITY_EXTR_CA_REQ" not-null="true" default="F">
+                <comment>The parameter indicates whether a CA is required for Risk Priority Extreme.</comment>
+            </column>
+        </property>
+        <property name="limitTaskPlanComplete" type="string">
+            <column length="1" name="RISK_PRIORITY_EXTR_COLOR" not-null="true" default="N">
+                <comment>The parameter indicates an NMP value for whether to prevent Task Plan Row Completion when the Re-Evaluation RPN value is Greater Than Specified.</comment>
+            </column>
+        </property>
+        <property name="specifiedRpn" type="java.lang.Long">
+            <column name="SPECIFIED_RPN" precision="10" scale="0">
+                <comment>This parameter indicates the Specified RPN for preventing Task Plan Row Completion.</comment>
+            </column>
+        </property>
+        <property name="reqAllLinkedCaCls" type="string">
+            <column length="1" name="REQ_ALL_LINKED_CA_CLS" not-null="true" default="F">
+                <comment>The parameter indicates whether all linked CA's are required to be Closed before completing an FME Record.</comment>
+            </column>
+        </property>
+        <property name="alwTaskPlanCompleteWoCa" type="string">
+            <column length="1" name="ALW_TASK_PLAN_COMPLETE_WO_CA" not-null="true" default="N">
+                <comment>The parameter indicates an NMP value for whether to allow individual FME Task Plan Records to be Completed when a Record Requires a CA and no CA has been Created.</comment>
+            </column>
+        </property>
+        <property name="reqClsCaForTaskPlanComp" type="string">
+            <column length="1" name="REQ_CLS_CA_FOR_TASK_PLAN_COMP" not-null="true" default="N">
+                <comment>The parameter indicates an NMP value for whether to require a linked CA to be Closed when Completing an Individual Task Plan Record.</comment>
+            </column>
+        </property>
+        <property name="transferTextForCa" type="string">
+            <column length="1" name="TRANSFER_TEXT_FOR_CA" not-null="true" default="T">
+                <comment>The parameter indicates whether to Transfer Text when Generating a Corrective Action.</comment>
+            </column>
+        </property>
+        <property name="useFmeTypeToCaTypeRel" type="string">
+            <column length="1" name="USE_FME_TYPE_TO_CA_TYPE_REL" not-null="true" default="F">
+                <comment>The parameter indicates whether to use the FME Type to CA Type Relation.</comment>
+            </column>
+        </property>
+        <property name="detectionControlVal" type="string">
+            <column length="1" name="DETECTION_CONTROL_VAL" not-null="true" default="O">
+                <comment>The parameter indicates an OLVN value for whether to validate Detection Control records.</comment>
+            </column>
+        </property>
+        <property name="preventionControlVal" type="string">
+            <column length="1" name="PREVENTION_CONTROL_VAL" not-null="true" default="O">
+                <comment>The parameter indicates an OLVN value for whether to validate Prevention Control records.</comment>
+            </column>
+        </property>
+        <property name="failureModeVal" type="string">
+            <column length="1" name="FAILURE_MODE_VAL" not-null="true" default="O">
+                <comment>The parameter indicates an OLVN value for whether to validate Failure Mode records.</comment>
+            </column>
+        </property>
+
     </class>
 
     <database-object>
