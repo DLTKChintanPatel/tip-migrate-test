@@ -1133,7 +1133,8 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "workOrder",
                 "ngClickEventName":  "openWorkOrderFind",
-                "ngChangeEventName": "valChanged",
+                "ngChangeEventName": "workOrderChanged",
+                "ngBlurEventName":   "getWorkOrderData",
                 "helpdoc_key":       "WORK_ORDER"
             },
             {
@@ -1656,6 +1657,40 @@ class IpMainIdentController extends IpMainController {
 
     setLookupObj(val) {
         this.domain.lookupObj = val;
+    }
+    
+    workOrderChanged() {
+        this.workOrderModified = true;
+        this.domain.recordEdited = true;
+        this.populateStepSubStep();
+    }
+
+    getWorkOrderData() {
+        let ipType = this.getIPType(this.domain.inspectDetails.ipRec.typeCode);
+        if (this.domain.inspectDetails.ipRec.workOrder && this.workOrderModified) {
+            let params = {
+                "workOrder": this.domain.inspectDetails.ipRec.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getWorkOrder(params).then(data => {
+                if (data.data.message) {
+                    if (ipType.woValidate == "V" || ipType.woValidate == "N") {
+                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        angular.element('#warningMessage').modal('show');
+                    }
+                } else {
+                    if (data.data.workOrder) {
+                        this.setWorkOrderRelatedData(data.data.workOrder);
+                        this.workOrderModified = false;
+                    }
+                }
+            });
+        } else {
+            if (ipType.woValidate == "V" || ipType.woValidate == "N") {
+                this.warningMessage = this.vari[0].ENTER_VALID_WORK_ORDER;
+                angular.element('#warningMessage').modal('show');
+            }
+        }
     }
 
     handleValidationErrors (message) {
