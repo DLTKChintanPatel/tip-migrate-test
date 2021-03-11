@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: Enosis
-       date: 09/23/2021
+    mods by: tab
+       date: 03/09/2021
    versions: 10.0.0.16
       issue: TWJ-832
        desc: Add FME_MEMO_HIST Table

@@ -1,4 +1,4 @@
-// LINT_TAG 219BC7DB827A667DB8806B4F83F5D1E07CAA9DE8265699897F2AEA88240FC33D
+// LINT_TAG B2889FAFF6B7B2FE9F0626671BB1CDED9830643D56A0F7DDECB26D124B685B1C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -696,7 +696,7 @@ public class AdvProductQualityService extends BaseDAO {
         buList.add(request.getBusinessUnit());
         ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), ApqPwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, "T"), buList);
+                "A", null, "T", null), buList);
         List<GRiskAssessmentLevel> riskAssessmentLevelList = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(buList);
         response.setApqPwadmin(apqPwAdmin);
         response.setCategoryList(categoryList);
