@@ -4189,7 +4189,7 @@ public class InspectionService {
             resultPair.setMessage( "PARTTYPE_REQUIRED" );
             addThisFailure( fails, resultPair, validationType, "partType", warningsAccepted );
         }
-        if ( StringUtils.isEmpty( rec.getOperationCode() ) || defVal.equals( rec.getOperationCode() )  ) {
+        if ( StringUtils.isEmpty( rec.getOperationCode() ) || !defVal.equals( rec.getOperationCode() )  ) {
             List<IpType>  list = new ArrayList<>();
             if(!isNullorEmpty(typeCode) && !isNull(typeRev)) {
                 list = inspectionDAO.getIpTypes(rec.getBusinessUnit(), typeCode, typeRev);
@@ -4462,8 +4462,14 @@ public class InspectionService {
         }
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
-//        Session session = sessionFactory.getCurrentSession();
 
+        if (req.getIpsn() != null && (req.getIpsn().compareTo(0L) != 0)
+            && (req.getTypeCode() == null || req.getTypeRev() == null || (req.getTypeRev().compareTo(0L) <= 0))) {
+
+            IpRecord ipRec = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn());
+            req.setTypeCode(ipRec.getTypeCode());
+            req.setTypeRev(ipRec.getTypeRev());
+        }
         if (req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0) {
             response = createFirstReceipt(req, ipSetup);
         } else {
