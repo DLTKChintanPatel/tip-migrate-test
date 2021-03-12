@@ -222,17 +222,17 @@
             </column>
         </property>
         <property name="reqTaskActionDueDate" type="string">
-            <column name="REQ_TASK_ACTION_DUE_DATE" length="1" not-null="true">
+            <column name="REQ_TASK_ACTION_DUE_DATE" length="1" not-null="true" default="T">
                 <comment>When true, an action due date is required for any task assigned to a login ID. (Default = 'T')</comment>
             </column>
         </property>
         <property name="sendTaskEmailAssigned" type="string">
-            <column name="SEND_TASK_EMAIL_ASSIGNED" length="1" not-null="true">
+            <column name="SEND_TASK_EMAIL_ASSIGNED" length="1" not-null="true" default="T">
                 <comment>When checked (true) an email is sent when the task is assigned to a login ID. (Default = 'T')</comment>
             </column>
         </property>
         <property name="sendTaskEmailPrior" type="string">
-            <column name="SEND_TASK_EMAIL_PRIOR" length="1" not-null="true">
+            <column name="SEND_TASK_EMAIL_PRIOR" length="1" not-null="true" default="F">
                 <comment>When checked (true) an email is sent when the prior task in the sequence is completed. (Default = 'F')</comment>
             </column>
         </property>
