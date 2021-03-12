@@ -1,4 +1,4 @@
-// LINT_TAG E53B0A36B397B152D8721A45B3F2FF73068CE49D5179135782336E86897D4EB7
+// LINT_TAG 11ED0160E0C0465A47DA3135D252C05BA2D7DE088FF49439F66D78A4D7F351D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -338,8 +338,8 @@ public class ItemMasterService {
         List<GPnToOperation> gPnToOperationRequestList =  request.getgPnToOperationList();
         for(GPnToOperation element: gPnToOperationRequestList){
             if(!isNull(element.getIsNew()) && element.getIsNew()){
-                if(!isNullorEmpty(element.getOperationCode())){
-                    if(element.getOperationCode().contains("%") || element.getOperationCode().contains("_")){
+                if(!isNullorEmpty(element.getOperationCode())) {
+                    if(element.getOperationCode().contains("%")) {
                         response.setMessage("INVALID_OPERATION");
                         return response;
                     }
