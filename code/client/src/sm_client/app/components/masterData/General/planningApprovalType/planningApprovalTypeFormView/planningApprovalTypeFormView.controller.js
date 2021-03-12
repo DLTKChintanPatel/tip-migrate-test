@@ -437,6 +437,11 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         return gridConfig;
     }
 
+    changeSelectedRow () {
+        let dataGrid = getGridInstance( this.gridParameters.containerName );
+        dataGrid.selectRows( this.currentSelectedRecord, false );
+    }
+
     gridConfigCommonProperties(gridConfig, self) {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;

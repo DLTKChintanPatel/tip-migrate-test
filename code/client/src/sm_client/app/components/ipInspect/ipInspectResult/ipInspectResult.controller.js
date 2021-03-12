@@ -2806,7 +2806,14 @@ class IpInspectResultController extends IpInspectController {
     }
 
     openIpNcHist () {
-        this.scope.$emit("OPEN_IP_NC_HIST");
+        this.findFormLoaded.ipNcHistory = true;
+        this.timeout(() => {
+            this.scope.$emit("OPEN_IP_NC_HIST");
+        }, 0);
+    }
+
+    closeHistoryModal() {
+        this.findFormLoaded.ipNcHistory = false;
     }
 
     canCreateConfiguration ( selectedRows ) {
