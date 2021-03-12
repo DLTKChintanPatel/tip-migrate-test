@@ -1,4 +1,4 @@
-// LINT_TAG 47F8D87240F9117725443D4271CD3AA534216B8755842D8422A4A49D85B4B51B
+// LINT_TAG 40C3C54C39D7CA2DBC7BB10C2AE4C53DD269566F27E3AFF4761C8FFA94E1D5E5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -416,21 +416,35 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.domain.selectedWorkOrderData.workOrder == data.workOrder
                 && this.domain.selectedWorkOrderData.businessUnit == data.businessUnit
                 && this.$state.current.name.includes("app.shopfloorexecution")) {
-                let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
-                let rev = this.isNull(data.workOrderRevision) ? "" : data.workOrderRevision;
-                if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev]) {
-                    this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] = true;
-                    if (!data.stepOrderChangeNotification) {
-                        message = message.replace('%wo%', data.workOrder);
-                        message = message.replace('%loginid%', data.loginId);
-                        message = message.replace('%fname%', data.firstName);
-                        message = message.replace('%lname%', data.lastName);
+                this.updateOtherWorkOrdersOnNotificationArrived(data);
+                if (data.fromChangeEvent) {
+                    let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
+                    message = message.replace('%wo%', data.workOrder);
+                    let rev = this.isNull(data.workOrderRevision) ? "" : data.workOrderRevision;
+                    if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev]) {
+                        this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] = true;
                         this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.processWOAfterNotification(data);
+                            this.domain.sfeViewOnly = true;
+                            this.domain.disableWOButtons = true;
                         });
-                    } else {
-                        this.stepOrderChangeNotification = true;
-                        this.processWOAfterNotification(data);
+                    }
+                } else {
+                    let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
+                    let rev = this.isNull(data.workOrderRevision) ? "" : data.workOrderRevision;
+                    if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev]) {
+                        this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] = true;
+                        if (!data.stepOrderChangeNotification) {
+                            message = message.replace('%wo%', data.workOrder);
+                            message = message.replace('%loginid%', data.loginId);
+                            message = message.replace('%fname%', data.firstName);
+                            message = message.replace('%lname%', data.lastName);
+                            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                this.processWOAfterNotification(data);
+                            });
+                        } else {
+                            this.stepOrderChangeNotification = true;
+                            this.processWOAfterNotification(data);
+                        }
                     }
                 }
             } else if (this.$state.current.name.includes("app.shopfloorexecution")) {
@@ -6397,21 +6411,22 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.dataToSave = dataToSaveOperationLevel;
         }
-        this.validateCustomElementsDataIndex = 0;
-        this.validateCustomElementsDataGroupManagementInfo = groupManagementInfo;
-        this.validateCustomElementsDataSpecificElementSet = specificElemSet;
+        // this.validateCustomElementsDataIndex = 0;
+        // this.validateCustomElementsDataGroupManagementInfo = groupManagementInfo;
+        // this.validateCustomElementsDataSpecificElementSet = specificElemSet;
         this.validateCustomElementsData(this.dataToSave, groupManagementInfo, specificElemSet);
     }
 
     validateCustomElementsData(dataToSave, groupManagementInfo, specificElemSet) {
         let failed = false;
         let customElementSource = this.objectIsEmpty(groupManagementInfo) ? this.customDataCaptureView : this.customDataCaptureInstView;
-        for (let i = this.validateCustomElementsDataIndex; i <= dataToSave.length - 1; i++) {
+        //for (let i = this.validateCustomElementsDataIndex; i <= dataToSave.length - 1; i++) {
+        for (var i = 0; i <= dataToSave.length - 1; i++) {
             if ( dataToSave[i].numberValue && ((dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue))) {
                 let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
                 this.customeDatawarningMessage = this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
                 this.customeDatawarningMessage = this.customeDatawarningMessage.replace('%2%', range);
-                this.validateCustomElementsDataIndex = i;
+                //this.validateCustomElementsDataIndex = i;
                 angular.element('#customeDataWarningMessYesNo').modal('show');
                 failed = true;
                 return;
@@ -6441,8 +6456,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     customedataModalContinue() {
         angular.element('#customeDataWarningMessYesNo').modal('hide');
-        this.validateCustomElementsDataIndex++;
-        this.validateCustomElementsData(this.dataToSave, this.validateCustomElementsDataGroupManagementInfo, this.validateCustomElementsDataSpecificElementSet);
+        this.saveCustomElementsData(this.dataToSave);
+        //this.validateCustomElementsDataIndex++;
+        //this.validateCustomElementsData(this.dataToSave, this.validateCustomElementsDataGroupManagementInfo, this.validateCustomElementsDataSpecificElementSet);
     }
 
     saveCustomElementsData(dataToSave, groupManagementInfo) {
@@ -11223,6 +11239,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     openInventoryItemNumberPrompt () {
+        this.hasInventoryNumber = true;
         this.originalLowerTcInventoryItemNumber = this.currentLowerRecord.inventoryItemNumber;
         if (!this.isNullOrEmpty(this.currentLowerRecord.inventoryItemNumber)) {
             this.selectedInventoryItemNumber = this.currentLowerRecord.inventoryItemNumber;
@@ -11263,6 +11280,8 @@ class ShopFloorExecutionController extends ComponentController {
     clearTransactMaterialLotCodedata() {
         this.selectedLotCode = null;
         this.hasSelectedLotCode = false;
+        this.hasInventoryNumber = false;
+        this.suppressingMatAllocForInventory = false;
     }
 
     isNull(field) {
@@ -11557,7 +11576,7 @@ class ShopFloorExecutionController extends ComponentController {
             });
             return;
         }
-        if (((this.snSetup.cnfgLSnValidate != 'O' && this.snSetup.cnfgLSnValidate != 'N') && !this.selectedSerialNumber) || (!this.selectedLotCode && this.currentLowerRecord.traceByLotCode == 'T')) {
+        if (((this.snSetup.cnfgLSnValidate != 'O' && this.snSetup.cnfgLSnValidate != 'N') && !this.selectedSerialNumber) || (!this.selectedLotCode && this.currentLowerRecord && this.currentLowerRecord.traceByLotCode == 'T')) {
             this.domain.messageDialogBoxService.show(this.getVariMessage('THE_ASSOCIATED_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_CAN_OCCUR'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let rowdata = this.currentLowerRecord;
@@ -11567,10 +11586,10 @@ class ShopFloorExecutionController extends ComponentController {
                 let cont = this.tcDetailService.checkDupCount(rtn, rowdata, this);
                 rowdata.llSerialNumber = savedLlSerialNumber;
                 if (cont) {
-                    angular.element('#transactMaterialSerialLotCodePrompt').modal('hide');
                     this.appliedThroughInventoryItemNumber = false;
                     this.actualOpenTransactMaterialModal(this.selectedLotCode);
                 }
+                angular.element('#transactMaterialSerialLotCodePrompt').modal('hide');
             });
         }
     }
@@ -11660,20 +11679,24 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             };
 
-            if (this.duplicateInventoryValidated) {
+            if (!this.hasInventoryNumber) {
                 testRow();
             } else {
-                if(this.tempInventoryItemData.inventoryItemNumber) {
-                    //Only validate if there is an inventory item number.
-                    this.validateDuplicateInventoryItemNumber().then(validInventory => {
-                        if (validInventory) {
-                            testRow();
-                        } else {
-                            angular.element("#transactMaterialModal").modal("hide");
-                        }
-                    });
+                if (this.duplicateInventoryValidated) {
+                    testRow();
                 } else {
-                    angular.element("#transactMaterialModal").modal("hide");
+                    if (this.tempInventoryItemData.inventoryItemNumber) {
+                        //Only validate if there is an inventory item number.
+                        this.validateDuplicateInventoryItemNumber().then(validInventory => {
+                            if (validInventory) {
+                                testRow();
+                            } else {
+                                angular.element("#transactMaterialModal").modal("hide");
+                            }
+                        });
+                    } else {
+                        angular.element("#transactMaterialModal").modal("hide");
+                    }
                 }
             }
         }

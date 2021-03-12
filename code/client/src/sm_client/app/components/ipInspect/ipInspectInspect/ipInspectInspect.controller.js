@@ -645,7 +645,7 @@ class IpInspectInspectController extends IpInspectController {
                 // if (self.inspectionData.ipRec.isSerialized == 'T' && !overrideNoEdit) {
                 //     e.cancel = true;
                 // }
-                if ((e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1 || e.data.sampleSize == 1)))
+                if ((e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1)))
                             && !overrideNoEdit) {
                     e.cancel = true;
                 }
