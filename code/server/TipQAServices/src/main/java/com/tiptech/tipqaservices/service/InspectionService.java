@@ -4238,7 +4238,7 @@ public class InspectionService {
             // check if my record 
             boolean foundMe = false;
             for ( IpFirstReceipt item : result ) {
-                if ( item.getIpFirstReceiptPk() == rec.getIpFirstReceiptPk() ) {
+                if ( item.getIpFirstReceiptPk() == rec.getIpFirstReceiptPk() && ("F".equals(item.getFaiType()) || "F".equals(item.getForceFiOnNextR()))) {
                     foundMe = true;
                 }
             }
