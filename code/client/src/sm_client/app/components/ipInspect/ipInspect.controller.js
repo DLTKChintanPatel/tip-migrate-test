@@ -1007,32 +1007,32 @@ class IpInspectController extends ComponentController {
                 "maxlength":         "15"
             },
             {
-                "id":                "stepOrder",
-                "elementType":       "searchablenumber",
-                "displayLabelID":    "STEP_ORDER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "newRec",
-                "bindValue":         "stepOrder",
-                "ngClickEventName":  "openStepSubStepFindForm",
+                "id":               "stepOrder",
+                "elementType":      "searchablenumber",
+                "displayLabelID":   "STEP_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "stepOrder",
+                "ngClickEventName": "openStepSubStepFindForm",
                 "ngChangeEventName": "operationStepChanged",
-                "maxlength":         "10"
+                "maxlength":        "10"
             },
             {
-                "id":                "stepOrderSub",
-                "elementType":       "searchablenumber",
-                "displayLabelID":    "SUB_STEP_ORDER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "newRec",
-                "bindValue":         "stepOrderSub",
-                "ngClickEventName":  "openStepSubStepFindForm",
+                "id":               "stepOrderSub",
+                "elementType":      "searchablenumber",
+                "displayLabelID":   "SUB_STEP_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "stepOrderSub",
+                "ngClickEventName": "openStepSubStepFindForm",
                 "ngChangeEventName": "operationStepChanged",
-                "maxlength":         "10"
+                "maxlength":        "10"
             },
             {
                 "id":               "project",
@@ -2208,9 +2208,12 @@ class IpInspectController extends ComponentController {
                     $log.info( "faiFindIpRecords data: ", res );
                     self.faiRecs = res.data.faiDetailList ? res.data.faiDetailList : [];
                     let fai_complete = false;
+                    let fai_reinspect = false;
                     for ( let i = 0; i < self.faiRecs.length; i++ ) {
-                        if ( self.faiRecs[i].faiComplete === 'T' ) {
+                        if ( self.faiRecs[i].faiComplete === 'T' &&  self.faiRecs[i].forceFiOnNextR === 'F') {
                             fai_complete = true;
+                        } else if (self.faiRecs[i].faiComplete === 'T' &&  self.faiRecs[i].forceFiOnNextR === 'T') {
+                            fai_reinspect = true;
                         }
                     }
                     if ( ipType.firstReceipt === 'T' && !fai_complete ) {
@@ -2230,7 +2233,7 @@ class IpInspectController extends ComponentController {
                         angular.element ( "#ipCreateModal" ).modal( "show" );
                     }
 
-                    if ( self.faiRecs.length > 0 && !fai_complete ) {
+                    if ( self.faiRecs.length > 0 && !fai_complete && !fai_reinspect ) {
                         let msg = self.vari[0].FAI_ON_FILE;
                         self.setIpInspectYesNoMessage( msg );
                         self.ynSelect = "faiNotComplete";
@@ -2475,6 +2478,8 @@ class IpInspectController extends ComponentController {
                         this.newRec.partDesc = this.domain.part.partDesc ? this.domain.part.partDesc : null;
                         this.newRec.partRevision = this.domain.part.partRevision ? this.domain.part.partRevision : null;
                         this.newRec.partCriticalityCode = this.domain.part.partCriticalityCode ? this.domain.part.partCriticalityCode : null;
+                        //Needs to be checked on part number changed and op changed.
+                        this.faiCheckAdjust(this);
                     }
                 }
             } );
@@ -5092,8 +5097,8 @@ class IpInspectController extends ComponentController {
                                 record.canDelete = ipType.lockProcessCode == "T" ? true : false;
                                 this.inspectionProcessCodeGridData.push(record);
                             });
-                        }
-                    }
+                                }
+                            }
                 });
             }
         }
@@ -5296,9 +5301,9 @@ class IpInspectController extends ComponentController {
                         params.processCode = data.processCode.processCode;
                         this.domain.processCodeByOperationStep = params;
                         this.addProcessCodesToInspectionProcessCode([ data.processCode ]);
-                    }
+    }
                 });
-            }
+}
         } else {
             this.removeProcessCodeByPriorStep();
         }
