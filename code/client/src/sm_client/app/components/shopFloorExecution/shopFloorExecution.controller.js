@@ -1,4 +1,4 @@
-// LINT_TAG 306234F60C2EDE6DDBCCD104BE591DA9888C6052614B9C94DB3B10A96B9273F4
+// LINT_TAG 144C398C9D76130F88DC951301B25FB11A3A1B527255C765647FC0932AA9CB9A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11233,6 +11233,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     openInventoryItemNumberPrompt () {
+        this.hasInventoryNumber = true;
         this.originalLowerTcInventoryItemNumber = this.currentLowerRecord.inventoryItemNumber;
         if (!this.isNullOrEmpty(this.currentLowerRecord.inventoryItemNumber)) {
             this.selectedInventoryItemNumber = this.currentLowerRecord.inventoryItemNumber;
@@ -11273,6 +11274,8 @@ class ShopFloorExecutionController extends ComponentController {
     clearTransactMaterialLotCodedata() {
         this.selectedLotCode = null;
         this.hasSelectedLotCode = false;
+        this.hasInventoryNumber = false;
+        this.suppressingMatAllocForInventory = false;
     }
 
     isNull(field) {
@@ -11670,20 +11673,24 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             };
 
-            if (this.duplicateInventoryValidated) {
+            if (!this.hasInventoryNumber) {
                 testRow();
             } else {
-                if(this.tempInventoryItemData.inventoryItemNumber) {
-                    //Only validate if there is an inventory item number.
-                    this.validateDuplicateInventoryItemNumber().then(validInventory => {
-                        if (validInventory) {
-                            testRow();
-                        } else {
-                            angular.element("#transactMaterialModal").modal("hide");
-                        }
-                    });
+                if (this.duplicateInventoryValidated) {
+                    testRow();
                 } else {
-                    angular.element("#transactMaterialModal").modal("hide");
+                    if (this.tempInventoryItemData.inventoryItemNumber) {
+                        //Only validate if there is an inventory item number.
+                        this.validateDuplicateInventoryItemNumber().then(validInventory => {
+                            if (validInventory) {
+                                testRow();
+                            } else {
+                                angular.element("#transactMaterialModal").modal("hide");
+                            }
+                        });
+                    } else {
+                        angular.element("#transactMaterialModal").modal("hide");
+                    }
                 }
             }
         }
