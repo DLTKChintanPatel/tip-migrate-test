@@ -2668,6 +2668,7 @@ class CorrectiveActionController extends ComponentController {
         let processReportSetup = this.domain.caProcessTypeList.find(item => (item.caRptType == this.processReport.reportTypeObj.caRptType
             && item.businessUnit == this.processReport.reportTypeObj.businessUnit));
         this.caProcessReport = processReportSetup ? processReportSetup : {};
+        this.processReport.reportType = this.caProcessReport;
         this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
     }
 

@@ -702,7 +702,8 @@ class IpMainIdentController extends IpMainController {
             "serialList":      this.domain.inspectDetails.serialList,
             "processCodeList": this.domain.inspectDetails.processCodeRel.map(obj => obj.processCode),
             "updateComment":   (this.domain.createIP || this.domain.origDetails.ipRec.comments != this.domain.inspectDetails.ipRec.comments),
-            "userAcceptedWarnings": this.domain.inspectDetails.userAcceptedWarnings
+            "userAcceptedWarnings": this.domain.inspectDetails.userAcceptedWarnings,
+            "isFromIpMaintainance": true
         };
         this.ipIdentService.saveIpIdent(params, this.domain.createIP).then(data => {
             if (data.message) {
