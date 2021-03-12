@@ -2404,7 +2404,7 @@ class IpInspectController extends ComponentController {
             this.newRec.ipTypes = [];
             for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
                 this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
-                    "name": this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc } );
+                    "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
             }
             this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
@@ -2638,7 +2638,7 @@ class IpInspectController extends ComponentController {
 
             for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
                 this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
-                    "name": this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc } );
+                    "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
             }
             this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
