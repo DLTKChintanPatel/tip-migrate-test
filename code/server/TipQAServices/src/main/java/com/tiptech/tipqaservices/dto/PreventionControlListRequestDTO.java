@@ -1,4 +1,4 @@
-// LINT_TAG 8E8E5F7DA68852FCEEC3C2AD3D05B6183FCC552A325BFA3AF640983A174D99C1
+// LINT_TAG A5F35FF15313FB393E60ACEB27F5714B0A5A2FF02760FB0716365710C665DE21
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,6 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
  */
 public class PreventionControlListRequestDTO extends BaseRequestDTO{
     private String preventionControl;
-    private String preventionControlDesc;
 
     public String getPreventionControl() {
         return preventionControl;
@@ -22,13 +21,5 @@ public class PreventionControlListRequestDTO extends BaseRequestDTO{
 
     public void setPreventionControl(String preventionControl) {
         this.preventionControl = preventionControl;
-    }
-
-    public String getPreventionControlDesc() {
-        return preventionControlDesc;
-    }
-
-    public void setPreventionControlDesc(String preventionControlDesc) {
-        this.preventionControlDesc = preventionControlDesc;
     }
 }

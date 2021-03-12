@@ -1,4 +1,4 @@
-// LINT_TAG 793B8B270D99E6C70DB1BCE147EDB770F0C145715BDED623A02DA6F144BAF3C8
+// LINT_TAG 323A0282E670A6B3AA922C9DF8A4B22773FD34D9757B52249B28773F54D781D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,6 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
  */
 public class DetectionControlListRequestDTO extends BaseRequestDTO{
     private String detectionControl;
-    private String detectionControlDesc;
 
     public String getDetectionControl() {
         return detectionControl;
@@ -22,13 +21,5 @@ public class DetectionControlListRequestDTO extends BaseRequestDTO{
 
     public void setDetectionControl(String detectionControl) {
         this.detectionControl = detectionControl;
-    }
-
-    public String getDetectionControlDesc() {
-        return detectionControlDesc;
-    }
-
-    public void setDetectionControlDesc(String detectionControlDesc) {
-        this.detectionControlDesc = detectionControlDesc;
     }
 }
