@@ -1,4 +1,4 @@
-// LINT_TAG 47F8D87240F9117725443D4271CD3AA534216B8755842D8422A4A49D85B4B51B
+// LINT_TAG 306234F60C2EDE6DDBCCD104BE591DA9888C6052614B9C94DB3B10A96B9273F4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -416,21 +416,31 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.domain.selectedWorkOrderData.workOrder == data.workOrder
                 && this.domain.selectedWorkOrderData.businessUnit == data.businessUnit
                 && this.$state.current.name.includes("app.shopfloorexecution")) {
-                let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
-                let rev = this.isNull(data.workOrderRevision) ? "" : data.workOrderRevision;
-                if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev]) {
-                    this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] = true;
-                    if (!data.stepOrderChangeNotification) {
-                        message = message.replace('%wo%', data.workOrder);
-                        message = message.replace('%loginid%', data.loginId);
-                        message = message.replace('%fname%', data.firstName);
-                        message = message.replace('%lname%', data.lastName);
-                        this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.updateOtherWorkOrdersOnNotificationArrived(data);
+                if (data.fromChangeEvent) {
+                    let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
+                    message = message.replace('%wo%', data.workOrder);
+                    this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.domain.sfeViewOnly = true;
+                        this.domain.disableWOButtons = true;
+                    });
+                } else {
+                    let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
+                    let rev = this.isNull(data.workOrderRevision) ? "" : data.workOrderRevision;
+                    if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev]) {
+                        this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] = true;
+                        if (!data.stepOrderChangeNotification) {
+                            message = message.replace('%wo%', data.workOrder);
+                            message = message.replace('%loginid%', data.loginId);
+                            message = message.replace('%fname%', data.firstName);
+                            message = message.replace('%lname%', data.lastName);
+                            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                this.processWOAfterNotification(data);
+                            });
+                        } else {
+                            this.stepOrderChangeNotification = true;
                             this.processWOAfterNotification(data);
-                        });
-                    } else {
-                        this.stepOrderChangeNotification = true;
-                        this.processWOAfterNotification(data);
+                        }
                     }
                 }
             } else if (this.$state.current.name.includes("app.shopfloorexecution")) {
