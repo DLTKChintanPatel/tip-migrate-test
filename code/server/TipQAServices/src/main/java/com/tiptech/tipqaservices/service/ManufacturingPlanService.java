@@ -1,4 +1,4 @@
-// LINT_TAG 3CE0D484FBB21814F8A0B0605C093B8CBE8BC34E2C56EF51185238732B361A
+// LINT_TAG C1340F3B7592A8FE25DED422C1E3B688E938DF76D6132BEC29F35D1187B54BC3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3741,6 +3741,7 @@ public class ManufacturingPlanService {
         }
         List<SnSpecInstructionsReportDTO> specificInstructionData = new ArrayList<>();
         List<SnSpecInstructions> specificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
+        Collections.sort(specificInstructionList, SnSpecInstructions.snSpecInstrucComparatorByStepSubStep);
         if (!request.getIsWasReport()) {
             specificInstructionData = populateSpecificInstructionDTO(specificInstructionList, null, false);
         } else if(request.getPlanRevision() > 1){
@@ -3867,7 +3868,7 @@ public class ManufacturingPlanService {
             CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
             long operationPkForOperationTimeLapse = getOperationPkForOperationTimeLaspse(specInstructions);
             List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = reportService.prepareTextImageAndCustomDataOfSpecificInstForReport(memoTextForReportDTOList,
-                    customElementResponse, operationPkForOperationTimeLapse);
+                    customElementResponse, operationPkForOperationTimeLapse, "manufacturingPlanReport");
             specInstructionsReportDTO.setSpecInstructionEditorDTO(specificInstructionEditorDTOList);
             specInstructionsReportDTO.setDeleted(isDeleted);
             specInstructionsReportDTO.setIsWas(isWasValue);

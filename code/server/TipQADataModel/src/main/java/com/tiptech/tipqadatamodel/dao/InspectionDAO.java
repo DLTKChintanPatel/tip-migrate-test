@@ -2211,11 +2211,15 @@ public class InspectionDAO extends BaseDAO {
         return ipTypes;
     }
 
-    public List<IpFirstReceipt> getIpFaiDetailList ( List<String> businessUnits, Long ipsn ) {
+    public List<IpFirstReceipt> getIpFaiDetailList ( List<String> businessUnits,String firstArticleKeyRel, String partNumber, String operationCode ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpFirstReceipt.class );
         cr.add( Restrictions.in( "businessUnit", businessUnits ) );
-        cr.add( Restrictions.eq( "ipsn", ipsn ) );
+        cr.add( Restrictions.eq( "partNumber", partNumber ) );
+        //O is operation and part number, Else P is just part number
+        if("O".equals(firstArticleKeyRel)) {
+            cr.add(Restrictions.eq("operationCode", operationCode));
+        }
         List<IpFirstReceipt> response = cr.list();
         return response;
     }

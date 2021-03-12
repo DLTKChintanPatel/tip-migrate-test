@@ -1,4 +1,4 @@
-// LINT_TAG A28EC263B5C1F54495E141B9B58B2CCE317DEB1B45640A40437527151AE630A8
+// LINT_TAG 4F4D5E6A3D0EB5DCD252F81FCD098086D78E4DB21DB5FE20D41CE7174A61D1F9
 package com.tiptech.tipqadatamodel.dto;
 
 public class TimeLapseEventTypeDTO extends DataSegmentTypeCommonDTO {
@@ -13,6 +13,7 @@ public class TimeLapseEventTypeDTO extends DataSegmentTypeCommonDTO {
 	private String segmentType;
 	private String timeLapseEventLabel;
 	private String subStepOrder;
+	private boolean showFrameBool;
 
     public String getStepOrder() {
         return stepOrder;
@@ -100,5 +101,13 @@ public class TimeLapseEventTypeDTO extends DataSegmentTypeCommonDTO {
 
     public void setSubStepOrder(String subStepOrder) {
         this.subStepOrder = subStepOrder;
+    }
+
+    public boolean isShowFrameBool() {
+        return showFrameBool;
+    }
+
+    public void setShowFrameBool(boolean showFrameBool) {
+        this.showFrameBool = showFrameBool;
     }
 }

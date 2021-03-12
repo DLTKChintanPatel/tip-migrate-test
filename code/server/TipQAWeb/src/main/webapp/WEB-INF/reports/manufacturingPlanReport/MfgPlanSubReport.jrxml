@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MfgPlanSubReport" pageWidth="550" pageHeight="752" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="550" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MfgPlanSubReport" pageWidth="752" pageHeight="550" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.331000000000001"/>
 	<property name="ireport.x" value="0"/>
@@ -61,7 +61,7 @@
 				<text><![CDATA[Part Number]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="317" y="24" width="61" height="15" uuid="256854c0-4c20-4244-aa7c-da4268e72d6d"/>
+				<reportElement x="515" y="24" width="61" height="15" uuid="256854c0-4c20-4244-aa7c-da4268e72d6d"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -75,7 +75,7 @@
 				<text><![CDATA[Planner]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="261" y="77" width="117" height="15" uuid="593f55e0-0ed0-488b-b506-d5d002e95cad"/>
+				<reportElement x="459" y="77" width="117" height="15" uuid="593f55e0-0ed0-488b-b506-d5d002e95cad"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -110,28 +110,28 @@
 				<text><![CDATA[Commodity Code]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="317" y="7" width="61" height="15" uuid="76e78422-5f71-4489-9447-7065e571caee"/>
+				<reportElement x="515" y="7" width="61" height="15" uuid="76e78422-5f71-4489-9447-7065e571caee"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Description]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="261" y="41" width="117" height="15" uuid="40390e43-5384-43c6-8ec7-9d3cbf4b6a1e"/>
+				<reportElement x="459" y="41" width="117" height="15" uuid="40390e43-5384-43c6-8ec7-9d3cbf4b6a1e"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Planning Approval Type]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="317" y="60" width="61" height="15" uuid="6684c989-bb9e-455d-a7c8-e92eaab6669c"/>
+				<reportElement x="515" y="60" width="61" height="15" uuid="6684c989-bb9e-455d-a7c8-e92eaab6669c"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Part Group]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="298" y="93" width="80" height="15" uuid="dd0dc7ca-2f49-4218-87c5-a8e173965c66"/>
+				<reportElement x="496" y="93" width="80" height="15" uuid="dd0dc7ca-2f49-4218-87c5-a8e173965c66"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -180,42 +180,42 @@
 				<textFieldExpression><![CDATA[$F{commRefNum}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="382" y="7" width="100" height="15" uuid="edb98524-5224-45be-9374-899e6fbb3402"/>
+				<reportElement x="580" y="7" width="100" height="15" uuid="edb98524-5224-45be-9374-899e6fbb3402"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{partDesc}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="382" y="24" width="100" height="15" uuid="f56429b9-ee08-4ecf-803a-8fe9771692c1"/>
+				<reportElement x="580" y="24" width="100" height="15" uuid="f56429b9-ee08-4ecf-803a-8fe9771692c1"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{alternate}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="382" y="41" width="100" height="15" uuid="e52bb751-f194-4725-bbf5-c29aacfdaa04"/>
+				<reportElement x="580" y="41" width="100" height="15" uuid="e52bb751-f194-4725-bbf5-c29aacfdaa04"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{planningApprovalType}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="382" y="60" width="100" height="15" uuid="f610c227-6196-4a2d-815c-d5e10756dd31"/>
+				<reportElement x="580" y="60" width="100" height="15" uuid="f610c227-6196-4a2d-815c-d5e10756dd31"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{partGroup}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="382" y="77" width="100" height="15" uuid="2b9766ca-72c7-4e09-96bb-b469fd57cc48"/>
+				<reportElement x="580" y="77" width="100" height="15" uuid="2b9766ca-72c7-4e09-96bb-b469fd57cc48"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{modelNumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="382" y="93" width="100" height="15" uuid="740d6b7b-8932-4da7-8893-166b44430ae5"/>
+				<reportElement x="580" y="93" width="100" height="15" uuid="740d6b7b-8932-4da7-8893-166b44430ae5"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -224,49 +224,59 @@
 		</band>
 		<band height="95" splitType="Stretch">
 			<subreport>
-				<reportElement positionType="Float" x="3" y="49" width="540" height="35" isRemoveLineWhenBlank="true" uuid="e356f242-2fca-493a-a488-89af3e840245">
+				<reportElement positionType="Float" x="0" y="49" width="752" height="35" isRemoveLineWhenBlank="true" uuid="e356f242-2fca-493a-a488-89af3e840245">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{summaryChangeData}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["MfgSummaryChangeSubReport.jasper"]]></subreportExpression>
 			</subreport>
 			<staticText>
-				<reportElement x="2" y="26" width="145" height="21" uuid="f189a773-c242-44dc-ad1f-7e2d45ae934b"/>
+				<reportElement x="2" y="26" width="150" height="21" uuid="f189a773-c242-44dc-ad1f-7e2d45ae934b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Change Event]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="147" y="26" width="97" height="21" uuid="7c859b73-d5b8-4952-a0c5-e91522e29209"/>
+				<reportElement x="152" y="26" width="145" height="21" uuid="7c859b73-d5b8-4952-a0c5-e91522e29209">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Revised By]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="244" y="26" width="105" height="21" uuid="250f877a-f5e6-4b8d-8069-78e2aaa640a8"/>
+				<reportElement x="297" y="26" width="150" height="21" uuid="250f877a-f5e6-4b8d-8069-78e2aaa640a8">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Date Revised]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="349" y="26" width="89" height="21" uuid="be2d502f-6425-4e71-9701-b7933885164c"/>
+				<reportElement x="447" y="26" width="150" height="21" uuid="be2d502f-6425-4e71-9701-b7933885164c">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Business Unit]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="438" y="26" width="104" height="21" uuid="2ba4b1b1-b674-41cd-820e-fa8e60e27e87"/>
+				<reportElement x="597" y="26" width="151" height="21" uuid="2ba4b1b1-b674-41cd-820e-fa8e60e27e87">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Approval Status]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="131" y="0" width="286" height="17" backcolor="#CCCCCC" uuid="29f569a9-09a7-4eab-b35d-9b2294f365d8"/>
+				<reportElement positionType="Float" mode="Opaque" x="233" y="0" width="286" height="17" backcolor="#CCCCCC" uuid="29f569a9-09a7-4eab-b35d-9b2294f365d8"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
@@ -274,12 +284,15 @@
 ]]></text>
 			</staticText>
 			<line>
-				<reportElement x="4" y="45" width="539" height="2" uuid="e5e891b5-0096-4aa0-afa6-a656c3088f8a"/>
+				<reportElement x="0" y="45" width="752" height="2" uuid="e5e891b5-0096-4aa0-afa6-a656c3088f8a"/>
 			</line>
 		</band>
 		<band height="52" splitType="Stretch">
 			<frame>
-				<reportElement x="4" y="2" width="541" height="50" uuid="87310a62-b15b-4858-a631-a7cd85fb4ad9"/>
+				<reportElement x="0" y="2" width="752" height="50" uuid="87310a62-b15b-4858-a631-a7cd85fb4ad9">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
 				<box>
 					<pen lineWidth="0.75"/>
 					<topPen lineWidth="0.75"/>
@@ -295,7 +308,7 @@
 					<text><![CDATA[Plan Comments]]></text>
 				</staticText>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="23" y="24" width="500" height="18" isRemoveLineWhenBlank="true" uuid="eabfaf18-81e9-474d-baa0-d9c73cde8704"/>
+					<reportElement positionType="Float" x="23" y="24" width="697" height="18" isRemoveLineWhenBlank="true" uuid="eabfaf18-81e9-474d-baa0-d9c73cde8704"/>
 					<textElement markup="html">
 						<font size="8"/>
 					</textElement>
@@ -305,7 +318,7 @@
 		</band>
 		<band height="55">
 			<frame>
-				<reportElement x="4" y="3" width="541" height="50" uuid="149f149b-1c91-4282-99d9-93cfc343aa68"/>
+				<reportElement x="0" y="3" width="752" height="50" uuid="149f149b-1c91-4282-99d9-93cfc343aa68"/>
 				<box>
 					<pen lineWidth="0.75"/>
 					<topPen lineWidth="0.75"/>
@@ -314,7 +327,7 @@
 					<rightPen lineWidth="0.75"/>
 				</box>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="23" y="28" width="500" height="20" isRemoveLineWhenBlank="true" uuid="2f7de169-2a88-4f76-bb7c-0ce6e117bd06"/>
+					<reportElement positionType="Float" x="23" y="28" width="697" height="20" isRemoveLineWhenBlank="true" uuid="2f7de169-2a88-4f76-bb7c-0ce6e117bd06"/>
 					<textElement markup="html">
 						<font size="8"/>
 					</textElement>
@@ -338,14 +351,16 @@
 				<text><![CDATA[Date Revised]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="202" y="16" width="51" height="16" uuid="5f34f6df-77df-4f52-84c7-d5d645d7c4a7"/>
+				<reportElement x="295" y="16" width="51" height="16" uuid="5f34f6df-77df-4f52-84c7-d5d645d7c4a7"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Revised By]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="358" y="16" width="80" height="16" uuid="7bfbcc2d-f85e-4ebc-b419-f5883a9e5e36"/>
+				<reportElement x="546" y="16" width="80" height="16" uuid="7bfbcc2d-f85e-4ebc-b419-f5883a9e5e36">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -359,14 +374,14 @@
 				<textFieldExpression><![CDATA[$F{dateModified}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="257" y="16" width="99" height="15" uuid="ecb7be6e-dbc4-448d-a519-69b364a27505"/>
+				<reportElement x="350" y="16" width="99" height="15" uuid="ecb7be6e-dbc4-448d-a519-69b364a27505"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{whoModified}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="442" y="17" width="100" height="15" uuid="24c6dbba-c3c9-4167-9bd9-2ef9729be945"/>
+				<reportElement x="630" y="16" width="100" height="15" uuid="24c6dbba-c3c9-4167-9bd9-2ef9729be945"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
