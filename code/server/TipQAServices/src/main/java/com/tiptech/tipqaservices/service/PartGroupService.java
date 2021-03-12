@@ -1,4 +1,4 @@
-// LINT_TAG 5DC3E0FB876162C6A31DBA658CECA990E78D606E4DAE2C3A7D6C8217F688BD46
+// LINT_TAG CBD674921822D76062BE82209B971492EEDD72C1DF8F177D6F93AD92DB2395DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -109,7 +109,7 @@ public class PartGroupService {
             }
         }
         if(!StringHelper.isNullorEmpty(request.getOperationCode())){
-            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
+            if(request.getOperationCode().contains("%")){
                 response.setMessage("PLEASE_ENTER_VALID_OPERATION");
                 return response;
             }
