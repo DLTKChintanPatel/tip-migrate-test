@@ -1,4 +1,4 @@
-// LINT_TAG 7644F36040D79AF6A90E862C550A097E692A53C66B9766CDE1EF209956A9E7CE
+// LINT_TAG B3D64FBFB1F0F3C6FE82094EC383A48C3F3E9A12EBD20A1F2D61C628D578B758
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -64,6 +65,8 @@ import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
@@ -100,6 +103,8 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerInProcessInspectionDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -121,6 +126,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
@@ -280,6 +286,9 @@ public class WorkOrderService {
 
     @Autowired
     private ShopFloorService shopFloorService;
+
+    @Autowired
+    private WorkOrderOperationStepsDAO workOrderOperationStepsDAO;
 
     private static final String TRUE_FLAG = "T";
 
@@ -1155,13 +1164,16 @@ public class WorkOrderService {
         return response;
     }
 
-    public List<JasperPrint> getPrintableReports(WorkOrderQueryRequestDTO request, String compiledReportFilePath) throws JRException {
+    public List<JasperPrint> getPrintableReports(WorkOrderQueryRequestDTO request, String compiledReportFilePath) throws JRException, SQLException {
         List<JasperPrint> reportList = new ArrayList();
         boolean isAllStepInclude = true;
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList, null, true);
         for (WorkOrderQueryResult workOrder : workOrderTravelerReportList) {
-            List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workOrder.getRouteRev());
+            List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailList = workOrderDAO.getWorkOrderTravelerDetailRepor(workOrder.getWorkOrder(),
+                    workOrder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workOrder.getRouteRev());
+            List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = prepareWorkOrderTravelerDataForReport(workOrderTravelerDetailList,
+                    workOrder.getWorkOrder(), workOrder.getBusinessUnit(), request.getSerialNmber());
             List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
             List<String> serialNums = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
             if (request.getSelectedWorkOrderSteps() != null) {
@@ -1319,7 +1331,7 @@ public class WorkOrderService {
                         }
                         long operationPkForOperationTimeLapse = (op != null) ? op.getGOperationPk() : 0;
                         List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = reportService.prepareTextImageAndCustomDataOfSpecificInstForReport(memoTextForReportDTOList,
-                                customElementResponse, operationPkForOperationTimeLapse);
+                                customElementResponse, operationPkForOperationTimeLapse, "changeEventReport");
                         iDto.setSpecInstructionEditorDTO(specificInstructionEditorDTOList);
                     }
                 }
@@ -1710,7 +1722,7 @@ public class WorkOrderService {
         return response;
     }
     
-    public ReportResponseDTO checkForPrintableTravellerReports(WorkOrderQueryRequestDTO request) throws JRException {
+    public ReportResponseDTO checkForPrintableTravellerReports(WorkOrderQueryRequestDTO request) throws JRException, SQLException {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "workOrderTravelerReport" + File.separator + "workOrderTravelerReport.jasper";
@@ -2062,5 +2074,83 @@ public class WorkOrderService {
                 manufacturingPlanService.updateSnInstructionsDataSegments(newInst, entry.getValue());
             }
         }
+    }
+
+    private List<WorkOrderTravelerDetailReportDTO> prepareWorkOrderTravelerDataForReport(List<WorkOrderTravelerDetailReportDTO> travelerList,
+                                                                                         String workOrder, String businessUnit, String serialNumber) throws SQLException {
+        List<WorkOrderTravelerDetailReportDTO> resultList = new ArrayList<>();
+        for (WorkOrderTravelerDetailReportDTO detailReport : travelerList) {
+            List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList = workOrderDAO.getWOTInProcessInspectionDetailReport(workOrder,
+                    businessUnit, detailReport.getStepOrder(), serialNumber);
+            List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList = workOrderDAO.getWOTTransactionSequencesDetailReport(workOrder,
+                    businessUnit, detailReport.getStepOrder(), serialNumber);
+            detailReport.setTransactionSequencesList(transactionSequencesList);
+            detailReport.setProcesInspectionList(procesInspectionList);
+
+            //Create a map by serial which is needed for printing seperate report for each serial number
+            if(!detailReport.getTransactionSequencesList().isEmpty()) {
+                Map<String, List<WorkOrderTravelerTransactionSequencesDTO>> transactionSequencesListBySerial = transactionSequencesList.stream().filter(x -> x.getSerialNumber() != null).collect(Collectors.groupingBy(WorkOrderTravelerTransactionSequencesDTO::getSerialNumber));
+                detailReport.setTransactionSequencesListBySerial(transactionSequencesListBySerial);
+            }
+            if(!detailReport.getProcesInspectionList().isEmpty()) {
+                Map<String, List<WorkOrderTravelerInProcessInspectionDTO>> procesInspectionListBySerial = procesInspectionList.stream().filter(x -> x.getSerialNumber() != null).collect(Collectors.groupingBy(WorkOrderTravelerInProcessInspectionDTO::getSerialNumber));
+                detailReport.setProcesInspectionListBySerial(procesInspectionListBySerial);
+            }
+            List<SnSpecInstructionsDTO> instructionList = getInstructionListForTravelerReport(detailReport, workOrder, businessUnit);
+            detailReport.setSpecInstructionList(instructionList);
+
+            resultList.add(detailReport);
+        }
+        return resultList;
+    }
+
+    public List<SnSpecInstructionsDTO> getInstructionListForTravelerReport(WorkOrderTravelerDetailReportDTO detailReport, String workOrder, String businessUnit) throws SQLException {
+        List<SnSpecInstructionsDTO> travelerReportInstructionList = new ArrayList<>();
+        GWorkOrders workOrderRecord = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
+        GWorkOrderOperationSteps operationStepsRecord = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(detailReport.getGworkOrderOperStepsPk());
+        if (operationStepsRecord != null) {
+            SFEInstructionDataRequestDTO instructionDataRequestDTO = prepareInstructionDataRequestDTO(operationStepsRecord, workOrderRecord);
+            SFEInstructionDataResponseDTO sfeInstructionData = shopFloorService.getInstructionData(instructionDataRequestDTO);
+            if (isNullorEmpty(sfeInstructionData.getMessage())) {
+                travelerReportInstructionList = prepareInstructionListForTravelerReport(sfeInstructionData);
+            }
+        }
+        return travelerReportInstructionList;
+    }
+
+    private SFEInstructionDataRequestDTO prepareInstructionDataRequestDTO(GWorkOrderOperationSteps operationStepsRecord, GWorkOrders workOrderRecord) {
+        SFEInstructionDataRequestDTO requestDTO = new SFEInstructionDataRequestDTO();
+        requestDTO.setOperationCode(operationStepsRecord.getOperationCode());
+        requestDTO.setOpcodeRevision(operationStepsRecord.getOpcodeRevision());
+        requestDTO.setWorkOrder(operationStepsRecord.getWorkOrder());
+        requestDTO.setStepOrder(operationStepsRecord.getStepOrder());
+        requestDTO.setSubStepOrder(operationStepsRecord.getStepOrderSub());
+        requestDTO.setPlanNumber(operationStepsRecord.getPlanNumber());
+        requestDTO.setPlanRevision(operationStepsRecord.getPlanRevision());
+        requestDTO.setPartNumber(workOrderRecord != null ? workOrderRecord.getPartNumber() : null);
+        requestDTO.setPartRevision(workOrderRecord != null ? workOrderRecord.getPartRevision() : null);
+        requestDTO.setRouteCode(workOrderRecord != null ? workOrderRecord.getTemplateRouteCodeUsed() : null);
+        requestDTO.setRouteNumber(workOrderRecord != null ? workOrderRecord.getTemplateRouteNumberUsed() : null);
+        requestDTO.setBusinessUnit(workOrderRecord != null ? workOrderRecord.getBusinessUnit() : null);
+        requestDTO.setIsFromSFEInstruction(true);
+        return requestDTO;
+    }
+
+    private List<SnSpecInstructionsDTO> prepareInstructionListForTravelerReport(SFEInstructionDataResponseDTO sfeInstructionData) {
+        List<SnSpecInstructionsDTO> specInstructionsDTOList = new ArrayList<>();
+        List<SFEInstructionDTO> sfeInstructionList = sfeInstructionData.getInstructionData();
+        for (SFEInstructionDTO sfeInstructionDTO : sfeInstructionList) {
+            SnSpecInstructionsDTO specInstruction = new SnSpecInstructionsDTO();
+            String memoText = sfeInstructionDTO.getMemoText();
+            List<MemoTextForReportDTO> memoTextForReportDTOList = utilService.getMemoTextForReportDTO(memoText);
+            CustomElementGetResponseDTO customElementResponse = new CustomElementGetResponseDTO();
+            customElementResponse.setElements(sfeInstructionDTO.getCustomElementsData());
+            List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = reportService.prepareTextImageAndCustomDataOfSpecificInstForReport(memoTextForReportDTOList,
+                    customElementResponse, 0, "workOrderTravelerReport");
+
+            specInstruction.setSpecInstructionEditorDTO(specificInstructionEditorDTOList);
+            specInstructionsDTOList.add(specInstruction);
+        }
+        return specInstructionsDTOList;
     }
 }
