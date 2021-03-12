@@ -1,4 +1,4 @@
-// LINT_TAG 7B76DFC2F22F580719D5A57FA2788E9CB8F3621EE3280C6AF2CDBADBD4C2ACB6
+// LINT_TAG B19858105DC590344D03DDDB18B27BF20C46EFE09AB443EEEF36CC6D0954B1A2
 'use strict';
 
 import $log from 'hlog';
@@ -14,14 +14,18 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
         this.fmeTypeRelApprovalGroupService = fmeTypeRelApprovalGroupService;
         this.gridData = [];
         this.$compile = $compile;
+        this.currentRelationGridResults = [];
         this.selectedRelation = {};
         this.selectedRelationIndex = 0;
+        this.isFilteredOrSorted = false;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.findFormLoaded = {};
         this.isAddingApprovalGroupRelation = true;
         this.gridContainer = this.enums.FME_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = this.enums.FME_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
         this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
+        this.createMapSource();
         this.loadGridData();
         let self = this;
 
@@ -46,9 +50,17 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                     } else {
                         this.gridData = [];
                     }
+                    this.createMapSource();
                 }
             });
         }
+    }
+
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.gridData.slice(),
+            "paginate": false
+        });
     }
 
     getGridConfig() {
@@ -75,23 +87,52 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (self.gridData.length > 0) {
+                let filter = e.component.getCombinedFilter();
+                let sortOptions = e.component.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0 && !self.selectedRelationIndex) {
-                    $log.info("Selecting First Row");
+                let lastSelectedRow = self.domain.selectedRelation;
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.selectedRelationIndex = 0;
-                    self.selectedRelation = self.gridData[self.selectedRelationIndex];
-                } else {
-                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
+                    let rowData = e.component.getSelectedRowsData()[0];
+                    if (rowData) {
+                        self.setRecord(rowData);
+                    }
+                } else if (lastSelectedRow) {
+                    self.changeSelectedRow();
+                }
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+                self.currentRelationGridResults = self.mapSource.store()._array.slice();
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.domain.mapSource.load().done(function(items) {
+                        self.domain.currentRelationGridResults = items;
+                        if (!self.firstLoad) {
+                            self.domain.currentGridResults = items;
+                            let oldSelectedRelationIndex = self.selectedRelationIndex;
+                            let oldSelectedRelation = self.selectedRelation;
+                            self.selectedRelationIndex = self.currentRelationGridResults.indexOf(self.domain.currentSelectedRecord);
+                            if (self.selectedRelationIndex < 0) {
+                                self.selectedRelationIndex = 0;
+                                self.selectedRelation = null;
+                            } else {
+                                self.selectedRelation = self.currentRelationGridResults[self.selectedRelationIndex];
+                                if (oldSelectedRelationIndex != oldCurrentRecordIndex || self.domain.currentSelectedRecord != oldSelectedRelation) {
+                                    self.changeSelectedRow();
+                                }
+                            }
+                        } else {
+                            self.firstLoad = false;
+                        }
+                    });
                 }
             }
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (self.domain.relationDataEdited == false) {
                 self.selectedRelationIndex = self.gridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.gridData[self.selectedRelationIndex];
@@ -131,7 +172,6 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             let index = self.gridData.indexOf(e.data);
             if (self.domain.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
@@ -228,7 +268,6 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'asmntOrder') {
                 e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
                     e.row.data.asmntOrder = args.value;
                     self.domain.relationDataEdited = true;
                 };
@@ -243,10 +282,33 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
         return gridConfig;
     }
 
+    isDeleteDisabled () {
+        return this.disableDeleteButton || !this.selectedRelation || Object.keys(this.selectedRelation).length == 0;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRows(this.selectedRelation, false);
+        this.scrollToSelectedListRow(dataGrid, this.selectedRelationIndex);
+    }
+
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor( rowIndex / pgSize );
+            if ( pageIndex !== dataGrid.pageIndex() ) {
+                dataGrid.pageIndex( pageIndex );
+            }
+        }
+    }
+
     openLocationCodeFindForm(index) {
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            angular.element('#locationQuery').modal('show');
-            openLocationFindForm(this);
+            this.findFormLoaded.locationFindForm = true;
+            this.timeout(() => {
+                angular.element('#locationQuery').modal('show');
+                openLocationFindForm(this);
+            }, 0);
         }
     }
 
@@ -262,14 +324,20 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
         this.selectMultipleRelation = false;
         this.isAddingApprovalGroupRelation = true;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            openPersonApprovalGroupModal(this, "FME_APPROVALS_NO_DEFAULT", true, this.selectMultipleRelation);
+            this.findFormLoaded.reassigneeFindForm = true;
+            this.timeout(() => {
+                openPersonApprovalGroupModal(this, "FME_APPROVALS_NO_DEFAULT", true, this.selectMultipleRelation);
+            }, 0);
         }
     }
 
     insertMultipleRelation() {
         this.selectMultipleRelation = true;
         this.isAddingApprovalGroupRelation = true;
-        openPersonApprovalGroupModal(this, "FME_APPROVALS_NO_DEFAULT", true, this.selectMultipleRelation);
+        this.findFormLoaded.reassigneeFindForm = true;
+        this.timeout(() => {
+            openPersonApprovalGroupModal(this, "FME_APPROVALS_NO_DEFAULT", true, this.selectMultipleRelation);
+        }, 0);
     }
 
     approvalGroupFindFormGridClickOK(selectedRows) {
@@ -277,7 +345,7 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
             if (selectedRows && selectedRows.length > 0) {
                 let exist = selectedRows.some(item => this.gridData.some(item2 => item2.groupId == item.apprGrp));
                 if (exist) {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_FME_TYPE_TO_APPR_GROUP_REL"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let self = this;
                     selectedRows.forEach(function(element) {
@@ -327,6 +395,7 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
             "businessUnit":     this.userData.businessUnit
         };
         this.gridData.push(newRelation);
+        this.createMapSource();
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
@@ -349,6 +418,7 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
         }
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.createMapSource();
     }
 
     saveRelationChanges() {
@@ -358,7 +428,16 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
         if (params.fmeTypeApprGroupRelRecord.groupId) {
             this.fmeTypeRelApprovalGroupService.updateSaveFmeApprGroupRelRecord(params).then(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (data.message != 'DUPLICATE') {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                let dataGrid = getGridInstance(this.gridContainer);
+                                dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "groupId"));
+                            }, 100);
+                        });
+                    }
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
@@ -366,10 +445,16 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
+                    this.createMapSource();
                 }
             });
         } else {
-            this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_GROUP_ID"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.timeout(() => {
+                    let dataGrid = getGridInstance(this.gridContainer);
+                    dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "groupId"));
+                }, 0);
+            });
         }
     }
 
@@ -413,6 +498,7 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                 }
             }
         }
+        this.createMapSource();
     }
 }
 

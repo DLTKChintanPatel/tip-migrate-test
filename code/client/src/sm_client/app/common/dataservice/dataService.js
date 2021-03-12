@@ -1,4 +1,4 @@
-// LINT_TAG C957948168406DF50C82E654F5869E598E5112BB7152BE488928154504744291
+// LINT_TAG E91FD3046CFD076D724112352BABF130AEF8F8285FA0AEF88BF3E24A84394520
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9497,6 +9497,18 @@ class DataService {
 
     deleteFmeTypeReportTypeRelRecord(params) {
         return this.doPut('fme/deleteFmeTypeReportTypeRelRecord', params);
+    }
+
+    getFmeTypeCaTypeRelList(params) {
+        return this.doPut('fme/getFmeTypeCaTypeRelList', params);
+    }
+
+    updateSaveFmeCaTypeRelRecord(params) {
+        return this.doPut('fme/updateSaveFmeCaTypeRelRecord', params);
+    }
+
+    deleteFmeTypeCaTypeRelRecord(params) {
+        return this.doPut('fme/deleteFmeTypeCaTypeRelRecord', params);
     }
 
     getFmeTypeTaskPlanTempRelList(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG 29B4323F6294948AF4B66422F307250A3B9A4061D86CBC9E4204890C01E3D37B
+// LINT_TAG D8684FEBC4CF4BB50A6ED113E496FFF7A7944FDB0F8418048975E915F0D05E3B
 'use strict';
 
 import FmeTypeController from '../fmeType.controller';
@@ -13,6 +13,8 @@ class FmeTypeListController extends FmeTypeController {
         this.fmeTypeListGridContainer = this.enums.FME_TYPE_LIST_GRID_CONTAINER;
         this.fmeTypeListGenericName = this.enums.FME_TYPE_LIST_GRID_GENERIC_NAME;
         this.fmeTypeListCurrentGridConfig = this.getFmeTypeListCurrentGridConfig(this);
+
+        this.isFilteredOrSorted = false;
 
         // if (!this.$state.previousState.name.includes("app.codemaintenance.countrycode")) {
         //     this.domain.clear();
@@ -64,11 +66,9 @@ class FmeTypeListController extends FmeTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.scrolling = {
-            "mode": 'infinite'
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
@@ -93,16 +93,24 @@ class FmeTypeListController extends FmeTypeController {
                 }
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.fmeTypeGridResults = self.domain.mapSource.store()._array;
-                if (filter || sortOptions) {
+                self.domain.fmeTypeGridResults = self.domain.mapSource.store()._array.slice();
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
                     self.domain.mapSource.load().done(function(items) {
                         self.domain.fmeTypeGridResults = items;
                         if (!self.domain.firstLoad) {
-                            let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                            if (newCurrentRecordIndex === -1) {
+                            self.domain.currentGridResults = items;
+                            let oldCurrentRecordIndex = self.domain.currentRecordIndex;
+                            let oldCurrentSelectedRecord = self.domain.currentSelectedRecord;
+                            self.domain.currentRecordIndex = self.domain.fmeTypeGridResults.indexOf(self.domain.currentSelectedRecord);
+                            if (self.domain.currentRecordIndex < 0) {
                                 self.domain.currentRecordIndex = 0;
+                                self.domain.currentSelectedRecord = null;
+                            } else {
                                 self.setRecord(self.domain.fmeTypeGridResults[self.domain.currentRecordIndex]);
-                                self.changeSelectedRow();
+                                if (self.domain.currentRecordIndex != oldCurrentRecordIndex || self.domain.currentSelectedRecord != oldCurrentSelectedRecord) {
+                                    self.changeSelectedRow();
+                                }
                             }
                         } else {
                             self.domain.firstLoad = false;
@@ -132,6 +140,17 @@ class FmeTypeListController extends FmeTypeController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.fmeTypeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+    }
+
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor( rowIndex / pgSize );
+            if ( pageIndex !== dataGrid.pageIndex() ) {
+                dataGrid.pageIndex( pageIndex );
+            }
+        }
     }
 }
 

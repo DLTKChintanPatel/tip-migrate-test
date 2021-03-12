@@ -1,4 +1,4 @@
-// LINT_TAG 8A8433872CB4CAED52213FD475EDF76C38D8989F195EA27A23E489FA6D51DFD0
+// LINT_TAG BFE432CEB21A75EAA29E9909F9B6ACB3FB849C49301211A67AF355AC1DBF739A
 'use strict';
 
 import angular from 'angular';
@@ -14,12 +14,15 @@ import fmeTypeDomain from './fmeType.domain';
 import fmeTypeComponent from './fmeType.component';
 import fmeTypeList from './fmeTypeList/fmeTypeList';
 import fmeTypeActivation from './fmeTypeActivation/fmeTypeActivation';
+import fmeTypeIntegration from './fmeTypeIntegration/fmeTypeIntegration';
+import fmeTypeValidation from './fmeTypeValidation/fmeTypeValidation';
 import fmeTypeComments from './fmeTypeComments/fmeTypeComments';
 import fmeTypeVoidRevisionReassignment from './fmeTypeVoidRevisionReassignment/fmeTypeVoidRevisionReassignment';
 import fmeTypeRelations from './fmeTypeRelations/fmeTypeRelations';
 import fmeTypeRelApprovalGroup from './fmeTypeRelations/fmeTypeRelApprovalGroup/fmeTypeRelApprovalGroup';
 import fmeTypeRelProcessReport from './fmeTypeRelations/fmeTypeRelProcessReport/fmeTypeRelProcessReport';
 import fmeTypeRelTaskPlanTemplate from './fmeTypeRelations/fmeTypeRelTaskPlanTemplate/fmeTypeRelTaskPlanTemplate';
+import fmeTypeRelCaType from './fmeTypeRelations/fmeTypeRelCaType/fmeTypeRelCaType';
 import fmeTypeNotifications from './fmeTypeNotifications/fmeTypeNotifications';
 import fmeNotification from './fmeTypeNotifications/fmeNotification/fmeNotification';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
@@ -30,12 +33,15 @@ let fmeType = angular.module('app.fmeType', [
     'ui.bootstrap',
     fmeTypeList.name,
     fmeTypeActivation.name,
+    fmeTypeIntegration.name,
+    fmeTypeValidation.name,
     fmeTypeComments.name,
     fmeTypeVoidRevisionReassignment.name,
     fmeTypeRelations.name,
     fmeTypeRelApprovalGroup.name,
     fmeTypeRelTaskPlanTemplate.name,
     fmeTypeRelProcessReport.name,
+    fmeTypeRelCaType.name,
     fmeTypeNotifications.name,
     fmeNotification.name,
     messageDialogBox.name,

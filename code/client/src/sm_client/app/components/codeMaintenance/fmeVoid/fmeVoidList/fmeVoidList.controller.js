@@ -1,4 +1,4 @@
-// LINT_TAG 1F66627DFD0911D6BCCD6F6E681C8C8E3E6F8987041AE07CA85E40775FE376FD
+// LINT_TAG 8E7B80A718F5C24AD8D9E501957D01E105EF9930C18DC855D889EA5A7BBB9DB0
 'use strict';
 import $log from 'hlog';
 import fmeVoidController from '../fmeVoid.controller';
@@ -76,13 +76,16 @@ class fmeVoidListController extends fmeVoidController {
                     self.domain.mapSource.load().done(items => {
                         self.domain.currentGridResults = items;
                         let oldCurrentVoidIndex = self.domain.currentVoidIndex;
+                        let oldCurrentVoidRecord = self.domain.currentVoidRecord;
                         self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(self.domain.currentVoidRecord);
                         if (self.domain.currentVoidIndex < 0) {
                             self.domain.currentVoidIndex = 0;
-                        }
-                        self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
-                        if (self.domain.currentVoidIndex != oldCurrentVoidIndex) {
-                            self.changeSelectedRow();
+                            self.domain.currentVoidRecord = null;
+                        } else {
+                            self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
+                            if (self.domain.currentVoidIndex != oldCurrentVoidIndex || self.domain.currentVoidRecord != oldCurrentVoidRecord) {
+                                self.changeSelectedRow();
+                            }
                         }
                     });
                 }

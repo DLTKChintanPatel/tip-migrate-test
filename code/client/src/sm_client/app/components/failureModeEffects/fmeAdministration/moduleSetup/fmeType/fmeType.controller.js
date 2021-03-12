@@ -1,4 +1,4 @@
-// LINT_TAG 878519B6D1C283D813693EBEBB4A01ED649DA1B3B069432734484E7F7CF8FD8A
+// LINT_TAG 1FE5F73595A96BC784791ED2094DDF37E49AF3EC83F1799F922CA11105AAAA47
 'use strict';
 
 import $log from 'hlog';
@@ -9,6 +9,7 @@ class FmeTypeController extends ComponentController {
         super(name, dataService, $state, $q, $scope);
         this.scope = $scope;
         this.domain = fmeTypeDomain;
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.fmeTypeService = fmeTypeService;
         this.vari = this.dataService.returnLanguage();

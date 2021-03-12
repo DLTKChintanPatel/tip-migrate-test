@@ -1,4 +1,4 @@
-// LINT_TAG 2AB2403B4741A66AB0821F721EEC3431FF94F18A7BCF52BEA8601CC58A1C9402
+// LINT_TAG 9CE746F1126E166183DFB6E54700612C750C3DF52FEAC634D626C26EDD1567EB
 'use strict';
 
 import $log from 'hlog';
@@ -21,11 +21,15 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
         this.gridData = [];
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.currentRelationGridResults = [];
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
+        this.isFilteredOrSorted = false;
+        this.findFormLoaded = {};
         this.isAddingProcessReportRelation = true;
         this.gridContainer = this.enums.FME_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER;
         this.fmeTypeRelProcessReportListGenericName = this.enums.FME_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME;
+        this.createMapSource();
         this.loadProcessReportList();
         this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
 
@@ -68,9 +72,17 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
                     } else {
                         this.gridData = [];
                     }
+                    this.createMapSource();
                 }
             });
         }
+    }
+
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.gridData.slice(),
+            "paginate": false
+        });
     }
 
     getGridConfig() {
@@ -91,23 +103,52 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (self.gridData.length > 0) {
+                let filter = e.component.getCombinedFilter();
+                let sortOptions = e.component.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0 && !self.selectedRelationIndex) {
-                    $log.info("Selecting First Row");
+                let lastSelectedRow = self.domain.selectedRelation;
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.selectedRelationIndex = 0;
-                    self.selectedRelation = self.gridData[self.selectedRelationIndex];
-                } else {
-                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
+                    let rowData = e.component.getSelectedRowsData()[0];
+                    if (rowData) {
+                        self.setRecord(rowData);
+                    }
+                } else if (lastSelectedRow) {
+                    self.changeSelectedRow();
+                }
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+                self.currentRelationGridResults = self.mapSource.store()._array.slice();
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.domain.mapSource.load().done(function(items) {
+                        self.domain.currentRelationGridResults = items;
+                        if (!self.firstLoad) {
+                            self.domain.currentGridResults = items;
+                            let oldSelectedRelationIndex = self.selectedRelationIndex;
+                            let oldSelectedRelation = self.selectedRelation;
+                            self.selectedRelationIndex = self.currentRelationGridResults.indexOf(self.domain.currentSelectedRecord);
+                            if (self.selectedRelationIndex < 0) {
+                                self.selectedRelationIndex = 0;
+                                self.selectedRelation = null;
+                            } else {
+                                self.selectedRelation = self.currentRelationGridResults[self.selectedRelationIndex];
+                                if (oldSelectedRelationIndex != oldCurrentRecordIndex || self.domain.currentSelectedRecord != oldSelectedRelation) {
+                                    self.changeSelectedRow();
+                                }
+                            }
+                        } else {
+                            self.firstLoad = false;
+                        }
+                    });
                 }
             }
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (self.domain.relationDataEdited == false) {
                 self.selectedRelationIndex = self.gridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.gridData[self.selectedRelationIndex];
@@ -122,7 +163,6 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
         };
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
             if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("fmeRptType", "allowEditing", false);
@@ -142,7 +182,6 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             let index = self.gridData.indexOf(e.data);
             if (self.domain.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
@@ -167,7 +206,6 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
             if (e.parentType == 'dataRow' && e.dataField == 'fmeRptType') {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
@@ -185,6 +223,26 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
         return gridConfig;
     }
 
+    isDeleteDisabled () {
+        return this.disableDeleteButton || !this.selectedRelation || Object.keys(this.selectedRelation).length == 0;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRows(this.selectedRelation, false);
+        this.scrollToSelectedListRow(dataGrid, this.selectedRelationIndex);
+    }
+
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor( rowIndex / pgSize );
+            if ( pageIndex !== dataGrid.pageIndex() ) {
+                dataGrid.pageIndex( pageIndex );
+            }
+        }
+    }
+
     addRelation() {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
@@ -194,6 +252,7 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
             "businessUnit": this.userData.businessUnit
         };
         this.gridData.push(newRelation);
+        this.createMapSource();
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
@@ -215,6 +274,7 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
         }
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.createMapSource();
     }
 
     saveRelationChanges() {
@@ -225,8 +285,16 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
         if (params.fmeTypeReportTypeRelRecord.fmeRptType) {
             this.fmeTypeRelProcessReportService.updateSaveFmeReportTypeRelRecord(params).then(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (data.message != 'DUPLICATE') {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                let dataGrid = getGridInstance(this.gridContainer);
+                                dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "fmeRptType"));
+                            }, 100);
+                        });
+                    }
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
@@ -236,10 +304,17 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
+                    this.createMapSource();
                 }
             });
         } else {
-            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.timeout(() => {
+                    let dataGrid = getGridInstance(this.gridContainer);
+                    dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "fmeRptType"));
+                }, 0);
+            });
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -283,6 +358,7 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
                 }
             }
         }
+        this.createMapSource();
     }
 }
 

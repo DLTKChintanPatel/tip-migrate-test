@@ -6,7 +6,7 @@
                     ng-click="vm.addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.relationDataEdited == true  || vm.relationIsScreenReadOnly || vm.disableDeleteButton"
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.relationDataEdited == true  || vm.relationIsScreenReadOnly || vm.isDeleteDisabled()"
                     ng-click="vm.openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
@@ -44,4 +44,4 @@
     </div>
 </div>
 
-<tiptaskplantemplatefindform lang="vm.vari[0]" pagescope="vm"></tiptaskplantemplatefindform>
+<tiptaskplantemplatefindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.taskPlanTemplateFindForm" pagescope="vm"></tiptaskplantemplatefindform>

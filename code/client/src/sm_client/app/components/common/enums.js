@@ -1,4 +1,4 @@
-// LINT_TAG 46FDC3B6A32D796A04FA5F204EE0404CC52916265B9DED0156C2EA989688A0A2
+// LINT_TAG C8B8E2C3E7859A37BDE7A4245520898D0AE0C9A8F166B2F21DE7A355358653C1
 'use strict';
 
 class Enums {
@@ -1481,6 +1481,34 @@ class Enums {
         //Data Segment Export Listing Grid
         this.DATA_SGEMENT_EXPORT_GRID_CONTAINER = "dataSegmentExportGridContainer";
         this.DATA_SEGMENT_EXPORT_GRID_GENERIC_NAME = "dataSegmentExportGridGenericName";
+
+        // FME Type List
+        this.FME_TYPE_LIST_GRID_CONTAINER = "fmeTypeListGridContainer";
+        this.FME_TYPE_LIST_GRID_GENERIC_NAME = "fmeTypeListGridGenericName";
+
+        // FME Type Approval Group Relation
+        this.FME_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "fmeTypeRelApprovalGroupGridContainer";
+        this.FME_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "fmeTypeRelApprovalGroupGridGenericName";
+
+        // FME Type Process Report Relation
+        this.FME_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "fmeTypeRelProcessReportGridContainer";
+        this.FME_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "fmeTypeRelProcessReportGridGenericName";
+
+        // FME Type Task Plan Template Relation
+        this.FME_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "fmeTypeRelTaskPlanTemplateGridContainer";
+        this.FME_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "fmeTypeRelTaskPlanTemplateGridGenericName";
+
+        //FME Process List
+        this.FAILURE_MODE_EFFECTS_LIST_GRID_CONTAINER = "failureModeEffectsGridContainer";
+        this.FAILURE_MODE_EFFECTS_LIST_GRID_GENERIC_NAME = "failureModeEffectsGridGenericName";
+
+        //FME Process Report Type
+        this.FME_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "fmeProcessReportTypeListGridContainer";
+        this.FME_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "fmeProcessReportTypeListGridGenericName";
+
+        //FME Escalation Grid
+        this.FME_ESCALATION_LIST_GENERIC_NAME =  "fmeEscalationListGenericName";
+        this.FME_ESCALATION_LIST_GRID_CONTAINER =  "fmeEscalationListContainer";
 
         //FME Void Grid
         this.FME_VOID_LIST_GRID_CONTAINER = "fmeVoidListGridContainer";

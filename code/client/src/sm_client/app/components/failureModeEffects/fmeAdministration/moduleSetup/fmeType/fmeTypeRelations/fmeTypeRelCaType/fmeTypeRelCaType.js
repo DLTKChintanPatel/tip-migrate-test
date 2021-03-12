@@ -1,4 +1,4 @@
-// LINT_TAG DDD76B6EE4B08C28009E756B024A30CCEA705E0FB273730223829A0DF9E2FC99
+// LINT_TAG CB18FADD79E7D4A07B9995A7B53775BBE31C099D74AD6D89AE801E7ABC1FC65F
 'use strict';
 
 import angular from 'angular';
@@ -7,12 +7,12 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
-import fmeTypeRelProcessReportComponent from './fmeTypeRelProcessReport.component';
-import fmeTypeRelProcessReportService from './fmeTypeRelProcessReport.svc';
+import fmeTypeRelCaTypeComponent from './fmeTypeRelCaType.component';
+import fmeTypeRelCaTypeService from './fmeTypeRelCaType.svc';
 import locationFindFormModule from '../../../../../../common/locationFindForm/locationFindForm';
 import reassigneeFindFormModule from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
 
-let fmeTypeRelProcessReport = angular.module('fmeTypeRelProcessReport', [
+let fmeTypeRelCaType = angular.module('fmeTypeRelCaType', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     locationFindFormModule.name,
     reassigneeFindFormModule.name
@@ -25,7 +25,7 @@ let fmeTypeRelProcessReport = angular.module('fmeTypeRelProcessReport', [
                 "template": '<fmetyperelprocessreport></fmetyperelprocessreport>'
             });
     })
-    .directive('fmetyperelprocessreport', fmeTypeRelProcessReportComponent)
-    .factory('fmeTypeRelProcessReportService', fmeTypeRelProcessReportService.factory);
+    .directive('fmetyperelprocessreport', fmeTypeRelCaTypeComponent)
+    .factory('fmeTypeRelCaTypeService', fmeTypeRelCaTypeService.factory);
 
-export default fmeTypeRelProcessReport;
+export default fmeTypeRelCaType;

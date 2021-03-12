@@ -8,7 +8,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.relationDataEdited == true || vm.relationIsScreenReadOnly" ng-click="vm.addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.relationDataEdited == true  || vm.relationIsScreenReadOnly || vm.disableDeleteButton || vm.gridData.length == 0" ng-click="vm.openDeleteRelationConfirmation()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.relationDataEdited == true  || vm.relationIsScreenReadOnly || vm.isDeleteDisabled()" ng-click="vm.openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.relationDataEdited == false || vm.relationIsScreenReadOnly" ng-click="vm.saveRelationChanges()">
@@ -38,5 +38,5 @@
     </div>
 </div>
 
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
+<tiplocationfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.locationFindForm" pagescope="vm"></tiplocationfindform>
+<tipreassigneefindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.reassigneeFindForm" pagescope="vm"></tipreassigneefindform>

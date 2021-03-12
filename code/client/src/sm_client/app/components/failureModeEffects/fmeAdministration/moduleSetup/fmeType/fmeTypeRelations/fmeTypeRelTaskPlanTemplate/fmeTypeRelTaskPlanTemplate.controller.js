@@ -1,4 +1,4 @@
-// LINT_TAG 61D411F7CC32CD0AC13F24CEFA9140DD415D74363AA9365509CA128721EB3405
+// LINT_TAG CE7DAE2C1ED294F9131E7762EE076013ADE9F9F8C7B3F7A8FE9CEBCB13E5F95B
 'use strict';
 
 import $log from 'hlog';
@@ -24,12 +24,16 @@ class FmeTypeRelTaskPlanTemplateController extends FmeTypeController {
         this.gridData = [];
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.currentRelationGridResults = [];
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
+        this.isFilteredOrSorted = false;
+        this.findFormLoaded = {};
         this.selectMultipleRelation = false;
         this.gridContainer = this.enums.FME_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER;
         this.fmeTypeRelTaskPlanTemplateGenericName = this.enums.FME_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME;
         this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
+        this.createMapSource();
         this.loadGridData();
 
         this.scope.$on('FME_TYPE_RECORD_CHANGED', function(event, arg) {
@@ -53,9 +57,17 @@ class FmeTypeRelTaskPlanTemplateController extends FmeTypeController {
                     } else {
                         this.gridData = [];
                     }
+                    this.createMapSource();
                 }
             });
         }
+    }
+
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.gridData.slice(),
+            "paginate": false
+        });
     }
 
     getGridConfig() {
@@ -75,24 +87,66 @@ class FmeTypeRelTaskPlanTemplateController extends FmeTypeController {
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (self.gridData.length > 0) {
+                let filter = e.component.getCombinedFilter();
+                let sortOptions = e.component.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0 && !self.selectedRelationIndex) {
-                    $log.info("Selecting First Row");
+                let lastSelectedRow = self.domain.selectedRelation;
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.selectedRelationIndex = 0;
-                    self.selectedRelation = self.gridData[self.selectedRelationIndex];
-                    self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
-                } else {
-                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
+                    let rowData = e.component.getSelectedRowsData()[0];
+                    if (rowData) {
+                        self.setRecord(rowData);
+                    }
+                } else if (lastSelectedRow) {
+                    self.changeSelectedRow();
+                }
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+                self.currentRelationGridResults = self.mapSource.store()._array.slice();
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.domain.mapSource.load().done(function(items) {
+                        self.domain.currentRelationGridResults = items;
+                        if (!self.firstLoad) {
+                            self.domain.currentGridResults = items;
+                            let oldSelectedRelationIndex = self.selectedRelationIndex;
+                            let oldSelectedRelation = self.selectedRelation;
+                            self.selectedRelationIndex = self.currentRelationGridResults.indexOf(self.domain.currentSelectedRecord);
+                            if (self.selectedRelationIndex < 0) {
+                                self.selectedRelationIndex = 0;
+                                self.selectedRelation = null;
+                            } else {
+                                self.selectedRelation = self.currentRelationGridResults[self.selectedRelationIndex];
+                                if (oldSelectedRelationIndex != oldCurrentRecordIndex || self.domain.currentSelectedRecord != oldSelectedRelation) {
+                                    self.changeSelectedRow();
+                                }
+                            }
+                        } else {
+                            self.firstLoad = false;
+                        }
+                    });
                 }
             }
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            if (self.domain.relationDataEdited == false) {
+                self.selectedRelationIndex = self.gridData.indexOf(e.selectedRowsData[0]);
+                self.selectedRelation = self.gridData[self.selectedRelationIndex];
+            } else {
+                e.component.selectRowsByIndexes(self.selectedRelationIndex);
+            }
+            if (self.relationIsScreenReadOnly || ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit))) {
+                self.disableDeleteButton = true;
+            } else {
+                self.disableDeleteButton = false;
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
             if (self.domain.relationDataEdited == false) {
                 self.selectedRelationIndex = self.gridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.gridData[self.selectedRelationIndex];
@@ -126,7 +180,6 @@ class FmeTypeRelTaskPlanTemplateController extends FmeTypeController {
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             let index = self.gridData.indexOf(e.data);
             if (self.domain.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
@@ -183,7 +236,6 @@ class FmeTypeRelTaskPlanTemplateController extends FmeTypeController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.fmeTypeRelTaskPlanTemplateGenericName);
@@ -194,10 +246,33 @@ class FmeTypeRelTaskPlanTemplateController extends FmeTypeController {
         return gridConfig;
     }
 
+    isDeleteDisabled () {
+        return this.disableDeleteButton || !this.selectedRelation || Object.keys(this.selectedRelation).length == 0;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRows(this.selectedRelation, false);
+        this.scrollToSelectedListRow(dataGrid, this.selectedRelationIndex);
+    }
+
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor( rowIndex / pgSize );
+            if ( pageIndex !== dataGrid.pageIndex() ) {
+                dataGrid.pageIndex( pageIndex );
+            }
+        }
+    }
+
     openTaskPlanTemplateFindForm(index) {
         this.selectMultipleRelation = false;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            openTaskPlanTemplateFindForm(this, this.selectMultipleRelation, 'FME');
+            this.findFormLoaded.taskPlanTemplateFindForm = true;
+            this.timeout(() => {
+                openTaskPlanTemplateFindForm(this, this.selectMultipleRelation, 'FME');
+            }, 0);
         }
     }
 
@@ -219,6 +294,7 @@ class FmeTypeRelTaskPlanTemplateController extends FmeTypeController {
             "businessUnit": this.userData.businessUnit
         };
         this.gridData.push(newRelation);
+        this.createMapSource();
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
@@ -241,6 +317,7 @@ class FmeTypeRelTaskPlanTemplateController extends FmeTypeController {
         }
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.createMapSource();
     }
 
     saveRelationChanges() {
@@ -251,7 +328,16 @@ class FmeTypeRelTaskPlanTemplateController extends FmeTypeController {
         if (params.fmeTypeTaskPlanTempRelRecord.templateName) {
             this.fmeTypeRelTaskPlanTemplateService.updateSaveFmeTypeTaskPlanTempRelRecord(params).then(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (data.message != 'DUPLICATE') {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                let dataGrid = getGridInstance(this.gridContainer);
+                                dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "templateName"));
+                            }, 100);
+                        });
+                    }
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
@@ -259,10 +345,16 @@ class FmeTypeRelTaskPlanTemplateController extends FmeTypeController {
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
+                    this.createMapSource();
                 }
             });
         } else {
-            this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_TASK_PLAN_TEMPLATE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.timeout(() => {
+                    let dataGrid = getGridInstance(this.gridContainer);
+                    dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "templateName"));
+                }, 0);
+            });
         }
     }
 
@@ -305,6 +397,7 @@ class FmeTypeRelTaskPlanTemplateController extends FmeTypeController {
                 }
             }
         }
+        this.createMapSource();
     }
 }
 
