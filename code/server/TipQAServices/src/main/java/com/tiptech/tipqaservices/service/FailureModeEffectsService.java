@@ -1,4 +1,4 @@
-// LINT_TAG B7FA2954397A461BD713ECFECC92034D45A66BB22013313288DB0523C95591AE
+// LINT_TAG CECDF5D9D909572E919EF1A5866A6A596995D706E23AFA3FF67096B1D8414AEE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -311,8 +311,9 @@ public class FailureModeEffectsService extends BaseDAO {
         //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
         //  we want validation to fail if it's not valid. This is a case of bad setup
         //  in FME Type.
-        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
-            resultPair = validationService.validateSupplierSite(session, fmeRecord.getSiteCode(), fmeRecord.getBusinessUnit(), validation, fmeRecord.getFmeSupplier());
+//        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
+        if (userInfo.isActivateSupplierBySiteCode()) {
+                resultPair = validationService.validateSupplierSite(session, fmeRecord.getSiteCode(), fmeRecord.getBusinessUnit(), validation, fmeRecord.getFmeSupplier());
             if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
                 fails.put("siteCode", validation.getText());
             }

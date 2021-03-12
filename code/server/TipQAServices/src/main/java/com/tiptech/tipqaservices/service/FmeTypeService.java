@@ -1,4 +1,4 @@
-// LINT_TAG 5394BFDD917FD12C4C98F2D7E08B65C55F951A59E5A4D1ED97111A1610F06CE1
+// LINT_TAG E61F55FE20C53FB4A2D1398152EA3C453D166A6D07F5701257DC1A9E391CA68
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
@@ -6,8 +6,15 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.FmeType;
+import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.FmeTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateRequestDTO;
@@ -15,8 +22,6 @@ import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateResponseD
 import com.tiptech.tipqadatamodel.dto.FmeTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTypeTaskPlanTempRelUpdateSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveRequestDTO;
@@ -158,7 +163,7 @@ public class FmeTypeService {
         if (approvalRecord.getFmeApprovalsPk() == 0) {
             FmeApprovals existingRecord = fmeTypeDAO.getFmeTypeApprGroupRel(request.getFmeTypeApprGroupRelRecord().getFmeType(), request.getFmeTypeApprGroupRelRecord().getGroupId(), businessUnitList);
             if (!isNull(existingRecord)) {
-                response.setMessage("DUPLICATE_FME_TYPE_TO_APPR_GROUP_REL");
+                response.setMessage("DUPLICATE");
                 return response;
             }
         } else if (isNull(fmeTypeDAO.getFmeApprovalsByPk(approvalRecord.getFmeApprovalsPk()))) {
@@ -197,7 +202,7 @@ public class FmeTypeService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         FmeTypeRptTypeRel esistingRecord = fmeTypeDAO.getFmeReportType(request.getFmeTypeReportTypeRelRecord().getFmeType(), request.getFmeTypeReportTypeRelRecord().getFmeRptType(), businessUnitList);
         if (esistingRecord != null){
-            response.setMessage("DUPLICATE_REPORT_TYPE_RELATION");
+            response.setMessage("DUPLICATE");
             return response;
         }
         fmeTypeDAO.saveOrUpdate(request.getFmeTypeReportTypeRelRecord());
@@ -212,6 +217,37 @@ public class FmeTypeService {
             response.setMessage("INVALID_PROCESS_REPORT_TYPE");
         } else {
             fmeTypeDAO.deleteObject(fmeTypeRpt);
+        }
+        return response;
+    }
+
+    public FmeCaTypeRelListResponseDTO getFmeTypeCaTypeRelList(FmeCaTypeRelListRequestDTO request) {
+        FmeCaTypeRelListResponseDTO response = new FmeCaTypeRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setFmeTypeCaTypeRelList(fmeTypeDAO.getFmeTypeCaTypeRelList(request.getCaType(), businessUnitList));
+        return response;
+    }
+
+    public FmeCaTypeRelSaveUpdateResponseDTO updateSaveFmeCaTypeRelRecord(FmeCaTypeRelSaveUpdateRequestDTO request) {
+        FmeCaTypeRelSaveUpdateResponseDTO response = new FmeCaTypeRelSaveUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        FmeTypeCaTypeRel existingRecord = fmeTypeDAO.getFmeCaType(request.getFmeTypeCaTypeRelRecord().getFmeType(), request.getFmeTypeCaTypeRelRecord().getCaType(), businessUnitList);
+        if (existingRecord != null){
+            response.setMessage("DUPLICATE");
+            return response;
+        }
+        fmeTypeDAO.saveOrUpdate(request.getFmeTypeCaTypeRelRecord());
+        response.setFmeTypeCaTypeRelRecord(fmeTypeDAO.getFmeCaType(request.getFmeTypeCaTypeRelRecord().getFmeType(), request.getFmeTypeCaTypeRelRecord().getCaType(), businessUnitList));
+        return response;
+    }
+
+    public BaseDTO deleteFmeTypeCaTypeRelRecord(FmeCaTypeRelSaveUpdateRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        FmeTypeCaTypeRel fmeTypeCa = fmeTypeDAO.getFmeCaTypeByPk(request.getFmeTypeCaTypeRelRecord().getFmeTypeCaTypeRelPk());
+        if (isNull(fmeTypeCa)) {
+            response.setMessage("FME_TYPE_CA_TYPE_REL_NOT_FOUND");
+        } else {
+            fmeTypeDAO.deleteObject(fmeTypeCa);
         }
         return response;
     }
@@ -232,7 +268,7 @@ public class FmeTypeService {
         if (request.getFmeTypeTaskPlanTempRelRecord().getFmeTypeTaskPlanTmpltPk() == 0) {
             FmeTaskPlanTmplt existingRecord = fmeTypeDAO.getFmeTypeTaskPlanTempRel(request.getFmeTypeTaskPlanTempRelRecord().getFmeType(), request.getFmeTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
             if (existingRecord != null) {
-                response.setMessage("DUPLICATE_FME_TYPE_TO_TASK_PLAN_TEMP_REL");
+                response.setMessage("DUPLICATE");
                 return response;
             }
         } else if (isNull(fmeTypeDAO.getTaskPlanTmpltByPk(newRecord.getFmeTypeTaskPlanTmpltPk()))) {

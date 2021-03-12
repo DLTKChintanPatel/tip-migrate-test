@@ -323,24 +323,24 @@
                     from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
             </column>
         </property>
-<!--        <property name="poNumberValidate" type="string">-->
-<!--            <column name="PO_NUMBER_VALIDATE" length="1" not-null="true">-->
-<!--                <comment>PO Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the-->
-<!--                    field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will-->
-<!--                    query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =-->
-<!--                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is-->
-<!--                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="snValidate" type="string">-->
-<!--            <column name="SN_VALIDATE" length="1" not-null="true">-->
-<!--                <comment>Supplier Number Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the-->
-<!--                    field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will-->
-<!--                    query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =-->
-<!--                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is-->
-<!--                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>-->
-<!--            </column>-->
-<!--        </property>-->
+        <property name="poNumberValidate" type="string">
+            <column name="PO_NUMBER_VALIDATE" length="1" not-null="true">
+                <comment>PO Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                    field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
+                    query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="snValidate" type="string">
+            <column name="SN_VALIDATE" length="1" not-null="true">
+                <comment>Supplier Number Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                    field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
+                    query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
         <property name="pnValidate" type="string">
             <column name="PN_VALIDATE" length="1" not-null="true">
                 <comment>Part Number Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the Part

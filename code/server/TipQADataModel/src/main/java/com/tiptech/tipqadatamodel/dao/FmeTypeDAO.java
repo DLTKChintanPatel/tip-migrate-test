@@ -1,9 +1,10 @@
-// LINT_TAG 59F67760E7FBFEB956AEC4772DA276205789FBE8AA62BEC9BA8AF89C79DBEF8
+// LINT_TAG BAE041FA2EDE032C42D2B35B6ECF788737D44705E11F238C3F79D1A02A99FFDF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.FmeType;
+import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.FmeTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.FmeTypeApprGroupRelDTO;
@@ -189,6 +190,35 @@ public class FmeTypeDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "fmeTypeRptTypeRelPk", fmeTypeRptTypeRelPk));
         return querySingle(FmeTypeRptTypeRel.class, conditions);
+    }
+
+    public List<FmeTypeCaTypeRel> getFmeTypeCaTypeRelList(String fmeType, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "fmeType", fmeType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(FmeTypeCaTypeRel.class, conditions);
+    }
+
+    public List<FmeTypeCaTypeRel> getFmeCaTypeList(String fmeType, String caType, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "fmeType", fmeType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "caType", caType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(FmeTypeCaTypeRel.class, conditions);
+    }
+
+    public FmeTypeCaTypeRel getFmeCaType(String fmeType, String caType, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "fmeType", fmeType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "caType", caType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(FmeTypeCaTypeRel.class, conditions);
+    }
+
+    public FmeTypeCaTypeRel getFmeCaTypeByPk(long fmeTypeCaTypeRelPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "fmeTypeCaTypeRelPk", fmeTypeCaTypeRelPk));
+        return querySingle(FmeTypeCaTypeRel.class, conditions);
     }
 
     public List<FmeTypeTaskPlanTempRelDTO> getFmeTypeTaskPlanTempRelList(String fmeType, List<String> businessUnitList) {

@@ -1,22 +1,26 @@
-// LINT_TAG 5B0CF3D2A11F5EFBDAF1CFB49D85470CA88CD2151E6627150B40F92F5C19CC36
+// LINT_TAG 87C286295C2F1C2077700FBF12E458B536F9AEAE1415994BF95CADCF9BAF6941
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     // LINT_TAG 5835A98D137E328A96A0529151DEEAD3F504864CD411D761B1816D5A90935EB6
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTypeTaskPlanTempRelUpdateSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeHistResponseDTO;
-import com.tiptech.tipqaservices.dto.FmeTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.FmeTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeTaskPlanTempRelListResponseDTO;
@@ -194,6 +198,48 @@ public class FmeTypeController {
         BaseDTO response = null;
         try {
             response = fmeTypeService.deleteFmeTypeReportTypeRelRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "fme/getFmeTypeCaTypeRelList", method = RequestMethod.PUT)
+    public FmeCaTypeRelListResponseDTO getFmeTypeCaTypeRelList(@RequestBody FmeCaTypeRelListRequestDTO request){
+        FmeCaTypeRelListResponseDTO response = null;
+        try {
+            response = fmeTypeService.getFmeTypeCaTypeRelList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FmeCaTypeRelListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "fme/updateSaveFmeCaTypeRelRecord", method = RequestMethod.PUT)
+    public FmeCaTypeRelSaveUpdateResponseDTO updateSaveFmeCaTypeRelRecord(@RequestBody FmeCaTypeRelSaveUpdateRequestDTO request){
+        FmeCaTypeRelSaveUpdateResponseDTO response = null;
+        try {
+            response = fmeTypeService.updateSaveFmeCaTypeRelRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FmeCaTypeRelSaveUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "fme/deleteFmeTypeCaTypeRelRecord", method = RequestMethod.PUT)
+    public BaseDTO deleteFmeTypeCaTypeRelRecord(@RequestBody FmeCaTypeRelSaveUpdateRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = fmeTypeService.deleteFmeTypeCaTypeRelRecord(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

@@ -10282,3 +10282,6 @@ ESCALATION_FOR_OVERDUE_TASK_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION=Esc
 FIELD_ALSO_APPLIES_TO_FME_TASK_PLANNING_ESCALATION=* Field also applies to FME Task Planning Escalation
 SEND_EMAILS_WITH_FME_REASSIGNMENTS=Send Emails with FME Reassignments
 RISK_PRIORITY_NUMBER=Risk Priority Number
+FME_TYPE_APPR_GROUP_REL_NOT_FOUND=FME Type to Approval Group Relationship not found.
+FME_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND=FME Type to Task Plan Template Relationship not found.
+FME_TYPE_CA_TYPE_REL_NOT_FOUND=FME Type to CA Type Relationship not found.

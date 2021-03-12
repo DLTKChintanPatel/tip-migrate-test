@@ -1,4 +1,4 @@
-// LINT_TAG B44FB08FBCC466630772A90FFBD5AF2EFF3BCA3A56D8AE49DF8F9D50F59F747
+// LINT_TAG 1C512ADABEE7C8271D3AE934A2C04E6EEC1D13057D97582CBCB1CC9FF915C1F1
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -63,8 +63,8 @@ public class FmeType extends DomainBase {
     private String lockPoLineFld;
     private String lockSiteCode;
     private String lockBuyerFld;
-//    private String poNumberValidate;
-//    private String snValidate;
+    private String poNumberValidate;
+    private String snValidate;
     private String pnValidate;
     private String contractValidate;
     private String projectValidate;
@@ -686,21 +686,21 @@ public class FmeType extends DomainBase {
         this.lockBuyerFld = lockBuyerFld;
     }
 
-//    public String getPoNumberValidate() {
-//        return poNumberValidate;
-//    }
-//
-//    public void setPoNumberValidate(String poNumberValidate) {
-//        this.poNumberValidate = poNumberValidate;
-//    }
-//
-//    public String getSnValidate() {
-//        return snValidate;
-//    }
-//
-//    public void setSnValidate(String snValidate) {
-//        this.snValidate = snValidate;
-//    }
+    public String getPoNumberValidate() {
+        return poNumberValidate;
+    }
+
+    public void setPoNumberValidate(String poNumberValidate) {
+        this.poNumberValidate = poNumberValidate;
+    }
+
+    public String getSnValidate() {
+        return snValidate;
+    }
+
+    public void setSnValidate(String snValidate) {
+        this.snValidate = snValidate;
+    }
 
     public String getPnValidate() {
         return pnValidate;
