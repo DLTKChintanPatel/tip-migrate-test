@@ -1,4 +1,4 @@
-// LINT_TAG E8FBF0E2DB690E20C9A2F5102F6A60DC10FFF09F49E071ECE8233BA9B448D2CD
+// LINT_TAG 19C6A7C962723C3FD3D8AE9209C2B3D24BDB14F75FECAA6017AAF09217038F89
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -337,14 +337,15 @@ public class OperationCodeService {
         }
         return changeEvent;
     }
-    
-    //checks if operation code exists.
-    //be sure the businessUnitList is grabbed using getAllowQueryLbuCodeMaint where needed before using
+
+    /// This method for user Input. As For a input value % Or _ is not expected to be Like operation. It is expected to exist in db as same as input.
+    /// As like query returns most similar value at top. So, comparing with 0 only
     public boolean doesOperationCodeExist(String operationCode, List<String> businessUnitList){
-        OperationCodeQueryRequestDTO requestForOpeartionCodeExistInDb =  new OperationCodeQueryRequestDTO();
-        requestForOpeartionCodeExistInDb.setOperationCode(operationCode);
+        OperationCodeQueryRequestDTO requestForOperationCodeExistInDb =  new OperationCodeQueryRequestDTO();
+        requestForOperationCodeExistInDb.setOperationCode(operationCode);
         boolean operationCodeExist = false;
-        operationCodeExist = (!isNull(operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnitList).getOperationCodeList()) && !operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnitList).getOperationCodeList().isEmpty());
+        List<GOperation> operationCodeList = operationDAO.getOperationCodeQueryResult(requestForOperationCodeExistInDb, businessUnitList).getOperationCodeList();
+        operationCodeExist = (!isNull(operationCodeList) && !operationCodeList.isEmpty() && operationCode.equals(operationCodeList.get(0).getOperationCode()));
         return operationCodeExist;
     }
     
