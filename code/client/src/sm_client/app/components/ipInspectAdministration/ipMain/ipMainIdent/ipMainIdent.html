@@ -116,11 +116,11 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <div class="pull-right" ng-if="vm.domain.createIP">
-                            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.processCodeEditing" ng-click="vm.openProcessCodeGridFindForm()">
+                        <div class="pull-right">
+                            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.readOnly || vm.processCodeEditing" ng-click="vm.openProcessCodeGridFindForm()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.processCodeEditing" ng-click="vm.removeProcessCode()">
+                            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.readOnly || vm.processCodeEditing" ng-click="vm.removeProcessCode()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
                         </div>
