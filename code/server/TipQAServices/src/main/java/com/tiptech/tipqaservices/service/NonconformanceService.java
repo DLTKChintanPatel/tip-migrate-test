@@ -1002,7 +1002,7 @@ public class NonconformanceService {
             if("T".equals(nonconformance.getNcSerials())) {
                 //NCR qty updates for Serialized NC
                 List<NcSerialMaster> ncSerialMasterBeforeUpdates = nonconformanceDAO.getNcSerialMasters(nonconformance.getNcsn(), nonconformance.getBusinessUnit());
-                BigDecimal ncQtyToNcr = this.getNcrQtyToUpdate(aRequest.getSerialMaster(), nonconformance, true, false, ncSerialMasterBeforeUpdates);
+                BigDecimal ncQtyToNcr = this.getNcrQtyToUpdate(aRequest.getSerialMaster(), nonconformance, isNew, !isNew, ncSerialMasterBeforeUpdates);
                 qtyNcr = ncQtyToNcr;
             } else {
                 //NCR qty updates for Nonserialized NC

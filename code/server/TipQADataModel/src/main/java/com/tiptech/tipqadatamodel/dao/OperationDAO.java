@@ -1,4 +1,4 @@
-// LINT_TAG 1A2D2FC1276822BF62FEA0E97CCB6BFAAFC8C6FA88233166FC1440F4C14C5C26
+// LINT_TAG 38CB9A7956DA443EC58A65AECA257ACE691AD916EB625A5A43E7D86DF1DB39B8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -40,9 +40,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -489,19 +491,23 @@ public class OperationDAO extends BaseDAO {
 
         List<GOperationExt> operationExts = cr.list();
         List<GOperation> filteredOperations = new ArrayList<>();
+        Map<String, GOperationExt> operationExtsMap = new HashMap<>();
+
+        for(GOperationExt operationExt : operationExts) {
+            if(!isNull(operationExt.getGOperationPk())){
+                operationExtsMap.put(generateOperationMapKey(operationExt.getGOperationPk(), operationExt.getRevision()), operationExt);
+            }
+        }
 
         for(GOperation operation : operations) {
             if(areOperationExtensionParametersMissing(request)) {
                 filteredOperations.add(operation);
-            }
-            for(GOperationExt operationExt : operationExts) {
-                if(!isNull(operationExt.getGOperationPk()) &&
-                        operation.getGOperationPk() == operationExt.getGOperationPk() &&
-                        operation.getRevision() == operationExt.getRevision()) {
+            } else {
+                String operationMapKey = generateOperationMapKey(operation.getGOperationPk(), operation.getRevision());
+                if(operationExtsMap.containsKey(operationMapKey)){
+                    GOperationExt operationExt = operationExtsMap.get(operationMapKey);
                     copyProperties(operationExt, operation);
-                    if(!areOperationExtensionParametersMissing(request)) {
-                        filteredOperations.add(operation);
-                    }
+                    filteredOperations.add(operation);
                 }
             }
         }
@@ -679,25 +685,27 @@ public class OperationDAO extends BaseDAO {
         List<GOperationExt> extensions = getOperationCodeExtensionList(session, businessUnitList, null);
         List<GManufacturingPlan> manufacturingPlans = manufacturingPlanDAO.getManufacturingPlans(null,
                 null, null, "A", businessUnitList);
+        Map<String, GOperationExt> operationExtsMap = new HashMap<>();
+
+        for(GOperationExt operationExt : extensions) {
+            if(operationExt.getRevision() != 0){
+                operationExtsMap.put(generateOperationMapKey(operationExt.getOperationCode(), operationExt.getBusinessUnit(),operationExt.getPlanNumber(), operationExt.getPlanRevision(), operationExt.getRevision()), operationExt);
+            }
+        }
+
         for(GOperation gOp : operations){
-            for(GOperationExt ext : extensions){
-                if(ext != null
-                        && ext.getOperationCode().equals(gOp.getOperationCode())
-                        && ext.getBusinessUnit().equals(gOp.getBusinessUnit())
-                        && (gOp.getPlanNumber() == ext.getPlanNumber())
-                        && (gOp.getPlanRevision() == ext.getPlanRevision())
-                        && ext.getRevision() != 0 && ext.getRevision() == gOp.getRevision()){
-                   //set extension parameters
-                   gOp.setReqSfeWitness(ext.getReqSfeWitness());
-                   gOp.setPlanApprovalStatus(ext.getPlanApprovalStatus());
-                   gOp.setCommonOperation(ext.getCommonOperation());
-                   gOp.setApprovalMtsn(ext.getApprovalMtsn());
-                   gOp.setAttachGrpAppr(ext.getAttachGrpAppr());
-                   gOp.setAllowProcessPreReleaseTcm(ext.getAllowProcessPreReleaseTcm());
-                   gOp.setAllowGroupOpCompletion(ext.getAllowGroupOpCompletion());
-                   gOp.setApprovalGroup(ext.getApprovalGroup());
-                   break;
-                }
+            String operationMapKey = generateOperationMapKey(gOp.getOperationCode(), gOp.getBusinessUnit(), gOp.getPlanNumber(), gOp.getPlanRevision(), gOp.getRevision());
+            if(operationExtsMap.containsKey(operationMapKey)){
+                GOperationExt operationExt = operationExtsMap.get(operationMapKey);
+                //set extension parameters
+                gOp.setReqSfeWitness(operationExt.getReqSfeWitness());
+                gOp.setPlanApprovalStatus(operationExt.getPlanApprovalStatus());
+                gOp.setCommonOperation(operationExt.getCommonOperation());
+                gOp.setApprovalMtsn(operationExt.getApprovalMtsn());
+                gOp.setAttachGrpAppr(operationExt.getAttachGrpAppr());
+                gOp.setAllowProcessPreReleaseTcm(operationExt.getAllowProcessPreReleaseTcm());
+                gOp.setAllowGroupOpCompletion(operationExt.getAllowGroupOpCompletion());
+                gOp.setApprovalGroup(operationExt.getApprovalGroup());
             }
 
             for(GManufacturingPlan plan : manufacturingPlans) {
@@ -1643,5 +1651,13 @@ public class OperationDAO extends BaseDAO {
             operation = getOperationByRev(operationCode, businessUnitList, 0L, 0L, opcodeRevision);
         }
         return operation;
+    }
+
+    private String generateOperationMapKey(long GOperationPk, long revision) {
+        return GOperationPk + "_" + revision;
+    }
+
+    private String generateOperationMapKey(String operationCode, String businessUnit, long planNumber, long planRevision, long revision) {
+        return operationCode + "_" + businessUnit + "_" + planNumber + "_" + planRevision + "_" + revision;
     }
 }

@@ -1,8 +1,9 @@
-// LINT_TAG C7701390B36AA781A2EBD59629443B23A9D032F4299AE18F7FDB0103E9F8341A
+// LINT_TAG 2B3F736A64A4D1DA6D8AF11CC09C2DFE05AA080B1F25EF49BB54C2E4FC2D6AB2
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.domain.IpCommToCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommToCritExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -43,6 +44,9 @@ public class CriteriaService {
 
     @Autowired
     DateUtils dateUtils;
+
+    @Autowired
+    private WarehouseDAO warehouseDAO;
 
     public CommonCriteriaLookupResponseDTO lookupCommonCriteria(CommonCriteriaLookupRequestDTO request) throws Exception{
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -97,13 +101,20 @@ public class CriteriaService {
             }
         }
         if(!StringHelper.isNullorEmpty(request.getOperationCode())){
-            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
-                response.setMessage("INVALID_OPERATION");
+            if(request.getOperationCode().contains("%")){
+                response.setMessage("PLEASE_ENTER_VALID_OPERATION");
                 return response;
             }
             boolean opCodeExists = operationCodeService.doesOperationCodeExist(request.getOperationCode(), businessUnitList);
             if(!opCodeExists){
                 response.setMessage("INVALID_OPERATION");
+                return response;
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getWarehouse())) {
+            boolean warehouseExists = warehouseDAO.warehouseExists(request.getWarehouse(), businessUnitList);
+            if(!warehouseExists){
+                response.setMessage("WAREHOUSE_EXIST");
                 return response;
             }
         }

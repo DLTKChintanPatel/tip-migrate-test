@@ -1,4 +1,4 @@
-// LINT_TAG D5B91FB40F735E0D67D40831E2D32753C336EF12F83D82B33EE6F3ED47A78A8A
+// LINT_TAG EDC5C3D233A0FC4AAA9E6FABD38730FC7795EEA1C61ED57174DEFC756690D05F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -34,6 +34,8 @@ import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
+import com.tiptech.tipqaservices.dto.GProcessCodeByOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.GProcessCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
@@ -1434,6 +1436,22 @@ public class IPInspectionController {
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
             response = new IpSampLevelSaveUpdateRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ip/getProcessCodeByOperationStep", method = RequestMethod.PUT)
+    public GProcessCodeResponseDTO getProcessCodeByOperationStep(@RequestBody GProcessCodeByOperationRequestDTO request) {
+        GProcessCodeResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = inspectionService.getProcessCodeByOperationStep(request);
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new GProcessCodeResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ ex.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG E8FBF0E2DB690E20C9A2F5102F6A60DC10FFF09F49E071ECE8233BA9B448D2CD
+// LINT_TAG C257E11549CD3D0F984150945FA85177FFF2A51F5D8E3FFE063341B30E1BF010
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
@@ -61,6 +62,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -103,6 +105,9 @@ public class OperationCodeService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+
+    @Autowired
+    private WarehouseDAO warehouseDAO;
     
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit) throws Exception{
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
@@ -333,17 +338,27 @@ public class OperationCodeService {
         }
         return changeEvent;
     }
-    
-    //checks if operation code exists.
-    //be sure the businessUnitList is grabbed using getAllowQueryLbuCodeMaint where needed before using
+
+    /// This method for user Input. As For a input value % Or _ is not expected to be Like operation. It is expected to exist in db as same as input.
+    /// As like query returns most similar value at top. So, comparing with 0 only
     public boolean doesOperationCodeExist(String operationCode, List<String> businessUnitList){
-        OperationCodeQueryRequestDTO requestForOpeartionCodeExistInDb =  new OperationCodeQueryRequestDTO();
-        requestForOpeartionCodeExistInDb.setOperationCode(operationCode);
+        OperationCodeQueryRequestDTO requestForOperationCodeExistInDb =  new OperationCodeQueryRequestDTO();
+        requestForOperationCodeExistInDb.setOperationCode(operationCode);
         boolean operationCodeExist = false;
-        operationCodeExist = (!isNull(operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnitList).getOperationCodeList()) && !operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnitList).getOperationCodeList().isEmpty());
+        List<GOperation> operationCodeList = operationDAO.
+                getOperationCodeQueryResult(requestForOperationCodeExistInDb, businessUnitList).getOperationCodeList();
+        operationCodeExist = (!isNull(operationCodeList) && !operationCodeList.isEmpty());
+        if(operationCodeExist){
+            operationCodeExist &= checkIfTheExactOperationCodeExit(operationCode, operationCodeList);
+        }
         return operationCodeExist;
     }
-    
+
+    private boolean checkIfTheExactOperationCodeExit(String operationCode, List<GOperation> operationList){
+        return !operationList.stream().map(x -> operationCode.equals(x.getOperationCode()))
+                .collect(Collectors.toList()).isEmpty();
+    }
+
     private void saveOpCodeToSkillLevelRel(SaveOperationCodeDataRequestDTO request, List<String> businessUnits){
         OperationSkillRelationListResponseDTO opCodeToSkillFromDb = operationDAO.getOperationSkillRelationList(request.getOperationRecord().getOperationCode(),
                 request.getOperationRecord().getPlanNumber(), request.getOperationRecord().getPlanRevision(), businessUnits);
@@ -727,7 +742,15 @@ public class OperationCodeService {
         if(request.isIsNew()){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
             if(!critExists){
-                response.setMessage("No Active Criteria Exists");
+                response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
+                return response;
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getWarehouse())) {
+            boolean warehouseExists = warehouseDAO.warehouseExists(request.getWarehouse(), businessUnitList);
+            if(!warehouseExists){
+                response.setMessage("PLEASE_ENTER_VALID_WAREHOUSE");
                 return response;
             }
         }

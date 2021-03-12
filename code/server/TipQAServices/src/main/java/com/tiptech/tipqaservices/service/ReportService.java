@@ -1,4 +1,4 @@
-// LINT_TAG 7F7FB60207977998300B6AAC3E6DC4BDE27391A0738D9AF97699CD58DE741EB3
+// LINT_TAG 7268761E35B8973DB57093C73C351901957540302FD0212A949AC8A07F47102
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1075,7 +1075,7 @@ public class ReportService {
 
     public List<SpecificInstructionEditorDTO> prepareTextImageAndCustomDataOfSpecificInstForReport(List<MemoTextForReportDTO> memoTextForReportDTOList,
                                                                                                CustomElementGetResponseDTO customElementResponse,
-                                                                                               long operationPkForOperationTimeLapse) {
+                                                                                               long operationPkForOperationTimeLapse, String reportFrom) {
         List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = new ArrayList<>();
         for (MemoTextForReportDTO memoTextForReportDTO : memoTextForReportDTOList) {
             SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
@@ -1088,7 +1088,7 @@ public class ReportService {
                         .filter(record -> record.getElementId() == memoTextForReportDTO.getCustomElementId())
                         .findFirst().orElse(null);
                 if (element != null) {
-                    specInstructEditorDTO = getFormattedCustomDataForReport(element, operationPkForOperationTimeLapse);
+                    specInstructEditorDTO = getFormattedCustomDataForReport(element, operationPkForOperationTimeLapse, reportFrom);
                 }
             }
             if (!StringHelper.isNullorEmpty(specInstructEditorDTO.getText()) || specInstructEditorDTO.getImage() != null || specInstructEditorDTO.getDataSegmentTypesDTO() != null) {
@@ -1098,7 +1098,7 @@ public class ReportService {
         return specificInstructionEditorDTOList;
     }
 
-    public SpecificInstructionEditorDTO getFormattedCustomDataForReport(CustomElementDTO element, long operationPkForOperationTimeLapse) {
+    public SpecificInstructionEditorDTO getFormattedCustomDataForReport(CustomElementDTO element, long operationPkForOperationTimeLapse, String reportFrom) {
         SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
         DataSegmentTypeReportDTO dataSegmentTypeReportDTO = new DataSegmentTypeReportDTO();
         List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOList = new ArrayList<>();
@@ -1120,7 +1120,15 @@ public class ReportService {
         } else if ("customDataCalculation".equals(element.getElementType())) {
             preparecustomDataCalTypeDataSegment(element, dataSegmentTypeReportDTO);
         } else if ("timeLapseEvent".equals(element.getElementType())) {
-            prepareTimeLapseEventTypeDataSegment(element, dataSegmentTypeReportDTO, operationPkForOperationTimeLapse);
+            if ("workOrderTravelerReport".equals(reportFrom)) {
+                List<TimeLapseEventTypeDTO> timeLapseEventTypeDtoList = new ArrayList<>();
+                TimeLapseEventTypeDTO timeLapseDto = new TimeLapseEventTypeDTO();
+                timeLapseDto.setShowFrameBool(true);
+                timeLapseEventTypeDtoList.add(timeLapseDto);
+                dataSegmentTypeReportDTO.setTimeLapseEventList(timeLapseEventTypeDtoList);
+            } else {
+                prepareTimeLapseEventTypeDataSegment(element, dataSegmentTypeReportDTO, operationPkForOperationTimeLapse);
+            }
         }
         dataSegmentTypeReportDTOList.add(dataSegmentTypeReportDTO);
         specInstructEditorDTO.setDataSegmentTypesDTO(dataSegmentTypeReportDTOList);

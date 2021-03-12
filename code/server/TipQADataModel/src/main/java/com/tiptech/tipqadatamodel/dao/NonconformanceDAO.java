@@ -1,4 +1,4 @@
-// LINT_TAG 99DA359FE42A662496E3A3689FEF9C6F2004535130BCAD3DF68340203F69E917
+// LINT_TAG ABCF9F68F76371FE5C815ECEF2C11FB67729B5ECCE72AE0BF951DD8C43B1A9F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3359,7 +3359,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     public BigDecimal getNonconformanceQtyTotalForLinkedNC(String businessUnit, String moduleLinkFrom, Long moduleLinkSN) {
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         SQLQuery query = null;
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT \n"
