@@ -3851,7 +3851,10 @@ public class InspectionService {
     public IpFaiDetaillistResponseDTO getIpFaiDetailList ( IpFaiDetaillistRequestDTO req ) {
         IpFaiDetaillistResponseDTO response = new IpFaiDetaillistResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-        List<IpFirstReceipt> faiList = inspectionDAO.getIpFaiDetailList( businessUnits, req.getIpsn() );
+        //pulling ipRecord to get type. FAI should be pulling from part number and or op code depending on type settings.
+        IpRecord ipRecord = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn());
+        IpType ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit());
+        List<IpFirstReceipt> faiList = inspectionDAO.getIpFaiDetailList( businessUnits, ipType.getFirstArticleKeyRel(), ipRecord.getPartNumber(), ipRecord.getOperationCode());
         response.setFaiDetailList( faiList );
         return response;
     }
