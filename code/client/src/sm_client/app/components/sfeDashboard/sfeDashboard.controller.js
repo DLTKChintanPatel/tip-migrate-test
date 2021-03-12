@@ -4,6 +4,8 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, getKeyByRowIndex, gridDeleteRow } from '../grid/grid.controller';
+import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 import controller from '../../app.controller';
 import lodash from 'lodash';
 import moment from 'moment';
@@ -21,6 +23,7 @@ class SfeDashboardController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         super.activate();
         $("#dashboard").addClass("active");
+        this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
         this.domain.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
         $log.info("LoggedIn UserId", this.userData.loginId);
@@ -344,6 +347,53 @@ class SfeDashboardController extends ComponentController {
                 self.unassignedOperationsGridData = data.sfeUnassignedOperationsDataList;
             }
         });
+    }
+
+    drilldownOperator() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.domain.getOperatorRecord().operator, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
+    }
+
+    validateLoginId(field) {
+        if (this.domain.currentSelectedRecord[field]) {
+            let params = {
+                "loginId": this.domain.currentSelectedRecord[field],
+            };
+            this.dataService.validateAssignToData(params, true).then(result => {
+                if (result.data.message) {
+                    let warningMessage = this.getVariMessage(result.data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.currentSelectedRecord[field] = angular.copy(this.domain.currentSelectedRecordOriginalData[field]);
+                }
+            });
+        }
+    }
+
+    openLoginIdFindFormModal(index) {
+        this.loginIdFindFormClickIndex = index;
+        this.findFormLoaded.tiploginidfindform = true;
+         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+         }, 0);
+     }
+
+    loginIdFindFormGridClickOK(rows) {
+         this.isModified = true;
+         angular.element('#loginIdQuery').modal('hide');
+         let datagrid = getGridInstance(this.unassignedOperationsGridContainter);
+        let key = datagrid.getKeyByRowIndex(this.loginIdFindFormClickIndex);
+        if (rows && rows[0]) {
+            let index = this.unassignedOperationsGridData.findIndex(row => key);
+            if (index > -1) {
+                this.unassignedOperationsGridData[this.loginIdFindFormClickIndex].operator = rows[index].loginId;
+                // if (rows[0].tiploginidfindform) {
+                //     this.unassignedOperationsGridData[index].operator = rows[0].tiploginidfindform;
+                // }
+            }
+        }
     }
 
     setLanguage() {

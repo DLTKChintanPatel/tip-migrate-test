@@ -225,7 +225,18 @@ class SfeDashboardService  {
             {
                 "alignment": 'center',
                 "dataField": 'operator',
-                "caption":   lang.operator
+                "allowEditing": true,
+                "caption":   lang.operator,
+                "cellTemplate": (container, options) => {
+                    if (options.data.operator) {
+                        container.append(`${options.data.operator} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-user show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
+                    }
+                    // if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
+                    if (options.data.isHeader !== "T") {
+                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindFormModal(${options.rowIndex})"></i>`)($scope));
+                    }
+                },
             },
             {
                 "alignment": 'center',
