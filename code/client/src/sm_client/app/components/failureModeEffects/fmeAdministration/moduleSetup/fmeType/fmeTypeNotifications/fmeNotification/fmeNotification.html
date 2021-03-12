@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                    <label ng-attr-title="{{vm.vari[0].NOTIFICATION_TEMPLATE}}">{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input id="notifiTempltReassigned" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.notifiTempltReassigned"
@@ -17,7 +17,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
                     <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.useEmailForFme" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAIL_WITH_REASSIGNMENTS, 'Send_Email_With_Reassignments')" />
-                    <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}">
+                    <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_FME_REASSIGNMENTS}}">
                         {{vm.vari[0].SEND_EMAILS_WITH_FME_REASSIGNMENTS}}
                     </label>
                 </div>

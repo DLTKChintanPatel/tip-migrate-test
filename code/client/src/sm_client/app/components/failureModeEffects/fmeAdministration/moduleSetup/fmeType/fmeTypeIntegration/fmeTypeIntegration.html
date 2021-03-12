@@ -2,80 +2,61 @@
     <div class="row">
         <div class="col-sm-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].GENERAL}}</legend>
-                <div class="row equal-margin">
-                    <div class="col-sm-3 text-right">
-                        <label>{{vm.vari[0].FME_TYPE}}</label>
-                    </div>
-                    <div class="col-sm-2">
-                        <input type="text" maxlength="2" class="form-control" ng-change="vm.dataModified()" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FME_TYPE, 'FME_Type')" />
-                    </div>
-                </div>
-                <div class="row equal-margin">
-                    <div class="col-sm-3 text-right">
-                        <label>{{vm.vari[0].DESCRIPTION}}</label>
-                    </div>
-                    <div class="col-sm-5">
-                        <input type="text" maxlength="30" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeDesc" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description')" />
-                    </div>
-                </div>
-                <div class="row equal-margin">
-                    <div class="col-sm-3 text-right">
-                        <label>{{vm.vari[0].DISPLAY_ORDER}}</label>
-                    </div>
-                    <div class="col-sm-5">
-                        <input type="text" validate-number maxlength="10" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeOrder"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_Global')" />
-                    </div>
-                </div>
-            </fieldset>
-        </div>
-    </div>
-
-    <div class="row">
-        <div class="col-sm-6">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].AUTOMATICALLY_REASSIGN_TO_AUTHOR_WHEN_STATUS_EQUALS}}</legend>
-                <div class="row">
-                    <div class="col-sm-4" ng-attr-title="{{ vm.vari[0].ADD_AUTHOR_AS_APPROVAL_ROW }}">
-                        <label>{{vm.vari[0].WAITING_APPROVAL}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.autoAssignAuthorWa" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_APPROVAL, 'Waiting_Approval')" ></div>
-                    </div>
-                    <div class="col-sm-4">
-                        <label>{{vm.vari[0].WAITING_CLOSE}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.autoAssignAuthorWcl" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_CLOSE, 'Waiting_Close')" ></div>
-                    </div>
-                </div>
-            </fieldset>
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].TASK_PLANNING}}</legend>
+                <legend class="scheduler-border">{{vm.vari[0].CORRECTIVE_ACTION}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.restrictTaskCompletion" ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP, 'Restrict_Task_Comlpetion_To')" ></div>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
+                            ng-model="vm.domain.currentSelectedRecord.reqAllLinkedCaCls" >
+                        <label ng-attr-title="{{vm.vari[0].REQUIRE_ALL_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_AN_FME_RECORD}}">{{vm.vari[0].REQUIRE_ALL_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_AN_FME_RECORD}}</label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editTaskPlanDateComplete" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED, 'Allow_Editing_Of_Detail_Task_Planning')" ></div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12">
+                                <label ng-attr-title="{{vm.vari[0].ALLOW_INDIVIDUAL_FME_TASK_PLAN_RECORDS_TO_BE_COMPLETED_WHEN_A_RECORD_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED}}">{{vm.vari[0].ALLOW_INDIVIDUAL_FME_TASK_PLAN_RECORDS_TO_BE_COMPLETED_WHEN_A_RECORD_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED}}</label>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-6">
+                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.alwTaskPlanCompleteWoCa" ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly"
+                                    ng-options="item.id as item.name for item in vm.nmpOptions">
+                                </select>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </fieldset>
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].DOCUMENT_REVIEW}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.activateParallelEmails"  ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not)" ></div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12">
+                                <label ng-attr-title="{{vm.vari[0].REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_AN_INDIVIDUAL_TASK_PLAN_RECORD}}">{{vm.vari[0].REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_AN_INDIVIDUAL_TASK_PLAN_RECORD}}</label>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-6">
+                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqClsCaForTaskPlanComp" ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly"
+                                    ng-options="item.id as item.name for item in vm.nmpOptions">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
+                            ng-model="vm.domain.currentSelectedRecord.transferTextForCa" >
+                        <label ng-attr-title="{{vm.vari[0].TRANSFER_TEXT_WHEN_GENERATING_A_CORRECTIVE_ACTION}}" >{{vm.vari[0].TRANSFER_TEXT_WHEN_GENERATING_A_CORRECTIVE_ACTION}}</label>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
+                            ng-model="vm.domain.currentSelectedRecord.useFmeTypeToCaTypeRel" >
+                        <label ng-attr-title="{{vm.vari[0].USE_FME_TYPE_TO_CA_TYPE_RELATION}}" >{{vm.vari[0].USE_FME_TYPE_TO_CA_TYPE_RELATION}}</label>
                     </div>
                 </div>
             </fieldset>
         </div>
     </div>
 </div>
-
-<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
