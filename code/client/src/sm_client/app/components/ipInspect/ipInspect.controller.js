@@ -2206,9 +2206,12 @@ class IpInspectController extends ComponentController {
                     $log.info( "faiFindIpRecords data: ", res );
                     self.faiRecs = res.data.faiDetailList ? res.data.faiDetailList : [];
                     let fai_complete = false;
+                    let fai_reinspect = false;
                     for ( let i = 0; i < self.faiRecs.length; i++ ) {
-                        if ( self.faiRecs[i].faiComplete === 'T' ) {
+                        if ( self.faiRecs[i].faiComplete === 'T' &&  self.faiRecs[i].forceFiOnNextR === 'F') {
                             fai_complete = true;
+                        } else if (self.faiRecs[i].faiComplete === 'T' &&  self.faiRecs[i].forceFiOnNextR === 'T') {
+                            fai_reinspect = true;
                         }
                     }
                     if ( ipType.firstReceipt === 'T' && !fai_complete ) {
@@ -2228,7 +2231,7 @@ class IpInspectController extends ComponentController {
                         angular.element ( "#ipCreateModal" ).modal( "show" );
                     }
 
-                    if ( self.faiRecs.length > 0 && !fai_complete ) {
+                    if ( self.faiRecs.length > 0 && !fai_complete && !fai_reinspect ) {
                         let msg = self.vari[0].FAI_ON_FILE;
                         self.setIpInspectYesNoMessage( msg );
                         self.ynSelect = "faiNotComplete";
@@ -2470,6 +2473,8 @@ class IpInspectController extends ComponentController {
                         this.newRec.partDesc = this.domain.part.partDesc ? this.domain.part.partDesc : null;
                         this.newRec.partRevision = this.domain.part.partRevision ? this.domain.part.partRevision : null;
                         this.newRec.partCriticalityCode = this.domain.part.partCriticalityCode ? this.domain.part.partCriticalityCode : null;
+                        //Needs to be checked on part number changed and op changed.
+                        this.faiCheckAdjust(this);
                     }
                 }
             } );
@@ -5240,7 +5245,6 @@ class IpInspectController extends ComponentController {
     requirePassFailValidation(rows) {
         //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
 
-
         let failedcriteriaCodes = [];
 
         for (var i = 0; i < rows.length; i++) {
@@ -5249,7 +5253,6 @@ class IpInspectController extends ComponentController {
             }
         }
         return failedcriteriaCodes;
-
     }
 
     measurementsValidation(rows) {
@@ -5265,8 +5268,6 @@ class IpInspectController extends ComponentController {
         }
 
         return failedMeasureCriteriaCodes;
-
-
     }
 }
 

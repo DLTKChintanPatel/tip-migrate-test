@@ -1022,7 +1022,6 @@ class IpInspectInspectController extends IpInspectController {
         });
     }
 
-
     duplicateSnCheckValidation (self) {
         //Duplicate SN Check on Crit
         return new Promise( ( resolve, reject ) => {
@@ -1074,6 +1073,7 @@ class IpInspectInspectController extends IpInspectController {
             } else {
                 self.ipFaiDetailGridData = data.faiDetailList;
                 angular.element( '#ipFaiDetail' ).modal( 'show' );
+                gridRefresh( this.ipFaiDetailGridContainer ); //dataGrid.refresh();
             }
         } );
     }
