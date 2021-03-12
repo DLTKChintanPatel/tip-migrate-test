@@ -308,6 +308,9 @@ public class TmCodeMaintService {
         TmSetup tmSetupFromDb = tmCodeMaintDAO.getTmSetupRecord(request.getBusinessUnit());
         String[] excludedProperties = {"isCommentRevised", "commentsText","isActive","tmSetupPk","tmsetupSn"};
         boolean isUpdated = true;
+        if(tmSetupFromDb == null) {
+            tmSetupFromDb = new TmSetup();
+        }
         if(potentiallyUpdatedTmSetup.getTmsetupSn() != 0L) {
             isUpdated = (PropertyHelper.isModified(tmSetupFromDb, potentiallyUpdatedTmSetup, false, excludedProperties) ||
                             ("T".equalsIgnoreCase(potentiallyUpdatedTmSetup.getIsCommentRevised())));
