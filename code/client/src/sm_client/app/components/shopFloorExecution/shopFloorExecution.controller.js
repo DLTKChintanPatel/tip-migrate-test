@@ -6411,21 +6411,22 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.dataToSave = dataToSaveOperationLevel;
         }
-        this.validateCustomElementsDataIndex = 0;
-        this.validateCustomElementsDataGroupManagementInfo = groupManagementInfo;
-        this.validateCustomElementsDataSpecificElementSet = specificElemSet;
+        // this.validateCustomElementsDataIndex = 0;
+        // this.validateCustomElementsDataGroupManagementInfo = groupManagementInfo;
+        // this.validateCustomElementsDataSpecificElementSet = specificElemSet;
         this.validateCustomElementsData(this.dataToSave, groupManagementInfo, specificElemSet);
     }
 
     validateCustomElementsData(dataToSave, groupManagementInfo, specificElemSet) {
         let failed = false;
         let customElementSource = this.objectIsEmpty(groupManagementInfo) ? this.customDataCaptureView : this.customDataCaptureInstView;
-        for (let i = this.validateCustomElementsDataIndex; i <= dataToSave.length - 1; i++) {
+        //for (let i = this.validateCustomElementsDataIndex; i <= dataToSave.length - 1; i++) {
+        for (var i = 0; i <= dataToSave.length - 1; i++) {
             if ( dataToSave[i].numberValue && ((dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue))) {
                 let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
                 this.customeDatawarningMessage = this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
                 this.customeDatawarningMessage = this.customeDatawarningMessage.replace('%2%', range);
-                this.validateCustomElementsDataIndex = i;
+                //this.validateCustomElementsDataIndex = i;
                 angular.element('#customeDataWarningMessYesNo').modal('show');
                 failed = true;
                 return;
@@ -6455,8 +6456,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     customedataModalContinue() {
         angular.element('#customeDataWarningMessYesNo').modal('hide');
-        this.validateCustomElementsDataIndex++;
-        this.validateCustomElementsData(this.dataToSave, this.validateCustomElementsDataGroupManagementInfo, this.validateCustomElementsDataSpecificElementSet);
+        this.saveCustomElementsData(this.dataToSave);
+        //this.validateCustomElementsDataIndex++;
+        //this.validateCustomElementsData(this.dataToSave, this.validateCustomElementsDataGroupManagementInfo, this.validateCustomElementsDataSpecificElementSet);
     }
 
     saveCustomElementsData(dataToSave, groupManagementInfo) {
