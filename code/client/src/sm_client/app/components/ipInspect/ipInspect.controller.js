@@ -1,4 +1,4 @@
-// LINT_TAG 823D2CC80A4D3C71EBE9A7F4850ED31EE3336C3F5B31881633D85B08EE5858A3
+// LINT_TAG AE8936E48E52DAA483068380A269C1B918360E57A7B9EBC328795C58E4BC885C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2290,7 +2290,7 @@ class IpInspectController extends ComponentController {
 
         let woInfo;
         let step;
-        this.domain.processCodeListByOperationStep = [];
+        this.domain.processCodeByOperationStep = null;
         this.inspectionProcessCodeGridData = [];
         if ( this.domain.locus == 'SFE' ) {
             woInfo = this.domain.woInfo;
@@ -4243,7 +4243,7 @@ class IpInspectController extends ComponentController {
 
     //Initiate IP
     initiateIPModal() {
-        this.domain.processCodeListByOperationStep = [];
+        this.domain.processCodeByOperationStep = null;
         this.inspectionProcessCodeGridData = [];
         this.lockRecord();
         this.isInitiating =  true;
@@ -5274,12 +5274,13 @@ class IpInspectController extends ComponentController {
     operationStepChanged() {
         if (!(this.isNullOrEmpty(this.newRec.workOrder) || this.isNullOrEmpty(this.newRec.operationCode)
             || this.isNullOrEmpty(this.newRec.stepOrder) || this.isNullOrEmpty(this.newRec.stepOrderSub))) {
-            let index = this.domain.processCodeListByOperationStep.findIndex(record =>
-                record.workOrder == this.newRec.workOrder
-                    && record.operationCode == this.newRec.operationCode
-                    && record.stepOrder == this.newRec.stepOrder
-                    && record.stepOrderSub == this.newRec.stepOrderSub);
-            if (index == -1) {
+            if (this.objectIsEmpty(this.domain.processCodeByOperationStep) ||
+                !(this.domain.processCodeByOperationStep.workOrder == this.newRec.workOrder
+                && this.domain.processCodeByOperationStep.operationCode == this.newRec.operationCode
+                && this.domain.processCodeByOperationStep.stepOrder == this.newRec.stepOrder
+                && this.domain.processCodeByOperationStep.stepOrderSub == this.newRec.stepOrderSub)) {
+                this.removeProcessCodeByPriorStep();
+
                 let params = {
                     "workOrder":     this.newRec.workOrder,
                     "operationCode": this.newRec.operationCode,
@@ -5293,19 +5294,25 @@ class IpInspectController extends ComponentController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.processCode) {
                         params.processCode = data.processCode.processCode;
-                        this.domain.processCodeListByOperationStep.push(params);
+                        this.domain.processCodeByOperationStep = params;
                         this.addProcessCodesToInspectionProcessCode([ data.processCode ]);
                     }
                 });
             }
+        } else {
+            this.removeProcessCodeByPriorStep();
         }
     }
 
     clearProcessCodeListExceptBySteps() {
-        this.inspectionProcessCodeGridData.filter(record => {
-            let index = this.domain.processCodeListByOperationStep.findIndex(row => row.processCode == record.processCode);
-            return index > -1;
-        });
+        this.inspectionProcessCodeGridData = this.inspectionProcessCodeGridData.filter(record => this.domain.processCodeByOperationStep.processCode == record.processCode);
+    }
+
+    removeProcessCodeByPriorStep() {
+        if (!this.objectIsEmpty(this.domain.processCodeByOperationStep)) {
+            this.inspectionProcessCodeGridData = this.inspectionProcessCodeGridData.filter(record => this.domain.processCodeByOperationStep.processCode != record.processCode);
+            this.domain.processCodeByOperationStep = null;
+        }
     }
 }
 
