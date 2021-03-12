@@ -1,5 +1,4 @@
-
-// LINT_TAG E2F342B41DF365CD82297FB84D8D20F33295E8C0146F274D9C0D322215D204F4
+// LINT_TAG C8B8E2C3E7859A37BDE7A4245520898D0AE0C9A8F166B2F21DE7A355358653C1
 'use strict';
 
 class Enums {
@@ -1471,6 +1470,77 @@ class Enums {
         //NC Workflow Hold Status Prompt Grid
         this.NC_WORKFLOW_HOLD_STATUS_GRID_CONTAINER = "ncWorkflowHoldStatusGridContainer";
         this.NC_WORKFLOW_HOLD_STATUS_GRID_GENERIC_NAME = "ncWorkflowHoldStatusGridGenericName";
+
+        this.CUSTOMER_MASTER_SITE_CODE_GRID_CONTAINER = 'customerMasterSiteCodeGridContainer';
+        this.CUSTOMER_MASTER_SITE_CODE_GRID_GENERIC_NAME = 'customerMasterSiteCodeGridGenericName';
+
+        //TC Mass Completion Approval Grod
+        this.TC_COMPLETION_APPROVAL_GRID_CONTAINER = "tcCompletionApprovalGridContainer";
+        this.TC_COMPLETION_APPROVA_GRID_GENERIC_NAME = "tcCompletionApprovalGridGenericName";
+
+        //Data Segment Export Listing Grid
+        this.DATA_SGEMENT_EXPORT_GRID_CONTAINER = "dataSegmentExportGridContainer";
+        this.DATA_SEGMENT_EXPORT_GRID_GENERIC_NAME = "dataSegmentExportGridGenericName";
+
+        // FME Type List
+        this.FME_TYPE_LIST_GRID_CONTAINER = "fmeTypeListGridContainer";
+        this.FME_TYPE_LIST_GRID_GENERIC_NAME = "fmeTypeListGridGenericName";
+
+        // FME Type Approval Group Relation
+        this.FME_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "fmeTypeRelApprovalGroupGridContainer";
+        this.FME_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "fmeTypeRelApprovalGroupGridGenericName";
+
+        // FME Type Process Report Relation
+        this.FME_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "fmeTypeRelProcessReportGridContainer";
+        this.FME_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "fmeTypeRelProcessReportGridGenericName";
+
+        // FME Type Task Plan Template Relation
+        this.FME_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "fmeTypeRelTaskPlanTemplateGridContainer";
+        this.FME_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "fmeTypeRelTaskPlanTemplateGridGenericName";
+
+        //FME Process List
+        this.FAILURE_MODE_EFFECTS_LIST_GRID_CONTAINER = "failureModeEffectsGridContainer";
+        this.FAILURE_MODE_EFFECTS_LIST_GRID_GENERIC_NAME = "failureModeEffectsGridGenericName";
+
+        //FME Process Report Type
+        this.FME_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "fmeProcessReportTypeListGridContainer";
+        this.FME_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "fmeProcessReportTypeListGridGenericName";
+
+        //FME Escalation Grid
+        this.FME_ESCALATION_LIST_GENERIC_NAME =  "fmeEscalationListGenericName";
+        this.FME_ESCALATION_LIST_GRID_CONTAINER =  "fmeEscalationListContainer";
+
+        //FME Void Grid
+        this.FME_VOID_LIST_GRID_CONTAINER = "fmeVoidListGridContainer";
+        this.FME_VOID_LIST_GENERIC_NAME =  "fmeVoidListGenericName";
+
+        //Detection Control Grid
+        this.DETECTION_CONTROL_LIST_GRID_CONTAINER = "detectionControlListGridContainer";
+        this.DETECTION_CONTROL_LIST_GENERIC_NAME = "detectionControlListGenericName";
+
+        //FME Task Plan Template Upper List Grid
+        this.FME_TASK_TEMPLATE_UPPER_LIST_GRID_CONTAINER = "fmeTaskTemplateUpperListGridContainer";
+        this.FME_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "fmeTaskTemplateUpperListGenericName";
+
+        //FME Task Plan Template Lower List Grid
+        this.FME_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "fmeTaskTemplateLowerListGridContainer";
+        this.FME_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "fmeTaskTemplateLowerListGenericName";
+
+        //FME Process Report Type List Grid
+        this.FME_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "fmeProcessReportTypeListGridContainer";
+        this.FME_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "fmeProcessReportTypeListGridGenericName";
+
+        //Detection Control List Grid
+        this.DETECTION_CONTROL_LIST_GRID_CONTAINER = 'detectionControlListGridContainer';
+        this.DETECTION_CONTROL_LIST_GENERIC_NAME = 'detectionControlListGenericName';
+
+        //Prevention Control List Grid
+        this.PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer';
+        this.PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName';
+
+        //Failure Mode List Grid
+        this.FAILURE_MODE_LIST_GRID_CONTAINER = 'failureModeListGridContainer';
+        this.FAILURE_MODE_LIST_GENERIC_NAME = 'failureModeListGenericName';
     }
 }
 

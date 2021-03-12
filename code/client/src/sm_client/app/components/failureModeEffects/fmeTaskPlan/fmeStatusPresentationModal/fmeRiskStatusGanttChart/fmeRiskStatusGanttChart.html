@@ -1,0 +1,43 @@
+
+<!-- Insert Task Modal -->
+<div class="modal" id="fmeStatusGanttChartModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.lang.FME_STATUS_GANTT}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>{{vm.lang.FME_NUMBER + ": "}}</label>
+                        <span>{{vm.fmeRecordWithDetails.fmenumber}}</span>
+                    </div>
+                    <div class="col-md-8">
+                        <label>{{vm.lang.PART_NUMBER}}: </label>
+                        <span>{{vm.fmeRecordWithDetails.fmePn}}</span>
+                        <span style="margin-left: 20px" ng-if="vm.fmeRecordWithDetails.partDescription">{{vm.fmeRecordWithDetails.partDescription}}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12" ng-if="vm.chartVisible">
+                        <tipgantt 
+                            ganttcontainer="vm.ganttContainer"
+                            ganttconfig="vm.ganttChartConfig"
+                            theme="vm.enums.TIP_GANTT_THEME.RED_AND_BLUE"
+                            readonly="true"
+                        />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>{{vm.lang.FME_SCHEDULED_COMPLETION_DATE + ": "}}</label>
+                        <span>{{vm.getFmeScheduledDate()}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

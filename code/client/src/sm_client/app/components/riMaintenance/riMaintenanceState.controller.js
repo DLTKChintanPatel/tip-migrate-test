@@ -1,4 +1,4 @@
-// LINT_TAG BE7EAAF8C6527FCCE3A2037F3A7B3EBFC071B3D59E0287EC3E9C0E551BA082CB
+// LINT_TAG 5BF5345951598EAF22CF1BB924DAA8DE1B5947835D2AD68F4A47CF6A2D113503
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -149,7 +149,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
             if (this.domain.riSetup.forceRiMaintCmnts == "T" && !params.riRecord.riComment) {
                 this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     setTimeout(() => {
-                        $("riComment").focus();
+                        $("#riComment").focus();
                     }, 100);
                 });
                 return;

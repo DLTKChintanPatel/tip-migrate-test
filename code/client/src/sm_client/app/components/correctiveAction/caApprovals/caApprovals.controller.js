@@ -1,4 +1,4 @@
-// LINT_TAG D2A15956A6EEFE105EC67DE62F19C5DFA229033A3CD190293192098FFD2A32DD
+// LINT_TAG 75F06B233E1F9CED4871D1F4F3A3C595F2B2E093629E05A8B61CB53C581FA4D6
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -248,7 +248,7 @@ class CaApprovalsController extends CorrectiveActionController {
                         this.apprRejectReasonConfirmed = false;
                         this.apprRejectCommentConfirmed = false;
                         this.timeout(() => {
-                            $('apprRejectCommentField').focus();
+                            $('#apprRejectCommentField').focus();
                         }, 100);
                         this.unlockRecord();
                     }
