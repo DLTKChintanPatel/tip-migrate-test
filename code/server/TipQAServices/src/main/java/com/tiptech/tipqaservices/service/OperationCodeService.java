@@ -1,4 +1,4 @@
-// LINT_TAG 19C6A7C962723C3FD3D8AE9209C2B3D24BDB14F75FECAA6017AAF09217038F89
+// LINT_TAG C257E11549CD3D0F984150945FA85177FFF2A51F5D8E3FFE063341B30E1BF010
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -62,6 +62,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -344,11 +345,20 @@ public class OperationCodeService {
         OperationCodeQueryRequestDTO requestForOperationCodeExistInDb =  new OperationCodeQueryRequestDTO();
         requestForOperationCodeExistInDb.setOperationCode(operationCode);
         boolean operationCodeExist = false;
-        List<GOperation> operationCodeList = operationDAO.getOperationCodeQueryResult(requestForOperationCodeExistInDb, businessUnitList).getOperationCodeList();
-        operationCodeExist = (!isNull(operationCodeList) && !operationCodeList.isEmpty() && operationCode.equals(operationCodeList.get(0).getOperationCode()));
+        List<GOperation> operationCodeList = operationDAO.
+                getOperationCodeQueryResult(requestForOperationCodeExistInDb, businessUnitList).getOperationCodeList();
+        operationCodeExist = (!isNull(operationCodeList) && !operationCodeList.isEmpty());
+        if(operationCodeExist){
+            operationCodeExist &= checkIfTheExactOperationCodeExit(operationCode, operationCodeList);
+        }
         return operationCodeExist;
     }
-    
+
+    private boolean checkIfTheExactOperationCodeExit(String operationCode, List<GOperation> operationList){
+        return !operationList.stream().map(x -> operationCode.equals(x.getOperationCode()))
+                .collect(Collectors.toList()).isEmpty();
+    }
+
     private void saveOpCodeToSkillLevelRel(SaveOperationCodeDataRequestDTO request, List<String> businessUnits){
         OperationSkillRelationListResponseDTO opCodeToSkillFromDb = operationDAO.getOperationSkillRelationList(request.getOperationRecord().getOperationCode(),
                 request.getOperationRecord().getPlanNumber(), request.getOperationRecord().getPlanRevision(), businessUnits);
