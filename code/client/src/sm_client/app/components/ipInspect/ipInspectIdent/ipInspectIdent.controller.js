@@ -180,10 +180,15 @@ class IpInspectIdentController extends IpInspectController {
 
             this.getInspectionData().then(data => {
                 $log.info("getData: ", data);
-                this.checkNcWorkFlowValidation().then(() => {
+                if(this.domain.ncHoldStatusWorkflow != true) {
+                    this.checkNcWorkFlowValidation().then(() => {
+                        self.domain.inspectDetails.ipRec.enumTypes =  self.defaultIptype;
+                        self.loadUILayout(self);
+                    });
+                } else {
                     self.domain.inspectDetails.ipRec.enumTypes =  self.defaultIptype;
                     self.loadUILayout(self);
-                });
+                }
             });
             // }
         } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 144C398C9D76130F88DC951301B25FB11A3A1B527255C765647FC0932AA9CB9A
+// LINT_TAG 40C3C54C39D7CA2DBC7BB10C2AE4C53DD269566F27E3AFF4761C8FFA94E1D5E5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -420,10 +420,14 @@ class ShopFloorExecutionController extends ComponentController {
                 if (data.fromChangeEvent) {
                     let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
                     message = message.replace('%wo%', data.workOrder);
-                    this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.domain.sfeViewOnly = true;
-                        this.domain.disableWOButtons = true;
-                    });
+                    let rev = this.isNull(data.workOrderRevision) ? "" : data.workOrderRevision;
+                    if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev]) {
+                        this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] = true;
+                        this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.domain.sfeViewOnly = true;
+                            this.domain.disableWOButtons = true;
+                        });
+                    }
                 } else {
                     let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
                     let rev = this.isNull(data.workOrderRevision) ? "" : data.workOrderRevision;
