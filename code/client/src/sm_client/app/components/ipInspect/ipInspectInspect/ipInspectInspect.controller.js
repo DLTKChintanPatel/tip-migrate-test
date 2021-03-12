@@ -1056,6 +1056,7 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     faiDetailOpen () {
+        angular.element( '#ipFaiDetail' ).modal( 'show' );
         this.ipFaiDetailGridConfig = this.getFaiGridConfig( this.vari[0] );
         this.getFaiDetailList();
     }
@@ -1072,8 +1073,6 @@ class IpInspectInspectController extends IpInspectController {
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.ipFaiDetailGridData = data.faiDetailList;
-                angular.element( '#ipFaiDetail' ).modal( 'show' );
-                gridRefresh( this.ipFaiDetailGridContainer ); //dataGrid.refresh();
             }
         } );
     }
