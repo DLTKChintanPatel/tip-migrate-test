@@ -1,4 +1,4 @@
-// LINT_TAG 61F535EE804E01E3FD0476905D414A90EE61661F8AD32C224432F91E86874C17
+// LINT_TAG 97EC62A2F18121A35405ABCD3CE133C99CCDD7CDDE3EC11D1CF98013EFF74C49
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1320,6 +1320,16 @@ public class InspectionService {
             inspectionDAO.saveIpRecord( ipRecord );
             if (isCreate) {
                 inspectionDAO.saveIpRecordToProc( ipRecord, req.getProcessCodeList() );
+            } else {
+                // only for IP Maintainance screen as user cannot update process code in IP.
+                List<IpRecordToProc> ipRecordToProcListFromDb = new ArrayList<>();
+                ipRecordToProcListFromDb = gProcessCodesDAO.getIpRecordToProcessCode(ipRecord.getIpsn());
+                if (ipRecordToProcListFromDb != null && ipRecordToProcListFromDb.size() > 0) {
+                    for (IpRecordToProc ipRecordToProc : ipRecordToProcListFromDb) {
+                        gProcessCodesDAO.deleteObject(ipRecordToProc);
+                    }
+                }
+                inspectionDAO.saveIpRecordToProc(ipRecord, req.getProcessCodeList());
             }
             if("S".equals(ipRecord.getInspStatus()) && (
                     !isNullorEmpty(ipRecord.getWorkOrder())
@@ -6876,6 +6886,7 @@ public class InspectionService {
                         if (StringUtils.isNotBlank(num.getDataCollection())) {
                             functionalTest = num.getDataCollection().trim();
                         }
+                        idx += 1;
                     }
                 }
                 if ("A".equals(crit.getAccountability()) && acceptanceReport == null) {
@@ -6886,6 +6897,7 @@ public class InspectionService {
                         if (StringUtils.isNotBlank(num.getDataCollection())) {
                             acceptanceReport = num.getDataCollection().trim();
                         }
+                        idx += 1;
                     }
                 }
             } else {
@@ -6923,6 +6935,7 @@ public class InspectionService {
                         if (StringUtils.isNotBlank(num.getDataCollection())) {
                             functionalTest = num.getDataCollection().trim();
                         }
+                        idx += 1;
                     }
                 }
                 if ("A".equals(crit.getAccountability()) && acceptanceReport == null) {
@@ -6933,6 +6946,7 @@ public class InspectionService {
                         if (StringUtils.isNotBlank(num.getDataCollection())) {
                             acceptanceReport = num.getDataCollection().trim();
                         }
+                        idx += 1;
                     }
                 }
             }
