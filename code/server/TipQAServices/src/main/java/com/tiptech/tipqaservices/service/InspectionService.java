@@ -1321,15 +1321,49 @@ public class InspectionService {
             if (isCreate) {
                 inspectionDAO.saveIpRecordToProc( ipRecord, req.getProcessCodeList() );
             } else {
-                // only for IP Maintainance screen as user cannot update process code in IP.
-                List<IpRecordToProc> ipRecordToProcListFromDb = new ArrayList<>();
-                ipRecordToProcListFromDb = gProcessCodesDAO.getIpRecordToProcessCode(ipRecord.getIpsn());
-                if (ipRecordToProcListFromDb != null && ipRecordToProcListFromDb.size() > 0) {
-                    for (IpRecordToProc ipRecordToProc : ipRecordToProcListFromDb) {
-                        gProcessCodesDAO.deleteObject(ipRecordToProc);
+                if (req.getIsFromIpMaintainance()) {
+                    List<IpRecordToProc> ipRecordToProcListFromDb = gProcessCodesDAO.getIpRecordToProcessCode(ipRecord.getIpsn());
+                    List<String> ipRecordToProcsList = req.getProcessCodeList();
+                    List<String> tempList = new ArrayList<>();
+                    if(!isNull(ipRecordToProcListFromDb)) {
+                        ipRecordToProcListFromDb.forEach((ipRecordToProcFromDb) -> {
+                            boolean found = false;
+                            for(int i = 0; i < ipRecordToProcsList.size() && !found; i++) {
+                                found = ((!isNullorEmpty(ipRecordToProcsList.get(i)) && ipRecordToProcsList.get(i).equals(ipRecordToProcFromDb.getProcessCode())));
+                            }
+                            if (!found) {
+                                try {
+                                    gProcessCodesDAO.deleteObject(ipRecordToProcFromDb);
+                                } catch (Exception ex) {
+                                    java.util.logging.Logger.getLogger(InspectionService.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+                                }
+                            }
+                        });
+
+                        for (String ipRecordToProcess : ipRecordToProcsList) {
+                            boolean foundFromDB = false;
+                            IpRecordToProc fetchedIpRecordToProc = null;
+                            for (int k = 0; k < ipRecordToProcListFromDb.size() && !foundFromDB; k++) {
+                                if (ipRecordToProcListFromDb.get(k).getProcessCode().equals(ipRecordToProcess)){
+                                    fetchedIpRecordToProc = ipRecordToProcListFromDb.get(k);
+                                    foundFromDB = true;
+                                }
+                            }
+                            boolean isNew = isNull(fetchedIpRecordToProc);
+                            boolean canSave = false;
+                            if (isNew) {
+                                canSave = true;
+                                tempList.add(ipRecordToProcess);
+                            }
+                            if (!canSave) {
+                                continue;
+                            }
+                            if (isNew) {
+                                inspectionDAO.saveIpRecordToProc(ipRecord, tempList);
+                            }
+                        }
                     }
                 }
-                inspectionDAO.saveIpRecordToProc(ipRecord, req.getProcessCodeList());
             }
             if("S".equals(ipRecord.getInspStatus()) && (
                     !isNullorEmpty(ipRecord.getWorkOrder())
