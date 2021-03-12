@@ -1,4 +1,4 @@
-// LINT_TAG 135C14666FA039CC5CE3D795801E72F7B7A2F01982F8A6FFC98963ABD698A1DE
+// LINT_TAG EAB17A9840957525FF3D5CCAE28E42EE8AB910CFEE5BAA8C813A1BFD461F1A88
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.FmePwadmin;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
@@ -1534,5 +1535,12 @@ public class SecurityDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(ApqPwadmin.class, conditions);
+    }
+
+    public FmePwadmin getFailureModeEffectsModuleData(String securityGroup, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(FmePwadmin.class, conditions);
     }
 }

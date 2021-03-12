@@ -10285,3 +10285,6 @@ RISK_PRIORITY_NUMBER=Risk Priority Number
 FME_TYPE_APPR_GROUP_REL_NOT_FOUND=FME Type to Approval Group Relationship not found.
 FME_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND=FME Type to Task Plan Template Relationship not found.
 FME_TYPE_CA_TYPE_REL_NOT_FOUND=FME Type to CA Type Relationship not found.
+GENERAL_FME_SETUP=General FME Setup
+ALLOW_CREATION_OF_FME_DOCUMENTS=Allow Creation of FME Documents
+FAILURE_MODE_EFFECTS_SETUP=Failure Mode Effects Setup
