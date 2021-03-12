@@ -1266,10 +1266,16 @@ class IpInspectResultController extends IpInspectController {
         if ( "F" == this.inspectionData.ipRec.iptype &&
                 "T" == this.domain.inspectDetails.ipTypeObj.firstReceipt &&
                 "A" == this.domain.inspectDetails.ipTypeObj.faiProcessType ) {
+            let hasFailedCriteria = false;
+            for (let result of this.inspectionData.specificCriteriaDTOList) {
+                if (result.failQty && result.failQty > 0) {
+                    hasFailedCriteria = true;
+                }
+            }
             // populate data
             this.faiComplete = true;
             this.faiPartType = "D";
-            this.faiFaiType = "F";
+            this.faiFaiType = hasFailedCriteria ? "P" : "F";
             if ( this.inspectionData.ipRec.lotQty == 1 &&
                   this.inspectionData.serialList != null &&
                   this.inspectionData.serialList.length == 1
