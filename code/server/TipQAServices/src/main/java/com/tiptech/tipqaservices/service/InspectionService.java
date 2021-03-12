@@ -1320,6 +1320,16 @@ public class InspectionService {
             inspectionDAO.saveIpRecord( ipRecord );
             if (isCreate) {
                 inspectionDAO.saveIpRecordToProc( ipRecord, req.getProcessCodeList() );
+            } else {
+                // only for IP Maintainance screen as user cannot update process code in IP.
+                List<IpRecordToProc> ipRecordToProcListFromDb = new ArrayList<>();
+                ipRecordToProcListFromDb = gProcessCodesDAO.getIpRecordToProcessCode(ipRecord.getIpsn());
+                if (ipRecordToProcListFromDb != null && ipRecordToProcListFromDb.size() > 0) {
+                    for (IpRecordToProc ipRecordToProc : ipRecordToProcListFromDb) {
+                        gProcessCodesDAO.deleteObject(ipRecordToProc);
+                    }
+                }
+                inspectionDAO.saveIpRecordToProc(ipRecord, req.getProcessCodeList());
             }
             if("S".equals(ipRecord.getInspStatus()) && (
                     !isNullorEmpty(ipRecord.getWorkOrder())
