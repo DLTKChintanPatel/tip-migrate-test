@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtMasterReport" pageWidth="595" pageHeight="792" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtMasterReport" pageWidth="792" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2100000000000006"/>
 	<property name="ireport.x" value="0"/>
@@ -27,7 +27,7 @@
 	<columnHeader>
 		<band height="27" splitType="Stretch">
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="118" y="0" width="300" height="20" backcolor="#A1A1A1" uuid="fe16bf61-110f-467e-8157-abdf87d3dfb1"/>
+				<reportElement positionType="Float" mode="Opaque" x="226" y="0" width="300" height="20" backcolor="#A1A1A1" uuid="fe16bf61-110f-467e-8157-abdf87d3dfb1"/>
 				<textElement textAlignment="Center" markup="none">
 					<font size="14" isBold="true"/>
 				</textElement>
@@ -39,7 +39,7 @@
 	<detail>
 		<band height="71">
 			<frame>
-				<reportElement x="0" y="0" width="555" height="61" uuid="a106ab93-3d35-426d-bece-8051f24e8232"/>
+				<reportElement x="0" y="0" width="752" height="61" uuid="a106ab93-3d35-426d-bece-8051f24e8232"/>
 				<box>
 					<pen lineWidth="0.75"/>
 					<topPen lineWidth="0.75"/>
@@ -48,7 +48,7 @@
 					<rightPen lineWidth="0.75"/>
 				</box>
 				<subreport>
-					<reportElement positionType="Float" x="0" y="21" width="555" height="40" isRemoveLineWhenBlank="true" uuid="3f17d72e-cc41-476c-b17e-d518680f60c0">
+					<reportElement positionType="Float" x="0" y="21" width="752" height="40" isRemoveLineWhenBlank="true" uuid="3f17d72e-cc41-476c-b17e-d518680f60c0">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
@@ -65,7 +65,7 @@
 					<subreportExpression><![CDATA["MfgPlanSubReport.jasper"]]></subreportExpression>
 				</subreport>
 				<staticText>
-					<reportElement positionType="Float" mode="Opaque" x="195" y="3" width="160" height="16" backcolor="#A1A1A1" uuid="7b563da3-909c-422e-9158-9c4ed266f8c7"/>
+					<reportElement positionType="Float" mode="Opaque" x="296" y="3" width="160" height="16" backcolor="#A1A1A1" uuid="7b563da3-909c-422e-9158-9c4ed266f8c7"/>
 					<textElement textAlignment="Center" markup="none">
 						<font size="12" isBold="true"/>
 					</textElement>
@@ -80,17 +80,17 @@
 		</band>
 		<band height="52">
 			<rectangle>
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="1" width="555" height="51" isPrintWhenDetailOverflows="true" uuid="25dc239a-958b-405d-8721-3e7c99372e76"/>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="1" width="752" height="51" isPrintWhenDetailOverflows="true" uuid="25dc239a-958b-405d-8721-3e7c99372e76"/>
 			</rectangle>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="195" y="3" width="160" height="16" backcolor="#A1A1A1" uuid="30428adf-9419-4a87-ab92-ffecd167f880"/>
+				<reportElement positionType="Float" mode="Opaque" x="296" y="3" width="160" height="16" backcolor="#A1A1A1" uuid="30428adf-9419-4a87-ab92-ffecd167f880"/>
 				<textElement textAlignment="Center" markup="none">
 					<font size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Plan Approval]]></text>
 			</staticText>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="20" width="555" height="30" isRemoveLineWhenBlank="true" uuid="130f3d4c-6ea6-4d5b-a0a3-f0c9ddce9a73">
+				<reportElement positionType="Float" x="0" y="20" width="752" height="30" isRemoveLineWhenBlank="true" uuid="130f3d4c-6ea6-4d5b-a0a3-f0c9ddce9a73">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -105,10 +105,10 @@
 		</band>
 		<band height="35">
 			<rectangle>
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="34" isPrintWhenDetailOverflows="true" uuid="6651e991-12db-48ad-bbe8-9f276d078006"/>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="0" width="752" height="34" isPrintWhenDetailOverflows="true" uuid="6651e991-12db-48ad-bbe8-9f276d078006"/>
 			</rectangle>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="2" width="555" height="30" isRemoveLineWhenBlank="true" uuid="692a479a-5454-453d-882e-7ab4e734ac8d">
+				<reportElement positionType="Float" x="0" y="2" width="752" height="30" isRemoveLineWhenBlank="true" uuid="692a479a-5454-453d-882e-7ab4e734ac8d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -123,10 +123,10 @@
 		</band>
 		<band height="34">
 			<rectangle>
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="34" isPrintWhenDetailOverflows="true" uuid="49041bbb-e358-4267-8b78-402569a5e4b5"/>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="0" width="752" height="34" isPrintWhenDetailOverflows="true" uuid="49041bbb-e358-4267-8b78-402569a5e4b5"/>
 			</rectangle>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="2" width="555" height="30" isRemoveLineWhenBlank="true" uuid="3cac14e3-0708-46cb-b48f-c804283f50ae">
+				<reportElement positionType="Float" x="0" y="2" width="752" height="30" isRemoveLineWhenBlank="true" uuid="3cac14e3-0708-46cb-b48f-c804283f50ae">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -141,10 +141,10 @@
 		</band>
 		<band height="53">
 			<rectangle>
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="1" width="555" height="51" isPrintWhenDetailOverflows="true" uuid="f05b4e4d-bdcf-433d-952c-9b5c1af20162"/>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="1" width="752" height="51" isPrintWhenDetailOverflows="true" uuid="f05b4e4d-bdcf-433d-952c-9b5c1af20162"/>
 			</rectangle>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="20" width="555" height="30" isRemoveLineWhenBlank="true" uuid="c8b99458-edcd-4a64-9df9-6f7bd7a53f9f">
+				<reportElement positionType="Float" x="0" y="20" width="752" height="30" isRemoveLineWhenBlank="true" uuid="c8b99458-edcd-4a64-9df9-6f7bd7a53f9f">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -152,7 +152,7 @@
 				<subreportExpression><![CDATA["MfgOperationCodeSubReport.jasper"]]></subreportExpression>
 			</subreport>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="195" y="4" width="160" height="16" backcolor="#A1A1A1" uuid="5cb6aac1-5623-4b74-9765-10bf883b76c0">
+				<reportElement positionType="Float" mode="Opaque" x="296" y="4" width="160" height="16" backcolor="#A1A1A1" uuid="5cb6aac1-5623-4b74-9765-10bf883b76c0">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" markup="none">
@@ -168,10 +168,10 @@
 		</band>
 		<band height="52">
 			<rectangle>
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="1" width="555" height="49" isPrintWhenDetailOverflows="true" uuid="80828e2d-e2c3-4761-9837-d9322341432b"/>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="1" width="752" height="49" isPrintWhenDetailOverflows="true" uuid="80828e2d-e2c3-4761-9837-d9322341432b"/>
 			</rectangle>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="20" width="555" height="30" isRemoveLineWhenBlank="true" uuid="fa2864f4-6e26-472f-8356-d036dfc31acc">
+				<reportElement positionType="Float" x="0" y="20" width="752" height="30" isRemoveLineWhenBlank="true" uuid="fa2864f4-6e26-472f-8356-d036dfc31acc">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -179,7 +179,7 @@
 				<subreportExpression><![CDATA["MfgSpecificInstructionSubReport.jasper"]]></subreportExpression>
 			</subreport>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="195" y="4" width="160" height="16" backcolor="#A1A1A1" uuid="569436f9-cff8-432f-af85-35d88e31ccc2">
+				<reportElement positionType="Float" mode="Opaque" x="296" y="4" width="160" height="16" backcolor="#A1A1A1" uuid="569436f9-cff8-432f-af85-35d88e31ccc2">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" markup="none">
@@ -192,17 +192,19 @@
 	<pageFooter>
 		<band height="39">
 			<textField>
-				<reportElement x="450" y="14" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<reportElement x="636" y="14" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="507" y="14" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<reportElement x="693" y="14" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
 				<textElement textAlignment="Left"/>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="0" y="7" width="555" height="1" uuid="5ffbe8e7-e2bc-4153-983f-02cfdea768d1"/>
+				<reportElement x="0" y="7" width="752" height="1" uuid="5ffbe8e7-e2bc-4153-983f-02cfdea768d1"/>
 			</line>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
 				<reportElement x="6" y="11" width="130" height="18" uuid="e2322631-7fba-4e4d-b4f5-3e9858585f8c"/>
