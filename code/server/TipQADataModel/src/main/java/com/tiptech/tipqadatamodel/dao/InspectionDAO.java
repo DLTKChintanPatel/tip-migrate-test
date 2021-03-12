@@ -62,7 +62,9 @@ import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
@@ -653,6 +655,10 @@ public class InspectionDAO extends BaseDAO {
         Criteria cr = session.createCriteria( IpFirstReceipt.class );
         cr.add( Restrictions.eq( "partNumber", partNumber ) );
         cr.add( Restrictions.in( "businessUnit", buList ) );
+        //can create reinspects so we only care about the most max fai
+        DetachedCriteria maxId = DetachedCriteria.forClass(IpFirstReceipt.class).setProjection( Projections.max("ipFirstReceiptPk") );
+        cr.add( Property.forName("ipFirstReceiptPk").eq(maxId) ).list();
+
         if ( StringUtils.isNotEmpty( partRevision ) ) {
             cr.add( Restrictions.eq( "partRevision", partRevision ) );
         }

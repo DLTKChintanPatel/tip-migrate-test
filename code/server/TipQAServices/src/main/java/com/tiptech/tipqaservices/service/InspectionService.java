@@ -4282,7 +4282,8 @@ public class InspectionService {
             // check if my record 
             boolean foundMe = false;
             for ( IpFirstReceipt item : result ) {
-                if ( item.getIpFirstReceiptPk() == rec.getIpFirstReceiptPk() ) {
+                //allowing the creation of FAI if reinspect is true.
+                if ( item.getIpFirstReceiptPk() == rec.getIpFirstReceiptPk() || "T".equals(item.getForceFiOnNextR())) {
                     foundMe = true;
                 }
             }
