@@ -1,4 +1,4 @@
-// LINT_TAG F925838C4C9584CF7FD4B71F8D902A677E6A0677922A790ABA034EA151437E60
+// LINT_TAG 2B3F736A64A4D1DA6D8AF11CC09C2DFE05AA080B1F25EF49BB54C2E4FC2D6AB2
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -101,6 +101,10 @@ public class CriteriaService {
             }
         }
         if(!StringHelper.isNullorEmpty(request.getOperationCode())){
+            if(request.getOperationCode().contains("%")) {
+                response.setMessage("INVALID_OPERATION");
+                return response;
+            }
             boolean opCodeExists = operationCodeService.doesOperationCodeExist(request.getOperationCode(), businessUnitList);
             if(!opCodeExists){
                 response.setMessage("INVALID_OPERATION");
