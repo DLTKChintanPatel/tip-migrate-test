@@ -8,7 +8,110 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tiptech.tipqadatamodel.dao.*;
+import com.tiptech.tipqadatamodel.dao.AcIdsAuditDAO;
+import com.tiptech.tipqadatamodel.dao.AcIdsBumAuditDAO;
+import com.tiptech.tipqadatamodel.dao.AcIdsBumDAO;
+import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
+import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
+import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
+import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
+import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GSnTransactionsDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
+import com.tiptech.tipqadatamodel.dao.GWarehouseToItemRelDAO;
+import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
+import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
+import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceTipQaToOracleDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
+import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
+import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
+import com.tiptech.tipqadatamodel.dao.RepairOrderDAO;
+import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.RiPoDistributionsDAO;
+import com.tiptech.tipqadatamodel.dao.RiPoLineItemClauseDAO;
+import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
+import com.tiptech.tipqadatamodel.dao.RiPoLineShipmentDAO;
+import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
+import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
+import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
+import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
+import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
+import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
+import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
+import com.tiptech.tipqadatamodel.dao.StgAltItemDAO;
+import com.tiptech.tipqadatamodel.dao.StgAslDAO;
+import com.tiptech.tipqadatamodel.dao.StgAslStatusDAO;
+import com.tiptech.tipqadatamodel.dao.StgBomDAO;
+import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.StgCustomerDAO;
+import com.tiptech.tipqadatamodel.dao.StgDao;
+import com.tiptech.tipqadatamodel.dao.StgDepartmentDAO;
+import com.tiptech.tipqadatamodel.dao.StgGageMasterDAO;
+import com.tiptech.tipqadatamodel.dao.StgGtCalRecordDAO;
+import com.tiptech.tipqadatamodel.dao.StgGtCalResultDAO;
+import com.tiptech.tipqadatamodel.dao.StgGtCalStdUsedDAO;
+import com.tiptech.tipqadatamodel.dao.StgGtTstStationDAO;
+import com.tiptech.tipqadatamodel.dao.StgInventoryTransactionsDAO;
+import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
+import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
+import com.tiptech.tipqadatamodel.dao.StgNonconformDAO;
+import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
+import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
+import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
+import com.tiptech.tipqadatamodel.dao.StgPoDistributionsDAO;
+import com.tiptech.tipqadatamodel.dao.StgPoLineDAO;
+import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
+import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
+import com.tiptech.tipqadatamodel.dao.StgReceiverStockDAO;
+import com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO;
+import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
+import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
+import com.tiptech.tipqadatamodel.dao.StgSnConfigDAO;
+import com.tiptech.tipqadatamodel.dao.StgSpecificCriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
+import com.tiptech.tipqadatamodel.dao.StgWoCustomerDAO;
+import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierTypeDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelAuditDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelBumAuditDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelBumDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
+import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
+import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
@@ -4554,7 +4657,7 @@ public class InterfaceToTipQaDataService {
         TcmInventory newTcmInventory = null;
         try {
             newTcmInventory = tcmInventoryMasterService
-                    .createAndGetInventoryItemFromWorkOrder(
+                    .createAndGetInventoryItem(
                             workOrder.getWorkOrder(),
                             workOrder.getPartNumber(),
                             workOrder.getLotCode(),
@@ -8644,9 +8747,39 @@ stgSpecificCriteria.getSiteCode() : null,
         processedStgRecord.setErrorMsg(success ? null : errorMessage);
     }
 
+    private TcmInventory createSingleInventoryForSnConfig(StgSnConfig stgSnConfig, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        TcmInventory newTcmInventory = null;
+        try {
+            newTcmInventory = tcmInventoryMasterService
+                    .createAndGetInventoryItem(
+                            stgSnConfig.getUlWorkOrder(),
+                            stgSnConfig.getUlPartNumber(),
+                            stgSnConfig.getUlLotCode(),
+                            stgSnConfig.getBusinessUnit(),
+                            dateUtils.getCurrentDBDate());
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    String.format("Created Inventory number <%s> for Sn Config Record: <%s>", newTcmInventory.getInventoryItemNumber(), stgSnConfig.getStgSnConfigId()),
+                    logs);
+        } catch (Throwable ex) {
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Exception on createSingleInventoryForSnConfig while creating inventory item number for Sn Config Record: <"
+                    + stgSnConfig.getStgSnConfigId() + "> : " + ex.getMessage(), logs);
+            logger.error(ex);
+        }
+        return newTcmInventory;
+    }
+
+    private  boolean shouldCreateInventoryForSnConfig(StgSnConfig stgSnConfig, GItemMaster itemMaster, GItemMasterExt itemMasterExt) {
+        return isNullorEmpty(stgSnConfig.getUlInventoryItemNumber()) && "T".equals(itemMasterExt.getTraceByInventoryItemNumber())
+                    && "T".equals(itemMaster.getConfigurationRequired());
+    }
+
     public Boolean processAgentSnConfig(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         List<AgentLogDTO> logs = new ArrayList<>();
         SnSetupDTO snSetup = snSetupDAO.getSnSetup(businessUnit);
+        List<String> buList = new ArrayList<>();
+        buList.add(businessUnit);
         Boolean response = false;
         int agentRecordProcessCount = 0;
         try {
@@ -8673,8 +8806,10 @@ stgSpecificCriteria.getSiteCode() : null,
                         "A");
 
                 BigDecimal oldUlRev = null;
+
                 // Create new SN Upper Level
                 if (snUpperLevelList.isEmpty()) {
+
                     StandaloneTcCreateRequestDTO requestDTO = createSnUpperLevelCreateDTO(stgSnConfig, logId,
                             agentInfo);
                     TcCreateResponseDTO resp = traceableConfigListService.createTraceableStandAloneConfiguration(
@@ -8712,6 +8847,16 @@ stgSpecificCriteria.getSiteCode() : null,
 
                 if (snUpperLevel == null) {
                     continue;
+                }
+
+                GItemMaster upperPartItemMaster = itemDAO.getItemMaster(stgSnConfig.getUlPartNumber(), buList);
+                GItemMasterExt upperPartItemMasterExt = itemDAO.getItemMasterExt(stgSnConfig.getUlPartNumber(), buList);
+                if(shouldCreateInventoryForSnConfig(stgSnConfig, upperPartItemMaster, upperPartItemMasterExt)) {
+                    TcmInventory tcmInventory = createSingleInventoryForSnConfig(stgSnConfig, agentInfo, logId, logs);
+                    if(!isNull(tcmInventory)) {
+                        snUpperLevel.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
+                        itemDAO.insertSnUpperLevel(snUpperLevel);
+                    }
                 }
 
                 TraceableConfigurationUpdateLowerLevelRequestDTO reqLowerLevel = createSnLowerLevelCreateDTO(
@@ -8834,6 +8979,12 @@ stgSpecificCriteria.getSiteCode() : null,
             snUpperLevel.setSystemVersion(stgSnConfig.getUlSystemVersion());
         }
 
+        allowType = getAllowTypeForSnUpperLevel(overwriteSettings, "inventoryItemNumber", targetObjectProperties,
+                mapDbColToClassProp);
+        if (allowType == 0L || (allowType == 1L && stgSnConfig.getUlInventoryItemNumber() != null)) {
+            snUpperLevel.setInventoryItemNumber(stgSnConfig.getUlInventoryItemNumber());
+        }
+
         copyProperties(snUpperLevel, requestDTO);
         snUpperLevel.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         return requestDTO;
@@ -8852,6 +9003,14 @@ stgSpecificCriteria.getSiteCode() : null,
             }
         }
         return allowType;
+    }
+
+    private void populateLowerLevelFields(StgSnConfig stgSnConfig, LowerConfigurationDTO lowerLevelData) {
+        lowerLevelData.setInventoryItemNumber(stgSnConfig.getLlInventoryItemNumber());
+        lowerLevelData.setContainer(stgSnConfig.getLlContainer());
+        lowerLevelData.setShelfLifeExpiration(stgSnConfig.getLlShelfLifeExpiration());
+        lowerLevelData.setShelfLifeWipExpiration(stgSnConfig.getLlShelfLifeWipExpiration());
+        lowerLevelData.setIssuedQuantity(stgSnConfig.getLlIssuedQuantity());
     }
 
     TraceableConfigurationUpdateLowerLevelRequestDTO createSnLowerLevelCreateDTO(StgSnConfig stgSnConfig,
@@ -8888,7 +9047,7 @@ stgSpecificCriteria.getSiteCode() : null,
                 addLowlevel.setIsModified(false);
                 addLowlevel.setIsDeleted(false);
             }
-
+            populateLowerLevelFields(stgSnConfig, addLowlevel);
             lowerLevelConfigForReq.add(addLowlevel);
         }
 
@@ -8903,6 +9062,7 @@ stgSpecificCriteria.getSiteCode() : null,
             newSnLowerLevel.setCustomerReportable(stgSnConfig.getLlCustomerReportable());
             newSnLowerLevel.setLineReplaceableUnit(stgSnConfig.getLlLineReplaceableUnit());
             newSnLowerLevel.setLlSupplyType(stgSnConfig.getLlSupplyType());
+            populateLowerLevelFields(stgSnConfig, newSnLowerLevel);
             lowerLevelConfigForReq.add(newSnLowerLevel);
         }
 
@@ -9833,7 +9993,7 @@ stgSpecificCriteria.getSiteCode() : null,
     }
     
     private String setErrorStatusInParentStgTable(long logId, List<AgentLogDTO> logs, StgBase base,
-                                                BaseDAO baseDAO, AgentInfoDTO agentInfo, String logMsg) {
+                                                  BaseDAO baseDAO, AgentInfoDTO agentInfo, String logMsg) {
         String errorMessage = null;
 
         if(base == null || "E".equals(base.getrStatus())) {
