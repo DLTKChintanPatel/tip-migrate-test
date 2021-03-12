@@ -1,4 +1,4 @@
-// LINT_TAG BFEC98C01B73DEA433DB2A5B5766C5FCDA48C2ADBAC037A158B349EE0FF089F9
+// LINT_TAG DF2773BA7B76FC1CB01F2958BD73743201D48A305145D1F469F59ACB7AFAEA9C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -562,6 +562,7 @@ public class InspectionService {
             serialDTO.setChildNcsn( childNcsn );
             if ( !isNull( childNcsn ) && childNcsn > 0) {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance( childNcsn, (String) queryObject[10] );
+                serialDTO.setChildNcNumber(nonconform.getNcnumber());
                 serialDTO.setChildNcsnStatus( nonconform.getNcStatus() );
             } else {
                 serialDTO.setChildNcsnStatus( null );
@@ -1482,7 +1483,7 @@ public class InspectionService {
         BigDecimal quantityCount = new BigDecimal( 0L );
         Boolean isHistorical = null;
 
-        List<GProcessCodes> gProcessCodeList= new ArrayList<>();
+        //List<GProcessCodes> gProcessCodeList= new ArrayList<>(); commenting Unused variable causing lint issue
         List<String> businessUnits = businessUnitService.getBusinessUnitList( ipRecord.getBusinessUnit() );
         List<ProcessCodeIPCriteriaDTO> commonCriteriaFromProcess = new ArrayList();
         Map<String, ProcessCodeIPCriteriaDTO> commonCriteriaByProcessCode = new HashMap();
@@ -1524,21 +1525,16 @@ public class InspectionService {
             ipResult.setBlankInstMtsn( 0L );
             ipResult.setIsTextRevised( "F" );
             ipResult.setResultMtsn( 0L );
-            if("R".equals( ipResult.getCritType() )) {
-                if (commonCriteriaByProcessCode != null) {
-                    ipResult.setProcessSpec(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessSpec());
-                    ipResult.setProcessCategory(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessCategory());
-                }
+            if("R".equals( ipResult.getCritType() ) && commonCriteriaByProcessCode != null) {
+                ipResult.setProcessSpec(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessSpec());
+                ipResult.setProcessCategory(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessCategory());
             }
-            if ("S".equals( ipResult.getCritType() )) {
-                if (dto.getProcessCode() != null) {
-                    GProcessCodes processCodeDetails = gProcessCodesDAO.getProcessCode(dto.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false);
-                    if (processCodeDetails != null) {
-                        ipResult.setProcessSpec(processCodeDetails.getProcessSpec());
-                        ipResult.setProcessCategory(processCodeDetails.getProcessCategory());
-                    }
+            if ("S".equals( ipResult.getCritType() ) && dto.getProcessCode() != null) {
+                GProcessCodes processCodeDetails = gProcessCodesDAO.getProcessCode(dto.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false);
+                if (processCodeDetails != null) {
+                    ipResult.setProcessSpec(processCodeDetails.getProcessSpec());
+                    ipResult.setProcessCategory(processCodeDetails.getProcessCategory());
                 }
-
             }
             if ( !"H".equals( ipResult.getCritType() ) ) {
                 //TIPQA doesn't save hidden criteria in IP_RESULT
@@ -3029,6 +3025,7 @@ public class InspectionService {
         return response;
     }
 
+
     public SaveInspectionRowRequestDTO saveInspectionRow ( SaveInspectionRowRequestDTO req ) throws IllegalAccessException, InvocationTargetException, Exception {
         if ( isNull(req ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString(req, SaveInspectionRowRequestDTO.class ) );
@@ -3115,6 +3112,8 @@ public class InspectionService {
                     fai.setCompletedBy(req.getInspBy());
                     fai.setDateCompleted(currentDBDate);
                     fai.setFirstDate(currentDBDate);
+                    fai.setTypeCode(ipRecord.getTypeCode());
+                    fai.setTypeRev(ipRecord.getTypeRev());
 
                     FaiDTO newFai = saveFirstReceipt( fai );
                     if ( newFai != null && StringUtils.isEmpty( newFai.getMessage() ) ) {
@@ -4165,7 +4164,7 @@ public class InspectionService {
         return response;
     }
     
-    private String validateFirstReceipt ( IpFirstReceipt rec, List<String> warningsAccepted, IpSetup ipSetup ) throws Exception {
+    private String validateFirstReceipt ( IpFirstReceipt rec, List<String> warningsAccepted, IpSetup ipSetup , String typeCode, Long typeRev) throws Exception {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
         String businessUnit = rec.getBusinessUnit();
@@ -4191,7 +4190,12 @@ public class InspectionService {
             addThisFailure( fails, resultPair, validationType, "partType", warningsAccepted );
         }
         if ( StringUtils.isEmpty( rec.getOperationCode() ) || defVal.equals( rec.getOperationCode() )  ) {
-            List<IpType> list = inspectionDAO.getIpTypes( userInfo.getBusinessUnit() );
+            List<IpType>  list = new ArrayList<>();
+            if(!isNullorEmpty(typeCode) && !isNull(typeRev)) {
+                list = inspectionDAO.getIpTypes(rec.getBusinessUnit(), typeCode, typeRev);
+            } else {
+                list = inspectionDAO.getIpTypes(rec.getBusinessUnit());
+            }
             // WARNING_ENTER_VALID_OPERATION_CODE
             int cntO = 0;
             int cntP = 0;
@@ -4346,7 +4350,7 @@ public class InspectionService {
         copyProperties( req, rec );
         
         // check for duplicate / required
-        String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup );
+        String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup , req.getTypeCode(), req.getTypeRev());
         if ( StringUtils.isNotEmpty( errors ) ) {
             response.setMessage( errors ); 
             return response;
@@ -4395,7 +4399,7 @@ public class InspectionService {
         copyProperties( req, rec );
         
         // check for duplicate / required
-        String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup );
+        String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup , req.getTypeCode(), req.getTypeRev());
         if ( StringUtils.isNotEmpty( errors ) ) {
             response.setMessage( errors ); 
             return response;
@@ -4443,7 +4447,7 @@ public class InspectionService {
     @Transactional
     public FaiDTO saveFirstReceipt( FaiDTO req ) throws Exception {
         FaiDTO response = null;
-        if(req.getOperationCode() != null) {
+        if(req.getOperationCode() != null && (isNull(req.getIpsn()) || req.getIpsn()==0) ) {
             OperationCodeQueryRequestDTO opReq = new OperationCodeQueryRequestDTO();
             opReq.setOperationCode(req.getOperationCode());
             List<String> businessUnits = new ArrayList() {{
@@ -4458,8 +4462,14 @@ public class InspectionService {
         }
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
-//        Session session = sessionFactory.getCurrentSession();
 
+        if (req.getIpsn() != null && (req.getIpsn().compareTo(0L) != 0)
+            && (req.getTypeCode() == null || req.getTypeRev() == null || (req.getTypeRev().compareTo(0L) <= 0))) {
+
+            IpRecord ipRec = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn());
+            req.setTypeCode(ipRec.getTypeCode());
+            req.setTypeRev(ipRec.getTypeRev());
+        }
         if (req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0) {
             response = createFirstReceipt(req, ipSetup);
         } else {
@@ -4786,6 +4796,7 @@ public class InspectionService {
     public SaveMultipleIpSpecCritRequestDTO saveMultipleIpSpecCritViaCopyWiz(SaveMultipleIpSpecCritRequestDTO request) throws Exception { 
         SaveMultipleIpSpecCritRequestDTO response =  new SaveMultipleIpSpecCritRequestDTO();
         List<IpCriteria> ipCritList = new ArrayList<>();
+        IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
         if(request.getIpCritList() != null && !(request.getIpCritList().isEmpty()) && !isNullorEmpty(request.getBusinessUnit())){
             for(IpCriteria ipCritRecord: request.getIpCritList()){
                 ipCritRecord.setIpCriteriaPk(0);
@@ -4795,6 +4806,19 @@ public class InspectionService {
                 ipCritRecord.setCritDate(dateUtils.getCurrentDBDate());
                 ipCritRecord.setIsInstTextRevised("F");
                 ipCritRecord.setIsReviewTextRevised("F");
+                if ("F".equals(ipSetup.getReqCritApproval())) {
+                    ipCritRecord.setDateApproved(dateUtils.getCurrentDBDate());
+                    ipCritRecord.setCritStatus("A");
+                    ipCritRecord.setApprovedBy("system");
+                    ipCritRecord.setCompletedBy("system");
+                    ipCritRecord.setDateCompleted(dateUtils.getCurrentDBDate());
+                } else {
+                    ipCritRecord.setDateApproved(null);
+                    ipCritRecord.setCritStatus("W");
+                    ipCritRecord.setApprovedBy(null);
+                    ipCritRecord.setCompletedBy("system");
+                    ipCritRecord.setDateCompleted(dateUtils.getCurrentDBDate());
+                }
 
                 if (ipCritRecord.getInstMtsn() != null && ipCritRecord.getInstMtsn() > 0) {
                     MemoRequestDTO memoReq = new MemoRequestDTO("IP", "A", ipCritRecord.getInstMtsn(), ipCritRecord.getBusinessUnit());
@@ -7056,7 +7080,7 @@ public class InspectionService {
                     groupByFieldValue = ipRecord.getPartNumber();
                     break;
             }
-            if(!StringHelper.isNullorEmpty(groupByFieldValue)) {
+            if(!isNullorEmpty(groupByFieldValue)) {
                 if(ipRecordsByGroup.get(groupByFieldValue) == null) {
                     ipRecordsByGroup.put(groupByFieldValue, new ArrayList<>());
                 }

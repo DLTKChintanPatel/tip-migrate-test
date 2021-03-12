@@ -1,4 +1,4 @@
-// LINT_TAG 642C6124D39A8697EC64F0343AD41B9FF73778EE86072608F183D7B7C5BBEAF3
+// LINT_TAG 6E0013B775E5ABB72696E9904EBB4C8C71D37E058E6E3C2AECE05BF3F02F9BEA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.security.InvalidParameterException;
@@ -290,7 +291,8 @@ public class RoutingCodeService {
         routeCodeDAO.saveOrUpdateRouteCode(route, false);
         return response;
    }
-   
+
+   @Transactional
    public RoutingOpResponseDTO getAllRoutingOpCodes(BaseRequestDTO req) {
        RoutingOpResponseDTO response = new RoutingOpResponseDTO();
        
