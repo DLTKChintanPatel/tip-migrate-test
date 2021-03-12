@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="spcDataEntryTypeSubReport" pageWidth="550" pageHeight="752" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="550" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="spcDataEntryTypeSubReport" pageWidth="752" pageHeight="550" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="2.0000000000000027"/>
 	<property name="ireport.x" value="0"/>
@@ -168,7 +168,7 @@
 				<text><![CDATA[Minimum]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="265" y="0" width="110" height="20" uuid="e729e126-4ca0-412a-ae43-e40159123f65">
+				<reportElement x="445" y="2" width="110" height="20" uuid="e729e126-4ca0-412a-ae43-e40159123f65">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -179,7 +179,7 @@
 				<text><![CDATA[Criteria Code Sequence]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement x="380" y="0" width="150" height="20" uuid="2b6ae78e-2436-459f-bbd8-0a2c5fa05b17">
+				<reportElement x="560" y="2" width="170" height="20" uuid="2b6ae78e-2436-459f-bbd8-0a2c5fa05b17">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="10" bottomPadding="0" rightPadding="0">
@@ -192,7 +192,7 @@
 				<textFieldExpression><![CDATA[$F{critCodeSeq}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="265" y="42" width="110" height="20" uuid="8756a181-5979-4532-8e3d-25d064043394">
+				<reportElement x="445" y="42" width="110" height="20" uuid="8756a181-5979-4532-8e3d-25d064043394">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -203,7 +203,7 @@
 				<text><![CDATA[Sample Method]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement x="380" y="42" width="150" height="20" uuid="2594a539-4375-4c40-b21c-9bfc340dffa7">
+				<reportElement x="560" y="42" width="170" height="20" uuid="2594a539-4375-4c40-b21c-9bfc340dffa7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -217,7 +217,7 @@
 				<textFieldExpression><![CDATA[$F{sampleMethod}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="265" y="64" width="110" height="20" uuid="1715469f-8eae-4656-9f26-4cd555aa9067">
+				<reportElement x="445" y="64" width="110" height="20" uuid="1715469f-8eae-4656-9f26-4cd555aa9067">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -228,7 +228,7 @@
 				<text><![CDATA[Sample Size]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement x="380" y="64" width="150" height="20" uuid="0ca7824f-dbe0-4804-8bd1-3ea779b3f1c1">
+				<reportElement x="560" y="64" width="170" height="20" uuid="0ca7824f-dbe0-4804-8bd1-3ea779b3f1c1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
