@@ -181,7 +181,7 @@ class ipInspectInspectService {
                 "cellTemplate": (container, options) => {
                     if (options.data.whoModified) {
                         container.append(`${options.data.whoModified} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },
@@ -212,7 +212,7 @@ class ipInspectInspectService {
                 "cellTemplate": (container, options) => {
                     if (options.data.reviewedBy) {
                         container.append(`${options.data.reviewedBy} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownReviewedBy(${options.rowIndex})"></i>`)(this.$scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownReviewedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },
@@ -248,7 +248,7 @@ class ipInspectInspectService {
                 "cellTemplate": (container, options) => {
                     if (options.data.completedBy) {
                         container.append(`${options.data.completedBy} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)(this.$scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },
