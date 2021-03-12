@@ -1,4 +1,4 @@
-// LINT_TAG 10DCB1BD6FBB03B1B7DFE227024639785B336F9A5C505B7DA79D27C6535774B0
+// LINT_TAG 5E73C1E52E2B1A9FF952FFFD9871E46A0139CF3A5916416C38EEC6CE16B75FE
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -119,7 +119,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":     options.data.loginid,
+                                "value":     options.data.loginId,
                                 "inputAttr": {
                                     'style': "text-transform: lowercase"
                                 },
