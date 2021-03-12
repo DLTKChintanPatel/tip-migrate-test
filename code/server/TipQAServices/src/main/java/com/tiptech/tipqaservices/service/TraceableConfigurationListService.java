@@ -1,4 +1,4 @@
-// LINT_TAG FD21E30E4B2D2A3BAF424275A9C227988B2866ACB4F200E4E0F2BF4E90C85BDE
+// LINT_TAG E9149D9CE7AF4758089D92D4FEE703CE6B2FFFE94CB10CAB78B937E72967B835
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -164,6 +164,7 @@ import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -1352,7 +1353,11 @@ public class TraceableConfigurationListService {
             throw new Exception("ALLOCATION_STATUS_NOT_FOUND");
         }
         imMaterialAllocation.setBusinessUnit(businessUnit);
-        imMaterialAllocation.setWhoModified(userInfo.getLoginId());
+        try {
+            imMaterialAllocation.setWhoModified(userInfo.getLoginId());
+        } catch (BeanCreationException ex) {
+            imMaterialAllocation.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        }
         imMaterialAllocation.setDateModified(now);
         imMaterialAllocation.setImMaterialAllocationPk(0);
         tcmInventoryDAO.saveOrUpdate(imMaterialAllocation);
