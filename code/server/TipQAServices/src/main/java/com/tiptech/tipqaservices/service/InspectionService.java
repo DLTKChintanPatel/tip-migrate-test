@@ -1,4 +1,4 @@
-// LINT_TAG DF2773BA7B76FC1CB01F2958BD73743201D48A305145D1F469F59ACB7AFAEA9C
+// LINT_TAG 61F535EE804E01E3FD0476905D414A90EE61661F8AD32C224432F91E86874C17
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -138,6 +138,8 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QIFValidator;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
+import com.tiptech.tipqaservices.dto.GProcessCodeByOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.GProcessCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.IpFirstPassYieldReportDTO;
 import com.tiptech.tipqaservices.dto.AddCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
@@ -7366,4 +7368,15 @@ public class InspectionService {
         return response;
     }
 
+    public GProcessCodeResponseDTO getProcessCodeByOperationStep(GProcessCodeByOperationRequestDTO request) {
+        GProcessCodeResponseDTO response = new GProcessCodeResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(),
+                request.getOperationCode(), Long.toString(request.getStepOrder()), Long.toString(request.getStepOrderSub()),
+                request.getBusinessUnit(), "");
+        if (!(isNull(operationStep) || isNullorEmpty(operationStep.getProcessCode()))) {
+            response.setProcessCode(gProcessCodesDAO.getProcess(operationStep.getProcessCode(), businessUnitList));
+        }
+        return response;
+    }
 }
