@@ -42,6 +42,7 @@
 	<field name="procesInspectionList" class="java.util.ArrayList"/>
 	<field name="transactionSequencesList" class="java.util.ArrayList"/>
 	<field name="stepOrderSub" class="java.lang.Long"/>
+	<field name="specInstructionList" class="java.util.ArrayList"/>
 	<title>
 		<band height="206" splitType="Stretch">
 			<staticText>
@@ -360,7 +361,8 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="70">
+		<band height="90">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField isBlankWhenNull="true">
 				<reportElement x="5" y="0" width="95" height="19" uuid="e89cbc59-7fba-4e9b-beb2-8e5653d56a74"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -400,6 +402,14 @@
 				<reportElement positionType="Float" x="0" y="45" width="752" height="25" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{procesInspectionList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["workOrderIPSubreport.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="70" width="752" height="20" isRemoveLineWhenBlank="true" uuid="b007cef3-162b-4ee7-b0f6-69e9ac581890">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{specInstructionList} != null && $F{specInstructionList}.size() > 0]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{specInstructionList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["workOrderTravelerSpecificInstructionSubreport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>
