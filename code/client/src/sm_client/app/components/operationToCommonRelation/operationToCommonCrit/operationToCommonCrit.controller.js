@@ -343,7 +343,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
     saveOperationToCommonCrit(row) {
         let params = {
             "operationCode":       this.domain.currentSelectedOperationRecord.operationCode,
-            "criteriaCode":        row.criteriaCode,
+            "criteriaCode":        row.criteriaCode.toUpperCase(),
             "critCodeOrder":       row.critCodeOrder ? row.critCodeOrder : null,
             "warehouse":           row.warehouse ? row.warehouse : null,
             "businessUnit":        row.businessUnit,
