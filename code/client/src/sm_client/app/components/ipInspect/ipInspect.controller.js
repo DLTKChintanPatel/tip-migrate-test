@@ -1007,32 +1007,32 @@ class IpInspectController extends ComponentController {
                 "maxlength":         "15"
             },
             {
-                "id":               "stepOrder",
-                "elementType":      "searchablenumber",
-                "displayLabelID":   "STEP_ORDER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSourceName":   "newRec",
-                "bindValue":        "stepOrder",
-                "ngClickEventName": "openStepSubStepFindForm",
+                "id":                "stepOrder",
+                "elementType":       "searchablenumber",
+                "displayLabelID":    "STEP_ORDER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "newRec",
+                "bindValue":         "stepOrder",
+                "ngClickEventName":  "openStepSubStepFindForm",
                 "ngChangeEventName": "operationStepChanged",
-                "maxlength":        "10"
+                "maxlength":         "10"
             },
             {
-                "id":               "stepOrderSub",
-                "elementType":      "searchablenumber",
-                "displayLabelID":   "SUB_STEP_ORDER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSourceName":   "newRec",
-                "bindValue":        "stepOrderSub",
-                "ngClickEventName": "openStepSubStepFindForm",
+                "id":                "stepOrderSub",
+                "elementType":       "searchablenumber",
+                "displayLabelID":    "SUB_STEP_ORDER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "newRec",
+                "bindValue":         "stepOrderSub",
+                "ngClickEventName":  "openStepSubStepFindForm",
                 "ngChangeEventName": "operationStepChanged",
-                "maxlength":        "10"
+                "maxlength":         "10"
             },
             {
                 "id":               "project",
@@ -2422,14 +2422,16 @@ class IpInspectController extends ComponentController {
                     this.newRec.iptype = ipType.dfltNewInspType;
                 }
             }
-
-            if ( opProm ) {
-                opProm.then ( data => {
-                    $log.info ( "data", data );
-                    self.faiCheckAdjust( self );
-                } );
-            } else {
-                this.faiCheckAdjust( this );
+            //only check on init create when from sfe otherwise user could get fai popup on create when no data is filled out
+            if (this.domain.locus == 'SFE') {
+                if ( opProm ) {
+                    opProm.then ( data => {
+                        $log.info ( "data", data );
+                        self.faiCheckAdjust( self );
+                    } );
+                } else {
+                    this.faiCheckAdjust( this );
+                }
             }
 
             if ( this.isSerialized() ) {
@@ -5097,8 +5099,8 @@ class IpInspectController extends ComponentController {
                                 record.canDelete = ipType.lockProcessCode == "T" ? true : false;
                                 this.inspectionProcessCodeGridData.push(record);
                             });
-                                }
-                            }
+                        }
+                    }
                 });
             }
         }
@@ -5301,9 +5303,9 @@ class IpInspectController extends ComponentController {
                         params.processCode = data.processCode.processCode;
                         this.domain.processCodeByOperationStep = params;
                         this.addProcessCodesToInspectionProcessCode([ data.processCode ]);
-    }
+                    }
                 });
-}
+            }
         } else {
             this.removeProcessCodeByPriorStep();
         }
