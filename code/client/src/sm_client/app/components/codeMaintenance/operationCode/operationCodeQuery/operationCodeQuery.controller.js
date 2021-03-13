@@ -132,7 +132,7 @@ class OperationCodeQueryController extends OperationCodeController {
                     if (this.domain.operationCodeGridData.length == 1) {
                         this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
                         this.domain.currentRecordIndex = 0;
-                        this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
+                        this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails", {}, { "reload": true });
                     } else {
                         this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
                     }

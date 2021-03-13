@@ -1161,7 +1161,7 @@ class CorrectiveActionController extends ComponentController {
         params.caNumber = "";
         params.businessUnit = ((this.caProcessReport && this.caProcessReport.businessUnit) ?  this.caProcessReport.businessUnit : this.userData.businessUnit);
         params.casnList = [];
-        params.reportType = this.processReport.reportType;
+        params.reportType = this.processReport.reportType.caRptType;
         params.reportOption = this.processReport.reportOption;
         params.printRelatedAttachments = this.processReport.printRelatedAttachments;
         params.useEmail = this.processReport.useEmail;

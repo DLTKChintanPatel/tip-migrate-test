@@ -1,4 +1,4 @@
-// LINT_TAG 40C3C54C39D7CA2DBC7BB10C2AE4C53DD269566F27E3AFF4761C8FFA94E1D5E5
+// LINT_TAG E3898015736ABA834F6C173320E7B95260098BCEB625A97AFC77586B40621996
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -417,15 +417,20 @@ class ShopFloorExecutionController extends ComponentController {
                 && this.domain.selectedWorkOrderData.businessUnit == data.businessUnit
                 && this.$state.current.name.includes("app.shopfloorexecution")) {
                 this.updateOtherWorkOrdersOnNotificationArrived(data);
-                if (data.fromChangeEvent) {
-                    let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
+                if (data.fromChangeEvent || data.forApprStatus) {
+                    let message = data.forApprStatus ? this.vari[0].WORK_INST_HAS_BEED_UPDATED : this.vari[0].WORK_INST_IS_BEING_CHANGED;
                     message = message.replace('%wo%', data.workOrder);
                     let rev = this.isNull(data.workOrderRevision) ? "" : data.workOrderRevision;
                     if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev]) {
                         this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] = true;
                         this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.domain.sfeViewOnly = true;
-                            this.domain.disableWOButtons = true;
+                            if (data.forApprStatus) {
+                                this.stepOrderChangeNotification = true;
+                                this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
+                            } else {
+                                this.domain.sfeViewOnly = true;
+                                this.domain.disableWOButtons = true;
+                            }
                         });
                     }
                 } else {
@@ -1433,6 +1438,10 @@ class ShopFloorExecutionController extends ComponentController {
                         workOrderRefreshed = true;
                     } else {
                         this.domain.prevWo = selectedWorkOrderData.workOrder;
+                    }
+
+                    if (this.stepOrderChangeNotification) {
+                        this.refreshSfeOperationQuickGrid();
                     }
 
                     this.populateStepsToColor(data.data.operationListModifiedNotApproved, data.data.workOrderOperationsList);
@@ -3745,7 +3754,7 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             if (!this.objectIsEmpty(groupManagementInfo)) {
                                 this.completePartialModalClickOK(completeAll, groupManagementInfo);
-                            } else if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
+                            } else if ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
                                 this.completePartialModalOpen();
                             } else {
                                 this.openSelectSerialModal();
@@ -4117,7 +4126,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     // Non Serilized Completion
     completePartialModalOpen() {
-        if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
+        if ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
             let noCompletableBatch = false;
             if (this.domain.batchList.length > 0) {
                 let completableBatches = this.domain.batchList.filter(x => {
