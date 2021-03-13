@@ -46,6 +46,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private ipDuplicateDTO duplicateWarning;
     private boolean isFromSfe;
     private Boolean isInitiating;
+    private Boolean isFromIpMaintainance;
     private GWorkOrders workOrder;
     private boolean updateComment;
     private String traceableWarningMessage;
@@ -212,6 +213,14 @@ public class IPInspectionResponseDTO extends BaseDTO {
 
     public void setIsInitiating(Boolean isInitiating) {
         this.isInitiating = isInitiating;
+    }
+
+    public Boolean getIsFromIpMaintainance() {
+        return isFromIpMaintainance;
+    }
+
+    public void setIsFromIpMaintainance(Boolean isFromIpMaintainance) {
+        this.isFromIpMaintainance = isFromIpMaintainance;
     }
 
     public List<LinkedNcDTO> getLinkedNcRecords() {
