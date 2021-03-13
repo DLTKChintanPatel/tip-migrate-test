@@ -46,7 +46,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private ipDuplicateDTO duplicateWarning;
     private boolean isFromSfe;
     private Boolean isInitiating;
-    private Boolean isFromIpMaintainance;
+    private Boolean isFromIpMaintainance = false;
     private GWorkOrders workOrder;
     private boolean updateComment;
     private String traceableWarningMessage;
