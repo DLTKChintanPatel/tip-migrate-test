@@ -160,7 +160,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.relationDataEdited = true;
                                 },
                             });
