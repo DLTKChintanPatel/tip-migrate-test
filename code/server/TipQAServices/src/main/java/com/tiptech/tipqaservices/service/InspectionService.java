@@ -1330,7 +1330,7 @@ public class InspectionService {
                             boolean found = false;
                             for(int i = 0; i < ipRecordToProcsList.size() && !found; i++) {
                                 found = ((!isNullorEmpty(ipRecordToProcsList.get(i)) && ipRecordToProcsList.get(i).equals(ipRecordToProcFromDb.getProcessCode())));
-                            }
+            }
                             if (!found) {
                                 try {
                                     gProcessCodesDAO.deleteObject(ipRecordToProcFromDb);
@@ -4282,8 +4282,8 @@ public class InspectionService {
             // check if my record 
             boolean foundMe = false;
             for ( IpFirstReceipt item : result ) {
-                //allowing the creation of FAI if reinspect is true.
-                if ( item.getIpFirstReceiptPk() == rec.getIpFirstReceiptPk() || "T".equals(item.getForceFiOnNextR())) {
+                //allowing the creation of FAI if reinspect is true or partial FAI
+                if ( item.getIpFirstReceiptPk() == rec.getIpFirstReceiptPk() || "T".equals(item.getForceFiOnNextR()) || "P".equals(item.getFaiType())) {
                     foundMe = true;
                 }
             }
