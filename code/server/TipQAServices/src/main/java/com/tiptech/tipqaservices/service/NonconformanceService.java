@@ -2722,7 +2722,6 @@ public class NonconformanceService {
                     //NCR qty updates for Serialized NC
                     BigDecimal ncQtyToNcr = this.getNcrQtyToUpdate(req.getSerialMaster(), ncRecord, req.isIsNcCreating(), req.isIsNcUpdating(), ncSerialMasterBeforeUpdates);
                     qtyNcr = ncQtyToNcr;
-                    qtyNcr = qtyNcr.subtract(previousNcQtyNc);
                 } else {
                     //NCR qty updates for Nonserialized NC
                     BigDecimal ncQtyToNcr = ncRecord.getNcQtyNc();
