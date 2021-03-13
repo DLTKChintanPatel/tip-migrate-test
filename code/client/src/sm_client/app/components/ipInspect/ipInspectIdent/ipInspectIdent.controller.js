@@ -1879,6 +1879,7 @@ class IpInspectIdentController extends IpInspectController {
 
         params.ipRec.orderDate = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.orderDate);
         params.ipRec.dueDate = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.dueDate);
+        params.isFromIpMaintainance = false;
 
         this.ipIdentService.saveIPInspectDTO( params ).then( data => {
             $log.info( "saveIpIdent: ", data );
