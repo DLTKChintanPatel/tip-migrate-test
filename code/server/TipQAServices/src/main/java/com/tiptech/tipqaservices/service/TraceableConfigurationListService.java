@@ -435,6 +435,14 @@ public class TraceableConfigurationListService {
             return response;
         }
 
+        if(isNullorEmpty(requestDTO.getWorkOrder())) {
+            if(!isNull(snSetup.getSubstWorkOrder())) {
+                requestDTO.setWorkOrder(snSetup.getSubstWorkOrder());
+            } else {
+                requestDTO.setWorkOrder("N/A");
+            }
+        }
+
         if(requestDTO.getIsUpperLevelCommentsChange()) {
             long mtsn = memoService.saveMemo("SN", requestDTO.getBusinessUnit(), requestDTO.getUpperLevelComments(), requestDTO.getUlConfigMtsn());
             requestDTO.setUlConfigMtsn(mtsn);
