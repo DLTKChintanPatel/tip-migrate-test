@@ -3107,6 +3107,13 @@ class TcDetailController extends TraceableConfigurationController {
         return true;
     }
 
+    cancelModifyKeyData() {
+        this.haveChangesBeenMade = false;
+        if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
+            this.unlockRecord(this.snUpperLevel.ulsn);
+        }
+    }
+
     openCreateIndependentTcModal() {
         // this.isTcDetailFromChange = true;
         this.partSelectWarnMessage = "";
