@@ -2975,6 +2975,9 @@ public class TraceableConfigurationListService {
             if(!isNull(riRec) && !riRec.getPartNumber().equals(requestDTO.getUlPartNumber())) {
                 errorMessage = "INVALID_RECIVER_PN_COMBINATION";
                 return errorMessage;
+            } else if(isNull(riRec)) {
+                errorMessage = "INVALID_RECIVER_PN_COMBINATION";
+                return errorMessage;
             }
 
         } else {
