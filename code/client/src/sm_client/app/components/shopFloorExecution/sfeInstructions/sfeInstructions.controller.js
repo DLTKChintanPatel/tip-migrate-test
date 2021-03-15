@@ -1,4 +1,4 @@
-// LINT_TAG CE24F072109D83DF7A6E6AC6EB5A0F89F88678B85CBF570FB6395F065052B0AB
+// LINT_TAG 5886F1F9F79A33CE0D9F88FFB976B3847CD88D6E52CC14DB94C9F3BEC013032A
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -139,21 +139,23 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
                         // this.$state.go( 'error', { "data": data.message } );
-                    } else {
-                        this.instructionData = data;
-                        if (this.instructionData.instructionData.length > 1) {
-                            this.currentIndex = -1;
-                        } else {
-                            this.currentIndex = 0;
-                        }
-                        this.domain.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
-                        this.domain.setSfeInstructionData( data );
-                        this.setSpecificInstructions();
-                        this.getSavedElementsInstData();
-                        this.loadSnTransHist();
                     }
+                    this.instructionData = data;
+                    if (this.instructionData.instructionData.length > 1) {
+                        this.currentIndex = -1;
+                    } else {
+                        this.currentIndex = 0;
+                    }
+                    this.domain.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
+                    this.domain.setSfeInstructionData( data );
+                    this.setSpecificInstructions();
+                    this.getSavedElementsInstData();
+                    this.loadSnTransHist();
                 } );
             this.setInstructionHeader();
+        } else {
+            this.instructionData = { "instructionData": [] };
+            this.setSpecificInstructions();
         }
     }
 
