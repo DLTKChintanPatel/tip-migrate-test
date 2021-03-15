@@ -122,6 +122,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.math.RoundingMode;
 import java.nio.file.Files;
 import java.sql.SQLException;
 import java.text.DateFormat;
@@ -515,6 +516,14 @@ public class CorrectiveActionReportService {
     private ReportResponseDTO generateCorrtiveActionListingResultReport(Session session, List<Long> caSnList,
                                                                         List<String> businessUnitList) throws JRException {
         List<Correct> caRecordList = correctiveActionDAO.getCorrectiveActionList(session, caSnList, businessUnitList);
+
+        if(caRecordList.size() > 0) {
+            for(Correct caRecord : caRecordList) {
+                if(caRecord.getCaLotQty()!= null) {
+                    caRecord.setCaLotQty(caRecord.getCaLotQty().setScale(0, RoundingMode.DOWN));
+                }
+            }
+        }
 
         JRBeanCollectionDataSource caRecordListSource = new JRBeanCollectionDataSource(caRecordList);
 

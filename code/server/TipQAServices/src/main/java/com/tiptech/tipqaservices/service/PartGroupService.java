@@ -1,4 +1,4 @@
-// LINT_TAG 5DC3E0FB876162C6A31DBA658CECA990E78D606E4DAE2C3A7D6C8217F688BD46
+// LINT_TAG CBD674921822D76062BE82209B971492EEDD72C1DF8F177D6F93AD92DB2395DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.domain.IpPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.IpPgrpToCritExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -49,6 +50,9 @@ public class PartGroupService {
     
     @Autowired
     private CriteriaDAO criteriaDAO;
+
+    @Autowired
+    private WarehouseDAO warehouseDAO;
 
     @Autowired
     private DateUtils dateUtils;
@@ -100,21 +104,29 @@ public class PartGroupService {
         if(request.isIsNew()){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
             if(!critExists){
-                response.setMessage("No Active Part Group Exists");
+                response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
                 return response;
             }
         }
         if(!StringHelper.isNullorEmpty(request.getOperationCode())){
-            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
-                response.setMessage("No Operation Exists");
+            if(request.getOperationCode().contains("%")){
+                response.setMessage("PLEASE_ENTER_VALID_OPERATION");
                 return response;
             }
             boolean opCodeExists = operationCodeService.doesOperationCodeExist(request.getOperationCode(), businessUnitList);
             if(!opCodeExists){
-                response.setMessage("No Operation Exists");
+                response.setMessage("PLEASE_ENTER_VALID_OPERATION");
                 return response;
             }
         }
+        if(!StringHelper.isNullorEmpty(request.getWarehouse())) {
+            boolean warehouseExists = warehouseDAO.warehouseExists(request.getWarehouse(), businessUnitList);
+            if(!warehouseExists){
+                response.setMessage("PLEASE_ENTER_VALID_WAREHOUSE");
+                return response;
+            }
+        }
+
         IpPgrpToCrit ipPgrpToCrit = new IpPgrpToCrit();
         IpPgrpToCritExt ipPgrpToCritExt = new IpPgrpToCritExt();
         BeanUtils.copyProperties(request, ipPgrpToCrit);

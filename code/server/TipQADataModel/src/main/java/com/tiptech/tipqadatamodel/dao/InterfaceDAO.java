@@ -1,4 +1,4 @@
-// LINT_TAG 378D43184EE10CCB2985473FA0259DC243BA904B95468BEE89ED9F1CDC8EF4C3
+// LINT_TAG C9CBCDE0D0225733FE090D4EAEC0A9DDE0AD1FA2FDA96BD4FE582242268AF004
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -924,7 +924,7 @@ public class InterfaceDAO {
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
         List<Object[]> queryResult = sqlQuery.list();
         if (queryResult.size() > 0) {
-            Object agentServerPkObj = queryResult.get(0)[0];
+            Object agentServerPkObj = queryResult.get(0);
             if(agentServerPkObj instanceof Number) {
                 response = ((Number)agentServerPkObj).longValue();
             }

@@ -351,15 +351,12 @@ public class MainWindowController {
 
         if (selectedDirectory != null) {
             targetDirectoryPathField.setText(selectedDirectory.getAbsolutePath());
-            Utils.saveAppdata("targetDirectory", selectedDirectory.getAbsolutePath());
         }
         validateInputFields();
     }
 
     private void databaseTypeChanged() {
         String databaseType = getDatabaseType();
-        Utils.saveAppdata("databaseType", databaseType);
-
         populateInterfaceType(databaseType);
         interfaceTypeComboBox.valueProperty().set(null);
         mrpVersionComboBox.valueProperty().set(null);
@@ -368,7 +365,6 @@ public class MainWindowController {
 
     private void interfaceTypeChanged() {
         String interfaceType = getInterfaceType();
-        Utils.saveAppdata("interfaceType", interfaceType);
         populateMrpVersion(interfaceType);
         mrpVersionComboBox.valueProperty().set(null);
         validateInputFields();
@@ -376,8 +372,6 @@ public class MainWindowController {
 
     public void mrpVersionChanged() {
         validateInputFields();
-        String mrpVersion = getMrpVersion();
-        Utils.saveAppdata("mrpVersion", mrpVersion);
     }
 
     private void viewOwnerChanged() {
@@ -436,10 +430,11 @@ public class MainWindowController {
 
         Log.appendLog("Getting interface setup files");
 
-        boolean successfullyCreatedDir = viewDirectory.mkdirs();
-        if(!successfullyCreatedDir) {
+        viewDirectory.mkdirs();
+        if (!viewDirectory.exists()) {
             Log.appendLog("Error creating view directory");
         }
+
         String jarFileLocation = System.getProperty("user.dir") + File.separator + "SQLViewUtility.jar";
         File jarFile = new File(jarFileLocation);
 
@@ -736,8 +731,7 @@ public class MainWindowController {
     }
 
     private void populateInputFields() {
-        String targetDir = Utils.getAppdata("targetDirectory");
-        targetDirectoryPathField.setText(targetDir);
+        targetDirectoryPathField.setText("");
 
         String viewOwner = Utils.getAppdata("viewOwner");
         if (StringUtils.isNullorEmpty(viewOwner)) {
@@ -769,20 +763,6 @@ public class MainWindowController {
 
         String databaseTypes[] = {Enums.DATABASE_TYPE.ORACLE.getValue(), Enums.DATABASE_TYPE.MSSQL.getValue()};
         databaseTypeComboBox.setItems(FXCollections.observableArrayList(databaseTypes));
-        String databaseType = Utils.getAppdata("databaseType");
-        if (!StringUtils.isNullorEmpty(databaseType)) {
-            databaseTypeComboBox.setValue(databaseType);
-            populateInterfaceType(databaseType);
-            String interfaceType = Utils.getAppdata("interfaceType");
-            if (!StringUtils.isNullorEmpty(interfaceType)) {
-                interfaceTypeComboBox.setValue(interfaceType);
-                populateMrpVersion(interfaceType);
-                String mrpVersion = Utils.getAppdata("mrpVersion");
-                if (!StringUtils.isNullorEmpty(mrpVersion)) {
-                    mrpVersionComboBox.setValue(mrpVersion);
-                }
-            }
-        }
     }
 
     public void initialize(Stage primaryStage) {

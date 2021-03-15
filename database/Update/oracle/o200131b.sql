@@ -28,6 +28,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+	BEGIN
 	  Execute Immediate 
 	  'CREATE TABLE STG_RECEIVER_DATES (
 	   STG_RECEIVER_DATES_ID NUMBER(10,0)  NOT NULL,
@@ -51,15 +52,17 @@ BEGIN
 
 	  Execute Immediate 
 	  'CREATE OR REPLACE TRIGGER STG_RECEIVER_DATES_TRG BEFORE INSERT ON STG_RECEIVER_DATES FOR EACH ROW WHEN ((NEW.STG_RECEIVER_DATES_ID IS NULL) OR (NEW.STG_RECEIVER_DATES_ID < 1)) BEGIN :NEW.STG_RECEIVER_DATES_ID := STG_RECEIVER_DATES_SEQ.NEXTVAL; END;';
+	
+	EXCEPTION
+		WHEN already_exists THEN
+			NULL;
+	END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
       commit;
-	EXCEPTION
-	  WHEN already_exists THEN
-	    NULL; 
     end;
   End If;	 
 END;
