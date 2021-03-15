@@ -1,4 +1,4 @@
-// LINT_TAG 572A190AE5E234C49350C13B921CE188D529C0967EC2E4BCB546C5BAB9546152
+// LINT_TAG 3FF31BA0E85A231225927AFEF1C32F649C2164695CEB0C39456A5F0CF5DE38C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1185,7 +1185,6 @@ public class ShopFloorService {
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(req.getWorkOrder(), buList);
         if ((!isNull(req.isIsFromSFEInstruction()) && req.isIsFromSFEInstruction()) && (!isNull(gWorkOrders) && !isNullorEmpty(gWorkOrders.getPlanApprovalStatus()) && !"APPROVED".equals(gWorkOrders.getPlanApprovalStatus()))) {
             response.setMessage("WORK_ORDER_NOT_APPROVED");
-            return response;
         }
         //looks for existing history to determine memo notes at started instance
         List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( req );
