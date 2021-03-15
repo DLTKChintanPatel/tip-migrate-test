@@ -180,10 +180,15 @@ class IpInspectIdentController extends IpInspectController {
 
             this.getInspectionData().then(data => {
                 $log.info("getData: ", data);
-                this.checkNcWorkFlowValidation().then(() => {
+                if(this.domain.ncHoldStatusWorkflow != true) {
+                    this.checkNcWorkFlowValidation().then(() => {
+                        self.domain.inspectDetails.ipRec.enumTypes =  self.defaultIptype;
+                        self.loadUILayout(self);
+                    });
+                } else {
                     self.domain.inspectDetails.ipRec.enumTypes =  self.defaultIptype;
                     self.loadUILayout(self);
-                });
+                }
             });
             // }
         } else {
@@ -229,7 +234,7 @@ class IpInspectIdentController extends IpInspectController {
         self.iptypeparamsdomain.selectedListRow.programValidate = self.lookUpUIElementById.programCode.validationType;
         self.iptypeparamsdomain.selectedListRow.projectValidate = self.lookUpUIElementById.project.validationType;
         self.iptypeparamsdomain.selectedListRow.alwDtEntOnLot = self.lookUpUIElementById.dateInsp.isLocked ? "T" : "F";
-        self.iptypeparamsdomain.selectedListRow.editProject = self.lookUpUIElementById.partNumber.isLocked ? "T" : "F";
+        self.iptypeparamsdomain.selectedListRow.editProject = self.lookUpUIElementById.project.isLocked ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.editContract = self.lookUpUIElementById.contract.isLocked ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.requireStepOrder = self.lookUpUIElementById.stepOrder.forceRequired ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" : "F";
@@ -1874,6 +1879,7 @@ class IpInspectIdentController extends IpInspectController {
 
         params.ipRec.orderDate = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.orderDate);
         params.ipRec.dueDate = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.dueDate);
+        params.isFromIpMaintainance = false;
 
         this.ipIdentService.saveIPInspectDTO( params ).then( data => {
             $log.info( "saveIpIdent: ", data );

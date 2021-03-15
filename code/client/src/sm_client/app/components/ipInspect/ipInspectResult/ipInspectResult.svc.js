@@ -1,4 +1,4 @@
-// LINT_TAG E27C614B4379B62A7967E7034A6600EE33D677FD10F95C946743EB6FD5A87E5D
+// LINT_TAG 8097561EEF36DFF4D9A51908BCED13F03D0B00053FB571F3C2D25012F78803F7
 'use strict';
 import $log from 'hlog';
 
@@ -166,7 +166,7 @@ class ipInspectResultService {
             },
             {
                 "alignment":    "center",
-                "dataField":    'childNcsn',
+                "dataField":    'childNcNumber',
                 "caption":      lang.NC_NUMBER,
                 "allowEditing": false
             },

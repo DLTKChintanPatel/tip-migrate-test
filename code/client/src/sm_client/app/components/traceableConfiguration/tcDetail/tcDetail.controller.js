@@ -3107,6 +3107,13 @@ class TcDetailController extends TraceableConfigurationController {
         return true;
     }
 
+    cancelModifyKeyData() {
+        this.haveChangesBeenMade = false;
+        if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
+            this.unlockRecord(this.snUpperLevel.ulsn);
+        }
+    }
+
     openCreateIndependentTcModal() {
         // this.isTcDetailFromChange = true;
         this.partSelectWarnMessage = "";
@@ -3349,19 +3356,19 @@ class TcDetailController extends TraceableConfigurationController {
 
     openReceiverFindFormModal(forModifyKeyData = false) {
         this.forModifyKeyData = forModifyKeyData;
-        angular.element("#receiverQuery").modal("show");
         this.findFormLoaded.receiver = true;
+        angular.element("#receiverQuery").modal("show");
         this.$timeout(() => {
-            openReceiverFindForm(this, this.newTcRecord.ulPartNumber);
+            openReceiverFindForm(this);
         }, 0);
     }
 
     openReceiverFindModlaFromGrid() {
         this.receiverFindFromLowerLevelGrid = true;
-        angular.element("#receiverQuery").modal("show");
         this.findFormLoaded.receiver = true;
+        angular.element("#receiverQuery").modal("show");
         this.$timeout(() => {
-            openReceiverFindForm(this, this.currentLowerRecord.llPartNumber);
+            openReceiverFindForm(this);
         }, 0);
     }
 
@@ -3392,7 +3399,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     openWorkOrderFindFormModal(forModifyKeyData = false) {
-        this.forModifyKeyData = false;
+        this.forModifyKeyData = forModifyKeyData;
         this.findFormLoaded.workOrder = true;
         this.$timeout(() => {
             angular.element("#WorkOrderFind").modal("show");

@@ -45,6 +45,19 @@ class IpMainIdentController extends IpMainController {
         $scope.$on('IP_RECORD_CANCEL', function() {
             self.cancelIpIdent();
         });
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "ipMainIdent tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
         if (this.domain.createIP) {
             this.createNewIpSetup();
         }
@@ -110,6 +123,7 @@ class IpMainIdentController extends IpMainController {
         this.domain.inspectDetails.ipRec.businessUnit = this.userData.businessUnit;
         this.domain.inspectDetails.processCodeRel = [];
         this.domain.inspectDetails.ipRec.ipTypes = [];
+        this.domain.inspectDetails.userAcceptedWarnings = [];
         this.domain.ipTypes.forEach(type => {
             this.domain.inspectDetails.ipRec.ipTypes.push({ "id":   type.typeCode,
                 "name": type.typeCode + ' - ' + type.typeDesc });
@@ -687,7 +701,9 @@ class IpMainIdentController extends IpMainController {
             "ipRec":           this.domain.inspectDetails.ipRec,
             "serialList":      this.domain.inspectDetails.serialList,
             "processCodeList": this.domain.inspectDetails.processCodeRel.map(obj => obj.processCode),
-            "updateComment":   (this.domain.createIP || this.domain.origDetails.ipRec.comments != this.domain.inspectDetails.ipRec.comments)
+            "updateComment":   (this.domain.createIP || this.domain.origDetails.ipRec.comments != this.domain.inspectDetails.ipRec.comments),
+            "userAcceptedWarnings": this.domain.inspectDetails.userAcceptedWarnings,
+            "isFromIpMaintainance": true
         };
         this.ipIdentService.saveIpIdent(params, this.domain.createIP).then(data => {
             if (data.message) {
@@ -701,6 +717,20 @@ class IpMainIdentController extends IpMainController {
                         ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace("%1%", data.duplicateWarning.reinspectionWarnData);
                     }
                     this.messageDialogBoxService.show(ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.message == "TRACEABLE_WARNING") {
+                    let ipType = this.getIPType(  this.domain.inspectDetails.ipRec.typeCode );
+                    let validationType = "P";
+                    if (ipType.ipTypeExt) {
+                        validationType = ipType.ipTypeExt.invokeTraceabilityControlIp;
+                    }
+                    if (validationType == "P") {
+                        let warningMessage = data.traceableWarningMessage;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.ipInspectYesNoMessage = data.traceableWarningMessage;
+                        this.ynSelect = "traceableWarn";
+                        angular.element( '#warningMessYesNo' ).modal( 'show' );
+                    }
                 } else {
                     this.setLookupObj(this.lookUpCreateElementById);
                     this.handleValidationErrors(data.message);
@@ -1104,7 +1134,8 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "workOrder",
                 "ngClickEventName":  "openWorkOrderFind",
-                "ngChangeEventName": "valChanged",
+                "ngChangeEventName": "workOrderChanged",
+                "ngBlurEventName":   "getWorkOrderData",
                 "helpdoc_key":       "WORK_ORDER"
             },
             {
@@ -1628,6 +1659,44 @@ class IpMainIdentController extends IpMainController {
     setLookupObj(val) {
         this.domain.lookupObj = val;
     }
+    
+    workOrderChanged() {
+        this.workOrderModified = true;
+        this.domain.recordEdited = true;
+        this.populateStepSubStep();
+    }
+
+    getWorkOrderData() {
+        let ipType = this.getIPType(this.domain.inspectDetails.ipRec.typeCode);
+        if (this.domain.inspectDetails.ipRec.workOrder && this.workOrderModified) {
+            let params = {
+                "workOrder": this.domain.inspectDetails.ipRec.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getWorkOrder(params).then(data => {
+                if (data.data.message) {
+                    if (ipType.woValidate == "V" || ipType.woValidate == "N") {
+                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        angular.element('#warningMessage').modal('show');
+                    }
+                } else {
+                    if (data.data.workOrder) {
+                        this.setWorkOrderRelatedData(data.data.workOrder);
+                        this.workOrderModified = false;
+                    }
+                }
+            });
+        } else {
+            if (ipType.woValidate == "V" || ipType.woValidate == "N") {
+                this.warningMessage = this.vari[0].ENTER_VALID_WORK_ORDER;
+                angular.element('#warningMessage').modal('show');
+            }
+        }
+    }
+
+    getLookupObj () {
+        return this.domain.lookupObj;
+    }
 
     handleValidationErrors (message) {
         let errors;
@@ -1688,7 +1757,8 @@ class IpMainIdentController extends IpMainController {
         }
     }
 
-    saveIPChangesshowNextWarningMessage () {
+    showNextWarningMessage () {
+        let self = this;
         if (this.domain.savedDataWarningMsgs.length) {
             let key = this.domain.savedDataWarningMsgs[0][0];
             let ekey = this.domain.savedDataWarningMsgs[0][1];
@@ -1718,6 +1788,29 @@ class IpMainIdentController extends IpMainController {
             this.saveIpIdent();
             return true;
         }
+    }
+
+    clickWarningYes () {
+        angular.element( '#warningMessYesNo' ).modal( 'hide' );
+        switch ( this.ynSelect ) {
+            case "traceableWarn":
+                this.domain.inspectDetails.userAcceptedWarnings.push("TRACEABLE_WARNING");
+                this.saveIpIdent();
+                break;
+            default:
+                break;
+        }
+        this.ynSelect = "";
+    }
+
+    clickWarningNo () {
+        angular.element( '#warningMessYesNo' ).modal( 'hide' );
+        switch ( this.ynSelect ) {
+            default:
+                this.doFocus();
+                break;
+        }
+        this.ynSelect = "";
     }
 
     doFocus() {
