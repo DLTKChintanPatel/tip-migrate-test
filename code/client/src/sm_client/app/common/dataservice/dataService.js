@@ -1,4 +1,4 @@
-// LINT_TAG E91FD3046CFD076D724112352BABF130AEF8F8285FA0AEF88BF3E24A84394520
+// LINT_TAG 9B88EDB0CE7D410975E3C83C280D9736E7772904564EC5723D1EFB64493DCBF1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9347,6 +9347,10 @@ class DataService {
         return this.doPut('saveOrUpdateAdvProductQualityModule', params);
     }
 
+    saveOrUpdateFailureModeEffectsModule(params) {
+        return this.doPut('saveOrUpdateFailureModeEffectsModule', params);
+    }
+
     getSecGrpToApqTypeRelList(params) {
         return this.doPut("securityGroup/apqTypeRel/list", params);
     }
@@ -9473,10 +9477,6 @@ class DataService {
 
     saveCustomElementDataForFme(params) {
         return this.doPut('fme/dataCapture/saveData', params);
-    }
-
-    saveOrUpdateFailureModeEffectsModule(params) {
-        return this.doPut('saveOrUpdateFailureModeEffectsModule', params);
     }
 
     getSecGrpToFmeTypeRelList(params) {
