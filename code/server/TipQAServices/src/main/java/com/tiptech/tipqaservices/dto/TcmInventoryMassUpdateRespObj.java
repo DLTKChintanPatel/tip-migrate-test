@@ -1,3 +1,4 @@
+// LINT_TAG 7602421EF3A31D9A4B5A0D8C990546A31190EB2E4EFD6898CE48ABC51242558E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,10 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
 import java.util.Date;
 
 /**
@@ -20,6 +24,7 @@ public class TcmInventoryMassUpdateRespObj {
     private Long attachmentGrp;
     private String revisedBy;
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
     private Date dateRevised;
     private long revision;
     private long tcmInventoryPk;
