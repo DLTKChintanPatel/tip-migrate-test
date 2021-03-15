@@ -2239,7 +2239,8 @@ class IpInspectController extends ComponentController {
                         self.ynSelect = "faiNotComplete";
                         angular.element ( "#warningMessYesNo" ).modal( "show" );
                     }
-                    if (self.faiRecs.length == 0 && self.newRec.iptype == 'F' && !fai_complete) {
+                    if ((self.faiRecs.length == 0 || (self.faiRecs.length > 0 && fai_reinspect))  && self.newRec.iptype == 'F' && !fai_complete) {
+                        //also update if reinspect
                         this.banner = "** " + this.vari[0].FAI_REQUIRED + " **";
                     }
                 } );
