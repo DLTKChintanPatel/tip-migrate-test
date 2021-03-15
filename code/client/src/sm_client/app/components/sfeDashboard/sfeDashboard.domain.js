@@ -11,13 +11,13 @@ class SfeDashboardDomain {
         console.log("Domain");
         this.clicked = false;
         this.allowDashboardConfig = false;
-        this.apqData = {};
+        this.operatorData = {};
         this.clear ();
     }
 
     clear() {
         SFEDASH.set( this, {} );
-        this.apqData = {};
+        this.operatorData = {};
     }
 
     setCleanStorage(){
@@ -47,7 +47,7 @@ class SfeDashboardDomain {
     }
 
     setOperatorRecord ( operatorRecord ) {
-        this.operatorData.operatorRecord = apqRecord;
+        this.operatorData.operatorRecord = operatorRecord;
     }
 
     getOperatorRecord () {

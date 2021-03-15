@@ -31,6 +31,10 @@ class SfeDashboardService  {
         return this.dataService.getUnassignedOperations(loginId).then(result => result.data);
     }
 
+    saveSfeOperator(request) {
+        return this.dataService.saveSfeOperator(request).then(result => result.data);
+    }
+
     getOperatorStatusGridColumns(lang, self, $scope, $compile) {
         var lang = self.vari[0];
         let thisSvc = this;

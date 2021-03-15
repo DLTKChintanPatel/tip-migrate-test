@@ -9835,7 +9835,6 @@ class DataService {
         return this.doPut('SFEDashboard/getOperatorStatus', params);
     }
 
-<<<<<<< HEAD
     getOperatorRecentActivity(params) {
         return this.doPut('SFEDashboard/getOperatorRecentActivity', params);
     }
@@ -9850,11 +9849,10 @@ class DataService {
         return this.doPut('SFEDashboard/getUnassignedOperations', params);
     }
 
-=======
-    //    getDashboardTrendData(params) {
-    //        return this.doPut('SFEDashboard/getDashboardTrendData', params);
-    //    }
->>>>>>> e010f35470ee22e807681a20dee7accb1f5705cb
+    saveSfeOperator(params) {
+        return this.doPut('SFEDashboard/saveSfeOoperator', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

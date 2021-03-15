@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, getKeyByRowIndex, gridDeleteRow } from '../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData, getKeyByRowIndex, gridDeleteRow } from '../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 import controller from '../../app.controller';
@@ -21,7 +21,7 @@ class SfeDashboardController extends ComponentController {
         this.$compile = $compile;
         this.scope = $scope;
         this.vari = this.dataService.returnLanguage();
-        super.activate();
+        //super.activate();
         $("#dashboard").addClass("active");
         this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
@@ -29,6 +29,8 @@ class SfeDashboardController extends ComponentController {
         $log.info("LoggedIn UserId", this.userData.loginId);
         this.setLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.isModified = false;
+        this.activate();
 
         let self = this;
         if (!this.vari) {
@@ -115,6 +117,10 @@ class SfeDashboardController extends ComponentController {
         });
         this.loadOperatorStatusGrid();
         //this.loadUnassignedOperationsGrid();
+    }
+
+    Activate() {
+        this.operatorData = this.domain.operatorData;
     }
 
     onWorkOrderClick(data) {
@@ -344,6 +350,7 @@ class SfeDashboardController extends ComponentController {
                 this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
             } else if (data.sfeUnassignedOperationsDataList) {
+                this.operatorData.operatorPk = data.sfeUnassignedOperationsDataList.setWorkOrderOperationStepsPk;
                 self.unassignedOperationsGridData = data.sfeUnassignedOperationsDataList;
             }
         });
@@ -389,11 +396,64 @@ class SfeDashboardController extends ComponentController {
             let index = this.unassignedOperationsGridData.findIndex(row => key);
             if (index > -1) {
                 this.unassignedOperationsGridData[this.loginIdFindFormClickIndex].operator = rows[index].loginId;
-                // if (rows[0].tiploginidfindform) {
-                //     this.unassignedOperationsGridData[index].operator = rows[0].tiploginidfindform;
-                // }
             }
         }
+        this.$state.go('app.sfedashboard');
+        return;
+    }
+
+    navBackToSfeDashboard() {
+        this.$state.go('app.sfedashboard');
+    }
+    saveSfeOperator(selectedRow) {
+        let deferred = this.$q.defer();
+        let errorMsg = "";
+        let failedRowData = null;
+        let self = this;
+        let operatorRecord = {
+            "operator":        selectedRow.operator,
+            "operatorCode":    selectedRow.operatorCode,
+            "workOrder":       selectedRow.workOrder,
+            "partNumber":      selectedRow.partNumber,
+            "stepOrder":       selectedRow.stepOrder ? selectedRow.stepOrder : 0,
+            "stepOrderSub":    selectedRow.stepOrderSub ? selectedRow.stepOrderSub : 0,
+            "businessUnit":    this.userData.businessUnit,
+            "whoModifiedStep": this.userData.loginId
+        };
+
+        // let request = {
+        //     "operatorPk" :       this.unassignedOperationsGridData.setWorkOrderOperationStepsPk,
+        //     "loginId":            this.userData.loginId,
+        //     "businessUnit":       this.userData.businessUnit,
+        //     "operatorData":  this.unassignedOperationsGridData
+        //     };
+        this.sfedashboardService.saveSfeOperator(operatorRecord).then(data => {
+        if (data.message) {
+            this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            deferred.resolve(false);
+        } else {
+            this.isModified = false;
+            this.unassignedOperationsGridData = data.sfeOperatorList ? data.sfeOperatorList : [];
+            deferred.resolve(true);        }
+        });
+        return deferred.promise;
+    }
+
+    saveAndNavBack() {
+        let dataGrid = getGridInstance(this.unassignedOperationsGridContainter);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        dataGrid.saveEditData().then(() => {
+            this.saveSfeOperator(selectedRows).then((data) => {
+                if (data) {
+                    this.navBackToSfeDashboard();
+                }
+            });
+        });
+    }
+
+    cancelAndNavBack() {
+        this.isModified = false;
+        this.navBackToSfeDashboard();
     }
 
     setLanguage() {
