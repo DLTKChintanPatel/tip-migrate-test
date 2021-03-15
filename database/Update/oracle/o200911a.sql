@@ -8,6 +8,8 @@
        desc: Add Date Approved in query builder for CA
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

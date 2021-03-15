@@ -8,6 +8,8 @@
        desc: Insert menu item for IP Master Relation.
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

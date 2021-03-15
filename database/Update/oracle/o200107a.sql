@@ -8,6 +8,8 @@
        desc: Adding Query Builder fields for IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

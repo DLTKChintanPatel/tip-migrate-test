@@ -8,6 +8,8 @@
        desc: Add new columns REVISED_BY, DATE_REVISED,REVISION to SR_QIC_RANKS table and add new table SR_QIC_RANKS_AUDIT.     
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -55,7 +57,8 @@ BEGIN
 	  if (v_column_exists = 0) then
 		  execute immediate 'ALTER TABLE SR_QIC_RANKS ADD REVISION NUMBER(10,0)';
 	  end if;
-	  
+
+	  BEGIN
 		Execute Immediate
 		'UPDATE SR_QIC_RANKS SET REVISION = 1 WHERE REVISION IS NULL';
 		Execute Immediate
@@ -79,15 +82,17 @@ BEGIN
 			
 		Execute Immediate
 		'CREATE UNIQUE INDEX SR_QIC_RANKS_AUDIT_PK ON SR_QIC_RANKS_AUDIT (BUSINESS_UNIT, SR_CATEGORY, SUPPLIER_NUMBER, QIC_CODE, SITE_CODE, REVISION)';
+		
+	  EXCEPTION
+	    WHEN already_exists THEN
+		  NULL;
+	  END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
       commit;
-	  EXCEPTION
-	    WHEN already_exists THEN
-		  NULL; 
 	  end;
   End If;	 
 END;

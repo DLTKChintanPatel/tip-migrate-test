@@ -1,4 +1,4 @@
-// LINT_TAG 996FBAC1DEC00209B92FCBB0881619C10D7D41050051544D071DDC406140475B
+// LINT_TAG 9A3E9F0E3793A6DE7302A8054D8C128F221E22783791D75C08E43BF406F9A426
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -266,7 +266,7 @@ public class QueryRequestDTO extends RequestDTO {
             message = addMessage(message, "\nQuery Type : ");
             message.append(getQueryType());
         }
-        if(StringUtils.isEmpty(getQueryType())) {
+        if(StringUtils.isEmpty(getConditions())) {
             message = addMessage(message, "\nConditions : ");
             message.append(getConditions());
         }

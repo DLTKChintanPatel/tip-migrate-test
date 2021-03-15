@@ -8,6 +8,8 @@
        desc: Fix problem with wrong additional information in NC_APPR join
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

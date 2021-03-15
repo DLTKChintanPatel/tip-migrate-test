@@ -9,6 +9,8 @@
  New Fields: TASK_ID, PROJECT_ID, LOCATOR_ID
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

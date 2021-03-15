@@ -8,6 +8,8 @@
        desc: Increase LAST_ESC_LOGINID Length in G_SKILLS_TO_EMP
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: Change Job Type back to Job Code
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

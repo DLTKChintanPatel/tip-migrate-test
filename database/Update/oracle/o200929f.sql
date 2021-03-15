@@ -8,6 +8,8 @@
        desc: Moved menu item access for Category Code from CA to MD
 */
 
+set serveroutput on;
+
 DECLARE 
     filename varchar(10);
     res NUMBER;

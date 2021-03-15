@@ -8,6 +8,8 @@
        desc: Add Material transaction outbound agent of Oracle ERP for all existing business unit
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

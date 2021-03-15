@@ -92,7 +92,7 @@ public class PurchasingDetailService {
         buList.addAll(businessUnits);
         
         if(!request.isInternalUser()){
-            List<MasterBUDTO> buTempList = businessUnitDAO.getBU(request.getLoginId());
+            List<MasterBUDTO> buTempList = businessUnitDAO.getBU(request.getLoginId(), false);
             for (MasterBUDTO buTemp : buTempList) {
                 buList.add(buTemp.getBusinessUnit());
                 for(int i=0; i< buTemp.getChildBU().size(); i++){

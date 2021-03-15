@@ -1,4 +1,4 @@
-// LINT_TAG 8A01638CBC35FECE8D6860695DCE9D03A4500BA584FD8AAEDB271E9189550082
+// LINT_TAG C1340F3B7592A8FE25DED422C1E3B688E938DF76D6132BEC29F35D1187B54BC3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2104,7 +2104,8 @@ public class ManufacturingPlanService {
             // Check if Work Order Item has been approved, if so then update child work orders
             if (!isNullorEmpty(req.getWorkOrder()) && !"N/A".equals(req.getWorkOrder())) {
                 GWorkOrders parentWorkOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), req.getBusinessUnit());
-                processChildWorkOrdersToApproved(parentWorkOrder);
+                List<GWorkOrders> updatedChildWorkOrders = processChildWorkOrdersToApproved(parentWorkOrder);
+                response.setUpdatedChildWorkOrders(updatedChildWorkOrders);
             }
         }
         return response;
@@ -2297,6 +2298,7 @@ public class ManufacturingPlanService {
         GPlanAppr gPlanAppr = new GPlanAppr();
         GPlanAppr responsePlanAppr = new GPlanAppr();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        Map<Long, SnSpecInstructions> instructionRelList = new HashMap<>();
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             
@@ -2485,6 +2487,10 @@ public class ManufacturingPlanService {
                 gPlanApprov.setSpecInstSn(request.specInstSn);
                 if ("WORK ORDER".equals(request.getPlanItem())) {
                     manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList, response.getgWorkOrderResponse().getWorkOrder());
+                    GWorkOrders workOrder = workOrderDAO.getGWorkOrder(session, response.getgWorkOrderResponse().getWorkOrder(), request.businessUnit);
+                    response.setgWorkOrderResponse(workOrder);
+                    List<GWorkOrders> updatedChildWorkOrders = actualProcessChildWorkOrdersToApproved(session, workOrder, instructionRelList);
+                    response.setUpdatedChildWorkOrders(updatedChildWorkOrders);
                 }
                 else {
                     manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList, null);
@@ -2578,6 +2584,15 @@ public class ManufacturingPlanService {
             }
             
         }
+
+        if(response.getgWorkOrderResponse() != null) {
+            for (Map.Entry<Long, SnSpecInstructions> entry : instructionRelList.entrySet()) {
+                SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(entry.getKey(), response.getgWorkOrderResponse().getBusinessUnit(), null);
+                if (newInst != null) {
+                    updateSnInstructionsDataSegments(newInst, entry.getValue());
+                }
+            }
+        }
         
          List<GPlanAppr> newApprovalList = manufacturingPlanDAO.getGPlanApprovalList(request.getPlanItem(), 
                         request.getPlanNumber(), 
@@ -2595,6 +2610,7 @@ public class ManufacturingPlanService {
 
     public WorkInstChangeEventResponseDTO cancelChangeEvent(CancelChangeEventRequestDTO request) throws Exception {
         WorkInstChangeEventResponseDTO response = new WorkInstChangeEventResponseDTO();
+        List<GWorkOrders> approvedWorkOrders = new ArrayList<>();
 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Transaction tx = null;
@@ -2622,6 +2638,7 @@ public class ManufacturingPlanService {
                             gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision() + 1);
                             gWorkOrders.setPlanApprovalStatus("APPROVED");
                             session.update(gWorkOrders);
+                            approvedWorkOrders.add(gWorkOrders);
 
                             GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
                             copyProperties(gWorkOrders, gWorkOrdersAudit);
@@ -2645,6 +2662,7 @@ public class ManufacturingPlanService {
                                 copyProperties(childWO, workOrderAudit);
                                 session.saveOrUpdate(childWO);
                                 session.saveOrUpdate(workOrderAudit);
+                                approvedWorkOrders.add(childWO);
                             }
 
 
@@ -2710,6 +2728,7 @@ public class ManufacturingPlanService {
                 throw e;
             }
         }
+        response.setApprovedWorkOrders(approvedWorkOrders);
 
         return response;
     }
@@ -3734,6 +3753,7 @@ public class ManufacturingPlanService {
         }
         List<SnSpecInstructionsReportDTO> specificInstructionData = new ArrayList<>();
         List<SnSpecInstructions> specificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
+        Collections.sort(specificInstructionList, SnSpecInstructions.snSpecInstrucComparatorByStepSubStep);
         if (!request.getIsWasReport()) {
             specificInstructionData = populateSpecificInstructionDTO(specificInstructionList, null, false);
         } else if(request.getPlanRevision() > 1){
@@ -3864,7 +3884,7 @@ public class ManufacturingPlanService {
             CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
             long operationPkForOperationTimeLapse = getOperationPkForOperationTimeLaspse(specInstructions);
             List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = reportService.prepareTextImageAndCustomDataOfSpecificInstForReport(memoTextForReportDTOList,
-                    customElementResponse, operationPkForOperationTimeLapse);
+                    customElementResponse, operationPkForOperationTimeLapse, "manufacturingPlanReport");
             specInstructionsReportDTO.setSpecInstructionEditorDTO(specificInstructionEditorDTOList);
             specInstructionsReportDTO.setDeleted(isDeleted);
             specInstructionsReportDTO.setIsWas(isWasValue);
@@ -4360,14 +4380,15 @@ public class ManufacturingPlanService {
         return instCopy;
     }
 
-    private void processChildWorkOrdersToApproved(GWorkOrders parentWorkOrder) throws Throwable {
+    private List<GWorkOrders> processChildWorkOrdersToApproved(GWorkOrders parentWorkOrder) throws Throwable {
+        List<GWorkOrders> updatedChildWorkOrders = new ArrayList<>();
         if ("APPROVED".equals(parentWorkOrder.getPlanApprovalStatus())) {
             Transaction tx = null;
             Session session = sessionFactory.openSession();
             Map<Long, SnSpecInstructions> instructionRelList = new HashMap<>();
             try {
                 tx = session.beginTransaction();
-                actualProcessChildWorkOrdersToApproved(session, parentWorkOrder, instructionRelList);
+                updatedChildWorkOrders = actualProcessChildWorkOrdersToApproved(session, parentWorkOrder, instructionRelList);
                 tx.commit();
                 session.close();
             } catch (Exception e) {
@@ -4385,9 +4406,10 @@ public class ManufacturingPlanService {
                 }
             }
         }
+        return updatedChildWorkOrders;
     }
 
-    private void actualProcessChildWorkOrdersToApproved(Session session, GWorkOrders workOrder, Map<Long, SnSpecInstructions> instructionRelList) {
+    private List<GWorkOrders> actualProcessChildWorkOrdersToApproved(Session session, GWorkOrders workOrder, Map<Long, SnSpecInstructions> instructionRelList) {
 
         List<GWorkOrderOperationSteps> updatedParentOpSteps = workOrderDAO.getGWorkOrderOperationStepsAtChangeEventNum(session,
                 workOrder.getWorkOrder(),
@@ -4498,6 +4520,7 @@ public class ManufacturingPlanService {
                 session.saveOrUpdate(childApprRec);
             }
         }
+        return childWOList;
     }
 
     /**

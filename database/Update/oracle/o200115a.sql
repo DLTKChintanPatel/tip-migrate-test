@@ -8,6 +8,8 @@
        desc: Add MRP_ROUTE_REV to the G_MANUFACTURING_PLAN table and making Routing to be host version specific.
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

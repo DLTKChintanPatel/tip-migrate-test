@@ -8,6 +8,8 @@
        desc: Add new columns in G_DASHBOARD_CONFIG_WEB entity
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

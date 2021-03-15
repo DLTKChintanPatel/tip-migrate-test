@@ -8,6 +8,8 @@
       desc: Fast Find and Query Builder 'Contained in List' not always showing list of values - Module Code
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

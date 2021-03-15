@@ -160,7 +160,7 @@ public class GInspSkillLevelDAO extends BaseDAO{
         sb.append("SL.REFRESH_FREQ_TYPE, ");
         sb.append("SL.REFRESH_GRACE, ");
         sb.append("SL.REFRESH_TRAIN_DUR_FREQ, ");
-        sb.append("SL.REFRESH-TRAIN_DUR_FREQ_TYPE, ");
+        sb.append("SL.REFRESH_TRAIN_DUR_FREQ_TYPE, ");
         sb.append("SL.TESTING_REQ, ");
         sb.append("SL.GRADE_REQ, ");
         sb.append("SL.GRADE_PARAMS, ");

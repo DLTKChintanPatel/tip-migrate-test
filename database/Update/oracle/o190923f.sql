@@ -8,6 +8,8 @@
        desc: Add commodity field in STG_ASL table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

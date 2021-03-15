@@ -8,6 +8,8 @@
        desc: Missing fields to add to TM_PERSONNEL_AUDIT table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

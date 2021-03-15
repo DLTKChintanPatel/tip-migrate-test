@@ -1,4 +1,4 @@
-// LINT_TAG 5AEE1CD445E07D632E6509BCE1340082FF08C3FEAF77632045547B33B261556D
+// LINT_TAG 9D7253CA8E32EA0B29C107AB37608F86D620F0ACCE591E1D1435FDE23C2D1D3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -717,12 +717,21 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public List<GUiCustomRecords> getCustomRecordsByList(List<Long> moduleFk, String moduleName) {
-        Session session = sessionFactory.getCurrentSession();
-        return getCustomRecordsByList(session, moduleFk, moduleName);
+    public List<GUiCustomRecords> getCustomRecordsByList(Session session, List<Long> moduleFk, String moduleName) {
+        List<GUiCustomRecords> response = new ArrayList<>();
+
+        // Add 10000 as threshold to prevent ran out of internal resources
+        for (List<Long> moduleFkChunk: ListUtils.partition(moduleFk, 10000)) {
+            List<GUiCustomRecords> customRecords = getCustomRecordsByListChunk(session, moduleFkChunk, moduleName);
+            if(customRecords != null){
+                response.addAll(customRecords);
+            }
+        }
+
+        return response;
     }
     
-    public List<GUiCustomRecords> getCustomRecordsByList(Session session, List<Long> moduleFk, String moduleName) {
+    public List<GUiCustomRecords> getCustomRecordsByListChunk(Session session, List<Long> moduleFk, String moduleName) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_CUSTOM_RECORDS A  \n" +

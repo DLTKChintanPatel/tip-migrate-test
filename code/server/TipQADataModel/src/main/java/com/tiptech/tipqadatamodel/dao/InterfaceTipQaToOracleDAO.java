@@ -1811,10 +1811,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         currentQty = bigDecimalAddOrSubstract(riPoDistributions.getQtyOpen(), currentQty, false);
                     }
                     resultMap.put(riPoDistributions.getPoDistributionId(), deliveryQty);
-                    if (actualRemaining != null) {
-                        BigDecimal qtyOpen = bigDecimalAddOrSubstract(actualRemaining, deliveryQuantity, false);
-                        riPoDistributions.setQtyOpen(qtyOpen);
-                    }
+//                    if (actualRemaining != null) {
+//                        BigDecimal qtyOpen = bigDecimalAddOrSubstract(actualRemaining, deliveryQuantity, false);
+//                        riPoDistributions.setQtyOpen(qtyOpen);
+//                    }
                 }
             }
         }

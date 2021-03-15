@@ -7,6 +7,8 @@
    issue: 40628 OR TQ-126
    desc: Add condition fields(nextEscDate, ncPriority, ncStatus) for NC and (nextEscDate, caPriority, caStatus) for CA module. 
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

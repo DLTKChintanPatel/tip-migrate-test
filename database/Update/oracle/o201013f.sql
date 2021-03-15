@@ -8,6 +8,8 @@
        desc: Add PURGE_DB_RECORDS_OLDER_THAN column and change current value of PRINT_CSV_LBL_FILE in G_BUSINESS_UNIT
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

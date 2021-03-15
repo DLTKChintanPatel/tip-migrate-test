@@ -8,6 +8,8 @@
        desc: Insert query for GT Escalation in menu item access.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

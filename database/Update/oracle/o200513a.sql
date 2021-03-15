@@ -8,6 +8,8 @@
        desc:  Custom data fields joins to allow query against custom data
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -1,4 +1,4 @@
-// LINT_TAG B9D42EC57A9403572D0EC09BB85925C1890CAA1DA25E1C21AF6732EAEB49E51B
+// LINT_TAG 3312CCF01488F50C0C4FA841FDA272A7AFE1CD4AB7B82DD674228CFFB57E96EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ public class SerialDTO extends BaseDTO{
     private Long ipTransactSn;
     private Long childNcsn;
     private String childNcsnStatus;
+    private String childNcNumber;
     private long ipTransactPk;
     private long ipsn;
     private String partNumber;
@@ -85,7 +86,15 @@ public class SerialDTO extends BaseDTO{
     public void setChildNcsn(Long childNcsn) {
         this.childNcsn = childNcsn;
     }
-    
+
+    public String getChildNcNumber() {
+        return childNcNumber;
+    }
+
+    public void setChildNcNumber(String childNcNumber) {
+        this.childNcNumber = childNcNumber;
+    }
+
     public String getChildNcsnStatus() {
         return childNcsnStatus;
     }

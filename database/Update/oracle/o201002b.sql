@@ -8,6 +8,8 @@
        desc: New fields in CA_APPR for APPR_REJECT_REASON and APPR_REJECT_COMMENT_MTSN.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

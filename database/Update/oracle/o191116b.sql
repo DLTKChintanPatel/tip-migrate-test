@@ -8,6 +8,8 @@
        desc: Control for allowing access to sn notification template management, WR 38440
  New Fields:
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

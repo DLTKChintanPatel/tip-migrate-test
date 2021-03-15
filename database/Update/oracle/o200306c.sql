@@ -8,6 +8,8 @@
        desc: New Table SFE_BATCH_RECORDS
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

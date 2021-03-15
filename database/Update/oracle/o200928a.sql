@@ -8,6 +8,8 @@
        desc: Add columns APPLIES_TO_APQ into G_TASK_PLAN_TEMPLATE_UPPER table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

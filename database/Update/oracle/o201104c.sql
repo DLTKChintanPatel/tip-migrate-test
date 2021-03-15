@@ -8,6 +8,8 @@
        desc: TIPWEB GT Module - remove M (min sample size) option for preload type
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

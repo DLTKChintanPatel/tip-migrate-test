@@ -8,6 +8,8 @@
        desc: Removing Frequency type null query and changing use as test station to tf only
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

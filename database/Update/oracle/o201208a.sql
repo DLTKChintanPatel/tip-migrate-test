@@ -8,6 +8,8 @@
        desc: Add columns in RI staging and base tables to support receiver data segment functionality
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

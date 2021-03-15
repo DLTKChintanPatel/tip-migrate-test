@@ -8,6 +8,8 @@
    desc: UPDATE JOIN_TEXT FOR RI JOIN with G_ITEM_MASTER table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

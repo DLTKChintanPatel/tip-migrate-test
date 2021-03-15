@@ -8,6 +8,8 @@
        desc: Add Popup Setup menu option
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -8,6 +8,8 @@
        desc: Set FORCE_UPPER to 'T' for APQ Number field for query builder	
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

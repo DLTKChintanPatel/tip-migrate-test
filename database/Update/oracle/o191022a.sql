@@ -8,6 +8,8 @@
        desc: Add MENU item for CA Reports
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

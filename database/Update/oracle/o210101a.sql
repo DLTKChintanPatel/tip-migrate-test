@@ -7,6 +7,8 @@
       issue: TWJ-2644
        desc: Adding Alternate group column to G_ROUTE_OPERATION_STEP and G_WORK_ORDER_OPERATION_STEPS table
 */
+
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;

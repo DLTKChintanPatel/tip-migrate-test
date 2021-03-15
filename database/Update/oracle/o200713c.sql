@@ -8,6 +8,8 @@
        desc: New Table SFE_WORK_ORDER_GROUPS_HIST
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

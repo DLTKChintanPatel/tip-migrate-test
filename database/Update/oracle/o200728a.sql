@@ -8,6 +8,8 @@
        desc: Adding Q_JOIN records to support data query in dashboard
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

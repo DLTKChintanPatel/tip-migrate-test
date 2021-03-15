@@ -9,6 +9,8 @@
 			 Stg Receiver
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

@@ -8,6 +8,8 @@
        desc: New Table APQ_TYPE_TASK_PLAN_TMPLT
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

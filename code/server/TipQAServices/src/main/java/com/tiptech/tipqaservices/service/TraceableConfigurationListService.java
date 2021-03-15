@@ -436,6 +436,14 @@ public class TraceableConfigurationListService {
             return response;
         }
 
+        if(isNullorEmpty(requestDTO.getWorkOrder())) {
+            if(!isNull(snSetup.getSubstWorkOrder())) {
+                requestDTO.setWorkOrder(snSetup.getSubstWorkOrder());
+            } else {
+                requestDTO.setWorkOrder("N/A");
+            }
+        }
+
         if(requestDTO.getIsUpperLevelCommentsChange()) {
             long mtsn = memoService.saveMemo("SN", requestDTO.getBusinessUnit(), requestDTO.getUpperLevelComments(), requestDTO.getUlConfigMtsn());
             requestDTO.setUlConfigMtsn(mtsn);
@@ -2970,6 +2978,9 @@ public class TraceableConfigurationListService {
         if(!isNullorEmpty(requestDTO.getUlReceiverNumber())) {
             RiRecord riRec = receivingDAO.getRiRecord(businessUnit, 0L, requestDTO.getUlReceiverNumber());
             if(!isNull(riRec) && !riRec.getPartNumber().equals(requestDTO.getUlPartNumber())) {
+                errorMessage = "INVALID_RECIVER_PN_COMBINATION";
+                return errorMessage;
+            } else if(isNull(riRec)) {
                 errorMessage = "INVALID_RECIVER_PN_COMBINATION";
                 return errorMessage;
             }

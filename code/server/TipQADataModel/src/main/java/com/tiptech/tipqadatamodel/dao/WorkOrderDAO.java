@@ -1,4 +1,4 @@
-// LINT_TAG 8126A674591D7DFC1DF13F6AE04E9A07963287A20016DB7880E73124A00DB8A6
+// LINT_TAG 9BE603B94A9FE5B7DD87632C0D0FA2A7E12F9CC3AE3840596FD7CDC3AD1B3554
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -54,7 +54,6 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
-import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -2577,7 +2576,7 @@ public class WorkOrderDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2048);
 
         sb.append("SELECT DISTINCT GWOPS.STEP_ORDER, GWOPS.STEP_ORDER_DESC, GWOPS.STEP_ORDER_SUB, GWOPS.OPERATION_CODE, GWOPS.OPERATION_STATUS, \n");
-        sb.append("  GWOPS. WHO_MODIFIED_STEP, GP.OPERATION_DESC, GWOPS.CHANGE_EVENT_NUM \n");
+        sb.append("  GWOPS. WHO_MODIFIED_STEP, GP.OPERATION_DESC, GWOPS.CHANGE_EVENT_NUM, GWOPS.G_WORK_ORDER_OPER_STEPS_PK \n");
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS GWOPS \n");
         sb.append("INNER JOIN G_OPERATION GP ON GP.OPERATION_CODE = GWOPS.OPERATION_CODE AND GP.BUSINESS_UNIT = GWOPS.BUSINESS_UNIT \n");
         sb.append("LEFT JOIN G_OPERATION_EXT ON (GP.G_OPERATION_PK = G_OPERATION_EXT.G_OPERATION_PK) AND (GP.REVISION = G_OPERATION_EXT.REVISION) \n");
@@ -2613,27 +2612,7 @@ public class WorkOrderDAO extends BaseDAO {
             WorkOrderTravelerDetailReportDTO record = new WorkOrderTravelerDetailReportDTO(element);
             returnList.add(record);
         }
-        List<WorkOrderTravelerDetailReportDTO> returnList1 = new ArrayList<>();
-        for (WorkOrderTravelerDetailReportDTO detailReport : returnList) {
-            List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList = getWOTInProcessInspectionDetailReport(workOrder, businessUnit, detailReport.getStepOrder(), serialNumber);
-            List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList = getWOTTransactionSequencesDetailReport(workOrder, businessUnit, detailReport.getStepOrder(), serialNumber);
-            detailReport.setTransactionSequencesList(transactionSequencesList);
-            detailReport.setProcesInspectionList(procesInspectionList);
-            
-            //Create a map by serial which is needed for printing seperate report for each serial number
-            if(!detailReport.getTransactionSequencesList().isEmpty()) {
-                Map<String, List<WorkOrderTravelerTransactionSequencesDTO>> transactionSequencesListBySerial = transactionSequencesList.stream().filter(x -> x.getSerialNumber() != null).collect(Collectors.groupingBy(WorkOrderTravelerTransactionSequencesDTO::getSerialNumber));
-                detailReport.setTransactionSequencesListBySerial(transactionSequencesListBySerial);
-            }
-            if(!detailReport.getProcesInspectionList().isEmpty()) {
-                Map<String, List<WorkOrderTravelerInProcessInspectionDTO>> procesInspectionListBySerial = procesInspectionList.stream().filter(x -> x.getSerialNumber() != null).collect(Collectors.groupingBy(WorkOrderTravelerInProcessInspectionDTO::getSerialNumber));
-                detailReport.setProcesInspectionListBySerial(procesInspectionListBySerial); 
-            }
-            
-            returnList1.add(detailReport);
-        }
-        
-        return returnList1;
+        return returnList;
     }
      
     public List<GWorkOrders> getGWorkOrderRepairNumList(String repairNumber, List<String> businessUnits) {
@@ -2646,7 +2625,7 @@ public class WorkOrderDAO extends BaseDAO {
         return gWorkOrders;
     }
 
-    private List<WorkOrderTravelerTransactionSequencesDTO> getWOTTransactionSequencesDetailReport(String workOrder, String businessUnit, Long stepOrder, String serialNumber) {
+    public List<WorkOrderTravelerTransactionSequencesDTO> getWOTTransactionSequencesDetailReport(String workOrder, String businessUnit, Long stepOrder, String serialNumber) {
 
         StringBuilder sb = new StringBuilder(2048);
 
@@ -2687,7 +2666,7 @@ public class WorkOrderDAO extends BaseDAO {
         return responseList;
     }
 
-    private List<WorkOrderTravelerInProcessInspectionDTO> getWOTInProcessInspectionDetailReport(String workOrder, String businessUnit, Long stepOrder, String serialNumber) {
+    public List<WorkOrderTravelerInProcessInspectionDTO> getWOTInProcessInspectionDetailReport(String workOrder, String businessUnit, Long stepOrder, String serialNumber) {
 
         StringBuilder sb = new StringBuilder(2048);
 

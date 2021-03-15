@@ -8,6 +8,8 @@
        desc: add find form for skills and instructor (Personnel) for class scheduling
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

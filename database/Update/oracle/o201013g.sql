@@ -8,6 +8,8 @@
        desc: Add new Label tables that store print label CSV data
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

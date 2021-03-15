@@ -1,4 +1,4 @@
-// LINT_TAG 8A39F94FFB2BC55FF6C469B6D0F6A0710A34D9D80E3C4D5CFE9A290E885F0F54
+// LINT_TAG 17F0257ED1986B49293A4AD2880C94DD6287234B15C5AE9283CA9A00D4AA2D66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import org.apache.commons.collections.map.HashedMap;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -123,9 +124,6 @@ public class ShopFloorDAO extends BaseDAO {
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-
-    @Autowired
-    private OperationDAO operationDAO;
 
     public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, String rStatus ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
@@ -617,7 +615,21 @@ public class ShopFloorDAO extends BaseDAO {
                 }
             }
         }
-        
+
+        //Create a HashMap to search into operation list
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<GOperation> operations = queryList(GOperation.class, conditions, session);
+
+        Map<String, Long> operationPkMap = new HashedMap();
+        for(GOperation operation : operations) {
+            String key = operation.getPlanNumber()
+                    + "_" + operation.getPlanRevision()
+                    + "_" + operation.getOperationCode()
+                    + "_" + operation.getBusinessUnit();
+            operationPkMap.put(key, Long.valueOf(operation.getGOperationPk()));
+        }
+
         List<GManufacturingPlan> manufacturingPlans = manufacturingPlanDAO.getManufacturingPlans(null, null, null, "A", businessUnits);
         for(SnSpecInstructions item : specificInstructions){
             for(SnSpecInstructionsExt itemExt: snSpecInstructionsExtList){
@@ -638,13 +650,18 @@ public class ShopFloorDAO extends BaseDAO {
                     break;
                 }
             }
-            GOperation op = operationDAO.getOperation(item.getOperationCode(),  item.getPlanNumber(), item.getPlanRevision(), businessUnits);
-            //If no plan specific instance is found, try to find operation instance with no plan details
-            if(op == null) {
-                op = operationDAO.getOperation(item.getOperationCode(), 0L,0L, businessUnits);
-            }
-            if(op != null) {
-                item.setGoperationPk(op.getGOperationPk());
+            String key = item.getPlanNumber() == null ? "0" : item.getPlanNumber().toString()
+                    + "_" + item.getPlanRevision()  == null ? "0" : item.getPlanRevision().toString()
+                    + "_" + item.getOperationCode()
+                    + "_" + item.getBusinessUnit();
+            String key0 = "0_0"
+                    + "_" + item.getOperationCode()
+                    + "_" + item.getBusinessUnit();
+
+            if(operationPkMap.containsKey(key)) {
+                item.setGoperationPk(operationPkMap.get(key).longValue());
+            } else if(operationPkMap.containsKey(key0)) {
+                item.setGoperationPk(operationPkMap.get(key0).longValue());
             }
         }
         

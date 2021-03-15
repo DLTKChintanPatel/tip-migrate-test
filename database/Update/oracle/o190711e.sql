@@ -8,6 +8,8 @@
        desc: Correct issue where SM query builder wasn't loading the Audit Type list
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

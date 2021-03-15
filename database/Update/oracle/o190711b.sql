@@ -8,6 +8,8 @@
        desc: Add staging table for location code interface
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

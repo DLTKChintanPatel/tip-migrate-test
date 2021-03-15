@@ -8,6 +8,8 @@
        desc: Make WORK_ORDER_NOTE_MTSN not nullable in STG_WORK_ORDER table.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

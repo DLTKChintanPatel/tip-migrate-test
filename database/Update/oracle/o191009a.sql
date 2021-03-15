@@ -8,6 +8,8 @@
        desc: Add Asset Family Option
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

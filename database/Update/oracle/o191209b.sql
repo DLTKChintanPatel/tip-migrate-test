@@ -9,6 +9,8 @@
        
 */
 
+set serveroutput on;
+
 --ORACLE
 
 

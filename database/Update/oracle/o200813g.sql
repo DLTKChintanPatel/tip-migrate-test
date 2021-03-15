@@ -8,6 +8,8 @@
        desc: Update CA and NC memo text search fields in QueryBuilder/QuickFind
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
