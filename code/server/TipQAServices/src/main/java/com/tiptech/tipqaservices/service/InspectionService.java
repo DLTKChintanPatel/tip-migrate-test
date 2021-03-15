@@ -1,4 +1,4 @@
-// LINT_TAG 61F535EE804E01E3FD0476905D414A90EE61661F8AD32C224432F91E86874C17
+// LINT_TAG 97EC62A2F18121A35405ABCD3CE133C99CCDD7CDDE3EC11D1CF98013EFF74C49
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1320,6 +1320,50 @@ public class InspectionService {
             inspectionDAO.saveIpRecord( ipRecord );
             if (isCreate) {
                 inspectionDAO.saveIpRecordToProc( ipRecord, req.getProcessCodeList() );
+            } else {
+                if (req.getIsFromIpMaintainance()) {
+                    List<IpRecordToProc> ipRecordToProcListFromDb = gProcessCodesDAO.getIpRecordToProcessCode(ipRecord.getIpsn());
+                    List<String> ipRecordToProcsList = req.getProcessCodeList();
+                    List<String> tempList = new ArrayList<>();
+                    if(!isNull(ipRecordToProcListFromDb)) {
+                        ipRecordToProcListFromDb.forEach((ipRecordToProcFromDb) -> {
+                            boolean found = false;
+                            for(int i = 0; i < ipRecordToProcsList.size() && !found; i++) {
+                                found = ((!isNullorEmpty(ipRecordToProcsList.get(i)) && ipRecordToProcsList.get(i).equals(ipRecordToProcFromDb.getProcessCode())));
+            }
+                            if (!found) {
+                                try {
+                                    gProcessCodesDAO.deleteObject(ipRecordToProcFromDb);
+                                } catch (Exception ex) {
+                                    java.util.logging.Logger.getLogger(InspectionService.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+                                }
+                            }
+                        });
+
+                        for (String ipRecordToProcess : ipRecordToProcsList) {
+                            boolean foundFromDB = false;
+                            IpRecordToProc fetchedIpRecordToProc = null;
+                            for (int k = 0; k < ipRecordToProcListFromDb.size() && !foundFromDB; k++) {
+                                if (ipRecordToProcListFromDb.get(k).getProcessCode().equals(ipRecordToProcess)){
+                                    fetchedIpRecordToProc = ipRecordToProcListFromDb.get(k);
+                                    foundFromDB = true;
+                                }
+                            }
+                            boolean isNew = isNull(fetchedIpRecordToProc);
+                            boolean canSave = false;
+                            if (isNew) {
+                                canSave = true;
+                                tempList.add(ipRecordToProcess);
+                            }
+                            if (!canSave) {
+                                continue;
+                            }
+                            if (isNew) {
+                                inspectionDAO.saveIpRecordToProc(ipRecord, tempList);
+                            }
+                        }
+                    }
+                }
             }
             if("S".equals(ipRecord.getInspStatus()) && (
                     !isNullorEmpty(ipRecord.getWorkOrder())
@@ -3852,7 +3896,10 @@ public class InspectionService {
     public IpFaiDetaillistResponseDTO getIpFaiDetailList ( IpFaiDetaillistRequestDTO req ) {
         IpFaiDetaillistResponseDTO response = new IpFaiDetaillistResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-        List<IpFirstReceipt> faiList = inspectionDAO.getIpFaiDetailList( businessUnits, req.getIpsn() );
+        //pulling ipRecord to get type. FAI should be pulling from part number and or op code depending on type settings.
+        IpRecord ipRecord = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn());
+        IpType ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit());
+        List<IpFirstReceipt> faiList = inspectionDAO.getIpFaiDetailList( businessUnits, ipType.getFirstArticleKeyRel(), ipRecord.getPartNumber(), ipRecord.getOperationCode());
         response.setFaiDetailList( faiList );
         return response;
     }
@@ -4235,7 +4282,8 @@ public class InspectionService {
             // check if my record 
             boolean foundMe = false;
             for ( IpFirstReceipt item : result ) {
-                if ( item.getIpFirstReceiptPk() == rec.getIpFirstReceiptPk() ) {
+                //allowing the creation of FAI if reinspect is true or partial FAI
+                if ( item.getIpFirstReceiptPk() == rec.getIpFirstReceiptPk() || "T".equals(item.getForceFiOnNextR()) || "P".equals(item.getFaiType())) {
                     foundMe = true;
                 }
             }
@@ -6872,6 +6920,7 @@ public class InspectionService {
                         if (StringUtils.isNotBlank(num.getDataCollection())) {
                             functionalTest = num.getDataCollection().trim();
                         }
+                        idx += 1;
                     }
                 }
                 if ("A".equals(crit.getAccountability()) && acceptanceReport == null) {
@@ -6882,6 +6931,7 @@ public class InspectionService {
                         if (StringUtils.isNotBlank(num.getDataCollection())) {
                             acceptanceReport = num.getDataCollection().trim();
                         }
+                        idx += 1;
                     }
                 }
             } else {
@@ -6919,6 +6969,7 @@ public class InspectionService {
                         if (StringUtils.isNotBlank(num.getDataCollection())) {
                             functionalTest = num.getDataCollection().trim();
                         }
+                        idx += 1;
                     }
                 }
                 if ("A".equals(crit.getAccountability()) && acceptanceReport == null) {
@@ -6929,6 +6980,7 @@ public class InspectionService {
                         if (StringUtils.isNotBlank(num.getDataCollection())) {
                             acceptanceReport = num.getDataCollection().trim();
                         }
+                        idx += 1;
                     }
                 }
             }

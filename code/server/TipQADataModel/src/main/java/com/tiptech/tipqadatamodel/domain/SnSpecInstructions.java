@@ -1,4 +1,4 @@
-// LINT_TAG 11C51D017A7739113470271B13C1FE72BA7A24EB10ACA2172E8D3DB54C252566
+// LINT_TAG 6A0C3748502C18B97DCC6D5BD118E6C76CC43954DAEFD53E79AD3EE42D304406
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import java.util.Comparator;
 import java.util.Date;
 
 /**
@@ -330,4 +332,9 @@ public class SnSpecInstructions extends DomainBase {
     public void setGoperationPk(long goperationPk) {
         this.goperationPk = goperationPk;
     }
+
+    public static Comparator<SnSpecInstructions> snSpecInstrucComparatorByStepSubStep = (snSpecInstructions1, snSpecInstructions2) ->
+            Comparator.comparingLong(SnSpecInstructions::getStepOrder)
+            .thenComparingLong(SnSpecInstructions::getStepOrderSub)
+            .compare(snSpecInstructions1, snSpecInstructions2);
 }

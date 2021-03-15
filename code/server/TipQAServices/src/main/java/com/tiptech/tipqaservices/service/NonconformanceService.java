@@ -2531,7 +2531,7 @@ public class NonconformanceService {
             String previousStatus ="";
             long ncPkTemp = 0;
             BigDecimal previousNcQtyNc = BigDecimal.ZERO;
-
+            String wasNcNonserial = null;
             if(req.isIsNcCreating()){
                 ncRecord = new Nonconform();
             } else if(req.isIsNcUpdating()){
@@ -2541,6 +2541,7 @@ public class NonconformanceService {
                     req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return req;
                 }else{
+                    wasNcNonserial = ncRecord.getNcSerials();
                     previousResp = ncRecord.getNcWhoResp();
                     previousStatus = ncRecord.getNcStatus();
                     ncPkTemp = ncRecord.getNonconformPk();
@@ -2722,6 +2723,10 @@ public class NonconformanceService {
                     //NCR qty updates for Serialized NC
                     BigDecimal ncQtyToNcr = this.getNcrQtyToUpdate(req.getSerialMaster(), ncRecord, req.isIsNcCreating(), req.isIsNcUpdating(), ncSerialMasterBeforeUpdates);
                     qtyNcr = ncQtyToNcr;
+                    if(wasNcNonserial != null && "F".equals(wasNcNonserial)) {
+                        //When non serialized NC changed to serialized NC
+                        qtyNcr = qtyNcr.subtract(previousNcQtyNc);
+                    }
                 } else {
                     //NCR qty updates for Nonserialized NC
                     BigDecimal ncQtyToNcr = ncRecord.getNcQtyNc();
@@ -2729,7 +2734,9 @@ public class NonconformanceService {
                     qtyNcr = getNcrQtyForNonserialNC(ncRecord, operationCode, stepOrder, stepOrderSub, qtyNcr);
                 }
 
-                if ((modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) && !qtyNcr.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
+                if (
+                        (modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) &&
+                                !qtyNcr.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
                     Date currentDBDate = dateUtils.getCurrentDBDate();
                     inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
                         ncRecord.getWorkOrder(),

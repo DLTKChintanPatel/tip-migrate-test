@@ -1,4 +1,4 @@
-// LINT_TAG 2A7F443FF019933B9242FF2F1984EF0174ADCBBA997D5E73872E012396B11556
+// LINT_TAG D56C4953364F163108F1972727D1C239AC98AD0A944C78A944C3BAADE15C6079
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,10 +25,12 @@ public class WorkOrderTravelerDetailReportDTO {
     private Long stepOrder;
     private Long stepOrderSub;
     private Long changeEventNum;
+    private Long gworkOrderOperStepsPk;
     private List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList;
     private List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList;
     private Map<String, List<WorkOrderTravelerInProcessInspectionDTO>> procesInspectionListBySerial;
     private Map<String, List<WorkOrderTravelerTransactionSequencesDTO>> transactionSequencesListBySerial;
+    private List<SnSpecInstructionsDTO> specInstructionList;
 
     public WorkOrderTravelerDetailReportDTO(Object[] element) {
         this.stepOrder = ((BigDecimal) element[0]).longValue();
@@ -39,6 +41,7 @@ public class WorkOrderTravelerDetailReportDTO {
         this.whoModified = (String) element[5];
         this.operationDesc = (String) element[6];
         this.changeEventNum = ((BigDecimal) element[7]).longValue();
+        this.gworkOrderOperStepsPk = element[8] != null ? ((BigDecimal) element[8]).longValue() : 0L;
     }
 
     public Long getChangeEventNum() {
@@ -143,5 +146,21 @@ public class WorkOrderTravelerDetailReportDTO {
 
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
+    }
+
+    public Long getGworkOrderOperStepsPk() {
+        return gworkOrderOperStepsPk;
+    }
+
+    public void setGworkOrderOperStepsPk(Long gworkOrderOperStepsPk) {
+        this.gworkOrderOperStepsPk = gworkOrderOperStepsPk;
+    }
+
+    public List<SnSpecInstructionsDTO> getSpecInstructionList() {
+        return specInstructionList;
+    }
+
+    public void setSpecInstructionList(List<SnSpecInstructionsDTO> specInstructionList) {
+        this.specInstructionList = specInstructionList;
     }
 }
