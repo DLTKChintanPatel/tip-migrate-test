@@ -1,15 +1,15 @@
-// LINT_TAG CECDF5D9D909572E919EF1A5866A6A596995D706E23AFA3FF67096B1D8414AEE
+// LINT_TAG 946EBF775D5EA49F75F41EA06E647E84C1F268EE6AB525F357BA85766B8DB9E0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
 import com.tiptech.tipqadatamodel.dao.FmeEscalationDAO;
 import com.tiptech.tipqadatamodel.dao.FmeTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.FmeVoidDAO;
-import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -28,6 +28,8 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.FmeApprovalCommentsAttachRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeApprovalCommentsAttachResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeListEscalationRequestDTO;
@@ -44,8 +46,6 @@ import com.tiptech.tipqadatamodel.dto.FmeVoidDTO;
 import com.tiptech.tipqadatamodel.dto.FmeVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeVoidRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -56,6 +56,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.FailureModeEffectsRequestDTO;
 import com.tiptech.tipqaservices.dto.FailureModeEffectsResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeActionHistoryListRequestDTO;
@@ -76,9 +78,6 @@ import com.tiptech.tipqaservices.dto.FmeReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTaskPlanSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignFmeRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -105,7 +104,6 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.InputStream;
-import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -1306,7 +1304,7 @@ public class FailureModeEffectsService extends BaseDAO {
                 canSave = true;
 
                 updateTaskPlan(taskPlanFromReq, taskPlanToSave, fmeType, req.getLoginId(), priorTaskPlan);
-                updateTaskPlanMemoText(taskPlanFromReq, isNew);
+//                updateTaskPlanMemoText(taskPlanFromReq, isNew);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
             } else {
@@ -1314,20 +1312,22 @@ public class FailureModeEffectsService extends BaseDAO {
                 BeanUtils.copyProperties(taskPlanOrig, taskPlanToSave);
 
                 updateTaskPlan(taskPlanFromReq, taskPlanOrig, fmeType, req.getLoginId(), priorTaskPlan);
-                updateTaskPlanMemoText(taskPlanFromReq, isNew);
+//                updateTaskPlanMemoText(taskPlanFromReq, isNew);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
 
                 String[] excludedProperties = {"fmeTaskPlanPk", "nextEscDate", "dateModified", "isResultTextRevised", "isTaskPlanTextRevised", "revision"};
                 boolean recordModified = PropertyHelper.isModified(taskPlanOrig, taskPlanToSave, false, excludedProperties);
 
-                canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsResultTextRevised())) || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
+                canSave = recordModified;
+//                canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsResultTextRevised())) || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
             }
 
             taskComplete = "T".equals(taskPlanFromReq.getTaskCompleting());
 
             // Send email when previous task is completed
-            if (priorTaskCompleted && "T".equals(fmeType.getSendTaskEmailPrior()) && "F".equals(taskPlanToSave.getIsHeader()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
+            if (priorTaskCompleted && "T".equals(fmeType.getSendTaskEmailPrior()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
+//            if (priorTaskCompleted && "T".equals(fmeType.getSendTaskEmailPrior()) && "F".equals(taskPlanToSave.getIsHeader()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
                 // notificationTemplateService.writeEmailRecordForFme(fmeRecord, fmeType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave, false); //TODO: Add notification template support
             }
 
@@ -1378,7 +1378,7 @@ public class FailureModeEffectsService extends BaseDAO {
             taskPlanFromReq.setNextEscDate(null);
             taskPlanFromReq.setLastEscLoginid(null);
             taskPlanFromReq.setTaskComplete("T");
-            taskPlanFromReq.setPercentComplete(BigDecimal.valueOf(100));
+//            taskPlanFromReq.setPercentComplete(BigDecimal.valueOf(100));
             taskPlanFromReq.setDateCompleted(dateToday);
             taskPlanFromReq.setCompletedBy(loginId);
         }
@@ -1389,7 +1389,7 @@ public class FailureModeEffectsService extends BaseDAO {
             taskPlanFromReq.setDateCompleted(null);
             taskPlanFromReq.setLastEscLoginid(null);
             taskPlanFromReq.setTaskComplete("F");
-            taskPlanFromReq.setPercentComplete(BigDecimal.ZERO);
+//            taskPlanFromReq.setPercentComplete(BigDecimal.ZERO);
             if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && fmeType.getEscNotifyWp() != null) {
                 Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
                 taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, fmeType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
@@ -1401,27 +1401,27 @@ public class FailureModeEffectsService extends BaseDAO {
             if (fmeType.getEscNotifyWp() != null) {
                 taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), fmeType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
-            taskPlanFromReq.setScheduledStartDate(dateToday);
+//            taskPlanFromReq.setScheduledStartDate(dateToday);
         }
     }
 
-    private void updateTaskPlanMemoText(FmeTaskPlanDTO taskPlan, boolean isNew) {
-        if ("T".equals(taskPlan.getIsTaskPlanTextRevised())) {
-            String memoText = taskPlan.getTaskPlanText();
-            if (isNew) {
-                MemoRequestDTO memoReq = new MemoRequestDTO();
-                memoReq.setModuleType("G");
-                memoReq.setMtsn(taskPlan.getTaskPlanMtsn());
-                memoReq.setrStatus("A");
-                memoText = memoService.getMemoText(memoReq, taskPlan.getBusinessUnit()).getMemoHtml();
-                taskPlan.setTaskPlanMtsn(0L);
-            }
-            taskPlan.setTaskPlanMtsn(memoService.saveMemo("FME", taskPlan.getBusinessUnit(), memoText, taskPlan.getTaskPlanMtsn()));
-        }
-        if ("T".equals(taskPlan.getIsResultTextRevised())) {
-            taskPlan.setResultMtsn(memoService.saveMemo("FME", taskPlan.getBusinessUnit(), taskPlan.getTaskResultText(), taskPlan.getResultMtsn()));
-        }
-    }
+//    private void updateTaskPlanMemoText(FmeTaskPlanDTO taskPlan, boolean isNew) {
+//        if ("T".equals(taskPlan.getIsTaskPlanTextRevised())) {
+//            String memoText = taskPlan.getTaskPlanText();
+//            if (isNew) {
+//                MemoRequestDTO memoReq = new MemoRequestDTO();
+//                memoReq.setModuleType("G");
+//                memoReq.setMtsn(taskPlan.getTaskPlanMtsn());
+//                memoReq.setrStatus("A");
+//                memoText = memoService.getMemoText(memoReq, taskPlan.getBusinessUnit()).getMemoHtml();
+//                taskPlan.setTaskPlanMtsn(0L);
+//            }
+//            taskPlan.setTaskPlanMtsn(memoService.saveMemo("FME", taskPlan.getBusinessUnit(), memoText, taskPlan.getTaskPlanMtsn()));
+//        }
+//        if ("T".equals(taskPlan.getIsResultTextRevised())) {
+//            taskPlan.setResultMtsn(memoService.saveMemo("FME", taskPlan.getBusinessUnit(), taskPlan.getTaskResultText(), taskPlan.getResultMtsn()));
+//        }
+//    }
 
     public FmeActionHistoryListResponseDTO getFmeActionHistoryList(FmeActionHistoryListRequestDTO request) {
         FmeActionHistoryListResponseDTO response = new FmeActionHistoryListResponseDTO();

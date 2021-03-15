@@ -1,11 +1,11 @@
-// LINT_TAG 950DD778B23275060B3995033DA0D95AA0628A906535A96EFFA5A01D36223D5C
+// LINT_TAG B9E4A4F46804BEBD8D53DCBD030A97E54E9C6E0F7E6F544BFBF55A35B8B42D5D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
 import com.tiptech.tipqadatamodel.dao.FmeProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
-import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -17,21 +17,23 @@ import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.FmeListResultDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessingReportDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessreportHeaderContentDTO;
 import com.tiptech.tipqadatamodel.dto.FmeReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDataSourceDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTaskPlanReportDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeClosureReportDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataGetResponseDTO;
@@ -39,8 +41,6 @@ import com.tiptech.tipqaservices.dto.FmeProcessReportDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeProcessReportUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -59,7 +59,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -506,21 +505,22 @@ public class FailureModeEffectsReportService extends BaseDAO {
 
             int result = fmeTaskPlan1.getTaskSequence().compareTo(fmeTaskPlan2.getTaskSequence());
             if(result == 0) {
-                if(isNull(fmeTaskPlan1.getScheduledStartDate()) && isNull(fmeTaskPlan2.getScheduledStartDate())
-                || isNull(fmeTaskPlan2.getScheduledStartDate())){
-                    result = 0;
-                }
-                else if(isNull(fmeTaskPlan1.getScheduledStartDate())){
-                    result = 1;
-                }else{
-                    result = fmeTaskPlan1.getScheduledStartDate().compareTo(fmeTaskPlan2.getScheduledStartDate());
-                }
+//                if(isNull(fmeTaskPlan1.getScheduledStartDate()) && isNull(fmeTaskPlan2.getScheduledStartDate())
+//                || isNull(fmeTaskPlan2.getScheduledStartDate())){
+//                    result = 0;
+//                }
+//                else if(isNull(fmeTaskPlan1.getScheduledStartDate())){
+//                    result = 1;
+//                }else{
+//                    result = fmeTaskPlan1.getScheduledStartDate().compareTo(fmeTaskPlan2.getScheduledStartDate());
+//                }
 
             }
             return result;
         };
         Collections.sort(fmeTaskPlansFromDb, comparator);
-        response.setFmeSummaryList(getFmeSummary(fmeTaskPlansFromDb));
+        response.setFmeSummaryList(new ArrayList<>());
+//        response.setFmeSummaryList(getFmeSummary(fmeTaskPlansFromDb));
         if(includeDetail){
             response.setFmeTreeList(getFmeTaskPlanTreelist(fmeTaskPlansFromDb, fmeRecord, attachmentList));
         }else{
@@ -529,17 +529,17 @@ public class FailureModeEffectsReportService extends BaseDAO {
         fmeTaskPlanData.add(response);
     }
 
-    List<FmeTaskPlanReportDTO> getFmeSummary(List<FmeTaskPlan> fmeTaskPlansFromDb ){
-        List<FmeTaskPlan> fmeHeaderList = fmeTaskPlansFromDb.stream().filter(x->"T".equals(x.getIsHeader())).collect(Collectors.toList());
-        List<FmeTaskPlanReportDTO> fmeSummaryList = new ArrayList<>();
-        for(FmeTaskPlan fmeTaskPlan : fmeHeaderList){
-            FmeTaskPlanReportDTO row = new FmeTaskPlanReportDTO();
-            copyProperties(fmeTaskPlan, row);
-            row.setTaskStatus(getTaskStatus(fmeTaskPlansFromDb, fmeTaskPlan));
-            fmeSummaryList.add(row);
-        }
-        return fmeSummaryList;
-    }
+//    List<FmeTaskPlanReportDTO> getFmeSummary(List<FmeTaskPlan> fmeTaskPlansFromDb ){
+//        List<FmeTaskPlan> fmeHeaderList = fmeTaskPlansFromDb.stream().filter(x->"T".equals(x.getIsHeader())).collect(Collectors.toList());
+//        List<FmeTaskPlanReportDTO> fmeSummaryList = new ArrayList<>();
+//        for(FmeTaskPlan fmeTaskPlan : fmeHeaderList){
+//            FmeTaskPlanReportDTO row = new FmeTaskPlanReportDTO();
+//            copyProperties(fmeTaskPlan, row);
+//            row.setTaskStatus(getTaskStatus(fmeTaskPlansFromDb, fmeTaskPlan));
+//            fmeSummaryList.add(row);
+//        }
+//        return fmeSummaryList;
+//    }
 
     List<FmeTaskPlanReportDTO> getFmeTaskPlanTreelist(List<FmeTaskPlan> fmeTaskPlansFromDb,
                                                       FmeRecord fmeRecord, List<Long> attachmentList) throws SQLException {
@@ -548,38 +548,40 @@ public class FailureModeEffectsReportService extends BaseDAO {
         for (FmeTaskPlan fmeTaskPlan : fmeTaskPlansFromDb) {
             FmeTaskPlanReportDTO row = new FmeTaskPlanReportDTO();
             copyProperties(fmeTaskPlan, row);
-            row.setTaskPlanText(getTextForFmeReport(fmeTaskPlan.getTaskPlanMtsn(), fmeRecord.getBusinessUnit(), true));
-            row.setResultsText(getTextForFmeReport(fmeTaskPlan.getResultMtsn(), fmeRecord.getBusinessUnit(), true));
+//            row.setTaskPlanText(getTextForFmeReport(fmeTaskPlan.getTaskPlanMtsn(), fmeRecord.getBusinessUnit(), true));
+//            row.setResultsText(getTextForFmeReport(fmeTaskPlan.getResultMtsn(), fmeRecord.getBusinessUnit(), true));
 
             // attachments
-            if (!isNull(fmeTaskPlan.getAttachGrpResult()) && (fmeTaskPlan.getAttachGrpResult() > 0)) {
-                attachmentList.add(fmeTaskPlan.getAttachGrpResult());
-                row.setResultsAttachmentsNames(reportService.getAttachmentFileNameList(fmeTaskPlan.getAttachGrpResult(), fmeTaskPlan.getBusinessUnit(), "A", "FME"));
-            }
-            if (!isNull(fmeTaskPlan.getAttachGrpTaskPlan()) && (fmeTaskPlan.getAttachGrpTaskPlan() > 0)) {
-                attachmentList.add(fmeTaskPlan.getAttachGrpTaskPlan());
-                row.setInstructionAttachmentsNames(reportService.getAttachmentFileNameList(fmeTaskPlan.getAttachGrpTaskPlan(), fmeTaskPlan.getBusinessUnit(), "A", "FME"));
-            }
+//            if (!isNull(fmeTaskPlan.getAttachGrpResult()) && (fmeTaskPlan.getAttachGrpResult() > 0)) {
+//                attachmentList.add(fmeTaskPlan.getAttachGrpResult());
+//                row.setResultsAttachmentsNames(reportService.getAttachmentFileNameList(fmeTaskPlan.getAttachGrpResult(), fmeTaskPlan.getBusinessUnit(), "A", "FME"));
+//            }
+//            if (!isNull(fmeTaskPlan.getAttachGrpTaskPlan()) && (fmeTaskPlan.getAttachGrpTaskPlan() > 0)) {
+//                attachmentList.add(fmeTaskPlan.getAttachGrpTaskPlan());
+//                row.setInstructionAttachmentsNames(reportService.getAttachmentFileNameList(fmeTaskPlan.getAttachGrpTaskPlan(), fmeTaskPlan.getBusinessUnit(), "A", "FME"));
+//            }
             response.add(row);
         }
 
         return response;
     }
 
-    private String getTaskStatus(List<FmeTaskPlan> fmeTaskPlansFromDb, FmeTaskPlan headerTask){
-        int index = fmeTaskPlansFromDb.indexOf(headerTask);
-        boolean late = false;
-        Date currentDate = dateUtils.getCurrentDBDate();
-        for(int i=index + 1; i< fmeTaskPlansFromDb.size() && !"T".equals(fmeTaskPlansFromDb.get(i).getIsHeader()); i++){
-            FmeTaskPlan subTask = fmeTaskPlansFromDb.get(i);
-            if("F".equals(subTask.getTaskComplete()) && !isNull(subTask.getDateActionDue()) && currentDate.after(subTask.getDateActionDue())
-                    && (isNull(subTask.getDateExtended()) || currentDate.after(subTask.getDateExtended()))){
-                late = true;
-                break;
-            }
-        }
-        return late ? "Late" : "Ontime";
-    }
+//    private String getTaskStatus(List<FmeTaskPlan> fmeTaskPlansFromDb){
+////    private String getTaskStatus(List<FmeTaskPlan> fmeTaskPlansFromDb, FmeTaskPlan headerTask){
+////        int index = fmeTaskPlansFromDb.indexOf(headerTask);
+//        boolean late = false;
+//        Date currentDate = dateUtils.getCurrentDBDate();
+//        for(int i=0; i< fmeTaskPlansFromDb.size(); i++){
+////        for(int i=index + 1; i< fmeTaskPlansFromDb.size() && !"T".equals(fmeTaskPlansFromDb.get(i).getIsHeader()); i++){
+//            FmeTaskPlan subTask = fmeTaskPlansFromDb.get(i);
+//            if("F".equals(subTask.getTaskComplete()) && !isNull(subTask.getDateActionDue()) && currentDate.after(subTask.getDateActionDue())
+//                    && (isNull(subTask.getDateExtended()) || currentDate.after(subTask.getDateExtended()))){
+//                late = true;
+//                break;
+//            }
+//        }
+//        return late ? "Late" : "Ontime";
+//    }
 
     private List<DataSegmentForReportDTO> getCustomDataForFmeScreen(long fmeTypePk, long typeRev, String screenName, long fmeSn,
                                                                     String businessUnit, List<Long> attachmentList) throws SQLException {

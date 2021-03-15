@@ -3,13 +3,18 @@
 <!-- Generated Mar 28, 2019 6:13:00 PM -->
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.FmeTaskPlanHist" optimistic-lock="version" table="FME_TASK_PLAN_HIST">
-        <comment></comment>
-        <id name="FmeTaskPlanHistPk" type="long">
+        <comment>FME Task Planning History table.</comment>
+        <id name="fmeTaskPlanHistPk" type="long">
             <column name="FME_TASK_PLAN_HIST_PK" precision="10" scale="0"/>
             <generator class="native">
                 <param name="sequence">FME_TASK_PLAN_HIST_SEQ</param>
             </generator>
         </id>
+        <property name="fmeTaskPlanPk" type="long">
+            <column name="FME_TASK_PLAN_PK" precision="10" scale="0">
+                <comment>FME Task Planning table row primary key</comment>
+            </column>
+        </property>
         <property name="tpsn" type="long">
             <column name="TPSN" precision="10" scale="0" not-null="true">
                 <comment>The Task Plan Serial Number.</comment>
@@ -31,29 +36,104 @@
                     system.</comment>
             </column>
         </property>
-        <property name="taskCode" type="string">
-            <column name="TASK_CODE" length="10">
-                <comment>A alphanumeric field referring the task code.</comment>
+        <property name="item" type="string">
+            <column name="ITEM" length="30">
+                <comment>An alphanumeric field referring to the Item.</comment>
             </column>
         </property>
-        <property name="taskDesc" type="string">
-            <column name="TASK_DESC" length="50">
-                <comment>Description of the task code.</comment>
+        <property name="functions" type="string">
+            <column name="FUNCTIONS" length="30">
+                <comment>An alphanumeric field referring to the Functions.</comment>
             </column>
         </property>
-        <property name="taskPlanMtsn" type="java.lang.Long">
-            <column name="TASK_PLAN_MTSN" precision="10" scale="0">
-                <comment>A numerical value used to reference the Task Plan memo field.</comment>
+        <property name="requirements" type="string">
+            <column name="REQUIREMENTS" length="30">
+                <comment>An alphanumeric field referring to the Requirements.</comment>
             </column>
         </property>
-        <property name="attachGrpTaskPlan" type="long">
-            <column name="ATTACH_GRP_TASK_PLAN" precision="10" scale="0" not-null="true">
-                <comment>Attachment Group: A numeric value used to reference the Task Plan attachment information.</comment>
+        <property name="failureMode" type="string">
+            <column name="FAILURE_MODE" length="60">
+                <comment>An alphanumeric field referring to the Failure Mode.</comment>
             </column>
         </property>
-        <property name="isTaskPlanTextRevised" type="string">
-            <column name="IS_TASK_PLAN_TEXT_REVISED" length="1" not-null="true">
-                <comment>Is Task Plan Text Revised: When set (T)rue this field indicates that the text field of a memo has been modified.</comment>
+        <property name="effects" type="string">
+            <column name="EFFECTS" length="60">
+                <comment>An alphanumeric field referring to the Effects.</comment>
+            </column>
+        </property>
+        <property name="severity" type="java.lang.Long">
+            <column name="SEVERITY" precision="10" scale="0">
+                <comment>A 1-10 numeric field referring to the Severity.</comment>
+            </column>
+        </property>
+        <property name="klass" type="string">
+            <column name="CLASS" length="1">
+                <comment>An A/B/C/D field referring to the Task Plan class.</comment>
+            </column>
+        </property>
+        <property name="causes" type="string">
+            <column name="CAUSES" length="60">
+                <comment>An alphanumeric field referring to the Causes.</comment>
+            </column>
+        </property>
+        <property name="preventionControl" type="string">
+            <column name="PREVENTION_CONTROL" length="60">
+                <comment>An alphanumeric field referring to the Prevention Control.</comment>
+            </column>
+        </property>
+        <property name="occurrence" type="java.lang.Long">
+            <column name="OCCURRENCE" precision="10" scale="0">
+                <comment>A 1-10 numeric field referring to the Occurrence.</comment>
+            </column>
+        </property>
+        <property name="detectionControl" type="string">
+            <column name="DETECTION_CONTROL" length="60">
+                <comment>An alphanumeric field referring to the Detection Control.</comment>
+            </column>
+        </property>
+        <property name="detection" type="java.lang.Long">
+            <column name="DETECTION" precision="10" scale="0">
+                <comment>A 1-10 numeric field referring to Detection.</comment>
+            </column>
+        </property>
+        <property name="caRequired" type="string">
+            <column name="CA_REQUIRED" length="1" not-null="true" default="F">
+                <comment>A T/F field referring to CA Required</comment>
+            </column>
+        </property>
+        <property name="canumber" type="string">
+            <column name="CANUMBER" length="10">
+                <comment>An alphanumeric field referring to the linked CA number</comment>
+            </column>
+        </property>
+        <property name="rpn" type="java.lang.Long">
+            <column name="RPN" precision="10" scale="0">
+                <comment>A numeric field referring to RPN.</comment>
+            </column>
+        </property>
+        <property name="action" type="string">
+            <column name="Action" length="60">
+                <comment>An alphanumeric field referring to the Action.</comment>
+            </column>
+        </property>
+        <property name="reEvalSeverity" type="java.lang.Long">
+            <column name="RE_EVAL_SEVERITY" precision="10" scale="0">
+                <comment>A 1-10 numeric field referring to Re-Evaluation Severity.</comment>
+            </column>
+        </property>
+        <property name="reEvalOccurrence" type="java.lang.Long">
+            <column name="RE_EVAL_OCCURRENCE" precision="10" scale="0">
+                <comment>A 1-10 numeric field referring to Re-Evaluation Occurrence.</comment>
+            </column>
+        </property>
+        <property name="reEvalDetection" type="java.lang.Long">
+            <column name="RE_EVAL_DETECTION" precision="10" scale="0">
+                <comment>A 1-10 numeric field referring to Re-Evaluation Detection.</comment>
+            </column>
+        </property>
+        <property name="reEvalRpn" type="java.lang.Long">
+            <column name="RE_EVAL_RPN" precision="10" scale="0">
+                <comment>A numeric field referring to Re-Evaluation RPN.</comment>
             </column>
         </property>
         <property name="taskComplete" type="string">
@@ -71,21 +151,6 @@
                 <comment>Completed By: The Login ID of the person who completed the record.</comment>
             </column>
         </property>
-        <property name="inspectComplete" type="string">
-            <column name="INSPECT_COMPLETE" length="1" not-null="true">
-                <comment>A (T)rue or (F)alse field which indicates if the Completed Task has been inspected.</comment>
-            </column>
-        </property>
-        <property name="dateInspected" type="timestamp">
-            <column name="DATE_INSPECTED" length="7">
-                <comment>The Date the record was Inspected.</comment>
-            </column>
-        </property>
-        <property name="inspectedBy" type="string">
-            <column name="INSPECTED_BY" length="8">
-                <comment>The Login ID of the person who inspected the record.</comment>
-            </column>
-        </property>
         <property name="revision" type="long">
             <column name="REVISION" precision="10" scale="0" not-null="true">
                 <comment>Revision: Numerical revision of the document.</comment>
@@ -99,16 +164,6 @@
         <property name="dateModified" type="timestamp">
             <column name="DATE_MODIFIED" length="7">
                 <comment>Date Revised: The date the revision was posted to the system.</comment>
-            </column>
-        </property>
-        <property name="taskId" type="java.lang.Long">
-            <column name="TASK_ID" precision="10" scale="0">
-                <comment>A numeric field referring the task id.</comment>
-            </column>
-        </property>
-        <property name="predecessorId" type="java.lang.Long">
-            <column name="PREDECESSOR_ID" precision="10" scale="0">
-                <comment>A numeric field referring the predecessor id.</comment>
             </column>
         </property>
         <property name="assignTo" type="string">
@@ -141,85 +196,19 @@
                 <comment>The last Login ID that was sent an escalation message on this document. This field will be null until the first escalation occurs.</comment>
             </column>
         </property>
-        <property name="taskSequence" type="java.lang.Long">
-            <column name="TASK_SEQUENCE" precision="10" scale="0">
-                <comment>The numeric sequence (sort order) of tasks in an FME Task Plan.</comment>
-            </column>
-        </property>
-        <property name="resultMtsn" type="java.lang.Long">
-            <column name="RESULT_MTSN" precision="10" scale="0">
-                <comment>A numerical value used to reference the Criteria Results or FME Task Plan memo field.</comment>
-            </column>
-        </property>
-        <property name="attachGrpResult" type="long">
-            <column name="ATTACH_GRP_RESULT" precision="10" scale="0" not-null="true">
-                <comment>A numeric value used to reference the FME Task Plan Result Attachment information</comment>
-            </column>
-        </property>
-        <property name="isResultTextRevised" type="string">
-            <column name="IS_RESULT_TEXT_REVISED" length="1" not-null="true">
-                <comment>Is NC Task Plan Result Text Revised?: When set (T)rue this field indicates that the text field of a memo has been modified.</comment>
-            </column>
-        </property>
-        <property name="escsn" type="java.lang.Long">
-            <column name="ESCSN" precision="10" scale="0"/>
-        </property>
-        <property name="isHeader" type="string">
-            <column name="IS_HEADER" length="1" not-null="true">
-                <comment>A (T)rue or (F)alse field which indicates if the task plan is header task.</comment>
-            </column>
-        </property>
-        <property name="percentComplete" type="big_decimal">
-            <column name="PERCENT_COMPLETE" precision="4" scale="1">
-                <comment>A numeric field indicating the percentage amount of the completion.</comment>
-            </column>
-        </property>
-        <property name="scheduledStartDate" type="timestamp">
-            <column name="SCHEDULED_START_DATE" length="7">
-                <comment>The Date when the task is scheduled to start.</comment>
-            </column>
-        </property>
-        <property name="riskAssessmentLevel" type="string">
-            <column name="RISK_ASSESSMENT_LEVEL" length="20">
-                <comment>An alphanumeric field refering to the Risk Assessment level</comment>
-            </column>
-        </property>
-        <property name="occurrence" type="big_decimal">
-            <column name="OCCURRENCE" precision="10" scale="0">
-                <comment>A numeric field refering to Likelihood of Occurrence</comment>
-            </column>
-        </property>
-        <property name="organization" type="big_decimal">
-            <column name="ORGANIZATION" precision="10" scale="0">
-                <comment>A numeric field refering to Impact to the Organization</comment>
-            </column>
-        </property>
-        <property name="effectiveness" type="big_decimal">
-            <column name="EFFECTIVENESS" precision="10" scale="0">
-                <comment>A numeric field refering to Controls Effectiveness Rating</comment>
-            </column>
-        </property>
         <property name="daysRequired" type="long">
             <column name="DAYS_REQUIRED" precision="4" scale="0">
                 <comment>A numeric field refering to Days Required .</comment>
             </column>
         </property>
-        <property name="fmeTaskPlanPk" type="long">
-            <column name="FME_TASK_PLAN_PK" precision="10" scale="0" not-null="true">
-                <comment>A numeric field refering the pk of the FME_TASK_PLAN table record.</comment>
+        <property name="taskSequence" type="java.lang.Long">
+            <column name="TASK_SEQUENCE" precision="10" scale="0">
+                <comment>The numeric sequence (sort order) of tasks in an FME Task Plan.</comment>
             </column>
         </property>
-        <property name="riskDesc" type="string">
-            <column name="RISK_DESC" length="60">
-                <comment>An alphanumeric field describing Risk Assessment level</comment>
-            </column>
+        <property name="escsn" type="java.lang.Long">
+            <column name="ESCSN" precision="10" scale="0"/>
         </property>
-        <property name="riskMitigations" type="string">
-            <column name="RISK_MITIGATIONS" length="60">
-                <comment>An alphanumeric field describing Risk Mitigations</comment>
-            </column>
-        </property>
-
     </class>
 
     <database-object>
