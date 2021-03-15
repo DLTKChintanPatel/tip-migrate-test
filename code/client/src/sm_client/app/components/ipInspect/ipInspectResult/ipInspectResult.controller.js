@@ -929,16 +929,18 @@ class IpInspectResultController extends IpInspectController {
         this.setHasChanged();
     }
 
-    completionsClick (ignoreRequiredToolValidation) {
-        $log.info( "completionsClick openQuantity: ", this.quantities.openQuantity );
-        if ( this.quantities.openQuantity < 1 ) {
+    completionsClick(ignoreRequiredToolValidation, ignorePassFailValidation) {
+        $log.info("completionsClick openQuantity: ", this.quantities.openQuantity);
+        if (this.quantities.openQuantity < 1) {
             if (ignoreRequiredToolValidation || this.domain.ipSetup.toolNumbersEntered === 'N'
                 || this.validateRequiredTools(false)) {
-                if ( this.completionValidations() == true ) {
-                    //check Open nc's then save
-                    this.checkOpenNc();
-                } else {
-                    angular.element( '#ipWarningMessageResult' ).modal( 'show' );
+                if (ignorePassFailValidation || this.performPassFailValidation(false)) {
+                    if (this.completionValidations() == true) {
+                        //check Open nc's then save
+                        this.checkOpenNc();
+                    } else {
+                        angular.element('#ipWarningMessageResult').modal('show');
+                    }
                 }
             }
         } else {
@@ -953,6 +955,26 @@ class IpInspectResultController extends IpInspectController {
         this.setHasChanged();
     }
 
+    performPassFailValidation(warnContinue) {
+        let isValid = true;
+        //Check for Req Pass Fail Validation
+        if (("M" == this.inspectionData.ipTypeObj.reqPassFail)) {
+            let specificCriteriaList = this.domain.inspectDetails.specificCriteriaDTOList;
+            let failedCritCodes = this.requirePassFailValidation(specificCriteriaList);
+            if (failedCritCodes.length > 0) {
+                isValid = false;
+                let warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCritCodes);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.completionsClick(true, true);
+                        }
+                    });
+            }
+
+        }
+        return isValid;
+    }
     //Validate required tools usage
     validateRequiredTools(warnContinue) {
         let isValid = true;
@@ -1132,6 +1154,7 @@ class IpInspectResultController extends IpInspectController {
 
         //Check for Req Pass Fail Validation
         if (("M" == this.inspectionData.ipTypeObj.reqPassFail) || ("P" == this.inspectionData.ipTypeObj.reqPassFail)) {
+
             let failedCritCodes = this.requirePassFailValidation(this.inspectionData.specificCriteriaDTOList);
             if (failedCritCodes.length > 0) {
                 if ("M" == this.inspectionData.ipTypeObj.reqPassFail) {
@@ -1257,10 +1280,16 @@ class IpInspectResultController extends IpInspectController {
         if ( "F" == this.inspectionData.ipRec.iptype &&
                 "T" == this.domain.inspectDetails.ipTypeObj.firstReceipt &&
                 "A" == this.domain.inspectDetails.ipTypeObj.faiProcessType ) {
+            let hasFailedCriteria = false;
+            for (let result of this.inspectionData.specificCriteriaDTOList) {
+                if (result.failQty && result.failQty > 0) {
+                    hasFailedCriteria = true;
+                }
+            }
             // populate data
             this.faiComplete = true;
             this.faiPartType = "D";
-            this.faiFaiType = "F";
+            this.faiFaiType = hasFailedCriteria ? "P" : "F";
             if ( this.inspectionData.ipRec.lotQty == 1 &&
                   this.inspectionData.serialList != null &&
                   this.inspectionData.serialList.length == 1
@@ -2797,7 +2826,14 @@ class IpInspectResultController extends IpInspectController {
     }
 
     openIpNcHist () {
-        this.scope.$emit("OPEN_IP_NC_HIST");
+        this.findFormLoaded.ipNcHistory = true;
+        this.timeout(() => {
+            this.scope.$emit("OPEN_IP_NC_HIST");
+        }, 0);
+    }
+
+    closeHistoryModal() {
+        this.findFormLoaded.ipNcHistory = false;
     }
 
     canCreateConfiguration ( selectedRows ) {

@@ -649,7 +649,7 @@ class IpInspectInspectController extends IpInspectController {
                 // if (self.inspectionData.ipRec.isSerialized == 'T' && !overrideNoEdit) {
                 //     e.cancel = true;
                 // }
-                if ((e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1 || e.data.sampleSize == 1)))
+                if ((e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1)))
                             && !overrideNoEdit) {
                     e.cancel = true;
                 }
@@ -1115,6 +1115,7 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     faiDetailOpen () {
+        angular.element( '#ipFaiDetail' ).modal( 'show' );
         this.ipFaiDetailGridConfig = this.getFaiGridConfig( this.vari[0] );
         this.getFaiDetailList();
     }
@@ -1131,7 +1132,6 @@ class IpInspectInspectController extends IpInspectController {
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.ipFaiDetailGridData = data.faiDetailList;
-                angular.element( '#ipFaiDetail' ).modal( 'show' );
             }
         } );
     }

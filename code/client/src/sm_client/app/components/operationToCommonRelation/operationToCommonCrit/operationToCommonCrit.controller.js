@@ -160,7 +160,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.relationDataEdited = true;
                                 },
                             });
@@ -343,7 +343,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
     saveOperationToCommonCrit(row) {
         let params = {
             "operationCode":       this.domain.currentSelectedOperationRecord.operationCode,
-            "criteriaCode":        row.criteriaCode,
+            "criteriaCode":        row.criteriaCode.toUpperCase(),
             "critCodeOrder":       row.critCodeOrder ? row.critCodeOrder : null,
             "warehouse":           row.warehouse ? row.warehouse : null,
             "businessUnit":        row.businessUnit,

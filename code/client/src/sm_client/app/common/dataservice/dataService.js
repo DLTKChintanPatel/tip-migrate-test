@@ -1,5 +1,5 @@
 
-// LINT_TAG 616790EA062C1EAC997F2D7B8936EF6CBD78854A27866E9A5F3E25486323552
+// LINT_TAG 36C2AB203F4FCA9A567EA6836AD85EBBAFD2CEDEB4EF3DD059031B59E693A737
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9658,6 +9658,10 @@ class DataService {
 
     getDataSegmentExportListing(params) {
         return this.doPut('sf/getDataSegmentExportListing', params);
+    }
+
+    getProcessCodeByOperationStep(params) {
+        return this.doPut('ip/getProcessCodeByOperationStep', params);
     }
 
     static factory($q, $http, restService) {

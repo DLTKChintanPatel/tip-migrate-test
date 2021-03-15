@@ -1,4 +1,4 @@
-// LINT_TAG F4B2D86CAC3B1CA99FE5C68843451BBE53181D4929A3131E937FE3A8A2F27C8C
+// LINT_TAG AE8936E48E52DAA483068380A269C1B918360E57A7B9EBC328795C58E4BC885C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1007,30 +1007,32 @@ class IpInspectController extends ComponentController {
                 "maxlength":         "15"
             },
             {
-                "id":               "stepOrder",
-                "elementType":      "searchablenumber",
-                "displayLabelID":   "STEP_ORDER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSourceName":   "newRec",
-                "bindValue":        "stepOrder",
-                "ngClickEventName": "openStepSubStepFindForm",
-                "maxlength":        "10"
+                "id":                "stepOrder",
+                "elementType":       "searchablenumber",
+                "displayLabelID":    "STEP_ORDER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "newRec",
+                "bindValue":         "stepOrder",
+                "ngClickEventName":  "openStepSubStepFindForm",
+                "ngChangeEventName": "operationStepChanged",
+                "maxlength":         "10"
             },
             {
-                "id":               "stepOrderSub",
-                "elementType":      "searchablenumber",
-                "displayLabelID":   "SUB_STEP_ORDER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSourceName":   "newRec",
-                "bindValue":        "stepOrderSub",
-                "ngClickEventName": "openStepSubStepFindForm",
-                "maxlength":        "10"
+                "id":                "stepOrderSub",
+                "elementType":       "searchablenumber",
+                "displayLabelID":    "SUB_STEP_ORDER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "newRec",
+                "bindValue":         "stepOrderSub",
+                "ngClickEventName":  "openStepSubStepFindForm",
+                "ngChangeEventName": "operationStepChanged",
+                "maxlength":         "10"
             },
             {
                 "id":               "project",
@@ -2206,9 +2208,12 @@ class IpInspectController extends ComponentController {
                     $log.info( "faiFindIpRecords data: ", res );
                     self.faiRecs = res.data.faiDetailList ? res.data.faiDetailList : [];
                     let fai_complete = false;
+                    let fai_reinspect = false;
                     for ( let i = 0; i < self.faiRecs.length; i++ ) {
-                        if ( self.faiRecs[i].faiComplete === 'T' ) {
+                        if ( self.faiRecs[i].faiComplete === 'T' &&  self.faiRecs[i].forceFiOnNextR === 'F') {
                             fai_complete = true;
+                        } else if (self.faiRecs[i].faiComplete === 'T' &&  self.faiRecs[i].forceFiOnNextR === 'T') {
+                            fai_reinspect = true;
                         }
                     }
                     if ( ipType.firstReceipt === 'T' && !fai_complete ) {
@@ -2228,7 +2233,7 @@ class IpInspectController extends ComponentController {
                         angular.element ( "#ipCreateModal" ).modal( "show" );
                     }
 
-                    if ( self.faiRecs.length > 0 && !fai_complete ) {
+                    if ( self.faiRecs.length > 0 && !fai_complete && !fai_reinspect ) {
                         let msg = self.vari[0].FAI_ON_FILE;
                         self.setIpInspectYesNoMessage( msg );
                         self.ynSelect = "faiNotComplete";
@@ -2288,6 +2293,8 @@ class IpInspectController extends ComponentController {
 
         let woInfo;
         let step;
+        this.domain.processCodeByOperationStep = null;
+        this.inspectionProcessCodeGridData = [];
         if ( this.domain.locus == 'SFE' ) {
             woInfo = this.domain.woInfo;
             step = this.domain.step;
@@ -2379,6 +2386,7 @@ class IpInspectController extends ComponentController {
             this.newRec.stepOrderSub = step.stepOrderSub;
             this.newRec.workCenter = step.workCenter;
             this.newRec.lotCode = woInfo.lotCode;
+            this.operationStepChanged();
 
             this.newRec.contract = woInfo.contract;
             this.newRec.partNumber = woInfo.partNumber;
@@ -2404,7 +2412,7 @@ class IpInspectController extends ComponentController {
             this.newRec.ipTypes = [];
             for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
                 this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
-                    "name": this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc } );
+                    "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
             }
             this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
@@ -2414,14 +2422,16 @@ class IpInspectController extends ComponentController {
                     this.newRec.iptype = ipType.dfltNewInspType;
                 }
             }
-
-            if ( opProm ) {
-                opProm.then ( data => {
-                    $log.info ( "data", data );
-                    self.faiCheckAdjust( self );
-                } );
-            } else {
-                this.faiCheckAdjust( this );
+            //only check on init create when from sfe otherwise user could get fai popup on create when no data is filled out
+            if (this.domain.locus == 'SFE') {
+                if ( opProm ) {
+                    opProm.then ( data => {
+                        $log.info ( "data", data );
+                        self.faiCheckAdjust( self );
+                    } );
+                } else {
+                    this.faiCheckAdjust( this );
+                }
             }
 
             if ( this.isSerialized() ) {
@@ -2470,6 +2480,8 @@ class IpInspectController extends ComponentController {
                         this.newRec.partDesc = this.domain.part.partDesc ? this.domain.part.partDesc : null;
                         this.newRec.partRevision = this.domain.part.partRevision ? this.domain.part.partRevision : null;
                         this.newRec.partCriticalityCode = this.domain.part.partCriticalityCode ? this.domain.part.partCriticalityCode : null;
+                        //Needs to be checked on part number changed and op changed.
+                        this.faiCheckAdjust(this);
                     }
                 }
             } );
@@ -2504,7 +2516,7 @@ class IpInspectController extends ComponentController {
                 }
             } );
         } else {
-            this.inspectionProcessCodeGridData = [];
+            this.clearProcessCodeListExceptBySteps();
         }
 
         if ( opProm ) {
@@ -2638,7 +2650,7 @@ class IpInspectController extends ComponentController {
 
             for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
                 this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
-                    "name": this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc } );
+                    "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
             }
             this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
@@ -3089,6 +3101,12 @@ class IpInspectController extends ComponentController {
                 return;
             }
         }
+
+        //TWJ-4371: if only one lot code entered and qty is empty, then quantity should default to lot quantity
+        if (this.ipTraceGridData.length == 1 && this.isNullOrEmpty(this.ipTraceGridData[0].quantity) && !this.isSerialized()) {
+            this.ipTraceGridData[0].quantity = this.newRec.lotQty;
+        }
+
         this.domain.ipDto.serialList = [];
         this.domain.ipDto.serialList = angular.copy( this.ipTraceGridData );
         this.domain.ipDto.serialList.forEach( function(elem) {
@@ -4232,6 +4250,8 @@ class IpInspectController extends ComponentController {
 
     //Initiate IP
     initiateIPModal() {
+        this.domain.processCodeByOperationStep = null;
+        this.inspectionProcessCodeGridData = [];
         this.lockRecord();
         this.isInitiating =  true;
         this.setDataForNewRecord(true);
@@ -4551,6 +4571,7 @@ class IpInspectController extends ComponentController {
             this.newRec.stepOrder = selectedRow[0].stepOrder;
             this.newRec.operationCode = selectedRow[0].operationCode;
             this.newRec.stepOrderSub = selectedRow[0].stepOrderSub;
+            this.operationStepChanged();
         }
     }
 
@@ -5057,7 +5078,7 @@ class IpInspectController extends ComponentController {
     }
 
     autoFillProcessCodes() {
-        this.inspectionProcessCodeGridData = [];
+        this.clearProcessCodeListExceptBySteps();
         if (!this.isNullOrEmpty(this.newRec.operationCode) && !this.isNullOrEmpty(this.newRec.partNumber)) {
             let ipType = this.getIPType(this.newRec.typeCode);
             if (this.newRec.partNumber && this.newRec.operationCode) {
@@ -5071,15 +5092,13 @@ class IpInspectController extends ComponentController {
                         this.setIpInspectMessage(data.data.message);
                         angular.element("#ipInspectWarn").modal("show");
                     } else {
-                        if (data.data.processCodeList) {
-                            this.inspectionProcessCodeGridData = data.data.processCodeList;
-                            for (let i = 0; i < this.inspectionProcessCodeGridData.length; i++) {
-                                if (this.inspectionProcessCodeGridData[i]) {
-                                    this.inspectionProcessCodeGridData[i].ipsn = 0;
-                                    this.inspectionProcessCodeGridData[i].ipRecordToProcPk = 0;
-                                    this.inspectionProcessCodeGridData[i].canDelete = ipType.lockProcessCode == "T" ? true : false;
-                                }
-                            }
+                        if (data.data.processCodeList && data.data.processCodeList.length > 0) {
+                            data.data.processCodeList.forEach(record => {
+                                record.ipsn = 0;
+                                record.ipRecordToProcPk = 0;
+                                record.canDelete = ipType.lockProcessCode == "T" ? true : false;
+                                this.inspectionProcessCodeGridData.push(record);
+                            });
                         }
                     }
                 });
@@ -5114,6 +5133,7 @@ class IpInspectController extends ComponentController {
                 if (data && data.length > 0) {
                     this.newRec.stepOrder = data[0].stepOrder;
                     this.newRec.stepOrderSub = data[0].stepOrderSub;
+                    this.operationStepChanged();
                 }
             });
         }
@@ -5233,7 +5253,6 @@ class IpInspectController extends ComponentController {
 
     requirePassFailValidation(rows) {
         //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
-
         let failedcriteriaCodes = [];
 
         for (var i = 0; i < rows.length; i++) {
@@ -5257,6 +5276,50 @@ class IpInspectController extends ComponentController {
         }
 
         return failedMeasureCriteriaCodes;
+    }
+
+    operationStepChanged() {
+        if (!(this.isNullOrEmpty(this.newRec.workOrder) || this.isNullOrEmpty(this.newRec.operationCode)
+            || this.isNullOrEmpty(this.newRec.stepOrder) || this.isNullOrEmpty(this.newRec.stepOrderSub))) {
+            if (this.objectIsEmpty(this.domain.processCodeByOperationStep) ||
+                !(this.domain.processCodeByOperationStep.workOrder == this.newRec.workOrder
+                && this.domain.processCodeByOperationStep.operationCode == this.newRec.operationCode
+                && this.domain.processCodeByOperationStep.stepOrder == this.newRec.stepOrder
+                && this.domain.processCodeByOperationStep.stepOrderSub == this.newRec.stepOrderSub)) {
+                this.removeProcessCodeByPriorStep();
+
+                let params = {
+                    "workOrder":     this.newRec.workOrder,
+                    "operationCode": this.newRec.operationCode,
+                    "stepOrder":     this.newRec.stepOrder,
+                    "stepOrderSub":  this.newRec.stepOrderSub,
+                    "businessUnit":  this.userData.businessUnit
+                };
+                this.ipInspectService.getProcessCodeByOperationStep(params).then(data =>{
+                    if (data.message) {
+                        let warningMessage = this.getVariMessage(data.message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.processCode) {
+                        params.processCode = data.processCode.processCode;
+                        this.domain.processCodeByOperationStep = params;
+                        this.addProcessCodesToInspectionProcessCode([ data.processCode ]);
+                    }
+                });
+            }
+        } else {
+            this.removeProcessCodeByPriorStep();
+        }
+    }
+
+    clearProcessCodeListExceptBySteps() {
+        this.inspectionProcessCodeGridData = this.inspectionProcessCodeGridData.filter(record => this.domain.processCodeByOperationStep.processCode == record.processCode);
+    }
+
+    removeProcessCodeByPriorStep() {
+        if (!this.objectIsEmpty(this.domain.processCodeByOperationStep)) {
+            this.inspectionProcessCodeGridData = this.inspectionProcessCodeGridData.filter(record => this.domain.processCodeByOperationStep.processCode != record.processCode);
+            this.domain.processCodeByOperationStep = null;
+        }
     }
 }
 
