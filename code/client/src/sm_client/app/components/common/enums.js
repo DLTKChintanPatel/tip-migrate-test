@@ -1,5 +1,5 @@
 
-// LINT_TAG 43EEC80D22A67AD46137A58878F432D4871F863EDA8D6FC8186FC7937461218B
+// LINT_TAG 175A54186CB7ABD5D5ECAC5D345BD715BC3E66C7D1D59E7344050549E7CC0732
 'use strict';
 
 class Enums {
@@ -1506,6 +1506,10 @@ class Enums {
         //Data Segment Export Listing Grid
         this.DATA_SGEMENT_EXPORT_GRID_CONTAINER = "dataSegmentExportGridContainer";
         this.DATA_SEGMENT_EXPORT_GRID_GENERIC_NAME = "dataSegmentExportGridGenericName";
+
+        //Standard Closure
+        this.STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer";
+        this.STANDARD_CLOSURE_LIST_GENERIC_NAME = "standardClosureList";
     }
 }
 
