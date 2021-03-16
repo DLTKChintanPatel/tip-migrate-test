@@ -1,9 +1,9 @@
-// LINT_TAG 7A06739721C37D69694C386F00B87A29599FF6C1AA4E3CCE6B862678A3D9E215
+// LINT_TAG C31CF0277EE794DE6B6E081D2EBAFDEEE1B970DE30748A4B16C35F80B0D24C75
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from './../../../grid/grid.controller';
 
 class StandardClosureListController extends StandardClosureController {
     constructor(standardClosureListService, dataService, $state, standardclosuredomain, $stateParams, $q, $scope, $location, $timeout, standardclosureservice) {
@@ -17,7 +17,10 @@ class StandardClosureListController extends StandardClosureController {
         this.standardClosureService = standardclosureservice;
         this.domain = standardclosuredomain;
 
-        this.gridListContainer = 'gridListContainer';
+        this.standardClosureListContainer = this.enums.STANDARD_CLOSURE_LIST_GRID_CONTAINER;
+        this.standardClosureListGridCanEdit = false;
+        this.standardClosureListGenericName = this.enums.STANDARD_CLOSURE_LIST_GENERIC_NAME;
+
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -47,7 +50,7 @@ class StandardClosureListController extends StandardClosureController {
     }
 
     updateGridRow() {
-        let dataGrid = getGridInstance( this.gridListContainer );
+        let dataGrid = getGridInstance( this.standardClosureListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
 
@@ -67,7 +70,7 @@ class StandardClosureListController extends StandardClosureController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            let dataGrid = getGridInstance(self.gridListContainer);
+            let dataGrid = getGridInstance(self.standardClosureListContainer);
             if (self.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
@@ -130,6 +133,12 @@ class StandardClosureListController extends StandardClosureController {
                 }
             }
         };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.standardClosureListContainer, self.standardClosureListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.standardClosureListContainer, self.standardClosureListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+        };
+
         return gridConfig;
     }
 

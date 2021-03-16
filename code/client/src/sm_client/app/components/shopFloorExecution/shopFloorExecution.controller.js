@@ -8534,8 +8534,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     isIncompletePriorStepOrder(operationStep, operationStepList) {
-        return (!(operationStep.preventIfPriorIncomplete == "T" && this.isAlternateGroupComplete(operationStep, operationStepList))
-            && (operationStep.operationStatus != "C" && operationStep.launchExternalType != "P"));
+        return (!this.isAlternateGroupComplete(operationStep, operationStepList) && (operationStep.operationStatus != "C" && operationStep.launchExternalType != "P"));
     }
 
     isAlternateGroupComplete(operationStep, operationStepList) {
@@ -8554,7 +8553,7 @@ class ShopFloorExecutionController extends ComponentController {
         let incompleteOperation = null;
         let failedOpCodeList = [];
         if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" && row.operationStatus != "C") {
-            let selectedRowIndex = gridData.indexOf(row);
+            let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
             for (let i = 0; i < selectedRowIndex; i++) {
                 if (this.isIncompletePriorStepOrder(gridData[i], gridData) && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp)) {
                     incompleteOperation = gridData[i].operationCode;

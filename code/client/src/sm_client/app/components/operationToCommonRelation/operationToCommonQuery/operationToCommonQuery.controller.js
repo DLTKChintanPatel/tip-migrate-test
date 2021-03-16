@@ -1,4 +1,4 @@
-// LINT_TAG E8A1AD592984041DBBDFA54DC5237308CF983674026C3EDA292FC30A1F549536
+// LINT_TAG DCC30C7027879E1901275B7DBEE9C0136EE07DF6B2458C797637ECDAAEB4654B
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -13,8 +13,8 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
         this.operationToCommonQueryService = operationToCommonQueryService;
         this.domain = operationtocommonrelationdomain;
         this.warningMessage = "";
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
         this.operationCode = "";
         this.operationDesc = "";
@@ -44,8 +44,8 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
     // }
     performQuery () {
         let params = {
-            "operationCode":          this.operationCode ? this.operationCode.toUpperCase() : "",
-            "operationDesc":          this.operationDesc,
+            "operationCode":          this.domain.queryObject.operationCode ? this.domain.queryObject.operationCode.toUpperCase() : "",
+            "operationDesc":          this.domain.queryObject.operationDesc,
             "businessUnit":           this.userData.businessUnit,
             "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
         };
@@ -61,14 +61,13 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedOperationRecord = {};
-                this.domain.currentRecordIndex = this.domain.operationToCommonGridData.length > 0 ? 0: null;
+                this.domain.currentRecordIndex = this.domain.operationToCommonGridData.length > 0 ? 0 : null;
                 this.$state.go( "app.operationtocommonrelation.operationtocommonlist" );
             }
         } );
     }
     clear () {
-        this.operationCode = "";
-        this.operationDesc = "";
+        this.domain.queryObject = {};
     }
 
     openOperationFind () {
@@ -81,7 +80,7 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
 
     selectOperationFind ( rowData ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
-        this.operationCode = rowData[0].operationCode;
+        this.domain.queryObject.operationCode = rowData[0].operationCode;
     }
 }
 
