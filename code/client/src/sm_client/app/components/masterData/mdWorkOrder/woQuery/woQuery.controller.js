@@ -1,4 +1,4 @@
-// LINT_TAG 48F7D93A7A040F7A40D2951C7AB08466E268796B7B2BD6F158F858B25A393372
+// LINT_TAG 20435D18A9F60C4C8965B9458563B02A21574E5F6F73AF96DAB52AA9E6E342DF
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -260,7 +260,7 @@ class WOQueryController extends MasterDataController {
 
     openRouteCode() {
         angular.element("#routeCodeQuery").modal("show");
-        openRouteCodeFindForm(this);
+        openRouteCodeFindForm(this, null, null, null, "APPROVED");
     }
 
     routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
