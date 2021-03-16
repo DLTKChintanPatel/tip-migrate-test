@@ -1,4 +1,4 @@
-// LINT_TAG B0A13CEE0C7FFAAA88561B93B53AC239EA33E16360556C575D4D364BE0FCBD8B
+// LINT_TAG 3F19E86AF7AC7B0263A3F353F283387DB13244B20CC69493ECECDD1D6C30417D
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -88,7 +88,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event, arg) {
             //$('#summernote').summernote('reset');
             setTimeout(() => {
-                this.customDataCaptureView = [];
+                self.customDataCaptureView = [];
                 self.setSpecificInstructionData();
             }, 50);
             self.visibleAttachSettings.isViewOnly = !self.canEditOrDeleteSpecificInstruction();
