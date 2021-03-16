@@ -1,4 +1,4 @@
-// LINT_TAG 2A778B54807D3F8A4CE7D75A1DC016193FE176353A580F5C1B4DD7ABEC3440E4
+// LINT_TAG 7990A8361A9896E38E276083AA94B913209318765D7F39A62837C1EC03A44D9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeFailureMode;
@@ -42,8 +42,6 @@ public class FmeFailureModeDAO extends BaseDAO{
         
         if(!StringHelper.isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
-        }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
         }
         
         if(!StringHelper.isNullorEmpty(failureMode)){

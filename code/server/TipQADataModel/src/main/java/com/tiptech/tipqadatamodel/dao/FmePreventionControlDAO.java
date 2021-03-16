@@ -1,4 +1,4 @@
-// LINT_TAG DE2E88A8A0E2D32AF89B5DC1468AECB96DE0FC97B2CC67CCBCF15EEB1FC95659
+// LINT_TAG B0094B5B60A15B5D4779B173F20ECC965779E15D528BA77A27DA3865776852A8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmePreventionControl;
@@ -42,8 +42,6 @@ public class FmePreventionControlDAO extends BaseDAO{
         
         if(!StringHelper.isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
-        }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
         }
         
         if(!StringHelper.isNullorEmpty(preventionControl)){

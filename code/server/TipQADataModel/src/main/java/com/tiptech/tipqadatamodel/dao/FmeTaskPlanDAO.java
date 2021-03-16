@@ -1,23 +1,32 @@
-// LINT_TAG 5173D22E04B114A1394988E02F6FB835E72489F119359D59E4B63E1F645ADD45
+// LINT_TAG D10F974A0F636B8806776371D2F23391BB665F8893F9CC1056E2AC8AE3012BA0
 package com.tiptech.tipqadatamodel.dao;
 
 
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
+import org.apache.commons.lang3.tuple.ImmutableTriple;
+import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static java.util.Objects.isNull;
 
 @Repository(value = "FmeTaskPlanDAO")
 @Transactional
@@ -26,6 +35,50 @@ public class FmeTaskPlanDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+
+    public List<FmeTaskPlanDTO> convertFmeTaskPlanDTOList(List<FmeTaskPlan> taskPlanList) {
+        Map<Triple<String, Long, Long>, FmeTaskPlanDTO> dtoMap = new HashMap<>();
+        Map<String, Set<Long>> businessUnitMap = new HashMap<>();
+        for(FmeTaskPlan taskPlan : taskPlanList) {
+            FmeTaskPlanDTO dto = new FmeTaskPlanDTO();
+            copyProperties(taskPlan, dto);
+            dtoMap.put(new ImmutableTriple<String, Long, Long>(taskPlan.getBusinessUnit(), taskPlan.getFmesn(), taskPlan.getTpsn()), dto);
+            if (!businessUnitMap.containsKey(taskPlan.getBusinessUnit())) {
+                businessUnitMap.put(taskPlan.getBusinessUnit(), new HashSet<>());
+            }
+            businessUnitMap.get(taskPlan.getBusinessUnit()).add(taskPlan.getFmesn());
+        }
+        Session session = sessionFactory.getCurrentSession();
+        for(Map.Entry<String, Set<Long>> entry : businessUnitMap.entrySet()) {
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT DISTINCT FME_TASK_PLAN.FMESN, FME_TASK_PLAN.TPSN, CORRECT.CA_STATUS \n");
+            sql.append("FROM FME_TASK_PLAN \n");
+            sql.append("INNER JOIN CORRECT \n");
+            sql.append("ON FME_TASK_PLAN.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("AND FME_TASK_PLAN.CANUMBER = CORRECT.CANUMBER \n");
+            sql.append("WHERE FME_TASK_PLAN.FMESN IN (:fmesnList) \n");
+            sql.append("AND FME_TASK_PLAN.BUSINESS_UNIT = :businessUnit \n");
+            NativeQuery<Object[]> query = session.createNativeQuery(sql.toString());
+            query.setParameterList("fmesnList", entry.getValue().toArray());
+            query.setParameter("businessUnit", entry.getKey());
+            List<Object[]> items = query.list();
+            if (!isNull(items)) {
+                for (Object[] item : items) {
+                    Long fmesn = (Long) item[0];
+                    Long tpsn = (Long) item[1];
+                    String caStatus = (String) item[2];
+                    Triple<String, Long, Long> key = new ImmutableTriple<String, Long, Long>(entry.getKey(), fmesn, tpsn);
+                    FmeTaskPlanDTO dto = dtoMap.get(key);
+                    if (!isNull(dto)) {
+                        dto.setCaStatus(caStatus);
+                    }
+                }
+            }
+        }
+        List<FmeTaskPlanDTO> dtoList = new ArrayList<>();
+        dtoList.addAll(dtoMap.values());
+        return dtoList;
+    }
 
     public List<FmeTaskPlan> getFmeTaskPlanListForEscalation(String businessUnit) {
         List<QueryCondition> queryConditionList = new ArrayList<>();

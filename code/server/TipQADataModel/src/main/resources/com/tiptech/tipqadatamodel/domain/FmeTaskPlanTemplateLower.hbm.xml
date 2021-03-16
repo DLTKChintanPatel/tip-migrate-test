@@ -17,13 +17,13 @@ and open the template in the editor.
         </key-property>
     </composite-id>
     <property name="item" type="string">
-      <column length="30" name="ITEM"/>
+      <column length="255" name="ITEM"/>
     </property>
     <property name="functions" type="string">
-      <column length="30" name="FUNCTIONS"/>
+      <column length="255" name="FUNCTIONS"/>
     </property>
     <property name="requirements" type="string">
-      <column length="30" name="REQUIREMENTS"/>
+      <column length="255" name="REQUIREMENTS"/>
     </property>
     <property name="templateULSN" type="long">
       <column name="TEMPLATE_ULSN" precision="10" scale="0" not-null="true"/>

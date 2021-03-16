@@ -15,11 +15,11 @@
                 <comment>The Task Plan Serial Number.</comment>
             </column>
         </property>
-        <property name="parentTpsn" type="long">
-            <column name="PARENT_TPSN" precision="10" scale="0" not-null="true">
-                <comment>The Parent Task Plan Serial Number.</comment>
-            </column>
-        </property>
+<!--        <property name="parentTpsn" type="long">-->
+<!--            <column name="PARENT_TPSN" precision="10" scale="0" not-null="true">-->
+<!--                <comment>The Parent Task Plan Serial Number.</comment>-->
+<!--            </column>-->
+<!--        </property>-->
         <property name="fmesn" type="long">
             <column name="FMESN" precision="10" scale="0" not-null="true">
                 <comment>The FME record Task Plan Serial Number.</comment>
@@ -32,27 +32,27 @@
             </column>
         </property>
         <property name="item" type="string">
-            <column name="ITEM" length="30">
+            <column name="ITEM" length="255">
                 <comment>An alphanumeric field referring to the Item.</comment>
             </column>
         </property>
         <property name="functions" type="string">
-            <column name="FUNCTIONS" length="30">
+            <column name="FUNCTIONS" length="255">
                 <comment>An alphanumeric field referring to the Functions.</comment>
             </column>
         </property>
         <property name="requirements" type="string">
-            <column name="REQUIREMENTS" length="30">
+            <column name="REQUIREMENTS" length="255">
                 <comment>An alphanumeric field referring to the Requirements.</comment>
             </column>
         </property>
         <property name="failureMode" type="string">
-            <column name="FAILURE_MODE" length="60">
+            <column name="FAILURE_MODE" length="255">
                 <comment>An alphanumeric field referring to the Failure Mode.</comment>
             </column>
         </property>
         <property name="effects" type="string">
-            <column name="EFFECTS" length="60">
+            <column name="EFFECTS" length="255">
                 <comment>An alphanumeric field referring to the Effects.</comment>
             </column>
         </property>
@@ -67,12 +67,12 @@
             </column>
         </property>
         <property name="causes" type="string">
-            <column name="CAUSES" length="60">
+            <column name="CAUSES" length="255">
                 <comment>An alphanumeric field referring to the Causes.</comment>
             </column>
         </property>
         <property name="preventionControl" type="string">
-            <column name="PREVENTION_CONTROL" length="60">
+            <column name="PREVENTION_CONTROL" length="255">
                 <comment>An alphanumeric field referring to the Prevention Control.</comment>
             </column>
         </property>
@@ -82,7 +82,7 @@
             </column>
         </property>
         <property name="detectionControl" type="string">
-            <column name="DETECTION_CONTROL" length="60">
+            <column name="DETECTION_CONTROL" length="255">
                 <comment>An alphanumeric field referring to the Detection Control.</comment>
             </column>
         </property>
@@ -107,7 +107,7 @@
             </column>
         </property>
         <property name="action" type="string">
-            <column name="Action" length="60">
+            <column name="ACTION" length="255">
                 <comment>An alphanumeric field referring to the Action.</comment>
             </column>
         </property>
@@ -191,11 +191,11 @@
                 <comment>The last Login ID that was sent an escalation message on this document. This field will be null until the first escalation occurs.</comment>
             </column>
         </property>
-        <property name="daysRequired" type="long">
-            <column name="DAYS_REQUIRED" precision="4" scale="0">
-                <comment>A numeric field refering to Days Required .</comment>
-            </column>
-        </property>
+<!--        <property name="daysRequired" type="long">-->
+<!--            <column name="DAYS_REQUIRED" precision="4" scale="0">-->
+<!--                <comment>A numeric field refering to Days Required .</comment>-->
+<!--            </column>-->
+<!--        </property>-->
         <property name="taskSequence" type="java.lang.Long">
             <column name="TASK_SEQUENCE" precision="10" scale="0">
                 <comment>The numeric sequence (sort order) of tasks in an FME Task Plan.</comment>

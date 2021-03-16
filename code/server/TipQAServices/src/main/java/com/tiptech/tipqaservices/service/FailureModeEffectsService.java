@@ -1,4 +1,4 @@
-// LINT_TAG 946EBF775D5EA49F75F41EA06E647E84C1F268EE6AB525F357BA85766B8DB9E0
+// LINT_TAG 23F355DD88CEC22C3A3A6328C99451721F9A74018BCCEAC70A3D4BF74E68D41F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1258,7 +1258,8 @@ public class FailureModeEffectsService extends BaseDAO {
 
     public FmeTaskPlanListResponseDTO getFmeTaskPlanList(FmeTaskPlanListRequestDTO request) {
         FmeTaskPlanListResponseDTO response = new FmeTaskPlanListResponseDTO();
-        response.setFmeTaskPlanList(fmeTaskPlanDAO.getFmeTaskPlanListByFmesn(request.getBusinessUnit(), request.getFmesn()));
+        response.setFmeTaskPlanList(
+                fmeTaskPlanDAO.convertFmeTaskPlanDTOList(fmeTaskPlanDAO.getFmeTaskPlanListByFmesn(request.getBusinessUnit(), request.getFmesn())));
         return response;
     }
 
@@ -1316,7 +1317,7 @@ public class FailureModeEffectsService extends BaseDAO {
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
 
-                String[] excludedProperties = {"fmeTaskPlanPk", "nextEscDate", "dateModified", "isResultTextRevised", "isTaskPlanTextRevised", "revision"};
+                String[] excludedProperties = {"fmeTaskPlanPk", "nextEscDate", "dateModified", "revision"};
                 boolean recordModified = PropertyHelper.isModified(taskPlanOrig, taskPlanToSave, false, excludedProperties);
 
                 canSave = recordModified;
@@ -1348,11 +1349,11 @@ public class FailureModeEffectsService extends BaseDAO {
             responseTaskPlanList.add(taskPlanToSave);
         }
 
-        response.setFmeTaskPlanList(responseTaskPlanList);
+        response.setFmeTaskPlanList(fmeTaskPlanDAO.convertFmeTaskPlanDTOList(responseTaskPlanList));
         return response;
     }
 
-    private void updateTaskPlan(FmeTaskPlanDTO taskPlanFromReq, FmeTaskPlan taskPlanOrig, FmeTypeHist fmeType, String loginId, FmeTaskPlan priorTaskPlan) {
+    private void updateTaskPlan(FmeTaskPlanDTO taskPlanFromReq, FmeTaskPlan taskPlanOrig, FmeTypeHist fmeType, String loginId, FmeTaskPlan priorTaskPlan) { //NOPMD
         Date dateToday = dateUtils.getCurrentDBDate();
 
         // Clear escalation fields on clear of assignedTo field
@@ -1396,13 +1397,13 @@ public class FailureModeEffectsService extends BaseDAO {
             }
         }
 
-        if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskComplete()) && taskPlanFromReq.getDaysRequired() > 0) {
-            taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), (int)taskPlanFromReq.getDaysRequired(), taskPlanFromReq.getBusinessUnit()));
-            if (fmeType.getEscNotifyWp() != null) {
-                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), fmeType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
-            }
+//        if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskComplete())) {
+//            taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), (int)taskPlanFromReq.getDaysRequired(), taskPlanFromReq.getBusinessUnit()));
+//            if (fmeType.getEscNotifyWp() != null) {
+//                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), fmeType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+//            }
 //            taskPlanFromReq.setScheduledStartDate(dateToday);
-        }
+//        }
     }
 
 //    private void updateTaskPlanMemoText(FmeTaskPlanDTO taskPlan, boolean isNew) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8037907D168F9E5347767D8F47D4D1155933EB42F80DBFC1ABE49A672D81BD95
+// LINT_TAG 3AD8B125D8E676D3B86EDC66956C0A3F834AB83AEA0CC046EADE4E3308355198
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -8,7 +8,7 @@ public class FmeTaskPlanHist extends DomainBase {
     private long fmeTaskPlanPk;
     private long fmeTaskPlanHistPk;
     private long tpsn;
-    private long parentTpsn;
+//    private long parentTpsn;
     private long fmesn;
     private String businessUnit;
     private String item;
@@ -43,7 +43,7 @@ public class FmeTaskPlanHist extends DomainBase {
     private String extendedBy;
     private Date nextEscDate;
     private String lastEscLoginid;
-    private long daysRequired;
+//    private long daysRequired;
     private Long taskSequence;
     private Long escsn;
 
@@ -335,13 +335,13 @@ public class FmeTaskPlanHist extends DomainBase {
         this.fmesn = fmesn;
     }
 
-    public long getParentTpsn() {
-        return parentTpsn;
-    }
-
-    public void setParentTpsn(long parentTpsn) {
-        this.parentTpsn = parentTpsn;
-    }
+//    public long getParentTpsn() {
+//        return parentTpsn;
+//    }
+//
+//    public void setParentTpsn(long parentTpsn) {
+//        this.parentTpsn = parentTpsn;
+//    }
 
     public long getTpsn() {
         return tpsn;
@@ -367,11 +367,11 @@ public class FmeTaskPlanHist extends DomainBase {
         fmeTaskPlanHistPk = fmeTaskPlanHistPk;
     }
 
-    public long getDaysRequired() {
-        return daysRequired;
-    }
-
-    public void setDaysRequired(long daysRequired) {
-        this.daysRequired = daysRequired;
-    }
+//    public long getDaysRequired() {
+//        return daysRequired;
+//    }
+//
+//    public void setDaysRequired(long daysRequired) {
+//        this.daysRequired = daysRequired;
+//    }
 }

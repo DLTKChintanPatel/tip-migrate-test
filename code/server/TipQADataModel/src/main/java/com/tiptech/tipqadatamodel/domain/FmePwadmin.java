@@ -1,4 +1,4 @@
-// LINT_TAG A1028308374B4644571D0630F8E02E7F44389C71F2BBC73AC5960D11AE4381BC
+// LINT_TAG 7948D505DA6E785D38A14658522CE2595C8D7007FF2E1C8EF33E48932A7C64AE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -27,8 +27,9 @@ public class FmePwadmin extends DomainBase implements Pwadmin {
      private String allowSubscribeOwnLogin;
      private String allowSubscribeAllLogin;
      private String allowReassignEmailCc;
+     private String alwOverrideCaReq;
 
-    public void update(long fmePwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String alwApprGroupAdd, String apprOverride, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowReassignEmailCc) {
+    public void update(long fmePwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String alwApprGroupAdd, String apprOverride, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowReassignEmailCc, String alwOverrideCaReq) {
         this.fmePwadminPk = fmePwadminPk;
         this.securityGroup = securityGroup;
         this.businessUnit = businessUnit;
@@ -45,6 +46,7 @@ public class FmePwadmin extends DomainBase implements Pwadmin {
         this.allowSubscribeOwnLogin = allowSubscribeOwnLogin;
         this.allowSubscribeAllLogin = allowSubscribeAllLogin;
         this.allowReassignEmailCc = allowReassignEmailCc;
+        this.alwOverrideCaReq = alwOverrideCaReq;
     }
 
     public long getFmePwadminPk() {
@@ -177,6 +179,14 @@ public class FmePwadmin extends DomainBase implements Pwadmin {
 
     public void setAllowReassignEmailCc(String allowReassignEmailCc) {
         this.allowReassignEmailCc = allowReassignEmailCc;
+    }
+
+    public String getAlwOverrideCaReq() {
+        return alwOverrideCaReq;
+    }
+
+    public void setAlwOverrideCaReq(String alwOverrideCaReq) {
+        this.alwOverrideCaReq = alwOverrideCaReq;
     }
 }
 

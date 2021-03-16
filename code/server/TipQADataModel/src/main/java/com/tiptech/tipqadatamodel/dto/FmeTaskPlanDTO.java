@@ -1,4 +1,4 @@
-// LINT_TAG D808D979CD28E1188B1989A3F2936A894D4E4FB4178C5A0F083E8110B027824E
+// LINT_TAG 41BB50108CD1049A31E67C292EE7624515A6D99AD39AD3B0FBADE84B4E78E26D
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
@@ -8,8 +8,7 @@ public class FmeTaskPlanDTO extends FmeTaskPlan {
     private String taskReopening;
     private String existInDb;
     private int index;
-    private String taskPlanText;
-    private String taskResultText;
+    private String caStatus;
 
     public String getTaskCompleting() {
         return taskCompleting;
@@ -43,19 +42,11 @@ public class FmeTaskPlanDTO extends FmeTaskPlan {
         this.index = index;
     }
 
-    public String getTaskPlanText() {
-        return taskPlanText;
+    public String getCaStatus() {
+        return caStatus;
     }
 
-    public void setTaskPlanText(String taskPlanText) {
-        this.taskPlanText = taskPlanText;
-    }
-
-    public String getTaskResultText() {
-        return taskResultText;
-    }
-
-    public void setTaskResultText(String taskResultText) {
-        this.taskResultText = taskResultText;
+    public void setCaStatus(String caStatus) {
+        this.caStatus = caStatus;
     }
 }

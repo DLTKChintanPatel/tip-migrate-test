@@ -11,7 +11,7 @@
       </generator>
     </id>
     <property name="preventionControl" type="string">
-      <column length="60" name="PREVENTION_CONTROL" not-null="true"/>
+      <column length="255" name="PREVENTION_CONTROL" not-null="true"/>
     </property>
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>
