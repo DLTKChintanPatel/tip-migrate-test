@@ -53,7 +53,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -153,7 +152,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setLong("organizationId",Long.parseLong(gHostTrans.getWarehouse()));
             query.setBigDecimal("transactionQuantity", gHostTrans.getQtyAccepted());
             query.setString("transactionUom",gHostTrans.getInventoryUom());
-            query.setLong("transactionTypeId",Long.parseLong(gHostTrans.getHostOrderNumber())); 
+            query.setLong("transactionTypeId", Long.parseLong(gHostTrans.getHostOrderNumber()));
             query.setString("itemSegment1",gHostTrans.getPartNumber());
             query.setString("transactionSourceName",gHostTrans.getQaOrderNumber()); 
             query.setString("subinventoryCode",gHostTrans.getLocationAccept());
@@ -291,8 +290,24 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     for( GHostTrans gHostTrans : gHostTransList){
                         GHostTransDisp gHostTransDisp = gHostTransDispDAO.getGHostTransDisp (session, gHostTrans.getGHostTransPk(), agentInfo);
                         if(gHostTransDisp == null){
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    "TCM Material Allocation Record Failed: No G Host Trans Disp record is associated with G HOST TRANS record. G Host Trans Pk :"+ gHostTrans.getGHostTransPk() +
+                                    " Transaction Type Id :"+ gHostTrans.getHostOrderNumber() + "  for Work Order " + gHostTrans.getQaOrderNumber() + ", Component Part Number " + gHostTrans.getPartNumber() + " Quantity:  "
+                                            + gHostTrans.getQtyAccepted(),logs);
+                            agentRecordProcessCount--;
                             continue;
                         }
+
+                        if(gHostTrans.getHostOrderNumber() == null || !gHostTrans.getHostOrderNumber().chars().allMatch(Character::isDigit)) {
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    "TCM Material Allocation Record Failed: Invalid Transaction Type Id :"+ gHostTrans.getHostOrderNumber() +
+                                    "  for Work Order " + gHostTrans.getQaOrderNumber() + ", Component Part Number " + gHostTrans.getPartNumber() + " Quantity:  "
+                                            + gHostTrans.getQtyAccepted() +" Serial Number: "+ gHostTransDisp.getSerialNum()
+                                            + " Lot Expiration Date:  " + gHostTransDisp.getShelfLifeExpire(),logs);
+                            agentRecordProcessCount--;
+                            continue;
+                        }
+
                         long id = -1L;
                         try{
                            tx = sessionOra.beginTransaction();

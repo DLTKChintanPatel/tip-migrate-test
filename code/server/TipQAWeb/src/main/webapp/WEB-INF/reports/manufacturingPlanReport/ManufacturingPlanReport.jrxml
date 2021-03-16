@@ -18,6 +18,11 @@
 	<parameter name="planComments" class="java.lang.String"/>
 	<parameter name="changeComments" class="java.lang.String"/>
 	<parameter name="routingListData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="printPlanApprovals" class="java.lang.Boolean"/>
+	<parameter name="printOpCodeDetail" class="java.lang.Boolean"/>
+	<parameter name="printRoutingDetail" class="java.lang.Boolean"/>
+	<parameter name="printSumRoutingList" class="java.lang.Boolean"/>
+	<parameter name="printSpecificInsDetail" class="java.lang.Boolean"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -74,11 +79,13 @@
 			</frame>
 		</band>
 		<band height="1">
+			<printWhenExpression><![CDATA[$P{printPlanApprovals} && $P{approvalData} != null]]></printWhenExpression>
 			<break>
 				<reportElement x="0" y="0" width="99" height="1" uuid="4f4b4c04-f7a8-4f95-b78d-48f100c8d6fb"/>
 			</break>
 		</band>
 		<band height="52">
+			<printWhenExpression><![CDATA[$P{printPlanApprovals} && $P{approvalData} != null]]></printWhenExpression>
 			<rectangle>
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="1" width="752" height="51" isPrintWhenDetailOverflows="true" uuid="25dc239a-958b-405d-8721-3e7c99372e76"/>
 			</rectangle>
@@ -99,11 +106,13 @@
 			</subreport>
 		</band>
 		<band height="1">
+			<printWhenExpression><![CDATA[$P{printSumRoutingList} && $P{routingListData} != null]]></printWhenExpression>
 			<break>
 				<reportElement x="0" y="0" width="99" height="1" uuid="73371406-f507-4d55-9d4f-c629658d1665"/>
 			</break>
 		</band>
 		<band height="35">
+			<printWhenExpression><![CDATA[$P{printSumRoutingList} && $P{routingListData} != null]]></printWhenExpression>
 			<rectangle>
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="0" width="752" height="34" isPrintWhenDetailOverflows="true" uuid="6651e991-12db-48ad-bbe8-9f276d078006"/>
 			</rectangle>
@@ -117,11 +126,13 @@
 			</subreport>
 		</band>
 		<band height="1">
+			<printWhenExpression><![CDATA[$P{printRoutingDetail} && $P{routingData} != null]]></printWhenExpression>
 			<break>
 				<reportElement x="0" y="0" width="99" height="1" uuid="1021d328-933e-4dfe-95d4-150712d5d7c7"/>
 			</break>
 		</band>
 		<band height="34">
+			<printWhenExpression><![CDATA[$P{printRoutingDetail} && $P{routingData} != null]]></printWhenExpression>
 			<rectangle>
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="0" width="752" height="34" isPrintWhenDetailOverflows="true" uuid="49041bbb-e358-4267-8b78-402569a5e4b5"/>
 			</rectangle>
@@ -135,11 +146,13 @@
 			</subreport>
 		</band>
 		<band height="1">
+			<printWhenExpression><![CDATA[$P{printOpCodeDetail} && $P{operationCodeData} != null]]></printWhenExpression>
 			<break>
 				<reportElement x="0" y="0" width="99" height="1" uuid="66a2132b-3cb6-4d8c-a063-b61f20f1262b"/>
 			</break>
 		</band>
-		<band height="53">
+		<band height="52">
+			<printWhenExpression><![CDATA[$P{printOpCodeDetail} && $P{operationCodeData} != null]]></printWhenExpression>
 			<rectangle>
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="1" width="752" height="51" isPrintWhenDetailOverflows="true" uuid="f05b4e4d-bdcf-433d-952c-9b5c1af20162"/>
 			</rectangle>
@@ -162,11 +175,13 @@
 			</staticText>
 		</band>
 		<band height="1">
+			<printWhenExpression><![CDATA[$P{printSpecificInsDetail} && $P{specificInstructionData} != null]]></printWhenExpression>
 			<break>
 				<reportElement x="0" y="0" width="99" height="1" uuid="f7a948c0-ba9c-4502-8dcc-18974c8ff674"/>
 			</break>
 		</band>
-		<band height="52">
+		<band height="50">
+			<printWhenExpression><![CDATA[$P{printSpecificInsDetail} && $P{specificInstructionData} != null]]></printWhenExpression>
 			<rectangle>
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="1" width="752" height="49" isPrintWhenDetailOverflows="true" uuid="80828e2d-e2c3-4761-9837-d9322341432b"/>
 			</rectangle>

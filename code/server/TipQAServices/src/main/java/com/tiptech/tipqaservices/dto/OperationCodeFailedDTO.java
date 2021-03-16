@@ -1,3 +1,4 @@
+// LINT_TAG 3414A0A0931A2C4987F78439E035B9797422A7C4B5274B1D486C170524CF899F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +18,7 @@ public class OperationCodeFailedDTO {
     private long stepOrder;
     private String stepOrderDesc;
     List<SerialNumberListDTO> serialList;
+    private long stepOrderSub;
 
     public String getOperationCode() {
         return operationCode;
@@ -56,6 +58,14 @@ public class OperationCodeFailedDTO {
 
     public void setSerialList(List<SerialNumberListDTO> serialList) {
         this.serialList = serialList;
+    }
+
+    public long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
     }
     
     

@@ -4260,7 +4260,7 @@ public class InterfaceToTipQaDataService {
         TcmInventory newTcmInventory = null;
         try {
             newTcmInventory = tcmInventoryMasterService
-                    .createAndGetInventoryItemFromWorkOrder(
+                    .createAndGetInventoryItem(
                             workOrder.getWorkOrder(),
                             workOrder.getPartNumber(),
                             workOrder.getLotCode(),
@@ -8350,9 +8350,39 @@ stgSpecificCriteria.getSiteCode() : null,
         processedStgRecord.setErrorMsg(success ? null : errorMessage);
     }
 
+    private TcmInventory createSingleInventoryForSnConfig(StgSnConfig stgSnConfig, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        TcmInventory newTcmInventory = null;
+        try {
+            newTcmInventory = tcmInventoryMasterService
+                    .createAndGetInventoryItem(
+                            stgSnConfig.getUlWorkOrder(),
+                            stgSnConfig.getUlPartNumber(),
+                            stgSnConfig.getUlLotCode(),
+                            stgSnConfig.getBusinessUnit(),
+                            dateUtils.getCurrentDBDate());
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    String.format("Created Inventory number <%s> for Sn Config Record: <%s>", newTcmInventory.getInventoryItemNumber(), stgSnConfig.getStgSnConfigId()),
+                    logs);
+        } catch (Throwable ex) {
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Exception on createSingleInventoryForSnConfig while creating inventory item number for Sn Config Record: <"
+                    + stgSnConfig.getStgSnConfigId() + "> : " + ex.getMessage(), logs);
+            logger.error(ex);
+        }
+        return newTcmInventory;
+    }
+
+    private  boolean shouldCreateInventoryForSnConfig(StgSnConfig stgSnConfig, GItemMaster itemMaster, GItemMasterExt itemMasterExt) {
+        return isNullorEmpty(stgSnConfig.getUlInventoryItemNumber()) && "T".equals(itemMasterExt.getTraceByInventoryItemNumber())
+                    && "T".equals(itemMaster.getConfigurationRequired());
+    }
+
     public Boolean processAgentSnConfig(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         List<AgentLogDTO> logs = new ArrayList<>();
         SnSetupDTO snSetup = snSetupDAO.getSnSetup(businessUnit);
+        List<String> buList = new ArrayList<>();
+        buList.add(businessUnit);
         Boolean response = false;
         int agentRecordProcessCount = 0;
         try {
@@ -8379,8 +8409,10 @@ stgSpecificCriteria.getSiteCode() : null,
                         "A");
 
                 BigDecimal oldUlRev = null;
+
                 // Create new SN Upper Level
                 if (snUpperLevelList.isEmpty()) {
+
                     StandaloneTcCreateRequestDTO requestDTO = createSnUpperLevelCreateDTO(stgSnConfig, logId,
                             agentInfo);
                     TcCreateResponseDTO resp = traceableConfigListService.createTraceableStandAloneConfiguration(
@@ -8418,6 +8450,16 @@ stgSpecificCriteria.getSiteCode() : null,
 
                 if (snUpperLevel == null) {
                     continue;
+                }
+
+                GItemMaster upperPartItemMaster = itemDAO.getItemMaster(stgSnConfig.getUlPartNumber(), buList);
+                GItemMasterExt upperPartItemMasterExt = itemDAO.getItemMasterExt(stgSnConfig.getUlPartNumber(), buList);
+                if(shouldCreateInventoryForSnConfig(stgSnConfig, upperPartItemMaster, upperPartItemMasterExt)) {
+                    TcmInventory tcmInventory = createSingleInventoryForSnConfig(stgSnConfig, agentInfo, logId, logs);
+                    if(!isNull(tcmInventory)) {
+                        snUpperLevel.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
+                        itemDAO.insertSnUpperLevel(snUpperLevel);
+                    }
                 }
 
                 TraceableConfigurationUpdateLowerLevelRequestDTO reqLowerLevel = createSnLowerLevelCreateDTO(
@@ -8540,6 +8582,12 @@ stgSpecificCriteria.getSiteCode() : null,
             snUpperLevel.setSystemVersion(stgSnConfig.getUlSystemVersion());
         }
 
+        allowType = getAllowTypeForSnUpperLevel(overwriteSettings, "inventoryItemNumber", targetObjectProperties,
+                mapDbColToClassProp);
+        if (allowType == 0L || (allowType == 1L && stgSnConfig.getUlInventoryItemNumber() != null)) {
+            snUpperLevel.setInventoryItemNumber(stgSnConfig.getUlInventoryItemNumber());
+        }
+
         copyProperties(snUpperLevel, requestDTO);
         snUpperLevel.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         return requestDTO;
@@ -8558,6 +8606,14 @@ stgSpecificCriteria.getSiteCode() : null,
             }
         }
         return allowType;
+    }
+
+    private void populateLowerLevelFields(StgSnConfig stgSnConfig, LowerConfigurationDTO lowerLevelData) {
+        lowerLevelData.setInventoryItemNumber(stgSnConfig.getLlInventoryItemNumber());
+        lowerLevelData.setContainer(stgSnConfig.getLlContainer());
+        lowerLevelData.setShelfLifeExpiration(stgSnConfig.getLlShelfLifeExpiration());
+        lowerLevelData.setShelfLifeWipExpiration(stgSnConfig.getLlShelfLifeWipExpiration());
+        lowerLevelData.setIssuedQuantity(stgSnConfig.getLlIssuedQuantity());
     }
 
     TraceableConfigurationUpdateLowerLevelRequestDTO createSnLowerLevelCreateDTO(StgSnConfig stgSnConfig,
@@ -8594,7 +8650,7 @@ stgSpecificCriteria.getSiteCode() : null,
                 addLowlevel.setIsModified(false);
                 addLowlevel.setIsDeleted(false);
             }
-
+            populateLowerLevelFields(stgSnConfig, addLowlevel);
             lowerLevelConfigForReq.add(addLowlevel);
         }
 
@@ -8609,6 +8665,7 @@ stgSpecificCriteria.getSiteCode() : null,
             newSnLowerLevel.setCustomerReportable(stgSnConfig.getLlCustomerReportable());
             newSnLowerLevel.setLineReplaceableUnit(stgSnConfig.getLlLineReplaceableUnit());
             newSnLowerLevel.setLlSupplyType(stgSnConfig.getLlSupplyType());
+            populateLowerLevelFields(stgSnConfig, newSnLowerLevel);
             lowerLevelConfigForReq.add(newSnLowerLevel);
         }
 
@@ -9539,7 +9596,7 @@ stgSpecificCriteria.getSiteCode() : null,
     }
     
     private String setErrorStatusInParentStgTable(long logId, List<AgentLogDTO> logs, StgBase base,
-                                                BaseDAO baseDAO, AgentInfoDTO agentInfo, String logMsg) {
+                                                  BaseDAO baseDAO, AgentInfoDTO agentInfo, String logMsg) {
         String errorMessage = null;
 
         if(base == null || "E".equals(base.getrStatus())) {

@@ -247,6 +247,36 @@
 	        <comment>A Supply Type value where "Bulk" indicates to ignore a given Traceable Configuration row.</comment>
           </column>
         </property>
+        <property name="ulInventoryItemNumber" type="string">
+            <column name="UL_INVENTORY_ITEM_NUMBER" length="60">
+                <comment>Inventory Item Number: The Inventory Item Number associated with the traceability. For upper level record.</comment>
+            </column>
+        </property>
+        <property name="llInventoryItemNumber" type="string">
+            <column length="60" name="LL_INVENTORY_ITEM_NUMBER">
+                <comment>Inventory Item Number: The Inventory Item Number associated with the traceability. For lower level Record.</comment>
+            </column>
+        </property>
+        <property name="llContainer" type="string">
+            <column length="50" name="LL_CONTAINER">
+                <comment> Lower level container Information </comment>
+            </column>
+        </property>
+        <property name="llShelfLifeExpiration" type="timestamp">
+            <column length="7" name="LL_SHELF_LIFE_EXPIRATION">
+                <comment>Lower Level Shelf Life expiration Data information, which has relation with traceability.</comment>
+            </column>
+        </property>
+        <property name="llShelfLifeWipExpiration" type="timestamp">
+            <column length="7" name="LL_SHELF_LIFE_WIP_EXPIRATION">
+                <comment>Lower Level Shelf Life WIP expiration Data information which, has relation with traceability.</comment>
+            </column>
+        </property>
+        <property name="llIssuedQuantity" type="big_decimal">
+            <column name="LL_ISSUED_QUANTITY" precision="16" scale="6">
+                <comment>A numerical value used to reference issuedQuantity field.</comment>
+            </column>
+        </property>
     </class>
     
     <database-object>

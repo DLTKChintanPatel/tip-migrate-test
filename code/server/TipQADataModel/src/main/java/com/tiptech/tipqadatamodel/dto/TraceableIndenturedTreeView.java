@@ -1,4 +1,4 @@
-// LINT_TAG 42554C9365632491BE3ECED0463832316620F8CE84BA6B0841C1A4C9D6806DEB
+// LINT_TAG A68EDE412C0DD1FDA4EA795CD4F6AE7EB55A2E95AF92A70CC6DCEC169949C28C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
@@ -148,7 +150,19 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
     private String llPartPlanner;
     private String phantomNextAssembly;
     private String ecpNumber;
+
+    // From SN_LOWER_LEVEL_EXT
+    private String container;
     private String llInventoryItemNumber;
+    private String traceByInventoryItemNumber;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date shelfLifeExpiration;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date shelfLifeWipExpiration;
+    private Long cureStepOrder;
+    private Long cureSubStepOrder;
     
     //NC
     private long ncsn;
@@ -1046,6 +1060,54 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
 
     public void setLlInventoryItemNumber(String llInventoryItemNumber) {
         this.llInventoryItemNumber = llInventoryItemNumber;
+    }
+
+    public String getContainer() {
+        return container;
+    }
+
+    public void setContainer(String container) {
+        this.container = container;
+    }
+
+    public String getTraceByInventoryItemNumber() {
+        return traceByInventoryItemNumber;
+    }
+
+    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
+    }
+
+    public Date getShelfLifeExpiration() {
+        return shelfLifeExpiration;
+    }
+
+    public void setShelfLifeExpiration(Date shelfLifeExpiration) {
+        this.shelfLifeExpiration = shelfLifeExpiration;
+    }
+
+    public Date getShelfLifeWipExpiration() {
+        return shelfLifeWipExpiration;
+    }
+
+    public void setShelfLifeWipExpiration(Date shelfLifeWipExpiration) {
+        this.shelfLifeWipExpiration = shelfLifeWipExpiration;
+    }
+
+    public Long getCureStepOrder() {
+        return cureStepOrder;
+    }
+
+    public void setCureStepOrder(Long cureStepOrder) {
+        this.cureStepOrder = cureStepOrder;
+    }
+
+    public Long getCureSubStepOrder() {
+        return cureSubStepOrder;
+    }
+
+    public void setCureSubStepOrder(Long cureSubStepOrder) {
+        this.cureSubStepOrder = cureSubStepOrder;
     }
 
     public void setIndenturedData(){
