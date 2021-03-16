@@ -32,4 +32,20 @@ public class CriteriaController {
         }
         return response;
     }
+
+
+    @RequestMapping(value = "/api/deleteIpCommodityToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO deleteIpCommodityToCommonCrit(@RequestBody IpCommodityToCommonCritRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = criteriaService.deleteIpCommodityToCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
 }
