@@ -43,6 +43,7 @@
 	</columnHeader>
 	<detail>
 		<band height="71">
+			<printWhenExpression><![CDATA[$P{planData} != null && $P{planData}.getRecordCount() > 0]]></printWhenExpression>
 			<frame>
 				<reportElement x="0" y="0" width="752" height="61" uuid="a106ab93-3d35-426d-bece-8051f24e8232"/>
 				<box>
@@ -81,7 +82,13 @@
 		<band height="1">
 			<printWhenExpression><![CDATA[$P{printPlanApprovals} && $P{approvalData} != null]]></printWhenExpression>
 			<break>
-				<reportElement x="0" y="0" width="99" height="1" uuid="4f4b4c04-f7a8-4f95-b78d-48f100c8d6fb"/>
+				<reportElement x="0" y="0" width="99" height="1" uuid="4f4b4c04-f7a8-4f95-b78d-48f100c8d6fb">
+					<printWhenExpression><![CDATA[($P{approvalData} != null && $P{approvalData}.getRecordCount() > 0) ||
+($P{routingListData} != null && $P{routingListData}.getRecordCount() > 0) ||
+($P{routingData} != null && $P{routingData}.getRecordCount() > 0) ||
+($P{operationCodeData} != null && $P{operationCodeData}.getRecordCount() > 0) ||
+($P{specificInstructionData} != null && $P{specificInstructionData}.getRecordCount() > 0)]]></printWhenExpression>
+				</reportElement>
 			</break>
 		</band>
 		<band height="52">
@@ -108,7 +115,12 @@
 		<band height="1">
 			<printWhenExpression><![CDATA[$P{printSumRoutingList} && $P{routingListData} != null]]></printWhenExpression>
 			<break>
-				<reportElement x="0" y="0" width="99" height="1" uuid="73371406-f507-4d55-9d4f-c629658d1665"/>
+				<reportElement x="0" y="0" width="99" height="1" uuid="73371406-f507-4d55-9d4f-c629658d1665">
+					<printWhenExpression><![CDATA[($P{routingListData} != null && $P{routingListData}.getRecordCount() > 0) ||
+($P{routingData} != null && $P{routingData}.getRecordCount() > 0) ||
+($P{operationCodeData} != null && $P{operationCodeData}.getRecordCount() > 0) ||
+($P{specificInstructionData} != null && $P{specificInstructionData}.getRecordCount() > 0)]]></printWhenExpression>
+				</reportElement>
 			</break>
 		</band>
 		<band height="35">
@@ -128,7 +140,11 @@
 		<band height="1">
 			<printWhenExpression><![CDATA[$P{printRoutingDetail} && $P{routingData} != null]]></printWhenExpression>
 			<break>
-				<reportElement x="0" y="0" width="99" height="1" uuid="1021d328-933e-4dfe-95d4-150712d5d7c7"/>
+				<reportElement x="0" y="0" width="99" height="1" uuid="1021d328-933e-4dfe-95d4-150712d5d7c7">
+					<printWhenExpression><![CDATA[($P{routingData} != null && $P{routingData}.getRecordCount() > 0) ||
+($P{operationCodeData} != null && $P{operationCodeData}.getRecordCount() > 0) ||
+($P{specificInstructionData} != null && $P{specificInstructionData}.getRecordCount() > 0)]]></printWhenExpression>
+				</reportElement>
 			</break>
 		</band>
 		<band height="34">
@@ -148,7 +164,10 @@
 		<band height="1">
 			<printWhenExpression><![CDATA[$P{printOpCodeDetail} && $P{operationCodeData} != null]]></printWhenExpression>
 			<break>
-				<reportElement x="0" y="0" width="99" height="1" uuid="66a2132b-3cb6-4d8c-a063-b61f20f1262b"/>
+				<reportElement x="0" y="0" width="99" height="1" uuid="66a2132b-3cb6-4d8c-a063-b61f20f1262b">
+					<printWhenExpression><![CDATA[($P{operationCodeData} != null && $P{operationCodeData}.getRecordCount() > 0) ||
+($P{specificInstructionData} != null && $P{specificInstructionData}.getRecordCount() > 0)]]></printWhenExpression>
+				</reportElement>
 			</break>
 		</band>
 		<band height="52">
@@ -177,7 +196,9 @@
 		<band height="1">
 			<printWhenExpression><![CDATA[$P{printSpecificInsDetail} && $P{specificInstructionData} != null]]></printWhenExpression>
 			<break>
-				<reportElement x="0" y="0" width="99" height="1" uuid="f7a948c0-ba9c-4502-8dcc-18974c8ff674"/>
+				<reportElement x="0" y="0" width="99" height="1" uuid="f7a948c0-ba9c-4502-8dcc-18974c8ff674">
+					<printWhenExpression><![CDATA[($P{specificInstructionData} != null && $P{specificInstructionData}.getRecordCount() > 0)]]></printWhenExpression>
+				</reportElement>
 			</break>
 		</band>
 		<band height="50">
