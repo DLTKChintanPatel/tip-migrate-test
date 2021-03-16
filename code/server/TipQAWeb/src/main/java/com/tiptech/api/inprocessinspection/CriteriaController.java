@@ -1,0 +1,35 @@
+package com.tiptech.api.inprocessinspection;
+
+import com.tiptech.api.info.ApplicationHealthController;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.service.ApplicationHealthService;
+import com.tiptech.tipqaservices.service.CriteriaService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+
+public class CriteriaController {
+    final static Logger logger = LogManager.getLogger(ApplicationHealthController.class);
+
+    @Autowired
+    private CriteriaService criteriaService;
+
+    @RequestMapping(value = "/api/createOrUpdateIpCommodityToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO createOrUpdateIpCommodityToCommonCrit(@RequestBody IpCommodityToCommonCritRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = criteriaService.createOrUpdateIpCommodityToCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+}
