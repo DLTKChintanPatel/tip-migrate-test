@@ -277,6 +277,11 @@
                 <comment>A numerical value used to reference issuedQuantity field.</comment>
             </column>
         </property>
+        <property name="llStepOrder" type="java.lang.Long">
+            <column name="LL_STEP_ORDER" precision="10" scale="0">
+                <comment>A numerical value used to reference the Step Order field.</comment>
+            </column>
+        </property>
     </class>
     
     <database-object>

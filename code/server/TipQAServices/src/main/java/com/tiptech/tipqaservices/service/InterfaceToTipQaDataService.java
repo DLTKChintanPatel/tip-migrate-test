@@ -1,4 +1,4 @@
-// LINT_TAG 50FE14DFC72E6C0E46A201966F85730E804E187650A769CA6D1E4F8D572BC34C
+// LINT_TAG B86FA94425CFB72E8C1AA9041CECC91C8D5C4B3A23E469246681F07C923E3EEA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8614,6 +8614,7 @@ stgSpecificCriteria.getSiteCode() : null,
         lowerLevelData.setShelfLifeExpiration(stgSnConfig.getLlShelfLifeExpiration());
         lowerLevelData.setShelfLifeWipExpiration(stgSnConfig.getLlShelfLifeWipExpiration());
         lowerLevelData.setIssuedQuantity(stgSnConfig.getLlIssuedQuantity());
+        lowerLevelData.setStepOrder(stgSnConfig.getLlStepOrder());
     }
 
     TraceableConfigurationUpdateLowerLevelRequestDTO createSnLowerLevelCreateDTO(StgSnConfig stgSnConfig,

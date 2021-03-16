@@ -1,4 +1,4 @@
-// LINT_TAG F85CE9240FC3677C2B7E1B21E3E9D75611EE2265163380E971D22B91BF273753
+// LINT_TAG C40FC98CE197633B361358547F2189CE06320EA9D090F62ECE936E3778D2C4D2
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
@@ -82,6 +82,7 @@ public class StgSnConfig extends StgMasterBase {
     private Date llShelfLifeExpiration;
     private Date llShelfLifeWipExpiration;
     private BigDecimal llIssuedQuantity;
+    private Long llStepOrder;
 
 
     public String getLlSupplyType() {
@@ -698,5 +699,13 @@ public class StgSnConfig extends StgMasterBase {
 
     public void setLlIssuedQuantity(BigDecimal llIssuedQuantity) {
         this.llIssuedQuantity = llIssuedQuantity;
+    }
+
+    public Long getLlStepOrder() {
+        return llStepOrder;
+    }
+
+    public void setLlStepOrder(Long llStepOrder) {
+        this.llStepOrder = llStepOrder;
     }
 }
