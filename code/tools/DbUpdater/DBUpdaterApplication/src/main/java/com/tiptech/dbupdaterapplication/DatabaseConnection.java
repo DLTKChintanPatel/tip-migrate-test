@@ -5,12 +5,14 @@ import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStreamReader;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.OutputStreamWriter;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -191,11 +193,12 @@ public class DatabaseConnection {
         ProcessBuilder processBuilder = new ProcessBuilder();
         String sqlCommand;
         Process proc;
+        boolean isMsSQL = connectionSettings.getDatabaseType().equalsIgnoreCase("mssql");
         try {
-            if(connectionSettings.getDatabaseType().equalsIgnoreCase("mssql")) {
+            if(isMsSQL) {
                 sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() + " -i \"" + file.getAbsolutePath() + "\"  -b -r ";
             } else {
-                sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName + " @\"" + file.getAbsolutePath()+"\"";
+                sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName;
             }
 
             if(Settings.os.contains("win")) {
@@ -208,6 +211,10 @@ public class DatabaseConnection {
             BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()));
             BufferedReader stdError = new BufferedReader(new InputStreamReader(proc.getErrorStream()));
             String s = null;
+
+            if(!isMsSQL){
+                executeOracleScriptWithServerOutput(proc, file);
+            }
             
             while ((s = stdInput.readLine()) != null) {
                 if (s.toLowerCase().contains("skipped")) {
@@ -316,5 +323,18 @@ public class DatabaseConnection {
         logMsg = logMsg.concat(" " + String.valueOf(ss) + "s");
 
         Log.appendLog(logMsg);
+    }
+
+    private static void executeOracleScriptWithServerOutput(Process proc, File file)  throws Exception {
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(proc.getOutputStream()));
+        writer.newLine();
+        writer.write(Settings.ORACLE_SERVER_OUTPUT_SQL);
+        writer.newLine();
+        writer.flush();
+
+        writer.write("@\"" + file.getAbsolutePath()+"\"");
+        writer.newLine();
+        writer.flush();
+        writer.close();
     }
 }
