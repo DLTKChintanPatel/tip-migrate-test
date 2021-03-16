@@ -3,9 +3,11 @@ package com.tiptech.api.inprocessinspection;
 import com.tiptech.api.info.ApplicationHealthController;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.ApplicationHealthService;
 import com.tiptech.tipqaservices.service.CriteriaService;
+import com.tiptech.tipqaservices.service.PartGroupService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +20,9 @@ public class CriteriaController {
 
     @Autowired
     private CriteriaService criteriaService;
+
+    @Autowired
+    private PartGroupService partGroupService;
 
     @RequestMapping(value = "/api/createOrUpdateIpCommodityToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO createOrUpdateIpCommodityToCommonCrit(@RequestBody IpCommodityToCommonCritRequestDTO request){
@@ -48,4 +53,36 @@ public class CriteriaController {
 
         return response;
     }
+
+    @RequestMapping(value = "/api/createOrUpdatePartGroupToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO createOrUpdatePartGroupToCommonCrit(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = partGroupService.createOrUpdatePartGroupToCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "/api/deletePartGroupToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO deletePartGroupToCommonCriteria(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = partGroupService.deletePartGroupToCommonCriteria( request );
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+
 }
