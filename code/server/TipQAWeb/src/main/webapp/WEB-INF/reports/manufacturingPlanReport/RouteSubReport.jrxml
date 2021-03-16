@@ -229,6 +229,7 @@
 			</textField>
 		</band>
 		<band height="32">
+			<printWhenExpression><![CDATA[$F{routingStep} != null && $F{routingStep}.getRecordCount() > 0]]></printWhenExpression>
 			<subreport>
 				<reportElement positionType="Float" x="0" y="0" width="752" height="32" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="b8ff4acd-c52b-4f13-afd4-a07e9027faea">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -243,6 +244,7 @@
 				<reportElement positionType="Float" x="0" y="0" width="752" height="31" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="3d40b336-047b-47e2-8d66-35da9337179c">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{approvalList} != null && $F{approvalList}.size() > 0]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="whoCompleted">
 					<subreportParameterExpression><![CDATA[$F{completedBy}]]></subreportParameterExpression>

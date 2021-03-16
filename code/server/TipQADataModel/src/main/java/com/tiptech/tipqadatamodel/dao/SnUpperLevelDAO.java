@@ -1,4 +1,4 @@
-// LINT_TAG D208875689D08440F2086FD1397F7C90C1FB276A2862B87C42CE5F9A6928DAA5
+// LINT_TAG 61BD692ED57EB593F8C0C77DB4219FDAEF0D93BC037E34A81AF419116C87CD3D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -140,7 +140,7 @@ public class SnUpperLevelDAO extends BaseDAO {
 
     public List<SnUpperLevel> getSnUpperLevelByTraceability(String workOrder, String receiverNumber, String lotCode, String heatCode, String dateCode,
                                                             String traceCode, String businessUnit, String partNumber, String serialNumber, String rStatus) {
-        return getSnUpperLevelByTraceability(workOrder, receiverNumber, lotCode, heatCode, dateCode, traceCode, businessUnit, partNumber, serialNumber, rStatus);
+        return getSnUpperLevelByTraceability(workOrder, receiverNumber, lotCode, heatCode, dateCode, traceCode, businessUnit, partNumber, serialNumber, rStatus, null);
     }
      
     public List<SnUpperLevel> getSnUpperLevelByTraceability(String workOrder, String receiverNumber, String lotCode, String heatCode, String dateCode, 

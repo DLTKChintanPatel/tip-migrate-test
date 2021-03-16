@@ -1,4 +1,4 @@
-// LINT_TAG 6E0013B775E5ABB72696E9904EBB4C8C71D37E058E6E3C2AECE05BF3F02F9BEA
+// LINT_TAG 2DFC04D0C50E1FD29FC0BAB6795A892879E10319D0EFC3A83DAEE48D5891F86A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -408,11 +408,11 @@ public class RoutingCodeService {
        List<String> businessUnitList = new ArrayList<>();
        businessUnitList.add( req.getBusinessUnit() );
        GRouteCode routeCodeObj;
-       if(fromPlanSpecific) {   
-        routeCodeObj = routeCodeDAO.getLatestRouteCodeByManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+       if(fromPlanSpecific) {
+           routeCodeObj = routeCodeDAO.getLatestRouteCodeByManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "A");
        } else {
-        routeCodeObj = routeCodeDAO.getRouteCode(req.getRouteCode(), businessUnitList, req.getRoutingSequenceId(), req.getRouteNumber(),
-        req.getPlanNumber(), req.getPlanRevision(), req.getAlternate());
+           routeCodeObj = routeCodeDAO.getRouteCode(req.getRouteCode(), businessUnitList, req.getRoutingSequenceId(), req.getRouteNumber(),
+                   req.getPlanNumber(), req.getPlanRevision(), req.getAlternate());
        }
        List<GRouteOperationSteps> gOperationSteps = new ArrayList<>();
        if(!isNull(routeCodeObj)){

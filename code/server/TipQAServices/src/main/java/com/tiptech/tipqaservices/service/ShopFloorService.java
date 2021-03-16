@@ -1,4 +1,4 @@
-// LINT_TAG 2BCCD8511E5A92173BF76E9B2AADA2D4E480A36B79EFAEAE7BD5EF36C9551271
+// LINT_TAG 3FF31BA0E85A231225927AFEF1C32F649C2164695CEB0C39456A5F0CF5DE38C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1185,7 +1185,6 @@ public class ShopFloorService {
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(req.getWorkOrder(), buList);
         if ((!isNull(req.isIsFromSFEInstruction()) && req.isIsFromSFEInstruction()) && (!isNull(gWorkOrders) && !isNullorEmpty(gWorkOrders.getPlanApprovalStatus()) && !"APPROVED".equals(gWorkOrders.getPlanApprovalStatus()))) {
             response.setMessage("WORK_ORDER_NOT_APPROVED");
-            return response;
         }
         //looks for existing history to determine memo notes at started instance
         List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( req );
@@ -3766,6 +3765,7 @@ public class ShopFloorService {
                     .filter(operationStep -> operationStep.getOperationCode().equals(req.getOperation()) && operationStep.getStepOrder() == req.getStepOrder() && operationStep.getStepOrderSub() == req.getSubStepOrder())
                     .findFirst()
                     .orElse(null);
+            boolean isPreventProcessingIfPriorOperationIncomplete = selectedWorkOrderOperationStep != null && "T".equals(selectedWorkOrderOperationStep.getPreventIfPriorIncomplete());
 
             for (int i =0; i< woOpStepRelList.size(); i++) {
                 //We only care about previous operations
@@ -3788,7 +3788,7 @@ public class ShopFloorService {
                         }
                     }
                     //Capture the incomplete operation for a serial
-                    if(!isPriorOperationCompleteForSerial && isIncompletePriorStepOrder(woOpStepRelList.get(i), woOpStepRelList)
+                    if(!isPriorOperationCompleteForSerial && isPreventProcessingIfPriorOperationIncomplete && isIncompletePriorStepOrder(woOpStepRelList.get(i), woOpStepRelList)
                             && !isSameAlternateGroup(selectedWorkOrderOperationStep, woOpStepRelList.get(i))) {
                         SerialNumberListDTO serialNumberListDTO = new SerialNumberListDTO(req.getSerialNumbers().get(k));
                         serialNumberList.add(serialNumberListDTO);
@@ -3806,6 +3806,7 @@ public class ShopFloorService {
                     operationCodeFailedRec.setStepOrder(woOpStepRelList.get(i).getStepOrder());
                     operationCodeFailedRec.setStepOrderDesc(woOpStepRelList.get(i).getStepOrderDesc());
                     operationCodeFailedRec.setSerialList(serialNumberList);
+                    operationCodeFailedRec.setStepOrderSub(woOpStepRelList.get(i).getStepOrderSub());
                     failedOpList.add(operationCodeFailedRec);
                 }
                 //Since we started from first operation, we can exit right away if we find incomplete operation for any serial number
@@ -3829,8 +3830,7 @@ public class ShopFloorService {
     }
 
     private Boolean isIncompletePriorStepOrder(WoOpStepResultDTO woOpStep, List<WoOpStepResultDTO> woOpStepRelList) {
-        return (!("T".equals(woOpStep.getPreventIfPriorIncomplete()) && isAlternateGroupComplete(woOpStep, woOpStepRelList) )
-                && (!"C".equals(woOpStep.getOperationStatus())  && !"P".equals(woOpStep.getLaunchExternalType())));
+        return (!isAlternateGroupComplete(woOpStep, woOpStepRelList) && (!"C".equals(woOpStep.getOperationStatus())  && !"P".equals(woOpStep.getLaunchExternalType())));
     }
 
     private boolean isAlternateGroupComplete(WoOpStepResultDTO woOpStep, List<WoOpStepResultDTO> woOpStepRelList) {
