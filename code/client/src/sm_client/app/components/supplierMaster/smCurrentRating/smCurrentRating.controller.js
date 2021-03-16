@@ -1,4 +1,4 @@
-// LINT_TAG ECA8953C656C3B036CE52DE292372622764C55C61391FAB70FBCEA5A9EE2DD4A
+// LINT_TAG A908BA0926FABF0F841ACD498787BC1E0CD2CD6C2B5DAAFFB2BA8556D01234CE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,7 +15,7 @@ class SmCurrentRatingController extends SupplierMasterController {
         this.location =  $location;
         this.smCurrentRatingService = smCurrentRatingService;
         this.domain = suppliermasterdomain;
-        this.suppliermasterSelectedRow = this.domain.getSmRecord();
+        this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
         this.isFromSupplierCategoryUIConfig = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
