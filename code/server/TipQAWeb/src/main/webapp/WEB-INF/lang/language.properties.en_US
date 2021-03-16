@@ -10238,4 +10238,4 @@ PLEASE_ENTER_VALID_WAREHOUSE = Please enter a valid Warehouse.
 MEASUREMENT_REQUIRED = Measurement is required on criteria (%1%).
 CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS=The inspection cannot be completed. No Criteria Status entry on Criteria Code  (%1%).
 WORK_INST_HAS_BEED_UPDATED = The Work Instruction of this Work Order (%wo%) has been updated.
-INVALID_RECIVER_PN_COMBINATION=Please enter a matching Receiver Number and Part Number combination before continuing
+INVALID_RECIVER_PN_COMBINATION=Please enter a matching Receiver Number and Part Number combination before continuingMODULE_SETUP_MISSING = The module setup for %s is not complete. Please complete the module setup.
