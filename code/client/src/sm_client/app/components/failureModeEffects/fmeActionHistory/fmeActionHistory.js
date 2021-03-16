@@ -1,4 +1,4 @@
-// LINT_TAG D76A0BA4249E3DE6A2363030F4F66BA7FA3F7CA1F64E6AC405054544FB9F2459
+// LINT_TAG AA0FB6872AE8C547B9D691F1DC5A735AFF9ADBE4723ADEC3615FE08D78B61F4
 'use strict';
 
 import 'angular-ui';
@@ -18,7 +18,7 @@ let fmeActionHistory = angular.module('fmeactionhistory', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.advproductquality.fmeactionhistory', {
+            .state('app.failuremodeeffects.fmeactionhistory', {
                 "url":      '/fmeactionhistory',
                 "template": '<fmeactionhistory></fmeactionhistory>',
             });

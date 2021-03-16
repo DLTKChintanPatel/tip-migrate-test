@@ -1,4 +1,4 @@
-// LINT_TAG 435718451B6F547172B0FB131CE42F0DC8C8660F99C4F40EF4F208C940933D63
+// LINT_TAG D232EE53C9B4A3F1F6062CBA2B92F371EBA0700A138E3E7DF9C6B4D3FA8E5014
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -216,25 +216,25 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     navigateToIdentification (stateParams = {}, alternateBroadcastMessage = null) {
-        if (this.objectIsEmpty(stateParams) && this.$state.current.name.includes('app.advproductquality.fmeidentification')) {
+        if (this.objectIsEmpty(stateParams) && this.$state.current.name.includes('app.failuremodeeffects.fmeidentification')) {
             if (alternateBroadcastMessage) {
                 this.scope.$broadcast( alternateBroadcastMessage );
             }
         } else {
-            this.$state.go( 'app.advproductquality.fmeidentification', stateParams );
+            this.$state.go( 'app.failuremodeeffects.fmeidentification', stateParams );
         }
     }
 
     navigateToProcessing() {
-        this.$state.go('app.advproductquality.fmeprocessing');
+        this.$state.go('app.failuremodeeffects.fmeprocessing');
     }
 
     navigateToApproval() {
-        this.$state.go('app.advproductquality.fmeapprovals');
+        this.$state.go('app.failuremodeeffects.fmeapprovals');
     }
 
     navigateToClosure() {
-        this.$state.go('app.advproductquality.fmeclosure');
+        this.$state.go('app.failuremodeeffects.fmeclosure');
     }
 
     showFmeTypeModal() {
@@ -286,7 +286,7 @@ class FailureModeEffectsController extends ComponentController {
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentFmeRecordIndex]);
                 } else {
                     this.domain.currentFmeRecordIndex = 0;
-                    this.$state.go("app.advproductquality.fmelist");
+                    this.$state.go("app.failuremodeeffects.fmelist");
                 }
             }
         });
@@ -303,7 +303,7 @@ class FailureModeEffectsController extends ComponentController {
             this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
         } else {
             this.setFmeDataInScreen(this.getEmptyFmeData());
-            this.$state.go('app.advproductquality.fmelist');
+            this.$state.go('app.failuremodeeffects.fmelist');
         }
     }
 
@@ -1052,7 +1052,7 @@ class FailureModeEffectsController extends ComponentController {
     // #Record Lock
 
     shouldCheckRecordLockInThisScreen() {
-        return this.name != 'advproductquality' && this.getCurrentRecordSn() > 0;
+        return this.name != 'failuremodeeffects' && this.getCurrentRecordSn() > 0;
     }
 
     shouldSubscribeToRecordLockForCurrentRecord() {
@@ -1267,7 +1267,7 @@ class FailureModeEffectsController extends ComponentController {
     // TODO:
 
     isGoingToIdentificationToCreate() {
-        return this.getGoingToState().includes( "app.advproductquality.fmeidentification") && this.domain.isFmeCreating;
+        return this.getGoingToState().includes( "app.failuremodeeffects.fmeidentification") && this.domain.isFmeCreating;
     }
 
     cleanup ( eventType, event ) {
@@ -1280,7 +1280,7 @@ class FailureModeEffectsController extends ComponentController {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
-                        if (this.name != "advproductquality") {
+                        if (this.name != "failuremodeeffects") {
                             this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                         }
                         break;
@@ -1288,7 +1288,7 @@ class FailureModeEffectsController extends ComponentController {
                 }
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( ( this.name == 'fmeTaskPlan' || !this.getGoingToState().includes( "app.advproductquality" ) || this.getGoingToState().includes( "app.advproductquality.fmelist" ) )
+                if ( ( this.name == 'fmeTaskPlan' || !this.getGoingToState().includes( "app.failuremodeeffects" ) || this.getGoingToState().includes( "app.failuremodeeffects.fmelist" ) )
                     && this.getRecordLockedInCurrentSession() ) {
                     this.unlockFme( this.getRecordLockedInCurrentSession() );
                 }

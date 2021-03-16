@@ -15,7 +15,7 @@
                 pagescope="vm">
             </tipgrid>
         </div>
-        <div class="tipitem margin-betn-divs">
+        <!-- <div class="tipitem margin-betn-divs">
             <div class="row">
                 <div class="slimAttachmentBar col-md-6 col-sm-12">
                     <div ng-attr-title="{{vm.vari[0].TASK_DESCRIPTION}}">
@@ -44,12 +44,12 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> -->
         <div class="fixed-footer-button page-content-full-width fme-task-plan-footer text-right">
-            <div class="div-display-inline pull-left">
+            <!-- <div class="div-display-inline pull-left">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-attr-title="{{vm.vari[0].FME_STATUS_CHART}}"
                     ng-click="vm.openPresentationModal()">{{vm.vari[0].STATUS}}</button>
-            </div>
+            </div> -->
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly"
                     ng-click="vm.saveAndNavBack()">{{vm.vari[0].SAVE}}</button>
@@ -70,10 +70,10 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly"
                     ng-click="vm.clickDelete()">{{vm.vari[0].DELETE_TASKS}}</button>
             </div>
-            <div class="div-display-inline">
+            <!-- <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly"
                     ng-click="vm.clickResequence()">{{vm.vari[0].RESEQUENCE_PLAN}}</button>
-            </div>
+            </div> -->
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickComplete()"
                    ng-disabled="vm.isScreenViewOnly || vm.isTaskPlanRestrictToClose">{{vm.vari[0].COMPLETE_REOPEN}}</button>
@@ -82,7 +82,7 @@
     </div>
 </div>
 
-<!-- Insert Task Modal -->
+<!-- Insert Task Modal
 <div class="modal" id="FmeTaskCodeModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -116,7 +116,7 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
 <!-- Task plan templates Modal -->
 <div class="modal" id="FmeTaskPlanTemplateModal" tabindex="-1" role="dialog" data-backdrop="static">
@@ -143,13 +143,13 @@
                                     results="vm.taskPlanTemplateLower">
                                 </tipgrid>
                             </div>
-                            <div class="col-sm-12">
+                            <!-- <div class="col-sm-12">
                                 <div contenteditable="false" class="form-control input-md"
                                     style="overflow:auto;height:100px" readonly id="fmeTaskTemplateText" readonly
                                     ng-model="vm.fmeTaskTemplateText" rows="4" cols="55"></div>
                                 <attachmentbar class="dropdown" settings="vm.fmeTaskTemplateAttachSettings">
                                 </attachmentbar>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
                 </div>
@@ -164,7 +164,7 @@
 </div>
 
 <!-- Risk Assessment Modal -->
-<div class="modal" id="riskAssessmentModal" tabindex="-1" role="dialog" data-backdrop="static">
+<!-- <div class="modal" id="riskAssessmentModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="width:60%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -265,11 +265,14 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 <tipreassigneefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.loginId"></tipreassigneefindform>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<tipdmtaskcodefindform lang="vm.vari[0]" pagescope="vm"></tipdmtaskcodefindform>
+<!-- <tipdmtaskcodefindform lang="vm.vari[0]" pagescope="vm"></tipdmtaskcodefindform> -->
+<tipdetectioncontrolfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.detectionControlFindForm" pagescope="vm"></tipdetectioncontrolfindform>
+<tippreventioncontrolfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.preventionControlFindForm" pagescope="vm"></tippreventioncontrolfindform>
+<tipfailuremodefindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.failureModeFindForm" pagescope="vm"></tipfailuremodefindform>
 <fme-status-presentation-modal lang="vm.vari[0]"></fme-status-presentation-modal>

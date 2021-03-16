@@ -1,4 +1,4 @@
-// LINT_TAG BFA0C529EDA6D3DEA1DEBBE06FC6AB09F9680169A621860DC203F5FE03B282EE
+// LINT_TAG 539123F1A24EEC5EF8251ED6935CD4E7DE5D9203851C462B760B35C118BC41A5
 
 'use strict';
 import angular from 'angular';
@@ -16,7 +16,7 @@ let fmeList = angular.module('fmelist', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.advproductquality.fmelist', {
+            .state('app.failuremodeeffects.fmelist', {
                 "url":      '/fmelist',
                 "template": '<fmelist></fmelist>',
                 "params":   {

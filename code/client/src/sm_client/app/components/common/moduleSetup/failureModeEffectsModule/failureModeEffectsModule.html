@@ -145,6 +145,18 @@
                     </div>
                 </fieldset>
 
+                <fieldset>
+                    <legend>{{vm.vari[0].TASK_PLANS}}</legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <label>
+                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.alwOverrideCaReq"></div>
+                                {{vm.vari[0].ALLOW_USER_TO_OVERRIDE_FME_TYPE_CA_REQUIRED_SETTING_FOR_ASSOCIATED_RPN_VALUE}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+
                 <div class="row">
                     <div class="col-sm-6 text-right">
                         <button id="okButton" type="button" ng-disabled="vm.viewOnlyUser" class="btn btn-primary" ng-click="vm.performUpdate()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK }}</button>

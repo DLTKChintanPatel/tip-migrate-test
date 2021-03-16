@@ -1,4 +1,4 @@
-// LINT_TAG 1990782D2B22D55419489F024767CE07B2D58F9DB7A5095441532D798E60386
+// LINT_TAG 99CED7FC8FBD475C79CCD901233C0445E8E815D664C6C82203C99D1C9B7F8B0D
 'use strict';
 
 var parentScope = {};
@@ -6,7 +6,7 @@ var currentScope = {};
 
 import lodash from "lodash";
 
-class AdvProductQualityModuleController {
+class FailureModeEffectsModuleController {
     constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'failureModeEffectsModule';
         this.dataService = dataService;
@@ -34,7 +34,8 @@ class AdvProductQualityModuleController {
             "allowProcWcl",
             "allowSubscribeOwnLogin",
             "allowSubscribeAllLogin",
-            "allowReassignEmailCc"
+            "allowReassignEmailCc",
+            "alwOverrideCaReq"
         ];
     }
 
@@ -84,21 +85,21 @@ class AdvProductQualityModuleController {
     }
 
     allowSubscribeAllLoginUpdated() {
-        if (this.vm && this.vm.failureModeEffects) {
-            this.vm.failureModeEffects.allowSubscribeOwnLogin = this.vm.failureModeEffects.allowSubscribeAllLogin ? false : this.vm.failureModeEffects.allowSubscribeOwnLogin;
+        if (this.failureModeEffects) {
+            this.failureModeEffects.allowSubscribeOwnLogin = this.failureModeEffects.allowSubscribeAllLogin ? false : this.failureModeEffects.allowSubscribeOwnLogin;
         }
     }
 
     allowSubscribeOwnLoginUpdated() {
-        if (this.vm && this.vm.failureModeEffects) {
-            this.vm.failureModeEffects.allowSubscribeAllLogin = this.vm.failureModeEffects.allowSubscribeOwnLogin ? false : this.vm.failureModeEffects.allowSubscribeAllLogin;
+        if (this.failureModeEffects) {
+            this.failureModeEffects.allowSubscribeAllLogin = this.failureModeEffects.allowSubscribeOwnLogin ? false : this.failureModeEffects.allowSubscribeAllLogin;
         }
     }
 }
 
-export function openAdvProductQualityModule(pageScope) {
+export function openFailureModeEffectsModule(pageScope) {
     parentScope = pageScope;
     currentScope.initializeData();
 }
 
-export default AdvProductQualityModuleController;
+export default FailureModeEffectsModuleController;

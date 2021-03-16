@@ -1,4 +1,4 @@
-// LINT_TAG 885702701614D3F9BC509872546BD9871FF40E6CA0DA5DBFCD4019FBD9294846
+// LINT_TAG 61E183EE2AC9A64B7510722158FCFF575DC373569F753CCF7B09E35E2551F4D3
 'use strict';
 
 import 'angular-sanitize';
@@ -25,7 +25,7 @@ let fmeApprovals = angular.module('fmeApprovals', [
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
         $stateProvider
-            .state('app.advproductquality.fmeapprovals', {
+            .state('app.failuremodeeffects.fmeapprovals', {
                 "url":      '/fmeapprovals',
                 "template": '<fmeapprovals></fmeapprovals>'
             });

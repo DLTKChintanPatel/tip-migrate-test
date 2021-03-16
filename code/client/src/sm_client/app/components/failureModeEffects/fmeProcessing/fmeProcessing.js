@@ -1,4 +1,4 @@
-// LINT_TAG 83DC6B2751B483494AE80F543EE58252520C8A05241CE1112BE70593FADCFD4
+// LINT_TAG 43CF361AFF1FEAECAB2C656C63BB4C585837029E279D6F75392F6C65DB1C6646
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -19,7 +19,7 @@ let fmeProcessing = angular.module('fmeProcessing', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.advproductquality.fmeprocessing', {
+            .state('app.failuremodeeffects.fmeprocessing', {
                 "url":      '/fmeprocessing',
                 "template": '<fmeprocessing></fmeprocessing>'
             });

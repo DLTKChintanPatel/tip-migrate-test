@@ -1,4 +1,4 @@
-// LINT_TAG 87FAAD20994AF6CC89027D8DA0492C9F3A1EA65D1FAC0621D14D75488660E649
+// LINT_TAG 67693E728CDBFFE8FF2325B87067535D4F0108B245337501A2B98AD64B048E23
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,7 +21,7 @@ import fmeTaskPlan from './fmeTaskPlan/fmeTaskPlan';
 import fmeActionHistory from './fmeActionHistory/fmeActionHistory';
 import ReassigneeFindForm from  '../common/reassigneeFindForm/reassigneeFindForm';
 
-let failureModeEffects = angular.module('app.advproductquality', [
+let failureModeEffects = angular.module('app.failuremodeeffects', [
     'ui.router',
     'ui.bootstrap',
     messageDialogBox.name,
@@ -41,13 +41,13 @@ let failureModeEffects = angular.module('app.advproductquality', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.advproductquality', {
+            .state('app.failuremodeeffects', {
                 "abstract": true,
-                "url":      '/advproductquality',
-                "template": '<advproductquality></advproductquality>'
+                "url":      '/failuremodeeffects',
+                "template": '<failuremodeeffects></failuremodeeffects>'
             });
     })
-    .directive('advproductquality', failureModeEffectsComponent)
+    .directive('failuremodeeffects', failureModeEffectsComponent)
     .factory('failureModeEffectsDomain', failureModeEffectsDomain.factory)
     .factory('failureModeEffectsService', failureModeEffectsService.factory);
 export default failureModeEffects;

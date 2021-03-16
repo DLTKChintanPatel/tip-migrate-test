@@ -1,4 +1,4 @@
-// LINT_TAG 28229442F3421E63F1F860B0F2F8DAFDD663B6DE712DD3A3A3754AF68814BA27
+// LINT_TAG A4B819364E78C532789FE5E2E0C3269B0123D3EF6D6A60B6DC30086431009ED0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -23,7 +23,7 @@ let fmeTaskPlan = angular.module('fmeTaskPlan', [
     fmeStatusPresentationModal.name
 ]).config(($stateProvider, $urlRouterProvider) => {
     $urlRouterProvider.otherwise('/');
-    $stateProvider.state('app.advproductquality.fmetaskplan', {
+    $stateProvider.state('app.failuremodeeffects.fmetaskplan', {
         "url":      '/fmetaskplan',
         "template": '<fmetaskplan></fmetaskplan>'
     });

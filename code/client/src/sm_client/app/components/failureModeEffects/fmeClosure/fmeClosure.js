@@ -1,4 +1,4 @@
-// LINT_TAG A16C18B61032BC88DDAC4F2990BE3AF3CCC62D4256C18C0A79262EBDAB9BEE01
+// LINT_TAG EA8CB0F29FE827B442852B939F5C9996A5ECF4F745A90D02D09C0AC0E4105E3F
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -24,7 +24,7 @@ let fmeClosure = angular.module('fmeClosure', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.advproductquality.fmeclosure', {
+            .state('app.failuremodeeffects.fmeclosure', {
                 "url":      '/fmeclosure',
                 "template": '<fmeclosure></fmeclosure>'
             });

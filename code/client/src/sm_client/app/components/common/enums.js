@@ -1,4 +1,4 @@
-// LINT_TAG C8B8E2C3E7859A37BDE7A4245520898D0AE0C9A8F166B2F21DE7A355358653C1
+// LINT_TAG 4515995703981FC1101F6BC9B6278F789E596362B63231D742429A14D1D91504
 'use strict';
 
 class Enums {
@@ -1541,6 +1541,12 @@ class Enums {
         //Failure Mode List Grid
         this.FAILURE_MODE_LIST_GRID_CONTAINER = 'failureModeListGridContainer';
         this.FAILURE_MODE_LIST_GENERIC_NAME = 'failureModeListGenericName';
+
+        // FME Task Plan Grids
+        this.enums.FME_TASK_PLAN_GRID_CONTAINER = 'fmeTaskPlanGridContainer';
+        this.enums.FME_TASK_PLAN_GRID_GENERIC_NAME = 'fmeTaskPlanGridGenericName';
+        this.enums.FME_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = 'fmeTaskPlanTemplateUpperGridContainer';
+        this.enums.FME_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = 'fmeTaskPlanTemplateLowerGridContainer';
     }
 }
 

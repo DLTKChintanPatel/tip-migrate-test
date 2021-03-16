@@ -1,4 +1,4 @@
-// LINT_TAG 708533FA714CC65706481008BC7A9C915E04B06582C54B93AEA7122C8231322F
+// LINT_TAG 8FAD3608CC5B622F6138E229D506D7D787F996F827BA95EDBE9B867C1BAF2FEA
 'use strict';
 import $log from 'hlog';
 import fmeTaskPlanTemplateController from '../fmeTaskPlanTemplate.controller';
@@ -261,6 +261,7 @@ class fmeTaskPlanTemplateResultController extends fmeTaskPlanTemplateController 
                         });
                 }
             }
+            self.initDragging( e.element, self );
         };
         gridConfig.onRowClick = (e) => {
             let data = e.data;
@@ -315,13 +316,13 @@ class fmeTaskPlanTemplateResultController extends fmeTaskPlanTemplateController 
             //         this.refreshDataGrid();
             //     };
             // }
-            if (e.dataField == "taskSequence") {
-                e.editorOptions.onValueChanged = (args) => {
-                    e.row.data.taskSequence = args.value;
-                    this.domain.relationRecordEdited = true;
-                    this.refreshDataGrid();
-                };
-            }
+            // if (e.dataField == "taskSequence") {
+            //     e.editorOptions.onValueChanged = (args) => {
+            //         e.row.data.taskSequence = args.value;
+            //         this.domain.relationRecordEdited = true;
+            //         this.refreshDataGrid();
+            //     };
+            // }
             // if (e.dataField == "assignTo") {
             //     e.editorOptions.onValueChanged = (args) => {
             //         e.row.data.assignTo = args.value;
@@ -479,6 +480,7 @@ class fmeTaskPlanTemplateResultController extends fmeTaskPlanTemplateController 
                 this.domain.currentRelationGridResults = this.domain.currentRelationGridResults.filter(row => row.templateLLSN != templateLLSN);
                 this.gridListData = this.gridListData.filter(row => row.templateLLSN != templateLLSN);
                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = angular.copy(this.gridListData);
+                this.resequence();
                 this.cancelChanges();
             }
         });
@@ -537,13 +539,13 @@ class fmeTaskPlanTemplateResultController extends fmeTaskPlanTemplateController 
         });
     }
 
-    clickResequence() {
-        this.messageDialogBoxService.show(this.getVariMessage('YOU_ARE_ABOUT_TO_RESEQUENCE_TASK_PLAN_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(resp => {
-            if (resp == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.resequence();
-            }
-        });
-    }
+    // clickResequence() {
+    //     this.messageDialogBoxService.show(this.getVariMessage('YOU_ARE_ABOUT_TO_RESEQUENCE_TASK_PLAN_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(resp => {
+    //         if (resp == this.enums.MESSAGE_DIALOG_BOX.YES) {
+    //             this.resequence();
+    //         }
+    //     });
+    // }
 
     resequence() {
         let unSortedList = angular.copy(this.gridListData);
@@ -558,6 +560,62 @@ class fmeTaskPlanTemplateResultController extends fmeTaskPlanTemplateController 
             this.saveRelations();
         }
     }
+
+    initDragging ( $gridElement, self ) {
+        $gridElement.find( '.myRow' ).draggable( {
+            "cursor": "move",
+            "helper": 'clone',
+            "start":  function ( event, ui ) {
+                var $originalRow = $( this ),
+                    $clonedRow = ui.helper;
+                var $originalRowCells = $originalRow.children(),
+                    $clonedRowCells = $clonedRow.children();
+                for ( var i = 0; i < $originalRowCells.length; i++ ) {
+                    $( $clonedRowCells.get( i ) ).width( $( $originalRowCells.get( i ) ).width() );
+                }
+                $clonedRow
+                    .width( $originalRow.width() )
+                    .addClass( 'drag-helper' );
+            }
+        } );
+        $gridElement.find( '.myRow' ).droppable( {
+            "drop": function ( event, ui ) {
+                let draggingRowKey = ui.draggable.data( "keyValue" );
+                let targetRowKey = $( event.target ).data( "keyValue" );
+                let draggingIndex = null;
+                let targetIndex = null;
+                draggingIndex = self.originalRelationData.indexOf( draggingRowKey );
+                targetIndex = self.originalRelationData.indexOf( targetRowKey );
+                // if (self.draggingAllowed(self, draggingIndex, targetIndex)) {
+                let draggingSequence = null;
+                let targetSequence = null;
+                draggingSequence = draggingRowKey.taskSequence;
+                targetSequence = targetRowKey.taskSequence;
+                var draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
+                var moveTo = angular.copy( self.originalRelationData[targetIndex] );
+                self.originalRelationData.forEach(row => {
+                    if (row.taskSequence > Math.min(targetSequence, draggingSequence) && row.taskSequence < Math.max(targetSequence, draggingSequence)) {
+                        row.taskSequence += draggingDirection;
+                    }
+                });
+                self.originalRelationData[targetIndex].taskSequence += draggingDirection;
+                self.originalRelationData[draggingIndex].taskSequence = moveTo.taskSequence;
+                $gridElement.dxDataGrid( "instance" ).refresh();
+                $gridElement.dxDataGrid( "instance" ).repaint();
+                // }
+            }
+        } );
+    }
+
+    // draggingAllowed(self, draggingIndex, targetIndex) {
+    //     let index;
+    //     for (index = Math.min(draggingIndex, targetIndex); index <= Math.max(draggingIndex, targetIndex); index += 1) {
+    //         if (self.fmeTaskPlanGridData[index].isHeader === "T") {
+    //             return false;
+    //         }
+    //     }
+    //     return true;
+    // }
 
     saveRelations () {
         let params = {

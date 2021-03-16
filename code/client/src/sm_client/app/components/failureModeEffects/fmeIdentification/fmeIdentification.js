@@ -1,4 +1,4 @@
-// LINT_TAG 761579E2773D408D9584DF3B3BEA49A0E3D0F8C8F5EACA133B8E9E93FAB9BFD0
+// LINT_TAG 449D5BBD71C593C20F257DC1150AA9E002E84900A4EE8AF0B8FAC87E9F283483
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -52,7 +52,7 @@ let fmeIdentification = angular.module('fmeIdentification', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.advproductquality.fmeidentification', {
+            .state('app.failuremodeeffects.fmeidentification', {
                 "url":      '/fmeidentification',
                 "template": '<fmeidentification></fmeidentification>'
             });

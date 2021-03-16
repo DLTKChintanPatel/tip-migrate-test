@@ -1,4 +1,4 @@
-// LINT_TAG A83AAD0F3918E0745047089524D9E687AB957036CCD85DC420C264E7E56A8B26
+// LINT_TAG BEFF2EA50CEEB49155864E2CF310DC124D2E9055FE91FE60685EEA57C31DEBAB
 'use strict';
 import $log from 'hlog';
 
@@ -8,54 +8,58 @@ class fmeTaskPlanTemplateResultService {
     }
 
     getListGridColumns(lang) {
-        let columns = [ {
-            "alignment": 'center',
-            "dataField": "item",
-            "caption":   lang.ITEM,
-        },
-        {
-            "alignment": 'center',
-            "dataField": "functions",
-            "caption":   lang.FUNCTIONS,
-        },
-        {
-            "alignment": 'center',
-            "dataField": "requirements",
-            "caption":   lang.REQUIREMENTS,
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'taskSequence',
-            "dataType":  'number',
-            "caption":   lang.TASK_SEQUENCE,
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'assignTo',
-            "caption":   lang.ASSIGNED_TO,
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'dateModified',
-            "caption":      lang.DATE_REVISED,
-            "dataType":     'date',
-            "allowEditing": false,
-            "cssClass":     'readonly'
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'whoModified',
-            "caption":      lang.REVISED_BY,
-            "allowEditing": false,
-            "cssClass":     'readonly',
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'businessUnit',
-            "caption":      lang.BUSINESS_UNIT,
-            "allowEditing": false,
-            "cssClass":     'readonly'
-        },
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'taskSequence',
+                "dataType":  'number',
+                "caption":   lang.LINE_NO
+            },
+            {
+                "alignment": 'center',
+                "dataField": "item",
+                "caption":   lang.ITEM,
+                "width":     300
+            },
+            {
+                "alignment": 'center',
+                "dataField": "functions",
+                "caption":   lang.FUNCTIONS,
+                "width":     300
+            },
+            {
+                "alignment": 'center',
+                "dataField": "requirements",
+                "caption":   lang.REQUIREMENTS,
+                "width":     300
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assignTo',
+                "caption":   lang.ASSIGNED_TO,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateModified',
+                "caption":      lang.DATE_REVISED,
+                "dataType":     'date',
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

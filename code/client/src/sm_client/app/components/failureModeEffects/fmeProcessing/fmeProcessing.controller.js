@@ -1,4 +1,4 @@
-// LINT_TAG BFD18BAB9A7C7EF82BD8D4FFFBD83BD1B9D68F1C0F0A0DE9A98B1EABAB1E617
+// LINT_TAG F9B8CDD44B8C00A1D3FD8597059ACBAA68A262FBE4754C14F565FF7D7065E88
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -834,7 +834,7 @@ class FmeProcessingController extends FailureModeEffectsController {
     }
 
     openTaskPlanning() {
-        this.$state.go('app.advproductquality.fmetaskplan');
+        this.$state.go('app.failuremodeeffects.fmetaskplan');
     }
 }
 
