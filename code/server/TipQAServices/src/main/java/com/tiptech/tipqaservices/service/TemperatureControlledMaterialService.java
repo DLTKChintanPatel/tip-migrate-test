@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
 import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
@@ -193,6 +194,13 @@ public class TemperatureControlledMaterialService {
                 if (invStatus == null) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
+                    response.setTakeConfirmation(false);
+                    break;
+                }
+                if(pwadmin == null) {
+                    success = false;
+                    String errorMessage = PropertyUtil.getString("MODULE_SETUP_MISSING").replace("%s", "TCM");
+                    response.setMessage(errorMessage);
                     response.setTakeConfirmation(false);
                     break;
                 }

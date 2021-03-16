@@ -31,7 +31,6 @@ import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.collections4.ListUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -53,11 +52,8 @@ import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -1030,7 +1026,10 @@ public class CustomElementDAO extends BaseDAO {
                     "   AND A.REVISION = B.REVISION ");
         if (!StringHelper.isNullorEmpty(RStatus)) {
             sql.append("   AND A.R_STATUS = :rStatus\n");
+        } else {
+            sql.append("   AND A.R_STATUS = 'A'\n");
         }
+
         if(isFromDataSegmentQuery){
             sql.append(" AND NOT (A.ELEMENT_TYPE = 'customDataCalculation' AND A.APPLIES_TO_OPERATION = 'F') ");
         }

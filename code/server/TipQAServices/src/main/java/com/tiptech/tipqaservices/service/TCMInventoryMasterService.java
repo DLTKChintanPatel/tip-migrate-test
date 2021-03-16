@@ -1,4 +1,4 @@
-// LINT_TAG CD2AD14163AAB39581394F6ECB21E604412ABFE7DAE11E61B3300038696DA659
+// LINT_TAG 4DB0A8C3E607FF8B41FFE115B97223CE8AC09785C5B3978CEAA97054AA2F671D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -280,16 +280,16 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    public TcmInventory createAndGetInventoryItemFromWorkOrder(String workOrder, String partNumber, String lotCode, String businessUnit, Date currentDate) throws Throwable {
+    public TcmInventory createAndGetInventoryItem(String workOrder, String partNumber, String lotCode, String businessUnit, Date currentDate) throws Throwable {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
         TcmInventory inventory = new TcmInventory();
-        populateInventoryItemFieldsForWorkOrder(inventory, workOrder, partNumber, lotCode, businessUnit, currentDate, businessUnitList);
-        TCMInventorySaveOrUpdateRequestDTO inventoryCreateReq = getInventoryCreateRequestDtoForWorkOrder(inventory, businessUnit);
-        TCMInventorySaveOrUpdateResponseDTO response = saveOrUpdateInventoryFromWorkOrder(inventoryCreateReq);
+        populateInventoryItemFields(inventory, workOrder, partNumber, lotCode, businessUnit, currentDate, businessUnitList);
+        TCMInventorySaveOrUpdateRequestDTO inventoryCreateReq = getInventoryCreateRequestDto(inventory, businessUnit);
+        TCMInventorySaveOrUpdateResponseDTO response = saveOrUpdateInventory(inventoryCreateReq);
         return response == null ? null: response.getInventory();
     }
 
-    private void populateInventoryItemFieldsForWorkOrder(TcmInventory inventory, String workOrder, String partNumber, String lotCode,
+    private void populateInventoryItemFields(TcmInventory inventory, String workOrder, String partNumber, String lotCode,
                                                          String businessUnit, Date currentDate,
                                                          List<String> businessUnitList) {
         setDefaultValuesForNewInventory(inventory, businessUnit, currentDate, businessUnitList);
@@ -303,7 +303,7 @@ public class TCMInventoryMasterService {
         inventory.setInventoryItemNumber(inventory.getLotCode() + "/" + inventory.getContainer());
     }
 
-    private TCMInventorySaveOrUpdateRequestDTO getInventoryCreateRequestDtoForWorkOrder(TcmInventory inventory, String businessUnit) {
+    private TCMInventorySaveOrUpdateRequestDTO getInventoryCreateRequestDto(TcmInventory inventory, String businessUnit) {
         TCMInventorySaveOrUpdateRequestDTO inventoryCreateReq = new TCMInventorySaveOrUpdateRequestDTO();
         inventoryCreateReq.setInventory(inventory);
         inventoryCreateReq.setIsNew(true);
@@ -349,7 +349,7 @@ public class TCMInventoryMasterService {
         }
     }
 
-    public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventoryFromWorkOrder(TCMInventorySaveOrUpdateRequestDTO req) throws Throwable {
+    public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(TCMInventorySaveOrUpdateRequestDTO req) throws Throwable {
         Session session = sessionFactory.openSession();
         TCMInventorySaveOrUpdateResponseDTO response = null;
         Transaction tx = null;

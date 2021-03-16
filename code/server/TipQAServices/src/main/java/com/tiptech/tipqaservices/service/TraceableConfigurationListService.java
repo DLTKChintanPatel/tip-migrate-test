@@ -1,4 +1,4 @@
-// LINT_TAG 6A6787AFD8140BA8E269A6E8EAF83C8BB9B599583FBDC63C8A22F10F332D4043
+// LINT_TAG E9149D9CE7AF4758089D92D4FEE703CE6B2FFFE94CB10CAB78B937E72967B835
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -164,6 +164,7 @@ import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -1360,7 +1361,11 @@ public class TraceableConfigurationListService {
             throw new Exception("ALLOCATION_STATUS_NOT_FOUND");
         }
         imMaterialAllocation.setBusinessUnit(businessUnit);
-        imMaterialAllocation.setWhoModified(userInfo.getLoginId());
+        try {
+            imMaterialAllocation.setWhoModified(userInfo.getLoginId());
+        } catch (BeanCreationException ex) {
+            imMaterialAllocation.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        }
         imMaterialAllocation.setDateModified(now);
         imMaterialAllocation.setImMaterialAllocationPk(0);
         tcmInventoryDAO.saveOrUpdate(imMaterialAllocation);
@@ -3379,6 +3384,13 @@ public class TraceableConfigurationListService {
         headers.add(new CSVField("phantomNextAssembly", "PHANTOM_NEXT_ASSEMBLY"));
         headers.add(new CSVField("ecpNumber", "ECP_NUMBER"));
         headers.add(new CSVField("inventoryItemNumber", "UPPER_LEVEL_INVENTORY_ITEM_NUMBER"));
+        headers.add(new CSVField("container", "CONTAINER"));
+        headers.add(new CSVField("llInventoryItemNumber", "LOWER_LEVEL_INVENTORY_ITEM_NUMBER"));
+        headers.add(new CSVField("traceByInventoryItemNumber", "TRACE_BY_INVENTORY_ITEM_NUMBER"));
+        headers.add(new CSVField("shelfLifeExpiration", "SHELF_LIFE_EXPIRATION"));
+        headers.add(new CSVField("shelfLifeWipExpiration", "SHELF_LIFE_WIP_EXPIRATION"));
+        headers.add(new CSVField("cureStepOrder", "CURE_STEP_ORDER"));
+        headers.add(new CSVField("cureSubStepOrder", "CURE_SUB_STEP_ORDER"));
         headers.add(new CSVField("folderLocation", "Folder Location"));
         return headers;
     }
@@ -3601,6 +3613,27 @@ public class TraceableConfigurationListService {
             }
             if(printableItem.getLeft().getInventoryItemNumber()!= null) {
                 entry.put("inventoryItemNumber", printableItem.getLeft().getInventoryItemNumber());
+            }
+            if (printableItem.getLeft().getContainer() != null) {
+                entry.put("container", printableItem.getLeft().getContainer());
+            }
+            if (printableItem.getLeft().getLlInventoryItemNumber() != null) {
+                entry.put("llInventoryItemNumber", printableItem.getLeft().getLlInventoryItemNumber());
+            }
+            if (printableItem.getLeft().getTraceByInventoryItemNumber() != null) {
+                entry.put("traceByInventoryItemNumber", printableItem.getLeft().getTraceByInventoryItemNumber());
+            }
+            if (printableItem.getLeft().getShelfLifeExpiration() != null) {
+                entry.put("shelfLifeExpiration", printableItem.getLeft().getShelfLifeExpiration().toString());
+            }
+            if (printableItem.getLeft().getShelfLifeWipExpiration() != null) {
+                entry.put("shelfLifeWipExpiration", printableItem.getLeft().getShelfLifeWipExpiration().toString());
+            }
+            if (printableItem.getLeft().getCureStepOrder() != null) {
+                entry.put("cureStepOrder", printableItem.getLeft().getCureStepOrder().toString());
+            }
+            if (printableItem.getLeft().getCureSubStepOrder() != null) {
+                entry.put("cureSubStepOrder", printableItem.getLeft().getCureSubStepOrder().toString());
             }
             if(printableItem.getLeft().getParentId() != 0) {
                 String folderPath = printableItem.getRight();
