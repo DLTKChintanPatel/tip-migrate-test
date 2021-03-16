@@ -1,4 +1,4 @@
-// LINT_TAG 231B95EED969BFE846E48406381727765F862FDFFCDA6F6C991EB0958A7C9215
+// LINT_TAG 9A2FDC4B698A3E02A37595631359C654DE28CE9A34E493F4C2A3473E4DF942B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1406,6 +1406,11 @@ public class GRouteCodeDAO extends BaseDAO{
                 sql.append(" AND gmp.PART_REVISION = :partRevision ");
             }
         }
+
+        if(!StringHelper.isNullorEmpty(req.getPlanApprovalStatus())) {
+            sql.append(" AND gmp.PLAN_APPROVAL_STATUS = :planApprovalStatus ");
+        }
+
         sql.append(" ORDER BY rc.ROUTE_CODE ASC ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -1471,6 +1476,10 @@ public class GRouteCodeDAO extends BaseDAO{
         
         if(!StringHelper.isNullorEmpty(req.getPartRevision())){
             query.setParameter("partRevision", req.getPartRevision());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getPlanApprovalStatus())) {
+            query.setParameter("planApprovalStatus", req.getPlanApprovalStatus());
         }
         
         /*if (req.getParentPlanNumber() != -1) {
