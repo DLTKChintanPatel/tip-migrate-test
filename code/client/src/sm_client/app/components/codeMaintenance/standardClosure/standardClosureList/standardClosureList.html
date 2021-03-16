@@ -2,11 +2,18 @@
     <div class="row">
         <div class='col-xs-12'>
             <tipgrid 
-            gridcontainer="vm.gridListContainer" 
+            gridcontainer="vm.standardClosureListContainer" 
             gridconfig="vm.gridListConfig" 
             results="vm.routingListGridData"
-            lang= "vm.vari[0]"
-            pagescope= "vm"></tipgrid>     
+            gridcanedit="vm.standardClosureListGridCanEdit"
+            stategenericname="vm.standardClosureListGenericName"
+            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.standardClosureListContainer]"
+            lang="vm.vari[0]"
+            securitygroups= "vm.securityGroups"
+            savestate="vm.saveGridConfigOkClick"
+            deletestate="vm.onGridConfigDeleteClick"
+            pagescope="vm">
+            </tipgrid> 
         </div>
     </div>
 </div>

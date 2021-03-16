@@ -1,4 +1,4 @@
-// LINT_TAG 78911A6B0024CC0070028860E6E23E2769309A503A731FED40210612A2EE6FB3
+// LINT_TAG 653A15408C4CA840589D8414FB000B361F2E5191A015919FD4FE27606437EC46
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -281,11 +281,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         } else if (initialValues) {
             this.specificInstructionRecord.stepOrder = (initialValues && initialValues.stepOrder) ? initialValues.stepOrder : null;
             this.specificInstructionRecord.stepOrderSub = (initialValues && initialValues.stepOrderSub) ? initialValues.stepOrderSub : null;
-        } else if (this.domain.operationStepFromRouting) {
-            this.specificInstructionRecord.operationCode = this.domain.operationStepFromRouting.operationCode;
-            this.specificInstructionRecord.stepOrder = this.domain.operationStepFromRouting.stepOrder;
-            this.specificInstructionRecord.stepOrderSub = this.domain.operationStepFromRouting.stepOrderSub;
-            this.domain.operationStepFromRouting = null;
         } else if (this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) || this.domain.isSpecficInstructionAddToPlan == false) {
             this.specificInstructionRecord.stepOrder = this.specificInstructionRecord.stepOrder ? this.specificInstructionRecord.stepOrder : null;
             this.specificInstructionRecord.stepOrderSub = this.specificInstructionRecord.stepOrderSub ?
@@ -1184,6 +1179,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             return;
         }
         let self = this;
+        this.setFocusAtCursorPosition();
         let newElementToAdd = angular.copy( row[0] );
         if (newElementToAdd.elementType === 'recordAsset') {
             this.processRecordAssetGroupInfo(newElementToAdd);
@@ -1259,7 +1255,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if (!existsInCapture) {
                 this.customDataCaptureView.push(elementToView);
             }
-            let htmlCode = '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp';
+            let htmlCode = '&nbsp<br><span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span><br>&nbsp';
             $('#summernote').summernote('pasteHTML', htmlCode);
             this.timeout(() => {
                 let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
@@ -2017,6 +2013,16 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     isDuplicateDataSegment(selectedElement) {
         let duplicateElement = this.customDataCaptureView.find(elem => elem.elementId == selectedElement.elementId);
+        if (duplicateElement) {
+            //If the added segment being cleared by backspace instead of clicking the x button at the top
+            //then the segment will be removed from spec inst text but will still be in the data capture array
+            //therefore checking only in the array will not be enough, need to double check in spec inst text also
+            let elemIdStr = '<span id="' + duplicateElement.elementId + '"';
+            if (!this.specificInstructionRecord.specificInstruction.includes(elemIdStr)) {
+                this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(duplicateElement), 1);
+                duplicateElement = null;
+            }
+        }
         return duplicateElement;
     }
 
@@ -2048,6 +2054,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     this.domain.dataModified();
                 }
             });
+    }
+
+    setFocusAtCursorPosition() {
+        $('#summernote').summernote('editor.saveRange');
+        $('#summernote').summernote('editor.restoreRange');
+        $('#summernote').summernote('editor.focus');
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7AA7601F952F413FFC5D9C8BB791E9B0537021BE757CBB8236B7867E87BDA4E6
+// LINT_TAG 48F7D93A7A040F7A40D2951C7AB08466E268796B7B2BD6F158F858B25A393372
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -403,6 +403,10 @@ class WOQueryController extends MasterDataController {
         this.dataObject.lotCode = "";
         this.dataObject.groupNumber = "";
         this.dataObject.priority = "";
+        this.dataObject.projectPriorityRating = "";
+        this.dataObject.prioritySequence = "";
+        this.dataObject.hostWorkOrderPriority = "";
+        this.dataObject.mdActive = true;
     }
 
     selectAllOpenStatus() {

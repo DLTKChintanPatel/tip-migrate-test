@@ -1,4 +1,4 @@
-// LINT_TAG 4C3473DC7D26D504E5D11AD774FBC1F0EE33E0C753D34E1E25D7489586D7CA45
+// LINT_TAG 94398EA96705E25181715B191AA8DB4A6F07242F6F54038E692CC9845F53D11F
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -236,7 +236,6 @@ class SpecificInstructionListController extends SpecificInstructionController {
                     self.domain.currentSelectedSpecificInstructionRecord = self.domain.currentSpecificInstructionGridResults[self.domain.currentRecordIndex];
                     e.component.selectRows(this.domain.currentSelectedSpecificInstructionRecord, false);
                 } else {
-                    self.domain.operationStepFromRouting = self.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep;
                     self.deselectAllRows();
                     self.domain.currentSelectedSpecificInstructionRecord = {};
                 }
