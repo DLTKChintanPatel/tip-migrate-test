@@ -408,8 +408,9 @@ class WOOpStepRelController extends MasterDataController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": self.domain.active && !this.isScreenReadOnly,
+            "allowUpdating": true
         };
+        //"allowUpdating": self.domain.active && !this.isScreenReadOnly,
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e, true);

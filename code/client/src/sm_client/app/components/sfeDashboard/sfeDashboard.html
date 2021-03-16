@@ -27,180 +27,80 @@
                 </div>
             </div>
             </div>
-            <div class="white-bk">
-                <div class="row">
-                    <div class="col-sm-12">
+            <div class="white-bk" id="RECENT_ACTIVITY" ng-show ="IsVisible" >
+                <div class="row" ng-show ="IsVisible">
+                    <div class="col-sm-12" ng-show ="IsVisible">
                         <label>{{vm.vari[0].RECENT_ACTIVITY}}</label>
                     </div>
-                    <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.trendGridContainter" gridconfig="vm.trendGridConfig"
-                        results="vm.operatorGridData" gridcanedit="vm.trendGridCanEdit"
-                        stategenericname="vm.domain.trendGridGenericName"
-                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.trendGridContainter]"
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <tipgrid gridcontainer="vm.recentActivityGridContainter" gridconfig="vm.getRecentActivityGridConfig"
+                        results="vm.recentActivityGridData" gridcanedit="vm.recentActivityGridCanEdit"
+                        stategenericname="vm.domain.recentActivityGridGenericName"
+                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.recentActivityGridContainter]"
                         lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
                         deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
                     </tipgrid>
                     </div>
                 </div>
             </div>
-
-            <div class="white-bk" style="display: none;" >
-                <div class="row">
-                    <div class="col-sm-12">
-                        <label>{{vm.vari[0].RECENT_ACTIVITY}}</label>
+            <div class="white-bk" id="NC_ACTIVITY" ng-show ="IsVisible" >
+                <div class="row" ng-show ="IsVisible">
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <label>{{vm.vari[0].NC_ACTIVITY}}</label>
                     </div>
-                    <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.approvalGroupAssginedGridContainter"
-                            gridconfig="vm.approvalGroupAssginedGridConfig"
-                            results="vm.approvalGroupAssginedGridData"
-                            stategenericname="vm.approvalGroupAssginedGridGenericName"
-                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.approvalGroupAssginedGridContainter]"
-                            lang="vm.vari[0]"
-                            securitygroups="vm.securityGroups"
-                            savestate="vm.saveGridConfigOkClick"
-                            deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
-                        </tipgrid>
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <tipgrid gridcontainer="vm.ncActivityGridContainter" gridconfig="vm.getNcActivityGridConfig"
+                        results="vm.operatorNCGridData" gridcanedit="vm.ncActivityGridCanEdit"
+                        stategenericname="vm.domain.ncActivityGridGenericName"
+                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncActivityGridContainter]"
+                        lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
+                        deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
+                    </tipgrid>
                     </div>
                 </div>
             </div>
-
-            <div class="white-bk" style="display: none;">
-                <div class="row">
-                    <div class="col-lg-8">
-                        <label>{{vm.vari[0].NC_ACTIVITY}}</label>
+            <div class="white-bk" id="SKILLS" ng-show ="IsVisible" >
+                <div class="row" ng-show ="IsVisible">
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <label>{{vm.vari[0].SKILLS}}</label>
                     </div>
-                    <div class="col-sm-4 pull-right">
-                        <button class="btn pull-right" ng-attr-title="{{vm.vari[0].DELETE}}" ng-click="vm.removeTrendRow()" ng-disabled="vm.trendDeleteDisabled()">
-                            <i class="glyphicon glyphicon-minus noMargin"></i>
-                        </button>
-                        <button class="btn pull-right" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.addTrendRow()">
-                            <i class="glyphicon glyphicon-plus noMargin"></i>
-                        </button>
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <tipgrid gridcontainer="vm.operatorSkillsGridContainter" gridconfig="vm.getOperatorSkillsGridConfig"
+                        results="vm.operatorSkillsGridData" gridcanedit="vm.operatorSkillsGridCanEdit"
+                        stategenericname="vm.domain.operatorSkillsGridGenericName"
+                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.operatorSkillsGridContainter]"
+                        lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
+                        deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
+                    </tipgrid>
                     </div>
                 </div>
-                <div class="row">
-                    </br>
-                    <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.trendGridContainter" gridconfig="vm.trendGridConfig"
-                            results="vm.trendGridData"
-                            stategenericname="vm.trendGridGenericName"
-                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.trendGridContainter]"
-                            lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
-                            deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
-                        </tipgrid>
+            </div>
+            <div class="white-bk" id="UNASSIGNED_OPERATIONS" ng-show ="IsVisible" >
+                <div class="row" ng-show ="IsVisible">
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <label>{{vm.vari[0].UNASSIGNED_OPERATIONS}}</label>
+                    </div>
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <tipgrid gridcontainer="vm.unassignedOperationsGridContainter" gridconfig="vm.getUnassignedOperationsGridConfig"
+                        results="vm.unassignedOperationsGridData" gridcanedit="vm.unassignedOperationsGridCanEdit"
+                        stategenericname="vm.domain.unassignedOperationsGridGenericName"
+                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.unassignedOperationsGridContainter]"
+                        lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
+                        deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
+                    </tipgrid>
                     </div>
                 </div>
             </div>
             </br>
-
         </div>
-
-        <div id="dashboardCharting" class="tabcontent white-bk">
-            <br>
-            <div class="form-horizontal" style="width: 600px;" ng-show="!vm.userData.isSupplier">
-                <div class="form-group">
-                    <div class="col-sm-3">
-                        <button class="btn btn-primary ng-binding"
-                            ng-click="vm.openAddChartModal();">{{vm.vari[0].ADD_CHART_BTN_TEXT}}</button>
-                    </div>
-                    <div class="col-sm-3" ng-if="vm.domain.allowDashboardConfig">
-                        <button class="btn btn-primary ng-binding"
-                            ng-click="vm.navToDataManager();">{{vm.vari[0].DATA_MANAGER}}</button>
-                    </div>
-                    <div class="col-sm-3" ng-if="vm.domain.allowDashboardConfig">
-                        <button class="btn btn-primary ng-binding"
-                            ng-click="vm.navToChartWizard();">{{vm.vari[0].CHART_WIZARD}}</button>
-                    </div>
-                </div>
+        <div class="fixed-footer-button page-content-full-width apq-task-plan-footer text-right">
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly"
+                    ng-click="vm.saveAndNavBack()">{{vm.vari[0].SAVE}}</button>
             </div>
-            <div ui-sortable="vm.dashboardLayOutSortableOptions" ng-model="vm.dashboardLayout" ng-show="!vm.userData.isSupplier && vm.userData.moduleId != vm.enums.MODULE_NAME.SFE"
-            ng-if="vm.vari && vm.vari.length">
-                <div class="col-md-6 dashboard-chart-{{$index+1}}" style="margin-top:20px;" ng-repeat="item in vm.dashboardLayout">
-                    <a ng-click="vm.getDataForDashboardChart(item);" class="refresh-chart-control">
-                        <icon class="fa fa-refresh"></icon>
-                    </a>
-                    <!-- <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.userData.isWebAdmin || (this.userData.restrictSupplier == null && !item.isCreatedByAdmin)"> -->
-                    <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control"
-                        ng-show="vm.domain.allowDashboardConfig || !vm.userData.isSupplier">
-                        <icon class="fa fa-times"></icon>
-                    </a>
-                    <div class="widget widget-chart white-bg padding-0 red-border-top" ng-if="item.chartType != 'circleGauge'">
-                        <div id="chart" ng-attr-id="{{ 'dashboardChart-' + item.chartId }}" class="pointer-on-bars"
-                            dx-chart="vm.getBarChartOptions(item);"></div>
-                    </div>
-                    <div class="widget widget-chart white-bg padding-0 red-border-top" ng-if="item.chartType == 'circleGauge'">
-                        <div ng-attr-id="{{ 'dashboardChart-' + item.chartId }}"
-                            dx-circular-gauge="vm.getGaugeOptions(item)">
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div ui-sortable="vm.supplierChartSortableOptions" ng-model="vm.allSupplierCharts" ng-show="vm.userData.isSupplier && vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
-                <div class="col-md-12" ng-repeat="item in vm.allSupplierCharts">
-                    <div class="col-md-6" ng-if="vm.vari && vm.vari.length">
-                        <div class="widget widget-chart white-bg padding-0 red-border-top">
-                            <div id="bar" dx-chart="vm.getSupplierPerformanceChartOptions(item.chartId, 'quality', item);">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6" ng-if="vm.vari && vm.vari.length">
-                        <div class="widget widget-chart white-bg padding-0 red-border-top">
-                            <div id="bar" dx-chart="vm.getSupplierPerformanceChartOptions(item.chartId, 'delivery', item);">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal" id="DrillDownModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
-        <div class="modal-content">
-            <!-- <div class="modal-header">
-        <h5 class="modal-title">{{ vm.vari[0].REMOVE_CHART_TITLE }}</h5>
-    </div> -->
-            <br /> <b> NOTE: </b>The results below are based on most recent datapoint.<br />
-            <div class="modal-body">
-                <div id="drillDownMiniChart" class="pointer-on-bars"
-                    dx-chart="vm.getBarChartOptions(vm.lastClickedChart);"></div>
-                <br />
-                <div class="col-sm-5 col-xs-5">
-                    <label for="businessUnit">{{vm.vari[0].BUSINESS_UNIT}}
-                        :</label>{{vm.drilldownTable.executeBusinessUnit}}
-                </div>
-                <div class="wrap">
-                    <table class="head">
-                        <tr>
-                            <th ng-repeat="header in vm.drilldownTable.headerFieldNames"
-                                ng-click="vm.sortDrillDownTable($index);">
-                                {{ vm.vari[0][header] || header }}&nbsp;&nbsp;
-                                <i class="make-invisible"
-                                    ng-class="{
-                                'fa fa-sort-asc': vm.drilldownTable.currentSortOrder === 'asc',
-                                'fa fa-sort-desc': vm.drilldownTable.currentSortOrder === 'desc',
-                                'make-visible': vm.drilldownTable.currentSortColumn === vm.drilldownTable.headerFieldNames[$index] }">
-                                </i>
-                            </th>
-                        </tr>
-                    </table>
-                    <div class="inner_table">
-                        <table>
-                            <tr ng-repeat="record in vm.drilldownTable.tableRecords"
-                                ng-click="vm.drilldownToModule(record, vm.drilldownTable)">
-                                <td ng-repeat="(key, value) in record">
-                                    {{ value }}
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CLOSE}}</button>
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button"
+                    ng-mousedown="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -222,114 +122,6 @@
     </div>
 </div>
 
-<!-- <div class="modal" id="DeleteChartFromDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">{{ vm.vari[0].REMOVE_CHART_TITLE }}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="padding-sevenpx">
-                    {{ vm.vari[0].REMOVE_CHART_DESC }}
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
-                    ng-click="vm.removeChartFromDashboard();">{{ vm.vari[0].REMOVE_CHART}}</button>
-            </div>
-        </div>
-    </div>
-</div> -->
-
-<!-- <div class="modal" id="DuplicateChartModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">{{ vm.vari[0].INFORMATION }}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="padding-sevenpx">
-                    {{ vm.vari[0].DUPLICATE_CHART_ON_DASHBOARD }}
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{ vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div> -->
-
-<!-- <div class="modal" id="AddChartToDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">{{ 'Add a Chart' || vm.vari[0].ADD_A_CHART_TITLE }}</h5>
-            </div>
-            <div class="modal-body">
-                <select ng-model="vm.newChartId" class="form-control chart-type-select"
-                    ng-options="chart.chartId as chart.chartName for chart in vm.allChartsAvailable | orderBy: 'chartName' "></select>
-
-            </div>
-            <div class="modal-footer">
-                <!-- <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.addNewChart();" ng-class="{ 'disable-cursor': vm.isAddChartModalSubmitBtnDisabled() }" ng-disabled="vm.isAddChartModalSubmitBtnDisabled();">{{ vm.vari[0].ADD_CHART_BTN_TEXT }}</button> -->
-                <button type="button" class="btn-sm" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
-                    ng-click="vm.addNewChartToDashboard();"
-                    ng-class="{ 'disable-cursor': vm.isAddChartToDashboardModalSubmitBtnDisabled() }"
-                    ng-disabled="vm.isAddChartToDashboardModalSubmitBtnDisabled();">{{ vm.vari[0].SAVE }}</button>
-
-            </div>
-        </div>
-    </div>
-</div> -->
-
-<div class="modal" id="DrillDownModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
-        <div class="modal-content">
-            <br /> <b> NOTE: </b>The results below are based on most recent datapoint.<br />
-            <div class="modal-body">
-                <div id="drillDownMiniChart" class="pointer-on-bars"
-                    dx-chart="vm.getBarChartOptions(vm.lastClickedChart);"></div>
-                <br />
-                <div class="col-sm-5 col-xs-5">
-                    <label for="businessUnit">{{vm.vari[0].BUSINESS_UNIT}}
-                        :</label>{{vm.drilldownTable.executeBusinessUnit}}
-                </div>
-                <div class="wrap">
-                    <table class="head">
-                        <tr>
-                            <th ng-repeat="header in vm.drilldownTable.headerFieldNames"
-                                ng-click="vm.sortDrillDownTable($index);">
-                                {{ vm.vari[0][header] || header }}&nbsp;&nbsp;
-                                <i class="make-invisible"
-                                    ng-class="{
-                                'fa fa-sort-asc': vm.drilldownTable.currentSortOrder === 'asc',
-                                'fa fa-sort-desc': vm.drilldownTable.currentSortOrder === 'desc',
-                                'make-visible': vm.drilldownTable.currentSortColumn === vm.drilldownTable.headerFieldNames[$index] }">
-                                </i>
-                            </th>
-                        </tr>
-                    </table>
-                    <div class="inner_table">
-                        <table>
-                            <tr ng-repeat="record in vm.drilldownTable.tableRecords"
-                                ng-click="vm.drilldownToModule(record, vm.drilldownTable)">
-                                <td ng-repeat="(key, value) in record">
-                                    {{ value }}
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CLOSE}}</button>
-            </div>
-        </div>
-    </div>
-</div>
 <!-- Documents warning model -->
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -345,78 +137,8 @@
         </div>
     </div>
 </div>
-
-<!-- SELECT CONFIG TO ADD TO TREND ROW MODAL -->
-<div class="modal" id="selectDashboardConfigModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].SELECT_RECORD}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.selectDashboardConfigGridContainer"
-                            gridconfig="vm.selectDashboardConfigGridConfig"
-                            results="vm.selectDashboardConfigGridData">
-                        </tipgrid>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-6 col-lg-6">
-                        <label>{{vm.vari[0].EMAIL_NOTIFICATION_OPTION}}</label>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.emailOnAlertHighCheckBoxValue"
-                                ng-change="vm.emailCheckboxChanged()"/>
-                        <label style="margin-left:5px;">{{vm.vari[0].HIGH_ALERT}}</label>
-                    </div>
-                    <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.emailOnAlertLowCheckBoxValue"
-                                ng-change="vm.emailCheckboxChanged()"/>
-                        <label style="margin-left:5px;">{{vm.vari[0].LOW_ALERT}}</label>
-                    </div>
-                    <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.noEmailCheckBoxValue"
-                                ng-disabled = "vm.emailOnAlertHighCheckBoxValue == 'T' || vm.emailOnAlertLowCheckBoxValue == 'T'"/>
-                        <label style="margin-left:5px;">{{vm.vari[0].NO_EMAIL}}</label>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.selectDashboardConfigModalOkDisabled()"
-                    ng-click="vm.selectDashboardConfigModalOkClicked()" >{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- TREND ROW DRILL DOWN MODAL -->
-<div class="modal" id="trendDrillDownModal" tabindex="-1" role="dialog">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">{{vm.trendDrillDownHeader}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12" ng-if="vm.showTrendDrillDownGrid">
-                        <tipgrid gridcontainer="vm.trendDrillDownGridContainer"
-                            gridconfig="vm.trendDrillDownGridConfig"
-                            results="vm.trendDrillDownGridData"
-                            pagescope="vm">
-                        </tipgrid>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.trendDrilldownModalOkClicked()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tipreassigneefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.operator"></tipreassigneefindform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+

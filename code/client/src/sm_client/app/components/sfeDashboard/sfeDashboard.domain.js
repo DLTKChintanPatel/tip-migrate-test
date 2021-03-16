@@ -11,6 +11,13 @@ class SfeDashboardDomain {
         console.log("Domain");
         this.clicked = false;
         this.allowDashboardConfig = false;
+        this.operatorData = {};
+        this.clear ();
+    }
+
+    clear() {
+        SFEDASH.set( this, {} );
+        this.operatorData = {};
     }
 
     setCleanStorage(){
@@ -39,9 +46,24 @@ class SfeDashboardDomain {
         return SFEDASH.get(this);
     }
 
+    setOperatorRecord ( operatorRecord ) {
+        this.operatorData.operatorRecord = operatorRecord;
+    }
+
+    getOperatorRecord () {
+        return this.operatorData.operatorRecord;
+    }
+
+    setOperatorData ( result ) {
+        this.operatorData = result;
+    }
+
+    getOperatorData () {
+        return this.operatorData;
+    }
+
     static factory () {
         return new SfeDashboardDomain();
     }
 }
-
 export default SfeDashboardDomain;
