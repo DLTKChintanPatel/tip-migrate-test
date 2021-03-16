@@ -1,4 +1,4 @@
-// LINT_TAG 9A2FDC4B698A3E02A37595631359C654DE28CE9A34E493F4C2A3473E4DF942B9
+// LINT_TAG B564A9905B02AE3354C109131281214C24C6F806F478BE3CE107B18D84CAFF36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -528,6 +528,9 @@ public class GRouteCodeDAO extends BaseDAO{
         if(req.getPlanNumber() != null ){
             sql.append(" AND rc.PLAN_NUMBER = :planNumber "); 
         }
+        if(req.getPlanRevision() != null ){
+            sql.append(" AND rc.PLAN_REVISION = :planRevision ");
+        }
         
         if(!StringHelper.isNullorEmpty(req.getOperationCode())){
             if(req.getOperationCode().contains("%") || req.getOperationCode().contains("_")){
@@ -673,6 +676,11 @@ public class GRouteCodeDAO extends BaseDAO{
         if(req.getPlanNumber() != null){
             query.setParameter("planNumber", req.getPlanNumber()); 
         }
+
+        if(req.getPlanRevision() != null){
+            query.setParameter("planRevision", req.getPlanRevision());
+        }
+
         if(req.getDateRevisedFrom() != null){
            query.setParameter("dateRevisedFrom", req.getDateRevisedFrom()); 
         }
@@ -1030,12 +1038,16 @@ public class GRouteCodeDAO extends BaseDAO{
         return queryList(GRouteCode.class, conditions);
     }
     
-    public GRouteCode getLatestRouteCodeByManufacturingPlan(Long planNumber, Long planRevision, List<String> businessUnitList) {
+    public GRouteCode getLatestRouteCodeByManufacturingPlan(Long planNumber, Long planRevision,
+                                                            List<String> businessUnitList, String rStatus) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT * FROM G_ROUTE_CODE");
         sql.append("        WHERE PLAN_NUMBER = :planNumber");
         sql.append("        AND PLAN_REVISION = :planRevision");
         sql.append("        AND BUSINESS_UNIT IN ( :businessUnitList )");
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            sql.append("        AND R_STATUS = :rStatus");
+        }
         sql.append("        ORDER BY ROUTE_REV DESC");
         
         Session session = sessionFactory.getCurrentSession();
@@ -1044,6 +1056,9 @@ public class GRouteCodeDAO extends BaseDAO{
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);
         query.setParameter("businessUnitList", businessUnitList);
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            query.setParameter("rStatus", rStatus);
+        }
         query.setFirstResult(0);
         query.setMaxResults(1);
         return (GRouteCode) query.uniqueResult();

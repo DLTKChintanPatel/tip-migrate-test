@@ -1,4 +1,4 @@
-// LINT_TAG B3D64FBFB1F0F3C6FE82094EC383A48C3F3E9A12EBD20A1F2D61C628D578B758
+// LINT_TAG 891D4CA53A706D4DA30BFB92775B91F816A5F944541EF36ED2BFD96991A22B41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -900,6 +900,7 @@ public class WorkOrderService {
         RoutingListRequestDTO routeListDTO = new RoutingListRequestDTO();
         
         routeListDTO.setPlanNumber(planNumber);
+        routeListDTO.setPlanRevision(planRevision);
         
         routeListDTO.setBusinessUnit(workOrderNew.getBusinessUnit());
         routeListDTO.setrStatus("A");
