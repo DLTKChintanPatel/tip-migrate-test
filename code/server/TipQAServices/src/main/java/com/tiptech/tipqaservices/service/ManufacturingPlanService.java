@@ -1,4 +1,4 @@
-// LINT_TAG C1340F3B7592A8FE25DED422C1E3B688E938DF76D6132BEC29F35D1187B54BC3
+// LINT_TAG 815242E80E4CDBECE5A720805E31818CFD308ED0EF5311F568C4FFCD556942A2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1628,7 +1628,7 @@ public class ManufacturingPlanService {
                 GRouteCode routeCodeToActive = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
                         previousApprovedManufacturingPlan.getPlanNumber(),
                         previousApprovedManufacturingPlan.getPlanRevision(),
-                        businessUnitList);
+                        businessUnitList, null);
 
                 if(routeCodeToActive != null) {
                     routeCodeToActive.setRStatus("A");
@@ -1716,7 +1716,7 @@ public class ManufacturingPlanService {
             GRouteCode priorPlanRouteCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
                     priorPlan.getPlanNumber(),
                     priorPlan.getPlanRevision(),
-                    businessUnitList);
+                    businessUnitList, "A");
             
             if(workOrders != null && workOrders.size() > 0 && priorPlanRouteCode != null) {
                 List<Object> objectsToSaveOrUpdate = new ArrayList();
@@ -1883,7 +1883,7 @@ public class ManufacturingPlanService {
             GRouteCode priorPlanRouteCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
                     request.getPlanNumber(),
                     request.getPlanRevision(),
-                    businessUnitList);
+                    businessUnitList, "A");
 
             if (priorPlanRouteCode != null) {
                 List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
@@ -2142,7 +2142,7 @@ public class ManufacturingPlanService {
         GRouteCode priorPlanRouteCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
                 plan.getPlanNumber(),
                 plan.getPlanRevision(),
-                businessUnitList);
+                businessUnitList, "A");
 
         if (workOrders != null && workOrders.size() > 0 && priorPlanRouteCode != null) {
             List<Object> objectsToSaveOrUpdate = new ArrayList();
@@ -3233,7 +3233,8 @@ public class ManufacturingPlanService {
         if(priorPlan != null) {
             List<GWorkOrders> workOrders = workOrderDAO.getWorkOrders(workOrdersList, "A", businessUnitList);
 
-            GRouteCode priorPlanRouteCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(priorPlan.getPlanNumber(), priorPlan.getPlanRevision(), businessUnitList);
+            GRouteCode priorPlanRouteCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(priorPlan.getPlanNumber(),
+                    priorPlan.getPlanRevision(), businessUnitList, "A");
 
             if(workOrders != null && workOrders.size() > 0 && priorPlanRouteCode != null) {
                 List<Object> objectsToSaveOrUpdate = new ArrayList();

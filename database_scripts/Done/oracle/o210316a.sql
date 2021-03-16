@@ -6,7 +6,7 @@
    versions: 10.0.0.16
    issue: TWJ-4317
    desc:  ADD Field UL_INVENTORY_ITEM_NUMBER,LL_INVENTORY_ITEM_NUMBER,LL_CONTAINER,
-			LL_SHELF_LIFE_EXPIRATION,LL_SHELF_LIFE_WIP_EXPIRATION,LL_ISSUED_QUANTITY in the table STG_SN_CONFIG
+			LL_SHELF_LIFE_EXPIRATION,LL_SHELF_LIFE_WIP_EXPIRATION,LL_ISSUED_QUANTITY,LL_STEP_ORDER in the table STG_SN_CONFIG
 */
 
 DECLARE 
@@ -19,7 +19,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o210312a';
+  filename := 'o210316a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -75,6 +75,12 @@ BEGIN
 	        NULL;
 	    END;
 		
+		BEGIN
+	      Execute Immediate 'alter table STG_SN_CONFIG add LL_STEP_ORDER NUMBER(10,0)';
+	    EXCEPTION
+	      WHEN column_exists THEN
+	        NULL;
+	    END;
 	    
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

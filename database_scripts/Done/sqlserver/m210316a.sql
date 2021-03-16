@@ -6,13 +6,13 @@
    versions: 10.0.0.16
    issue: TWJ-4317
    desc:  ADD Field UL_INVENTORY_ITEM_NUMBER,LL_INVENTORY_ITEM_NUMBER,LL_CONTAINER,
-			LL_SHELF_LIFE_EXPIRATION,LL_SHELF_LIFE_WIP_EXPIRATION,LL_ISSUED_QUANTITY in the table STG_SN_CONFIG
+			LL_SHELF_LIFE_EXPIRATION,LL_SHELF_LIFE_WIP_EXPIRATION,LL_ISSUED_QUANTITY,LL_STEP_ORDER in the table STG_SN_CONFIG
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm210312a'
+select @filename = 'm210316a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -60,6 +60,12 @@ Begin
 	if @ex < 1
 	begin
 		ALTER TABLE STG_SN_CONFIG ADD LL_ISSUED_QUANTITY numeric(16,6);
+	end;
+	
+	set @ex = dbo.columnExists('STG_SN_CONFIG', 'LL_STEP_ORDER');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_SN_CONFIG ADD LL_STEP_ORDER numeric(10,0);
 	end;
 	
 	

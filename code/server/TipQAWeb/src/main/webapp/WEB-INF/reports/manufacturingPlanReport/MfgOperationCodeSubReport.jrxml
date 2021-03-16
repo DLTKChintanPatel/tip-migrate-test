@@ -578,6 +578,7 @@
 			</textField>
 		</band>
 		<band height="57" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{dataCaptureDateModified} != null || $F{dataCaptureAuditRevision} != null || ($F{dataCaptureWhoModified} != null && !$F{dataCaptureWhoModified}.isEmpty())]]></printWhenExpression>
 			<staticText>
 				<reportElement x="0" y="29" width="73" height="16" uuid="08542203-2efa-4c60-9376-0feb80098e93"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -631,6 +632,7 @@
 			</staticText>
 		</band>
 		<band height="94">
+			<printWhenExpression><![CDATA[$F{skillLevelRelationData} != null && $F{skillLevelRelationData}.size() > 0]]></printWhenExpression>
 			<subreport>
 				<reportElement positionType="Float" x="0" y="47" width="752" height="35" isRemoveLineWhenBlank="true" uuid="e356f242-2fca-493a-a488-89af3e840245">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -675,6 +677,7 @@
 			</line>
 		</band>
 		<band height="91">
+			<printWhenExpression><![CDATA[$F{defectCodeRelationData} != null && $F{defectCodeRelationData}.size() > 0]]></printWhenExpression>
 			<subreport>
 				<reportElement positionType="Float" x="0" y="47" width="752" height="35" isRemoveLineWhenBlank="true" uuid="5154d140-c8c3-4257-b2be-c88f42c63e3c">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -719,6 +722,7 @@
 			</line>
 		</band>
 		<band height="66">
+			<printWhenExpression><![CDATA[$F{approvalDateModified} !=null || ($F{approvalWhoModified} != null && !$F{approvalWhoModified}.isEmpty())]]></printWhenExpression>
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="314" y="0" width="125" height="17" backcolor="#CCCCCC" uuid="b139bec8-f0ce-469b-b568-c3ce0425f095"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
