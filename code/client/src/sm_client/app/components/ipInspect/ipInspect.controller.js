@@ -2239,7 +2239,8 @@ class IpInspectController extends ComponentController {
                         self.ynSelect = "faiNotComplete";
                         angular.element ( "#warningMessYesNo" ).modal( "show" );
                     }
-                    if (self.faiRecs.length == 0 && self.newRec.iptype == 'F' && !fai_complete) {
+                    if ((self.faiRecs.length == 0 || (self.faiRecs.length > 0 && fai_reinspect))  && self.newRec.iptype == 'F' && !fai_complete) {
+                        //also update if reinspect
                         this.banner = "** " + this.vari[0].FAI_REQUIRED + " **";
                     }
                 } );
@@ -3346,17 +3347,18 @@ class IpInspectController extends ComponentController {
     iptypeChange () {
         this.headerText();
         if ( this.iptypeSetFlag && this.newRec.iptype != 'F' && this.myType.notifyFai === 'T' ) {
-            let msg = this.vari[0].FAI_NOT_ON_FILE.replace( "%1%", this.newRec.partNumber );
-            this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.newRec.iptype = 'F';
-                    this.headerText ();
-                } else {
-                    this.domain.ipDto.faiIpsn = null;
-                    this.domain.focusId = "iptype";
-                    this.doFocus();
-                }
-            });
+            // this is now shown in the banner of the faiCheckAdjust() method server call is needed to Tell if FAI is needed
+            // let msg = this.vari[0].FAI_NOT_ON_FILE.replace( "%1%", this.newRec.partNumber );
+            // this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            //     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            //         this.newRec.iptype = 'F';
+            //         this.headerText ();
+            //     } else {
+            //         this.domain.ipDto.faiIpsn = null;
+            //         this.domain.focusId = "iptype";
+            //         this.doFocus();
+            //     }
+            // });
         } else if ( this.iptypeSetFlag && this.newRec.iptype != 'F' ) {
             this.domain.ipDto.faiIpsn = null;
         }
