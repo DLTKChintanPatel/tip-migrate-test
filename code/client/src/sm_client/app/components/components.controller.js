@@ -1,4 +1,4 @@
-// LINT_TAG 41B71BC4249A5EEA3B6E53347166FFE72D31CEBABB73114361CAF8C2FEBEB42B
+// LINT_TAG BA9729D6A1C5C5F754B3306FDDB3AF7F725674F3022F57B74994C3C817502EEC
 /**
  * Base controller class
  */
@@ -956,6 +956,10 @@ class ComponentController {
                     self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
                     delete self.configListMap[gridContainer][self.selectedGridLayoutConfig[gridContainer].configPk];
                     self.selectedGridLayoutConfig[gridContainer] = {};
+                    let dataGrid = getGridInstance(gridContainer);
+                    if (dataGrid) {
+                        dataGrid.clearFilter();
+                    }
                 }
             });
         }
