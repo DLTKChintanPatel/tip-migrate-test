@@ -1,4 +1,4 @@
-// LINT_TAG 891D4CA53A706D4DA30BFB92775B91F816A5F944541EF36ED2BFD96991A22B41
+// LINT_TAG EBD030855F8BB8E60FA64E617A761DFE284D9B4A6CD2CC45D57E3FD5FD0B71BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -165,9 +165,11 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -316,6 +318,33 @@ public class WorkOrderService {
         return response;
     }
 
+    private List<WorkOrderOperationStepModifiedResponseDTO> getStepsThatWereChangedInApprovedChangeEvent(List<WorkOrderOperationsResponseDTO> currentSteps, GWorkOrders gWorkOrder) {
+        List<WorkOrderOperationStepModifiedResponseDTO> stepsThatWereChangedInApprovedChangeEvent = new ArrayList<>();
+        List<Long> groupIdOfStepsThatWereChangedInSomeChangeEvent = new ArrayList<>();
+        for (WorkOrderOperationsResponseDTO step : currentSteps) {
+            if (step.getChangeEventNum() > 0) {
+                groupIdOfStepsThatWereChangedInSomeChangeEvent.add(step.getGroupId());
+            }
+        }
+        if(!groupIdOfStepsThatWereChangedInSomeChangeEvent.isEmpty()) {
+            List<Long> groupIds = workOrderDAO.getGroupIdOfTheStepsThatAreChangedWithinChangeEventNum(
+                    groupIdOfStepsThatWereChangedInSomeChangeEvent,
+                    "APPROVED".equals(gWorkOrder.getPlanApprovalStatus()) ? gWorkOrder.getChangeEventNum() : (gWorkOrder.getChangeEventNum() - 1),
+                    gWorkOrder.getWorkOrder(),
+                    gWorkOrder.getBusinessUnit());
+            Set<Long> groupIdSet = new HashSet<>(groupIds);
+            for (WorkOrderOperationsResponseDTO step : currentSteps) {
+                if (groupIdSet.contains(step.getGroupId())) {
+                    WorkOrderOperationStepModifiedResponseDTO stepInfo = new WorkOrderOperationStepModifiedResponseDTO();
+                    stepInfo.setOperationStep(step.getStepOrder());
+                    stepInfo.setOperationStepSub(step.getStepOrderSub());
+                    stepsThatWereChangedInApprovedChangeEvent.add(stepInfo);
+                }
+            }
+        }
+        return stepsThatWereChangedInApprovedChangeEvent;
+    }
+
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(WorkOrderOperationRequestDTO request) throws Exception {
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
@@ -336,6 +365,9 @@ public class WorkOrderService {
             if(!isNull(modifiedOperations) && modifiedOperations.size() > 0) {
                 response.setOperationListModifiedNotApproved(modifiedOperations);
             }
+        }
+        if(gWorkOrder.getChangeEventNum() > 0) {
+            response.setStepsThatAreChangedInApprovedChangeEvent(getStepsThatWereChangedInApprovedChangeEvent(resultList, gWorkOrder));
         }
         
         WorkOrderOperationsResponseDTO previous = null;

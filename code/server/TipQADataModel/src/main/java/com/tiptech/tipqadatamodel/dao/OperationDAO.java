@@ -1,4 +1,4 @@
-// LINT_TAG 2EDB71E52EA8D622B437BDB7880ABEC9554BE7ACACC616F4361FA697C4BF7A36
+// LINT_TAG 55E2E80493873C468E86732DD5CAC26D44D0E4EBA6E9D4B78D3C8F08992D1591
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -630,7 +630,10 @@ public class OperationDAO extends BaseDAO {
                 + " A.ATTACH_GRP_APPR, \n"
                 + " A.ALLOW_PROCESS_PRERELEASE_TCM, \n"
                 + " A.ALLOW_GROUP_OP_COMPLETION, \n"
-                + " A.APPROVAL_GROUP \n"
+                + " A.APPROVAL_GROUP, \n"
+                +"  A.CLONE_ASSOCIATED_SPEC_INST, \n"
+                + " A.APPLIES_TO_TC, \n"
+                +"  A.APPLIES_TO_MFG \n"
                 + " FROM G_OPERATION_EXT A\n"
                 + " INNER JOIN(\n"
                     + "SELECT OPERATION_CODE\n"
@@ -669,6 +672,9 @@ public class OperationDAO extends BaseDAO {
             ext.setAllowProcessPreReleaseTcm((String )element[i++]);
             ext.setAllowGroupOpCompletion((String) element[i++]);
             ext.setApprovalGroup((String) element[i++]);
+            ext.setCloneAssociatedSpecInst((String) element[i++]);
+            ext.setAppliesToTc((String) element[i++]);
+            ext.setAppliesToMfg((String) element[i++]);
             extensionList.add(ext);
         }
         return extensionList;
@@ -706,6 +712,9 @@ public class OperationDAO extends BaseDAO {
                 gOp.setAllowProcessPreReleaseTcm(operationExt.getAllowProcessPreReleaseTcm());
                 gOp.setAllowGroupOpCompletion(operationExt.getAllowGroupOpCompletion());
                 gOp.setApprovalGroup(operationExt.getApprovalGroup());
+                gOp.setCloneAssociatedSpecInst(operationExt.getCloneAssociatedSpecInst());
+                gOp.setAppliesToTc(operationExt.getAppliesToTc());
+                gOp.setAppliesToMfg(operationExt.getAppliesToMfg());
             }
 
             for(GManufacturingPlan plan : manufacturingPlans) {
