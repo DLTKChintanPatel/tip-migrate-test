@@ -448,6 +448,10 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
             this.selectedRelationKey = this.tmBusinessUnitListData[ this.selectedDataIndex ];
         } else {
             this.selectedRelationKey = null;
+            this.timeout(()=>{
+                let dataGrid = getGridInstance( this.tmBusinessUnitListGridContainer );
+                dataGrid.refresh();
+            }, 100);
         }
     }
 

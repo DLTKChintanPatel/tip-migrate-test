@@ -17,10 +17,10 @@
     <div class="white-bk">
         <div class="row margin-btn-rows">
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRIT_CODE}}</label>
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DEFAULT_CRITERIA_CODE}}">{{vm.vari[0].DEFAULT_CRITERIA_CODE}}</label>
                 <input type="text" id="critCode" ng-disabled="true" ng-model="vm.critRecord.critCode" class="form-control"
                     ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}"  name="critCode" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_CRIT_CODE, 'Specific_Criteria_Code', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:0')" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_CRITERIA_CODE, 'Default_Criteria_Code', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:0')" />
             </div>
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>

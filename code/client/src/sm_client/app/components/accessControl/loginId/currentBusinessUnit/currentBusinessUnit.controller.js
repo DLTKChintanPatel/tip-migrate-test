@@ -19,6 +19,7 @@ class CurrentBusinessUnitController extends LoginIdController {
         this.currentBusinessUnitService = currentBusinessUnitService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         var self = this;
 
         this.setMenuItemAccess("ACtsAccessControlPrivileges319");
@@ -255,6 +256,19 @@ class CurrentBusinessUnitController extends LoginIdController {
         if (selectedRow && selectedRow[0].customer) {
             this.domain.currentBusinessUnitDetail.restrictCustomer = selectedRow[0].customer;
             this.domain.currentBusinessUnitDetail.restrictCustomerName = selectedRow[0].customerName;
+            this.currentBusinessUnitDataChanged();
+        }
+    }
+
+    buAccessChange() {
+        if (this.domain.currentSelectedLoginIdRecord.dfltBusinessUnit == this.domain.currentBusinessUnitDetail.businessUnit) {
+            let warningMessage = this.vari[0].CHANGE_DEFAULT_BU_FIRST;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.domain.currentBusinessUnitDetail.allowBuAccessValue = true;
+            $("#buAccessCheck").dxCheckBox({
+                "value": true
+            });
+        } else {
             this.currentBusinessUnitDataChanged();
         }
     }

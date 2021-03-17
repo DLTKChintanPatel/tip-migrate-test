@@ -1506,6 +1506,14 @@ class Enums {
         //Data Segment Export Listing Grid
         this.DATA_SGEMENT_EXPORT_GRID_CONTAINER = "dataSegmentExportGridContainer";
         this.DATA_SEGMENT_EXPORT_GRID_GENERIC_NAME = "dataSegmentExportGridGenericName";
+
+        //Standard Closure
+        this.STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer";
+        this.STANDARD_CLOSURE_LIST_GENERIC_NAME = "standardClosureList";
+        
+	    // NC Disposition Code Grid
+        this.NC_DISPOSITION_CODE_GRID_CONTAINER = "ncDispositionCodeGridContainer";
+        this.NC_DISPOSITION_CODE_GRID_GENERIC_NAME = "ncDispositionCodeGridGenericName";
     }
 }
 

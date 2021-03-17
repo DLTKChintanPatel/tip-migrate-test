@@ -1,4 +1,4 @@
-// LINT_TAG B5DE5DF6BB742808067B673A87C41D327980C900A07D95ACF0C9BAE5C749BD31
+// LINT_TAG FCDFB880C7FBC3D3E7288C45AB8E6C99F24597AD3487EC4908FE1D679C455B0
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -209,10 +209,10 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
-                                // "onValueChanged": (e) => {
-                                //     options.setValue(e.value ? e.value.toUpperCase() : '');
-                                //     self.relationDataEdited = true;
-                                // }
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
                                     if (options.data.operationCode != value && (options.data.operationCode != null && value != "")) {
@@ -236,7 +236,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly && !self.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };
@@ -312,13 +312,6 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             } else {
                 e.cancel = true;
             }
-            if (e.column && e.column.dataField && (e.column.dataField == 'revisedBy' || e.column.dataField == 'dateRevised' || e.column.dataField == 'originatingBusinessUnit' ||
-            e.column.dataField == 'businessUnit' || e.column.dataField == 'description')) {
-                e.cancel = true;
-            }
-            if (e.column && e.column.dataField && e.column.dataField == 'criteriaCode' && this.relationNewRecord != true) {
-                e.cancel = true;
-            }
         };
         gridConfig.onSelectionChanged = (e) => {
             if (e.selectedRowKeys.length > 0) {
@@ -327,6 +320,14 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 } else if (this.currentCriteriaRecord != e.selectedRowKeys[0]) {
                     e.component.selectRows([ this.currentCriteriaRecord ], false);
                 }
+            }
+        };
+
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentCriteriaRecord = e.data;
+                this.changeSelectedRow();
             }
         };
         return gridConfig;

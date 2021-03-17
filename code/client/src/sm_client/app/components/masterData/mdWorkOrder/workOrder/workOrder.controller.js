@@ -1,4 +1,4 @@
-// LINT_TAG 3CE897E2659B7FEF1653A9EA8223B6BDC9847288D470FB4BB6A590B6AC790722
+// LINT_TAG 6E44D51E9B3B0F13E4DD779B23F4F05DF1A78D32A62013E6F7C87DC1718EBEAE
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -557,7 +557,7 @@ class WorkOrderController extends MasterDataController {
 
     openRouteCode() {
         angular.element("#routeCodeQuery").modal("show");
-        openRouteCodeFindForm(this);
+        openRouteCodeFindForm(this, null, null, null, "APPROVED");
     }
 
     routeCodeFindFormGridClickOK(routeCodeRowData) {
