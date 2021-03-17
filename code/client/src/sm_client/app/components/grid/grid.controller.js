@@ -1,4 +1,4 @@
-// LINT_TAG 578929C09076D00DD49632A1ABE73455752781EAE73A258F19B0B45DDA48DF31
+// LINT_TAG 29DEB041CF00FEA63C61603A15AA899D13B0D4C46CAA984BDEA954B74594A456
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -805,6 +805,16 @@ export function getAllSortOptions(dataGrid) {
         sortOptions = null;
     }
     return sortOptions;
+}
+
+export function scrollToSelectedListRowByPageIndex(dataGrid, rowIndex) {
+    if ( rowIndex >= 0 ) {
+        let pgSize = dataGrid.pageSize();
+        let pageIndex = Math.floor( rowIndex / pgSize );
+        if ( pageIndex !== dataGrid.pageIndex() ) {
+            dataGrid.pageIndex( pageIndex );
+        }
+    }
 }
 
 export default GridController;
