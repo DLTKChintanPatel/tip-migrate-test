@@ -195,7 +195,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                     } else {
                         container.append(`${""} `);
                     }
-                    if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                    if (options.data.businessUnit == self.userData.businessUnit && !self.relationIsScreenReadOnly) {
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})"></i>`)(self.$scope));
                     }
                 };
@@ -209,7 +209,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                                 self.relationDataEdited = true;
                             }
                         });
-                    if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                    if (options.data.businessUnit == self.userData.businessUnit && !self.relationIsScreenReadOnly) {
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
@@ -518,7 +518,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.relationIsScreenReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };
@@ -540,7 +540,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                                     }
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.relationIsScreenReadOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;

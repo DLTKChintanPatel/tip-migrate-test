@@ -1,4 +1,4 @@
-// LINT_TAG 8BA8AE80E7C58D13241FAB160512059FA7BAAC13BFF3924BD798E22631BF0CD4
+// LINT_TAG 47E2E8C1C81DDE0365C52EE34C4EDB9CE2AA3FEBA1A1BFE32067AD36CF95F5BB
 /**
  * Base controller class
  */
@@ -2012,6 +2012,11 @@ class ComponentController {
                 "alignment": 'center',
                 "dataField": "stepOrder",
                 "caption":   this.vari[0].STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": "stepOrderSub",
+                "caption":   this.vari[0].SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',

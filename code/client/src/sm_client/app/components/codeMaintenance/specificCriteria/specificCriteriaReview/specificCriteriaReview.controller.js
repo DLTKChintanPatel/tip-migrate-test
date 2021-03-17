@@ -99,7 +99,7 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
 
     manageScreenAccess() {
         this.isScreenReadOnly = false;
-        this.specificcriteriadomain.createNewDisable = true;
+        this.specificcriteriadomain.createNewDisable = false;
         this.specificcriteriadomain.saveDataDisable = this.specificcriteriadomain.modifiedCritRecord ? false : true;
         if (this.specificcriteriadomain.accessType != "E" || this.specificcriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit)) {
             this.isScreenReadOnly = true;

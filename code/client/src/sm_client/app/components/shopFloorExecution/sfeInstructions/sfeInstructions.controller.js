@@ -1,4 +1,4 @@
-// LINT_TAG 4A8DC561588996A63D024B6535EE1A0A4E80043868C9EAC296497FF6F84A081D
+// LINT_TAG 5886F1F9F79A33CE0D9F88FFB976B3847CD88D6E52CC14DB94C9F3BEC013032A
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -112,10 +112,6 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
         this.domain.currentSelectedBatchIndex = 0;
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
-        if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord) {
-            this.domain.currentOperationInfo.isOperationReadOnly = this.domain.currentOperationInfo.isOperationReadOnly || (this.domain.currentOperationInfo.woOperationStepRecord.commonOperation == 'T' && this.domain.currentOperationInfo.woOperationStepRecord.cloneAssociatedSpecInst == 'F');
-            this.recordIsViewOnly = this.recordIsViewOnly || this.domain.currentOperationInfo.isOperationReadOnly;
-        }
         $log.info( "getSpecificInstructions enter" );
         if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
             && this.domain.current.gridData[this.domain.current.recordIndex] &&
@@ -143,21 +139,23 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
                         // this.$state.go( 'error', { "data": data.message } );
-                    } else {
-                        this.instructionData = data;
-                        if (this.instructionData.instructionData.length > 1) {
-                            this.currentIndex = -1;
-                        } else {
-                            this.currentIndex = 0;
-                        }
-                        this.domain.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
-                        this.domain.setSfeInstructionData( data );
-                        this.setSpecificInstructions();
-                        this.getSavedElementsInstData();
-                        this.loadSnTransHist();
                     }
+                    this.instructionData = data;
+                    if (this.instructionData.instructionData.length > 1) {
+                        this.currentIndex = -1;
+                    } else {
+                        this.currentIndex = 0;
+                    }
+                    this.domain.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
+                    this.domain.setSfeInstructionData( data );
+                    this.setSpecificInstructions();
+                    this.getSavedElementsInstData();
+                    this.loadSnTransHist();
                 } );
             this.setInstructionHeader();
+        } else {
+            this.instructionData = { "instructionData": [] };
+            this.setSpecificInstructions();
         }
     }
 

@@ -58,16 +58,19 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
         this.domain.queryObject.partNumber = "";
         this.domain.queryObject.operationCode = "";
 
-        this.domain.queryObject.currentLevel = "";
+        this.domain.queryObject.currLevel = "";
         this.domain.queryObject.previousLevel = "";
         this.domain.queryObject.changeDirection = "";
-        this.domain.queryObject.revisedBy = "";
+        this.domain.queryObject.changeReason = "";
+        this.domain.queryObject.changeId = "";
         this.domain.queryObject.changeSource = "";
         this.domain.queryObject.reasonChangedSampling = "";
         this.domain.queryObject.currentLevelRevision = "";
         this.domain.queryObject.dateRevised = null;
-        this.domain.queryObject.disContSampl = undefined;
-        this.domain.queryObject.recordUsedInSampling = undefined;
+        this.domain.queryObject.changeDateFrom = null;
+        this.domain.queryObject.changeDateTo = null;
+        this.domain.queryObject.discontinue = undefined;
+        this.domain.queryObject.useAsSamp = undefined;
     }
 
     performQuery() {

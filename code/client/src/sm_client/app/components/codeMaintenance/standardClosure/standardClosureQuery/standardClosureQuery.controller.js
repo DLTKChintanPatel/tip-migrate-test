@@ -1,4 +1,4 @@
-// LINT_TAG 656A323836EBC801349F58248B32BD85A3B7FE792F76C82EDDC4157DD11B0E00
+// LINT_TAG 6E250264EA2FE9ED1DBA91062A5854A64B6D11C6AF62586C115478EA5FE27D4
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller'
@@ -34,6 +34,7 @@ class StandardClosureQueryController extends StandardClosureController {
     clearQuery(){
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData(){

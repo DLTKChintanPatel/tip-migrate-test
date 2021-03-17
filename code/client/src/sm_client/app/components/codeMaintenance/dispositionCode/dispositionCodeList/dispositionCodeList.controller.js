@@ -1,4 +1,4 @@
-// LINT_TAG C6B1CAE7870890D36E79B2999CAF0F581D7FA52B7B0649C9DEB9EA782A6809B2
+// LINT_TAG 24BCA1D6D208CF4D7D57C6F751145967320756403A40A4F625A68F99E2854E99
 'use strict';
 import $log from 'hlog';
 import DispositionCodeController from '../dispositionCode.controller';
@@ -17,7 +17,8 @@ class DispositionCodeListController extends DispositionCodeController {
         this.dispositionCodeService = dispositioncodeservice;
         this.domain = dispositioncodedomain;
 
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.NC_DISPOSITION_CODE_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.NC_DISPOSITION_CODE_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -129,6 +130,10 @@ class DispositionCodeListController extends DispositionCodeController {
                     self.updateGridRow();
                 }
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

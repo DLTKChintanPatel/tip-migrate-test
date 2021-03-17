@@ -736,7 +736,7 @@
                         <label>{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
                     </div>
                     <div class="col-sm-8"> 
-                        <input id="faiPartialReason" type="text" class="form-control" ng-model="vm.faiPartialReason" maxlength="30" name="faiPartialReason" autocomplete="off"
+                        <input id="faiPartialReason" ng-class="{'required-field': vm.faiFaiType == 'P'}" type="text" class="form-control" ng-model="vm.faiPartialReason" maxlength="30" name="faiPartialReason" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].FAI_PARTIAL_REASON, 'Reason_for_Partial_FAI', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:18')" >
                     </div>
                 </div>
@@ -824,7 +824,7 @@
 </div>
 
 <!-- IP/NC History -->
-<div class="modal" id="historyModal" tabindex="-1" role="dialog" data-backdrop="static" style = "z-index: 2000;">
+<div class="modal" ng-if="vm.findFormLoaded.ipNcHistory" id="historyModal" tabindex="-1" role="dialog" data-backdrop="static" style = "z-index: 2000;">
     <div class="modal-dialog" role="document" style="margin-top: 100px; margin-bottom: 5px; width: 80%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -856,7 +856,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.leaveHistoryModal()" data-dismiss="modal" ng-disable="false" style="margin-right: 15px;">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.closeHistoryModal()" data-dismiss="modal" ng-disable="false" style="margin-right: 15px;">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

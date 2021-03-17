@@ -1161,7 +1161,7 @@ class CorrectiveActionController extends ComponentController {
         params.caNumber = "";
         params.businessUnit = ((this.caProcessReport && this.caProcessReport.businessUnit) ?  this.caProcessReport.businessUnit : this.userData.businessUnit);
         params.casnList = [];
-        params.reportType = this.processReport.reportType;
+        params.reportType = this.processReport.reportType.caRptType;
         params.reportOption = this.processReport.reportOption;
         params.printRelatedAttachments = this.processReport.printRelatedAttachments;
         params.useEmail = this.processReport.useEmail;
@@ -2589,6 +2589,7 @@ class CorrectiveActionController extends ComponentController {
         this.reportTypeList = [];
         this.processReport.reportType = '';
         if (this.processReport.reportOption == "listOfAllCa") {
+            this.setCaTypeToCaProcessReportType();
             this.reportTypeDisable = true;
         } else if (this.processReport.reportOption == "selectedCurCa") {
             this.reportTypeDisable = false;
@@ -2639,7 +2640,7 @@ class CorrectiveActionController extends ComponentController {
     filterReportSetup() {
         let selectedCaType = [];
         if (this.processReport.reportOption == "selectedCurCa") {
-            selectedCaType.push(this.domain.caData.caType);
+            selectedCaType.push(this.domain.caData.caTypes.type);
         } else if (this.processReport.reportOption == "selectedCa") {
             selectedCaType = this.domain.allSelectedListRows.map(item => item.caType);
         } else {
@@ -2652,7 +2653,7 @@ class CorrectiveActionController extends ComponentController {
 
         this.reportTypeList = this.domain.caProcessTypeList.map(item => item);
         if (reportTypeRelList != null && reportTypeRelList.length > 0) {
-            this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
+            this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item.caRptType));
         }
 
         if (this.reportTypeList != null && this.reportTypeList.length > 0) {
@@ -2668,6 +2669,7 @@ class CorrectiveActionController extends ComponentController {
         let processReportSetup = this.domain.caProcessTypeList.find(item => (item.caRptType == this.processReport.reportTypeObj.caRptType
             && item.businessUnit == this.processReport.reportTypeObj.businessUnit));
         this.caProcessReport = processReportSetup ? processReportSetup : {};
+        this.processReport.reportType = this.caProcessReport;
         this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
     }
 

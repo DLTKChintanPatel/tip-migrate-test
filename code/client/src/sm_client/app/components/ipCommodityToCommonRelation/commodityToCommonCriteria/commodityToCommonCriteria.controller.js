@@ -404,6 +404,9 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                     } else if (data.message == "INVALID_OPERATION") {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
                         row.operationCode = "";
+                    } else if (data.message == "WAREHOUSE_EXIST") {
+                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_WAREHOUSE;
+                        row.warehouse = "";
                     } else {
                         this.warningMessage = data.message;
                     }
