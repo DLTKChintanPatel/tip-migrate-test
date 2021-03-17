@@ -1,4 +1,4 @@
-// LINT_TAG 5D4A69A5D925C0702788F9BDACAFF8454D671D4E515CE7F852FF8D86C54E4A1E
+// LINT_TAG 1DA2A40876A16AE40045862E5996FD470026D3A8A1BAF7B5FF7352122C6037BB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -164,7 +164,7 @@ class GaApprovalsController extends ComponentController {
         this.dateCompleted = null;
         this.whoCompleted = null;
         if (this.parentObject && this.parentObject.planApprovalStatus && this.parentObject.planApprovalStatus != "NEW") {
-            if (this.planItem == 'ROUTING' || this.planItem == 'OPERATION CODE') {
+            if (this.planItem == 'ROUTING' || this.planItem == 'OPERATION CODE' || this.planItem == 'INSTRUCTIONS') {
                 this.setDateCompletedAndCompletedBy(this.parentObject);
             } else {
                 if (this.parentObject.dateModifiedRouting && !this.fromMdWorkOrder) {
@@ -688,11 +688,13 @@ class GaApprovalsController extends ComponentController {
     }
 
     setDateCompletedAndCompletedBy(record) {
-        if (record.dateModified && !this.fromMdWorkOrder) {
-            this.dateCompleted = this.dateToFrmtDateDetailedWithoutAmPm(record.dateModified);
-        }
-        if (record.whoModified && !this.fromMdWorkOrder) {
-            this.whoCompleted = record.whoModified;
+        if (!this.fromMdWorkOrder) {
+            if (record.dateModified) {
+                this.dateCompleted = this.dateToFrmtDateDetailedWithoutAmPm(record.dateModified);
+            }
+            if (record.whoModified) {
+                this.whoCompleted = record.whoModified;
+            }
         }
     }
 }
