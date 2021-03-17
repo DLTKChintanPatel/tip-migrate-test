@@ -1,4 +1,4 @@
-// LINT_TAG 815242E80E4CDBECE5A720805E31818CFD308ED0EF5311F568C4FFCD556942A2
+// LINT_TAG 7EC33706F3A41C260C01C588FD09D906EF9E1D0CF1EAABC5CDC3B5CEF3FCB5CE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -67,6 +67,7 @@ import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -2104,6 +2105,12 @@ public class ManufacturingPlanService {
             // Check if Work Order Item has been approved, if so then update child work orders
             if (!isNullorEmpty(req.getWorkOrder()) && !"N/A".equals(req.getWorkOrder())) {
                 GWorkOrders parentWorkOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), req.getBusinessUnit());
+                List<WorkOrderOperationStepModifiedResponseDTO> updatedParentOpSteps = workOrderDAO.getStepsAtChangeEventNumWithDetails(
+                        null,
+                        parentWorkOrder.getWorkOrder(),
+                        parentWorkOrder.getBusinessUnit(),
+                        parentWorkOrder.getChangeEventNum());
+                response.setStepsChangedUnderLatestChangeEvent(updatedParentOpSteps);
                 List<GWorkOrders> updatedChildWorkOrders = processChildWorkOrdersToApproved(parentWorkOrder);
                 response.setUpdatedChildWorkOrders(updatedChildWorkOrders);
             }
@@ -2488,6 +2495,12 @@ public class ManufacturingPlanService {
                 if ("WORK ORDER".equals(request.getPlanItem())) {
                     manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList, response.getgWorkOrderResponse().getWorkOrder());
                     GWorkOrders workOrder = workOrderDAO.getGWorkOrder(session, response.getgWorkOrderResponse().getWorkOrder(), request.businessUnit);
+                    List<WorkOrderOperationStepModifiedResponseDTO> updatedParentOpSteps = workOrderDAO.getStepsAtChangeEventNumWithDetails(
+                            session,
+                            workOrder.getWorkOrder(),
+                            workOrder.getBusinessUnit(),
+                            workOrder.getChangeEventNum());
+                    response.setStepsChangedUnderLatestChangeEvent(updatedParentOpSteps);
                     response.setgWorkOrderResponse(workOrder);
                     List<GWorkOrders> updatedChildWorkOrders = actualProcessChildWorkOrdersToApproved(session, workOrder, instructionRelList);
                     response.setUpdatedChildWorkOrders(updatedChildWorkOrders);
