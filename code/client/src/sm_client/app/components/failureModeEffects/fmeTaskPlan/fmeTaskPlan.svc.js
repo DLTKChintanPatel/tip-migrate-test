@@ -1,4 +1,4 @@
-// LINT_TAG 30F549527907551A22D4B785BFF5298A0E5C982EF55EFD10A648A382F46BAC3B
+// LINT_TAG 2DF65F85607BD873902B3715767546DE485E306D4D6F298BC90CC3541CC1BC2D
 'use strict';
 
 class FmeTaskPlanService {
@@ -177,11 +177,14 @@ class FmeTaskPlanService {
                 // }
             },
             {
-                "alignment":    'center',
-                "dataField":    'item',
-                "caption":      lang.ITEM,
-                "allowEditing": true,
-                "width":        300
+                "alignment":          'center',
+                "dataField":          'item',
+                "caption":            lang.ITEM,
+                "allowEditing":       true,
+                "width":              300,
+                "headerCellTemplate": (columnHeader, headerInfo) => {
+                    columnHeader.append(`${lang.ITEM} (${self.fmeRecord.fmenumber})`);
+                },
             },
             {
                 "alignment":    'center',
