@@ -1,8 +1,8 @@
-// LINT_TAG D757C195D8C0C597C222E9D94E9063340282F00570851B2EB27F9934587BFAC7
+// LINT_TAG 592483DE90F0D9A819D0DEE54996F704630339F39E923736703CD3CD4EFA5E4C
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import $log from 'hlog';
 
 class mdRoutingListController extends mdRoutingController {
@@ -99,6 +99,10 @@ class mdRoutingListController extends mdRoutingController {
                     self.getRouteCodeDataIfNotDoubleClicked();
                 }
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.routingListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.routingListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }
