@@ -359,7 +359,7 @@ class ShopFloorExecutionController extends ComponentController {
         });
 */
         this.notificationService = notificationService;
-        if (notificationService) {
+        if (this.name == "shopfloorexecution" && notificationService) { // should be subscribed by only parent controller, no problem happened before because notification service allowed only one subscription in a sfe screen in a session which is also a bug reported under TWJ-4465
             this.notificationService.subscribe(this.userData.businessUnit, this);
         }
 
@@ -399,16 +399,38 @@ class ShopFloorExecutionController extends ComponentController {
 
     processWOAfterNotification(data) {
         this.setCurrentWorkOrderReadOnly(data);
-        if (data.forApprStatus) {
-            this.domain.selectedWorkOrderData.routeRev = data.routingRev;
-            this.domain.selectedWorkOrderData.planApprovalStatus = 'APPROVED';
-        } else {
-            this.domain.selectedWorkOrderData.planApprovalStatus = 'NEW';
+        if(this.domain.selectedWorkOrderData.workOrder == data.workOrder && !this.isNotificationOlderThanWorkOrder(data, this.domain.selectedWorkOrderData)) {
+            if (data.forApprStatus) {
+                this.domain.selectedWorkOrderData.planApprovalStatus = 'APPROVED';
+            } else if (data.fromChangeEvent) {
+                this.domain.selectedWorkOrderData.planApprovalStatus = 'NEW';
+            }
+            if (data.changeEventNum) {
+                this.domain.selectedWorkOrderData.changeEventNum = data.changeEventNum;
+            }
+            if (data.routingRev && this.domain.selectedWorkOrderData.routeRev < data.routingRev) {
+                this.domain.selectedWorkOrderData.routeRev = data.routingRev;
+            }
         }
-        if (data.changeEventNum) {
-            this.domain.selectedWorkOrderData.changeEventNum = data.changeEventNum;
-        }
+        this.updateOtherWorkOrdersOnNotificationArrived(data);
         this.refreshCurrentData(true);
+    }
+
+    getMessageForChangedOperationSteps(updatedSteps) {
+        let message = "";
+        if(updatedSteps && updatedSteps.length > 0) {
+            message = "\n\n" + updatedSteps.map(row => {
+                let rowMessage = this.vari[0].WO_INSTRUCTION_HAS_CHANGED_NOTIFICATION_MESSAGE_SUB;
+                rowMessage = rowMessage.replace('%step%', row.operationStep);
+                rowMessage = rowMessage.replace('%sub%', row.operationStepSub);
+                rowMessage = rowMessage.replace('%wo%', this.domain.selectedWorkOrderData.workOrder);
+                rowMessage = rowMessage.replace('%loginid%', row.loginId);
+                rowMessage = rowMessage.replace('%fname%', row.firstName);
+                rowMessage = rowMessage.replace('%lname%', row.lastName);
+                return rowMessage;
+            }).join("\n\n");
+        }
+        return message;
     }
 
     onNotificationArrived(data) {
@@ -416,21 +438,17 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.domain.selectedWorkOrderData.workOrder == data.workOrder
                 && this.domain.selectedWorkOrderData.businessUnit == data.businessUnit
                 && this.$state.current.name.includes("app.shopfloorexecution")) {
-                this.updateOtherWorkOrdersOnNotificationArrived(data);
                 if (data.fromChangeEvent || data.forApprStatus) {
                     let message = data.forApprStatus ? this.vari[0].WORK_INST_HAS_BEED_UPDATED : this.vari[0].WORK_INST_IS_BEING_CHANGED;
                     message = message.replace('%wo%', data.workOrder);
                     let rev = this.isNull(data.workOrderRevision) ? "" : data.workOrderRevision;
                     if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev]) {
                         this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] = true;
+                        if(data.forApprStatus) {
+                            message += this.getMessageForChangedOperationSteps(data.updatedSteps)
+                        }
                         this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            if (data.forApprStatus) {
-                                this.stepOrderChangeNotification = true;
-                                this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
-                            } else {
-                                this.domain.sfeViewOnly = true;
-                                this.domain.disableWOButtons = true;
-                            }
+                            this.processWOAfterNotification(data);
                         });
                     }
                 } else {
@@ -438,16 +456,21 @@ class ShopFloorExecutionController extends ComponentController {
                     let rev = this.isNull(data.workOrderRevision) ? "" : data.workOrderRevision;
                     if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev]) {
                         this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] = true;
-                        if (!data.stepOrderChangeNotification) {
+                        if (data.stepOrderChangeNotification) {
                             message = message.replace('%wo%', data.workOrder);
                             message = message.replace('%loginid%', data.loginId);
                             message = message.replace('%fname%', data.firstName);
                             message = message.replace('%lname%', data.lastName);
-                            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            
+                            let warningPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
+                            if(!this.isCurrentSelectedWorkOrderInProcessOfChangeEvent()) {
+                                warningPromise = this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
+                            warningPromise.then(() => {
                                 this.processWOAfterNotification(data);
+                                this.stepOrderChangeNotification = true;
                             });
                         } else {
-                            this.stepOrderChangeNotification = true;
                             this.processWOAfterNotification(data);
                         }
                     }
@@ -458,18 +481,24 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    isNotificationOlderThanWorkOrder(notificationData, workOrderObj) {
+        return notificationData.routingRev && workOrderObj.routeRev > notificationData.routingRev
+    }
+
     updateOtherWorkOrdersOnNotificationArrived(data) {
         if (this.domain.current.gridResults) {
             this.domain.current.gridResults.forEach(workOrderObj => {
-                if (workOrderObj.workOrder ==  data.workOrder && workOrderObj.businessUnit == data.businessUnit) {
+                if (workOrderObj.workOrder ==  data.workOrder && workOrderObj.businessUnit == data.businessUnit && !this.isNotificationOlderThanWorkOrder(data, workOrderObj)) {
                     if (data.forApprStatus) {
-                        workOrderObj.routeRev = data.routingRev;
                         workOrderObj.planApprovalStatus = 'APPROVED';
                     } else if (data.fromChangeEvent) {
                         workOrderObj.planApprovalStatus = 'NEW';
-                        if (data.routingRev) {
-                            workOrderObj.routeRev = data.routingRev;
-                        }
+                    }
+                    if (data.routingRev && workOrderObj.routeRev < data.routingRev) {
+                        workOrderObj.routeRev = data.routingRev;
+                    }
+                    if(!this.isNullOrUndefined(data.changeEventNum)) {
+                        workOrderObj.changeEventNum = data.changeEventNum;
                     }
                 }
             });
@@ -1382,6 +1411,10 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    isCurrentSelectedWorkOrderInProcessOfChangeEvent() {
+        return this.domain.selectedWorkOrderData.planApprovalStatus != "APPROVED"
+    }
+
     loadWoOperationsList(selectedWorkOrderData, thisScope, fromNotification, reselect = true) {
         var deferred = this.$q.defer();
         $log.info("loadWoOperationsList");
@@ -1443,85 +1476,11 @@ class ShopFloorExecutionController extends ComponentController {
                     if (this.stepOrderChangeNotification) {
                         this.refreshSfeOperationQuickGrid();
                     }
-
-                    this.populateStepsToColor(data.data.operationListModifiedNotApproved, data.data.workOrderOperationsList);
-
+                    // operationListModifiedNotApproved is only populated when work order in change event and only usage was to show warning
+                    // But as per current requirement only change event warning needs to be shown when in change event mode
+                    // So the usage of operationListModifiedNotApproved is now obsolete and thats why commenting all the codes
                     // edge case that user is refreshing screen waiting for wo to be approved if this is the case keep rows highlighted so they know what was changed
-                    if (workOrderRefreshed && self.domain.operationListModifiedNotApproved && self.domain.operationListModifiedNotApproved.length > 0 && (!data.data.operationListModifiedNotApproved || data.data.operationListModifiedNotApproved.length == 0)) {
-                        if (fromNotification && !this.stepOrderChangeNotification) {
-                            let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
-                            dataGrid.refresh();
-                            dataGrid = getGridInstance(this.domain.opGridController);
-                            dataGrid.refresh();
-                        } else {
-                            if (self.domain.operationListModifiedNotApproved && self.domain.operationListModifiedNotApproved.length > 0) {
-                                let message = this.vari[0].WORK_INST_HAS_BEEN_CHANGED + "\n\n";
-                                message = message.replace('%wo%', selectedWorkOrderData.workOrder);
-
-                                self.domain.operationListModifiedNotApproved.forEach(row => {
-                                    let rowMessage = this.vari[0].WO_INSTRUCTION_HAS_CHANGED_NOTIFICATION_MESSAGE_SUB;
-                                    rowMessage = rowMessage.replace('%step%', row.operationStep);
-                                    rowMessage = rowMessage.replace('%sub%', row.operationStepSub);
-                                    rowMessage = rowMessage.replace('%wo%', selectedWorkOrderData.workOrder);
-                                    rowMessage = rowMessage.replace('%loginid%', row.loginId);
-                                    rowMessage = rowMessage.replace('%fname%', row.firstName);
-                                    rowMessage = rowMessage.replace('%lname%', row.lastName);
-                                    message += rowMessage + "\n\n";
-                                });
-                                this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    this.domain.sfeViewOnly = true;
-                                    this.domain.disableWOButtons = true;
-                                    if (this.stepOrderChangeNotification) {
-                                        this.refreshSfeOperationQuickGrid();
-                                    }
-                                });
-                            }
-                        }
-                    } else {
-                        self.domain.operationListModifiedNotApproved = data.data.operationListModifiedNotApproved;
-                        if ((data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) || selectedWorkOrderData.planApprovalStatus != 'APPROVED') {
-                            if (fromNotification && !this.stepOrderChangeNotification) {
-                                let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
-                                if (dataGrid) {
-                                    dataGrid.refresh();
-                                }
-                                dataGrid = getGridInstance(this.domain.opGridController);
-                                if (dataGrid) {
-                                    dataGrid.refresh();
-                                }
-                            } else {
-                                if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
-                                    let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
-                                    message = message.replace('%wo%', selectedWorkOrderData.workOrder);
-
-                                    data.data.operationListModifiedNotApproved.forEach(row => {
-                                        let rowMessage = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE_SUB;
-                                        rowMessage = rowMessage.replace('%step%', row.operationStep);
-                                        rowMessage = rowMessage.replace('%sub%', row.operationStepSub);
-                                        rowMessage = rowMessage.replace('%wo%', selectedWorkOrderData.workOrder);
-                                        rowMessage = rowMessage.replace('%loginid%', row.loginId);
-                                        rowMessage = rowMessage.replace('%fname%', row.firstName);
-                                        rowMessage = rowMessage.replace('%lname%', row.lastName);
-                                        message += rowMessage + "\n\n";
-                                    });
-                                    this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                        this.domain.sfeViewOnly = true;
-                                        this.domain.disableWOButtons = true;
-                                        if (this.stepOrderChangeNotification) {
-                                            this.refreshSfeOperationQuickGrid();
-                                        }
-                                    });
-                                } else {
-                                    let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
-                                    message = message.replace('%wo%', selectedWorkOrderData.workOrder);
-                                    this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                        this.domain.sfeViewOnly = true;
-                                        this.domain.disableWOButtons = true;
-                                    });
-                                }
-                            }
-                        }
-                    }
+                    this.processWorkOrderChangeEventInformationForWorkOrder(selectedWorkOrderData, data.data.stepsThatAreChangedInApprovedChangeEvent, fromNotification);
                 }
                 deferred.resolve();
                 $log.info("loadWoOperationsList resolved");
@@ -1536,21 +1495,28 @@ class ShopFloorExecutionController extends ComponentController {
         return deferred.promise;
     }
 
-    populateStepsToColor(operationListModifiedNotApproved, workOrderOperationsList) {
+    processWorkOrderChangeEventInformationForWorkOrder(workOrderData, stepsThatAreChangedInApprovedChangeEvent, fromNotification) {
+        this.populateStepsToColor(stepsThatAreChangedInApprovedChangeEvent);
+        if (workOrderData.planApprovalStatus != 'APPROVED') {
+            if (fromNotification) {
+                this.refreshSfeOperationQuickGrid();
+            } else {
+                let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
+                message = message.replace('%wo%', workOrderData.workOrder);
+                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.domain.sfeViewOnly = true;
+                    this.domain.disableWOButtons = true;
+                });
+            }
+        }
+    }
+
+    populateStepsToColor(stepsThatAreChangedInApprovedChangeEvent) {
         this.domain.stepsToColor = [];
 
-        if (operationListModifiedNotApproved && operationListModifiedNotApproved.length > 0) {
-            let mappedOpListModifiedNotApproved = operationListModifiedNotApproved.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
+        if (stepsThatAreChangedInApprovedChangeEvent && stepsThatAreChangedInApprovedChangeEvent.length > 0) {
+            let mappedOpListModifiedNotApproved = stepsThatAreChangedInApprovedChangeEvent.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
             this.domain.stepsToColor.push(...mappedOpListModifiedNotApproved);
-        }
-
-        let operationListModifiedAndApproved = workOrderOperationsList.filter(row => {
-            return row.changeEventNum > 0;
-        });
-
-        if (operationListModifiedAndApproved && operationListModifiedAndApproved.length > 0) {
-            let mappedOpListModifiedAndApproved = operationListModifiedAndApproved.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub }));
-            this.domain.stepsToColor.push(...mappedOpListModifiedAndApproved);
         }
     }
 
