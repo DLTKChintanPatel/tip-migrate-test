@@ -82,16 +82,6 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
 
                 let lastSelectedRow = self.domain.currentSelectedPartGroupRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && ( lastSelectedRow == null || angular.equals( lastSelectedRow, {} ) ) ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.partGroupToCommonRowData = e.component.getSelectedRowsData( 0 )[0];
-                    if ( self.partGroupToCommonRowData ) {
-                        this.domain.currentSelectedPartGroupRecord = self.partGroupToCommonRowData;
-                    }
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
-                }
-
                 self.mapSource.filter( filter ? filter : null );
                 self.mapSource.sort( sortOptions ? sortOptions : null );
 
@@ -103,15 +93,20 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
                         .done( function ( items ) {
                             $log.info( 'My filtered datasource', items );
                             self_.domain.currentPartGroupToCommonGridResults = items;
-                            if ( !self_.domain.firstLoad ) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord( ( self.domain.currentPartGroupToCommonGridResults[self_.domain.currentRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                            } else {
-                                self_.domain.firstLoad = false;
-                            }
                         } );
                 }
+
+                if ( keys.length == 0 && ( lastSelectedRow == null || angular.equals( lastSelectedRow, {} ) ) ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    self.partGroupToCommonRowData = e.component.getSelectedRowsData( 0 )[0];
+                    if ( self.partGroupToCommonRowData ) {
+                        this.domain.currentSelectedPartGroupRecord = self.partGroupToCommonRowData;
+                    }
+                } else if ( lastSelectedRow ) {
+                    self.domain.currentRecordIndex = self.domain.currentPartGroupToCommonGridResults.indexOf( self.domain.currentSelectedPartGroupRecord );
+                    this.changeSelectedRow();
+                }
+
             } else {
                 self.domain.currentPartGroupToCommonGridResults = [];
                 self.domain.currentSelectedPartGroupRecord = null;
