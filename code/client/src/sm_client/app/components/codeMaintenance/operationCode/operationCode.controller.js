@@ -1,6 +1,7 @@
-// LINT_TAG EF35D8709C74DCEF03C963C9B459498C351180BD3BE82AC70F7FFC00920D4D65
+// LINT_TAG 1222D662A0CE92D2D6B3D32FFFF33A942705C03D430933D31A5CBCDA960EF4FC
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import {
@@ -393,7 +394,9 @@ class OperationCodeController extends ComponentController {
         angular.element( "#operationCodeAuditTrailWarningModal" ).modal( "show" );
         let params = {
             "businessUnit":  this.domain.currentSelectedOperationRecord.businessUnit,
-            "operationCode": this.domain.currentSelectedOperationRecord.operationCode
+            "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+            "planNumber":    lodash.get(this.mdManufacturingPlanDomain, 'currentSelectedRecord.planNumber', 0),
+            "planRevision":  lodash.get(this.mdManufacturingPlanDomain, 'currentSelectedRecord.planRevision', 0)
         };
         this.operationCodeService.getOperationCodeAuditTrail( params ).then( data =>{
             if ( data.message ) {
