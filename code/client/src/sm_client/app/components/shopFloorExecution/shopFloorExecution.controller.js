@@ -6427,19 +6427,36 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     validateCustomElementsData(dataToSave, groupManagementInfo, specificElemSet) {
+        var pieceLevelDataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+        if(pieceLevelDataGrid) {
+            pieceLevelDataGrid.saveEditData().then(() => {
+                this.actuallyValidateCustomElementsData(dataToSave, groupManagementInfo, specificElemSet);
+            });
+        } else {
+            this.actuallyValidateCustomElementsData(dataToSave, groupManagementInfo, specificElemSet);
+        }        
+    }
+
+    actuallyValidateCustomElementsData(dataToSave, groupManagementInfo, specificElemSet) {
         let failed = false;
         let customElementSource = this.objectIsEmpty(groupManagementInfo) ? this.customDataCaptureView : this.customDataCaptureInstView;
         //for (let i = this.validateCustomElementsDataIndex; i <= dataToSave.length - 1; i++) {
+        this.customeDatawarningMessage = "";
         for (var i = 0; i <= dataToSave.length - 1; i++) {
-            if ( dataToSave[i].numberValue && ((dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue))) {
-                let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
-                this.customeDatawarningMessage = this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
-                this.customeDatawarningMessage = this.customeDatawarningMessage.replace('%2%', range);
-                //this.validateCustomElementsDataIndex = i;
-                angular.element('#customeDataWarningMessYesNo').modal('show');
-                failed = true;
-                return;
+            if ( (dataToSave[i].numberValue || dataToSave[i].numberValue == 0) && ((dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue))) {
+                if(this.elementMap[dataToSave[i].elementId]) {
+                    let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
+                    this.customeDatawarningMessage += this.elementMap[dataToSave[i].elementId].label+ "("+ dataToSave[i].serialNum +") : "+ this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue) + "\n";
+                    this.customeDatawarningMessage = this.customeDatawarningMessage.replace('%2%', range);
+                    //this.validateCustomElementsDataIndex = i;
+                    failed = true;
+                }
             }
+        }
+        if(failed) {
+            this.customeDatawarningMessage += this.vari[0].DO_YOU_WISH_TO_CONTINUE;
+            angular.element('#customeDataWarningMessYesNo').modal('show');
+            return;
         }
 
         if (this.editedCustomDataCalcId != null && this.editCustomDataRow[this.editedCustomDataCalcId]) {
