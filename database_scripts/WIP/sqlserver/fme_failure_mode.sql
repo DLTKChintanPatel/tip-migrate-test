@@ -31,7 +31,7 @@ Begin
 	begin
 	    CREATE TABLE FME_FAILURE_MODE (
 	        FME_FAILURE_MODE_PK numeric(10, 0) IDENTITY(1, 1) NOT NULL,
-	        FAILURE_MODE nvarchar(60) NOT NULL,
+	        FAILURE_MODE nvarchar(255) NOT NULL,
 	        R_STATUS nvarchar(1) NOT NULL,
 	        BuSINESS_UNIT nvarchar(3) NOT NULL,
 	        REVISED_BY nvarchar(8) NULL,

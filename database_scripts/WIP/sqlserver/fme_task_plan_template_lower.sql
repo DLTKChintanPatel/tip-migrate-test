@@ -32,9 +32,9 @@ Begin
 		CREATE TABLE FME_TASK_PLAN_TEMPLATE_LOWER (
       TEMPLATE_LLSN numeric(10,0) NOT NULL,
       BUSINESS_UNIT nvarchar(3) NOT NULL,
-      ITEM nvarchar(30) NULL,
-      FUNCTIONS nvarchar(30) NULL,
-      REQUIREMENTS nvarchar(30) NULL,
+      ITEM nvarchar(255) NULL,
+      FUNCTIONS nvarchar(255) NULL,
+      REQUIREMENTS nvarchar(255) NULL,
       TEMPLATE_ULSN numeric(10,0) NOT NULL,
       WHO_MODIFIED nvarchar(8) NULL,
       DATE_MODIFIED datetime NULL,

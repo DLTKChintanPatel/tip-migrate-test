@@ -31,7 +31,7 @@ Begin
 	begin
 	    CREATE TABLE FME_DETECTION_CONTROL (
 	        FME_DETECTION_CONTROL_PK numeric(10, 0) IDENTITY(1, 1) NOT NULL,
-	        DETECTION_CONTROL nvarchar(60) NOT NULL,
+	        DETECTION_CONTROL nvarchar(255) NOT NULL,
 	        R_STATUS nvarchar(1) NOT NULL,
 	        BuSINESS_UNIT nvarchar(3) NOT NULL,
 	        REVISED_BY nvarchar(8) NULL,

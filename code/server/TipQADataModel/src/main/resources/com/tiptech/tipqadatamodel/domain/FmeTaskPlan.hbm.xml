@@ -132,7 +132,7 @@
             </column>
         </property>
         <property name="taskComplete" type="string">
-            <column name="TASK_COMPLETE" length="1" not-null="true">
+            <column name="TASK_COMPLETE" length="1" not-null="true" default="F">
                 <comment>Task Complete: When set (T)rue this field indicates that the task is completed.</comment>
             </column>
         </property>
