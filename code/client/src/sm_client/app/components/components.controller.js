@@ -1,4 +1,4 @@
-// LINT_TAG 47E2E8C1C81DDE0365C52EE34C4EDB9CE2AA3FEBA1A1BFE32067AD36CF95F5BB
+// LINT_TAG 41B71BC4249A5EEA3B6E53347166FFE72D31CEBABB73114361CAF8C2FEBEB42B
 /**
  * Base controller class
  */
@@ -1135,10 +1135,10 @@ class ComponentController {
             }
         });
 
-        self.gridConfigList[gridContainer].push({
-            "value": self.selectedGridLayoutConfig[gridContainer].configPk,
-            "text":  self.selectedGridLayoutConfig[gridContainer].configName
-        });
+        // self.gridConfigList[gridContainer].push({
+        //     "value": self.selectedGridLayoutConfig[gridContainer].configPk,
+        //     "text":  self.selectedGridLayoutConfig[gridContainer].configName
+        // });
         //Update the selectbox datasource
         self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
         //Set current config as active in select box
