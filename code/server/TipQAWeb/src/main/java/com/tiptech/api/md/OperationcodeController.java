@@ -1,4 +1,4 @@
-package com.tiptech.api.inprocessinspection;
+package com.tiptech.api.md;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
@@ -13,7 +13,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
 
+@RestController(value = "OperationcodeControllerAPI")
 public class OperationcodeController {
     final static Logger logger = LogManager.getLogger(OperationCodeController.class);
 

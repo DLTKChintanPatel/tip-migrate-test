@@ -1,0 +1,587 @@
+{
+	"info": {
+		"_postman_id": "a62f9211-fc6b-405c-92d5-d13df12948a6",
+		"name": "RI",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "RI Part Group to Common Relation",
+			"item": [
+				{
+					"name": "http://localhost:8080/TipQAWeb/api/cm/listPartGroups",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"businessUnit\":\"PRD\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/cm/listClauseCodes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"cm",
+								"listClauseCodes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "http://localhost:8080/TipQAWeb/api/ri/riPartGrpToCommonCritSaveOrUpdate - Save",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clauseToCommonCritList\": [\r\n        {\r\n            \"critCode\": \"COMMONCRITERIA1\",\r\n            \"critDesc\": \"Test Common Criteria\",\r\n            \"origBusinessUnit\": \"PRD\",\r\n            \"amCommToCritPk\": 0,\r\n            \"businessUnit\": \"PRD\",\r\n            \"clauseCode\": \"CLA1001\",\r\n            \"rStatus\": \"A\",\r\n            \"isCreating\": true\r\n        }\r\n    ],\r\n    \"clauseCode\": \"CLA1001\",\r\n    \"businessUnit\": \"PRD\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/ri/riPartGrpToCommonCritSaveOrUpdate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"ri",
+								"riPartGrpToCommonCritSaveOrUpdate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "http://localhost:8080/TipQAWeb/api/ri/riPartGrpToCommonCritSaveOrUpdate - Delete",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"partGrpToCommCritList\":[{\"riPgrpToCritPk\":1,\"partGroup\":\"TESTPARTGRP\",\"critCode\":\"COMMONCRITERIA1\",\"critCodeOrder\":null,\"businessUnit\":\"PRD\",\"warehouse\":null,\"appliesToCertify\":\"F\",\"critDesc\":\"Test Common Criteria\",\"isDeleting\":true,\"revisedBy\":\"admin\",\"dateRevised\":\"03/17/2021\",\"isCreating\":false}],\"partGroup\":\"TESTPARTGRP\",\"businessUnit\":\"PRD\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/ri/riPartGrpToCommonCritSaveOrUpdate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"ri",
+								"riPartGrpToCommonCritSaveOrUpdate"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "RI Commodity to Common Relation",
+			"item": [
+				{
+					"name": "http://localhost:8080/TipQAWeb/api/cm/listClauseCodes",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"businessUnit\":\"PRD\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/cm/listClauseCodes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"cm",
+								"listClauseCodes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "http://localhost:8080/TipQAWeb/api/ri/riCommodityToCommonCritSaveOrUpdate - Save",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clauseToCommonCritList\": [\r\n        {\r\n            \"critCode\": \"COMMONCRITERIA1\",\r\n            \"critDesc\": \"Test Common Criteria\",\r\n            \"origBusinessUnit\": \"PRD\",\r\n            \"amCommToCritPk\": 0,\r\n            \"businessUnit\": \"PRD\",\r\n            \"clauseCode\": \"CLA1001\",\r\n            \"rStatus\": \"A\",\r\n            \"isCreating\": true\r\n        }\r\n    ],\r\n    \"clauseCode\": \"CLA1001\",\r\n    \"businessUnit\": \"PRD\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/ri/riCommodityToCommonCritSaveOrUpdate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"ri",
+								"riCommodityToCommonCritSaveOrUpdate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "http://localhost:8080/TipQAWeb/api/ri/riCommodityToCommonCritSaveOrUpdate - Delete",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clauseToCommonCritList\": [\r\n        {\r\n            \"critCode\": \"COMMONCRITERIA1\",\r\n            \"critDesc\": \"Test Common Criteria\",\r\n            \"origBusinessUnit\": \"PRD\",\r\n            \"amCommToCritPk\": 0,\r\n            \"businessUnit\": \"PRD\",\r\n            \"clauseCode\": \"CLA1001\",\r\n            \"rStatus\": \"A\",\r\n            \"isCreating\": true\r\n        }\r\n    ],\r\n    \"clauseCode\": \"CLA1001\",\r\n    \"businessUnit\": \"PRD\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/ri/riCommodityToCommonCritSaveOrUpdate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"ri",
+								"riCommodityToCommonCritSaveOrUpdate"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "RI Clause to Common Relation",
+			"item": [
+				{
+					"name": "http://localhost:8080/TipQAWeb/api/cm/listClauseCodes",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"RStatus\": \"A\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"parentBusinessUnit\": \"\",\r\n    \"allowQueryLbuCodeMaint\": \"F\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/cm/listClauseCodes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"cm",
+								"listClauseCodes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "http://localhost:8080/TipQAWeb/api/ri/riClauseToCommonCritSaveOrUpdate - Save",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clauseToCommonCritList\": [\r\n        {\r\n            \"critCode\": \"COMMONCRITERIA1\",\r\n            \"critDesc\": \"Test Common Criteria\",\r\n            \"origBusinessUnit\": \"PRD\",\r\n            \"amCommToCritPk\": 0,\r\n            \"businessUnit\": \"PRD\",\r\n            \"clauseCode\": \"CLA1001\",\r\n            \"rStatus\": \"A\",\r\n            \"isCreating\": true\r\n        }\r\n    ],\r\n    \"clauseCode\": \"CLA1001\",\r\n    \"businessUnit\": \"PRD\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/ri/riClauseToCommonCritSaveOrUpdate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"ri",
+								"riClauseToCommonCritSaveOrUpdate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "http://localhost:8080/TipQAWeb/api/ri/riClauseToCommonCritSaveOrUpdate - Delete",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clauseToCommonCritList\": [\r\n        {\r\n            \"critCode\": \"COMMONCRITERIA1\",\r\n            \"critDesc\": \"Test Common Criteria\",\r\n            \"origBusinessUnit\": \"PRD\",\r\n            \"amCommToCritPk\": 0,\r\n            \"businessUnit\": \"PRD\",\r\n            \"clauseCode\": \"CLA1001\",\r\n            \"rStatus\": \"A\",\r\n            \"isCreating\": true\r\n        }\r\n    ],\r\n    \"clauseCode\": \"CLA1001\",\r\n    \"businessUnit\": \"PRD\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/ri/riClauseToCommonCritSaveOrUpdate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"ri",
+								"riClauseToCommonCritSaveOrUpdate"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "RI Common Criteria",
+			"item": [
+				{
+					"name": "http://localhost:8080/TipQAWeb/api/ri/commonCriteriaQuery",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"critCode\": \"\",\r\n    \"critDesc\": \"\",\r\n    \"classification\": \"\",\r\n    \"revisedBy\": \"\",\r\n    \"skillLevel\": \"\",\r\n    \"accountabilityType\": \"\",\r\n    \"includeChildBu\": false,\r\n    \"businessUnit\": \"PRD\",\r\n    \"machineDataDeviceId\": null\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/ri/commonCriteriaQuery",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"ri",
+								"commonCriteriaQuery"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "http://localhost:8080/TipQAWeb/ri/saveDeleteRiCommonCriteria-Save",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"critRecord\": {\r\n        \"measurementType\": \"A\",\r\n        \"planCode\": \"%\",\r\n        \"aql\": \"\",\r\n        \"inspectionLevel\": \"\",\r\n        \"units2\": \"EA\",\r\n        \"classification\": \"MAJOR\",\r\n        \"firstarticle\": \"T\",\r\n        \"lotByLot\": \"F\",\r\n        \"rework\": \"F\",\r\n        \"engineering\": \"F\",\r\n        \"accountability\": \"C\",\r\n        \"preloadQtyType\": \"1\",\r\n        \"forceCompReplacementCount\": 0,\r\n        \"attachmentGrpViewable\": 0,\r\n        \"attachmentGrp\": 0,\r\n        \"attachmentGrpTemplate\": 0,\r\n        \"toolNumbersRequired\": \"F\",\r\n        \"minimumNumberToolsRequired\": 0,\r\n        \"allowAttributeSpecs\": \"F\",\r\n        \"requireRevision\": \"F\",\r\n        \"prvntIfPriorCritIncmp\": \"F\",\r\n        \"riCommCritPk\": 0,\r\n        \"measurementReq\": \"F\",\r\n        \"periodicInsp\": \"F\",\r\n        \"appliesToCertify\": \"F\",\r\n        \"businessUnit\": \"PRD\",\r\n        \"periodType\": \"N\",\r\n        \"critStatus\": \"A\",\r\n        \"toleranceType\": \"T\",\r\n        \"sourceInsp\": \"F\",\r\n        \"dateExpires\": null,\r\n        \"instText\": \"<p>test</p>\",\r\n        \"machineCapable\": \"F\",\r\n        \"machineDataRetrievalMethod\": \"S\",\r\n        \"critDate\": null,\r\n        \"specMin\": null,\r\n        \"specMax\": null,\r\n        \"negativeTolerance\": null,\r\n        \"positiveTolerance\": null,\r\n        \"bilateralTolerance\": null,\r\n        \"target\": null,\r\n        \"machineDataTestName\": null,\r\n        \"machineDataDeviceId\": null,\r\n        \"critCode\": \"COMCRI1\",\r\n        \"critDesc\": \"CommonCriteria1\",\r\n        \"referenceLocation\": \"COMCRI1\",\r\n        \"defectLocation\": \"\",\r\n        \"skillLevel\": \"BEGINNER\",\r\n        \"isInstTextRevised\": \"T\",\r\n        \"percentQty\": 5\r\n    },\r\n    \"requiredToolsList\": [],\r\n    \"businessUnit\": \"PRD\",\r\n    \"isCreating\": true,\r\n    \"isUpdating\": false,\r\n    \"isDeleting\": false,\r\n    \"isReactivating\": false,\r\n    \"useHistory\": false,\r\n    \"customElement\": null\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/ri/saveDeleteRiCommonCriteria",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"ri",
+								"saveDeleteRiCommonCriteria"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "http://localhost:8080/TipQAWeb/ri/saveDeleteRiCommonCriteria-Delete",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"message\": null,\r\n    \"messageType\": \"ERROR\",\r\n    \"critRecord\": {\r\n        \"riCommCritPk\": 1,\r\n        \"critCode\": \"COMCRI1\",\r\n        \"critRev\": 1,\r\n        \"critDesc\": \"CommonCriteria1\",\r\n        \"aql\": null,\r\n        \"measurementReq\": \"F\",\r\n        \"critDate\": \"03/17/2021\",\r\n        \"whoModified\": \"admin\",\r\n        \"specMin\": null,\r\n        \"specMax\": null,\r\n        \"target\": null,\r\n        \"planCode\": \"%\",\r\n        \"units2\": \"EA\",\r\n        \"firstarticle\": \"T\",\r\n        \"lotByLot\": \"F\",\r\n        \"classification\": \"MAJOR\",\r\n        \"inspectionLevel\": \"\",\r\n        \"periodicInsp\": \"F\",\r\n        \"percentQty\": 5,\r\n        \"skillLevel\": \"BEGINNER\",\r\n        \"instMtsn\": 38,\r\n        \"engineering\": \"F\",\r\n        \"appliesToCertify\": \"F\",\r\n        \"critSn\": 0,\r\n        \"sourceInsp\": \"F\",\r\n        \"spcCritSn\": null,\r\n        \"attachmentGrp\": 0,\r\n        \"businessUnit\": \"PRD\",\r\n        \"approvedBy\": \"system\",\r\n        \"dateApproved\": \"03/17/2021 11:50:07.000\",\r\n        \"critStatus\": \"A\",\r\n        \"accountability\": \"C\",\r\n        \"referenceLocation\": \"COMCRI1\",\r\n        \"attachmentGrpTemplate\": 0,\r\n        \"negativeTolerance\": null,\r\n        \"bilateralTolerance\": null,\r\n        \"positiveTolerance\": null,\r\n        \"measurementType\": \"A\",\r\n        \"toleranceType\": \"T\",\r\n        \"preloadQtyType\": \"1\",\r\n        \"numberRowsPerPiece\": null,\r\n        \"attachmentGrpViewable\": 0,\r\n        \"gdtPrimary\": null,\r\n        \"gdtDescription\": null,\r\n        \"toolNumbersRequired\": \"F\",\r\n        \"minimumNumberToolsRequired\": 0,\r\n        \"allowAttributeSpecs\": \"F\",\r\n        \"defectLocation\": \"\",\r\n        \"minimumDecimalPrecision\": null,\r\n        \"isApprovedByModified\": \"F\",\r\n        \"isInstTextRevised\": \"F\",\r\n        \"instText\": \"<p>test</p>\",\r\n        \"machineCapable\": \"F\",\r\n        \"machineDataRetrievalMethod\": \"S\",\r\n        \"machineDataDeviceId\": null,\r\n        \"machineDataTestName\": null,\r\n        \"pk\": 1\r\n    },\r\n    \"businessUnit\": \"PRD\",\r\n    \"isCreating\": true,\r\n    \"isUpdating\": false,\r\n    \"isDeleting\": false,\r\n    \"isReactivating\": false,\r\n    \"useHistory\": false,\r\n    \"userAcceptedWarnings\": null,\r\n    \"requiredToolsList\": [],\r\n    \"customElement\": null\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/ri/saveDeleteRiCommonCriteria",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"ri",
+								"saveDeleteRiCommonCriteria"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "RI Specific Criteria",
+			"item": [
+				{
+					"name": "http://localhost:8080/TipQAWeb/api/createOrUpdateIpProcessToCommonCriteria Copy",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"partGroup\": \"TESTPARTGRP\",\r\n    \"criteriaCode\": \"CC110\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\",\r\n    \"ipPgrpToCritPk\": 2\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/deletePartGroupToCommonCriteria",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"deletePartGroupToCommonCriteria"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "http://localhost:8080/TipQAWeb/api/createOrUpdateIpProcessToCommonCriteria-Delete",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"partGroup\": \"TESTPARTGRP\",\r\n    \"criteriaCode\": \"CC110\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\",\r\n    \"ipPgrpToCritPk\": 2\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/saveDeleteRiSpecificCriteria",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"saveDeleteRiSpecificCriteria"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "http://localhost:8080/TipQAWeb/api/ri/specificCriteriaQuery",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"rStatus\": \"A\",\r\n    \"critCode\": \"\",\r\n    \"supplier\": \"\",\r\n    \"siteCode\": \"\",\r\n    \"manufacturer\": \"\",\r\n    \"poNumber\": \"\",\r\n    \"poLine\": null,\r\n    \"accountability\": \"\",\r\n    \"operationCode\": \"\",\r\n    \"partNumber\": \"\",\r\n    \"defectLocation\": \"\",\r\n    \"customer\": \"\",\r\n    \"revisedBy\": \"\",\r\n    \"skillLevel\": \"\",\r\n    \"processCode\": \"\",\r\n    \"partRevision\": \"\",\r\n    \"refrenceLocation\": \"\",\r\n    \"approvedBy\": \"\",\r\n    \"completedBy\": \"\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"critStatus\": \"\",\r\n    \"dateRevisedFrom\": null,\r\n    \"dateRevisedTo\": null,\r\n    \"dateApproved\": null,\r\n    \"dateCompleted\": null,\r\n    \"machineDataDeviceId\": null\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/api/ri/specificCriteriaQuery",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"api",
+								"ri",
+								"specificCriteriaQuery"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

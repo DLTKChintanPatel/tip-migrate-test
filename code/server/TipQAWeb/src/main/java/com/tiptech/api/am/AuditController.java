@@ -1,4 +1,4 @@
-package com.tiptech.api.inprocessinspection;
+package com.tiptech.api.am;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetCommodityCodesRequestDTO;
@@ -13,7 +13,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
+@RestController(value = "AuditControllerAPI")
 public class AuditController {
 
     final static Logger logger = LogManager.getLogger(com.tiptech.tipqaweb.controller.AuditController.class);
