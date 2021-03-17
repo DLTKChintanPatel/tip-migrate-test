@@ -1,14 +1,12 @@
-// LINT_TAG BAE041FA2EDE032C42D2B35B6ECF788737D44705E11F238C3F79D1A02A99FFDF
+// LINT_TAG 743C059BA85DDA88F56E2020B67B38CE0A62C8C0E45659408BD92523B7DEFAA3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
-import com.tiptech.tipqadatamodel.domain.FmeTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.FmeTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.FmeTypeApprGroupRelDTO;
-import com.tiptech.tipqadatamodel.dto.FmeTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
@@ -221,67 +219,67 @@ public class FmeTypeDAO extends BaseDAO {
         return querySingle(FmeTypeCaTypeRel.class, conditions);
     }
 
-    public List<FmeTypeTaskPlanTempRelDTO> getFmeTypeTaskPlanTempRelList(String fmeType, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT FME_TYPE_TASK_PLAN_TMPLT.FME_TYPE, ");
-        sql.append(" FME_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME, ");
-        sql.append(" FME_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
-        sql.append(" FME_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT, ");
-        sql.append(" FME_TYPE_TASK_PLAN_TMPLT.FME_TYPE_TASK_PLAN_TMPLT_PK ");
-        sql.append(" FROM FME_TYPE_TASK_PLAN_TMPLT FME_TYPE_TASK_PLAN_TMPLT LEFT JOIN FME_TASK_PLAN_TEMPLATE_UPPER FME_TASK_PLAN_TEMPLATE_UPPER ON FME_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = FME_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
-        sql.append(" WHERE FME_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND G_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND FME_TYPE_TASK_PLAN_TMPLT.FME_TYPE = (:fmeType) ");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("fmeType", fmeType);
-
-        List<Object[]> queryList = query.list();
-        List<FmeTypeTaskPlanTempRelDTO> response = new ArrayList<>();
-        if (queryList != null && !queryList.isEmpty()) {
-            response = queryList.stream().map(entry -> new FmeTypeTaskPlanTempRelDTO(entry)).collect(Collectors.toList());
-        }
-        return response;
-    }
-
-    public FmeTypeTaskPlanTempRelDTO getFmeTypeTaskPlanTempRelWithDetail(String fmeType, String templateName, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT FME_TYPE_TASK_PLAN_TMPLT.FME_TYPE, ");
-        sql.append(" FME_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME, ");
-        sql.append(" FME_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
-        sql.append(" FME_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT, ");
-        sql.append(" FME_TYPE_TASK_PLAN_TMPLT.FME_TYPE_TASK_PLAN_TMPLT_PK ");
-        sql.append(" FROM FME_TYPE_TASK_PLAN_TMPLT FME_TYPE_TASK_PLAN_TMPLT LEFT JOIN FME_TASK_PLAN_TEMPLATE_UPPER ON FME_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = FME_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
-        sql.append(" WHERE FME_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND FME_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND FME_TYPE_TASK_PLAN_TMPLT.FME_TYPE = (:fmeType) ");
-        sql.append(" AND FME_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = (:templateName) ");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("fmeType", fmeType);
-        query.setParameter("templateName", templateName);
-
-        Object[] queryResponse = (Object[])query.uniqueResult();
-        return queryResponse == null ? null : new FmeTypeTaskPlanTempRelDTO(queryResponse);
-    }
-
-    public FmeTaskPlanTmplt getFmeTypeTaskPlanTempRel(String fmeType, String templateName, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "fmeType", fmeType));
-        conditions.add(new QueryCondition(ConditionType.EQ, "templateName", templateName));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return querySingle(FmeTaskPlanTmplt.class, conditions);
-    }
-
-    public FmeTaskPlanTmplt getTaskPlanTmpltByPk(long fmeTypeTaskPlanTmpltPk) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "fmeTypeTaskPlanTmpltPk", fmeTypeTaskPlanTmpltPk));
-        return querySingle(FmeTaskPlanTmplt.class, conditions);
-    }
+//    public List<FmeTypeTaskPlanTempRelDTO> getFmeTypeTaskPlanTempRelList(String fmeType, List<String> businessUnitList) {
+//        StringBuilder sql = new StringBuilder(512);
+//        sql.append("SELECT FME_TYPE_TASK_PLAN_TMPLT.FME_TYPE, ");
+//        sql.append(" FME_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME, ");
+//        sql.append(" FME_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
+//        sql.append(" FME_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT, ");
+//        sql.append(" FME_TYPE_TASK_PLAN_TMPLT.FME_TYPE_TASK_PLAN_TMPLT_PK ");
+//        sql.append(" FROM FME_TYPE_TASK_PLAN_TMPLT FME_TYPE_TASK_PLAN_TMPLT LEFT JOIN FME_TASK_PLAN_TEMPLATE_UPPER FME_TASK_PLAN_TEMPLATE_UPPER ON FME_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = FME_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
+//        sql.append(" WHERE FME_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT IN (:businessUnitList) ");
+//        sql.append(" AND G_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnitList) ");
+//        sql.append(" AND FME_TYPE_TASK_PLAN_TMPLT.FME_TYPE = (:fmeType) ");
+//
+//        Session session = sessionFactory.getCurrentSession();
+//        NativeQuery query = session.createNativeQuery(sql.toString());
+//        query.setParameterList("businessUnitList", businessUnitList);
+//        query.setParameter("fmeType", fmeType);
+//
+//        List<Object[]> queryList = query.list();
+//        List<FmeTypeTaskPlanTempRelDTO> response = new ArrayList<>();
+//        if (queryList != null && !queryList.isEmpty()) {
+//            response = queryList.stream().map(entry -> new FmeTypeTaskPlanTempRelDTO(entry)).collect(Collectors.toList());
+//        }
+//        return response;
+//    }
+//
+//    public FmeTypeTaskPlanTempRelDTO getFmeTypeTaskPlanTempRelWithDetail(String fmeType, String templateName, List<String> businessUnitList) {
+//        StringBuilder sql = new StringBuilder(512);
+//        sql.append("SELECT FME_TYPE_TASK_PLAN_TMPLT.FME_TYPE, ");
+//        sql.append(" FME_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME, ");
+//        sql.append(" FME_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
+//        sql.append(" FME_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT, ");
+//        sql.append(" FME_TYPE_TASK_PLAN_TMPLT.FME_TYPE_TASK_PLAN_TMPLT_PK ");
+//        sql.append(" FROM FME_TYPE_TASK_PLAN_TMPLT FME_TYPE_TASK_PLAN_TMPLT LEFT JOIN FME_TASK_PLAN_TEMPLATE_UPPER ON FME_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = FME_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
+//        sql.append(" WHERE FME_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT IN (:businessUnitList) ");
+//        sql.append(" AND FME_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnitList) ");
+//        sql.append(" AND FME_TYPE_TASK_PLAN_TMPLT.FME_TYPE = (:fmeType) ");
+//        sql.append(" AND FME_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = (:templateName) ");
+//
+//        Session session = sessionFactory.getCurrentSession();
+//        NativeQuery query = session.createNativeQuery(sql.toString());
+//        query.setParameterList("businessUnitList", businessUnitList);
+//        query.setParameter("fmeType", fmeType);
+//        query.setParameter("templateName", templateName);
+//
+//        Object[] queryResponse = (Object[])query.uniqueResult();
+//        return queryResponse == null ? null : new FmeTypeTaskPlanTempRelDTO(queryResponse);
+//    }
+//
+//    public FmeTaskPlanTmplt getFmeTypeTaskPlanTempRel(String fmeType, String templateName, List<String> businessUnitList) {
+//        List<QueryCondition> conditions = new ArrayList<>();
+//        conditions.add(new QueryCondition(ConditionType.EQ, "fmeType", fmeType));
+//        conditions.add(new QueryCondition(ConditionType.EQ, "templateName", templateName));
+//        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+//        return querySingle(FmeTaskPlanTmplt.class, conditions);
+//    }
+//
+//    public FmeTaskPlanTmplt getTaskPlanTmpltByPk(long fmeTypeTaskPlanTmpltPk) {
+//        List<QueryCondition> conditions = new ArrayList<>();
+//        conditions.add(new QueryCondition(ConditionType.EQ, "fmeTypeTaskPlanTmpltPk", fmeTypeTaskPlanTmpltPk));
+//        return querySingle(FmeTaskPlanTmplt.class, conditions);
+//    }
 
     public List<FmeType> getFmeTypeList(List<String> fmeTypes, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();

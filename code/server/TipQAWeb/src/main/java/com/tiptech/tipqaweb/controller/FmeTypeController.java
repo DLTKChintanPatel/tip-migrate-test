@@ -1,4 +1,4 @@
-// LINT_TAG 87C286295C2F1C2077700FBF12E458B536F9AEAE1415994BF95CADCF9BAF6941
+// LINT_TAG F3860EA7182AD1CA39471F2FEC348AEFD264C3D98F376B700C545EDFA2E5688E
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     // LINT_TAG 5835A98D137E328A96A0529151DEEAD3F504864CD411D761B1816D5A90935EB6
 package com.tiptech.tipqaweb.controller;
 
@@ -12,7 +12,6 @@ import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.FmeTypeTaskPlanTempRelUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveRequestDTO;
@@ -23,8 +22,6 @@ import com.tiptech.tipqaservices.dto.FmeTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeSaveOrUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.FmeTypeTaskPlanTempRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.FmeTypeTaskPlanTempRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.service.FmeTypeService;
 import org.apache.logging.log4j.LogManager;
@@ -249,49 +246,49 @@ public class FmeTypeController {
         return response;
     }
 
-    @RequestMapping(value = "fme/getFmeTypeTaskPlanTempRelList", method = RequestMethod.PUT)
-    public FmeTypeTaskPlanTempRelListResponseDTO getFmeTypeTaskPlanTempRelList(@RequestBody FmeTypeRequestDTO request) {
-        FmeTypeTaskPlanTempRelListResponseDTO response = null;
-        try {
-            if (request != null && request.validate()) {
-                response = fmeTypeService.getFmeTypeTaskPlanTempRelList(request);
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new FmeTypeTaskPlanTempRelListResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "fme/updateSaveFmeTypeTaskPlanTempRelRecord", method = RequestMethod.PUT)
-    public FmeTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveFmeTypeTaskPlanTempRelRecord(@RequestBody FmeTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
-        FmeTypeTaskPlanTempRelUpdateSaveResponseDTO response = null;
-        try {
-            response = fmeTypeService.updateSaveFmeTypeTaskPlanTempRelRecord(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new FmeTypeTaskPlanTempRelUpdateSaveResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "fme/deleteFmeTypeTaskPlanTempRelRecord", method = RequestMethod.PUT)
-    public BaseDTO deleteFmeTypeTaskPlanTempRelRecord(@RequestBody FmeTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
-        BaseDTO response = null;
-        try {
-            response = fmeTypeService.deleteFmeTypeTaskPlanTempRelRecord(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new BaseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
+//    @RequestMapping(value = "fme/getFmeTypeTaskPlanTempRelList", method = RequestMethod.PUT)
+//    public FmeTypeTaskPlanTempRelListResponseDTO getFmeTypeTaskPlanTempRelList(@RequestBody FmeTypeRequestDTO request) {
+//        FmeTypeTaskPlanTempRelListResponseDTO response = null;
+//        try {
+//            if (request != null && request.validate()) {
+//                response = fmeTypeService.getFmeTypeTaskPlanTempRelList(request);
+//            }
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new FmeTypeTaskPlanTempRelListResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
+//
+//    @RequestMapping(value = "fme/updateSaveFmeTypeTaskPlanTempRelRecord", method = RequestMethod.PUT)
+//    public FmeTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveFmeTypeTaskPlanTempRelRecord(@RequestBody FmeTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
+//        FmeTypeTaskPlanTempRelUpdateSaveResponseDTO response = null;
+//        try {
+//            response = fmeTypeService.updateSaveFmeTypeTaskPlanTempRelRecord(request);
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new FmeTypeTaskPlanTempRelUpdateSaveResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
+//
+//    @RequestMapping(value = "fme/deleteFmeTypeTaskPlanTempRelRecord", method = RequestMethod.PUT)
+//    public BaseDTO deleteFmeTypeTaskPlanTempRelRecord(@RequestBody FmeTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
+//        BaseDTO response = null;
+//        try {
+//            response = fmeTypeService.deleteFmeTypeTaskPlanTempRelRecord(request);
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new BaseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
 
     @RequestMapping(value = "fme/getFmeTypeHist", method = RequestMethod.PUT)
     public FmeTypeHistResponseDTO getFmeTypeHist(@RequestBody FmeTypeRequestDTO request) {

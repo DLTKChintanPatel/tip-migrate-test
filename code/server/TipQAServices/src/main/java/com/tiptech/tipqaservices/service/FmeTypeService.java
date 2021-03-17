@@ -1,10 +1,9 @@
-// LINT_TAG E61F55FE20C53FB4A2D1398152EA3C453D166A6D07F5701257DC1A9E391CA68
+// LINT_TAG E2E793C39ACE9BB25A8755D8FEE6A71B497FBA71CCBDC3BEDF942E824C9778BD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
-import com.tiptech.tipqadatamodel.domain.FmeTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
@@ -20,8 +19,6 @@ import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTypeApprGroupRelDTO;
-import com.tiptech.tipqadatamodel.dto.FmeTypeTaskPlanTempRelDTO;
-import com.tiptech.tipqadatamodel.dto.FmeTypeTaskPlanTempRelUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveRequestDTO;
@@ -32,8 +29,6 @@ import com.tiptech.tipqaservices.dto.FmeTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeSaveOrUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.FmeTypeTaskPlanTempRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.FmeTypeTaskPlanTempRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypesForReportResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -252,45 +247,45 @@ public class FmeTypeService {
         return response;
     }
 
-    public FmeTypeTaskPlanTempRelListResponseDTO getFmeTypeTaskPlanTempRelList(FmeTypeRequestDTO request) {
-        FmeTypeTaskPlanTempRelListResponseDTO response = new FmeTypeTaskPlanTempRelListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<FmeTypeTaskPlanTempRelDTO> fmeTypeTaskPlanTempRelList = fmeTypeDAO.getFmeTypeTaskPlanTempRelList(request.getType(), businessUnitList);
-        response.setFmeTypeTaskPlanTempRelList(fmeTypeTaskPlanTempRelList);
-        return response;
-    }
-
-    public FmeTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveFmeTypeTaskPlanTempRelRecord(FmeTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
-        FmeTypeTaskPlanTempRelUpdateSaveResponseDTO response = new FmeTypeTaskPlanTempRelUpdateSaveResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getFmeTypeTaskPlanTempRelRecord().getBusinessUnit());
-        FmeTaskPlanTmplt newRecord = new FmeTaskPlanTmplt();
-        BeanUtils.copyProperties(request.getFmeTypeTaskPlanTempRelRecord(), newRecord);
-        if (request.getFmeTypeTaskPlanTempRelRecord().getFmeTypeTaskPlanTmpltPk() == 0) {
-            FmeTaskPlanTmplt existingRecord = fmeTypeDAO.getFmeTypeTaskPlanTempRel(request.getFmeTypeTaskPlanTempRelRecord().getFmeType(), request.getFmeTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
-            if (existingRecord != null) {
-                response.setMessage("DUPLICATE");
-                return response;
-            }
-        } else if (isNull(fmeTypeDAO.getTaskPlanTmpltByPk(newRecord.getFmeTypeTaskPlanTmpltPk()))) {
-            response.setMessage("FME_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND");
-            return response;
-        }
-        fmeTypeDAO.saveOrUpdate(newRecord);
-        FmeTypeTaskPlanTempRelDTO dto = fmeTypeDAO.getFmeTypeTaskPlanTempRelWithDetail(request.getFmeTypeTaskPlanTempRelRecord().getFmeType(), request.getFmeTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
-        response.setFmeTypeTaskPlanTempRelRecord(dto);
-        return response;
-    }
-
-    public BaseDTO deleteFmeTypeTaskPlanTempRelRecord(FmeTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
-        BaseDTO response = new BaseDTO();
-        FmeTaskPlanTmplt fmeTaskPlanTmplt = fmeTypeDAO.getTaskPlanTmpltByPk(request.getFmeTypeTaskPlanTempRelRecord().getFmeTypeTaskPlanTmpltPk());
-        if (isNull(fmeTaskPlanTmplt)) {
-            response.setMessage("INVALID_PROCESS_REPORT_TYPE");
-        } else {
-            fmeTypeDAO.deleteObject(fmeTaskPlanTmplt);
-        }
-        return response;
-    }
+//    public FmeTypeTaskPlanTempRelListResponseDTO getFmeTypeTaskPlanTempRelList(FmeTypeRequestDTO request) {
+//        FmeTypeTaskPlanTempRelListResponseDTO response = new FmeTypeTaskPlanTempRelListResponseDTO();
+//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+//        List<FmeTypeTaskPlanTempRelDTO> fmeTypeTaskPlanTempRelList = fmeTypeDAO.getFmeTypeTaskPlanTempRelList(request.getType(), businessUnitList);
+//        response.setFmeTypeTaskPlanTempRelList(fmeTypeTaskPlanTempRelList);
+//        return response;
+//    }
+//
+//    public FmeTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveFmeTypeTaskPlanTempRelRecord(FmeTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
+//        FmeTypeTaskPlanTempRelUpdateSaveResponseDTO response = new FmeTypeTaskPlanTempRelUpdateSaveResponseDTO();
+//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getFmeTypeTaskPlanTempRelRecord().getBusinessUnit());
+//        FmeTaskPlanTmplt newRecord = new FmeTaskPlanTmplt();
+//        BeanUtils.copyProperties(request.getFmeTypeTaskPlanTempRelRecord(), newRecord);
+//        if (request.getFmeTypeTaskPlanTempRelRecord().getFmeTypeTaskPlanTmpltPk() == 0) {
+//            FmeTaskPlanTmplt existingRecord = fmeTypeDAO.getFmeTypeTaskPlanTempRel(request.getFmeTypeTaskPlanTempRelRecord().getFmeType(), request.getFmeTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
+//            if (existingRecord != null) {
+//                response.setMessage("DUPLICATE");
+//                return response;
+//            }
+//        } else if (isNull(fmeTypeDAO.getTaskPlanTmpltByPk(newRecord.getFmeTypeTaskPlanTmpltPk()))) {
+//            response.setMessage("FME_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND");
+//            return response;
+//        }
+//        fmeTypeDAO.saveOrUpdate(newRecord);
+//        FmeTypeTaskPlanTempRelDTO dto = fmeTypeDAO.getFmeTypeTaskPlanTempRelWithDetail(request.getFmeTypeTaskPlanTempRelRecord().getFmeType(), request.getFmeTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
+//        response.setFmeTypeTaskPlanTempRelRecord(dto);
+//        return response;
+//    }
+//
+//    public BaseDTO deleteFmeTypeTaskPlanTempRelRecord(FmeTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
+//        BaseDTO response = new BaseDTO();
+//        FmeTaskPlanTmplt fmeTaskPlanTmplt = fmeTypeDAO.getTaskPlanTmpltByPk(request.getFmeTypeTaskPlanTempRelRecord().getFmeTypeTaskPlanTmpltPk());
+//        if (isNull(fmeTaskPlanTmplt)) {
+//            response.setMessage("INVALID_PROCESS_REPORT_TYPE");
+//        } else {
+//            fmeTypeDAO.deleteObject(fmeTaskPlanTmplt);
+//        }
+//        return response;
+//    }
 
     public FmeTypeHistResponseDTO getFmeTypeHist(FmeTypeRequestDTO request) {
         FmeTypeHistResponseDTO response = new FmeTypeHistResponseDTO();
