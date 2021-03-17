@@ -591,7 +591,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="11" isBold="true"/>
 				</textElement>
-				<text><![CDATA[INDEX of part numbers or sub_assmbly7 numbers required to make the assembly noted above.]]></text>
+				<text><![CDATA[INDEX of part numbers or sub-assmbly numbers required to make the assembly noted above.]]></text>
 			</staticText>
 		</band>
 		<band height="165" splitType="Stretch">
