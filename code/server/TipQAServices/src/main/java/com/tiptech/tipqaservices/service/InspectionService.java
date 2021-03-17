@@ -1573,12 +1573,14 @@ public class InspectionService {
             if("R".equals( ipResult.getCritType() ) && commonCriteriaByProcessCode != null) {
                 ipResult.setProcessSpec(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessSpec());
                 ipResult.setProcessCategory(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessCategory());
+                ipResult.setCustomerApproval(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getCustomerApproval());
             }
             if ("S".equals( ipResult.getCritType() ) && dto.getProcessCode() != null) {
                 GProcessCodes processCodeDetails = gProcessCodesDAO.getProcessCode(dto.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false);
                 if (processCodeDetails != null) {
                     ipResult.setProcessSpec(processCodeDetails.getProcessSpec());
                     ipResult.setProcessCategory(processCodeDetails.getProcessCategory());
+                    ipResult.setCustomerApproval(processCodeDetails.getCustomerApproval());
                 }
             }
             if ( !"H".equals( ipResult.getCritType() ) ) {
@@ -6899,17 +6901,11 @@ public class InspectionService {
                             .map(obj -> obj.getAssetNum()).collect(Collectors.toList());
                     String toolNums = String.join(", ", toolNumList);
                     dto3.setTooling(toolNums);
-                    if(ipTypeObj != null && "T".equals(ipTypeObj.getActivateFaiRslt())) {
-                        dto3.setResults(res.getFaiResultTrace());
-                    } else {
-                        String comment = memoService.getMemoText(new MemoRequestDTO("IP", "A", res.getResultMtsn()), res.getBusinessUnit()).getText();
-                        comment = StringHelper.filterMemoTextForPdf(comment);
-                        dto3.setResults(comment);
-                    }
                 } else if ("P".equals(crit.getAccountability()) && acceptanceReport == null) {
                     dto.setProcessSpec(res.getProcessSpec());
                     dto.setProcessCategory(res.getProcessCategory());
                     dto.setProcessName(crit.getCritDesc());
+                    dto.setCustomerApproval(res.getCustomerApproval());
                 }
                 if ("F".equals(crit.getAccountability()) && functionalTest == null) {
                     List<IpNumResult> numList = inspectionDAO.getIpNumResultByCrit ( ipsn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
@@ -6947,17 +6943,11 @@ public class InspectionService {
                             .map(obj -> obj.getAssetNum()).collect(Collectors.toList());
                     String toolNums = String.join(", ", toolNumList);
                     dto3.setTooling(toolNums);
-                    if( ipTypeObj != null && "T".equals(ipTypeObj.getActivateFaiRslt())) {
-                        dto3.setResults(res.getFaiResultTrace());
-                    } else {
-                        String comment = memoService.getMemoText(new MemoRequestDTO("IP", "A", res.getResultMtsn()), res.getBusinessUnit()).getText();
-                        comment = StringHelper.filterMemoTextForPdf(comment);
-                        dto3.setResults(comment);
-                    }
                 } else if ("P".equals(crit.getAccountability()) && acceptanceReport == null) {
                     dto.setProcessSpec(res.getProcessSpec());
                     dto.setProcessCategory(res.getProcessCategory());
                     dto.setProcessName(crit.getCritDesc());
+                    dto.setCustomerApproval(res.getCustomerApproval());
                 }
 
                 if ("F".equals(crit.getAccountability()) && functionalTest == null) {
@@ -6984,9 +6974,17 @@ public class InspectionService {
                 }
             }
 
+            if (ipTypeObj != null && "T".equals(ipTypeObj.getActivateFaiRslt())) {
+                dto.setCertificate(res.getFaiResultTrace());
+                dto3.setResults(res.getFaiResultTrace());
+            } else {
+                String comment = memoService.getMemoText(new MemoRequestDTO("IP", "A", res.getResultMtsn()), res.getBusinessUnit()).getText();
+                comment = StringHelper.filterMemoTextForPdf(comment);
+                dto.setCertificate(comment);
+                dto3.setResults(comment);
+            }
+
             dto.setSpecialProcess(res.getSpecialProcess());
-            dto.setCustomerApproval(res.getCustomerApproval());
-            dto.setCertificate(res.getFaiResultTrace());
             if(dto.getProcessName()!=null) {
                 form2List.add(dto);
             }
