@@ -33,13 +33,13 @@
             <span class="close">&times;</span>
             <div style="width: 100%;">
                 <div style="width: 50%; float: left;">
-                    <canvas id="cropped"></canvas><br/>
                     <div style="margin-top: 10px; margin-bottom: 10px;">
                         <label>Rotate:</label><br/>
                         <button onclick="rotate(-90)">Left</button>
                         <button onclick="rotate(90)">Right</button><br/>
                     </div>
-                    <button onclick="detect()">Detect</button>
+                    <button onclick="detect()">Detect</button><br/>
+                    <canvas id="cropped"></canvas><br/>
                 </div>
                 <div id="recDiv" style="width: 50%; float: left;" >
                     <label>Recognized Text:</label>
@@ -60,7 +60,7 @@
         var update = true;
         var stage;
         var canvas = document.getElementById("demoCanvas");
-        var scale = 1.25;
+        var scale = 1;
         var font = '17px "verisurfgdt"';
         var imgHeight;
         var imgWidth;
@@ -93,13 +93,15 @@
                     removeRectangle(detectionParams.rectangle);
                     detectionParams = {};
                 } else {
+                    modal.style.display = "none";
                     var modalText = document.getElementById("modalText");
-                    if (modalText.value != balloons[currentBalloon].value) {
-                        balloons[currentBalloon].rectText.text = modalText.value;
-                        balloons[currentBalloon].value = modalText.value;
+                    if(modalText) {
+                        if (modalText.value != balloons[currentBalloon].value) {
+                            balloons[currentBalloon].rectText.text = modalText.value;
+                            balloons[currentBalloon].value = modalText.value;
+                        }
                     }
                     stage.update();
-                    modal.style.display = "none";
                 } 
             }
         });
@@ -324,8 +326,8 @@
             let originalCanvas = document.getElementById('original');
             let originalContext = originalCanvas.getContext('2d');
             image.onload = function(){
-                originalCanvas.height = 1000;
-                originalCanvas.width = 1200;
+                originalCanvas.height = 768;
+                originalCanvas.width = 1024;
                 // originalCanvas.height = image.height;
                 // originalCanvas.width = image.width;
                 originalContext.drawImage(image, 0, 0, originalCanvas.width, originalCanvas.height);
