@@ -324,17 +324,7 @@ import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
-import java.util.StringJoiner;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -6336,8 +6326,17 @@ public class InterfaceToTipQaDataService {
 
                 if (isCombined) {
                     riRecord.setHostOrderNumber("MULTIPLE");
-                    if (currentReceiverNum != null && currentReceiverNum.compareTo(riRecord.getReceiverNum()) > 0) {
-                        riRecord.setReceiverNum(currentReceiverNum);
+
+                    if (currentReceiverNum != null && riRecord.getReceiverNum() != null) {
+                        String[] currentRecevierNumArr = currentReceiverNum.split("-");
+                        String[] riRecordReceiverNumArr = riRecord.getReceiverNum().split("-");
+                        int currentReceiverNumLast = Integer.parseInt(currentRecevierNumArr[(currentRecevierNumArr.length - 1)]);
+                        int riRecordReceiverNumLast = Integer.parseInt(riRecordReceiverNumArr[(riRecordReceiverNumArr.length - 1)]);
+
+
+                        if (currentReceiverNumLast  > riRecordReceiverNumLast) {
+                            riRecord.setReceiverNum(currentReceiverNum);
+                        }
                     }
                 } else {
                     riRecord.setHostOrderNumber(stgReceiver.getHostOrderNumber());
