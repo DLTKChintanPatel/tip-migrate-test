@@ -6332,8 +6332,6 @@ public class InterfaceToTipQaDataService {
                         String[] riRecordReceiverNumArr = riRecord.getReceiverNum().split("-");
                         int currentReceiverNumLast = Integer.parseInt(currentRecevierNumArr[(currentRecevierNumArr.length - 1)]);
                         int riRecordReceiverNumLast = Integer.parseInt(riRecordReceiverNumArr[(riRecordReceiverNumArr.length - 1)]);
-
-
                         if (currentReceiverNumLast  > riRecordReceiverNumLast) {
                             riRecord.setReceiverNum(currentReceiverNum);
                         }
