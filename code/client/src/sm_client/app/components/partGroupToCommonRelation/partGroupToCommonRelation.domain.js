@@ -1,3 +1,4 @@
+// LINT_TAG 72B536F61DC0ED61631A6CA41383212751ECF4DD1E367698104ABA03C7378270
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +8,7 @@ class PartGroupToCommonRelationDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.memoMap = new Map();
+        this.queryObject = {};
     }
 
     clear () {

@@ -1,4 +1,4 @@
-// LINT_TAG 1222D662A0CE92D2D6B3D32FFFF33A942705C03D430933D31A5CBCDA960EF4FC
+// LINT_TAG 897FC45AA291ED1E23EBD32977B945EF5A95C3E865E0EEED9DDDB5B0D22C9E3D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -110,38 +110,38 @@ class OperationCodeController extends ComponentController {
 
     setRecord(record, scope) {
         this.domain.currentSelectedOperationRecord = record;
+        this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
         this.opCodeScope.$broadcast('OPERATION_RECORD_CHANGED');
     }
 
     // Navigation
     prevRecord() {
-        if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
-        }
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
     }
 
     nextRecord() {
-        if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentOperationCodeGridResults.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
     }
 
     firstRecord() {
-        if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
     }
 
     lastRecord() {
-        if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1) {
-            this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.length - 1;
-            this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
-        }
+        this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.length - 1;
+        this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
     }
 
+    allowPrev() {
+        return this.domain.saveDataDisable && this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.saveDataDisable && this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentOperationCodeGridResults.length - 1;
+    }
     // save data
     saveData() {
         this.opCodeScope.$broadcast('SAVE_DATA');

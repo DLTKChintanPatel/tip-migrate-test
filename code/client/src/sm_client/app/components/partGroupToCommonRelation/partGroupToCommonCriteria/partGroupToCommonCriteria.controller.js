@@ -1,4 +1,4 @@
-// LINT_TAG FCDFB880C7FBC3D3E7288C45AB8E6C99F24597AD3487EC4908FE1D679C455B0
+// LINT_TAG D27F30B202D4CC8B335D1CE5F27E4076410F33E107BB5D0AFBB2E462F6BC0150
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -28,7 +28,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         this.warningMessage = "";
         this.domain.createNewDisable = true;
         //this.screenIsViewOnly = this.domain.accessType != "E" && this.userData.businessUnit != this.domain.currentSelectedPartGroupRecord.businessUnit;
-        if (this.domain.accessType != 'E') {
+        if (this.domain.accessType != 'E' || !this.domain.currentSelectedPartGroupRecord) {
             this.screenIsViewOnly = true;
         } else {
             this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedPartGroupRecord.businessUnit);
@@ -269,6 +269,19 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.$scope));
                         }
+                    };
+                } else if (col.dataField === 'critCodeOrder') {
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.critCodeOrder,
+                                "maxLength":      9,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    self.relationDataEdited = true;
+                                },
+                            });
                     };
                 }
             });
