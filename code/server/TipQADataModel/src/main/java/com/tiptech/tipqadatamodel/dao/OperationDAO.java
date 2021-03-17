@@ -1,4 +1,4 @@
-// LINT_TAG 38CB9A7956DA443EC58A65AECA257ACE691AD916EB625A5A43E7D86DF1DB39B8
+// LINT_TAG 2EDB71E52EA8D622B437BDB7880ABEC9554BE7ACACC616F4361FA697C4BF7A36
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -992,16 +992,7 @@ public class OperationDAO extends BaseDAO {
         response.setDefectRelationList(gOpRelList);
         return response;
     }
-    
-    public List<GOperationHist> getOperationCodeAuditTrail(String operationCode, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GOperationHist.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        List<GOperationHist> resultList = cr.list();
-        return resultList;
-    }
-    
+
     public Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew) {
         Session session = sessionFactory.getCurrentSession();
         return saveOrUpdateOperationCode(session, operationRecord, isNew);
@@ -1659,5 +1650,15 @@ public class OperationDAO extends BaseDAO {
 
     private String generateOperationMapKey(String operationCode, String businessUnit, long planNumber, long planRevision, long revision) {
         return operationCode + "_" + businessUnit + "_" + planNumber + "_" + planRevision + "_" + revision;
+    }
+
+    public List<GOperationHist> getOperationCodeAuditTrail(String operationCode, long planNumber, long planRevision, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<GOperationHist> response = queryList(GOperationHist.class, conditions);
+        return response;
     }
 }
