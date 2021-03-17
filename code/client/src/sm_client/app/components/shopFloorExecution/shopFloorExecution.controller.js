@@ -1,4 +1,4 @@
-// LINT_TAG E3898015736ABA834F6C173320E7B95260098BCEB625A97AFC77586B40621996
+// LINT_TAG 76B9A9A13B7FAF9D49C5938AEC48D6CE7B94D804D0E3E2806A37A96D2B214A4E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -399,7 +399,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     processWOAfterNotification(data) {
         this.setCurrentWorkOrderReadOnly(data);
-        if(this.domain.selectedWorkOrderData.workOrder == data.workOrder && !this.isNotificationOlderThanWorkOrder(data, this.domain.selectedWorkOrderData)) {
+        if (this.domain.selectedWorkOrderData.workOrder == data.workOrder && !this.isNotificationOlderThanWorkOrder(data, this.domain.selectedWorkOrderData)) {
             if (data.forApprStatus) {
                 this.domain.selectedWorkOrderData.planApprovalStatus = 'APPROVED';
             } else if (data.fromChangeEvent) {
@@ -418,7 +418,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     getMessageForChangedOperationSteps(updatedSteps) {
         let message = "";
-        if(updatedSteps && updatedSteps.length > 0) {
+        if (updatedSteps && updatedSteps.length > 0) {
             message = "\n\n" + updatedSteps.map(row => {
                 let rowMessage = this.vari[0].WO_INSTRUCTION_HAS_CHANGED_NOTIFICATION_MESSAGE_SUB;
                 rowMessage = rowMessage.replace('%step%', row.operationStep);
@@ -444,8 +444,8 @@ class ShopFloorExecutionController extends ComponentController {
                     let rev = this.isNull(data.workOrderRevision) ? "" : data.workOrderRevision;
                     if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev]) {
                         this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] = true;
-                        if(data.forApprStatus) {
-                            message += this.getMessageForChangedOperationSteps(data.updatedSteps)
+                        if (data.forApprStatus) {
+                            message += this.getMessageForChangedOperationSteps(data.updatedSteps);
                         }
                         this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.processWOAfterNotification(data);
@@ -461,9 +461,9 @@ class ShopFloorExecutionController extends ComponentController {
                             message = message.replace('%loginid%', data.loginId);
                             message = message.replace('%fname%', data.firstName);
                             message = message.replace('%lname%', data.lastName);
-                            
+
                             let warningPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
-                            if(!this.isCurrentSelectedWorkOrderInProcessOfChangeEvent()) {
+                            if (!this.isCurrentSelectedWorkOrderInProcessOfChangeEvent()) {
                                 warningPromise = this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                             warningPromise.then(() => {
@@ -482,7 +482,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     isNotificationOlderThanWorkOrder(notificationData, workOrderObj) {
-        return notificationData.routingRev && workOrderObj.routeRev > notificationData.routingRev
+        return notificationData.routingRev && workOrderObj.routeRev > notificationData.routingRev;
     }
 
     updateOtherWorkOrdersOnNotificationArrived(data) {
@@ -497,7 +497,7 @@ class ShopFloorExecutionController extends ComponentController {
                     if (data.routingRev && workOrderObj.routeRev < data.routingRev) {
                         workOrderObj.routeRev = data.routingRev;
                     }
-                    if(!this.isNullOrUndefined(data.changeEventNum)) {
+                    if (!this.isNullOrUndefined(data.changeEventNum)) {
                         workOrderObj.changeEventNum = data.changeEventNum;
                     }
                 }
@@ -1412,7 +1412,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     isCurrentSelectedWorkOrderInProcessOfChangeEvent() {
-        return this.domain.selectedWorkOrderData.planApprovalStatus != "APPROVED"
+        return this.domain.selectedWorkOrderData.planApprovalStatus != "APPROVED";
     }
 
     loadWoOperationsList(selectedWorkOrderData, thisScope, fromNotification, reselect = true) {
@@ -6394,13 +6394,13 @@ class ShopFloorExecutionController extends ComponentController {
 
     validateCustomElementsData(dataToSave, groupManagementInfo, specificElemSet) {
         var pieceLevelDataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
-        if(pieceLevelDataGrid) {
+        if (pieceLevelDataGrid) {
             pieceLevelDataGrid.saveEditData().then(() => {
                 this.actuallyValidateCustomElementsData(dataToSave, groupManagementInfo, specificElemSet);
             });
         } else {
             this.actuallyValidateCustomElementsData(dataToSave, groupManagementInfo, specificElemSet);
-        }        
+        }
     }
 
     actuallyValidateCustomElementsData(dataToSave, groupManagementInfo, specificElemSet) {
@@ -6410,16 +6410,16 @@ class ShopFloorExecutionController extends ComponentController {
         this.customeDatawarningMessage = "";
         for (var i = 0; i <= dataToSave.length - 1; i++) {
             if ( (dataToSave[i].numberValue || dataToSave[i].numberValue == 0) && ((dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue))) {
-                if(this.elementMap[dataToSave[i].elementId]) {
+                if (this.elementMap[dataToSave[i].elementId]) {
                     let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
-                    this.customeDatawarningMessage += this.elementMap[dataToSave[i].elementId].label+ "("+ dataToSave[i].serialNum +") : "+ this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue) + "\n";
+                    this.customeDatawarningMessage += this.elementMap[dataToSave[i].elementId].label + "(" + dataToSave[i].serialNum + ") : " + this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue) + "\n";
                     this.customeDatawarningMessage = this.customeDatawarningMessage.replace('%2%', range);
                     //this.validateCustomElementsDataIndex = i;
                     failed = true;
                 }
             }
         }
-        if(failed) {
+        if (failed) {
             this.customeDatawarningMessage += this.vari[0].DO_YOU_WISH_TO_CONTINUE;
             angular.element('#customeDataWarningMessYesNo').modal('show');
             return;
