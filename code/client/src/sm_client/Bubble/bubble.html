@@ -60,7 +60,7 @@
         var update = true;
         var stage;
         var canvas = document.getElementById("demoCanvas");
-        var scale = 1.25;
+        var scale = 1;
         var font = '17px "verisurfgdt"';
         var imgHeight;
         var imgWidth;
@@ -326,8 +326,8 @@
             let originalCanvas = document.getElementById('original');
             let originalContext = originalCanvas.getContext('2d');
             image.onload = function(){
-                originalCanvas.height = 1000;
-                originalCanvas.width = 1200;
+                originalCanvas.height = 768;
+                originalCanvas.width = 1024;
                 // originalCanvas.height = image.height;
                 // originalCanvas.width = image.width;
                 originalContext.drawImage(image, 0, 0, originalCanvas.width, originalCanvas.height);
