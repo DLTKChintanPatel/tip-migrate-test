@@ -1,4 +1,4 @@
-// LINT_TAG 2E075A33451AA36F78DB41E8BE121BC3BE1D7E0F53A03965E391DF211A447551
+// LINT_TAG E792E8FE8F9718F0D5F5544AE3A7E440D13D24B0A7AD08A64A9F78C32AA76E74
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -348,10 +348,6 @@ class SpecificInstructionListController extends SpecificInstructionController {
                 if (this.domain.goToFormViewWithSingleInst && this.specificInstructionGridData.length == 1) {
                     document.getElementById("tab_2_spec").click();
                 }
-            } else if (this.specificInstructionGridData.length == 0 && this.domain.goToFormViewWithSingleInst) {
-                this.domain.currentSelectedSpecificInstructionRecord = {};
-                this.domain.currentRecordIndex = 0;
-                document.getElementById("tab_2_spec").click();
             }
         } else {
             this.specificInstructionGridData = angular.copy(this.domain.specificInstructionGridData);
