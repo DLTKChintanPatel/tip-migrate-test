@@ -1,4 +1,4 @@
-// LINT_TAG BD6EFA56FD7DAA7FA8114359F7AE5F597FFE1BBF10E0E36AD9AC8B2564E275BD
+// LINT_TAG 63DD60FA8FD883750FBA76142CE7D99E0B032CF2F79E07EDD74E3B0E8A32C9EC
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -120,6 +120,9 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
                     self.repaintGrid = false;
                     dataGrid.repaint();
                 }
+            } else {
+                self.domain.currentCommodityCodeGridResults = [];
+                self.domain.currentSelectedCommodityRecord = null;
             }
         };
         gridConfig['onSelectionChanged'] = (e) => {

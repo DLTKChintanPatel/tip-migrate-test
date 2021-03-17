@@ -1,4 +1,4 @@
-// LINT_TAG B918480E7EFF30BB116BAB96B61452A9C40C727B3628F197533C881965F85AA8
+// LINT_TAG 485B915D9763CBE5F6989057A0D3E73AC8E12721BD8D151E4C88FD4779800380
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -80,7 +80,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
     }
 
     loadData () {
-        if (this.domain.accessType != 'E') {
+        if (this.domain.accessType != 'E' || !this.domain.currentSelectedCommodityRecord) {
             this.screenIsViewOnly = true;
         } else {
             this.screenIsViewOnly = (this.userData.businessUnit != this.domain.currentSelectedCommodityRecord.businessUnit);
@@ -275,6 +275,19 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.$scope));
                         }
+                    };
+                } else if (col.dataField === 'critCodeOrder') {
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.critCodeOrder,
+                                "maxLength":      9,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    self.relationDataEdited = true;
+                                },
+                            });
                     };
                 }
             });
