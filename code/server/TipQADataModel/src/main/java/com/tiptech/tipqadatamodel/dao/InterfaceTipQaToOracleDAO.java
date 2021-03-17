@@ -2291,22 +2291,22 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("orgId", orgId);
-        if(locationControlRecord[4] != null) {
-            query.setParameter("segment1", locationControlRecord[4]);
-            query.setParameter("now", now);
-        } else if (segments != null && segments.length > 0 && segments[0] != null) {
+        if (segments != null && segments.length > 0 && segments[0] != null) {
             query.setParameter("segment1", segments[0]);
             query.setParameter("now", now);
+        } else if(locationControlRecord[4] != null) {
+            query.setParameter("segment1", locationControlRecord[4]);
+            query.setParameter("now", now);
         }
-        if(locationControlRecord[5] != null) {
-            query.setParameter("segment2", locationControlRecord[5]);
-        }  else if (segments != null && segments.length > 1 && segments[1] != null) {
+        if (segments != null && segments.length > 1 && segments[1] != null) {
             query.setParameter("segment2", segments[1]);
+        } else if(locationControlRecord[5] != null) {
+            query.setParameter("segment2", locationControlRecord[5]);
         }
-        if(locationControlRecord[6] != null) {
-            query.setParameter("segment3", locationControlRecord[6]);
-        }  else if (segments != null && segments.length > 2 && segments[2] != null) {
+        if (segments != null && segments.length > 2 && segments[2] != null) {
             query.setParameter("segment3", segments[2]);
+        } else if(locationControlRecord[6] != null) {
+            query.setParameter("segment3", locationControlRecord[6]);
         }
         if(locationControlRecord[7] != null) {
             query.setParameter("segment4", locationControlRecord[7]);
@@ -2363,25 +2363,25 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             if(!segmentDataSet.isEmpty()) {
                 for(String segmentName : segmentDataSet) {
                     if("SEGMENT1".equals(segmentName)) {
-                        if (locationControlRecord[4] != null) {
-                            concatSegments.append(locationControlRecord[4]).append(pLocDelimiter);
-                        } else if(segments != null && segments.length > 0 && segments[0] != null) {
+                        if (segments != null && segments.length > 0 && segments[0] != null) {
                             concatSegments.append(segments[0]).append(pLocDelimiter);
+                        } else if (locationControlRecord[4] != null) {
+                            concatSegments.append(locationControlRecord[4]).append(pLocDelimiter);
                         }
                     }
                     if("SEGMENT2".equals(segmentName)) {
-                        if (locationControlRecord[5] != null) {
-                            concatSegments.append(locationControlRecord[5]).append(pLocDelimiter);
-                        } else if(segments != null && segments.length > 1 && segments[1] != null) {
+                       if (segments != null && segments.length > 1 && segments[1] != null) {
                             concatSegments.append(segments[1]).append(pLocDelimiter);
+                        } else if (locationControlRecord[5] != null) {
+                            concatSegments.append(locationControlRecord[5]).append(pLocDelimiter);
                         }
                     }
                     if("SEGMENT3".equals(segmentName)) {
-                        if (locationControlRecord[6] != null) {
-                            concatSegments.append(locationControlRecord[6]).append(pLocDelimiter);
-                        } else if(segments != null && segments.length > 2 && segments[2] != null) {
+                      if (segments != null && segments.length > 2 && segments[2] != null) {
                             concatSegments.append(segments[2]).append(pLocDelimiter);
-                        }
+                      } else if (locationControlRecord[6] != null) {
+                            concatSegments.append(locationControlRecord[6]).append(pLocDelimiter);
+                      }
                     }
                     if("SEGMENT4".equals(segmentName)) {
                         concatSegments.append(locationControlRecord[7]).append(pLocDelimiter);
@@ -2452,9 +2452,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         sql.append("8784,");
         addSqlValue(sql, "Locator " +concatSegments, true);
         addSqlValue(sql, subInvLoc, true);
-        addSqlValue(sql, locationControlRecord == null ? null : (locationControlRecord[4] == null ? ((segments!= null && segments.length > 0) ? segments[0] : null) : locationControlRecord[4]), true);
-        addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[5], true);
-        addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[6], true);
+//        addSqlValue(sql, locationControlRecord == null ? null : (locationControlRecord[4] == null ? ((segments!= null && segments.length > 0) ? segments[0] : null) : locationControlRecord[4]), true);
+//        addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[5], true);
+//        addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[6], true);
+        addSqlValue(sql, (segments!= null && segments.length > 0) ? segments[0] : ((locationControlRecord == null) ? null : locationControlRecord[4]), true);
+        addSqlValue(sql, (segments!= null && segments.length > 1) ? segments[1] : ((locationControlRecord == null) ? null : locationControlRecord[5]), true);
+        addSqlValue(sql, (segments!= null && segments.length > 2) ? segments[2] : ((locationControlRecord == null) ? null : locationControlRecord[6]), true);
         addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[7], true);
         addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[8], true);
         addSqlValue(sql, projectId, true);
