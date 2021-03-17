@@ -24,6 +24,8 @@ cd ..
 
 copy /B TipQAWeb\target\TipQAWeb.war ..\product\TipQAWeb.war
 copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
+MKDIR ..\product\TipQAWeb\WEB-INF\database_scripts
+xcopy /s TipQAWeb\target\TipQAWeb\WEB-INF\database_scripts ..\product\TipQAWeb\WEB-INF\database_scripts
 
 
 cd ..
@@ -54,17 +56,18 @@ cd sqm_installer
 call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.15.02"
 cd ..
 REM md .\product\DBscripts
-xcopy /s .\database_scripts\Done .\product\DBscripts
-cd .\product\DBscripts
-for /d %%a in (*) do (zip -r -p "%%~na.zip" ".\%%a\*")
-RMDIR /S /Q .\oracle .\sqlserver
-cd ..
+REM xcopy /s .\database_scripts\Done .\product\DBscripts
+REM cd .\product\DBscripts
+REM for /d %%a in (*) do (zip -r -p "%%~na.zip" ".\%%a\*")
+REM RMDIR /S /Q .\oracle .\sqlserver
+cd product
 mkdir domainXmlFiles
 mkdir dbupdater
 icacls domainXmlFiles /grant Everyone:F
 icacls dbupdater /grant Everyone:F 
-zip -r -p TipQAApplication.zip  TipQAWeb.war domainXmlFiles dbupdater DB-Updater.jar
-RMDIR /S /Q  .\dbupdater .\domainXmlFiles
+icacls TipQAWeb /grant Everyone:F 
+zip -r -p TipQAApplication.zip  TipQAWeb domainXmlFiles dbupdater DB-Updater.jar
+RMDIR /S /Q  .\dbupdater .\domainXmlFiles .\TipQAWeb
 cd ..
-cd TipQABase
+cd ..
 goto :EOF
