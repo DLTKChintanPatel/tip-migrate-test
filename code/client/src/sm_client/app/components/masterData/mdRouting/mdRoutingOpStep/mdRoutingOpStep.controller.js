@@ -1,4 +1,4 @@
-// LINT_TAG 432EDBB318B46BC55DB299AC71A4BC8B71C62A4114DFC8E71347B1663852A01D
+// LINT_TAG 6E53BF9F829E6FC92021C26C8BB3892002C52D5567915DE26B4A4AAB16F86D5F
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -9,6 +9,7 @@ import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCente
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 
 import $log from 'hlog';
+import { cloneDeep } from 'lodash';
 
 class mdRoutingOpStepController extends mdRoutingController {
     constructor ( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
@@ -49,9 +50,9 @@ class mdRoutingOpStepController extends mdRoutingController {
         var self = this;
 
         if (self.domain.routingData) {
-            self.domain.isRouteReadOnly = self.domain.routingData.routeCode &&
+            self.domain.isRouteReadOnly = (self.domain.routingData.routeCode &&
                                             self.domain.routingData.routeCode.planNumber &&
-                                            self.domain.routingData.routeCode.planNumber > 0;
+                                            self.domain.routingData.routeCode.planNumber > 0) || false;
         } else {
             self.domain.isRouteReadOnly = true;
         }
@@ -62,16 +63,17 @@ class mdRoutingOpStepController extends mdRoutingController {
         });
 
         $scope.$on('ROUTING_CHANGED', function(event, arg) {
-            self.domain.isRouteReadOnly = self.domain.routingData.routeCode &&
+            self.domain.isRouteReadOnly = (self.domain.routingData.routeCode &&
                                             self.domain.routingData.routeCode.planNumber &&
-                                            self.domain.routingData.routeCode.planNumber > 0;
+                                            self.domain.routingData.routeCode.planNumber > 0) || false;
             self.opStepListGridData = self.domain.routingData.operationSteps;
             self.fillOpCodeDesc();
+            let dataGrid = getGridInstance( self.gridListContainer );
+            self.updateColumnEditOption(self, dataGrid);
             if (self.opStepListGridData.length > 0) {
                 self.selectedStepIndex = 0;
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
                 self.opRecordedEdited = false;
-                let dataGrid = getGridInstance( self.gridListContainer );
                 dataGrid.selectRows(self.selectedStep, false );
             }
             self.opRecordedEdited = false;
@@ -100,6 +102,48 @@ class mdRoutingOpStepController extends mdRoutingController {
                 self.springlogout();
             }
         });
+    }
+
+    updateColumnEditOption(self, dataGrid) {
+        dataGrid.beginUpdate();
+        dataGrid.columnOption( "stepOrder", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "stepOrderDesc", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "stepOrderSub", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "launchExternalType", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "opControlInspection", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "opControlManufacturing", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "opControlOsp", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "deptCode", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "workCenter", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "reworkStep", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "reworkType", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "operationHours", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "altOperation", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "priorityOverrideType", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "routingSequenceId", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "alternateGrp", "allowEditing", !self.domain.isRouteReadOnly );
+        // Enabling a readonly column is not automatically removing the readonly css style. Removing it manually.
+        if (!self.domain.isRouteReadOnly) {
+            // We tried to remove only readonly css from the column but unable to access other applied css.
+            // As of now no other css is added to the column so we are removing all css along with readonly.
+            dataGrid.columnOption( "stepOrder", "cssClass", "" );
+            dataGrid.columnOption( "stepOrderDesc", "cssClass", "" );
+            dataGrid.columnOption( "stepOrderSub", "cssClass", "" );
+            dataGrid.columnOption( "launchExternalType", "cssClass", "" );
+            dataGrid.columnOption( "opControlInspection", "cssClass", "" );
+            dataGrid.columnOption( "opControlManufacturing", "cssClass", "" );
+            dataGrid.columnOption( "opControlOsp", "cssClass", "" );
+            dataGrid.columnOption( "deptCode", "cssClass", "" );
+            dataGrid.columnOption( "workCenter", "cssClass", "" );
+            dataGrid.columnOption( "reworkStep", "cssClass", "" );
+            dataGrid.columnOption( "reworkType", "cssClass", "" );
+            dataGrid.columnOption( "operationHours", "cssClass", "" );
+            dataGrid.columnOption( "altOperation", "cssClass", "" );
+            dataGrid.columnOption( "priorityOverrideType", "cssClass", "" );
+            dataGrid.columnOption( "routingSequenceId", "cssClass", "" );
+            dataGrid.columnOption( "alternateGrp", "cssClass", "" );
+        }
+        dataGrid.endUpdate();
     }
 
     addStepRelation() {
@@ -775,19 +819,22 @@ class mdRoutingOpStepController extends mdRoutingController {
     getListGridColumns(lang) {
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "alignment":    'center',
+                "dataField":    'stepOrder',
+                "caption":      lang.STEP_ORDER,
+                "allowEditing": !this.domain.isRouteReadOnly
             },
             {
-                "alignment": 'center',
-                "dataField": 'stepOrderDesc',
-                "caption":   lang.STEP_ORDER_DESCRIPTION
+                "alignment":    'center',
+                "dataField":    'stepOrderDesc',
+                "caption":      lang.STEP_ORDER_DESCRIPTION,
+                "allowEditing": !this.domain.isRouteReadOnly
             },
             {
-                "alignment": 'center',
-                "dataField": 'stepOrderSub',
-                "caption":   lang.SUB_STEP_ORDER
+                "alignment":    'center',
+                "dataField":    'stepOrderSub',
+                "caption":      lang.SUB_STEP_ORDER,
+                "allowEditing": !this.domain.isRouteReadOnly
             },
             {
                 "alignment":    'center',
@@ -802,14 +849,16 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'launchExternalType',
-                "caption":   lang.OPERATION_METHOD
+                "alignment":    'center',
+                "dataField":    'launchExternalType',
+                "caption":      lang.OPERATION_METHOD,
+                "allowEditing": !this.domain.isRouteReadOnly
             },
             {
                 "alignment":          'center',
                 "dataField":          'opControlInspection',
                 "caption":            lang.INSPECTION,
+                "allowEditing":       !this.domain.isRouteReadOnly,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
@@ -824,6 +873,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "alignment":          'center',
                 "dataField":          'opControlManufacturing',
                 "caption":            lang.MANUFACTURING,
+                "allowEditing":       !this.domain.isRouteReadOnly,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
@@ -838,6 +888,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "alignment":          'center',
                 "dataField":          'opControlOsp',
                 "caption":            lang.OSP,
+                "allowEditing":       !this.domain.isRouteReadOnly,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
@@ -849,14 +900,16 @@ class mdRoutingOpStepController extends mdRoutingController {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'deptCode',
-                "caption":   lang.DEPARTMENT_CODE
+                "alignment":    'center',
+                "dataField":    'deptCode',
+                "caption":      lang.DEPARTMENT_CODE,
+                "allowEditing": !this.domain.isRouteReadOnly
             },
             {
-                "alignment": 'center',
-                "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
+                "alignment":    'center',
+                "dataField":    'workCenter',
+                "caption":      lang.WORK_CENTER,
+                "allowEditing": !this.domain.isRouteReadOnly
             },
             {
                 "alignment":    'center',
@@ -869,31 +922,36 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "alignment":          'center',
                 "dataField":          'reworkStep',
                 "caption":            lang.REWORK_STEP,
+                "allowEditing":       !this.domain.isRouteReadOnly,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'reworkType',
-                "caption":   lang.REWORK_TYPE
+                "alignment":    'center',
+                "dataField":    'reworkType',
+                "caption":      lang.REWORK_TYPE,
+                "allowEditing": !this.domain.isRouteReadOnly
             },
             {
-                "alignment": 'center',
-                "dataField": 'operationHours',
-                "caption":   lang.OPERATION_HOURS
+                "alignment":    'center',
+                "dataField":    'operationHours',
+                "caption":      lang.OPERATION_HOURS,
+                "allowEditing": !this.domain.isRouteReadOnly
             },
             {
-                "alignment": 'center',
-                "dataField": 'altOperation',
-                "caption":   lang.ALTERNATE_OPERATION
+                "alignment":    'center',
+                "dataField":    'altOperation',
+                "caption":      lang.ALTERNATE_OPERATION,
+                "allowEditing": !this.domain.isRouteReadOnly
             },
             {
-                "alignment": 'center',
-                "dataField": 'priorityOverrideType',
-                "caption":   lang.PRIORITY_OVERRIDE_TYPE
+                "alignment":    'center',
+                "dataField":    'priorityOverrideType',
+                "caption":      lang.PRIORITY_OVERRIDE_TYPE,
+                "allowEditing": !this.domain.isRouteReadOnly
             },
             {
                 "alignment":    'center',
@@ -944,15 +1002,17 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'routingSequenceId',
-                "caption":   lang.ROUTE_SEQ_ID
+                "alignment":    'center',
+                "dataField":    'routingSequenceId',
+                "caption":      lang.ROUTE_SEQ_ID,
+                "allowEditing": !this.domain.isRouteReadOnly
             },
             {
-                "alignment": 'center',
-                "dataField": 'alternateGrp',
-                "caption":   lang.ALTERNATE_GROUP,
-                "dataType":  'number'
+                "alignment":    'center',
+                "dataField":    'alternateGrp',
+                "caption":      lang.ALTERNATE_GROUP,
+                "allowEditing": !this.domain.isRouteReadOnly,
+                "dataType":     'number'
             },
         ];
         return columns;
