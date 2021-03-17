@@ -1,4 +1,4 @@
-// LINT_TAG 2A24C91A14DED8271F068DE4F2077595713AEE5599B76A3D382106EEF53F5973
+// LINT_TAG 559050E26B910E78CCCCFCA8FDA270A6FD3AB42ED0976AE72AB497E568FC9E93
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -15,8 +15,6 @@ class PartGroupToCommonQueryController extends PartGroupToCommonRelationControll
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
-        this.partGroup = "";
-        this.partGroupDesc = "";
         //this.initializeVariables();
         let self1 = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
@@ -43,8 +41,8 @@ class PartGroupToCommonQueryController extends PartGroupToCommonRelationControll
     // }
     performQuery () {
         let params = {
-            "partGroup":   this.partGroup ? this.partGroup.toUpperCase() : "",
-            "description": this.partGroupDesc
+            "partGroup":   this.domain.queryObject.partGroup ? this.domain.queryObject.partGroup.toUpperCase() : "",
+            "description": this.domain.queryObject.partGroupDesc
             //"businessUnit": this.userData.businessUnit, //not needed as server is doing all the checks
             //"allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint //not needed as server call is apparently doing all the security checks
         };
@@ -66,8 +64,7 @@ class PartGroupToCommonQueryController extends PartGroupToCommonRelationControll
         } );
     }
     clear () {
-        this.partGroup = "";
-        this.partGroupDesc = "";
+        this.domain.queryObject = {};
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9BB0CA97657C29942FFB8748E40145B5BB55443C496BA6FF0FD92ED48EEB533F
+// LINT_TAG 9A76CA30C645A7A839916F72C143BE38771DB4386C49236F87B7AF982350876C
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -112,6 +112,9 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
                             }
                         } );
                 }
+            } else {
+                self.domain.currentPartGroupToCommonGridResults = [];
+                self.domain.currentSelectedPartGroupRecord = null;
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -134,6 +137,19 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.partGroupToCommonListGridContainer );
         dataGrid.selectRows( this.domain.currentSelectedPartGroupRecord, false );
+        this.scrollToSelectedListRow( dataGrid, this.domain.currentRecordIndex );
+    }
+
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            if (pgSize) {
+                let pageIndex = Math.floor( rowIndex / pgSize );
+                if ( pageIndex !== dataGrid.pageIndex() ) {
+                    dataGrid.pageIndex( pageIndex );
+                }
+            }
+        }
     }
 }
 
