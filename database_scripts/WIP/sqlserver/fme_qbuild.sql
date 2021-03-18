@@ -183,15 +183,15 @@ Begin
 	  	BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(@currId, 'CATEGORY_CODE', 'FME_INFO_GROUP', 'text', 'FME_RECORD.CATEGORY', 'T');
+            VALUES(@currId, 'CATEGORY_CODE', 'FME_INFO_GROUP', 'fmeType', 'FME_RECORD.CATEGORY', 'F');
         END;
         
         select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('FME', @currId, 7, 'FME_INFO_GROUP', 'textfind', 'caCategoryFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('FME', @currId, 7, 'FME_INFO_GROUP', 'fmeCategory');
         END;        
 
         
@@ -499,15 +499,15 @@ Begin
 	  	BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(@currId, 'PRODUCT_GROUP', 'FME_INFO_GROUP', 'text', 'FME_RECORD.PRODUCT_GROUP', 'T');
+            VALUES(@currId, 'PRODUCT_GROUP', 'FME_INFO_GROUP', 'productGroup', 'FME_RECORD.PRODUCT_GROUP', 'F');
         END;
         
         select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('FME', @currId, 22, 'FME_INFO_GROUP', 'textfind', 'productGroupFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('FME', @currId, 22, 'FME_INFO_GROUP', 'productGroup');
         END;                 
 
         
@@ -519,15 +519,15 @@ Begin
 	  	BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(@currId, 'PRODUCT_SUB_GROUP', 'FME_INFO_GROUP', 'text', 'FME_RECORD.PRODUCT_SUBGROUP', 'T');
+            VALUES(@currId, 'PRODUCT_SUB_GROUP', 'FME_INFO_GROUP', 'productSubgroup', 'FME_RECORD.PRODUCT_SUBGROUP', 'F');
         END;
         
         select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('FME', @currId, 23, 'FME_INFO_GROUP', 'textfind', 'productSubGroupFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('FME', @currId, 23, 'FME_INFO_GROUP', 'productSubgroup');
         END;                 
 
         
@@ -612,63 +612,63 @@ Begin
 
         
 
-        SET @currId = @currId + 1;
+--         SET @currId = @currId + 1;
+--
+--         select @cnt = count(1) from q_field where id = @currId;
+--         if @cnt < 1
+-- 	  	BEGIN
+--             INSERT INTO Q_FIELD
+--             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+--             VALUES(@currId, 'RISK_ASSESSMENT_COMPLETED', 'FME_INFO_GROUP', 'tfOnly', 'FME_RECORD.RISK_COMPLETED', 'F');
+--         END;
+--
+--         select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+--         if @cnt < 1
+--         BEGIN
+--             INSERT INTO Q_TYPE_FIELDS
+--             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+--             VALUES('FME', @currId, 28, 'FME_INFO_GROUP', 'tfOnly');
+--         END;
+--
+--
+--
+--         SET @currId = @currId + 1;
+--
+--         select @cnt = count(1) from q_field where id = @currId;
+--         if @cnt < 1
+-- 	  	BEGIN
+--             INSERT INTO Q_FIELD
+--             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+--             VALUES(@currId, 'RISK_ASSESSMENT_COMPLETED_BY', 'FME_INFO_GROUP', 'text', 'FME_RECORD.RISK_COMPLETED_BY', 'F');
+--         END;
+--
+--         select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+--         if @cnt < 1
+--         BEGIN
+--             INSERT INTO Q_TYPE_FIELDS
+--             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
+--             VALUES('FME', @currId, 29, 'FME_INFO_GROUP', 'textfind', 'loginIdFindForm');
+--         END;
 
-        select @cnt = count(1) from q_field where id = @currId;
-        if @cnt < 1
-	  	BEGIN
-            INSERT INTO Q_FIELD
-            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(@currId, 'RISK_ASSESSMENT_COMPLETED', 'FME_INFO_GROUP', 'tfOnly', 'FME_RECORD.RISK_COMPLETED', 'F');
-        END;
         
-        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
-        if @cnt < 1
-        BEGIN
-            INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
-            VALUES('FME', @currId, 28, 'FME_INFO_GROUP', 'tfOnly');
-        END;                 
 
-        
-
-        SET @currId = @currId + 1;
-
-        select @cnt = count(1) from q_field where id = @currId;
-        if @cnt < 1
-	  	BEGIN
-            INSERT INTO Q_FIELD
-            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(@currId, 'RISK_ASSESSMENT_COMPLETED_BY', 'FME_INFO_GROUP', 'text', 'FME_RECORD.RISK_COMPLETED_BY', 'F');
-        END;
-        
-        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
-        if @cnt < 1
-        BEGIN
-            INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('FME', @currId, 29, 'FME_INFO_GROUP', 'textfind', 'loginIdFindForm');
-        END;                 
-
-        
-
-        SET @currId = @currId + 1;
-
-        select @cnt = count(1) from q_field where id = @currId;
-        if @cnt < 1
-	  	BEGIN
-            INSERT INTO Q_FIELD
-            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(@currId, 'RISK_ASSESSMENT_LEVEL', 'FME_INFO_GROUP', 'fmeRiskLevel', 'FME_RECORD.RISK_ASSESSMENT_LEVEL', 'F');
-        END;
-        
-        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
-        if @cnt < 1
-        BEGIN
-            INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
-            VALUES('FME', @currId, 30, 'FME_INFO_GROUP', 'fmeRiskLevel');
-        END;                 
+--         SET @currId = @currId + 1;
+--
+--         select @cnt = count(1) from q_field where id = @currId;
+--         if @cnt < 1
+-- 	  	BEGIN
+--             INSERT INTO Q_FIELD
+--             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+--             VALUES(@currId, 'RISK_ASSESSMENT_LEVEL', 'FME_INFO_GROUP', 'fmeRiskLevel', 'FME_RECORD.RISK_ASSESSMENT_LEVEL', 'F');
+--         END;
+--
+--         select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+--         if @cnt < 1
+--         BEGIN
+--             INSERT INTO Q_TYPE_FIELDS
+--             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+--             VALUES('FME', @currId, 30, 'FME_INFO_GROUP', 'fmeRiskLevel');
+--         END;
 
         
 
@@ -859,7 +859,7 @@ Begin
 	  	BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(@currId, 'FME_DOCUMENT_COMPLETED', 'FME_CLOSURE_GROUP', 'tfOnly', 'FME_RECORD.FME_DOCUMENT_COMPLETED', 'F');
+            VALUES(@currId, 'FMEA_DOCUMENT_COMPLETED', 'FME_CLOSURE_GROUP', 'tfOnly', 'FME_RECORD.FME_DOCUMENT_COMPLETED', 'F');
         END;
         
         select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
@@ -889,6 +889,457 @@ Begin
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
             VALUES('FME', @currId, 41, 'FME_CLOSURE_GROUP', 'date');
         END;
+        
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'ITEM', 'FME_TASK_GROUP', 'text', 'FME_TASK_PLAN.ITEM', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 42, 'FME_TASK_GROUP', 'text', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'FUNCTIONS', 'FME_TASK_GROUP', 'text', 'FME_TASK_PLAN.FUNCTIONS', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 43, 'FME_TASK_GROUP', 'text', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'REQUIREMENTS', 'FME_TASK_GROUP', 'text', 'FME_TASK_PLAN.REQUIREMENTS', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 44, 'FME_TASK_GROUP', 'text', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'FAILURE_MODE', 'FME_TASK_GROUP', 'text', 'FME_TASK_PLAN.FAILURE_MODE', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 45, 'FME_TASK_GROUP', 'text', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'EFFECTS', 'FME_TASK_GROUP', 'text', 'FME_TASK_PLAN.EFFECTS', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 46, 'FME_TASK_GROUP', 'text', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'EFFECTS', 'FME_TASK_GROUP', 'oneToTen', 'FME_TASK_PLAN.SEVERITY', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 47, 'FME_TASK_GROUP', 'oneToTen', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'KLASS', 'FME_TASK_GROUP', 'aToD', 'FME_TASK_PLAN.CLASS', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 48, 'FME_TASK_GROUP', 'aToD', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'CAUSES', 'FME_TASK_GROUP', 'text', 'FME_TASK_PLAN.CAUSES', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 49, 'FME_TASK_GROUP', 'text', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'PREVENTION_CONTROL', 'FME_TASK_CONTROL_GROUP', 'text', 'FME_TASK_PLAN.PREVENTION_CONTROL', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 50, 'FME_TASK_CONTROL_GROUP', 'text', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'OCCURRENCE', 'FME_TASK_CONTROL_GROUP', 'oneToTen', 'FME_TASK_PLAN.OCCURRENCE', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 51, 'FME_TASK_CONTROL_GROUP', 'oneToTen', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'DETECTION_CONTROL', 'FME_TASK_CONTROL_GROUP', 'text', 'FME_TASK_PLAN.DETECTION_CONTROL', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 52, 'FME_TASK_CONTROL_GROUP', 'text', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'DETECTION', 'FME_TASK_CONTROL_GROUP', 'oneToTen', 'FME_TASK_PLAN.DETECTION', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 53, 'FME_TASK_CONTROL_GROUP', 'oneToTen', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'RPN', 'FME_TASK_CONTROL_GROUP', 'number', 'FME_TASK_PLAN.RPN', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 54, 'FME_TASK_CONTROL_GROUP', 'number', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'ACTION', 'FME_TASK_ACTION_GROUP', 'text', 'FME_TASK_PLAN.ACTION', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 55, 'FME_TASK_ACTION_GROUP', 'text', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'ASSIGNED_TO', 'FME_TASK_ACTION_GROUP', 'text', 'FME_TASK_PLAN.ASSIGN_TO', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 56, 'FME_TASK_ACTION_GROUP', 'textfind', NULL, 'approvalFindForm');
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'DATE_ACTION_DUE', 'FME_TASK_ACTION_GROUP', 'date', 'FME_TASK_PLAN.DATE_ACTION_DUE', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 57, 'FME_TASK_ACTION_GROUP', 'date', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'DATE_EXTENDED', 'FME_TASK_ACTION_GROUP', 'date', 'FME_TASK_PLAN.DATE_EXTENDED', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 58, 'FME_TASK_ACTION_GROUP', 'date', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'SEVERITY', 'FME_TASK_RE_EVALUATION_GROUP', 'oneToTen', 'FME_TASK_PLAN.RE_EVAL_SEVERITY', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 59, 'FME_TASK_RE_EVALUATION_GROUP', 'oneToTen', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'OCCURRENCE', 'FME_TASK_RE_EVALUATION_GROUP', 'oneToTen', 'FME_TASK_PLAN.RE_EVAL_OCCURRENCE', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 60, 'FME_TASK_RE_EVALUATION_GROUP', 'oneToTen', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'DETECTION', 'FME_TASK_RE_EVALUATION_GROUP', 'oneToTen', 'FME_TASK_PLAN.RE_EVAL_DETECTION', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 61, 'FME_TASK_RE_EVALUATION_GROUP', 'oneToTen', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'RPN', 'FME_TASK_RE_EVALUATION_GROUP', 'number', 'FME_TASK_PLAN.RE_EVAL_RPN', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 62, 'FME_TASK_RE_EVALUATION_GROUP', 'number', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'DATE_NEXT_ESCALATION_DUE', 'FME_TASK_GROUP', 'date', 'FME_TASK_PLAN.NEXT_ESC_DATE', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 63, 'FME_TASK_GROUP', 'date', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'LAST_ESCALATION_ID', 'FME_TASK_GROUP', 'text', 'FME_TASK_PLAN.LAST_ESC_LOGINID', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 64, 'FME_TASK_GROUP', 'textfind', NULL, 'loginIdFindForm');
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'DATE_COMPLETED', 'FME_TASK_GROUP', 'date', 'FME_TASK_PLAN.DATE_COMPLETED', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 65, 'FME_TASK_GROUP', 'date', NULL, NULL);
+        END;
+
+        SET @currId = @currId + 1;
+
+	  	select @cnt = count(1) from q_field where id = @currId;
+        if @cnt < 1
+	  	BEGIN
+            INSERT INTO Q_FIELD
+            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+            VALUES(@currId, 'COMPLETED_BY', 'FME_TASK_GROUP', 'text', 'FME_TASK_PLAN.COMPLETED_BY', 'F');
+        END;
+
+        select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_TYPE_FIELDS
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('FME', @currId, 66, 'FME_TASK_GROUP', 'textfind', NULL, 'loginIdFindForm');
+        END;
+
 
 
         -- Enter 3 extra fields in Q_FIELD and Q_TYPE_QUICKFIELD               
@@ -958,8 +1409,17 @@ Begin
         select @cnt = count(1) from q_join where join_table = 'FME_APPR' and q_type = 'FME' and join_level = 1;
         if @cnt < 1
         BEGIN
-        insert into q_join (join_table, q_type, join_level, join_text) values 
+        insert into q_join (join_table, q_type, join_level, join_text) values
             ('FME_APPR', 'FME', 1, 'JOIN FME_APPR ON FME_APPR.FMESN = FME_RECORD.FMESN AND FME_APPR.BUSINESS_UNIT = FME_RECORD.BUSINESS_UNIT');
+        End;
+
+        -- Enter row in Q_JOIN for joining FME_TASK_PLAN
+
+        select @cnt = count(1) from q_join where join_table = 'FME_TASK_PLAN' and q_type = 'FME' and join_level = 1;
+        if @cnt < 1
+        BEGIN
+        insert into q_join (join_table, q_type, join_level, join_text) values
+            ('FME_TASK_PLAN', 'FME', 1, 'JOIN FME_TASK_PLAN ON FME_TASK_PLAN.FMESN = FME_RECORD.FMESN AND FME_TASK_PLAN.BUSINESS_UNIT = FME_RECORD.BUSINESS_UNIT');
         End;
 
         -- Enter new operation rows in Q_OPERATION and enter choices in Q_CHOICE for fmeStatus
@@ -977,7 +1437,7 @@ Begin
         select @cnt = count(1) from q_operation where id = @qOpId;
         if @cnt < 1
         BEGIN
-            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES 
+            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES
             (@qOpId, 'TEXT_CONTAINED_IN_LIST', 'fmeStatus', 'col in (snip)', 'choicemulti', 'T');
         End;
 
@@ -1011,6 +1471,125 @@ Begin
             insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 5, 'CLS', 'CLS');
         End;
 
+        SET @qOpId = @qOpId + 1;
+
+        select @cnt = count(1) from q_operation where id = @qOpId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES
+            (@qOpId, 'WHICH_IS_BLANK', 'oneToTen', '(col is null or col = '''')', 'text', 'F');
+        End;
+
+        SET @qOpId = @qOpId + 1;
+
+        select @cnt = count(1) from q_operation where id = @qOpId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES 
+            (@qOpId, 'TEXT_CONTAINED_IN_LIST', 'oneToTen', 'col in (snip)', 'choicemulti', 'T');
+        End;
+
+        select @cnt = count(1) from Q_CHOICE where OP_ID = @qOpId AND Q_VALUE = '1';
+        if @cnt < 1
+        BEGIN
+            insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 1, '1', '1');
+        End;
+
+        select @cnt = count(1) from Q_CHOICE where OP_ID = @qOpId AND Q_VALUE = '2';
+        if @cnt < 1
+        BEGIN
+            insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 2, '2', '2');
+        End;
+
+        select @cnt = count(1) from Q_CHOICE where OP_ID = @qOpId AND Q_VALUE = '3';
+        if @cnt < 1
+        BEGIN
+            insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 3, '3', '3');
+        End;
+
+        select @cnt = count(1) from Q_CHOICE where OP_ID = @qOpId AND Q_VALUE = '4';
+        if @cnt < 1
+        BEGIN
+            insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 4, '4', '4');
+        End;
+
+        select @cnt = count(1) from Q_CHOICE where OP_ID = @qOpId AND Q_VALUE = '5';
+        if @cnt < 1
+        BEGIN
+            insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 5, '5', '5');
+        End;
+
+        select @cnt = count(1) from Q_CHOICE where OP_ID = @qOpId AND Q_VALUE = '6';
+        if @cnt < 1
+        BEGIN
+            insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 6, '6', '6');
+        End;
+
+        select @cnt = count(1) from Q_CHOICE where OP_ID = @qOpId AND Q_VALUE = '7';
+        if @cnt < 1
+        BEGIN
+            insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 7, '7', '7');
+        End;
+
+        select @cnt = count(1) from Q_CHOICE where OP_ID = @qOpId AND Q_VALUE = '8';
+        if @cnt < 1
+        BEGIN
+            insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 8, '8', '8');
+        End;
+
+        select @cnt = count(1) from Q_CHOICE where OP_ID = @qOpId AND Q_VALUE = '9';
+        if @cnt < 1
+        BEGIN
+            insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 9, '9', '9');
+        End;
+
+        select @cnt = count(1) from Q_CHOICE where OP_ID = @qOpId AND Q_VALUE = '10';
+        if @cnt < 1
+        BEGIN
+            insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 10, '10', '10');
+        End;
+
+        SET @qOpId = @qOpId + 1;
+
+        select @cnt = count(1) from q_operation where id = @qOpId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES
+            (@qOpId, 'WHICH_IS_BLANK', 'aToD', '(col is null or col = '''')', 'text', 'F');
+        End;
+
+        SET @qOpId = @qOpId + 1;
+
+        select @cnt = count(1) from q_operation where id = @qOpId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES
+            (@qOpId, 'TEXT_CONTAINED_IN_LIST', 'aToD', 'col in (snip)', 'choicemulti', 'T');
+        End;
+
+        select @cnt = count(1) from Q_CHOICE where OP_ID = @qOpId AND Q_VALUE = '1';
+        if @cnt < 1
+        BEGIN
+            insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 1, 'A', 'A');
+        End;
+
+        select @cnt = count(1) from Q_CHOICE where OP_ID = @qOpId AND Q_VALUE = '2';
+        if @cnt < 1
+        BEGIN
+            insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 2, 'B', 'B');
+        End;
+
+        select @cnt = count(1) from Q_CHOICE where OP_ID = @qOpId AND Q_VALUE = '3';
+        if @cnt < 1
+        BEGIN
+            insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 3, 'C', 'C');
+        End;
+
+        select @cnt = count(1) from Q_CHOICE where OP_ID = @qOpId AND Q_VALUE = '4';
+        if @cnt < 1
+        BEGIN
+            insert into Q_CHOICE (op_id, q_order, q_value, display_key) values (@qOpId, 4, 'D', 'D');
+        End;
 
         SET @qOpId = @qOpId + 1;
 
@@ -1021,14 +1600,13 @@ Begin
             (@qOpId, 'TEXT_CONTAINED_IN_LIST', 'fmeType', 'col in (snip)', 'choicemulti', 'T');
         End;
 
-
         SET @qOpId = @qOpId + 1;
 
         select @cnt = count(1) from q_operation where id = @qOpId;
         if @cnt < 1
         BEGIN
-            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES 
-            (@qOpId, 'WHICH_IS_BLANK', 'fmeRiskLevel', '(col is null or col = '''')', 'text', 'F');
+            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES
+            (@qOpId, 'WHICH_IS_BLANK', 'fmeCategory', '(col is null or col = '''')', 'text', 'F');
         End;
 
 
@@ -1037,9 +1615,66 @@ Begin
         select @cnt = count(1) from q_operation where id = @qOpId;
         if @cnt < 1
         BEGIN
-            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES 
-            (@qOpId, 'TEXT_CONTAINED_IN_LIST', 'fmeRiskLevel', 'col in (snip)', 'choicemulti', 'T');
+            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES
+            (@qOpId, 'TEXT_CONTAINED_IN_LIST', 'fmeCategory', 'col in (snip)', 'choicemulti', 'T');
         End;
+
+        SET @qOpId = @qOpId + 1;
+
+        select @cnt = count(1) from q_operation where id = @qOpId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES
+            (@qOpId, 'WHICH_IS_BLANK', 'productGroup', '(col is null or col = '''')', 'text', 'F');
+        End;
+
+
+        SET @qOpId = @qOpId + 1;
+
+        select @cnt = count(1) from q_operation where id = @qOpId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES
+            (@qOpId, 'TEXT_CONTAINED_IN_LIST', 'productGroup', 'col in (snip)', 'choicemulti', 'T');
+        End;
+
+        SET @qOpId = @qOpId + 1;
+
+        select @cnt = count(1) from q_operation where id = @qOpId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES
+            (@qOpId, 'WHICH_IS_BLANK', 'productSubgroup', '(col is null or col = '''')', 'text', 'F');
+        End;
+
+
+        SET @qOpId = @qOpId + 1;
+
+        select @cnt = count(1) from q_operation where id = @qOpId;
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES
+            (@qOpId, 'TEXT_CONTAINED_IN_LIST', 'productSubgroup', 'col in (snip)', 'choicemulti', 'T');
+        End;
+
+--         SET @qOpId = @qOpId + 1;
+--
+--         select @cnt = count(1) from q_operation where id = @qOpId;
+--         if @cnt < 1
+--         BEGIN
+--             INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES
+--             (@qOpId, 'WHICH_IS_BLANK', 'fmeRiskLevel', '(col is null or col = '''')', 'text', 'F');
+--         End;
+--
+--
+--         SET @qOpId = @qOpId + 1;
+--
+--         select @cnt = count(1) from q_operation where id = @qOpId;
+--         if @cnt < 1
+--         BEGIN
+--             INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES
+--             (@qOpId, 'TEXT_CONTAINED_IN_LIST', 'fmeRiskLevel', 'col in (snip)', 'choicemulti', 'T');
+--         End;
 
 
         -- Enter new op groups in Q_OP_GROUP
@@ -1057,12 +1692,29 @@ Begin
             INSERT INTO Q_OP_GROUP (NAME, QUERY) VALUES ('fmeType', 'select type as "VAL" from fme_type where business_unit in ( :buList ) order by type_order, type');
         End; 
 
-        
-        select @cnt = count(1) from q_op_group where name = 'fmeRiskLevel';
+        select @cnt = count(1) from q_op_group where name = 'fmeCategory';
         if @cnt < 1
         BEGIN
-            INSERT INTO Q_OP_GROUP (NAME, QUERY) VALUES ('fmeRiskLevel', 'select RISK_ASSESSMENT_LEVEL as "VAL" from G_RISK_ASSESSMENT_LEVEL where business_unit in ( :buList ) order by DISPLAY_ORDER, RISK_ASSESSMENT_LEVEL');
-        End; 
+            INSERT INTO Q_OP_GROUP (NAME, QUERY) VALUES ('fmeCategory', 'select CATEGORY as "VAL" from G_CATEGORY where business_unit in ( :buList ) and APPLIES_TO_FME = ''T'' order by CATEGORY');
+        End;
+
+        select @cnt = count(1) from q_op_group where name = 'productGroup';
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_OP_GROUP (NAME, QUERY) VALUES ('productGroup', 'select PRODUCT_GROUP as "VAL" from CH_PRODUCT_GROUP where business_unit in ( :buList ) order by PRODUCT_GROUP');
+        End;
+
+        select @cnt = count(1) from q_op_group where name = 'productSubgroup';
+        if @cnt < 1
+        BEGIN
+            INSERT INTO Q_OP_GROUP (NAME, QUERY) VALUES ('productSubgroup', 'select PRODUCT_SUBGROUP as "VAL" from CH_PRODUCT_SUBGROUP where business_unit in ( :buList ) order by PRODUCT_SUBGROUP');
+        End;
+
+--         select @cnt = count(1) from q_op_group where name = 'fmeRiskLevel';
+--         if @cnt < 1
+--         BEGIN
+--             INSERT INTO Q_OP_GROUP (NAME, QUERY) VALUES ('fmeRiskLevel', 'select RISK_ASSESSMENT_LEVEL as "VAL" from G_RISK_ASSESSMENT_LEVEL where business_unit in ( :buList ) order by DISPLAY_ORDER, RISK_ASSESSMENT_LEVEL');
+--         End;
      
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

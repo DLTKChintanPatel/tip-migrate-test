@@ -1,4 +1,4 @@
-// LINT_TAG E2E793C39ACE9BB25A8755D8FEE6A71B497FBA71CCBDC3BEDF942E824C9778BD
+// LINT_TAG 5F8B37225DB9428FBD66342BCA84AD4E16F77C3AA5B288F0B78366DFC7F122B8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
@@ -219,7 +219,7 @@ public class FmeTypeService {
     public FmeCaTypeRelListResponseDTO getFmeTypeCaTypeRelList(FmeCaTypeRelListRequestDTO request) {
         FmeCaTypeRelListResponseDTO response = new FmeCaTypeRelListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        response.setFmeTypeCaTypeRelList(fmeTypeDAO.getFmeTypeCaTypeRelList(request.getCaType(), businessUnitList));
+        response.setFmeTypeCaTypeRelList(fmeTypeDAO.getFmeTypeCaTypeRelList(request.getFmeType(), businessUnitList));
         return response;
     }
 

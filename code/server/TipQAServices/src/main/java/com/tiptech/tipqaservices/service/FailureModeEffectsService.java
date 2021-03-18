@@ -1,4 +1,4 @@
-// LINT_TAG 716C460FFDC1A78E673B14A67A9BF6D5D30BAC236A51E5E1BDB61B9D743AE4CC
+// LINT_TAG 884B1D73DE74B0B6217287EDB025C08714715189516E2207AF7C2C0C56C59CD8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
+import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.FmeAging;
 import com.tiptech.tipqadatamodel.domain.FmeAppr;
@@ -59,6 +61,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -742,21 +745,55 @@ public class FailureModeEffectsService extends BaseDAO {
         try {
             Session session = sessionFactory.getCurrentSession();
             FmeRecord fme = fmeVoidDAO.getUniqueFmeRecord(req.getBusinessUnit(), req.getFmesn());
-            fme.setFmeStatus("VD");
-            fme.setWhoModified(userInfo.getLoginId());
-            fme.setDateModified(now);
-            fme.setRevision(fme.getRevision()+1);
 
-            failureModeEffectsDAO.updateFmeRecord(session, fme);
+            FmeTypeHist fmeTypeDetail = fmeTypeDAO.getFmeTypeHist(fme.getFmeType(), fme.getTypeRev(), businessUnitList);
+            String fmeStatus = fme.getFmeStatus();
+            boolean allowVoid = true;
+            if("NEW".equals(fmeStatus) && "F".equals(fmeTypeDetail.getAlwVdFromNew())) {
+                allowVoid = false;
+            }
+            if("WP".equals(fmeStatus) && "F".equals(fmeTypeDetail.getAlwVdFromWp())) {
+                allowVoid = false;
+            }
+            if("WA".equals(fmeStatus) && "F".equals(fmeTypeDetail.getAlwVdFromWa())) {
+                allowVoid = false;
+            }
+            if("WCL".equals(fmeStatus) && "F".equals(fmeTypeDetail.getAlwVdFromWcl())) {
+                allowVoid = false;
+            }
+            if("CLS".equals(fmeStatus) && "F".equals(fmeTypeDetail.getAlwVdFromCls())) {
+                allowVoid = false;
+            }
+            if(!allowVoid) {
+                response.setSuccess(true);
+                String msg1 = PropertyUtil.getString("FME_VOID_NOT_ALLOWED");
+                msg1 = msg1.replace("%1%", fmeTypeDetail.getType());
+                msg1 = msg1.replace("%2%", fmeTypeDetail.getTypeRev()+"");
+                msg1 = msg1.replace("%3%", fmeStatus);
+                response.setMessage(msg1);
+                return response;
+            } else {
+                fme.setFmeStatus("VD");
+                fme.setWhoModified(userInfo.getLoginId());
+                fme.setDateModified(now);
+                fme.setRevision(fme.getRevision() + 1);
 
-            // save memo text if present
-            long mtsn = memosDAO.updateMemo("FME", req.getVoidComment(), req.getBusinessUnit(), 0L);
+                failureModeEffectsDAO.updateFmeRecord(session, fme);
 
-            agingDAO.saveAgingInfo("FME", req.getFmesn(), last.getAfterStat(), "VD", last.getAfterResp(),
-                    last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
-                    now, last.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp(), session);
+                List<CaLinkedDocuments> linkedDocuments = correctiveActionDAO.getAllCaLinkedDocumentList('FME', req.getFmesn(), businessUnitList);
+                for (CaLinkedDocuments linkedDocument : linkedDocuments) {
+                    correctiveActionDAO.deleteCaLinkedDocument(linkedDocument);
+                }
 
-            response.setSuccess(true);
+                // save memo text if present
+                long mtsn = memosDAO.updateMemo("FME", req.getVoidComment(), req.getBusinessUnit(), 0L);
+
+                agingDAO.saveAgingInfo("FME", req.getFmesn(), last.getAfterStat(), "VD", last.getAfterResp(),
+                        last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
+                        now, last.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp(), session);
+
+                response.setSuccess(true);
+            }
         } catch (Throwable e) {
             logger.error(e.getMessage());
             throw (e);

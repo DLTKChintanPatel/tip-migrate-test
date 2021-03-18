@@ -1,14 +1,14 @@
-// LINT_TAG 502E5619251E110965D064226D7B03724ECA24408247B97096198CD190DF6B0E
+// LINT_TAG 1A8101E2CFB58186C21C358C3DFCF5AE323B457E992204A73053D2B8A78B636C
 package com.tiptech.tipqadatamodel.dto;
 
 public class FmeCaTypeRelListRequestDTO extends BaseRequestDTO {
-    private String caType;
+    private String fmeType;
 
-    public String getCaType() {
-        return caType;
+    public String getFmeType() {
+        return fmeType;
     }
 
-    public void setCaType(String caType) {
-        this.caType = caType;
+    public void setFmeType(String fmeType) {
+        this.fmeType = fmeType;
     }
 }

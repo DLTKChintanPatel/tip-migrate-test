@@ -1,4 +1,4 @@
-// LINT_TAG 43FED7AFC85C167642AF3D9825B3F82334F34D08BC64787311139D08B49863F0
+// LINT_TAG C282AFA8F5343D1287A78C827F7049C2EBF8A7EFA55E9BF0355AC162B7197594
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
@@ -14,7 +14,7 @@ public class FmeCreateOrUpdateRequestDTO extends BaseRequestDTO {
     private String screenName;
     // memo text fields
     private String processingCommentText;
-    private String riskAssessmentCommentText;
+//    private String riskAssessmentCommentText;
     private String closureCommentText;
 
     public FmeRecord getFmeRecord() {
@@ -73,13 +73,13 @@ public class FmeCreateOrUpdateRequestDTO extends BaseRequestDTO {
         this.processingCommentText = processingCommentText;
     }
 
-    public String getRiskAssessmentCommentText() {
-        return riskAssessmentCommentText;
-    }
-
-    public void setRiskAssessmentCommentText(String riskAssessmentCommentText) {
-        this.riskAssessmentCommentText = riskAssessmentCommentText;
-    }
+//    public String getRiskAssessmentCommentText() {
+//        return riskAssessmentCommentText;
+//    }
+//
+//    public void setRiskAssessmentCommentText(String riskAssessmentCommentText) {
+//        this.riskAssessmentCommentText = riskAssessmentCommentText;
+//    }
 
     public String getClosureCommentText() {
         return closureCommentText;

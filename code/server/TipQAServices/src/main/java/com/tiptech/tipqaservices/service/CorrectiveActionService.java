@@ -1,4 +1,4 @@
-// LINT_TAG 50C4D48C8A00E82FD3ADD032B722867BD0B92F231415777A086230ECC4BD5433
+// LINT_TAG 3D99816000FB8B4E532C8D757703EEE1A968B53D64154A51CC31357AB6FCB794
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
+import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
@@ -67,6 +68,7 @@ import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -96,9 +98,9 @@ import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
 import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsDTO;
-import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListResponseDTO;
@@ -403,6 +405,9 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private NonconformanceService nonconformanceService;
+
+    @Autowired
+    private FailureModeEffectsDAO failureModeEffectsDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -3537,6 +3542,14 @@ public class CorrectiveActionService extends BaseDAO {
                 List<CaLinkedDocuments> results = correctiveActionDAO.getCaLinkedDocumentList(ca.getModLinkSn(), null, null, businessUnitList);
                 for(CaLinkedDocuments result : results) {
                     correctiveActionDAO.deleteCaLinkedDocument(result);
+                }
+            } else if("FME".equals(ca.getModLinkFrom())) {
+                List<FmeTaskPlan> results = failureModeEffectsDAO.getFmeTaskPlansFromDb(req.getBusinessUnit(), ca.getModLinkSn());
+                for(FmeTaskPlan result : results) {
+                    if (!isNullorEmpty(result.getCanumber()) && result.getCanumber().equals(ca.getCanumber())) {
+                        result.setCanumber(null);
+                        failureModeEffectsDAO.updateOrSaveObject(result);
+                    }
                 }
             }
 

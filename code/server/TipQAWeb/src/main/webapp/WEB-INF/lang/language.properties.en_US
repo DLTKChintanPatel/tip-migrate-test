@@ -10319,3 +10319,6 @@ SELECT_ONE_OR_MORE_TASK_PLAN_RECORDS_FOR_CA_CREATION = Select one or more Task P
 NOTE_A_SEPARATE_CA_LETTER_WILL_BE_CREATED_FOR_EACH_TASK_PLAN_RECORD_SELECTED = Note: A separate CA Letter will be created for each Task Plan Record Selected
 THERE_ARE_NO_TASK_PLAN_RECORDS_WHERE_CA_REQUIRED_IS_CHECKED_BUT_NO_CA_IS_REFERENCED = There are no Task Plan Records where CA Required is checked, but no CA is referenced
 DIVIDER = **************
+FME_VOID_NOT_ALLOWED=FME Type\: %1%\n CA Type Revision\: %2%\n Void operation is not allowed from %3% status
+FMEA_DOCUMENT_COMPLETE=FMEA Document Complete
+THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID = The Login ID or Approval Group entered is not valid

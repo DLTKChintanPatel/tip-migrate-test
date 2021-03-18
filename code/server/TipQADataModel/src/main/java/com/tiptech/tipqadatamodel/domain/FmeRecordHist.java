@@ -1,4 +1,4 @@
-// LINT_TAG 1BB7AF389694BBDE8AAF1F52381ACC500C059B3E8768142D6B8A8A4AF4F0828B
+// LINT_TAG 7BD92AF66514717974BD7DB31A12D5F71FAEE7E570F158CED38C2C4CC0FF323C
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -66,16 +66,16 @@ public class FmeRecordHist extends DomainBase {
     private long processingAttachGrp;
     private String isProcessingTextRevised;
     private String isProcessingAttachRevised;
-    private Long riskMtsn;
-    private long riskAttachmentGrp;
-    private String riskAssessmentLevel;
-    private String riskCompleted;
-    private String riskCompletedBy;
-    private String isRiskTextRevised;
-    private String isRiskAttachmentRevised;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
-    private Date dateRiskCompleted;
+//    private Long riskMtsn;
+//    private long riskAttachmentGrp;
+//    private String riskAssessmentLevel;
+//    private String riskCompleted;
+//    private String riskCompletedBy;
+//    private String isRiskTextRevised;
+//    private String isRiskAttachmentRevised;
+//    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+//    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+//    private Date dateRiskCompleted;
     private String taskPlanComplete;
     private Long approvalMtsn;
     private long attachGrpAppr;
@@ -499,69 +499,69 @@ public class FmeRecordHist extends DomainBase {
     this.isProcessingAttachRevised = isProcessingAttachRevised;
   }
 
-  public Long getRiskMtsn() {
-    return riskMtsn;
-  }
-
-  public void setRiskMtsn(Long riskMtsn) {
-    this.riskMtsn = riskMtsn;
-  }
-
-  public long getRiskAttachmentGrp() {
-    return riskAttachmentGrp;
-  }
-
-  public void setRiskAttachmentGrp(long riskAttachmentGrp) {
-    this.riskAttachmentGrp = riskAttachmentGrp;
-  }
-
-  public String getRiskAssessmentLevel() {
-    return riskAssessmentLevel;
-  }
-
-  public void setRiskAssessmentLevel(String riskAssessmentLevel) {
-    this.riskAssessmentLevel = riskAssessmentLevel;
-  }
-
-  public String getRiskCompleted() {
-    return riskCompleted;
-  }
-
-  public void setRiskCompleted(String riskCompleted) {
-    this.riskCompleted = riskCompleted;
-  }
-
-  public String getRiskCompletedBy() {
-    return riskCompletedBy;
-  }
-
-  public void setRiskCompletedBy(String riskCompletedBy) {
-    this.riskCompletedBy = riskCompletedBy;
-  }
-
-  public String getIsRiskTextRevised() {
-    return isRiskTextRevised;
-  }
-
-  public void setIsRiskTextRevised(String isRiskTextRevised) {
-    this.isRiskTextRevised = isRiskTextRevised;
-  }
-
-  public String getIsRiskAttachmentRevised() {
-    return isRiskAttachmentRevised;
-  }
-
-  public void setIsRiskAttachmentRevised(String isRiskAttachmentRevised) {
-    this.isRiskAttachmentRevised = isRiskAttachmentRevised;
-  }
-
-  public Date getDateRiskCompleted() {
-    return dateRiskCompleted;
-  }
-
-  public void setDateRiskCompleted(Date dateRiskCompleted) {
-    this.dateRiskCompleted = dateRiskCompleted;
-  }
+//  public Long getRiskMtsn() {
+//    return riskMtsn;
+//  }
+//
+//  public void setRiskMtsn(Long riskMtsn) {
+//    this.riskMtsn = riskMtsn;
+//  }
+//
+//  public long getRiskAttachmentGrp() {
+//    return riskAttachmentGrp;
+//  }
+//
+//  public void setRiskAttachmentGrp(long riskAttachmentGrp) {
+//    this.riskAttachmentGrp = riskAttachmentGrp;
+//  }
+//
+//  public String getRiskAssessmentLevel() {
+//    return riskAssessmentLevel;
+//  }
+//
+//  public void setRiskAssessmentLevel(String riskAssessmentLevel) {
+//    this.riskAssessmentLevel = riskAssessmentLevel;
+//  }
+//
+//  public String getRiskCompleted() {
+//    return riskCompleted;
+//  }
+//
+//  public void setRiskCompleted(String riskCompleted) {
+//    this.riskCompleted = riskCompleted;
+//  }
+//
+//  public String getRiskCompletedBy() {
+//    return riskCompletedBy;
+//  }
+//
+//  public void setRiskCompletedBy(String riskCompletedBy) {
+//    this.riskCompletedBy = riskCompletedBy;
+//  }
+//
+//  public String getIsRiskTextRevised() {
+//    return isRiskTextRevised;
+//  }
+//
+//  public void setIsRiskTextRevised(String isRiskTextRevised) {
+//    this.isRiskTextRevised = isRiskTextRevised;
+//  }
+//
+//  public String getIsRiskAttachmentRevised() {
+//    return isRiskAttachmentRevised;
+//  }
+//
+//  public void setIsRiskAttachmentRevised(String isRiskAttachmentRevised) {
+//    this.isRiskAttachmentRevised = isRiskAttachmentRevised;
+//  }
+//
+//  public Date getDateRiskCompleted() {
+//    return dateRiskCompleted;
+//  }
+//
+//  public void setDateRiskCompleted(Date dateRiskCompleted) {
+//    this.dateRiskCompleted = dateRiskCompleted;
+//  }
 
   public String getTaskPlanComplete() {
     return taskPlanComplete;
