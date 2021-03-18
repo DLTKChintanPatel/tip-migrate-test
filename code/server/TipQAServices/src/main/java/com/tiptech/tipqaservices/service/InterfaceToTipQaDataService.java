@@ -1,4 +1,4 @@
-// LINT_TAG 9B6E29FD39B9076DB3389E9418F12F6EABB1D80F7F73C2BC157E02AC2B1B1480
+// LINT_TAG 9A7E6DA7FF70BB781B98BBB49A3E4C1FB60935CFEBE58B56F6C4BD5F4756E58A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8637,7 +8637,7 @@ stgSpecificCriteria.getSiteCode() : null,
 
             if (checkIfSameLowerLevel(addLowlevel, stgSnConfig)) {
                 sameLowerFound = true;
-                applyOverwriteSettings(logId, agentInfo, stgSnConfig, addLowlevel, false, new HashMap<>(), new String[] {});
+                copyProperties(stgSnConfig, addLowlevel);
                 addLowlevel.setIsInserted(false);
                 addLowlevel.setIsModified(true);
                 addLowlevel.setIsDeleted(false);
@@ -8655,7 +8655,7 @@ stgSpecificCriteria.getSiteCode() : null,
 
         if (!sameLowerFound) {
             LowerConfigurationDTO newSnLowerLevel = new LowerConfigurationDTO();
-            applyOverwriteSettings(logId, agentInfo, stgSnConfig, newSnLowerLevel, true, new HashMap<>(), new String[] {});
+            copyProperties(stgSnConfig, newSnLowerLevel);
             newSnLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
             newSnLowerLevel.setIsInserted(true);
             newSnLowerLevel.setIsModified(false);
