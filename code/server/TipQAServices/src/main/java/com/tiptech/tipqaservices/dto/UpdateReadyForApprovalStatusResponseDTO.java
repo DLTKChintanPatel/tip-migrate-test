@@ -1,4 +1,4 @@
-// LINT_TAG E45CDF94942A91CF7FB66844C44A8F7CE4C75FF7C044D1FEA43DCA12582B0237
+// LINT_TAG 2244FF4B729D8ECB4434E6B9E85BC807CD5866883D8D1C6043E4EA9E3CE6BD4C
 
 package com.tiptech.tipqaservices.dto;
 
@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
+
 import java.util.List;
 
 public class UpdateReadyForApprovalStatusResponseDTO extends BaseDTO{
@@ -24,6 +26,7 @@ public class UpdateReadyForApprovalStatusResponseDTO extends BaseDTO{
     private GWorkOrders gWorkOrderResponse;
     private List<String> opCodesNotInRouting;
     private List<GWorkOrders> updatedChildWorkOrders;
+    private List<WorkOrderOperationStepModifiedResponseDTO> stepsChangedUnderLatestChangeEvent;
 
     private List<String> workOrderList;
 
@@ -97,6 +100,14 @@ public class UpdateReadyForApprovalStatusResponseDTO extends BaseDTO{
 
     public void setUpdatedChildWorkOrders(List<GWorkOrders> updatedChildWorkOrders) {
         this.updatedChildWorkOrders = updatedChildWorkOrders;
+    }
+
+    public List<WorkOrderOperationStepModifiedResponseDTO> getStepsChangedUnderLatestChangeEvent() {
+        return stepsChangedUnderLatestChangeEvent;
+    }
+
+    public void setStepsChangedUnderLatestChangeEvent(List<WorkOrderOperationStepModifiedResponseDTO> stepsChangedUnderLatestChangeEvent) {
+        this.stepsChangedUnderLatestChangeEvent = stepsChangedUnderLatestChangeEvent;
     }
 }
 

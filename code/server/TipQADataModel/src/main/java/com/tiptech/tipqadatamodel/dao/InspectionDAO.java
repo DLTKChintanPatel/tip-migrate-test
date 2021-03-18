@@ -4027,7 +4027,7 @@ public class InspectionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<ProcessCodeIPCriteriaDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(128);
-        sql.append(" SELECT c.crit_code, x.process_code, p.process_spec, p.process_category FROM  IP_COMM_CRIT  c , ip_process_to_crit x, g_process_codes p, ip_process_to_crit_ext x1  \n");
+        sql.append(" SELECT c.crit_code, x.process_code, p.process_spec, p.process_category, p.customer_approval FROM  IP_COMM_CRIT  c , ip_process_to_crit x, g_process_codes p, ip_process_to_crit_ext x1  \n");
         sql.append("WHERE (c.crit_code = x.crit_code)  \n");
         sql.append(" AND (x.process_code in (:PROCESS_CODE)) " );
         sql.append(" AND (x.process_code = p.process_code) " );
@@ -4048,6 +4048,7 @@ public class InspectionDAO extends BaseDAO {
                 dto.setProcessCode((String)result[1]);
                 dto.setProcessSpec((String)result[2]);
                 dto.setProcessCategory((String)result[3]);
+                dto.setCustomerApproval((String)result[4]);
                 response.add(dto);
             }
         }

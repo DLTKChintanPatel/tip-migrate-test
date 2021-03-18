@@ -116,7 +116,7 @@ public class CriteriaController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        
+
         return response;
     }
     

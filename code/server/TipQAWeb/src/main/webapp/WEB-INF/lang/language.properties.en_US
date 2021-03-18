@@ -2283,7 +2283,6 @@ COMMON_STOCK_PLANNING_GROUP=Common Stock Planning Group
 LAST_STEP_ORDER=Last Step Order
 ENTER_VALID_MANUFACTURER=Please Enter Valid Manufacturer
 DESTINATION=Destination
-RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO=The Recorded value %1% is outside of the Minimum / Maximum Range %2%. Do you wish to continue?
 OBSOLETE=Obsolete
 CH_TYPE_TO_PROGRAM_RELATION=CH Type to Program Relation
 RECEIVING_INSPECTIONS=Receiving Inspections
@@ -10240,3 +10239,4 @@ MEASUREMENT_REQUIRED = Measurement is required on criteria (%1%).
 CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS=The inspection cannot be completed. No Criteria Status entry on Criteria Code  (%1%).
 WORK_INST_HAS_BEED_UPDATED = The Work Instruction of this Work Order (%wo%) has been updated.
 INVALID_RECIVER_PN_COMBINATION=Please enter a matching Receiver Number and Part Number combination before continuingMODULE_SETUP_MISSING = The module setup for %s is not complete. Please complete the module setup.
+RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO=The Recorded value %1% is outside of the Minimum / Maximum Range %2%.
