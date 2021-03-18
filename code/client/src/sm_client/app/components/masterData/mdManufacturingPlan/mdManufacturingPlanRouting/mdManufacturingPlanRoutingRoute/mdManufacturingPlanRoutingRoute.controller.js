@@ -1,4 +1,4 @@
-// LINT_TAG A4BDA392420B0F1BAA0E048968DAE3AB8723BE4D2B71675FF0AA1E8B74CD4E02
+// LINT_TAG 6DE811B19720133ED6682A2937091E9028B3C083E8B11902F362D4C379BF0720
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import $log from 'hlog';
@@ -162,6 +162,9 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
                     this.domain.selectedRoutingIndex = ( this.domain.routingList.length - 1 );
 
                     this.domain.routingData = data.data;
+                    //There are few cases where the application wants to access gRouteCode property from
+                    // routinData object but in case of reactivation, routingData object does not have gRouteCode object as property
+                    this.domain.routingData.gRouteCode = data.data.routeCode;
                     this.gRouteCode = data.data.routeCode;
                     if (this.gRouteCode) {
                         this.populateRouteFieldsOfCurrentSelectedPlan(this.gRouteCode);

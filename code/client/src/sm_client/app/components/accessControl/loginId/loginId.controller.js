@@ -314,7 +314,7 @@ class LoginIdController extends ComponentController {
         let associationToAdd = null;
         let associationToDelete = null;
         let currentBusinessUnitToSave = null;
-        if (this.domain.loginIdDataModified) {
+        if (this.domain.loginIdDataModified || this.createPersonnelRecord) {
             this.domain.currentSelectedLoginIdDetail.chgPwNextLogin = this.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue == true ? 'T' : 'F';
 
             this.domain.currentSelectedLoginIdDetail.receiveAmEmail = this.domain.currentSelectedLoginIdDetail.receiveAmEmailValue == true ? 'T' : 'F';

@@ -1,4 +1,4 @@
-// LINT_TAG 50FA4833312BA3E8C3EF0B0B13A5525016A0F98A631EB4EBEC02472DB8C2435E
+// LINT_TAG 8D75502DF9CE6220BD9651BC527910D0AECCA6DC7E5421C17F0AE031E33B3F7B
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -211,6 +211,19 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
+                    };
+                } else if (col.dataField === 'critCodeOrder') {
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.critCodeOrder,
+                                "maxLength":      9,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    self.relationDataEdited = true;
+                                },
+                            });
                     };
                 }
             });

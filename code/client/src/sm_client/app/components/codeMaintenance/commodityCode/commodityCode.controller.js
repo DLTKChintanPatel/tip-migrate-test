@@ -1,4 +1,4 @@
-// LINT_TAG 2AAC3456D383FA795A16A768F639E082D2BB75B960087190BB6E7089A267BDC4
+// LINT_TAG 5B3C54547B5C15B0D3468F5E468EA501574E3FFAAEEB235B2BFB7F78D1EC81BC
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -127,10 +127,10 @@ class CommodityCodeController extends CodeMaintenanceController {
                     }
                     if (this.domain.originalGridData.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.visibleItems[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.commodityCodeListGridResult[this.domain.currentRecordIndex];
                         } else {
                             this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.visibleItems[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.commodityCodeListGridResult[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
@@ -169,10 +169,10 @@ class CommodityCodeController extends CodeMaintenanceController {
                                 }
                                 if (this.domain.originalGridData.length > 0) {
                                     if (this.domain.currentRecordIndex == 0) {
-                                        this.domain.currentSelectedRecord = this.domain.visibleItems[this.domain.currentRecordIndex];
+                                        this.domain.currentSelectedRecord = this.domain.commodityCodeListGridResult[this.domain.currentRecordIndex];
                                     } else {
                                         this.domain.currentRecordIndex--;
-                                        this.domain.currentSelectedRecord = this.domain.visibleItems[this.domain.currentRecordIndex];
+                                        this.domain.currentSelectedRecord = this.domain.commodityCodeListGridResult[this.domain.currentRecordIndex];
                                     }
                                     this.domain.saveCancel();
                                     this.segmentScope.$broadcast('DELETE_DATA');
@@ -188,31 +188,23 @@ class CommodityCodeController extends CodeMaintenanceController {
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.visibleItems[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.commodityCodeListGridResult[this.domain.currentRecordIndex]);
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.visibleItems[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.commodityCodeListGridResult[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.visibleItems[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.commodityCodeListGridResult[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.visibleItems[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
+        this.setRecord(this.domain.commodityCodeListGridResult[this.domain.currentRecordIndex]);
     }
 
     setRecord(record) {
@@ -221,11 +213,11 @@ class CommodityCodeController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && !this.domain.recordEdited && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return this.domain.commodityCodeListGridResult && !this.domain.recordEdited && this.domain.currentRecordIndex > 0 && this.domain.commodityCodeListGridResult.length > 1;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && !this.domain.recordEdited && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return this.domain.commodityCodeListGridResult && !this.domain.recordEdited && this.domain.currentRecordIndex < ( this.domain.commodityCodeListGridResult.length - 1 );
     }
 
     navToListTab() {

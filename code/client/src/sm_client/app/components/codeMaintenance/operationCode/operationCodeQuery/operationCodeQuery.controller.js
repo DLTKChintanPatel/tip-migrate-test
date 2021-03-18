@@ -1,4 +1,4 @@
-// LINT_TAG 77FF8EE8AF6961C8EF90BCA5F12C845010F81A92B1FA85363052725C9364AC76
+// LINT_TAG 19ABB6A28DC471F0710DED7DAF5DB5D2F5D1C539807F2121437600B3348852D9
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -61,6 +61,8 @@ class OperationCodeQueryController extends OperationCodeController {
         this.appliesToNc = undefined;
         this.appliesToRouting = undefined;
         this.appliesToSpc = undefined;
+        this.appliesToTc = undefined;
+        this.appliesToMfg = undefined;
         this.useAsDevhistRec = undefined;
         this.opControlFromHost = undefined;
         this.opControlInspection = undefined;
