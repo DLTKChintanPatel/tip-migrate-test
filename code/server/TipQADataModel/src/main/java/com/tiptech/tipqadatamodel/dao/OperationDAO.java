@@ -1,4 +1,4 @@
-// LINT_TAG 38CB9A7956DA443EC58A65AECA257ACE691AD916EB625A5A43E7D86DF1DB39B8
+// LINT_TAG 55E2E80493873C468E86732DD5CAC26D44D0E4EBA6E9D4B78D3C8F08992D1591
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -630,7 +630,10 @@ public class OperationDAO extends BaseDAO {
                 + " A.ATTACH_GRP_APPR, \n"
                 + " A.ALLOW_PROCESS_PRERELEASE_TCM, \n"
                 + " A.ALLOW_GROUP_OP_COMPLETION, \n"
-                + " A.APPROVAL_GROUP \n"
+                + " A.APPROVAL_GROUP, \n"
+                +"  A.CLONE_ASSOCIATED_SPEC_INST, \n"
+                + " A.APPLIES_TO_TC, \n"
+                +"  A.APPLIES_TO_MFG \n"
                 + " FROM G_OPERATION_EXT A\n"
                 + " INNER JOIN(\n"
                     + "SELECT OPERATION_CODE\n"
@@ -669,6 +672,9 @@ public class OperationDAO extends BaseDAO {
             ext.setAllowProcessPreReleaseTcm((String )element[i++]);
             ext.setAllowGroupOpCompletion((String) element[i++]);
             ext.setApprovalGroup((String) element[i++]);
+            ext.setCloneAssociatedSpecInst((String) element[i++]);
+            ext.setAppliesToTc((String) element[i++]);
+            ext.setAppliesToMfg((String) element[i++]);
             extensionList.add(ext);
         }
         return extensionList;
@@ -706,6 +712,9 @@ public class OperationDAO extends BaseDAO {
                 gOp.setAllowProcessPreReleaseTcm(operationExt.getAllowProcessPreReleaseTcm());
                 gOp.setAllowGroupOpCompletion(operationExt.getAllowGroupOpCompletion());
                 gOp.setApprovalGroup(operationExt.getApprovalGroup());
+                gOp.setCloneAssociatedSpecInst(operationExt.getCloneAssociatedSpecInst());
+                gOp.setAppliesToTc(operationExt.getAppliesToTc());
+                gOp.setAppliesToMfg(operationExt.getAppliesToMfg());
             }
 
             for(GManufacturingPlan plan : manufacturingPlans) {
@@ -992,16 +1001,7 @@ public class OperationDAO extends BaseDAO {
         response.setDefectRelationList(gOpRelList);
         return response;
     }
-    
-    public List<GOperationHist> getOperationCodeAuditTrail(String operationCode, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GOperationHist.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        List<GOperationHist> resultList = cr.list();
-        return resultList;
-    }
-    
+
     public Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew) {
         Session session = sessionFactory.getCurrentSession();
         return saveOrUpdateOperationCode(session, operationRecord, isNew);
@@ -1659,5 +1659,15 @@ public class OperationDAO extends BaseDAO {
 
     private String generateOperationMapKey(String operationCode, String businessUnit, long planNumber, long planRevision, long revision) {
         return operationCode + "_" + businessUnit + "_" + planNumber + "_" + planRevision + "_" + revision;
+    }
+
+    public List<GOperationHist> getOperationCodeAuditTrail(String operationCode, long planNumber, long planRevision, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<GOperationHist> response = queryList(GOperationHist.class, conditions);
+        return response;
     }
 }

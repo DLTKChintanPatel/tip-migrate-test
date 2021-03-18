@@ -94,6 +94,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String configurationReportable;
     private String machineDataTestName;
     private String processCode;
+    private String faiResultTrace;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -712,6 +713,14 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setProcessCode(String processCode) {
         this.processCode = processCode;
+    }
+
+    public String getFaiResultTrace() {
+        return faiResultTrace;
+    }
+
+    public void setFaiResultTrace(String faiResultTrace) {
+        this.faiResultTrace = faiResultTrace;
     }
 
     @Override

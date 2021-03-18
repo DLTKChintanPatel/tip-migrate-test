@@ -797,7 +797,7 @@ public class AccessControlDAO extends BaseDAO {
             GCountryCode gCountryCode = new GCountryCode();
             gCountryCode.setCountryCode((String)element[0]);
             gCountryCode.setCountryName((String)element[1]);
-            gCountryCode.setGCountryCodePk(((Number)element[5]).longValue());
+            gCountryCode.setGCountryCodePk(((Number)element[2]).longValue());
             response.add(gCountryCode);
         }
 

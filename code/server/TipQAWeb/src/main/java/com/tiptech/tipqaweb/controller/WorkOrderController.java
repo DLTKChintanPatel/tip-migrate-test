@@ -1,4 +1,4 @@
-// LINT_TAG 9410E04A0A879237E6EF716A5B26F43F97CB5DA3EA0042DAA129B37FDBCDB8E9
+// LINT_TAG C29A42C1FBEEA45BD9C4F9842ACCB2F1BDB88A7A1F8E0C016601105C7A6FDABB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -658,6 +658,7 @@ public class WorkOrderController {
                 payload.setBusinessUnit(req.getBusinessUnit());
                 payload.setRoutingRev(req.getQryResult().getRouteRev() == null? 0: req.getQryResult().getRouteRev());
                 payload.setWorkOrderRevision(req.getQryResult().getWorkOrderRevision());
+                payload.setChangeEventNum(response.getWorkOrder().getChangeEventNum());
                 pushNotificationService.publish(req.getBusinessUnit(), payload);
             }
         } catch (Exception e) {
