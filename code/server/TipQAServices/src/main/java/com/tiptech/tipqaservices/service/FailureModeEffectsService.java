@@ -1,4 +1,4 @@
-// LINT_TAG 884B1D73DE74B0B6217287EDB025C08714715189516E2207AF7C2C0C56C59CD8
+// LINT_TAG F500454F44812A3CD4584DFF97EC96235BC3854872C6DE8850251D39AB00FC1F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -18,7 +18,6 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
-import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.FmeAging;
 import com.tiptech.tipqadatamodel.domain.FmeAppr;
@@ -279,7 +278,7 @@ public class FailureModeEffectsService extends BaseDAO {
         return  ("T".equalsIgnoreCase(currentVersion.getIsApprovalTextRevised()))
                 || ("T".equalsIgnoreCase(currentVersion.getIsClosureTextRevised()))
                 || ("T".equalsIgnoreCase(currentVersion.getIsProcessingTextRevised()))
-                || ("T".equalsIgnoreCase(currentVersion.getIsRiskTextRevised()))
+//                || ("T".equalsIgnoreCase(currentVersion.getIsRiskTextRevised()))
                 || PropertyHelper.isModified(previousVersion, currentVersion, false, excludedProperties);
     }
 
@@ -377,10 +376,10 @@ public class FailureModeEffectsService extends BaseDAO {
         }
     }
 
-    private void validateFmeRecordAtWp(FmeRecord fmeRecord, Map<String, String> fails) {
-        if(isNullorEmpty(fmeRecord.getRiskAssessmentLevel())) {
-            fails.put("riskAssessmentLevel", "V");
-        }
+    private void validateFmeRecordAtWp(FmeRecord fmeRecord, Map<String, String> fails) { //NOPMD
+//        if(isNullorEmpty(fmeRecord.getRiskAssessmentLevel())) {
+//            fails.put("riskAssessmentLevel", "V");
+//        }
     }
 
     private void validateFmeRecordAtWcl(FmeRecord fmeRecord, Map<String, String> fails) {
@@ -557,11 +556,11 @@ public class FailureModeEffectsService extends BaseDAO {
                 memosDAO.updateMemo(session, "FME", req.getProcessingCommentText(), fmeRecordToSave.getBusinessUnit(), 0L)
             );
         }
-        if("T".equals(fmeRecordToSave.getIsRiskTextRevised())) {
-            fmeRecordToSave.setRiskMtsn(
-                memosDAO.updateMemo(session, "FME", req.getRiskAssessmentCommentText(), fmeRecordToSave.getBusinessUnit(), 0L)
-            );
-        }
+//        if("T".equals(fmeRecordToSave.getIsRiskTextRevised())) {
+//            fmeRecordToSave.setRiskMtsn(
+//                memosDAO.updateMemo(session, "FME", req.getRiskAssessmentCommentText(), fmeRecordToSave.getBusinessUnit(), 0L)
+//            );
+//        }
         if("T".equals(fmeRecordToSave.getIsClosureTextRevised())) {
             fmeRecordToSave.setClosureMtsn(
                 memosDAO.updateMemo(session, "FME", req.getClosureCommentText(), fmeRecordToSave.getBusinessUnit(), 0L)
@@ -646,12 +645,12 @@ public class FailureModeEffectsService extends BaseDAO {
             fmeRecord.setIsApprovalTextRevised("F");
             fmeRecord.setIsClosureAttachmentRevised("F");
             fmeRecord.setIsClosureTextRevised("F");
-            fmeRecord.setIsRiskAttachmentRevised("F");
-            fmeRecord.setIsRiskTextRevised("F");
-            fmeRecord.setRiskCompleted("F");
+//            fmeRecord.setIsRiskAttachmentRevised("F");
+//            fmeRecord.setIsRiskTextRevised("F");
+//            fmeRecord.setRiskCompleted("F");
             fmeRecord.setTaskPlanComplete("F");
             fmeRecord.setFmeDocumentCompleted("F");
-            fmeRecord.setRiskMtsn(0L);
+//            fmeRecord.setRiskMtsn(0L);
             fmeRecord.setApprovalMtsn(0L);
             fmeRecord.setRevision(0);
         }
@@ -780,7 +779,7 @@ public class FailureModeEffectsService extends BaseDAO {
 
                 failureModeEffectsDAO.updateFmeRecord(session, fme);
 
-                List<CaLinkedDocuments> linkedDocuments = correctiveActionDAO.getAllCaLinkedDocumentList('FME', req.getFmesn(), businessUnitList);
+                List<CaLinkedDocuments> linkedDocuments = correctiveActionDAO.getAllCaLinkedDocumentList("FME", req.getFmesn(), businessUnitList);
                 for (CaLinkedDocuments linkedDocument : linkedDocuments) {
                     correctiveActionDAO.deleteCaLinkedDocument(linkedDocument);
                 }
@@ -921,9 +920,9 @@ public class FailureModeEffectsService extends BaseDAO {
                                                        FmeProcessStatusRequestDTO req, boolean noApprovalsExists) {
         switch (nextStatus) {
             case "WA":
-                if(!"T".equals(fmeRecord.getRiskCompleted())) {
-                    return "THIS_DOCUMENT_CANNOT_BE_PROCESSED_TO_WAITING_APPROVAL_AS_RISK_ASSESSMENT_LEVEL_IS_NOT_CHECKED";
-                }
+//                if(!"T".equals(fmeRecord.getRiskCompleted())) {
+//                    return "THIS_DOCUMENT_CANNOT_BE_PROCESSED_TO_WAITING_APPROVAL_AS_RISK_ASSESSMENT_LEVEL_IS_NOT_CHECKED";
+//                }
                 if(noApprovalsExists && isNullorEmpty(req.getApprovalOrLoginId())) {
                     return "REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS"; // special message that will prompt for reassign form
                 }
@@ -1502,7 +1501,7 @@ public class FailureModeEffectsService extends BaseDAO {
 
     public FmeSaveMemoResponseDTO saveMemo(FmeSaveMemoRequestDTO req) {
         FmeSaveMemoResponseDTO response = new FmeSaveMemoResponseDTO();
-        response.setMtsn(memoService.saveMemo(req.getModule(), req.getBusinessUnit(), req.getMemoText(), 0);
+        response.setMtsn(memoService.saveMemo(req.getModule(), req.getBusinessUnit(), req.getMemoText(), 0L));
         return response;
     }
 }

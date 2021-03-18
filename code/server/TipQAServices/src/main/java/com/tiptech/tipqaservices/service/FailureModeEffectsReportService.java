@@ -1,4 +1,4 @@
-// LINT_TAG B9E4A4F46804BEBD8D53DCBD030A97E54E9C6E0F7E6F544BFBF55A35B8B42D5D
+// LINT_TAG 58AC745A457013B22513DCBB7004DCA9DE9E199B73188A17003D8B7B0CD26C21
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -422,9 +422,9 @@ public class FailureModeEffectsReportService extends BaseDAO {
 
         fmeProcess.setProcessingText(getTextForFmeReport(fmeRecord.getProcessingMtsn(), fmeRecord.getBusinessUnit(), true));
 
-        if(!isNull(fmeRecord.getRiskAttachmentGrp())  && (fmeRecord.getRiskAttachmentGrp() > 0)){
-            attachmentList.add(fmeRecord.getRiskAttachmentGrp());
-        }
+//        if(!isNull(fmeRecord.getRiskAttachmentGrp())  && (fmeRecord.getRiskAttachmentGrp() > 0)){
+//            attachmentList.add(fmeRecord.getRiskAttachmentGrp());
+//        }
         if(!isNull(fmeRecord.getProcessingAttachGrp())  && (fmeRecord.getProcessingAttachGrp() > 0)){
             attachmentList.add(fmeRecord.getProcessingAttachGrp());
         }
