@@ -1,4 +1,4 @@
-// LINT_TAG ABCF9F68F76371FE5C815ECEF2C11FB67729B5ECCE72AE0BF951DD8C43B1A9F1
+// LINT_TAG BBF0FB182C3DB33A420C123B7D395A44909AD02F1C2ACB19C2CFBDEBF4B21D10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -880,10 +880,10 @@ public class NonconformanceDAO extends BaseDAO {
         writeNcLineD(anNclineD); //, false);
     }
 
-    private void writeNcLineD(NclineD anNclineD) throws IllegalAccessException, InvocationTargetException {
+    public void writeNcLineD(NclineD anNclineD) throws IllegalAccessException, InvocationTargetException {
 //    private void writeNcLineD(NclineD anNclineD, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
-        Transaction tx = null;
         Session session = sessionFactory.openSession();
+        Transaction tx = null;
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);

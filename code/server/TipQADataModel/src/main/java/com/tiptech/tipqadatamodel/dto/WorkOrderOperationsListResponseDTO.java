@@ -1,4 +1,4 @@
-// LINT_TAG 396A27C34859B6A967C16E7F671B2A36F663148E2B00F5E47C04D906F918C422
+// LINT_TAG 607B3864970DAAA249C74F660576271D5A09BF73D2EA87DBC4C078A8987044CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ public class WorkOrderOperationsListResponseDTO extends BaseDTO{
     private List<SFEToolUsageDTO> sfeToolUsage;
     private List<OpCritRequiredTools> requiredToolsList;
     private List<WorkOrderOperationStepModifiedResponseDTO> operationListModifiedNotApproved;
+    private List<WorkOrderOperationStepModifiedResponseDTO> stepsThatAreChangedInApprovedChangeEvent;
 
     public WorkOrderOperationsListResponseDTO() {
     }
@@ -54,5 +55,12 @@ public class WorkOrderOperationsListResponseDTO extends BaseDTO{
     public void setOperationListModifiedNotApproved(List<WorkOrderOperationStepModifiedResponseDTO> operationListModifiedNotApproved) {
         this.operationListModifiedNotApproved = operationListModifiedNotApproved;
     }
-    
+
+    public List<WorkOrderOperationStepModifiedResponseDTO> getStepsThatAreChangedInApprovedChangeEvent() {
+        return stepsThatAreChangedInApprovedChangeEvent;
+    }
+
+    public void setStepsThatAreChangedInApprovedChangeEvent(List<WorkOrderOperationStepModifiedResponseDTO> stepsThatAreChangedInApprovedChangeEvent) {
+        this.stepsThatAreChangedInApprovedChangeEvent = stepsThatAreChangedInApprovedChangeEvent;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 37C9AA745CC9D0F2A05133D5DE69D4500DDDE0DD2E7D307A68C73494C23191F4
+// LINT_TAG 8226C783B19078916B142ED58779223C376908BEF9D77D48395DDA5F387937A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2751,5 +2751,27 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             return null;
         }
+    }
+
+    public List<DmDocument> getDmDocumentPerNcsnList(Session session, long ncsn, String businessUnit) {
+        Criteria ca = session.createCriteria( DmDocument.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "ncsn", ncsn ) );
+        List<DmDocument> result = ca.list();
+        return result;
+    }
+
+    public int clearNcsnDmRelease(Session session, long ncsn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("UPDATE DM_RELEASED SET NCSN = NULL \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("  AND NCSN = :ncsn ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("busUnit", businessUnit);
+
+        int result = query.executeUpdate();
+        return result;
     }
 }

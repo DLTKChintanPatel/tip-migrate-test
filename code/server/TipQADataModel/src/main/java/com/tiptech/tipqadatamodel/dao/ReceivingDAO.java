@@ -1,4 +1,4 @@
-// LINT_TAG 75B45F88D5BFAEC7B0D487AA84011AA63513F4F706A5CA7F8E356A57E414C808
+// LINT_TAG 94D09AFFD6EB25A6044F6D038E2904E57A8D7750A7383EA9DCF51A8866C19313
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2388,6 +2388,15 @@ public class ReceivingDAO extends BaseDAO {
 
         int result = query.executeUpdate();
         return result;
+    }
+
+    public List<RiResult> getRiResultPerNcsn(Session session, long ncsn, String businessUnit) {
+        Criteria cr = session.createCriteria(RiResult.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("childNcsn", ncsn));
+
+        List<RiResult> riResults = cr.list();
+        return riResults;
     }
 
     public int clearNcsnInRiResult(Session session, long ncsn, String businessUnit) {

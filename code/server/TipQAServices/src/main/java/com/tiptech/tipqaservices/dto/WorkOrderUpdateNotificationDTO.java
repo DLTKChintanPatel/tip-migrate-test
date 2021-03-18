@@ -1,4 +1,4 @@
-// LINT_TAG 78CD9B8CFF967E6A4041B11D956A11D00D5ED68FCAB5333D699B949ADC48B1A5
+// LINT_TAG 6ED7C5F4EB5099B34AE116724E11A7592BD2F16EF966EDD5EB168CA712348F27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,10 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
 import com.tiptech.tipqaservices.service.UserInfo;
+
+import java.util.List;
 
 public class WorkOrderUpdateNotificationDTO {
 
@@ -24,6 +27,7 @@ public class WorkOrderUpdateNotificationDTO {
     private boolean fromChangeEvent;
     private Long workOrderRevision;
     private boolean stepOrderChangeNotification;
+    private List<WorkOrderOperationStepModifiedResponseDTO> updatedSteps;
 
     public boolean isStepOrderChangeNotification() {
         return stepOrderChangeNotification;
@@ -140,5 +144,13 @@ public class WorkOrderUpdateNotificationDTO {
         setLoginId(userInfo.getLoginId());
         setFirstName(userInfo.getFirstName());
         setLastName(userInfo.getLastName());
+    }
+
+    public List<WorkOrderOperationStepModifiedResponseDTO> getUpdatedSteps() {
+        return updatedSteps;
+    }
+
+    public void setUpdatedSteps(List<WorkOrderOperationStepModifiedResponseDTO> updatedSteps) {
+        this.updatedSteps = updatedSteps;
     }
 }
