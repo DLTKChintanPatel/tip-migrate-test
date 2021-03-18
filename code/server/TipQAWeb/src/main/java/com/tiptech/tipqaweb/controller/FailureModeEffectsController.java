@@ -1,4 +1,4 @@
-// LINT_TAG F015CF587CA6187CBC69033D237DE34383C2FF33E88D42EAC4469E0E16956158
+// LINT_TAG AC360791FEEF3F498C0DA50C8ED7F83B6EBD522EEAE9620B4B267EE58D7C5AA5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -10,7 +10,8 @@ import com.tiptech.tipqadatamodel.dto.FmeListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeListForEscResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.FmeTrackingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeSaveMemoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeSaveMemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeVoidDataRequestDTO;
@@ -82,7 +83,6 @@ public class FailureModeEffectsController {
 
     @Autowired
     ReportService reportService;
-
 
     @LoggableList
     @RequestMapping(value = "/fme/queryFmeList", method = RequestMethod.PUT)
@@ -197,30 +197,30 @@ public class FailureModeEffectsController {
         return response;
     }
 
-    @RequestMapping(value = "/fme/getFmeTrackingReport", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> getFmeTrackingReport(@RequestBody FmeTrackingReportRequestDTO req) {
-        ResponseEntity<byte[]> response = null;
-        try {
-            ReportResponseDTO attachment = failureModeEffectsService.getFmeTrackingReport(req);
-            byte[] contents = attachment.getAttachment();
-
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentDispositionFormData("", "");
-            byte[] contents = new byte[0];
-            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-        return response;
-    }
+//    @RequestMapping(value = "/fme/getFmeTrackingReport", method = RequestMethod.PUT)
+//    public ResponseEntity<byte[]> getFmeTrackingReport(@RequestBody FmeTrackingReportRequestDTO req) {
+//        ResponseEntity<byte[]> response = null;
+//        try {
+//            ReportResponseDTO attachment = failureModeEffectsService.getFmeTrackingReport(req);
+//            byte[] contents = attachment.getAttachment();
+//
+//            HttpHeaders headers = new HttpHeaders();
+//            headers.setContentType(MediaType.APPLICATION_PDF);
+//            String filename = attachment.getFilename();
+//            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
+//            headers.setContentDisposition(contentDisposition);
+//            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+//            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+//            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            HttpHeaders headers = new HttpHeaders();
+//            headers.setContentDispositionFormData("", "");
+//            byte[] contents = new byte[0];
+//            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+//        }
+//        return response;
+//    }
 
     @RequestMapping(value = "fme/getFmeListForEscFme", method = RequestMethod.PUT)
     public FmeListForEscResponseDTO getFmeListForEscFme(@RequestBody FmeListEscalationRequestDTO req) {
@@ -526,6 +526,22 @@ public class FailureModeEffectsController {
             }
         } catch (Exception e) {
             response = new FmePwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "fme/saveMemo", method = RequestMethod.PUT)
+    public @ResponseBody
+    FmeSaveMemoResponseDTO saveMemo(@RequestBody FmeSaveMemoRequestDTO req) {
+        FmeSaveMemoResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = failureModeEffectsService.saveMemo(req);
+            }
+        } catch (Exception e) {
+            response = new FmeSaveMemoResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

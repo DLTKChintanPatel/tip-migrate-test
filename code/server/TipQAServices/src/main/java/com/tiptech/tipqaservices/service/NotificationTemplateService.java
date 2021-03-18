@@ -1,4 +1,4 @@
-// LINT_TAG B6C62F875D8418DC7C9A1134571E2801463882A7F87F2AEF956C5A98B0D97493
+// LINT_TAG 15C63D81256CE24743CFB2D2EB96F1AFCFF514552E703B6018BE01AF4114938E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductStd;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
@@ -46,6 +47,8 @@ import com.tiptech.tipqadatamodel.dto.ApqSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FmeSubscriptionInfoDTO;
+import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
@@ -322,7 +325,7 @@ public class NotificationTemplateService {
                                               String successMessage, TEmailOptions emailOptions) {
         Boolean res = false;
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -335,7 +338,7 @@ public class NotificationTemplateService {
         return res;
     }
 
-    public Boolean sendEmailAndInsertLogEmail(org.hibernate.Session session, GEmailMsgWeb emailMsg, Date today,
+    public Boolean sendEmailAndInsertLogEmail(Session session, GEmailMsgWeb emailMsg, Date today,
                                               String errorMsgHeader, String successMessage,
                                               TEmailOptions emailOptions) {
         Boolean response = false;
@@ -458,21 +461,21 @@ public class NotificationTemplateService {
         return sb.toString();
     }
 
-    private void approvalGroupLogins(org.hibernate.Session session, String apprGroup, String bu,
+    private void approvalGroupLogins(Session session, String apprGroup, String bu,
                                      Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
                                      Map<String, String> nameByLogin, int level, boolean forceCC) {
         approvalGroupLogins(session, apprGroup, bu, primaryLogins, ccLogins, emailByLogin, nameByLogin, level, forceCC,
                 MODULE_NAME.NC);
     }
 
-    private void approvalGroupLogins(org.hibernate.Session session, String apprGroup, String bu,
+    private void approvalGroupLogins(Session session, String apprGroup, String bu,
                                      Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
                                      Map<String, String> nameByLogin, int level, boolean forceCC,
                                      MODULE_NAME moduleName) {
         approvalGroupLogins(session, apprGroup, bu, primaryLogins, ccLogins, emailByLogin, nameByLogin, level, forceCC,
                 moduleName, false);
     }
-    private void approvalGroupLogins(org.hibernate.Session session, String apprGroup, String bu,
+    private void approvalGroupLogins(Session session, String apprGroup, String bu,
                                      Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
                                      Map<String, String> nameByLogin, int level, boolean forceCC,
                                      MODULE_NAME moduleName, boolean appliesApprovals) {
@@ -480,7 +483,7 @@ public class NotificationTemplateService {
                 moduleName, appliesApprovals, false);
     }
 
-    private void approvalGroupLogins(org.hibernate.Session session, String apprGroup, String bu,
+    private void approvalGroupLogins(Session session, String apprGroup, String bu,
                                      Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
                                      Map<String, String> nameByLogin, int level, boolean forceCC,
                                      MODULE_NAME moduleName, boolean appliesApprovals, boolean useAsPrimary) {
@@ -574,7 +577,7 @@ public class NotificationTemplateService {
                                          String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -588,14 +591,14 @@ public class NotificationTemplateService {
         return res;
     }
 
-    public boolean writeEmailRecordForNc(org.hibernate.Session session, Nonconform ncRecord, String templateDescription,
+    public boolean writeEmailRecordForNc(Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         return writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId,
                 null, isProcessing, doNotCcAssignee, forApprovalRow);
     }
 
-    public boolean writeEmailRecordForNc(org.hibernate.Session session, Nonconform ncRecord, String templateDescription,
+    public boolean writeEmailRecordForNc(Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId, String ccLoginId,
                                          String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean result = false;
@@ -747,7 +750,7 @@ public class NotificationTemplateService {
         }
     }
 
-    private boolean sendNcEmail(org.hibernate.Session session, GNotificationTemplate notificationTemplate,
+    private boolean sendNcEmail(Session session, GNotificationTemplate notificationTemplate,
                                 String templateDescription, boolean escalation, Nonconform ncRecord,
                                 TEmailOptions emailOptions, String rtype, String ncTaskPlanAssignTo, String comments,
                                 Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
@@ -819,7 +822,7 @@ public class NotificationTemplateService {
         }
     }
 
-    private boolean sendCHEmail(org.hibernate.Session session, GNotificationTemplate notificationTemplate,
+    private boolean sendCHEmail(Session session, GNotificationTemplate notificationTemplate, //NOPMD
                                 String templateDescription, boolean escalation, ChIdentification chRecord,
                                 TEmailOptions emailOptions, String rtype, String comments,
                                 Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
@@ -1018,7 +1021,7 @@ public class NotificationTemplateService {
                                          List<String> toIds, String subject, boolean escalation) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -1037,7 +1040,7 @@ public class NotificationTemplateService {
                                          boolean isProcessing, String taskCode, String taskDescription, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -1055,7 +1058,7 @@ public class NotificationTemplateService {
                                          boolean escalation, String toId, String ccLoginId, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             res = writeEmailRecordForDm(session, dmRecord, templateDescription, comments, escalation, toId, ccLoginId, forApprovalRow);
@@ -1066,7 +1069,7 @@ public class NotificationTemplateService {
         return res;
     }
 
-    public boolean writeEmailRecordForDm(org.hibernate.Session session, DmDocument dmRecord, String templateDescription,
+    public boolean writeEmailRecordForDm(Session session, DmDocument dmRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean forApprovalRow) throws Exception {
         boolean result = false;
@@ -1201,7 +1204,7 @@ public class NotificationTemplateService {
         return result;
     }
 
-    public boolean writeEmailRecordForTm(org.hibernate.Session session, TmNotificationTemplateFieldsDTO templateFieldsDTO, String templateDescription, List<String> toIds, String subject, boolean escalation) throws Exception {
+    public boolean writeEmailRecordForTm(Session session, TmNotificationTemplateFieldsDTO templateFieldsDTO, String templateDescription, List<String> toIds, String subject, boolean escalation) throws Exception {
         boolean result = false;
         if (templateFieldsDTO != null) {
             AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, templateFieldsDTO.getBusinessUnit(), "CRONS", "EMAIL",
@@ -1241,7 +1244,7 @@ public class NotificationTemplateService {
         return result;
     }
 
-    public boolean writeEmailRecordForCa(org.hibernate.Session session, Correct caRecord, String templateDescription,
+    public boolean writeEmailRecordForCa(Session session, Correct caRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing,
                                          String taskCode, String taskDescription, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
@@ -1519,7 +1522,7 @@ public class NotificationTemplateService {
 
     // 39586: the email should address the email message with the assignee in the to block and the lower levels in
     // the escalation chain
-    public boolean updateCCForEscalation(org.hibernate.Session session, Set<String> ccLogins, String currentLogin,
+    public boolean updateCCForEscalation(Session session, Set<String> ccLogins, String currentLogin,
                                       String uptoLogin, String businessUnit, Map<String, String> emailByLogin,
                                       Map<String, String> nameByLogin, Boolean sendCC, long level, MODULE_NAME moduleName) throws Exception {
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
@@ -2174,7 +2177,7 @@ public class NotificationTemplateService {
                                          boolean escalation, String toId, AcIds acIds, String ccLoginId, boolean forApprovalRow, boolean isProcessing) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -2188,7 +2191,7 @@ public class NotificationTemplateService {
     }
 
 
-    public Boolean writeEmailRecordForCh(org.hibernate.Session session, ChIdentification chRecord,
+    public Boolean writeEmailRecordForCh(Session session, ChIdentification chRecord,
                                          String templateDescription, String comments, boolean escalation, String toId,
                                          AcIds acIds, String ccLoginId, boolean forApprovalRow, boolean isProcessing) throws Exception {
         Boolean response = true;
@@ -2673,7 +2676,7 @@ public class NotificationTemplateService {
         }
         }
 
-        org.hibernate.Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.getCurrentSession();
         if (!StringHelper.isNullorEmpty(toId)) {
             response = writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation, toId, "", useToBeAudited);
         } else {
@@ -2694,16 +2697,16 @@ public class NotificationTemplateService {
     @Transactional
     public boolean writeEmailRecordForAm(AmRecord amRecord, String templateDescription, String comments,
                                          boolean escalation, String toId, String ccLoginId) throws Exception {
-        org.hibernate.Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.getCurrentSession();
         return writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation, toId, ccLoginId);
     }
 
-    public boolean writeEmailRecordForAm(org.hibernate.Session session, AmRecord amRecord, String templateDescription,
+    public boolean writeEmailRecordForAm(Session session, AmRecord amRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId) throws Exception {
         return writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation, toId, ccLoginId, false);
     }
-    public boolean writeEmailRecordForAm(org.hibernate.Session session, AmRecord amRecord, String templateDescription,
+    public boolean writeEmailRecordForAm(Session session, AmRecord amRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean dontSendToAssignedUserIfNotAdded) throws Exception {
         boolean result = false;
@@ -2963,7 +2966,7 @@ public class NotificationTemplateService {
                                          List<String> ccLoginIdList, String customerNumber) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if(ccLoginIdList == null) {
@@ -2980,7 +2983,7 @@ public class NotificationTemplateService {
         return res;
     }
 
-    public boolean writeEmailRecordForGt(org.hibernate.Session session, GtMaster record, GtPreventMaintenance pmRecord,
+    public boolean writeEmailRecordForGt(Session session, GtMaster record, GtPreventMaintenance pmRecord,
                                          String templateDescription, String comments, boolean escalation, String toId,
                                          List<String> ccLoginIdList, String customerNumber) throws Exception {
         boolean result = false;
@@ -3201,7 +3204,7 @@ public class NotificationTemplateService {
                                                                        List<LowerConfigurationDTO> addedLowerLevelConfigurations,
                                                                        List<String> businessUnits,
                                                                        SnSetupDTO snSetup) throws Exception {
-        org.hibernate.Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.getCurrentSession();
         Boolean emailSendSuccess = false;
         AcIds lastSuccessfulEmailReceiver = null;
         EmailResponseDTO emailResponse = new EmailResponseDTO();
@@ -3506,7 +3509,7 @@ public class NotificationTemplateService {
             toId = (isTaskAssignee) ? taskPlanRecord.getAssignTo() : apqRecord.getApqWhoResp();
         }
 
-        org.hibernate.Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.getCurrentSession();
         if (!StringHelper.isNullorEmpty(toId)) {
             isEmailSent = writeEmailRecordForApq(session, apqRecord, templateDescription, comments,
                     toId, null, true,
@@ -3530,7 +3533,7 @@ public class NotificationTemplateService {
                                                             boolean isTaskAssignee, ApqTaskPlan taskPlanRecord, boolean forApprovals) {
         Pair<Boolean,Set<String>> res = new Pair<>(false, new HashSet<>());
         Transaction tx = null;
-        org.hibernate.Session session = sessionFactory.openSession();
+        Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
@@ -3551,7 +3554,7 @@ public class NotificationTemplateService {
         return res;
     }
 
-    private TEmailOptions getEmailOptions(org.hibernate.Session session, String businessUnit) throws Exception {
+    private TEmailOptions getEmailOptions(Session session, String businessUnit) throws Exception {
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, businessUnit, "CRONS", "EMAIL",
                 "CRONS");
         TEmailOptions emailOptions = new TEmailOptions();
@@ -3565,7 +3568,7 @@ public class NotificationTemplateService {
         return acIds != null && StringUtils.isNotEmpty(acIds.getEmail()) && "T".equals(receiveEmailForModule);
     }
 
-    private String processRecipientIdForEmail(org.hibernate.Session session, String recipientId, String businessUnit, Map<String, String> emailByLogin,
+    private String processRecipientIdForEmail(Session session, String recipientId, String businessUnit, Map<String, String> emailByLogin,
                                               Map<String, String> nameByLogin,
                                               Set<String> primaryLogins,
                                               Set<String> ccLogins,
@@ -3593,7 +3596,7 @@ public class NotificationTemplateService {
         return rtype;
     }
 
-    public Pair<Boolean,Set<String>> writeEmailRecordForApq(org.hibernate.Session session, ApqRecord apqRecord, String templateDescription, String comments,
+    public Pair<Boolean,Set<String>> writeEmailRecordForApq(Session session, ApqRecord apqRecord, String templateDescription, String comments,
                                                             String toId, String ccLoginId, boolean escalation,
                                                             boolean isTaskAssignee, ApqTaskPlan taskPlanRecord,  boolean forApprovals) throws Exception {
         boolean result;
@@ -3679,7 +3682,7 @@ public class NotificationTemplateService {
                                                              Set<String> ignoreLoginIds) {
         boolean result;
         Transaction tx = null;
-        org.hibernate.Session session = sessionFactory.openSession();
+        Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             List<String> businessUnitList = new ArrayList<>();
@@ -3715,7 +3718,7 @@ public class NotificationTemplateService {
         return result;
     }
 
-    private boolean sendApqEmail(org.hibernate.Session session, GNotificationTemplate notificationTemplate, String templateDescription,
+    private boolean sendApqEmail(Session session, GNotificationTemplate notificationTemplate, String templateDescription,
                                  boolean escalation, ApqRecord apqRecord, TEmailOptions emailOptions, String rtype,
                                  String comments, Set<String> primaryLogins, Set<String> ccLogins,
                                  Map<String, String> emailByLogin, ApqTaskPlan taskPlanRecord, boolean forApprovals){
@@ -3737,6 +3740,221 @@ public class NotificationTemplateService {
             return sendCommonRecordEmail(notificationTemplate, templateDescription,
                     primaryLogins, ccLogins, emailByLogin,
                     "Adv. Product Quality", apqRecord.getApqWhoResp(), rtype, apqRecord.getApqnumber(),
+                    emailOptions, escalation);
+        } else {
+            return true;
+        }
+    }
+
+    @Transactional
+    public EmailResponseDTO writeEmailRecordForFmeEscalation(FmeRecord fmeRecord, String templateDescription, String comments,
+                                                             boolean isTaskAssignee, FmeTaskPlanDTO taskPlanRecord) throws Exception {
+
+        boolean isEmailSent = false;
+        EmailResponseDTO emailResponse = new EmailResponseDTO();
+        emailResponse.setSentSuccess(false);
+        AcIds acIds = null;
+        String toId = "";
+        String lastEscLoginid = (isTaskAssignee) ? taskPlanRecord.getLastEscLoginid() : fmeRecord.getLastEscLoginid();
+
+        if (!StringHelper.isNullorEmpty(lastEscLoginid)) {
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(lastEscLoginid, fmeRecord.getBusinessUnit());
+            if (acIdsBums != null) {
+                toId = acIdsBums.getSupervisor();
+            }
+        } else {
+            toId = (isTaskAssignee) ? taskPlanRecord.getAssignTo() : fmeRecord.getFmeWhoResp();
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        if (!StringHelper.isNullorEmpty(toId)) {
+            isEmailSent = writeEmailRecordForFme(session, fmeRecord, templateDescription, comments,
+                    toId, null, true,
+                    isTaskAssignee, taskPlanRecord, false).getLeft();
+        } else {
+            emailResponse.setSupervisorNotFound(true);
+        }
+        if(!StringHelper.isNullorEmpty(toId) && !TipUtils.isApprovalGroup(toId)) {
+            acIds = businessUnitDAO.getAcIds(session, toId);
+        }
+        if (isEmailSent) {
+            emailResponse.setLastSuccessfulSentId(acIds);
+            emailResponse.setSentSuccess(true);
+        }
+
+        return emailResponse;
+    }
+
+    public Pair<Boolean,Set<String>> writeEmailRecordForFme(FmeRecord fmeRecord, String templateDescription, String comments,
+                                                            String toId, String ccLoginId, boolean escalation,
+                                                            boolean isTaskAssignee, FmeTaskPlanDTO taskPlanRecord, boolean forApprovals) {
+        Pair<Boolean,Set<String>> res = new Pair<>(false, new HashSet<>());
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            res = writeEmailRecordForFme(session, fmeRecord, templateDescription, comments,
+                    toId, ccLoginId, escalation,
+                    isTaskAssignee, taskPlanRecord, forApprovals);
+
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
+        return res;
+    }
+
+    public Pair<Boolean,Set<String>> writeEmailRecordForFme(Session session, FmeRecord fmeRecord, String templateDescription, String comments,
+                                                            String toId, String ccLoginId, boolean escalation,
+                                                            boolean isTaskAssignee, FmeTaskPlanDTO taskPlanRecord,  boolean forApprovals) throws Exception {
+        boolean result;
+        String taskAssignedTo = taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null;
+        Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
+        if (fmeRecord != null) {
+            if (templateDescription == null || templateDescription.isEmpty()) {
+                templateDescription = escalation ? "Default FME Escalation Template" : "Default FME Notification Template";
+            }
+            TEmailOptions emailOptions = this.getEmailOptions(session, fmeRecord.getBusinessUnit());
+
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(fmeRecord.getBusinessUnit());
+
+            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+                    templateDescription, "FME", businessUnitList);
+            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+            if (notificationTemplateDb != null) {
+                BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+            } else {
+                notificationTemplate = null;
+            }
+
+            Map<String, String> emailByLogin = new HashMap<>();
+            Map<String, String> nameByLogin = new HashMap<>();
+            Set<String> primaryLogins = new HashSet<>();
+            Set<String> ccLogins = new HashSet<>();
+
+            if (StringUtils.isEmpty(toId)) {
+                toId = fmeRecord.getFmeWhoResp();
+            }
+            String rtype = processRecipientIdForEmail(session, toId, fmeRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.FME, false, forApprovals);
+            if ("U".equals(rtype) && escalation && !updateCCForEscalation(session, ccLogins, !isTaskAssignee ? fmeRecord.getFmeWhoResp() : taskAssignedTo,
+                    toId, fmeRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.FME)) {
+                return response;
+            }
+
+            if (!toId.equals(fmeRecord.getFmeWhoResp()) && !escalation && !isTaskAssignee) {
+                toId = fmeRecord.getFmeWhoResp();
+                rtype = processRecipientIdForEmail(session, toId, fmeRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.FME, false, forApprovals);
+            }
+
+            if (StringUtils.isNotEmpty(ccLoginId)) {
+                processRecipientIdForEmail(session, ccLoginId, fmeRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.FME, true, forApprovals);
+            }
+
+            ccLogins.removeAll(primaryLogins);
+
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception e) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+
+            primaryLogins.remove(userLogin);
+            ccLogins.remove(userLogin);
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+                primaryLogins.addAll(ccLogins);
+                ccLogins.removeAll(ccLogins);
+            }
+
+            String sep = System.lineSeparator();
+
+            if (isTaskAssignee) {
+                notificationTemplate.setContentText(
+                        notificationTemplate.getContentText() + sep + sep + "<b style='color: red;'>Note: You are receiving this " +
+                                "email because one or more tasks have been assigned to you. Please review the document for further details.<b>");
+            }
+
+            result = sendFmeEmail(session, notificationTemplate, templateDescription,
+                    escalation, fmeRecord, emailOptions, rtype,
+                    comments, primaryLogins, ccLogins, emailByLogin, taskPlanRecord, forApprovals);
+            response = new Pair<>(result, primaryLogins);
+        }
+        session.flush();
+        return response;
+    }
+
+    public boolean sendFmeSubscriptionEmailsWhileProcessing(FmeRecord fmeRecord,
+                                                            String comments, String changedToStatus,
+                                                            Set<String> ignoreLoginIds) {
+        boolean result;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(fmeRecord.getBusinessUnit());
+            String templateDescription = "Default FME Notification Template";
+            GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
+            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+                    templateDescription, "FME", businessUnitList);
+            if (notificationTemplateDb != null) {
+                BeanUtils.copyProperties(notificationTemplateDb, subscriberNotificationTemplate);
+            }
+
+            subscriberNotificationTemplate.setSubject("You have Subscribed to FME Document " + fmeRecord.getFmenumber() + " and the Status has Changed to " + changedToStatus);
+            Set<String> subscriberLogins = new HashSet<>();
+            Map<String, String> subscriberEmailByLogin = new HashMap<>();
+            getFmeSubscriptions(session, fmeRecord.getFmesn(), fmeRecord.getBusinessUnit(), subscriberLogins,
+                    subscriberEmailByLogin);
+            if (ignoreLoginIds != null && !ignoreLoginIds.isEmpty()) {
+                subscriberLogins.removeAll(ignoreLoginIds);
+            }
+            result = sendFmeEmail(session, subscriberNotificationTemplate, templateDescription, false, fmeRecord,
+                    this.getEmailOptions(session, fmeRecord.getBusinessUnit()), "U", comments, subscriberLogins,
+                    new HashSet<>(), subscriberEmailByLogin, null, false);
+            tx.commit();
+        } catch (Exception ex) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            result = false;
+        } finally {
+            session.close();
+        }
+        return result;
+    }
+
+    private boolean sendFmeEmail(Session session, GNotificationTemplate notificationTemplate, String templateDescription,
+                                 boolean escalation, FmeRecord fmeRecord, TEmailOptions emailOptions, String rtype,
+                                 String comments, Set<String> primaryLogins, Set<String> ccLogins,
+                                 Map<String, String> emailByLogin, FmeTaskPlanDTO taskPlanRecord, boolean forApprovals){
+        if (!primaryLogins.isEmpty()) {
+            //Format assigned to
+            String formattedWhoResp = "";
+            Set<String> assignedToLogin = new HashSet<>();
+            Map<String, String> assignedToEmailByLogin = new HashMap<>();
+            Map<String, String> assignedNameByLogin = new HashMap<>();
+            processRecipientIdForEmail(session, fmeRecord.getFmeWhoResp(), fmeRecord.getBusinessUnit(),
+                    assignedToEmailByLogin, assignedToEmailByLogin,
+                    new HashSet<>(), new HashSet<>(),
+                    MODULE_NAME.FME, false, forApprovals);
+            formattedWhoResp = formatWhoResp(assignedToLogin, assignedToEmailByLogin, assignedNameByLogin);
+            //Format assigned to ends
+
+            populateTemplateFieldsForFme(notificationTemplate, fmeRecord, comments, emailOptions, formattedWhoResp, taskPlanRecord);
+
+            return sendCommonRecordEmail(notificationTemplate, templateDescription,
+                    primaryLogins, ccLogins, emailByLogin,
+                    "Adv. Product Quality", fmeRecord.getFmeWhoResp(), rtype, fmeRecord.getFmenumber(),
                     emailOptions, escalation);
         } else {
             return true;
@@ -3791,6 +4009,113 @@ public class NotificationTemplateService {
                 emailOptions);
 
         return allFit && allFitCc;
+    }
+
+    public void populateTemplateFieldsForFme(GNotificationTemplate template, FmeRecord fmeRecord, String comments,
+                                             TEmailOptions emailOptions, String formattedWhoResp, FmeTaskPlanDTO taskPlanRecord) {
+
+        template.setContentText(populateFieldsForFme(template.getContentText(), fmeRecord, false, comments, emailOptions,
+                formattedWhoResp, taskPlanRecord));
+        template.setSubject(populateFieldsForFme(template.getSubject(), fmeRecord, true, comments, emailOptions,
+                formattedWhoResp, taskPlanRecord));
+        // to handle default notifications
+        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+            template.setFromEmail(emailOptions.smtpUserName);
+        }
+    }
+
+    public String populateFieldsForFme(String text, FmeRecord fmeRecord, boolean forSubject, String comments,
+                                       TEmailOptions emailOptions, String formattedWhoResp, FmeTaskPlanDTO taskPlanRecord) {
+
+//        if (text.contains(generateKeyForFields("Record Link"))) {
+//            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
+//                String recordLink = " <baseUrl>?state=app.correctiveaction" +
+//                        ".caidentification&casn=<casn>&businessUnit=<businessUnit> ";
+//                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+//                recordLink = recordLink.replace("<fmesn>", String.valueOf(fmeRecord.getFmesn()));
+//                recordLink = recordLink.replace("<businessUnit>", fmeRecord.getBusinessUnit());
+//                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+//            } else {
+//                text = text.replace(generateKeyForFields("Record Link"), "");
+//            }
+//        }
+        text = text.replace(generateKeyForFields("FME Number"), fmeRecord.getFmenumber());
+        text = text.replace(generateKeyForFields("FME Type"), fmeRecord.getFmeType());
+        text = text.replace(generateKeyForFields("FME Status"), fmeRecord.getFmeStatus());
+        text = text.replace(generateKeyForFields("Date Created"),
+                sanitizeString(getDateString(fmeRecord.getFmeDateCreat())));
+        text = text.replace(generateKeyForFields("Supplier Number"), sanitizeString(fmeRecord.getFmeSupplier()));
+        String supplierName = "";
+        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(fmeRecord.getBusinessUnit());
+        GVendor vendor = supplierDAO.getSupplier(fmeRecord.getFmeSupplier(), fmeRecord.getBusinessUnit(),
+                businessUnit.getParentBu());
+        if (vendor != null) {
+            supplierName = vendor.getVName();
+        }
+        text = text.replace(generateKeyForFields("Supplier Name"), sanitizeString(supplierName));
+        text = text.replace(generateKeyForFields("Part Number"), sanitizeString(fmeRecord.getFmePn()));
+        text = text.replace(generateKeyForFields("PO Number"), sanitizeString(fmeRecord.getFmePo()));
+        text = text.replace(generateKeyForFields("Project"), sanitizeString(fmeRecord.getFmeProject()));
+        text = text.replace(generateKeyForFields("Owner"), sanitizeString(fmeRecord.getOwner()));
+        text = text.replace(generateKeyForFields("Date Due"), getDateString(fmeRecord.getDueDate()));
+        text = text.replace(generateKeyForFields("Date Extended"), getDateString(fmeRecord.getFmeExtension()));
+        text = text.replace(generateKeyForFields("Date Modified"), getDateString(fmeRecord.getDateModified()));
+        text = text.replace(generateKeyForFields("Who Modified"), sanitizeString(fmeRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields("Who Modified Details"), getLoginIdDetailsString(fmeRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields("FME Who Resp"), sanitizeString(fmeRecord.getFmeWhoResp()));
+        text = text.replace(generateKeyForFields("FME Who Resp Details"), getLoginIdDetailsString(fmeRecord.getFmeWhoResp()));
+        text = text.replace(generateKeyForFields("Task Item"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getItem() : null));
+        text = text.replace(generateKeyForFields("Task Functions"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getFunctions() : null));
+        text = text.replace(generateKeyForFields("Task Requirements"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRequirements() : null));
+        text = text.replace(generateKeyForFields("Task Failure Mode"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getFailureMode() : null));
+        text = text.replace(generateKeyForFields("Task Effects"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getEffects() : null));
+        text = text.replace(generateKeyForFields("Task Severity"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getSeverity().toString() : null));
+        text = text.replace(generateKeyForFields("Task Class"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getKlass() : null));
+        text = text.replace(generateKeyForFields("Task Causes"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCauses() : null));
+        text = text.replace(generateKeyForFields("Task Prevention Control"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getPreventionControl() : null));
+        text = text.replace(generateKeyForFields("Task Occurrence"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getOccurrence().toString() : null));
+        text = text.replace(generateKeyForFields("Task Detection Control"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getDetectionControl() : null));
+        text = text.replace(generateKeyForFields("Task Detection"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getDetection().toString() : null));
+        text = text.replace(generateKeyForFields("Task CA Required"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCaRequired() : null));
+        text = text.replace(generateKeyForFields("Task CA Number"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCanumber() : null));
+        text = text.replace(generateKeyForFields("Task CA Status"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCaStatus() : null));
+        text = text.replace(generateKeyForFields("Task RPN"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRpn().toString() : null));
+        text = text.replace(generateKeyForFields("Task Action"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getAction() : null));
+        text = text.replace(generateKeyForFields("Task Assigned To"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
+        text = text.replace(generateKeyForFields("Task Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateActionDue() : null));
+        text = text.replace(generateKeyForFields("Task Date Extended"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateExtended() : null));
+        text = text.replace(generateKeyForFields("Task Re-Evaluation Severity"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getReEvalSeverity().toString() : null));
+        text = text.replace(generateKeyForFields("Task Re-Evaluation Occurrence"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getReEvalOccurrence().toString() : null));
+        text = text.replace(generateKeyForFields("Task Re-Evaluation Detection"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getReEvalDetection().toString() : null));
+        text = text.replace(generateKeyForFields("Task Next Escalation Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getNextEscDate() : null));
+        text = text.replace(generateKeyForFields("Task Last Escalation ID"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getLastEscLoginid() : null));
+        text = text.replace(generateKeyForFields("Task Date Completed"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateCompleted() : null));
+        text = text.replace(generateKeyForFields("Task Completed By"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getCompletedBy() : null));
+
+        text = text.replace(generateKeyForFields("Business Unit"), sanitizeString(fmeRecord.getBusinessUnit()));
+        text = text.replace(generateKeyForFields("FME Summary"), sanitizeString(fmeRecord.getFmeSummary()));
+        text = text.replace(generateKeyForFields("DATE_MODIFIED"), getDateString(fmeRecord.getDateModified()));
+
+
+        if (!forSubject) {
+            // Extra fields to support default Notifications
+            text = text.replace(generateKeyForFields("AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
+            if (StringHelper.isNullorEmpty(comments)) {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
+            } else {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
+            }
+        }
+        return text;
+    }
+
+    private void getFmeSubscriptions(Session session, long fmesn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
+        List<FmeSubscriptionInfoDTO> subscriptions = subscriptionDAO.getFmeSubscriptionListByFmesn(session, fmesn, bu, true);
+        for (FmeSubscriptionInfoDTO dto : subscriptions) {
+            String login = dto.getLoginid();
+            subLogins.add(login);
+            emailByLogin.put(login, dto.getEmail());
+        }
     }
 
     public void populateTemplateFieldsForApq(GNotificationTemplate template, ApqRecord apqRecord, String comments,
@@ -3867,7 +4192,7 @@ public class NotificationTemplateService {
         return text;
     }
 
-    private void getApqSubscriptions(org.hibernate.Session session, long apqsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
+    private void getApqSubscriptions(Session session, long apqsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
         List<ApqSubscriptionInfoDTO> subscriptions = subscriptionDAO.getApqSubscriptionListByApqsn(session, apqsn, bu, true);
         for (ApqSubscriptionInfoDTO dto : subscriptions) {
             String login = dto.getLoginid();

@@ -1,10 +1,11 @@
-// LINT_TAG 23F355DD88CEC22C3A3A6328C99451721F9A74018BCCEAC70A3D4BF74E68D41F
+// LINT_TAG 716C460FFDC1A78E673B14A67A9BF6D5D30BAC236A51E5E1BDB61B9D743AE4CC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
 import com.tiptech.tipqadatamodel.dao.FmeEscalationDAO;
 import com.tiptech.tipqadatamodel.dao.FmeTaskPlanDAO;
@@ -16,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.FmeAging;
 import com.tiptech.tipqadatamodel.domain.FmeAppr;
 import com.tiptech.tipqadatamodel.domain.FmePwadmin;
@@ -36,6 +38,8 @@ import com.tiptech.tipqadatamodel.dto.FmeListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeListForEscResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeListResultDTO;
 import com.tiptech.tipqadatamodel.dto.FmePwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FmeSaveMemoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeSaveMemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTrackingReportResultDTO;
@@ -114,6 +118,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.IncRevLetter;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.TipUtils.dateEqual;
@@ -206,6 +211,9 @@ public class FailureModeEffectsService extends BaseDAO {
 
     @Autowired
     private FmeTaskPlanDAO fmeTaskPlanDAO;
+
+    @Autowired
+    private CorrectiveActionDAO correctiveActionDAO;
 
     public FmeListResponseDTO queryFmeList(QueryRequestDTO request) throws Throwable {
         FmeListResponseDTO response = new FmeListResponseDTO();
@@ -829,7 +837,7 @@ public class FailureModeEffectsService extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         failureModeEffectsDAO.updateFmeRecord(session,request.getFmeRecord());
 
-        PropertyHelper.copyProperties(request, req);
+        copyProperties(request, req);
         req.setSelectedFMEStatus(request.getSelectedStatus());
         req.setSelectedFMEType(request.getFmeType());
         response = getFmeListForEscFme(req);
@@ -953,7 +961,7 @@ public class FailureModeEffectsService extends BaseDAO {
                 updateActionHistory(session, fmeRecord, fmeRecord.getBusinessUnit(), fmeRecord.getFmeWhoResp(), nextStatus,
                         currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
                 session.flush();
-                // notificationTemplateService.sendFmeSubscriptionEmailsWhileProcessing(fmeRecord, "", nextStatus, emailSentToLogins); //TODO: Add notification template support
+                notificationTemplateService.sendFmeSubscriptionEmailsWhileProcessing(fmeRecord, "", nextStatus, emailSentToLogins); //TODO: Add notification template support
                 if (populateResponse) {
                     response.setFmeData(getFmeDataForFmeRecord(session, fmeRecord, typeHist, buList));
                     response.setFmeListRow(getFmeListResultDTOForFmesn(session, fmeRecord, req.getConditions(), fmeRecord.getBusinessUnit(), buList));
@@ -1043,21 +1051,21 @@ public class FailureModeEffectsService extends BaseDAO {
         }
 
         if (sendEmail && "T".equals(typeHist.getUseEmailForFme())) {
-//            emailSentToLogins.addAll(
-//                    // sending emails in separate session
-//                    notificationTemplateService.writeEmailRecordForFme(fmeRecord, typeHist.getNotifiTempltReassigned(), comments, //TODO: Add notification template support
-//                            assignedTo, ccLoginId, false, false, null, false)
-//                            .getRight()
-//            );
+            emailSentToLogins.addAll(
+                    // sending emails in separate session
+                    notificationTemplateService.writeEmailRecordForFme(fmeRecord, typeHist.getNotifiTempltReassigned(), comments,
+                            assignedTo, ccLoginId, false, false, null, false)
+                            .getRight()
+            );
             if ("T".equals(typeHist.getActivateParallelEmails())) { //NOPMD
                 for (FmeAppr fmeAppr : fmeApprList) {
                     if (!fmeAppr.getPresp().equals(assignedTo) && !emailSentToLogins.contains(fmeAppr.getPresp())) {
                         // sending emails in separate session
-//                        emailSentToLogins.addAll( //TODO: Add notification template support
-//                                notificationTemplateService.writeEmailRecordForFme(fmeRecord, typeHist.getNotifiTempltReassigned(), comments,
-//                                        fmeAppr.getPresp(), "", false, false, null, true)
-//                                        .getRight()
-//                        );
+                        emailSentToLogins.addAll(
+                                notificationTemplateService.writeEmailRecordForFme(fmeRecord, typeHist.getNotifiTempltReassigned(), comments,
+                                        fmeAppr.getPresp(), "", false, false, null, true)
+                                        .getRight()
+                        );
                     }
                 }
             }
@@ -1171,7 +1179,7 @@ public class FailureModeEffectsService extends BaseDAO {
 
         session.flush();
         if ("T".equals(typeHist.getUseEmailForFme())) {
-            // notificationTemplateService.sendFmeSubscriptionEmailsWhileProcessing(fmeRecord, req.getComments(), newStatus, null); //TODO: Add notification template support
+            notificationTemplateService.sendFmeSubscriptionEmailsWhileProcessing(fmeRecord, req.getComments(), newStatus, null);
         }
 
                 response.setFmeData(getFmeDataForFmeRecord(session, fmeRecord, typeHist, buList));
@@ -1329,7 +1337,13 @@ public class FailureModeEffectsService extends BaseDAO {
             // Send email when previous task is completed
             if (priorTaskCompleted && "T".equals(fmeType.getSendTaskEmailPrior()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
 //            if (priorTaskCompleted && "T".equals(fmeType.getSendTaskEmailPrior()) && "F".equals(taskPlanToSave.getIsHeader()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-                // notificationTemplateService.writeEmailRecordForFme(fmeRecord, fmeType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave, false); //TODO: Add notification template support
+                FmeTaskPlanDTO dto = new FmeTaskPlanDTO();
+                copyProperties(taskPlanToSave, dto);
+                if(!isNullorEmpty(taskPlanToSave.getCanumber())) {
+                    Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(taskPlanToSave.getBusinessUnit(), taskPlanToSave.getCanumber());
+                    dto.setCaStatus(caRecord.getCaStatus());
+                }
+                notificationTemplateService.writeEmailRecordForFme(fmeRecord, fmeType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, dto, false); //TODO: Add notification template support
             }
 
             if (canSave) {
@@ -1337,10 +1351,15 @@ public class FailureModeEffectsService extends BaseDAO {
                 taskPlanToSave.setWhoModified(req.getLoginId());
                 taskPlanToSave.setDateModified(dateUtils.getCurrentDBDate());
                 fmeTaskPlanDAO.saveOrUpdateFmeTaskPlan(taskPlanToSave);
-
+                FmeTaskPlanDTO dto = new FmeTaskPlanDTO();
+                copyProperties(taskPlanToSave, dto);
+                if(!isNullorEmpty(taskPlanToSave.getCanumber())) {
+                    Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(taskPlanToSave.getBusinessUnit(), taskPlanToSave.getCanumber());
+                    dto.setCaStatus(caRecord.getCaStatus());
+                }
                 // Send email on assignedTo
                 if ("T".equals(fmeType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-                    // notificationTemplateService.writeEmailRecordForFme(fmeRecord, fmeType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, taskPlanToSave, false); //TODO: Add notification template support
+                     notificationTemplateService.writeEmailRecordForFme(fmeRecord, fmeType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, dto, false); //TODO: Add notification template support
                 }
             }
 
@@ -1441,6 +1460,12 @@ public class FailureModeEffectsService extends BaseDAO {
         FmePwadmin fmePwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), FmePwadmin.class);;
         FmePwAdminResponseDTO response = new FmePwAdminResponseDTO();
         response.setFmePwadmin(fmePwAdmin);
+        return response;
+    }
+
+    public FmeSaveMemoResponseDTO saveMemo(FmeSaveMemoRequestDTO req) {
+        FmeSaveMemoResponseDTO response = new FmeSaveMemoResponseDTO();
+        response.setMtsn(memoService.saveMemo(req.getModule(), req.getBusinessUnit(), req.getMemoText(), 0);
         return response;
     }
 }

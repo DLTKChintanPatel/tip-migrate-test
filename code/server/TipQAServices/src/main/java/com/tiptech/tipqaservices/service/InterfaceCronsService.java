@@ -1,4 +1,4 @@
-// LINT_TAG F1D83633F3B793F679C2E9A551ADF5BD9C746E20AA05D40D598FDFC09186A080
+// LINT_TAG 143C085DC12DC01105F084BF23316E9780B1E9BFB183DE11C7D7DA6F4CAAAA3E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,9 @@ import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
+import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
+import com.tiptech.tipqadatamodel.dao.FmeTaskPlanDAO;
+import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
@@ -47,6 +50,9 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
+import com.tiptech.tipqadatamodel.domain.FmeRecord;
+import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
+import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
@@ -67,6 +73,7 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationCaDTO;
@@ -196,6 +203,15 @@ public class InterfaceCronsService extends InterfaceERPService {
     private ApqTaskPlanDAO apqTaskPlanDAO;
 
     @Autowired
+    private FailureModeEffectsDAO failureModeEffectsDAO;
+
+    @Autowired
+    private FmeTypeDAO fmeTypeDAO;
+
+    @Autowired
+    private FmeTaskPlanDAO fmeTaskPlanDAO;
+
+    @Autowired
     private SupplierPerformanceReportService supplierPerformanceReportService;
     
     @Override
@@ -251,6 +267,10 @@ public class InterfaceCronsService extends InterfaceERPService {
             processAgentEscalationForApq(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForApqTaskPlanning");
             processAgentEscalationForApqTaskPlanning(agentInfo, logId, logs);
+            logger.debug("processAgentEscalationForFme");
+            processAgentEscalationForFme(agentInfo, logId, logs);
+            logger.debug("processAgentEscalationForFmeTaskPlanning");
+            processAgentEscalationForFmeTaskPlanning(agentInfo, logId, logs);
             
             logger.debug("processAgentEscalation Complete");
         
@@ -2366,6 +2386,226 @@ public class InterfaceCronsService extends InterfaceERPService {
     private void clearEscFieldsForApqTaskPlan(ApqTaskPlan apqTaskPlan) {
         apqTaskPlan.setNextEscDate(null);
         apqTaskPlan.setLastEscLoginid(null);
+    }
+
+    private Long getEscOverdueByFmeStatus(FmeTypeHist fmeTypeHist, String fmeStatus){
+        Long response = null;
+        switch (fmeStatus) {
+            case "NEW":
+                response = fmeTypeHist.getEscOverdueNew();
+                break;
+            case "WA":
+                response = fmeTypeHist.getEscOverdueWa();
+                break;
+            case "WCL":
+                response = fmeTypeHist.getEscOverdueWcl();
+                break;
+            case "WP":
+                response = fmeTypeHist.getEscOverdueWp();
+                break;
+            default:
+                break;
+        }
+        return response;
+    }
+
+    private void processAgentEscalationForFme(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Started Agent Escalation For Fme.",
+                logs);
+
+        List<FmeRecord> fmeRecordList = failureModeEffectsDAO.getFmeRecordListForEscalation(agentInfo.getBusinessUnit());
+        Date currentDate = dateUtils.getCurrentDBDate();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(agentInfo.getBusinessUnit());
+
+        if (fmeRecordList != null && fmeRecordList.size() > 0) {
+            for (FmeRecord record : fmeRecordList) {
+                FmeTypeHist typeHist = fmeTypeDAO.getFmeTypeHist(record.getFmeType() , record.getTypeRev() != null ?
+                        record.getTypeRev() : 0, businessUnitList);
+                processEscalationEmailForFmeRecord(record, typeHist, currentDate, agentInfo, logId, logs);
+            }
+        }
+
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Completed Agent Escalation For Fme.",
+                logs);
+    }
+
+    private void processEscalationEmailForFmeRecord(FmeRecord recordEsc, FmeTypeHist typeHist, Date currentDate,
+                                                    AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        try {
+            if (recordEsc != null && recordEsc.getNextEscDate().compareTo(currentDate) < 1) {
+                String templateDescription = StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid()) ?
+                        typeHist.getNotifiTempltWarnUser() : typeHist.getNotifiTempltEscalation();
+                boolean sendToSupervisor = !StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid());
+                agentLog.addAgentLogDetails(agentInfo, logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Started to send email for APQ Record with Fmesn: " + recordEsc.getFmesn() + ".",
+                        logs);
+
+                EmailResponseDTO emailResponse = notificationTemplateService.writeEmailRecordForFmeEscalation(recordEsc,
+                        templateDescription,
+                        null,
+                        false,
+                        null);
+
+                if (emailResponse != null && emailResponse.isSentSuccess()) {
+                    Long escOverdue = getEscOverdueByFmeStatus(typeHist, recordEsc.getFmeStatus());
+                    if (escOverdue == null
+                            || (sendToSupervisor && emailResponse.isSupervisorNotFound())
+                            || emailResponse.getLastSuccessfulSentId() == null) {
+                        clearEscFieldsForFme(recordEsc);
+                    } else {
+                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(),
+                                recordEsc.getBusinessUnit());
+                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                            clearEscFieldsForFme(recordEsc);
+                        } else {
+                            recordEsc.setNextEscDate(nextDateInRange.calculateNextDate(currentDate, escOverdue.intValue(), recordEsc.getBusinessUnit()));
+                            recordEsc.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                        }
+                    }
+                    recordEsc.setRevision(recordEsc.getRevision() + 1);
+                    recordEsc.setDateModified(currentDate);
+                    recordEsc.setWhoModified("system");
+                    failureModeEffectsDAO.updateFmeRecord(recordEsc);
+
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email sent successfully.",
+                            logs);
+                } else if (emailResponse != null && !emailResponse.isSentSuccess()) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email was not sent.",
+                            logs);
+                }
+            }
+
+        } catch (Exception ex) {
+            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsService.processEscalationEmailForFmeRecord Exception evaluating Email Writing: "
+                            + ex.getMessage(),
+                    logs, stackTrace);
+            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    private void clearEscFieldsForFme(FmeRecord fmeRecord) {
+        fmeRecord.setNextEscDate(null);
+        fmeRecord.setLastEscLoginid(null);
+    }
+
+    private void processAgentEscalationForFmeTaskPlanning (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Started Agent Escalation For Fme Task Planning.",
+                logs);
+
+        List<FmeTaskPlanDTO> taskPlanList = fmeTaskPlanDAO.convertFmeTaskPlanDTOList(
+                fmeTaskPlanDAO.getFmeTaskPlanListForEscalation(agentInfo.getBusinessUnit()));
+        Date currentDate = dateUtils.getCurrentDBDate();
+        List<String> buList = new ArrayList<>();
+        buList.add(agentInfo.getBusinessUnit());
+
+        if (taskPlanList != null && taskPlanList.size() > 0) {
+            for (FmeTaskPlanDTO record : taskPlanList) {
+                FmeRecord fmeRecord = failureModeEffectsDAO.getFmeRecordByFmeSn(record.getFmesn(), record.getBusinessUnit());
+                if ("VD".equals(fmeRecord.getFmeStatus()) || "CLS".equals(fmeRecord.getFmeStatus())) {
+                    continue;
+                }
+                FmeTypeHist typeHist = fmeTypeDAO.getFmeTypeHist(fmeRecord.getFmeType(), fmeRecord.getTypeRev(), buList);
+                if (typeHist == null) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "APQ Type not found for Escalation For Fme Task Plan.",
+                            logs);
+                    continue;
+                }
+                processEscaltionEmailForFmeTaskPlan(record, fmeRecord, typeHist, currentDate, agentInfo, logId, logs);
+            }
+        }
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Completed Agent Escalation For Fme Task Planning.",
+                logs);
+    }
+
+    private void processEscaltionEmailForFmeTaskPlan(FmeTaskPlanDTO fmeTaskPlan, FmeRecord fmeRecord, FmeTypeHist typeHist,
+                                                     Date currentDate, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        try {
+            if (fmeTaskPlan != null && fmeTaskPlan.getNextEscDate() != null && fmeTaskPlan.getNextEscDate().compareTo(currentDate) < 1) {
+                String templateDescription = typeHist.getNotifiTempltTaskCompleted();
+                boolean sendToSupervisor = !StringHelper.isNullorEmpty(fmeTaskPlan.getLastEscLoginid());
+                agentLog.addAgentLogDetails(agentInfo, logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Started to send email for APQ Task Planning with APQSN: " + fmeTaskPlan.getFmesn()
+                                + " and TPSN: " + fmeTaskPlan.getTpsn() + ".",
+                        logs);
+
+                EmailResponseDTO emailResponse = notificationTemplateService.writeEmailRecordForFmeEscalation(fmeRecord,
+                        templateDescription,
+                        null,
+                        true,
+                        fmeTaskPlan);
+
+                if (emailResponse != null && emailResponse.isSentSuccess()) {
+                    Long escOverdue = typeHist.getEscOverdueWp();
+                    if (escOverdue == null
+                            || (sendToSupervisor && emailResponse.isSupervisorNotFound())
+                            || emailResponse.getLastSuccessfulSentId() == null) {
+                        clearEscFieldsForFmeTaskPlan(fmeTaskPlan);
+                    } else {
+                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(),
+                                fmeTaskPlan.getBusinessUnit());
+                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                            clearEscFieldsForFmeTaskPlan(fmeTaskPlan);
+                        } else {
+                            fmeTaskPlan.setNextEscDate(nextDateInRange.calculateNextDate(currentDate,
+                                    escOverdue.intValue(),
+                                    fmeTaskPlan.getBusinessUnit()));
+                            fmeTaskPlan.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                        }
+                    }
+                    fmeTaskPlan.setRevision(fmeTaskPlan.getRevision() + 1);
+                    fmeTaskPlan.setDateModified(currentDate);
+                    fmeTaskPlan.setWhoModified("system");
+                    fmeTaskPlanDAO.saveOrUpdateFmeTaskPlan(fmeTaskPlan);
+
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email sent successfully.",
+                            logs);
+                } else if (emailResponse != null && !emailResponse.isSentSuccess()) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email was not sent.",
+                            logs);
+
+                }
+            }
+
+        } catch (Exception ex) {
+            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsService.processAgentEscalationForFmeTaskPlanning Exception evaluating Email Writing: "
+                            + ex.getMessage(),
+                    logs, stackTrace);
+            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
+    }
+
+    private void clearEscFieldsForFmeTaskPlan(FmeTaskPlan fmeTaskPlan) {
+        fmeTaskPlan.setNextEscDate(null);
+        fmeTaskPlan.setLastEscLoginid(null);
     }
 
     public Boolean processAgentSrLetterDistribution(AgentInfoDTO agentInfo, long logId) throws Exception {
