@@ -6549,7 +6549,7 @@ class ShopFloorExecutionController extends ComponentController {
                         // possible new batch recrods send batch update.
                         if (this.objectIsEmpty(groupManagementInfo)) {
                             this.domain.batchInfoFetchedAfterSaving = true;
-                            this.scope.$broadcast('OPERATION_CHANGED');
+                            this.scope.$broadcast('OPERATION_CHANGED', {doNotResetBatch : true});
                         }
                     }
                 });

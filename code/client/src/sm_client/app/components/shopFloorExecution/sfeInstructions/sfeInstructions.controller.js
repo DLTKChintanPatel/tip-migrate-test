@@ -46,7 +46,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         var self = this;
         $scope.$on( 'OPERATION_CHANGED', function ( event, arg ) {
             $log.info( "specificInstructions OPERATION_CHANGED" );
-            self.getSpecificInstructions();
+            let doNotResetBatch = arg ? arg.doNotResetBatch : false;
+            self.getSpecificInstructions(doNotResetBatch);
         } );
 
         $scope.$on( 'SFE_RECORD_CHANGED', function ( event, arg ) {
@@ -103,14 +104,14 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         super.activate();
     }
 
-    getSpecificInstructions () {
+    getSpecificInstructions (doNotResetBatch) {
         this.customDataCaptureInstView = [];
         this.customElementInstData = {};
         this.domain.customElementsUpdated = false;
         this.domain.fromSfeInstruction = true;
         this.domain.isTimeLapseElementInStep = false;
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
-        this.domain.currentSelectedBatchIndex = 0;
+        this.domain.currentSelectedBatchIndex = (doNotResetBatch && this.domain.currentSelectedBatchIndex) ? this.domain.currentSelectedBatchIndex : 0;
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
         $log.info( "getSpecificInstructions enter" );
         if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
