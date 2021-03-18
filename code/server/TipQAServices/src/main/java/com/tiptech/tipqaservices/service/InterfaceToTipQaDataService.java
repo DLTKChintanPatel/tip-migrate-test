@@ -1,4 +1,4 @@
-// LINT_TAG B86FA94425CFB72E8C1AA9041CECC91C8D5C4B3A23E469246681F07C923E3EEA
+// LINT_TAG 9B6E29FD39B9076DB3389E9418F12F6EABB1D80F7F73C2BC157E02AC2B1B1480
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8510,6 +8510,7 @@ stgSpecificCriteria.getSiteCode() : null,
         snUpperLevel.setWorkOrder(stgSnConfig.getUlWorkOrder());
         snUpperLevel.setSystemRevision(stgSnConfig.getUlSystemRevision());
         snUpperLevel.setSystemVersion(stgSnConfig.getUlSystemVersion());
+        snUpperLevel.setInventoryItemNumber(stgSnConfig.getUlInventoryItemNumber());
         applyOverwriteSettings(logId, agentInfo, stgSnConfig, snUpperLevel, true, new HashMap<>(),
                 getNullPropertyNames(stgSnConfig));
 
