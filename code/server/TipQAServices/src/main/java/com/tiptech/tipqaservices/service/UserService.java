@@ -1,4 +1,4 @@
-// LINT_TAG A087B4F11F82D71EBCC5126DDA831499278C1F08DD5B87B3C198C40FEC5C5DFE
+// LINT_TAG D526075E2EFE20FC656721EFD3A3863BAA534C8495C3EC38EB9E6CD3680C8FFF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -962,11 +962,11 @@ public class UserService {
                 //may be here we should use new password
                 strPwErrorMessage = "PASSWORD_SAME_AS_ALIAS";
             }
-            if(strPwErrorMessage == null && acIds.getPasswordChgDate() != null && gSetup.getPasswdMinAge() > 0 && !changingOtherPassword) {
+            if(strPwErrorMessage == null && (!StringHelper.isNullorEmpty(acIds.getPasswd()) && (acIds.getChgPwNextLogin() == null || "F".equals(acIds.getChgPwNextLogin()))) && acIds.getPasswordChgDate() != null && gSetup.getPasswdMinAge() > 0 && !changingOtherPassword) {
                 Date dateNeeded = dateUtils.addDay(acIds.getPasswordChgDate(), gSetup.getPasswdMinAge());
                 try {
                     Date today = dateUtils.getCurrentDBDate();
-                    if(dateNeeded.after(today)) {
+                    if (dateNeeded.after(today)) {
                         strPwErrorMessage = "PASSWORD_MINIMUM_TIME";
                     }
                 } catch (Exception e) {
