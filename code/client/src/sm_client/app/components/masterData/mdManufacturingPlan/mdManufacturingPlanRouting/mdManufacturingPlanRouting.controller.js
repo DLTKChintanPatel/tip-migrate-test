@@ -1,4 +1,4 @@
-// LINT_TAG 19CF6E3C59BAA4E98DAFE8237D07D91EFA578725BA319382FB9D059D174C2AC8
+// LINT_TAG 2BF51A06C0BD993D86AF3AB3B81431AF04E01DCFB21BEC71FE672BCD99431BAE
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -403,25 +403,37 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlInspection',
-            "caption":      lang.INSPECTION,
-            "dataType":     'boolean',
-            "allowEditing": false
+            "alignment":          'center',
+            "dataField":          'opControlInspection',
+            "caption":            lang.INSPECTION,
+            "dataType":           'boolean',
+            "allowEditing":       false,
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlInspection == 'T';
+                return cellvalue;
+            },
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlManufacturing',
-            "caption":      lang.MANUFACTURING,
-            "dataType":     'boolean',
-            "allowEditing": false
+            "alignment":          'center',
+            "dataField":          'opControlManufacturing',
+            "caption":            lang.MANUFACTURING,
+            "dataType":           'boolean',
+            "allowEditing":       false,
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlManufacturing == 'T';
+                return cellvalue;
+            },
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlOsp',
-            "caption":      lang.OSP,
-            "dataType":     'boolean',
-            "allowEditing": false
+            "alignment":          'center',
+            "dataField":          'opControlOsp',
+            "caption":            lang.OSP,
+            "dataType":           'boolean',
+            "allowEditing":       false,
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlOsp == 'T';
+                return cellvalue;
+            },
         },
         {
             "alignment":    'center',
