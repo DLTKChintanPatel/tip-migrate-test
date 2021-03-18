@@ -118,6 +118,46 @@
     </div>
 </div> -->
 
+<div class="modal" id="fmeTaskPlanRecordsForCa" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important ; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center" ng-attr-title="{{vm.vari[0].SELECT_TASK_PLAN_RECORDS_FOR_CA_CREATION}}">{{vm.vari[0].SELECT_TASK_PLAN_RECORDS_FOR_CA_CREATION}}</h5>
+            </div>
+            <label ng-attr-title="{{vm.vari[0].SELECT_ONE_OR_MORE_TASK_PLAN_RECORDS_FOR_CA_CREATION}}">{{vm.vari[0].SELECT_ONE_OR_MORE_TASK_PLAN_RECORDS_FOR_CA_CREATION}}</label>"
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid
+                                    gridcontainer="vm.fmeTaskPlanRecordsForCaGridContainer"
+                                    gridconfig="vm.fmeTaskPlanRecordsForCaGridConfig"
+                                    results="vm.fmeTaskPlanRecordsForCaList"
+                                    gridcanedit="false"
+                                    stategenericname="vm.fmeTaskPlanRecordsForCaGridGenericName"
+                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.fmeTaskPlanRecordsForCaGridContainer]"
+                                    lang="vm.vari[0]"
+                                    securitygroups="vm.securityGroups"
+                                    savestate="vm.saveGridConfigOkClick"
+                                    deletestate="vm.onGridConfigDeleteClick"
+                                    pagescope="vm">
+                                </tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <label ng-attr-title="{{vm.vari[0].NOTE_A_SEPARATE_CA_LETTER_WILL_BE_CREATED_FOR_EACH_TASK_PLAN_RECORD_SELECTED}}">{{vm.vari[0].NOTE_A_SEPARATE_CA_LETTER_WILL_BE_CREATED_FOR_EACH_TASK_PLAN_RECORD_SELECTED}}</label>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
+                    ng-disabled="!vm.enableFmeTaskPlanRecordsForCaOk" ng-click="vm.selectTaskPlanRecordsForCa()">{{vm.vari[0].INSERT}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Task plan templates Modal
 <div class="modal" id="FmeTaskPlanTemplateModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 50px !important ; margin-bottom: 5px">
@@ -275,4 +315,5 @@
 <tipdetectioncontrolfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.detectionControlFindForm" pagescope="vm"></tipdetectioncontrolfindform>
 <tippreventioncontrolfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.preventionControlFindForm" pagescope="vm"></tippreventioncontrolfindform>
 <tipfailuremodefindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.failureModeFindForm" pagescope="vm"></tipfailuremodefindform>
+<tiplinkedcacreationprompt lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.linkedCaCreation"></tiplinkedcacreationprompt>
 <fme-status-presentation-modal lang="vm.vari[0]"></fme-status-presentation-modal>

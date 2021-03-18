@@ -1,4 +1,4 @@
-// LINT_TAG 887AC897C450FCEFA4A8A132A2772BC78070732DB34C19596A5D142FF5A0F486
+// LINT_TAG CDFD23D379A2B9724DC5C32287290A93057F480EFE30DD4E70945944C9BBFC81
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1813,6 +1813,7 @@ class QueryBuilderController extends ComponentController {
             case "IP":
             case "NC":
             case "RI":
+            case "FME":
                 modType = qbc.qbContext.queryType;
                 break;
             case "SN_TC":

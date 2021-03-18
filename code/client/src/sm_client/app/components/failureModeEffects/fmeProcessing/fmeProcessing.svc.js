@@ -1,4 +1,4 @@
-// LINT_TAG 84D1AF6BB6BE92E2F51AD27FFCF495FE3DA8FF82A22661CDF5E5D3095A3557E2
+// LINT_TAG 23CC19B4E41B8A214DBE9247F21D1F606FBA99E12D656F0F2B6A1234D9461825
 'use strict';
 
 class FmeProcessingService {
@@ -8,6 +8,10 @@ class FmeProcessingService {
 
     getFmeTaskPlanList( params ) {
         return this.dataService.getFmeTaskPlanList( params ).then( result => result.data );
+    }
+
+    validateAssignToData ( request ) {
+        return this.dataService.validateAssignToData( request ).then( result => result.data );
     }
 
     static factory ( dataService ) {

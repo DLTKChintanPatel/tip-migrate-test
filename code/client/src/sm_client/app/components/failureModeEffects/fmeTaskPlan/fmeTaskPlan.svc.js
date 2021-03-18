@@ -1,4 +1,4 @@
-// LINT_TAG 2DF65F85607BD873902B3715767546DE485E306D4D6F298BC90CC3541CC1BC2D
+// LINT_TAG 222412D20264D757E5B5B295F2A148BC46331D80B19A0265EE4F0405879E1ED4
 'use strict';
 
 class FmeTaskPlanService {
@@ -48,44 +48,29 @@ class FmeTaskPlanService {
     //     return columns;
     // }
 
-    getTaskPlanGridTemplateUpperColumns(lang) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'gtaskPlanTemplateUpper.templateName',
-                "caption":   lang.TASK_PLAN_TEMPLATES_NAME
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'gtaskPlanTemplateUpper.templateDesc',
-                "caption":   lang.TASK_PLAN_DESCRIPTION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'gtaskPlanTemplateUpper.businessUnit',
-                "caption":   lang.BUSINESS_UNIT
-            }
-        ];
-        return columns;
-    }
+    // getTaskPlanGridTemplateUpperColumns(lang) {
+    //     let columns = [
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'gtaskPlanTemplateUpper.templateName',
+    //             "caption":   lang.TASK_PLAN_TEMPLATES_NAME
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'gtaskPlanTemplateUpper.templateDesc',
+    //             "caption":   lang.TASK_PLAN_DESCRIPTION
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'gtaskPlanTemplateUpper.businessUnit',
+    //             "caption":   lang.BUSINESS_UNIT
+    //         }
+    //     ];
+    //     return columns;
+    // }
 
-    getTaskPlanGridTemplateLowerColumns(lang) {
+    getTaskPlanRecordsForCaColumns(lang) {
         let columns = [
-            // {
-            //     "alignment": 'center',
-            //     "dataField": 'taskCode',
-            //     "caption":   lang.TASK_CODE
-            // },
-            // {
-            //     "alignment": 'center',
-            //     "dataField": 'taskDesc',
-            //     "caption":   lang.TASK_CODE_DESC
-            // },
-            {
-                "alignment": 'center',
-                "dataField": 'taskSequence',
-                "caption":   lang.LINE_NO
-            },
             {
                 "alignment": 'center',
                 "dataField": 'items',
@@ -106,19 +91,15 @@ class FmeTaskPlanService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "dataField": 'failureMode',
+                "caption":   lang.FAILURE_MODE,
+                "width":     300
             },
             {
                 "alignment": 'center',
-                "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang.DATE_REVISED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "dataField": 'effects',
+                "caption":   lang.EFFECTS,
+                "width":     300
             }
         ];
         return columns;
@@ -636,13 +617,13 @@ class FmeTaskPlanService {
                 "caption":   lang.DATE_COMPLETED,
                 "dataType":  "date"
             },
-            // {
-            //     "alignment":    'center',
-            //     "dataField":    'completedBy',
-            //     "caption":      lang.COMPLETED_BY,
-            //     "cssClass":     'readonly',
-            //     "allowEditing": false
-            // },
+            {
+                "alignment":    'center',
+                "dataField":    'completedBy',
+                "caption":      lang.COMPLETED_BY,
+                "cssClass":     'readonly',
+                "allowEditing": false
+            },
             // {
             //     "alignment":    'center',
             //     "dataField":    'extendedBy',
@@ -708,9 +689,9 @@ class FmeTaskPlanService {
         return this.dataService.getFailureModeList(request).then(result => result.data);
     }
 
-    getFmeTaskPlanTemplateList(request) {
-        return this.dataService.getFmeTaskPlanTemplates(request).then(result => result.data);
-    }
+    // getFmeTaskPlanTemplateList(request) {
+    //     return this.dataService.getFmeTaskPlanTemplates(request).then(result => result.data);
+    // }
 
     // getMemoText(request) {
     //     return this.dataService.getMemo(request).then(result => result.data);

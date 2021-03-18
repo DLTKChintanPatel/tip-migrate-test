@@ -1,4 +1,4 @@
-// LINT_TAG F9B8CDD44B8C00A1D3FD8597059ACBAA68A262FBE4754C14F565FF7D7065E88
+// LINT_TAG 2530FE9B44663CED96937ADE5970C276361F7798BE27B80C58783D777D2AEE4
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -80,7 +80,7 @@ class FmeProcessingController extends FailureModeEffectsController {
             this.initAttachmentBars();
             this.initUISortingOptions();
             this.assignUILayoutDataSources(this.adminDrawerView);
-            this.assignUILayoutDataSources(this.riskAssessmentView);
+            // this.assignUILayoutDataSources(this.riskAssessmentView);
             this.assignUILayoutDataSources(this.standardView);
             this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             this.enableDisableField();
@@ -120,7 +120,8 @@ class FmeProcessingController extends FailureModeEffectsController {
     }
 
     getCombinedArrayOfAllSection() {
-        return [ this.adminDrawerView, this.standardView, this.riskAssessmentView ];
+        // return [ this.adminDrawerView, this.standardView, this.riskAssessmentView ];
+        return [ this.adminDrawerView, this.standardView ];
     }
 
     initAttachmentBars () {
@@ -135,20 +136,20 @@ class FmeProcessingController extends FailureModeEffectsController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
-        this.riskAssessmentAttachSettings = {
-            "isViewOnly":          this.isViewOnlyForNewStatus(),
-            "moduleType":          "FME",
-            "canInsertAttachment": !this.isViewOnlyForNewStatus(),
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
+        // this.riskAssessmentAttachSettings = {
+        //     "isViewOnly":          this.isViewOnlyForNewStatus(),
+        //     "moduleType":          "FME",
+        //     "canInsertAttachment": !this.isViewOnlyForNewStatus(),
+        //     "maxAttachmentSize":   0,
+        //     "allowProprietary":    false,
+        //     "canShowProprietary":  false,
+        //     "businessUnit":        this.userData.businessUnit,
+        //     "attachmentGrp":       0,
+        //     "viewingDoc":          false
+        // };
 
         this.setupAttachBars( this.processingCommentAttachSettings );
-        this.setupAttachBars( this.riskAssessmentAttachSettings );
+        // this.setupAttachBars( this.riskAssessmentAttachSettings );
     }
 
     /** Disable and enable field based on FME type */
@@ -223,9 +224,12 @@ class FmeProcessingController extends FailureModeEffectsController {
     }
 
     processUILayoutString(uiLayoutObj) {
-        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.standardView, uiLayoutObj.riskAssessmentView ]);
-        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.standardView, this.riskAssessmentView ]);
-        let viewList = [ 'adminDrawerView', 'standardView', 'riskAssessmentView' ];
+        // let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.standardView, uiLayoutObj.riskAssessmentView ]);
+        // let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.standardView, this.riskAssessmentView ]);
+        // let viewList = [ 'adminDrawerView', 'standardView', 'riskAssessmentView' ];
+        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.standardView ]);
+        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.standardView ]);
+        let viewList = [ 'adminDrawerView', 'standardView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
         });
@@ -242,8 +246,9 @@ class FmeProcessingController extends FailureModeEffectsController {
 
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
         let standardView = this.getViewWithoutDataSources(this.standardView);
-        let riskAssessmentView = this.getViewWithoutDataSources(this.riskAssessmentView);
-        let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView, "riskAssessmentView": riskAssessmentView };
+        // let riskAssessmentView = this.getViewWithoutDataSources(this.riskAssessmentView);
+        // let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView, "riskAssessmentView": riskAssessmentView };
+        let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView };
         let uiLayoutString = angular.toJson(uiLayout);
 
         let params = {
@@ -299,15 +304,15 @@ class FmeProcessingController extends FailureModeEffectsController {
         this.sortableOptionsStandardView = {
             "disabled": true
         };
-        this.sortableOptionsRiskAssessmentView = {
-            "disabled": true
-        };
+        // this.sortableOptionsRiskAssessmentView = {
+        //     "disabled": true
+        // };
     }
 
     initUISortingOptions() {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        this.sortableOptionsRiskAssessmentView = this.getSortableOptionsProperties('riskAssessmentView');
+        // this.sortableOptionsRiskAssessmentView = this.getSortableOptionsProperties('riskAssessmentView');
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
             this.disableSortableOptions();
         }
@@ -322,7 +327,7 @@ class FmeProcessingController extends FailureModeEffectsController {
         this.getFmeRecordForProcessing();
         this.getScheduleStatusList();
         this.getCategoryList();
-        this.getRiskAssessmentLevelList();
+        // this.getRiskAssessmentLevelList();
         this.initializeUILayout();
     }
 
@@ -339,25 +344,25 @@ class FmeProcessingController extends FailureModeEffectsController {
             .sort((item1, item2) => item1.name < item2.name);
     }
 
-    getRiskAssessmentLevelList() {
-        this.fmeRecord.riskAssessmentLevelList = angular.copy(this.domain.getRiskAssessmentLevelList());
-    }
+    // getRiskAssessmentLevelList() {
+    //     this.fmeRecord.riskAssessmentLevelList = angular.copy(this.domain.getRiskAssessmentLevelList());
+    // }
 
     loadMemoTextOfProcessingTab() {
         this.fmeRecord.processingComment = null;
-        this.fmeRecord.riskAssessmentComment = null;
+        // this.fmeRecord.riskAssessmentComment = null;
         this.getMemoTextByMtsn(this.fmeRecord.processingMtsn).then(data => {
             this.fmeRecord.processingComment = data.text;
         });
 
-        this.getMemoTextByMtsn(this.fmeRecord.riskMtsn).then(data => {
-            this.fmeRecord.riskAssessmentComment = data.text;
-        });
+        // this.getMemoTextByMtsn(this.fmeRecord.riskMtsn).then(data => {
+        //     this.fmeRecord.riskAssessmentComment = data.text;
+        // });
     }
 
     getAllAttachments() {
         this.processingCommentAttachSettings.attachmentGrp = this.fmeRecord.processingAttachGrp;
-        this.riskAssessmentAttachSettings.attachmentGrp = this.fmeRecord.riskAttachmentGrp;
+        // this.riskAssessmentAttachSettings.attachmentGrp = this.fmeRecord.riskAttachmentGrp;
     }
 
     getReadOnlyFmeRecordOnThisScreen() {
@@ -370,15 +375,15 @@ class FmeProcessingController extends FailureModeEffectsController {
         }
 
         let fmeRecordParams = {
-            "fmeRecord":                 this.getReadOnlyFmeRecordOnThisScreen(),
-            "isCreating":                this.domain.isFmeCreating,
-            "isUpdating":                this.domain.isFmeUpdating,
-            "isDeleting":                false,
-            "userAcceptedAllWarnings":   userAcceptedAllWarnings,
-            "businessUnit":              this.userData.businessUnit,
-            "conditions":                this.getListQueryConditions(),
-            "processingCommentText":     this.fmeRecord.processingComment,
-            "riskAssessmentCommentText": this.fmeRecord.riskAssessmentComment
+            "fmeRecord":               this.getReadOnlyFmeRecordOnThisScreen(),
+            "isCreating":              this.domain.isFmeCreating,
+            "isUpdating":              this.domain.isFmeUpdating,
+            "isDeleting":              false,
+            "userAcceptedAllWarnings": userAcceptedAllWarnings,
+            "businessUnit":            this.userData.businessUnit,
+            "conditions":              this.getListQueryConditions(),
+            "processingCommentText":   this.fmeRecord.processingComment,
+            // "riskAssessmentCommentText": this.fmeRecord.riskAssessmentComment
         };
         this.formatDatesToString(fmeRecordParams.fmeRecord);
 
@@ -402,7 +407,8 @@ class FmeProcessingController extends FailureModeEffectsController {
     }
 
     validateRequiredCustomFields() {
-        let viewList = [ 'standardView', 'riskAssessmentView' ];
+        // let viewList = [ 'standardView', 'riskAssessmentView' ];
+        let viewList = [ 'standardView' ];
         return super.validateRequiredCustomFields(viewList);
     }
 
@@ -432,7 +438,6 @@ class FmeProcessingController extends FailureModeEffectsController {
             } else if (selectedRows[0].loginId) {
                 this.fmeRecord.owner = selectedRows[0].loginId;
             }
-            this.findFormLoaded.owner = false;
             this.dataModified();
         }
     }
@@ -448,16 +453,16 @@ class FmeProcessingController extends FailureModeEffectsController {
         this.dataModified();
     }
 
-    saveRiskAssessCommentAttachments (attachmentGrp) {
-        this.fmeRecord.riskAttachmentGrp = attachmentGrp;
-        this.fmeRecord.isRiskAttachmentRevised = 'T';
-        this.dataModified();
-    }
+    // saveRiskAssessCommentAttachments (attachmentGrp) {
+    //     this.fmeRecord.riskAttachmentGrp = attachmentGrp;
+    //     this.fmeRecord.isRiskAttachmentRevised = 'T';
+    //     this.dataModified();
+    // }
 
-    updateRiskAssessCommentText () {
-        this.fmeRecord.isRiskTextRevised = 'T';
-        this.dataModified();
-    }
+    // updateRiskAssessCommentText () {
+    //     this.fmeRecord.isRiskTextRevised = 'T';
+    //     this.dataModified();
+    // }
 
     setBackgroundColorForScheduleStatus() {
         let key = this.fmeRecord ? this.fmeRecord.scheduleStatus : null;
@@ -500,28 +505,28 @@ class FmeProcessingController extends FailureModeEffectsController {
 
     getRemoveableFieldsFromAdminDrawer() {
         return {
-            'dueDate':             'standardView',
-            'category':            'standardView',
-            'riskAssessmentLevel': 'riskAssessmentView'
+            'dueDate':  'standardView',
+            'category': 'standardView',
+            // 'riskAssessmentLevel': 'riskAssessmentView'
         };
     }
 
-    setResetRiskAssessment () {
-        let shouldUpdateRiskCompletedFieldPromise = Promise.resolve(true);
-        if (this.fmeRecord.riskCompleted == 'T') {
-            shouldUpdateRiskCompletedFieldPromise = this.isValidForRiskComplete();
-        }
-        shouldUpdateRiskCompletedFieldPromise
-            .then(updateAllowed => {
-                if (!updateAllowed) {
-                    this.fmeRecord.riskCompleted = this.fmeRecord.riskCompleted == "T" ? "F" : "T";
-                } else {
-                    this.fmeRecord.riskCompletedBy = this.fmeRecord.riskCompleted == 'T' ? this.userData.loginId : null;
-                    this.setDateRiskCompleted();
-                    this.dataModified();
-                }
-            });
-    }
+    // setResetRiskAssessment () {
+    //     let shouldUpdateRiskCompletedFieldPromise = Promise.resolve(true);
+    //     if (this.fmeRecord.riskCompleted == 'T') {
+    //         shouldUpdateRiskCompletedFieldPromise = this.isValidForRiskComplete();
+    //     }
+    //     shouldUpdateRiskCompletedFieldPromise
+    //         .then(updateAllowed => {
+    //             if (!updateAllowed) {
+    //                 this.fmeRecord.riskCompleted = this.fmeRecord.riskCompleted == "T" ? "F" : "T";
+    //             } else {
+    //                 this.fmeRecord.riskCompletedBy = this.fmeRecord.riskCompleted == 'T' ? this.userData.loginId : null;
+    //                 this.setDateRiskCompleted();
+    //                 this.dataModified();
+    //             }
+    //         });
+    // }
 
     getFmeTaskPlanList() {
         let params = {
@@ -534,48 +539,48 @@ class FmeProcessingController extends FailureModeEffectsController {
             });
     }
 
-    setDateRiskCompleted() {
-        if (this.fmeRecord.riskCompleted == 'F') {
-            this.fmeRecord.dateRiskCompleted = null;
-        } else {
-            this.dataService.getCurrentDBTime()
-                .then(result => result.data)
-                .then(data => {
-                    if (data.currentDate) {
-                        this.fmeRecord.dateRiskCompleted = this.frmtDateToDate(data.currentDate);
-                    }
-                });
-        }
-    }
+    // setDateRiskCompleted() {
+    //     if (this.fmeRecord.riskCompleted == 'F') {
+    //         this.fmeRecord.dateRiskCompleted = null;
+    //     } else {
+    //         this.dataService.getCurrentDBTime()
+    //             .then(result => result.data)
+    //             .then(data => {
+    //                 if (data.currentDate) {
+    //                     this.fmeRecord.dateRiskCompleted = this.frmtDateToDate(data.currentDate);
+    //                 }
+    //             });
+    //     }
+    // }
 
-    isValidForRiskComplete() {
-        return this.getFmeTaskPlanList()
-            .then((fmeTaskPlanList = []) => {
-                let valid = true;
-                let errorMessage = '';
-                if (this.isNotCompletedTaskPlanExist(fmeTaskPlanList)) {
-                    errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_ONE_OR_MORE_TASK_PLAN_NOT_COMPLETE') + '\n';
-                    this.focusId = 'riskCompleted';
-                }
-                if (!this.isNonHeaderTaskExist(fmeTaskPlanList)) {
-                    errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_NO_TASK_PLAN_EXISTS') + '\n';
-                    this.focusId = 'riskCompleted';
-                }
-                if (!this.isNullOrEmpty(errorMessage)) {
-                    this.showErrorMessageForInvalidFields(errorMessage);
-                    valid = false;
-                }
-                return valid;
-            });
-    }
+    // isValidForRiskComplete() {
+    //     return this.getFmeTaskPlanList()
+    //         .then((fmeTaskPlanList = []) => {
+    //             let valid = true;
+    //             let errorMessage = '';
+    //             if (this.isNotCompletedTaskPlanExist(fmeTaskPlanList)) {
+    //                 errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_ONE_OR_MORE_TASK_PLAN_NOT_COMPLETE') + '\n';
+    //                 this.focusId = 'riskCompleted';
+    //             }
+    //             if (!this.isNonHeaderTaskExist(fmeTaskPlanList)) {
+    //                 errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_NO_TASK_PLAN_EXISTS') + '\n';
+    //                 this.focusId = 'riskCompleted';
+    //             }
+    //             if (!this.isNullOrEmpty(errorMessage)) {
+    //                 this.showErrorMessageForInvalidFields(errorMessage);
+    //                 valid = false;
+    //             }
+    //             return valid;
+    //         });
+    // }
 
-    isNotCompletedTaskPlanExist(fmeTaskPlanList) {
-        return fmeTaskPlanList.filter(item => item.taskComplete != 'T' && item.isHeader != 'T').length > 0;
-    }
+    // isNotCompletedTaskPlanExist(fmeTaskPlanList) {
+    //     return fmeTaskPlanList.filter(item => item.taskComplete != 'T' && item.isHeader != 'T').length > 0;
+    // }
 
-    isNonHeaderTaskExist(fmeTaskPlanList) {
-        return fmeTaskPlanList.filter(item => item.isHeader != 'T').length > 0;
-    }
+    // isNonHeaderTaskExist(fmeTaskPlanList) {
+    //     return fmeTaskPlanList.filter(item => item.isHeader != 'T').length > 0;
+    // }
 
     defaultUiFields() {
         this.adminDrawerView = [];
@@ -642,6 +647,7 @@ class FmeProcessingController extends FailureModeEffectsController {
                 "isVisible":               true,
                 "isRequired":              true,
                 "isReadOnly":              false,
+                "drawRedBorder":           true,
                 "dataSourceName":          "fmeRecord",
                 "bindValue":               "category",
                 "dropdownselection":       "categoryList",
@@ -691,7 +697,7 @@ class FmeProcessingController extends FailureModeEffectsController {
             },
             {
                 "id":                      "owner",
-                "elementType":             "lowercasesearchableinput",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "OWNER",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -700,6 +706,7 @@ class FmeProcessingController extends FailureModeEffectsController {
                 "dataSourceName":          "fmeRecord",
                 "bindValue":               "owner",
                 "ngChangeEventName":       "dataModified",
+                "ngBlurEventName":         "validateOwner",
                 "ngClickEventName":        "openPersonApprovalGroupModal",
                 "maxlength":               8,
                 "isLockIconVisible":       false,
@@ -731,105 +738,125 @@ class FmeProcessingController extends FailureModeEffectsController {
                 "helpdoc_key":             "COMMENTS_GLOBAL"
             }
         ];
-        this.riskAssessmentView = [
-            {
-                "id":                      "riskAssessmentComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "RISK_ASSESSMENT_COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              this.isViewOnlyForNewStatus(),
-                "attachmentSettingsName":  "riskAssessmentAttachSettings",
-                "attachmentSaveEventName": "saveRiskAssessCommentAttachments",
-                "dataSourceName":          "fmeRecord",
-                "bindValue":               "riskAssessmentComment",
-                "width":                   "col-md-12",
-                "ngChangeEventName":       "updateRiskAssessCommentText",
-                "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyForNewStatus(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
-            },
-            {
-                "id":                      "riskCompletedBy",
-                "elementType":             "input",
-                "displayLabelID":          "RISK_ASSESSMENT_COMPLETED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0009.29
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSourceName":          "fmeRecord",
-                "bindValue":               "riskCompletedBy",
-                "ngChangeEventName":       "dataModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "COMPLETED_BY"
-            },
-            {
-                "id":                      "riskAssessmentLevel",
-                "elementType":             "dropdown",
-                "displayLabelID":          "RISK_ASSESSMENT_LEVEL",
-                "isVisible":               true,
-                "isRequired":              this.isFmeStatusWp(),
-                "isReadOnly":              !this.isFmeStatusWp(),
-                "dataSourceName":          "fmeRecord",
-                "bindValue":               "riskAssessmentLevel",
-                "dropdownselection":       "riskAssessmentLevelList",
-                "ngChangeEventName":       "dataModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "RISK_ASSESSMENT_LEVEL"
-            },
-            {
-                "id":                      "dateRiskCompleted",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_RISK_ASSESSMENT_COMPLETED",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0009.30
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSourceName":          "fmeRecord",
-                "bindValue":               "dateRiskCompleted",
-                "ngChangeEventName":       "dataModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_COMPLETED"
-            },
-            {
-                "id":                      "riskCompleted",
-                "elementType":             "checkbox",
-                "displayLabelID":          "RISK_ASSESSMENT_COMPLETED",
-                "isVisible":               true,
-                "isReadOnly":              !this.isFmeStatusWp(),
-                "isRequired":              this.isFmeStatusWp(),
-                "dataSourceName":          "fmeRecord",
-                "bindValue":               "riskCompleted",
-                "ngChangeEventName":       "setResetRiskAssessment",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "RISK_ASSESSMENT_COMPLETED"
-            },
+        // this.riskAssessmentView = [
+        //     {
+        //         "id":                      "riskAssessmentComment",
+        //         "elementType":             "attachmentbarWithTextarea",
+        //         "displayLabelID":          "RISK_ASSESSMENT_COMMENTS",
+        //         "isVisible":               true,
+        //         "isReadOnly":              this.isViewOnlyForNewStatus(),
+        //         "attachmentSettingsName":  "riskAssessmentAttachSettings",
+        //         "attachmentSaveEventName": "saveRiskAssessCommentAttachments",
+        //         "dataSourceName":          "fmeRecord",
+        //         "bindValue":               "riskAssessmentComment",
+        //         "width":                   "col-md-12",
+        //         "ngChangeEventName":       "updateRiskAssessCommentText",
+        //         "zoomMemoEventName":       "openZoomMemoForm",
+        //         "disableResize":           this.isViewOnlyForNewStatus(),
+        //         "isLockIconVisible":       false,
+        //         "isRequiredIconVisible":   false,
+        //         "isLookupIconVisible":     false,
+        //         "isNullIconVisible":       false,
+        //         "isValidationIconVisible": false,
+        //         "helpdoc_key":             "COMMENTS_GLOBAL"
+        //     },
+        //     {
+        //         "id":                      "riskCompletedBy",
+        //         "elementType":             "input",
+        //         "displayLabelID":          "RISK_ASSESSMENT_COMPLETED_BY",
+        //         "isVisible":               true,
+        //         "isReadOnly":              true, //WR-TWJ-783JMW0009.29
+        //         "isRequired":              false,
+        //         "drawRedBorder":           false,
+        //         "dataSourceName":          "fmeRecord",
+        //         "bindValue":               "riskCompletedBy",
+        //         "ngChangeEventName":       "dataModified",
+        //         "isLockIconVisible":       false,
+        //         "isRequiredIconVisible":   false,
+        //         "isLookupIconVisible":     false,
+        //         "isNullIconVisible":       false,
+        //         "isValidationIconVisible": false,
+        //         "helpdoc_key":             "COMPLETED_BY"
+        //     },
+        //     {
+        //         "id":                      "riskAssessmentLevel",
+        //         "elementType":             "dropdown",
+        //         "displayLabelID":          "RISK_ASSESSMENT_LEVEL",
+        //         "isVisible":               true,
+        //         "isRequired":              this.isFmeStatusWp(),
+        //         "isReadOnly":              !this.isFmeStatusWp(),
+        //         "dataSourceName":          "fmeRecord",
+        //         "bindValue":               "riskAssessmentLevel",
+        //         "dropdownselection":       "riskAssessmentLevelList",
+        //         "ngChangeEventName":       "dataModified",
+        //         "isLockIconVisible":       false,
+        //         "isRequiredIconVisible":   false,
+        //         "isLookupIconVisible":     false,
+        //         "isNullIconVisible":       false,
+        //         "isValidationIconVisible": false,
+        //         "helpdoc_key":             "RISK_ASSESSMENT_LEVEL"
+        //     },
+        //     {
+        //         "id":                      "dateRiskCompleted",
+        //         "elementType":             "date",
+        //         "displayLabelID":          "DATE_RISK_ASSESSMENT_COMPLETED",
+        //         "isVisible":               true,
+        //         "isReadOnly":              true, //WR-TWJ-783JMW0009.30
+        //         "isRequired":              false,
+        //         "drawRedBorder":           false,
+        //         "dataSourceName":          "fmeRecord",
+        //         "bindValue":               "dateRiskCompleted",
+        //         "ngChangeEventName":       "dataModified",
+        //         "isLockIconVisible":       false,
+        //         "isRequiredIconVisible":   false,
+        //         "isLookupIconVisible":     false,
+        //         "isNullIconVisible":       false,
+        //         "isValidationIconVisible": false,
+        //         "helpdoc_key":             "DATE_COMPLETED"
+        //     },
+        //     {
+        //         "id":                      "riskCompleted",
+        //         "elementType":             "checkbox",
+        //         "displayLabelID":          "RISK_ASSESSMENT_COMPLETED",
+        //         "isVisible":               true,
+        //         "isReadOnly":              !this.isFmeStatusWp(),
+        //         "isRequired":              this.isFmeStatusWp(),
+        //         "dataSourceName":          "fmeRecord",
+        //         "bindValue":               "riskCompleted",
+        //         "ngChangeEventName":       "setResetRiskAssessment",
+        //         "isLockIconVisible":       false,
+        //         "isRequiredIconVisible":   false,
+        //         "isLookupIconVisible":     false,
+        //         "isNullIconVisible":       false,
+        //         "isValidationIconVisible": false,
+        //         "helpdoc_key":             "RISK_ASSESSMENT_COMPLETED"
+        //     },
 
-        ];
+        // ];
         if (this.isViewOnlyUIConfig()) {
             this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.riskAssessmentView);
+            // this.disableValidationIcons(this.riskAssessmentView);
             this.disableValidationIcons(this.standardView);
+        }
+    }
+
+    validateOwner () {
+        if (this.fmeRecord.owner) {
+            let params = {
+                "loginId":      this.fmeRecord.owner,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.fmeProcessingService.validateAssignToData(params).then( data =>{
+                if (data.message) {
+                    if (data.message.includes("INVALID")) {
+                        this.messageDialogBoxService.show(this.getVariMessage('THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                $("#owner").focus();
+                            }, 100);
+                        });
+                    }
+                }
+            } );
         }
     }
 

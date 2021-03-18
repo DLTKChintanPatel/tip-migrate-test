@@ -1,4 +1,4 @@
-// LINT_TAG 459D6F7176BE61C1C243862B95E8DB5284BD91C91AE0A79399887EB82136A961
+// LINT_TAG 3CAAACDDCA2F1F2A07AFDD7A3A45036E2006BBE0CDC4400443D8DF2A03DC1BEE
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -394,7 +394,7 @@ class FmeClosureController extends FailureModeEffectsController {
             {
                 "id":                      "fmeDocumentCompleted",
                 "elementType":             "checkbox",
-                "displayLabelID":          "FMEP_DOCUMENT_COMPLETE",
+                "displayLabelID":          "FMEA_DOCUMENT_COMPLETE",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSourceName":          "fmeRecord",

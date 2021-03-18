@@ -1,4 +1,4 @@
-// LINT_TAG DD35F3F25B686A8378D4B08912D7BBBB26C7D67472BDA7BE5B85F29DCC5C9A3C
+// LINT_TAG BA7CC5A3692BCB6E1D80CF92C7698D98BD7591005DA5BD1C135C54291F8BDB97
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -10,7 +10,7 @@ import { getGridInstance, gridGetSelectedRowsData, initGridStateStoring, getTool
 import { openDetectionControlFindForm } from '../../common/detectionControlFindForm/detectionControlFindForm.controller';
 import { openPreventionControlFindForm } from '../../common/preventionControlFindForm/preventionControlFindForm.controller';
 import { openFailureModeFindForm } from '../../common/failureModeFindForm/failureModeFindForm.controller';
-import { openFmeStatusPresentationModal } from "./fmeStatusPresentationModal/fmeStatusPresentationModal.controller";
+import { openLinkedCaCreationPrompt } from '../../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
 import lodash from 'lodash';
 
 class FmeTaskPlanController extends FailureModeEffectsController {
@@ -24,6 +24,9 @@ class FmeTaskPlanController extends FailureModeEffectsController {
 
         this.fmeTaskPlanGridContainer = this.enums.FME_TASK_PLAN_GRID_CONTAINER;
         this.fmeTaskPlanGridGenericName = this.enums.FME_TASK_PLAN_GRID_GENERIC_NAME;
+        this.fmeTaskPlanRecordsForCaGridContainer = this.enums.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER;
+        this.fmeTaskPlanRecordsForCaGridGenericName = this.enums.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME;
+
         // this.fmeTaskCodeGridContainer = this.enums.FME_TASK_CODE_GRID_CONTAINER;
         // this.taskPlanTemplateUpperGridContainer = this.enums.FME_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
         // this.taskPlanTemplateLowerGridContainer = this.enums.FME_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
@@ -71,6 +74,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         this.detectionControlList = [];
         this.preventionControlList = [];
         this.failureModeList = [];
+        this.fmeTaskPlanRecordsForCaList = [];
         this.gridCanEdit = !this.isScreenReadOnly() && this.fmeRecord.fmeStatus === "WP";
         this.isScreenViewOnly = !this.gridCanEdit;
         this.isTaskPlanRestrictToClose = false;
@@ -104,6 +108,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         this.indexNeedsToBeSelectedAfterUpdate = -1;
         this.isTaskPlanGridCellUpdating = false;
         this.fmeTaskPlanGridConfig = this.getFmeTaskPlanGridConfig( this );
+        this.fmeTaskPlanRecordsForCaGridConfig = this.getFmeTaskPlanRecordsForCaGridConfig(this);
 
         this.getDetectionControlList();
         this.getPreventionControlList();
@@ -311,6 +316,146 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
+    }
+
+    getFmeTaskPlanRecordsForCaGridConfig ( self ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.fmeTaskPlanService.getTaskPlanRecordsForCaColumns( this.vari[0] );
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": false,
+            "allowAdding":   false,
+            "allowDeleting": false
+        };
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.selection = {
+            "mode": "multiple"
+        };
+        gridConfig.height = 400;
+        gridConfig.wordWrapOption = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            superOnContentReady( e );
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            self.enableFmeTaskPlanRecordsForCaOk = e.selectedRowsData.length > 0;
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.fmeTaskPlanRecordsForCaGridContainer, self.fmeTaskPlanRecordsForCaGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.fmeTaskPlanRecordsForCaGridContainer, self.fmeTaskPlanRecordsForCaGridGenericName, self.gridConfigList, self.vari[0]);
+        };
+        return gridConfig;
+    }
+
+    // Open FME Task Plan records for CA selection modal
+    openFmeTaskPlanRecordsForCaModal () {
+        this.fmeTaskPlanRecordsForCaList = this.fmeTaskPlanGridData.filter(record => !record.dateCompleted && record.caRequired == 'T' && !record.canumber);
+        if (this.fmeTaskPlanRecordsForCaList.length > 1) {
+            this.enableFmeTaskPlanRecordsForCaOk = true;
+            angular.element('#fmeTaskPlanRecordsForCa').modal('show');
+            getGridInstance(this.fmeTaskPlanRecordsForCaGridContainer).selectRows(this.fmeTaskPlanRecordsForCaList, false);
+        } else if (this.fmeTaskPlanRecordsForCaList.length) {
+            this.continueCaCreation(this.fmeTaskPlanRecordsForCaList);
+        } else {
+            this.showMessageBox('THERE_ARE_NO_TASK_PLAN_RECORDS_WHERE_CA_REQUIRED_IS_CHECKED_BUT_NO_CA_IS_REFERENCED', this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    selectTaskPlanRecordsForCa () {
+        this.continueCaCreation(getGridInstance(this.fmeTaskPlanRecordsForCaGridContainer).getSelectedRowsData());
+    }
+
+    continueCaCreation (rows) {
+
+    }
+
+    createLinkedCaCallback(caRecord, selectedLetters) {
+        this.fmeTaskPlanRecordsForCaList.forEach(item.canumber = caRecord.canumber);
+        this.saveTaskPlans().then(success => {
+            if (success) {
+                this.$state.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.$state.current.name });
+            }
+        });
+    }
+
+    createCa (rows) {
+        let propertyMap = {
+            "caPn":          "fmePn",
+            "caPnRev":       "fmePnRev",
+            "caSupplier":    "fmeSupplier",
+            "siteCode":      "siteCode",
+            "caContract":    "fmeContract",
+            "caProject":     "fmeProject",
+            "modLinkSn":     "fmesn",
+            "caProgramCode": "fmeProgramcode",
+            "caSummary":     "fmeSummary",
+            "caSupPn":       "fmeSupPn",
+            "mfgPartNumber": "mfgPartNumber",
+        };
+        this.$q.all(this.fmeTaskPlanRecordsForCaList.map(this.convertRowIntoLetter)).then(lines => {
+            let params = {
+                "parentRecord":        this.fmeRecord,     //Object from where you want to copy data to CA identification
+                "parentLines":         lines,       //Object(s) from where you want to copy data to CA Discrepancy
+                "propertyMap":         propertyMap,      //Map which map properties of two module
+                "currentModule":       'FME',           //Module in which you are currently in
+                "letterFieldName":     'taskSequence',    //Filed name of letter eg: ncLetter, chLetter
+                "allowLetterSelect":   true,     //If you want to create CA using multiple letter then true, else false
+                "defaultLine":         null,     //allowLetterSelect is false than set the current line as default line
+                "caDataField":         'fmenumber',       //casn or canumber in defaultLine/parentLines
+                "moduleFk":            this.domain.getFmeType().fmeTypePk,
+                "moduleRev":           this.domain.getFmeType().typeRev,
+                "moduleName":          "FME",
+                "moduleSn":            this.fmeRecord.fmesn,
+                "screenName":          "fmeProcessing",
+                "skipLetterSelection": true
+            };
+
+            if (this.domain.ncData.nclines.length == 1) {
+                params.allowLetterSelect = false;
+                params.defaultLine = lines[0];
+            }
+            this.lockFme(this.fmeRecord.fmesn).then( data => {
+                if (this.domain.lockedFmesn == this.fmeRecord.fmesn && !this.domain.lockedByOther) {
+                    this.findFormLoaded.linkedCaCreation = true;
+                    this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                        openLinkedCaCreationPrompt( this, params);
+                    }, 0);
+                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                    this.showMessageBox("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        });
+    }
+
+    convertRowIntoLetter(row) {
+        let lines = [
+            `<b>${this.getVariMessage('ITEM')}</b>`,
+            row.item,
+            `<b>${this.getVariMessage('FUNCTIONS')}</b>`,
+            row.functions,
+            `<b>${this.getVariMessage('REQUIREMENTS')}</b>`,
+            row.requirements,
+            `<b>${this.getVariMessage('FAILURE_MODE')}</b>`,
+            row.failureMode,
+            `<b>${this.getVariMessage('EFFECTS')}</b>`,
+            row.effects,
+        ];
+        let text = lines.join(`<br>${this.getVariMessage('DIVIDER')}<br>`);
+        let params = {
+            "module":       'FME',
+            "businessUnit": row.businessUnit,
+            "memoText":     text
+        };
+        return this.dataService.saveMemo(params).then(result => result.data).then(data => {
+            return {
+                "taskSequence":         row.taskSequence,
+                "nclineMtsn":           data.mtsn,
+                "businessUnit":         row.businessUnit,
+                "defaultAttachmentGrp": 0
+            };
+        });
     }
 
     // FME Task Plan Grid Section
@@ -719,6 +864,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                 this.isModified = false;
                 this.fmeTaskPlanGridData = data.fmeTaskPlanList ? data.fmeTaskPlanList : [];
                 // this.resetTextRevisedFields();
+                return true;
             }
         });
     }
