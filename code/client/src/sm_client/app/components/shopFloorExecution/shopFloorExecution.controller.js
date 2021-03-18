@@ -1,4 +1,4 @@
-// LINT_TAG 76B9A9A13B7FAF9D49C5938AEC48D6CE7B94D804D0E3E2806A37A96D2B214A4E
+// LINT_TAG FFA6FFC06092DE0377B80447B8324B2CE82B19BE0A2F523A4DB556E499E0B9DF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3728,20 +3728,18 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                     } else {
                         // Nonserializes WO
-                        if (!this.priorStepOrdersIncomplete(groupManagementInfo)) {
-                            //Proceed
-                            if (completeAll) {
-                                this.getCompletionQty(completeAll);
-                                if (!this.completeAllOpenQtyValidation(this.completionQty)) {
-                                    return;
-                                }
-                                this.completePartialModalClickOK(completeAll);
+                        //Proceed
+                        if (completeAll) {
+                            this.getCompletionQty(completeAll);
+                            if (!this.completeAllOpenQtyValidation(this.completionQty)) {
+                                return;
+                            }
+                            this.completePartialModalClickOK(completeAll);
+                        } else {
+                            if (!this.objectIsEmpty(groupManagementInfo)) {
+                                this.completePartialModalClickOK(completeAll, groupManagementInfo);
                             } else {
-                                if (!this.objectIsEmpty(groupManagementInfo)) {
-                                    this.completePartialModalClickOK(completeAll, groupManagementInfo);
-                                } else {
-                                    this.completePartialModalOpen();
-                                }
+                                this.completePartialModalOpen();
                             }
                         }
                     }
@@ -4123,6 +4121,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getCompletionQty(completeAll) {
+        this.completionQty = null;
         let mfgQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : 0;
         let workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty ? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty : 0;
 
@@ -4140,6 +4139,11 @@ class ShopFloorExecutionController extends ComponentController {
     completePartialModalClickOK(completeAll, groupManagementInfo) {
         this.completionQty = completeAll ? this.completionQty
             : this.objectIsEmpty(groupManagementInfo) ? this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture) ? this.domain.currentSelectedBatch.quantity : this.completionQty : groupManagementInfo.groupQuantity;
+
+        if (!completeAll && this.isNullOrEmpty(groupManagementInfo) && !this.validatePartialQty(this.completionQty)) {
+            return;
+        }
+
         this.setCurrentBatchSerialNumbers(groupManagementInfo);
         this.validatePreReleaseMaterial(null, completeAll, groupManagementInfo).then(() => {
             this.validateCompletionQty(this.completionQty, groupManagementInfo).then(() => {
@@ -4559,6 +4563,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completionSerialNumbersValidation(serialNumberList, completeAll, groupManagementInfo) {
+        if (!completeAll && !this.validatePartialQty(serialNumberList.length)) {
+            return;
+        }
         this.validateNcWorkFlowHoldStatus(groupManagementInfo, serialNumberList).then(() => {
             this.validatePreReleaseMaterial(serialNumberList, completeAll, groupManagementInfo).then(() => {
                 $log.info("clockOnValidateSerialNumbers");
@@ -16705,6 +16712,29 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element("#duplicateInventoryWarningModalForTCLower").modal("hide");
         this.setFocusToBarcodeInput("selectedInventoryItemNumber");
         angular.element('#inventoryItemNumberPrompt').modal('show');
+    }
+
+    validatePartialQty(partialQty) {
+        let gridData = this.domain.originalOperationGridData;
+        let row = this.domain.currentOperationInfo.woOperationStepRecord;
+        let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
+
+        let latestStepOrder = -1, latestQty = 0;
+        for (let i = selectedRowIndex - 1; i >= 0; i--) {
+            if (gridData[i].operationStatus == 'S') {
+                latestStepOrder = gridData[i].stepOrder;
+                latestQty = gridData[i].qtyMfg;
+                break;
+            }
+        }
+
+        if (latestStepOrder != -1 && partialQty > latestQty) {
+            let warningMessage = this.getVariMessage("COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY").replace("%1%", partialQty);
+            warningMessage = warningMessage.replace("%2%", latestQty);
+            this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 }
 
