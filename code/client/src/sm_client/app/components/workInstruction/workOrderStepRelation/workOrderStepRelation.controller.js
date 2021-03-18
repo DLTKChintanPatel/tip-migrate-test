@@ -99,7 +99,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 "alignment": 'center',  //can edit
                 "dataField": 'operationCode',
                 "caption":   lang.OPERATION_CODE,
-                "cssClass":  'uppercase'
+                "cssClass":  'readonly'
             },
             {
                 "alignment":    'center',
