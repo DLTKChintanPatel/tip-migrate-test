@@ -1,4 +1,4 @@
-// LINT_TAG FFA6FFC06092DE0377B80447B8324B2CE82B19BE0A2F523A4DB556E499E0B9DF
+// LINT_TAG 39E28B99C91D581C33700AA17988C670DBFC061B35929C556A57F67E0D7E498D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1422,13 +1422,15 @@ class ShopFloorExecutionController extends ComponentController {
         if (selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev) {
             let selectedOperationStepsn = ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord && self.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? self.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
             let params = {
-                "workOrder":     selectedWorkOrderData.workOrder,
-                "routeRev":      selectedWorkOrderData.routeRev,
-                "businessUnit":  this.userData.businessUnit,
-                "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
-                "partNumber":    selectedWorkOrderData.partNumber,
-                "planNumber":    selectedWorkOrderData.planNumber,
-                "planRevision":  selectedWorkOrderData.planRevision
+                "workOrder":              selectedWorkOrderData.workOrder,
+                "routeRev":               selectedWorkOrderData.routeRev,
+                "businessUnit":           this.userData.businessUnit,
+                "allowQueryLbu":          this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
+                "partNumber":             selectedWorkOrderData.partNumber,
+                "planNumber":             selectedWorkOrderData.planNumber,
+                "planRevision":           selectedWorkOrderData.planRevision,
+                "checkChangeEventNumber": selectedWorkOrderData.planApprovalStatus != "APPROVED",
+                "changeEventNumber":      selectedWorkOrderData.changeEventNum - 1
             };
             self.opListResPromise = self.dataService.getOperationsList(params).then(data => {
                 $log.info("loadWoOperationsList: ", data);
