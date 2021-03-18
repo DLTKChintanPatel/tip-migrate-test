@@ -1428,7 +1428,9 @@ class ShopFloorExecutionController extends ComponentController {
                 "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
                 "partNumber":    selectedWorkOrderData.partNumber,
                 "planNumber":    selectedWorkOrderData.planNumber,
-                "planRevision":  selectedWorkOrderData.planRevision
+                "planRevision":  selectedWorkOrderData.planRevision,
+                "checkChangeEventNumber": selectedWorkOrderData.planApprovalStatus != "APPROVED",
+                "changeEventNumber": selectedWorkOrderData.changeEventNum - 1
             };
             self.opListResPromise = self.dataService.getOperationsList(params).then(data => {
                 $log.info("loadWoOperationsList: ", data);
