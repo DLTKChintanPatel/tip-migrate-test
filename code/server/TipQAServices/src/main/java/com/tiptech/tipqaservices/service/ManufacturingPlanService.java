@@ -1,4 +1,4 @@
-// LINT_TAG 243DC312D4AE8126A1B753FD4ABE4EDC9BAE5E86718658EA4A2596F593F5659F
+// LINT_TAG 7403E296A7F092F3FDCC504EB343ABEDBC341CF951758EC2ADF50A0091F32477
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -429,7 +429,7 @@ public class ManufacturingPlanService {
     public RoutingStepRelationResponseDTO getRouteCodeByManufacturingPlan(GetRouteCodeByPlanRequestDTO request) {
         RoutingStepRelationResponseDTO response = new RoutingStepRelationResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
+        GRouteCode routeCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, "A", request.getRouteCode());
         response.setgRouteCode(routeCode);
         if(routeCode != null) {
             List<GRouteOperationSteps> opSteps = gRouteCodeDAO.getRouteOperationDetail(routeCode.getRouteCode(), routeCode.getRouteRev(), routeCode.getRoutingSequenceId(), businessUnitList, routeCode.getRouteNumber(),
