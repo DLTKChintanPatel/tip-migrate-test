@@ -1,4 +1,4 @@
-// LINT_TAG 86DE2E82B338EB99975F7D9F7B68FF51D7F5610BE18DD6CA46ED8AB943584B11
+// LINT_TAG D667A2662AC8366628E23887CAE3B057ED3366B887AB845F91AD0425E87A4748
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -6,7 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid } from '../../grid/grid.controller';
 
 class FmeListController extends FailureModeEffectsController {
-    constructor ( fmeListService, failureModeEffectsService, dataService, failureModeEffectsDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
+    constructor ( fmeListService, failureModeEffectsService, dataService, failureModeEffectsDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, $compile) {
         super( 'fmeList', dataService, failureModeEffectsDomain, failureModeEffectsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
 
         if ($stateParams.data) {
@@ -18,6 +18,7 @@ class FmeListController extends FailureModeEffectsController {
         this.fmeListGridContainer = this.enums.FAILURE_MODE_EFFECTS_LIST_GRID_CONTAINER;
         this.fmeListGenericName = this.enums.FAILURE_MODE_EFFECTS_LIST_GRID_GENERIC_NAME;
         this.fmeListgridCanEdit = false;
+        this.$compile = $compile;
         this.firstLoad = true;
         this.fmeListGridData = [];
         this.fmeMapSource = null;
@@ -27,14 +28,17 @@ class FmeListController extends FailureModeEffectsController {
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
 
-        $log.info("autoload: ", this.autoload);
+        // $log.info("autoload: ", this.autoload);
+        this.addCol = {};
+        this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_LINE_DET" };
         this.queryArg = {
             "queryType":    'FME',
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.loadFmeList,
             "autoLoad":     this.autoload,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       addCol
         };
 
         var self = this;
@@ -99,7 +103,7 @@ class FmeListController extends FailureModeEffectsController {
     getListGridConfig ( vari ) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.fmeListService.getListGridColumns( vari[0] );
+        gridConfig.columns = this.fmeListService.getListGridColumns( vari[0], this, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.selection = {
             "mode": 'multiple'
@@ -246,11 +250,30 @@ class FmeListController extends FailureModeEffectsController {
                     this.domain.currentFmeRecordIndex = 0;
                     this.domain.selectedFmeListRow = this.fmeListGridData[0];
                     this.domain.setHeaderInfo(this.domain.selectedFmeListRow);
+                    this.updateColumns(params.showLine, this.vari);
                     if (this.fmeListGridData && this.fmeListGridData.length == 1 && params.previewQuery != true) {
                         this.getDataAndGo(this.domain.selectedFmeListRow);
                     }
                 }
             } );
+    }
+
+    updateColumns(showDetailed, vari) {
+        this.domain.showDetailed = showDetailed;
+        let datagrid = getGridInstance(this.fmeListGridContainer);
+        datagrid.beginUpdate();
+        let detailedColumns = this.fmeListService.getDetailedPartListGridColumns(vari[0], this, this.$compile);
+        if (this.fmeListGridConfig && this.fmeListGridConfig.columns) {
+            for (let column of this.fmeListGridConfig.columns) {
+                for (let detailedColumn of detailedColumns) {
+                    if (column.dataField == detailedColumn.dataField) {
+                        datagrid.columnOption(column.dataField, 'visible', this.domain.showDetailed);
+                        break;
+                    }
+                }
+            }
+        }
+        datagrid.endUpdate();
     }
 
     refreshData () {
@@ -291,7 +314,7 @@ class FmeListController extends FailureModeEffectsController {
             addon = self.fmeListGridData[0].additionalFields;
         }
 
-        let columns = self.fmeListService.getListGridColumns(this.vari[0]);
+        let columns = self.fmeListService.getListGridColumns(this.vari[0], this, this.$compile);
         let state = dataGrid.state();
 
         dataGrid.beginUpdate();
@@ -331,6 +354,40 @@ class FmeListController extends FailureModeEffectsController {
             }
         }
         dataGrid.endUpdate();
+    }
+
+    getRpnColor(row, rpn) {
+        if (row && row.riskPriorityExtrThres && row.riskPriorityHighThres
+                && row.riskPriorityMedThres && row.riskPriorityLowThres
+                && row.riskPriorityExtrColor && row.riskPriorityHighColor
+                && row.riskPriorityMedColor && row.riskPriorityLowColor) {
+            if (rpn >= row.riskPriorityExtrThres) {
+                return row.riskPriorityExtrColor;
+            } else if (rpn >= row.riskPriorityHighThres && rpn < row.riskPriorityExtrThres) {
+                return row.riskPriorityHighColor;
+            } else if (rpn >= row.riskPriorityMedThres && rpn < row.riskPriorityHighThres) {
+                return row.riskPriorityMedColor;
+            } else if (rpn < row.riskPriorityMedThres) {
+                return row.riskPriorityLowColor;
+            } else {
+                return '#00ff00';
+            }
+        } else {
+            return '#00ff00';
+        }
+    }
+
+    setBackgroundColorForScheduleStatus(scheduleStatus) {
+        switch (scheduleStatus) {
+            case 'Green':
+                return 'tip-green-background fme-schedule-status';
+            case 'Yellow':
+                return 'tip-yellow-background fme-schedule-status';
+            case 'Red':
+                return 'tip-red-background-dropdown fme-schedule-status';
+            default:
+                return 'fme-schedule-status';
+        }
     }
 }
 

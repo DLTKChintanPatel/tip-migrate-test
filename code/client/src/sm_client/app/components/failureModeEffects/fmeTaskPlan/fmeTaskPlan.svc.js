@@ -1,4 +1,4 @@
-// LINT_TAG 222412D20264D757E5B5B295F2A148BC46331D80B19A0265EE4F0405879E1ED4
+// LINT_TAG 25F9AA4D08C41C13759D680A855A47F1C34A659EDEE29BD646BD410C465B07CD
 'use strict';
 
 class FmeTaskPlanService {
@@ -189,7 +189,8 @@ class FmeTaskPlanService {
                 "width":              300,
                 "headerCellTemplate": (columnHeader, headerInfo) => {
                     if (self.domain.getFmeType() && self.domain.getFmeType().failureModeVal == 'V') {
-                        columnHeader.append($compile(`<span class="red-color">${lang.FAILURE_MODE} *</span>`));
+                        columnHeader.addClass("red-color");
+                        columnHeader.append(`${lang.FAILURE_MODE} *`);
                     } else {
                         columnHeader.append(lang.FAILURE_MODE);
                     }
@@ -270,7 +271,8 @@ class FmeTaskPlanService {
                         "width":              300,
                         "headerCellTemplate": (columnHeader, headerInfo) => {
                             if (self.domain.getFmeType() && self.domain.getFmeType().preventionControlVal == 'V') {
-                                columnHeader.append($compile(`<span class="red-color">${lang.PREVENTION_CONTROL} *</span>`));
+                                columnHeader.addClass("red-color");
+                                columnHeader.append(`${lang.PREVENTION_CONTROL} *`);
                             } else {
                                 columnHeader.append(lang.PREVENTION_CONTROL);
                             }
@@ -322,7 +324,8 @@ class FmeTaskPlanService {
                         "width":              300,
                         "headerCellTemplate": (columnHeader, headerInfo) => {
                             if (self.domain.getFmeType() && self.domain.getFmeType().detectionControlVal == 'V') {
-                                columnHeader.append($compile(`<span class="red-color">${lang.DETECTION_CONTROL} *</span>`));
+                                columnHeader.addClass("red-color");
+                                columnHeader.append(`${lang.DETECTION_CONTROL} *`);
                             } else {
                                 columnHeader.append(lang.DETECTION_CONTROL);
                             }
@@ -405,7 +408,8 @@ class FmeTaskPlanService {
                 "allowEditing": false,
                 "cellTemplate": (container, options) => {
                     if (options.data.rpn) {
-                        container.append($compile(`<span style="background-color: ${self.getRpnColor(options.data.rpn)}">${options.data.rpn}</span>`));
+                        container.css('background-color', self.getRpnColor(options.data.rpn));
+                        container.append(options.data.rpn);
                     }
                 }
             },
@@ -518,7 +522,8 @@ class FmeTaskPlanService {
                         "allowEditing": false,
                         "cellTemplate": (container, options) => {
                             if (options.data.reEvalRpn) {
-                                container.append($compile(`<span style="background-color: ${self.getRpnColor(options.data.reEvalRpn)}">${options.data.reEvalRpn}</span>`));
+                                container.css('background-color', self.getRpnColor(options.data.reEvalRpn));
+                                container.append(options.data.reEvalRpn);
                             }
                         },
                     },

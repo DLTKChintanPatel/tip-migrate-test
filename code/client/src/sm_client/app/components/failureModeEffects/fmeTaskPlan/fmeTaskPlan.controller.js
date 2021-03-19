@@ -1,4 +1,4 @@
-// LINT_TAG BA7CC5A3692BCB6E1D80CF92C7698D98BD7591005DA5BD1C135C54291F8BDB97
+// LINT_TAG C911CA5D873EFB197F065955A346494B44A318FEEE0C458753D5B6B69F550E30
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -1221,7 +1221,10 @@ class FmeTaskPlanController extends FailureModeEffectsController {
 
     getRpnColor(rpn) {
         let fmeType = this.domain.getFmeType();
-        if (fmeType) {
+        if (fmeType && fmeType.riskPriorityExtrThres && fmeType.riskPriorityHighThres
+                && fmeType.riskPriorityMedThres && fmeType.riskPriorityLowThres
+                && fmeType.riskPriorityExtrColor && fmeType.riskPriorityHighColor
+                && fmeType.riskPriorityMedColor && fmeType.riskPriorityLowColor) {
             if (rpn >= fmeType.riskPriorityExtrThres) {
                 return fmeType.riskPriorityExtrColor;
             } else if (rpn >= fmeType.riskPriorityHighThres && rpn < fmeType.riskPriorityExtrThres) {

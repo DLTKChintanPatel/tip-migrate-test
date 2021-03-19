@@ -1,4 +1,4 @@
-// LINT_TAG 1DF3BE245F24D0F8605F6C438E3B3485E787D1332B5274A22C24FFC50EBF58D4
+// LINT_TAG 63CA0B2D2BBDC72B5326B5C58A48DEEB203C9FC7DF8761D73995DE501171C579
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -489,7 +489,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     openPoNumberFindForm() {
         this.findFormLoaded.poNumber = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#poNumberQuery').modal('show');
             openPoNumberFindForm(this, true);
         }, 0);
@@ -497,7 +497,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     poNumberFindFormGridClickOK(selectedRow) {
         angular.element('#poNumberQuery').modal('hide');
-        if (this.fmeRecord) {
+        if (this.fmeRecord && selectedRow && selectedRow.length > 0) {
             this.fmeRecord.fmePo = selectedRow[0].poNumber;
             this.fmeRecord.fmeLn = selectedRow[0].poLine;
             this.fmeRecord.releaseNum = selectedRow[0].releaseNum;
@@ -511,7 +511,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
     }
     openSupPartFindForm() {
         this.findFormLoaded.alternatePart = true;
-        setTimeout(() => {
+        this.timeout(() => {
             this.focusId = 'fmeSupPn';
             angular.element('#alternatePartQuery').modal('show');
             openAlternatePartFindForm(this, this.fmeRecord.fmePn, this.identScope);
@@ -520,7 +520,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     openMfgPartFindForm() {
         this.findFormLoaded.alternatePart = true;
-        setTimeout(() => {
+        this.timeout(() => {
             this.focusId = 'mfgPartNumber';
             angular.element('#alternatePartQuery').modal('show');
             openAlternatePartFindForm(this, this.fmeRecord.fmePn);
@@ -529,7 +529,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     alternatePartGridClickOK(selectedRow) {
         angular.element('#alternatePartQuery').modal('hide');
-        if (this.fmeRecord) {
+        if (this.fmeRecord && selectedRow) {
             if (this.focusId == 'fmeSupPn') {
                 this.fmeRecord.fmeSupPn = selectedRow.supplierPartNumber;
                 this.dataModified();
@@ -546,7 +546,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     openPartNumberFindForm() {
         this.findFormLoaded.partNumber = true;
-        setTimeout(() => {
+        this.timeout(() => {
             openPartNumberFindForm(this, true);
         }, 0);
     }
@@ -580,7 +580,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     openProductGroupFindForm() {
         this.findFormLoaded.productGroup = true;
-        setTimeout(() => {
+        this.timeout(() => {
             angular.element('#productGroupQuery').modal('show');
             openProductGroupFindForm(this);
         }, 0);
@@ -588,7 +588,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     productGroupFindFormGridClickOK(selectedRow) {
         angular.element('#productGroupQuery').modal('hide');
-        if (this.fmeRecord) {
+        if (this.fmeRecord && selectedRow && selectedRow.length > 0) {
             this.fmeRecord.productGroup = selectedRow[0].productGroup;
             this.dataModified();
             this.focusId = "productGroup";
@@ -598,7 +598,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     openProductSubGroupFindForm() {
         this.findFormLoaded.productSubGroup = true;
-        setTimeout(() => {
+        this.timeout(() => {
             angular.element('#productSubGroupQuery').modal('show');
             openProductSubGroupFindForm(this);
         }, 0);
@@ -606,7 +606,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     productSubGroupFindFormGridClickOK(selectedRow) {
         angular.element('#productSubGroupQuery').modal('hide');
-        if (this.fmeRecord) {
+        if (this.fmeRecord && selectedRow && selectedRow.length > 0) {
             this.fmeRecord.productSubgroup = selectedRow[0].productSubgroup;
             this.dataModified();
             this.focusId = "productSubgroup";
@@ -615,7 +615,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
     }
     openContractFindForm() {
         this.findFormLoaded.contract = true;
-        setTimeout(() => {
+        this.timeout(() => {
             angular.element('#contractQuery').modal('show');
             openContractFindForm(this);
         }, 0);
@@ -623,7 +623,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
-        if (this.fmeRecord) {
+        if (this.fmeRecord && selectedRow && selectedRow.length > 0) {
             this.fmeRecord.fmeContract = selectedRow[0].contract;
             if (selectedRow[0].project) {
                 this.fmeRecord.fmeProject = selectedRow[0].project;
@@ -636,7 +636,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     projectFindForm() {
         this.findFormLoaded.project = true;
-        setTimeout(() => {
+        this.timeout(() => {
             angular.element('#projectQuery').modal('show');
             openProjectFindForm(this);
         }, 0);
@@ -644,7 +644,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     projectFindFormGridClickOK(projectRowData) {
         angular.element('#projectQuery').modal('hide');
-        if (this.fmeRecord) {
+        if (this.fmeRecord && projectRowData && projectRowData.length > 0) {
             this.fmeRecord.fmeProject = projectRowData[0].project;
             this.fmeRecord.fmePriority = projectRowData[0].priorityRating;
             if (projectRowData[0].contract) {
@@ -664,7 +664,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
         findFormParams.useProjectToProgram = "F";
         findFormParams.project = this.fmeRecord.fmeProject ? this.fmeRecord.fmeProject : '';
         this.findFormLoaded.program = true;
-        setTimeout(() => {
+        this.timeout(() => {
             angular.element('#programQuery').modal('show');
             openProgramFindForm(this, findFormParams);
         }, 0);
@@ -672,7 +672,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     programFindFormGridClickOK(programRowData) {
         angular.element('#programQuery').modal('hide');
-        if (this.fmeRecord) {
+        if (this.fmeRecord && programRowData && programRowData.length > 0) {
             this.fmeRecord.fmeProgramcode = programRowData[0].programCode;
             this.dataModified();
             this.focusId = "fmeProgramcode";
@@ -682,7 +682,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     openCustomerFindForm() {
         this.findFormLoaded.customer = true;
-        setTimeout(() => {
+        this.timeout(() => {
             angular.element('#customerQuery').modal('show');
             openCustomerFindForm(this);
         }, 0);
@@ -690,7 +690,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     customerFindFormGridClickOK(selectedRow) {
         angular.element('#customerQuery').modal('hide');
-        if (this.fmeRecord) {
+        if (this.fmeRecord && selectedRow && selectedRow.length > 0) {
             this.fmeRecord.customerNumber = selectedRow[0].customer;
             this.dataModified();
             this.focusId = "customerNumber";
@@ -712,13 +712,15 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
-        if (this.findFormLoaded.workSupervisor) {
-            this.fmeRecord.workSupervisor = rows[0].loginId;
-            this.findFormLoaded.workSupervisor = false;
-        } else if (this.findFormLoaded.owner) {
-            this.fmeRecord.owner = rows[0].loginId;
-            this.findFormLoaded.owner = false;
-            this.isOwnerValid = true;
+        if (this.fmeRecord && rows && rows.length > 0) {
+            if (this.findFormLoaded.workSupervisor) {
+                this.fmeRecord.workSupervisor = rows[0].loginId;
+                this.findFormLoaded.workSupervisor = false;
+            } else if (this.findFormLoaded.owner) {
+                this.fmeRecord.owner = rows[0].loginId;
+                this.findFormLoaded.owner = false;
+                this.isOwnerValid = true;
+            }
         }
         this.dataModified();
     }
@@ -739,14 +741,14 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     openSupplierFindForm() {
         this.findFormLoaded.supplier = true;
-        setTimeout(() => {
+        this.timeout(() => {
             angular.element('#supplierQuery').modal('show');
             openSupplierFindForm(this);
         }, 0);
     }
 
     supplierFindFormGridClickOK(supplierRowData) {
-        if (this.fmeRecord) {
+        if (this.fmeRecord && supplierRowData) {
             this.fmeRecord.fmeSupplier = supplierRowData.supplierNumber;
             this.fmeRecord.siteCode = supplierRowData.siteCode;
             this.updateSiteCode(false);
