@@ -1,4 +1,4 @@
-// LINT_TAG F9E8E9A69C5791D3F7FFBBD7CFE8A098FC236BBB1C751B4F83D031D2AFEEDC3C
+// LINT_TAG BC25336D714389B397253A42F380B18E938BD1D3AEBFE731F036460C007722E2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7831,6 +7831,7 @@ class ShopFloorExecutionController extends ComponentController {
                     dataGrid.selectRowsByIndexes(index);
                 }
             }
+            self.loadLowerLevelCommentAttachments(dataGrid.getSelectedRowsData()[0]);
         }, 300);
     }
 
@@ -8366,13 +8367,16 @@ class ShopFloorExecutionController extends ComponentController {
                 "mtsn":         lowerLevelData.llCustMtsn,
                 "businessUnit": this.userData.businessUnit
             };
-            if (upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0) {
+            if (upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0
+                && !lowerLevelData.llcustTextLoaded) {
                 this.tcDetailService.getMemoText(upperLevelTextReqDto)
                     .then(data => {
                         this.lowerLevelComments = data.text;
+                        lowerLevelData.llcustText = data.text;
+                        lowerLevelData.llcustTextLoaded = true;
                     });
             } else {
-                this.lowerLevelComments = '';
+                this.lowerLevelComments = lowerLevelData.llcustText;
             }
         }
     }
@@ -8384,6 +8388,7 @@ class ShopFloorExecutionController extends ComponentController {
             row.isModified = true;
             row.isLowerLevelTextRevised = true;
             row.llcustText = this.lowerLevelComments;
+            this.traceabilityEdited = true;
         }
     }
 
@@ -8393,6 +8398,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (row != null) {
             row.isModified = true;
             row.attachmentGrp = attachmentGrp;
+            this.traceabilityEdited = true;
         }
     }
 
