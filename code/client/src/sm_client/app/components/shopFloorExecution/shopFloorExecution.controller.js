@@ -1,4 +1,4 @@
-// LINT_TAG 39E28B99C91D581C33700AA17988C670DBFC061B35929C556A57F67E0D7E498D
+// LINT_TAG D17F0E2795087E7603021F94B95CDDAFCFFE269DE73F7A7D3C95B4E8199580A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6946,7 +6946,7 @@ class ShopFloorExecutionController extends ComponentController {
                         angular.element('#warningMessageTcDetail').modal('show');
                     } else {
                         let materialAllocationList = data.materialAllocationList;
-                        if (this.partNumberRecordWithExtention.cureType == 'Multiple Cure') {
+                        if (this.partNumberRecordWithExtention && this.partNumberRecordWithExtention.cureType == 'Multiple Cure') {
                             element.promptInvItemNumberGridData = materialAllocationList;
                             this.invItemNumberMultipleSelectGridConfig = this.getInvItemNumberMultipleSelectGridConfig(this);
                             angular.element('#inventoryItemAllocationModal').modal('show');
@@ -7233,7 +7233,7 @@ class ShopFloorExecutionController extends ComponentController {
         let dataGrid = getGridInstance(this.invItemNumberGridContainer + element.elementId);
         if (dataGrid) {
             let selectedRow = dataGrid.getSelectedRowsData();
-            return (selectedRow && selectedRow.length && this.partNumberRecordWithExtention.cureType == 'Multiple Cure') &&
+            return (selectedRow && selectedRow.length && this.partNumberRecordWithExtention && this.partNumberRecordWithExtention.cureType == 'Multiple Cure') &&
                 !this.objectIsEmpty(this.domain.currentSelectedBatch) && this.domain.currentSelectedBatch.batchNumber;
         }
         return false;
@@ -7322,19 +7322,21 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     loadPartNumberRecord() {
-        let params = {
-            "partNumber":   this.domain.selectedWorkOrderData.partNumber,
-            "businessUnit": this.userData.businessUnit
-        };
-        return this.dataService.getItemMaster(params).then(result => result.data)
-            .then(data => {
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#warningMessageTcDetail').modal('show');
-                } else {
-                    this.partNumberRecordWithExtention = data.itemMaster;
-                }
-            });
+        if (!this.isNullOrEmpty(this.domain.selectedWorkOrderData.partNumber)) {
+            let params = {
+                "partNumber":   this.domain.selectedWorkOrderData.partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getItemMaster(params).then(result => result.data)
+                .then(data => {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMessageTcDetail').modal('show');
+                    } else {
+                        this.partNumberRecordWithExtention = data.itemMaster;
+                    }
+                });
+        }
     }
 
     viewPastResultsEvent() {
