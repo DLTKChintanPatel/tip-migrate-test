@@ -1,4 +1,4 @@
-// LINT_TAG F500454F44812A3CD4584DFF97EC96235BC3854872C6DE8850251D39AB00FC1F
+// LINT_TAG BCC6C4590D0EB0AE354A19E9ED24B3A85B2821529B6F3074BC6796761F10CBDF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -94,6 +94,8 @@ import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -262,6 +264,12 @@ public class FailureModeEffectsService extends BaseDAO {
             } else {
                 fmeRecord.setFmeViewOnly(Boolean.FALSE);
             }
+        }
+
+        if(request.getShowLine() == null || !request.getShowLine()) {
+            //Remove the Duplicates
+            HashSet<Pair<Long, String>> seen = new HashSet<>();
+            fmeRecords.removeIf(e -> !seen.add(new ImmutablePair<>(e.getFmesn(), e.getBusinessUnit())));
         }
 
         response.setFmeResultDTOList(fmeRecords);
@@ -556,11 +564,6 @@ public class FailureModeEffectsService extends BaseDAO {
                 memosDAO.updateMemo(session, "FME", req.getProcessingCommentText(), fmeRecordToSave.getBusinessUnit(), 0L)
             );
         }
-//        if("T".equals(fmeRecordToSave.getIsRiskTextRevised())) {
-//            fmeRecordToSave.setRiskMtsn(
-//                memosDAO.updateMemo(session, "FME", req.getRiskAssessmentCommentText(), fmeRecordToSave.getBusinessUnit(), 0L)
-//            );
-//        }
         if("T".equals(fmeRecordToSave.getIsClosureTextRevised())) {
             fmeRecordToSave.setClosureMtsn(
                 memosDAO.updateMemo(session, "FME", req.getClosureCommentText(), fmeRecordToSave.getBusinessUnit(), 0L)
@@ -645,12 +648,8 @@ public class FailureModeEffectsService extends BaseDAO {
             fmeRecord.setIsApprovalTextRevised("F");
             fmeRecord.setIsClosureAttachmentRevised("F");
             fmeRecord.setIsClosureTextRevised("F");
-//            fmeRecord.setIsRiskAttachmentRevised("F");
-//            fmeRecord.setIsRiskTextRevised("F");
-//            fmeRecord.setRiskCompleted("F");
             fmeRecord.setTaskPlanComplete("F");
             fmeRecord.setFmeDocumentCompleted("F");
-//            fmeRecord.setRiskMtsn(0L);
             fmeRecord.setApprovalMtsn(0L);
             fmeRecord.setRevision(0);
         }
@@ -920,9 +919,6 @@ public class FailureModeEffectsService extends BaseDAO {
                                                        FmeProcessStatusRequestDTO req, boolean noApprovalsExists) {
         switch (nextStatus) {
             case "WA":
-//                if(!"T".equals(fmeRecord.getRiskCompleted())) {
-//                    return "THIS_DOCUMENT_CANNOT_BE_PROCESSED_TO_WAITING_APPROVAL_AS_RISK_ASSESSMENT_LEVEL_IS_NOT_CHECKED";
-//                }
                 if(noApprovalsExists && isNullorEmpty(req.getApprovalOrLoginId())) {
                     return "REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS"; // special message that will prompt for reassign form
                 }
@@ -944,6 +940,18 @@ public class FailureModeEffectsService extends BaseDAO {
         return null;
     }
 
+    private boolean isTaskPlansComplete(Session session, FmeProcessStatusRequestDTO req) {
+        List<FmeTaskPlan> fmeTaskPlanList = fmeTaskPlanDAO.getFmeTaskPlanListByFmesn(session, req.getBusinessUnit(), req.getFmesn());
+        boolean allComplete = true;
+        for(FmeTaskPlan fmeTaskPlan : fmeTaskPlanList) {
+            if(isNull(fmeTaskPlan.getDateCompleted())) {
+                allComplete = false;
+                break;
+            }
+        }
+        return allComplete;
+    }
+
     @Transactional
     public FmeCreateOrUpdateResponseDTO processToNextStatus(FmeProcessStatusRequestDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
@@ -960,51 +968,55 @@ public class FailureModeEffectsService extends BaseDAO {
         String currentStatus = fmeRecord.getFmeStatus();
         String nextStatus = getNextStatusForFme(fmeRecord.getFmeStatus());
         List<FmeTypeApprGroupRelDTO> approvalsList = new ArrayList<>();
-        if ("WA".equals(nextStatus)) {
-            approvalsList = fmeTypeDAO.getFmeTypeApprGroupRelList(typeHist.getType(), buList);
-        }
-        if (isAllowedToProcessFmeRecord(currentStatus, fmePwAdmin) && !isNullorEmpty(nextStatus)) {
-            String errorMsg = this.validateFmeRecord(session, fmeRecord, typeHist, true, false);
-            if (!isNullorEmpty(errorMsg)) {
-                response.setValidationFailed(true);
-            } else {
-                errorMsg = this.validateFmeRecordProcessToNextStatus(session, nextStatus, fmeRecord, req,
-                        (approvalsList == null || approvalsList.isEmpty()));
-            }
-            if (!isNullorEmpty(errorMsg)) {
-                response.setMessage(errorMsg);
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setApprovalOrLoginIdRequired("REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS".equals(errorMsg));
-            } else {
-                fmeRecord.setWhoModified(userInfo.getLoginId());
-                fmeRecord.setDateModified(currentDate);
-                fmeRecord.setRevision(fmeRecord.getRevision() + 1);
-                fmeRecord.setFmeStatus(nextStatus);
-
-                populateProcessDateBasedOnStatus(fmeRecord, nextStatus, currentDate);
-                populateDataForNextFmeStatus(session, fmeRecord, typeHist, req, nextStatus, approvalsList);
-                if (req.getFmeApprList() == null || req.getFmeApprList().isEmpty()) {
-                    req.setFmeApprList(failureModeEffectsDAO.getApprovalsForFmeRecord(session, fmeRecord.getFmesn(), fmeRecord.getBusinessUnit(), false));
-                }
-                Set<String> emailSentToLogins = new HashSet<>(); //NOPMD
-                if (req.isReassignFmeRecord()) {
-                    emailSentToLogins = populateReassignFieldsAndSendEmail(fmeRecord, typeHist, req.getReassignTo(), req.getReassignToCcLoginId(), //NOPMD
-                            req.getReassignCommentText(), true, true, req.getFmeApprList());
-                } else {
-                    setEscalationFields(typeHist, fmeRecord);
-                }
-                failureModeEffectsDAO.updateFmeRecord(session, fmeRecord);
-                updateActionHistory(session, fmeRecord, fmeRecord.getBusinessUnit(), fmeRecord.getFmeWhoResp(), nextStatus,
-                        currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
-                session.flush();
-                notificationTemplateService.sendFmeSubscriptionEmailsWhileProcessing(fmeRecord, "", nextStatus, emailSentToLogins); //TODO: Add notification template support
-                if (populateResponse) {
-                    response.setFmeData(getFmeDataForFmeRecord(session, fmeRecord, typeHist, buList));
-                    response.setFmeListRow(getFmeListResultDTOForFmesn(session, fmeRecord, req.getConditions(), fmeRecord.getBusinessUnit(), buList));
-                }
-            }
+        if(!isTaskPlansComplete(session, req)) {
+            response.setMessage("RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_TASK_PLANNING_RECORDS_HAVE_NOT_BEEN_COMPLETED");
         } else {
-            response.setMessage("THIS_DOCUMENT_CANNOT_BE_PROCESSED_FROM_THE_CURRENT_STATUS");
+            if ("WA".equals(nextStatus)) {
+                approvalsList = fmeTypeDAO.getFmeTypeApprGroupRelList(typeHist.getType(), buList);
+            }
+            if (isAllowedToProcessFmeRecord(currentStatus, fmePwAdmin) && !isNullorEmpty(nextStatus)) {
+                String errorMsg = this.validateFmeRecord(session, fmeRecord, typeHist, true, false);
+                if (!isNullorEmpty(errorMsg)) {
+                    response.setValidationFailed(true);
+                } else {
+                    errorMsg = this.validateFmeRecordProcessToNextStatus(session, nextStatus, fmeRecord, req,
+                            (approvalsList == null || approvalsList.isEmpty()));
+                }
+                if (!isNullorEmpty(errorMsg)) {
+                    response.setMessage(errorMsg);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    response.setApprovalOrLoginIdRequired("REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS".equals(errorMsg));
+                } else {
+                    fmeRecord.setWhoModified(userInfo.getLoginId());
+                    fmeRecord.setDateModified(currentDate);
+                    fmeRecord.setRevision(fmeRecord.getRevision() + 1);
+                    fmeRecord.setFmeStatus(nextStatus);
+
+                    populateProcessDateBasedOnStatus(fmeRecord, nextStatus, currentDate);
+                    populateDataForNextFmeStatus(session, fmeRecord, typeHist, req, nextStatus, approvalsList);
+                    if (req.getFmeApprList() == null || req.getFmeApprList().isEmpty()) {
+                        req.setFmeApprList(failureModeEffectsDAO.getApprovalsForFmeRecord(session, fmeRecord.getFmesn(), fmeRecord.getBusinessUnit(), false));
+                    }
+                    Set<String> emailSentToLogins = new HashSet<>(); //NOPMD
+                    if (req.isReassignFmeRecord()) {
+                        emailSentToLogins = populateReassignFieldsAndSendEmail(fmeRecord, typeHist, req.getReassignTo(), req.getReassignToCcLoginId(), //NOPMD
+                                req.getReassignCommentText(), true, true, req.getFmeApprList());
+                    } else {
+                        setEscalationFields(typeHist, fmeRecord);
+                    }
+                    failureModeEffectsDAO.updateFmeRecord(session, fmeRecord);
+                    updateActionHistory(session, fmeRecord, fmeRecord.getBusinessUnit(), fmeRecord.getFmeWhoResp(), nextStatus,
+                            currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
+                    session.flush();
+                    notificationTemplateService.sendFmeSubscriptionEmailsWhileProcessing(fmeRecord, "", nextStatus, emailSentToLogins); //TODO: Add notification template support
+                    if (populateResponse) {
+                        response.setFmeData(getFmeDataForFmeRecord(session, fmeRecord, typeHist, buList));
+                        response.setFmeListRow(getFmeListResultDTOForFmesn(session, fmeRecord, req.getConditions(), fmeRecord.getBusinessUnit(), buList));
+                    }
+                }
+            } else {
+                response.setMessage("THIS_DOCUMENT_CANNOT_BE_PROCESSED_FROM_THE_CURRENT_STATUS");
+            }
         }
         return response;
     }
@@ -1452,13 +1464,13 @@ public class FailureModeEffectsService extends BaseDAO {
             }
         }
 
-//        if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskComplete())) {
+        if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskComplete())) {
 //            taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), (int)taskPlanFromReq.getDaysRequired(), taskPlanFromReq.getBusinessUnit()));
-//            if (fmeType.getEscNotifyWp() != null) {
-//                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), fmeType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
-//            }
+            if (fmeType.getEscNotifyWp() != null) { //NOPMD
+                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), fmeType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+            }
 //            taskPlanFromReq.setScheduledStartDate(dateToday);
-//        }
+        }
     }
 
 //    private void updateTaskPlanMemoText(FmeTaskPlanDTO taskPlan, boolean isNew) {

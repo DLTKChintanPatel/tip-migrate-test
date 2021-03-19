@@ -1,4 +1,4 @@
-// LINT_TAG 3AD8B125D8E676D3B86EDC66956C0A3F834AB83AEA0CC046EADE4E3308355198
+// LINT_TAG F770F632125C9ABB889E6DD93997AE1E888F1F86F4BFD94C73C1EFC1ED320272
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -42,6 +42,7 @@ public class FmeTaskPlanHist extends DomainBase {
     private Date dateExtended;
     private String extendedBy;
     private Date nextEscDate;
+    private Date lastEscDate;
     private String lastEscLoginid;
 //    private long daysRequired;
     private Long taskSequence;
@@ -374,4 +375,12 @@ public class FmeTaskPlanHist extends DomainBase {
 //    public void setDaysRequired(long daysRequired) {
 //        this.daysRequired = daysRequired;
 //    }
+
+    public Date getLastEscDate() {
+        return lastEscDate;
+    }
+
+    public void setLastEscDate(Date lastEscDate) {
+        this.lastEscDate = lastEscDate;
+    }
 }

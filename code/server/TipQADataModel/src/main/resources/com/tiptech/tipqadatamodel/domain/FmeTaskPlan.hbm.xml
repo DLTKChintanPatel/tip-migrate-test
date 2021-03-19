@@ -186,6 +186,11 @@
                 <comment>Date Next Escalation: The next date the system will send either a Warn the User email or a Supervisory Overdue Action email.</comment>
             </column>
         </property>
+        <property name="lastEscDate" type="timestamp">
+            <column name="LAST_ESC_DATE" length="7">
+                <comment>Date Last Escalation: The last date the system sent either a Warn the User email or a Supervisory Overdue Action email.</comment>
+            </column>
+        </property>
         <property name="lastEscLoginid" type="string">
             <column name="LAST_ESC_LOGINID" length="8">
                 <comment>The last Login ID that was sent an escalation message on this document. This field will be null until the first escalation occurs.</comment>

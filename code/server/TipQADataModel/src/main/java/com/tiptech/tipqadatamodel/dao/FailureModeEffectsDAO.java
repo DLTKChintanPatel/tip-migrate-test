@@ -1,4 +1,4 @@
-// LINT_TAG F467585EDB631D676193FFB74FFD89F889EC691986C7953AC922058E576845C4
+// LINT_TAG 2AD51FD45F9BFC14F8E69A899CC88BAECFF5F91507A851A49885822958B539E4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -107,7 +107,52 @@ public class FailureModeEffectsDAO extends BaseDAO {
             sql.append("    FME_RECORD.DATE_MODIFIED, \n");
             sql.append("    FME_RECORD.BUSINESS_UNIT, \n");
             sql.append("    FME_RECORD.DUE_DATE, \n");
-            sql.append("    FME_RECORD.OWNER \n");
+            sql.append("    FME_RECORD.OWNER, \n");
+            sql.append("    FME_RECORD.SCHEDULE_STATUS, \n");
+            sql.append("    FME_TASK_PLAN.FME_TASK_PLAN_PK, \n");
+            sql.append("    FME_TASK_PLAN.TPSN, \n");
+            sql.append("    FME_TASK_PLAN.ITEM, \n");
+            sql.append("    FME_TASK_PLAN.FUNCTIONS, \n");
+            sql.append("    FME_TASK_PLAN.REQUIREMENTS, \n");
+            sql.append("    FME_TASK_PLAN.FAILURE_MODE, \n");
+            sql.append("    FME_TASK_PLAN.EFFECTS, \n");
+            sql.append("    FME_TASK_PLAN.SEVERITY, \n");
+            sql.append("    FME_TASK_PLAN.CLASS, \n");
+            sql.append("    FME_TASK_PLAN.CAUSES, \n");
+            sql.append("    FME_TASK_PLAN.PREVENTION_CONTROL, \n");
+            sql.append("    FME_TASK_PLAN.OCCURRENCE, \n");
+            sql.append("    FME_TASK_PLAN.DETECTION_CONTROL, \n");
+            sql.append("    FME_TASK_PLAN.DETECTION, \n");
+            sql.append("    FME_TASK_PLAN.CA_REQUIRED, \n");
+            sql.append("    FME_TASK_PLAN.CANUMBER, \n");
+            sql.append("    FME_TASK_PLAN.RPN, \n");
+            sql.append("    FME_TASK_PLAN.ACTION, \n");
+            sql.append("    FME_TASK_PLAN.RE_EVAL_SEVERITY, \n");
+            sql.append("    FME_TASK_PLAN.RE_EVAL_OCCURRENCE, \n");
+            sql.append("    FME_TASK_PLAN.RE_EVAL_DETECTION, \n");
+            sql.append("    FME_TASK_PLAN.RE_EVAL_RPN, \n");
+            sql.append("    FME_TASK_PLAN.TASK_COMPLETE, \n");
+            sql.append("    FME_TASK_PLAN.DATE_COMPLETED, \n");
+            sql.append("    FME_TASK_PLAN.COMPLETED_BY, \n");
+            sql.append("    FME_TASK_PLAN.REVISION, \n");
+            sql.append("    FME_TASK_PLAN.WHO_MODIFIED, \n");
+            sql.append("    FME_TASK_PLAN.DATE_MODIFIED, \n");
+            sql.append("    FME_TASK_PLAN.ASSIGN_TO, \n");
+            sql.append("    FME_TASK_PLAN.DATE_ACTION_DUE, \n");
+            sql.append("    FME_TASK_PLAN.DATE_EXTENDED, \n");
+            sql.append("    FME_TASK_PLAN.EXTENDED_BY, \n");
+            sql.append("    FME_TASK_PLAN.NEXT_ESC_DATE, \n");
+            sql.append("    FME_TASK_PLAN.LAST_ESC_LOGINID, \n");
+            sql.append("    FME_TASK_PLAN.LAST_ESC_DATE, \n");
+            sql.append("    FME_TASK_PLAN.TASK_SEQUENCE, \n");
+            sql.append("    FME_TASK_PLAN.ESCSN, \n");
+            sql.append("    FME_TYPE_HIST.RISK_PRIORITY_MED_THRES, \n");
+            sql.append("    FME_TYPE_HIST.RISK_PRIORITY_HIGH_THRES, \n");
+            sql.append("    FME_TYPE_HIST.RISK_PRIORITY_EXTR_THRES, \n");
+            sql.append("    FME_TYPE_HIST.RISK_PRIORITY_LOW_COLOR, \n");
+            sql.append("    FME_TYPE_HIST.RISK_PRIORITY_MED_COLOR, \n");
+            sql.append("    FME_TYPE_HIST.RISK_PRIORITY_HIGH_COLOR, \n");
+            sql.append("    FME_TYPE_HIST.RISK_PRIORITY_EXTR_COLOR");
 
             // handle selection additions here
             // TODO: we are not handling custom data in query builder properly
@@ -121,9 +166,15 @@ public class FailureModeEffectsDAO extends BaseDAO {
             sql.append(" \n");
 
             sql.append("FROM FME_RECORD \n");
+            sql.append("INNER JOIN FME_TYPE_HIST ON FME_TYPE_HIST.\"TYPE\" = FME_RECORD.FME_TYPE \n");
+            sql.append("       AND FME_TYPE_HIST.TYPE_REV = FME_RECORD.TYPE_REV \n");
+            sql.append("       AND FME_TYPE_HIST.BUSINESS_UNIT = FME_RECORD.BUSINESS_UNIT \n");
             for ( String join : qOptions.getJoins() ) {
                 sql.append(join);
                 sql.append("\n");
+            }
+            if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN FME_TASK_PLAN ")) {
+                sql.append("LEFT JOIN FME_TASK_PLAN FME_TASK_PLAN ON FME_RECORD.FMESN = FME_TASK_PLAN.FMESN AND FME_RECORD.BUSINESS_UNIT = FME_TASK_PLAN.BUSINESS_UNIT \n");
             }
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (FME_RECORD.FME_WHO_RESP = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (FME_RECORD.FME_INSPECTOR = AC_IDS2.LOGINID) \n");

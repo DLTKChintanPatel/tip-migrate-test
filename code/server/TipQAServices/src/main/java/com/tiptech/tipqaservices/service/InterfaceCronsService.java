@@ -1,4 +1,4 @@
-// LINT_TAG 143C085DC12DC01105F084BF23316E9780B1E9BFB183DE11C7D7DA6F4CAAAA3E
+// LINT_TAG 7A04F08EADB7FD701DD417ED14A0A16309FC2D3D1B1110138BF48C45B83D6846
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2570,6 +2570,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             fmeTaskPlan.setNextEscDate(nextDateInRange.calculateNextDate(currentDate,
                                     escOverdue.intValue(),
                                     fmeTaskPlan.getBusinessUnit()));
+                            fmeTaskPlan.setLastEscDate(currentDate);
                             fmeTaskPlan.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
                         }
                     }
@@ -2605,6 +2606,7 @@ public class InterfaceCronsService extends InterfaceERPService {
 
     private void clearEscFieldsForFmeTaskPlan(FmeTaskPlan fmeTaskPlan) {
         fmeTaskPlan.setNextEscDate(null);
+        fmeTaskPlan.setLastEscDate(null);
         fmeTaskPlan.setLastEscLoginid(null);
     }
 

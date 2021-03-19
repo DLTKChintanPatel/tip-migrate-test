@@ -1,4 +1,4 @@
-// LINT_TAG D10F974A0F636B8806776371D2F23391BB665F8893F9CC1056E2AC8AE3012BA0
+// LINT_TAG 77A7BEC1C80C3B2A3B9AB07AD839AC7BD25E59C9FE21F7C0119E16A17B42B00D
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -126,5 +126,12 @@ public class FmeTaskPlanDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "fmesn", fmesn));
         return queryList(FmeTaskPlan.class, conditions);
+    }
+
+    public List<FmeTaskPlan> getFmeTaskPlanListByFmesn(Session session, String businessUnit, Long fmesn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "fmesn", fmesn));
+        return queryList(FmeTaskPlan.class, conditions, session);
     }
 }
