@@ -132,6 +132,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 "businessUnit":         this.userData.businessUnit,
                 'planNumber':           this.domain.currentOperationInfo.woOperationStepRecord.planNumber,
                 'planRevision':         this.domain.currentOperationInfo.woOperationStepRecord.planRevision,
+                'checkChangeEventNumber':   this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(),
+                "changeEventNumber":      this.isCurrentSelectedWorkOrderInProcessOfChangeEvent() ? this.domain.selectedWorkOrderData.changeEventNum - 1: this.domain.selectedWorkOrderData.changeEventNum,
                 'isFromSFEInstruction': true
             };
 

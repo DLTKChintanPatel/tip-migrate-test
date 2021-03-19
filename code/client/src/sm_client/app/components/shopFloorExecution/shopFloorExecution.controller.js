@@ -398,8 +398,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     processWOAfterNotification(data) {
-        this.setCurrentWorkOrderReadOnly(data);
         if (this.domain.selectedWorkOrderData.workOrder == data.workOrder && !this.isNotificationOlderThanWorkOrder(data, this.domain.selectedWorkOrderData)) {
+            this.setCurrentWorkOrderReadOnly(data);
             if (data.forApprStatus) {
                 this.domain.selectedWorkOrderData.planApprovalStatus = 'APPROVED';
             } else if (data.fromChangeEvent) {
@@ -412,8 +412,23 @@ class ShopFloorExecutionController extends ComponentController {
                 this.domain.selectedWorkOrderData.routeRev = data.routingRev;
             }
         }
-        this.updateOtherWorkOrdersOnNotificationArrived(data);
-        this.refreshCurrentData(true);
+        if (this.domain.current.gridResults) {
+            this.domain.current.gridResults.forEach(workOrderObj => {
+                if (workOrderObj.workOrder ==  data.workOrder && workOrderObj.businessUnit == data.businessUnit && !this.isNotificationOlderThanWorkOrder(data, workOrderObj)) {
+                    if (data.forApprStatus) {
+                        workOrderObj.planApprovalStatus = 'APPROVED';
+                    } else if (data.fromChangeEvent) {
+                        workOrderObj.planApprovalStatus = 'NEW';
+                    }
+                    if (data.routingRev && workOrderObj.routeRev < data.routingRev) {
+                        workOrderObj.routeRev = data.routingRev;
+                    }
+                    if (!this.isNullOrUndefined(data.changeEventNum)) {
+                        workOrderObj.changeEventNum = data.changeEventNum;
+                    }
+                }
+            });
+        }
     }
 
     getMessageForChangedOperationSteps(updatedSteps) {
@@ -438,6 +453,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.domain.selectedWorkOrderData.workOrder == data.workOrder
                 && this.domain.selectedWorkOrderData.businessUnit == data.businessUnit
                 && this.$state.current.name.includes("app.shopfloorexecution")) {
+                this.processWOAfterNotification(data);
                 if (data.fromChangeEvent || data.forApprStatus) {
                     let message = data.forApprStatus ? this.vari[0].WORK_INST_HAS_BEED_UPDATED : this.vari[0].WORK_INST_IS_BEING_CHANGED;
                     message = message.replace('%wo%', data.workOrder);
@@ -448,7 +464,7 @@ class ShopFloorExecutionController extends ComponentController {
                             message += this.getMessageForChangedOperationSteps(data.updatedSteps);
                         }
                         this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.processWOAfterNotification(data);
+                            this.refreshCurrentData(true);
                         });
                     }
                 } else {
@@ -467,42 +483,22 @@ class ShopFloorExecutionController extends ComponentController {
                                 warningPromise = this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                             warningPromise.then(() => {
-                                this.processWOAfterNotification(data);
+                                this.refreshCurrentData(true);
                                 this.stepOrderChangeNotification = true;
                             });
                         } else {
-                            this.processWOAfterNotification(data);
+                            this.refreshCurrentData(true);
                         }
                     }
                 }
             } else if (this.$state.current.name.includes("app.shopfloorexecution")) {
-                this.updateOtherWorkOrdersOnNotificationArrived(data);
+                this.processWOAfterNotification(data);
             }
         }
     }
 
     isNotificationOlderThanWorkOrder(notificationData, workOrderObj) {
         return notificationData.routingRev && workOrderObj.routeRev > notificationData.routingRev;
-    }
-
-    updateOtherWorkOrdersOnNotificationArrived(data) {
-        if (this.domain.current.gridResults) {
-            this.domain.current.gridResults.forEach(workOrderObj => {
-                if (workOrderObj.workOrder ==  data.workOrder && workOrderObj.businessUnit == data.businessUnit && !this.isNotificationOlderThanWorkOrder(data, workOrderObj)) {
-                    if (data.forApprStatus) {
-                        workOrderObj.planApprovalStatus = 'APPROVED';
-                    } else if (data.fromChangeEvent) {
-                        workOrderObj.planApprovalStatus = 'NEW';
-                    }
-                    if (data.routingRev && workOrderObj.routeRev < data.routingRev) {
-                        workOrderObj.routeRev = data.routingRev;
-                    }
-                    if (!this.isNullOrUndefined(data.changeEventNum)) {
-                        workOrderObj.changeEventNum = data.changeEventNum;
-                    }
-                }
-            });
-        }
     }
 
     setCurrentWorkOrderReadOnly(data) {
