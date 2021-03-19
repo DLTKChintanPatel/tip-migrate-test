@@ -1,4 +1,4 @@
-// LINT_TAG 9923CF3B9DC50696BB2D3C5D38D3696B5A667B6F8A6CE447FE9E2847717EBA87
+// LINT_TAG B29EF9F7F08976BC5DF07C418723B86BC227BE3338CCC10B86255487113563A6
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -24,6 +24,13 @@ class TcListController extends TraceableConfigurationController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.isScreenViewOnly = this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType != "E";
         this.traceableConfigurationService = traceableconfigurationservice;
+
+        if (this.domain.tcListLoadedFromSFE != this.domain.isShopFloorTc) {
+            this.domain.tcList = [];
+            this.domain.tcSelectedRow = null;
+            this.domain.allSelectedListRows = [];
+            this.domain.tcListLoadedFromSFE = this.domain.isShopFloorTc;
+        }
 
         var self = this;
 
@@ -186,7 +193,7 @@ class TcListController extends TraceableConfigurationController {
             "mode": 'row'
         };
         gridConfig.selection = {
-            "mode": 'single'
+            "mode": 'multiple'
         };
         gridConfig['paging'] = {
             "enabled": false,
@@ -231,6 +238,16 @@ class TcListController extends TraceableConfigurationController {
                     self.mapSource.load().done(function (items) {
                         self.domain.currentGridResults = items;
                         self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.tcSelectedRow);
+                        if (self.domain.currentRecordIndex == -1) {
+                            if (self.domain.currentGridResults.length > 0) {
+                                self.domain.currentRecordIndex = 0;
+                                self.loadChangedTcRecord();
+                            } else {
+                                let keys = e.component.getSelectedRowKeys();
+                                e.component.deselectRows(keys);
+                                self.domain.tcSelectedRow = null;
+                            }
+                        }
                     });
                 }
             }
@@ -252,10 +269,15 @@ class TcListController extends TraceableConfigurationController {
                         "ulRev":    e.key.ulRev,
                         "partDesc": e.key.partDescription
                     });
-                    e.component.selectRows(e.key, false);
+                    e.component.selectRows(e.key, true);
                 }
             }
         };
+
+        gridConfig.onSelectionChanged = (e) => {
+            self.domain.allSelectedListRows = e.selectedRowsData;
+        };
+
         gridConfig.stateStoring = initGridStateStoring( this, this.tcListGridContainer, this.tcListConfigGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.tcListGridContainer, this.tcListConfigGenericName, this.gridConfigList, this.vari[0] );
@@ -517,9 +539,13 @@ class TcListController extends TraceableConfigurationController {
     }
 
     getTcCompletionApprovalGridData() {
+        let snUpperLevelPkList = this.domain.allSelectedListRows.map(row => row.snUpperLevelPk);
+
         let params = {
-            "businessUnit": this.userData.businessUnit
+            "businessUnit":       this.userData.businessUnit,
+            "snUpperLevelPkList": snUpperLevelPkList
         };
+
         this.tcListService.getTcCompletionApprovalRecords(params).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
