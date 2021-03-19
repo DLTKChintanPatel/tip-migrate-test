@@ -201,10 +201,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.isToleranceTypeCustom = false;
         this.accountabilityValues = [
             { "label": "", "value": "" },
+            { "label": "A - Acceptance Report", "value": "A" },
             { "label": "C - Characteristic", "value": "C" },
-            { "label": "P - Product", "value": "P" },
             { "label": "F - Functional Test", "value": "F" },
-            { "label": "A - Acceptance Report", "value": "A" }
+            { "label": "P - Product", "value": "P" }
         ];
         this.critRecord = this.ipcommoncriteriadomain.modifiedCritRecord ? angular.copy( this.ipcommoncriteriadomain.modifiedCritRecord ) : angular.copy( this.ipcommoncriteriadomain.selectedListRow );
         if ( this.critRecord ) {
@@ -949,10 +949,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         if (!this.accountabilityValues) {
             this.accountabilityValues = [
                 { "label": "", "value": "" },
+                { "label": "A - Acceptance Report", "value": "A" },
                 { "label": "C - Characteristic", "value": "C" },
-                { "label": "P - Product", "value": "P" },
                 { "label": "F - Functional Test", "value": "F" },
-                { "label": "A - Acceptance Report", "value": "A" }
+                { "label": "P - Product", "value": "P" }
             ];
         }
         this.ipcommoncriteriadomain.doCreateNew = false;
