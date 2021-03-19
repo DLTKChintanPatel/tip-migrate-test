@@ -1,4 +1,4 @@
-// LINT_TAG BC25336D714389B397253A42F380B18E938BD1D3AEBFE731F036460C007722E2
+// LINT_TAG 52CF03C7D51D9F2EC0C9EBD5D2A33D53F2C8D1EC56783C078EA5715F72DEDD3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6547,7 +6547,7 @@ class ShopFloorExecutionController extends ComponentController {
                         // possible new batch recrods send batch update.
                         if (this.objectIsEmpty(groupManagementInfo)) {
                             this.domain.batchInfoFetchedAfterSaving = true;
-                            this.scope.$broadcast('OPERATION_CHANGED', {doNotResetBatch : true});
+                            this.scope.$broadcast('OPERATION_CHANGED', { "doNotResetBatch": true });
                         }
                     }
                 });
