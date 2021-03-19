@@ -3120,6 +3120,9 @@ public class InspectionService {
             ipRecord.setInspBy(req.getInspBy() );
             ipRecord.setDateModified( currentDBDate );
             ipRecord.setAttachmentGrp(req.getInspectorAttachment());
+            ipRecord.setDateInsp(req.getDateInsp());
+            ipRecord.setCountry(req.getCountry());
+            ipRecord.setAdditionalChanges(req.getAdditionalChanges());
             if(req.isRemarksUpdated()){
                 ipRecord.setLotResultMtsn(memoService.saveMemo("IP", req.getBusinessUnit(), req.getInspectorRemarks(), ipRecord.getLotResultMtsn()));
             }
