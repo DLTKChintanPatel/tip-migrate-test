@@ -1,4 +1,4 @@
-// LINT_TAG 3FF31BA0E85A231225927AFEF1C32F649C2164695CEB0C39456A5F0CF5DE38C0
+// LINT_TAG AF7983E45FA41501777240365FC8E15F1854791C41D70190CF5BC508921774E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstReviewHistDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
@@ -96,6 +97,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
+import com.tiptech.tipqadatamodel.dto.AdditionalParamsToFetchInstruction;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -528,6 +530,9 @@ public class ShopFloorService {
 
     @Autowired
     private ReportService reportService;
+
+    @Autowired
+    private SnSpecInstDAO snSpecInstDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -1169,6 +1174,29 @@ public class ShopFloorService {
         return response;
     }
 
+    public List<SnSpecInstructions> getWorkInstructionUptoChangeEvent(String workOrder,
+                                                                      List<String> businessUnits,
+                                                                      long changeEventNum,
+                                                                      AdditionalParamsToFetchInstruction additionalParams) {
+        List<SnSpecInstructions> instructions = snSpecInstDAO.getSnSpecInstructionUptoChangeEvent(null, workOrder, businessUnits, changeEventNum, additionalParams);
+        List<SnSpecInstructions> activeInstructions = new ArrayList<>();
+        for(SnSpecInstructions inst: instructions) {
+            if("I".equals(inst.getRStatus())) {
+                // The instruction might deactivated in this change event
+                // or the instruction might be updated in the later change event
+                // Deactivated: if no later revision exists for the instruction
+                // otherwise updated
+                long maxRevision = snSpecInstDAO.maxRevisionOfASpecificInstruction(inst.getSpecInstSn(), inst.getBusinessUnit());
+                if(maxRevision > inst.getSpecInstRev()) {
+                    activeInstructions.add(inst);
+                }
+            } else {
+                activeInstructions.add(inst);
+            }
+        }
+        return activeInstructions;
+    }
+
     public SFEInstructionDataResponseDTO getInstructionData ( SFEInstructionDataRequestDTO req ) throws SQLException {
         SFEInstructionDataResponseDTO response = new SFEInstructionDataResponseDTO();
 
@@ -1192,19 +1220,51 @@ public class ShopFloorService {
         if ( transHist.size() > 0 ) {
             // Work Order, Step Order and Step Order Sub is enough to get Specific Instructions. Hence removing the usage of work order's plan number and plan revision.
             instructions = shopFloorDAO.getSpecificInstructionsInstRel( transHist.get( 0 ), req.getBusinessUnit() , isNull(gWorkOrders) ? req.getPlanNumber() : null, isNull(gWorkOrders) ? req.getPlanRevision() : null);
-        } 
+        }
+        String reqWorkOrder = req.getWorkOrder();
         if(instructions.isEmpty()) {
+            boolean checkChangeEventNumber = (!isNull(gWorkOrders)) && req.isCheckChangeEventNumber() && req.getChangeEventNumber() != null;
+            if(checkChangeEventNumber) {
+                req.setWorkOrder("N/A"); // to handle work order's change event separately, will reset again after the block
+            }
+            AdditionalParamsToFetchInstruction additionalParams = new AdditionalParamsToFetchInstruction(req);
             instructions = shopFloorDAO.getSpecificInstructionsByWo( req, buList );
+            if(checkChangeEventNumber) {
+                instructions.addAll(getWorkInstructionUptoChangeEvent(gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams));
+            }
             if(instructions.isEmpty()){
                 instructions = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getSubStepOrder(), buList, req.getRouteCode(), req.getRouteNumber());
+                if(checkChangeEventNumber) {
+                    // Following the conditions of above function, if any change occurred in above function, please review the below conditions
+                    additionalParams.setPartRevisionAndRoute(req);
+                    additionalParams.setNaPartNumberAllowed(true);
+                    additionalParams.setNaPartRevisionAllowed(true);
+                    instructions.addAll(getWorkInstructionUptoChangeEvent(gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams));
+                }
                 if(instructions.isEmpty()) {
                     instructions = shopFloorDAO.getSpecificInstructionsRoute(req, buList);
+                    if(checkChangeEventNumber) {
+                        // Following the conditions of above function, if any change occurred in above function, please review the below conditions
+                        additionalParams.setAlternateAndMrpRouteRev(req);
+                        additionalParams.setZeroStepOrderAllowed(true);
+                        additionalParams.setNullStepOrderAllowed(true);
+                        additionalParams.setZeroStepOrderSubAllowed(true);
+                        additionalParams.setNullStepOrderSubAllowed(true);
+                        instructions.addAll(getWorkInstructionUptoChangeEvent(gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams));
+                    }
                     if (instructions.isEmpty()) {
                         instructions = shopFloorDAO.getSpecificInstructions(req, buList);
+                        if(checkChangeEventNumber) {
+                            // Following the conditions of above function, if any change occurred in above function, please review the below conditions
+                            additionalParams.setNaRouteCodeAllowed(true);
+                            additionalParams.setNullRouteCodeAllowed(true);
+                            instructions.addAll(getWorkInstructionUptoChangeEvent(gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams));
+                        }
                     }
                 }
             }
         }
+        req.setWorkOrder(reqWorkOrder); // returning the original reference
 
         GOperation operationCode = null;
         if(req.getOpcodeRevision()!=null) {
