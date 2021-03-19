@@ -6923,7 +6923,7 @@ public class InspectionService {
                 // regular criteria
                 IpCriteria crit = inspectionDAO.getIpCriteria(res.getCritSn(), res.getOriginatingBusinessUnit());
 
-                if ("C".equals(crit.getAccountability()) && acceptanceReport == null) {
+                if ("C".equals(crit.getAccountability())) {
                     dto3.setCharNo(crit.getCritCode());
                     dto3.setRefLocation(crit.getReferenceLocation());
                     dto3.setDesignator(crit.getClassification());
@@ -6934,26 +6934,60 @@ public class InspectionService {
                             .collect(Collectors.toList());
                     String toolNums = String.join(", ", toolNumList);
                     dto3.setTooling(toolNums);
-                } else if ("P".equals(crit.getAccountability()) && acceptanceReport == null) {
+                } else if ("P".equals(crit.getAccountability())) {
                     dto.setProcessSpec(res.getProcessSpec());
                     dto.setProcessCategory(res.getProcessCategory());
                     dto.setProcessName(crit.getCritDesc());
                     dto.setCustomerApproval(res.getCustomerApproval());
                 }
-                if ("F".equals(crit.getAccountability()) && functionalTest == null) {
+                if ("F".equals(crit.getAccountability())) {
+                    StringBuilder critFunctionalTest = new StringBuilder();
                     List<IpNumResult> numList = inspectionDAO.getIpNumResultByCrit ( ipsn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
+                    if(crit.getCritDesc() != null) {
+                        critFunctionalTest.append("Description : ").append(crit.getCritDesc());
+                    }
+                    if (crit.getTarget()!= null) {
+                        critFunctionalTest.append(" - Target : ");
+                        if(crit.getTarget().compareTo(BigDecimal.ZERO) != 0) {
+                            critFunctionalTest.append(crit.getTarget());
+                        } else {
+                            critFunctionalTest.append("0");
+                        }
+                    }
                     int idx = 0;
-                    while (functionalTest == null && idx < numList.size()) {
+                    String dataCollection = null;
+                    while (dataCollection == null && idx < numList.size()) {
                         IpNumResult num = numList.get(idx);
                         if (StringUtils.isNotBlank(num.getDataCollection())) {
-                            functionalTest = num.getDataCollection().trim();
+                            dataCollection = num.getDataCollection().trim();
                         }
                         idx += 1;
                     }
+                    if (!isNullorEmpty(dataCollection) ) {
+                        critFunctionalTest.append(" - Data Collection : ").append(dataCollection);
+                    }
+                    if(!isNullorEmpty(functionalTest)) {
+                        functionalTest = functionalTest + ", " + critFunctionalTest.toString();
+                    } else {
+                        functionalTest = critFunctionalTest.toString();
+                    }
                 }
-                if ("A".equals(crit.getAccountability()) && acceptanceReport == null) {
+                if ("A".equals(crit.getAccountability())) {
+                    StringBuilder critAcceptanceReport = new StringBuilder();
+                    if(crit.getCritDesc() != null) {
+                        critAcceptanceReport.append("Description : ").append(crit.getCritDesc());
+                    }
+                    if (crit.getTarget()!= null) {
+                        critAcceptanceReport.append(" - Target : ");
+                        if(crit.getTarget().compareTo(BigDecimal.ZERO) != 0) {
+                            critAcceptanceReport.append(crit.getTarget());
+                        } else {
+                            critAcceptanceReport.append("0");
+                        }
+                    }
                     List<IpNumResult> numList = inspectionDAO.getIpNumResultByCrit ( ipsn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
                     int idx = 0;
+                    String dataCollection = null;
                     while (acceptanceReport == null && idx < numList.size()) {
                         IpNumResult num = numList.get(idx);
                         if (StringUtils.isNotBlank(num.getDataCollection())) {
@@ -6961,12 +6995,20 @@ public class InspectionService {
                         }
                         idx += 1;
                     }
+                    if (!isNullorEmpty(dataCollection) ) {
+                        critAcceptanceReport.append(" - Data Collection : ").append(dataCollection);
+                    }
+                    if(!isNullorEmpty(acceptanceReport)) {
+                        acceptanceReport = acceptanceReport + ", " + critAcceptanceReport.toString();
+                    } else {
+                        acceptanceReport = critAcceptanceReport.toString();
+                    }
                 }
             } else {
                 // common criteria
                 IpCommCrit crit = inspectionDAO.getIpCommonCriteriaByCritCode(res.getCritCode(), res.getOriginatingBusinessUnit());
 
-                if ("C".equals(crit.getAccountability()) && acceptanceReport == null) {
+                if ("C".equals(crit.getAccountability())) {
                     dto3.setCharNo(crit.getCritCode());
                     dto3.setRefLocation(crit.getReferenceLocation());
                     dto3.setDesignator(crit.getClassification());
@@ -6977,33 +7019,75 @@ public class InspectionService {
                             .collect(Collectors.toList());
                     String toolNums = String.join(", ", toolNumList);
                     dto3.setTooling(toolNums);
-                } else if ("P".equals(crit.getAccountability()) && acceptanceReport == null) {
+                } else if ("P".equals(crit.getAccountability())) {
                     dto.setProcessSpec(res.getProcessSpec());
                     dto.setProcessCategory(res.getProcessCategory());
                     dto.setProcessName(crit.getCritDesc());
                     dto.setCustomerApproval(res.getCustomerApproval());
                 }
 
-                if ("F".equals(crit.getAccountability()) && functionalTest == null) {
+                if ("F".equals(crit.getAccountability())) {
+                    StringBuilder critFunctionalTest = new StringBuilder();
                     List<IpNumResult> numList = inspectionDAO.getIpNumResultByCrit ( ipsn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
+                    if(crit.getCritDesc() != null) {
+                        critFunctionalTest.append("Description : ").append(crit.getCritDesc());
+                    }
+                    if (crit.getTarget()!= null) {
+                        critFunctionalTest.append(" - Target : ");
+                        if(crit.getTarget().compareTo(BigDecimal.ZERO) != 0) {
+                            critFunctionalTest.append(crit.getTarget());
+                        } else {
+                            critFunctionalTest.append("0");
+                        }
+                    }
+                    String dataCollection = null;
                     int idx = 0;
-                    while (functionalTest == null && idx < numList.size()) {
+                    while (dataCollection == null && idx < numList.size()) {
                         IpNumResult num = numList.get(idx);
                         if (StringUtils.isNotBlank(num.getDataCollection())) {
-                            functionalTest = num.getDataCollection().trim();
+                            dataCollection = num.getDataCollection().trim();
                         }
                         idx += 1;
                     }
+                    if (!isNullorEmpty(dataCollection) ) {
+                        critFunctionalTest.append(" - Data Collection : ").append(dataCollection);
+                    }
+                    if(!isNullorEmpty(functionalTest)) {
+                        functionalTest = functionalTest + ", " + critFunctionalTest.toString();
+                    } else {
+                        functionalTest = critFunctionalTest.toString();
+                    }
                 }
-                if ("A".equals(crit.getAccountability()) && acceptanceReport == null) {
+                if ("A".equals(crit.getAccountability())) {
+                    StringBuilder critAcceptanceReport = new StringBuilder();
+                    if(crit.getCritDesc() != null) {
+                        critAcceptanceReport.append("Description : ").append(crit.getCritDesc());
+                    }
+                    if (crit.getTarget()!= null) {
+                        critAcceptanceReport.append(" - Target : ");
+                        if(crit.getTarget().compareTo(BigDecimal.ZERO) != 0) {
+                            critAcceptanceReport.append(crit.getTarget());
+                        } else {
+                            critAcceptanceReport.append("0");
+                        }
+                    }
                     List<IpNumResult> numList = inspectionDAO.getIpNumResultByCrit ( ipsn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
                     int idx = 0;
+                    String dataCollection = null;
                     while (acceptanceReport == null && idx < numList.size()) {
                         IpNumResult num = numList.get(idx);
                         if (StringUtils.isNotBlank(num.getDataCollection())) {
                             acceptanceReport = num.getDataCollection().trim();
                         }
                         idx += 1;
+                    }
+                    if (!isNullorEmpty(dataCollection) ) {
+                        critAcceptanceReport.append(" - Data Collection : ").append(dataCollection);
+                    }
+                    if(!isNullorEmpty(acceptanceReport)) {
+                        acceptanceReport = acceptanceReport + ", " + critAcceptanceReport.toString();
+                    } else {
+                        acceptanceReport = critAcceptanceReport.toString();
                     }
                 }
             }
