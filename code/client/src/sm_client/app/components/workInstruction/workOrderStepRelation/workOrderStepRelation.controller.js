@@ -1,4 +1,4 @@
-// LINT_TAG FFB0D6CB9B1D1EC6A179A6C9DEE371066A3BDBB6616030FCDC15AD253D347296
+// LINT_TAG BB4EF5E4C77379ACEB79A7C1BB3182F1D11FF552E0FDF66D5B61D2D342F86D7E
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -99,7 +99,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 "alignment": 'center',  //can edit
                 "dataField": 'operationCode',
                 "caption":   lang.OPERATION_CODE,
-                "cssClass":  'uppercase'
+                "cssClass":  'readonly'
             },
             {
                 "alignment":    'center',
@@ -1611,24 +1611,36 @@ class WOOpStepRelController extends WorkInstructionController {
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlInspection',
-            "caption":      lang.INSPECTION,
-            "dataType":     'boolean',
+            "alignment":          'center',
+            "dataField":          'opControlInspection',
+            "caption":            lang.INSPECTION,
+            "dataType":           'boolean',
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlInspection == 'T';
+                return cellvalue;
+            },
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlManufacturing',
-            "caption":      lang.MANUFACTURING,
-            "dataType":     'boolean',
+            "alignment":          'center',
+            "dataField":          'opControlManufacturing',
+            "caption":            lang.MANUFACTURING,
+            "dataType":           'boolean',
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlManufacturing == 'T';
+                return cellvalue;
+            },
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlOsp',
-            "caption":      lang.OSP,
-            "dataType":     'boolean',
+            "alignment":          'center',
+            "dataField":          'opControlOsp',
+            "caption":            lang.OSP,
+            "dataType":           'boolean',
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlOsp == 'T';
+                return cellvalue;
+            },
             "allowEditing": false
         },
         {

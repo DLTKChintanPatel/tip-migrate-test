@@ -1,4 +1,4 @@
-// LINT_TAG FCDFB880C7FBC3D3E7288C45AB8E6C99F24597AD3487EC4908FE1D679C455B0
+// LINT_TAG A8E8455D2CC6E2D2B1008E9B8CBCB86AB8FF9215C5A97401BA48C6FDE7C02CD7
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -27,13 +27,6 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         this.originalPartGroupToCommonCriteriaGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
-        //this.screenIsViewOnly = this.domain.accessType != "E" && this.userData.businessUnit != this.domain.currentSelectedPartGroupRecord.businessUnit;
-        if (this.domain.accessType != 'E') {
-            this.screenIsViewOnly = true;
-        } else {
-            this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedPartGroupRecord.businessUnit);
-        }
-
         this.currentCriteriaRecord = {};
         this.relationDataEdited = false;
         this.relationNewRecord = false;
@@ -74,7 +67,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
     }
 
     loadData () {
-        if (this.domain.accessType != 'E') {
+        if (this.domain.accessType != 'E' || !this.domain.currentSelectedPartGroupRecord) {
             this.screenIsViewOnly = true;
         } else {
             this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedPartGroupRecord.businessUnit);
@@ -269,6 +262,19 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.$scope));
                         }
+                    };
+                } else if (col.dataField === 'critCodeOrder') {
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.critCodeOrder,
+                                "maxLength":      9,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    self.relationDataEdited = true;
+                                },
+                            });
                     };
                 }
             });

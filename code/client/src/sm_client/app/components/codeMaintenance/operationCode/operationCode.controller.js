@@ -1,6 +1,7 @@
-// LINT_TAG EF35D8709C74DCEF03C963C9B459498C351180BD3BE82AC70F7FFC00920D4D65
+// LINT_TAG 897FC45AA291ED1E23EBD32977B945EF5A95C3E865E0EEED9DDDB5B0D22C9E3D
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import {
@@ -109,38 +110,38 @@ class OperationCodeController extends ComponentController {
 
     setRecord(record, scope) {
         this.domain.currentSelectedOperationRecord = record;
+        this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
         this.opCodeScope.$broadcast('OPERATION_RECORD_CHANGED');
     }
 
     // Navigation
     prevRecord() {
-        if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
-        }
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
     }
 
     nextRecord() {
-        if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentOperationCodeGridResults.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
     }
 
     firstRecord() {
-        if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
     }
 
     lastRecord() {
-        if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1) {
-            this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.length - 1;
-            this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
-        }
+        this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.length - 1;
+        this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
     }
 
+    allowPrev() {
+        return this.domain.saveDataDisable && this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.saveDataDisable && this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentOperationCodeGridResults.length - 1;
+    }
     // save data
     saveData() {
         this.opCodeScope.$broadcast('SAVE_DATA');
@@ -393,7 +394,9 @@ class OperationCodeController extends ComponentController {
         angular.element( "#operationCodeAuditTrailWarningModal" ).modal( "show" );
         let params = {
             "businessUnit":  this.domain.currentSelectedOperationRecord.businessUnit,
-            "operationCode": this.domain.currentSelectedOperationRecord.operationCode
+            "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+            "planNumber":    lodash.get(this.mdManufacturingPlanDomain, 'currentSelectedRecord.planNumber', 0),
+            "planRevision":  lodash.get(this.mdManufacturingPlanDomain, 'currentSelectedRecord.planRevision', 0)
         };
         this.operationCodeService.getOperationCodeAuditTrail( params ).then( data =>{
             if ( data.message ) {

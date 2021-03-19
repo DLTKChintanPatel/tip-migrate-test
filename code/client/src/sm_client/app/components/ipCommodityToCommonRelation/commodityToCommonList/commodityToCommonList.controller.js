@@ -1,4 +1,4 @@
-// LINT_TAG 54FD30A4B1A2C33D55D58BDD781B49E7CBC26AB3F47E0A8665417367CFAF991B
+// LINT_TAG 63DD60FA8FD883750FBA76142CE7D99E0B032CF2F79E07EDD74E3B0E8A32C9EC
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -70,6 +70,9 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
             "mode": 'virtual'
         };
         gridConfig['height'] = 500;
+        gridConfig['paging'] = {
+            "pageSize": 15
+        };
         gridConfig['bindingOptions'] = {
             "dataSource": 'vm.results',
         };
@@ -79,7 +82,7 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.commodityListGridContainer);
 
-            if (this.domain.commodityCodeGridData && this.domain.commodityCodeGridData.length > 0 && this.firstLoad) {
+            if (this.domain.commodityCodeGridData && this.domain.commodityCodeGridData.length > 0) {
                 this.firstLoad = false;
                 let filter =  dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
@@ -87,19 +90,6 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
 
                 let lastSelectedRow = self.domain.currentSelectedCommodityRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null ||  angular.equals(lastSelectedRow, {})) ) {
-                    e.component.selectRowsByIndexes(0);
-                    // self.operationToCommonRowData = e.component.getSelectedRowsData(0)[0];
-                    // if(self.operationToCommonRowData){
-                    //     this.domain.currentSelectedOperationRecord = self.operationToCommonRowData;
-                    // }
-
-                    self.commodityRowData = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.currentSelectedCommodityRecord = self.commodityRowData ;
-                    this.domain.currentCommodityRecordIndex = this.domain.currentCommodityCodeGridResults.indexOf( self.commodityRowData );
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
-                }
 
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
@@ -112,21 +102,27 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self_.domain.currentCommodityCodeGridResults = items;
-                            if (!self_.domain.firstLoad) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord(( self.domain.currentCommodityCodeGridResults[self_.domain.currentRecordIndex]), self.parentScope);
-                                self_.changeSelectedRow();
-                            }
-                        // else{
-                        //     self_.domain.firstLoad = false;
-                        // }
+                            self.changeSelectedRow();
                         });
+                }
+
+                if ( keys.length == 0 && (lastSelectedRow == null ||  angular.equals(lastSelectedRow, {})) ) {
+                    e.component.selectRowsByIndexes(0);
+                    self.commodityRowData = e.component.getSelectedRowsData( 0 )[0];
+                    self.domain.currentSelectedCommodityRecord = self.commodityRowData ;
+                    self.domain.currentCommodityRecordIndex = self.domain.currentCommodityCodeGridResults.indexOf( self.commodityRowData );
+                } else if ( lastSelectedRow ) {
+                    self.domain.currentCommodityRecordIndex = self.domain.currentCommodityCodeGridResults.indexOf( self.domain.currentSelectedCommodityRecord );
+                    self.changeSelectedRow();
                 }
 
                 if ( self.repaintGrid ) { // grid isn't always loading showing all data
                     self.repaintGrid = false;
                     dataGrid.repaint();
                 }
+            } else {
+                self.domain.currentCommodityCodeGridResults = [];
+                self.domain.currentSelectedCommodityRecord = null;
             }
         };
         gridConfig['onSelectionChanged'] = (e) => {

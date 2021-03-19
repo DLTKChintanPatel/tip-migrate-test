@@ -1,0 +1,479 @@
+<html>
+  <head>
+    <script src="createjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.min.js"></script>
+    <script src="tesseract.min.js"></script>
+  </head>
+  <link rel="stylesheet" href="style.css">
+  <body>
+    <input id="fileInput" type="file" onchange="fileChanged(this.value)"/>  
+    <label style="font-family: verisurfgdt;" id="instruction" > Choose a pdf file. </label>
+    <div style="margin-top: 10px;">
+        <button id="resetButton" onclick="reset()">Reset</button>
+        <button id="saveButton" onclick="save()" style="visibility: hidden;">Save</button>
+        <button id="restoreButton" onclick="restore()" style="visibility: hidden;">Restore</button>
+    </div>
+    <div>
+        <canvas id="demoCanvas"></canvas>
+    </div>
+    <br>
+    <div>
+        <canvas id="original" style="visibility: hidden;"></canvas>
+    </div>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <p><textarea id="modalText" style="font-family: verisurfgdt;" rows="3" columns="50"></textarea></p>
+        </div>
+    </div>
+
+    <div id="detectModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div style="width: 100%;">
+                <div style="width: 50%; float: left;">
+                    <div style="margin-top: 10px; margin-bottom: 10px;">
+                        <label>Rotate:</label><br/>
+                        <button onclick="rotate(-90)">Left</button>
+                        <button onclick="rotate(90)">Right</button><br/>
+                    </div>
+                    <button onclick="detect()">Detect</button><br/>
+                    <canvas id="cropped"></canvas><br/>
+                </div>
+                <div id="recDiv" style="width: 50%; float: left;" >
+                    <label>Recognized Text:</label>
+                    <p><textarea type="text" id="recognizedText" style="font-family: verisurfgdt;" rows="3" columns="80"></textarea></p>
+                    <div style="margin-top: 10px;">
+                        <button onclick="postDetection()">Accept</button>
+                    </div>
+                </div>
+            </div>
+            
+            <br/>
+        </div>
+    </div>
+    
+    
+    <script>   
+
+        var update = true;
+        var stage;
+        var canvas = document.getElementById("demoCanvas");
+        var scale = 1;
+        var font = '17px "verisurfgdt"';
+        var imgHeight;
+        var imgWidth;
+        var savedBlob;
+        var closeButtons = [...document.getElementsByClassName("close")];
+        var modal = document.getElementById("myModal");
+        var detectModal = document.getElementById("detectModal");
+        var balloons = [];
+        var balloonCnt = 0;
+        var fileName = "";
+        var currentBalloon = -1;
+        var detectionParams = {};
+        var recDiv = document.getElementById("recDiv");
+
+        const worker = Tesseract.createWorker({
+            langPath: './langs',
+            gzip: false,
+            logger: m => console.log(m)
+        });
+        (async () => {
+            await worker.load();
+            await worker.loadLanguage('gdt_model_11');
+            await worker.initialize('gdt_model_11');
+        })();
+
+        closeButtons.forEach(button => {
+            button.onclick = function() {
+                if (Object.keys(detectionParams).length > 0) {
+                    detectModal.style.display = "none";
+                    removeRectangle(detectionParams.rectangle);
+                    detectionParams = {};
+                } else {
+                    modal.style.display = "none";
+                    var modalText = document.getElementById("modalText");
+                    if(modalText) {
+                        if (modalText.value != balloons[currentBalloon].value) {
+                            balloons[currentBalloon].rectText.text = modalText.value;
+                            balloons[currentBalloon].value = modalText.value;
+                        }
+                    }
+                    stage.update();
+                } 
+            }
+        });
+
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        function prepareEaselCanvas() {
+            var diagram = new Image();
+            let stageCanvas = document.getElementById('demoCanvas');
+            let originalCanvas = document.getElementById('original');
+            diagram.src = originalCanvas.toDataURL('image/png');
+            stageCanvas.height = originalCanvas.height;
+            stageCanvas.width = originalCanvas.width;
+                // diagram.src = fileName;
+            diagram.onload = function(){
+                stage = new createjs.Stage("demoCanvas");
+                var bitmap = new createjs.Bitmap(originalCanvas);
+                stage.addChild(bitmap);
+                var selectBox, x, y, width, height, selectCommand;
+                var rectangle;
+
+                bitmap.on('mousedown',function(event){
+                    x = event.stageX;
+                    y = event.stageY;
+                    rectangle = new createjs.Shape();
+                    stage.addChild(rectangle);
+                    rectangle.graphics.beginStroke("black").setStrokeStyle(2);
+                    rectangle.alpha = .05;
+                    rectangle.graphics.beginFill('#EBBB39');
+                    selectCommand = rectangle.graphics.
+                        drawRect(x-1, y-1, 0+1, 0+1).command;
+                    stage.addChild(rectangle);
+                    stage.update();
+                });
+
+                bitmap.addEventListener('pressmove',function (event){
+                    //console.log(event);
+                    width = event.stageX - x;
+                    height = event.stageY - y;
+                    selectCommand.h = height;
+                    selectCommand.w  = width;
+                    stage.update();
+                });
+
+                bitmap.on('pressup',function(event){
+                    if (Math.abs(width) > 5 || Math.abs(height) > 5) {
+                        cropAndDetect(x, y, height, width, rectangle, selectCommand);
+                        width = 0;
+                        height = 0;
+                    } else {
+                        removeRectangle(rectangle);
+                    }
+                });
+                stage.update();
+
+                var instruction = document.getElementById("instruction");
+                instruction.innerHTML = "Select area by dragging the mouse." 
+                                         + " If the area contains any text it will be recognized and a balloon will be created." 
+                                         + " Press left click on the balloon to show info, right click to remove."; 
+
+                if (balloons.length > 0) {
+                    putSavedBalloons();
+                }
+            }
+        }
+
+        function cropAndDetect(x, y, height, width, rectangle, selectCommand) {
+            let bufferCanvas = document.getElementById('cropped');
+            let originalCanvas = document.getElementById('original');
+            let bufferContext = bufferCanvas.getContext('2d');
+            bufferCanvas.width = Math.max(height, width);
+            bufferCanvas.height = Math.max(height, width);
+            bufferContext.clearRect(0, 0, bufferCanvas.width, bufferCanvas.height);
+            x = width >= 0 ? x : x + width;
+            y = height >= 0 ? y : y + height;
+            bufferContext.drawImage(originalCanvas, x - 1 , y - 1, 
+                Math.abs(width) + 1, Math.abs(height) + 1, 0, 0, (Math.abs(width) + 1), (Math.abs(height) + 1));
+            
+            detectionParams = {
+                "x": x,
+                "y": y,
+                "height": height,
+                "width": width,
+                "rectangle": rectangle,
+                "selectCommand": selectCommand
+            }   
+            recDiv.style.display = "none";
+            detectModal.style.display = "block";
+        }
+
+        function detect() {
+            // detectModal.style.display = "none";
+            // window.Tesseract = Tesseract.create({
+            //     workerPath: window.location.origin + "./tesseract.js/dist/worker.min.js", //tesseract.js-1.0.10
+            //     langPath: window.location.origin + "/langs/",
+            //     corePath: window.location.origin + "/tesseract.js-core/index.js", //tesseract.js-core-0.1.0
+            //     });
+            let bufferCanvas = document.getElementById('cropped');
+            worker.recognize(bufferCanvas.toDataURL())
+                    .then(({ data: { text } }) => {
+                        if (text) {
+                            let recText = document.getElementById("recognizedText")
+                            text = text.replaceAll("À", ":");
+                            recText.value = text; 
+                            setTimeout('', 5000);
+                            recDiv.style.display = "block";
+                        } else {
+                            removeRectangle(detectionParams.rectangle);
+                            detectionParams = {};
+                        }
+                })
+                .catch((error) => {
+                    alert("Not recognized: " + error );
+                    removeRectangle(detectionParams.rectangle);
+                    detectionParams = {};
+                })
+        }
+
+        function postDetection() {
+            detectModal.style.display = "none";
+            let text = document.getElementById("recognizedText").value;
+            let rectText = prepareText(text, detectionParams.x + detectionParams.width/2, 
+                                detectionParams.y + detectionParams.height/2, '#000000', 'bottom');
+            let newRectangle = new createjs.Shape();
+            newRectangle.graphics.beginStroke("black").setStrokeStyle(2);
+            newRectangle.alpha = .9;
+            newRectangle.graphics.beginFill('#EBBB39');
+            newRectangle.text = text;
+            detectionParams.selectCommand = newRectangle.graphics.
+            drawRect(detectionParams.x, detectionParams.y, detectionParams.width, detectionParams.height).command;
+            detectionParams.selectCommand.alpha = 1;
+            let container = new createjs.Container();
+            container.addChild(newRectangle, rectText);
+            // stage.addChild(container);
+            createBalloon(text, detectionParams.x - 15, detectionParams.y - 15, detectionParams.width, container, rectText);
+        }
+
+        function removeRectangle(rectangle) {
+            stage.removeChild(rectangle);
+            stage.update();
+        }
+
+        function createBalloon(textVal, bx, by, w, rectangle, rectText) {
+            var circle = new createjs.Shape();
+            circle.graphics.beginStroke("black").beginFill("#E50000").drawCircle(0, 0, 15);
+            circle.aplha = .2;
+            circle.x = bx;
+            circle.y = by;
+        
+            balloonCnt += 1;
+            var container = new createjs.Container();
+            container.x = 0;
+            container.y = 0;
+            container.addChild(circle);
+            var text = prepareText(balloonCnt, bx, by, '#ffffff', 'middle');
+            container.addChild(text);
+            stage.addChild(container);
+            balloons.push(
+                {'id':      balloonCnt, 
+                'value':    textVal,
+                'container':container,
+                'circle':   circle,
+                'text':     text,
+                'rectangle': rectangle,
+                'rectText': rectText
+                });
+            stage.addChild(container);
+            stage.update();
+            let id = balloons.length - 1;
+            circle.on("mousedown", function (evt) {
+                if(evt.nativeEvent.button == 0) {
+                    // alert("Balloon No: " + balloons[id].id + "\nValue: " + balloons[id].value);
+                    modal.style.display = "block";
+                    var modalText = document.getElementById("modalText");
+                    modalText.value = balloons[id].value; 
+                    currentBalloon = id;
+                } else {
+                    if (balloons.length > 0) {
+                        removeBaloon(id);
+                    }
+                }
+            });
+            rectangle.on("mousedown", function (evt) {
+                // alert("Balloon No: " + balloons[id].id + "\nValue: " + balloons[id].value);
+                modal.style.display = "block";
+                var modalText = document.getElementById("modalText");
+                modalText.value = balloons[id].value; 
+                currentBalloon = id;
+            });
+        }
+
+        function removeBaloon(id) {
+            let balloon = balloons[id];
+            stage.removeChild(balloon.rectangle);
+            stage.removeChild(balloon.container);
+            for (let i = id + 1; i < balloons.length; i++) {
+                balloons[i].id = balloons[i].id - 1;
+                balloons[i].text.text = balloons[i].id;
+            }
+            balloonCnt--;
+            stage.update();
+        }
+
+        function fileChanged(value) {
+            if (stage) {
+                reset();
+            }
+            let files = value.split("\\");
+            fileName = "test_images\\" + files[files.length - 1];
+            if (fileName.endsWith("pdf")) {
+                isPdf = true;
+                renderPdf();
+            } else {
+                isPdf = false;
+                renderImage();
+            }
+        }
+
+        function renderImage() {
+            var image = new Image();
+            image.src = fileName;
+            let originalCanvas = document.getElementById('original');
+            let originalContext = originalCanvas.getContext('2d');
+            image.onload = function(){
+                originalCanvas.height = 768;
+                originalCanvas.width = 1024;
+                // originalCanvas.height = image.height;
+                // originalCanvas.width = image.width;
+                originalContext.drawImage(image, 0, 0, originalCanvas.width, originalCanvas.height);
+                prepareEaselCanvas();
+            }
+        }
+
+        function renderPdf() {
+            var url = fileName;
+
+            // Loaded via <script> tag, create shortcut to access PDF.js exports.
+            var pdfjsLib = window['pdfjs-dist/build/pdf'];
+
+            // The workerSrc property shall be specified.
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.min.js';
+
+            // Asynchronous download of PDF
+            var loadingTask = pdfjsLib.getDocument(url);
+            loadingTask.promise.then(function(pdf) {
+                console.log('PDF loaded');
+                
+                // Fetch the first page
+                var pageNumber = 1;
+                pdf.getPage(pageNumber).then(function(page) {
+                    console.log('Page loaded');
+                    
+                    var viewport = page.getViewport({scale: scale});
+
+                    // Prepare canvas using PDF page dimensions
+                    var canvas = document.getElementById('original');
+                    var context = canvas.getContext('2d');
+                    canvas.height = viewport.height;
+                    canvas.width = viewport.width;
+
+                    // Render PDF page into canvas context
+                    var renderContext = {
+                    canvasContext: context,
+                    viewport: viewport
+                    };
+                    var renderTask = page.render(renderContext);
+                    
+                
+
+                    renderTask.promise.then(function () {
+                        console.log('Page rendered');
+                        //preparing easel canvus when pdf render complete
+                        prepareEaselCanvas();
+                    });
+                });
+            }, function (reason) {
+                console.error(reason);
+            });
+        }
+
+        function save() {
+            var canvas = document.getElementById('original');
+            canvas.toBlob(function(blob){
+                savedBlob = blob;
+                var link = document.createElement("a"); // Or maybe get it from the current document
+                link.href = URL.createObjectURL(blob);
+                link.download = "savedBlob.txt";
+                link.innerHTML = "Click here to download the file";
+                fs.writeFileSync('./data.json', balloons.join(',') , 'utf-8');
+                // localStorage.setItem("balloons", JSON.stringify(balloons));
+                link.click();
+                stage.clear();
+            },'image/png');
+
+        }
+
+        function restore() {
+            var image = new Image();
+            let blob = savedBlob;
+            let blobUrl = "savedBlob.txt";
+            // balloons = JSON.parse(localStorage.getItem("balloons"));
+            // image.src = URL.createObjectURL(blob);
+            image.src = blobUrl;
+            let originalCanvas = document.getElementById('original');
+            let originalContext = originalCanvas.getContext('2d');
+            image.onload = function(){
+                originalCanvas.height = image.height;
+                originalCanvas.width = image.width;
+                originalContext.drawImage(image, 0, 0);
+                prepareEaselCanvas();
+            }
+        }
+
+        function putSavedBalloons() {
+            balloons.forEach(balloon => {
+                stage.addChild(balloon.rectangle);
+                stage.addChild(balloon.container);
+            });
+            stage.update();
+        }
+
+        function prepareText(textData, bx, by, color, baseline) {
+            textHandler = function (text) {
+                    text.textAlign = 'center';
+                    text.textBaseline = "middle";
+                    text.x = bx;
+                    text.y = by;}
+            var text = new createjs.Text();
+            text.text = textData;
+            text.color = color;
+            text.font = font;
+            textHandler.apply(this, [text]);
+            return text;
+        }
+    
+        function reset() {
+            update = true;
+            stage.clear();
+            savedBlob = {};
+            balloons = [];
+            balloonCnt = 0;
+            fileName = "";
+            currentBalloon = -1;
+            let canvas = document.getElementById("demoCanvas");
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvas = document.getElementById("cropped");
+            const ctx2 = canvas.getContext('2d');
+            ctx2.clearRect(0, 0, canvas.width, canvas.height);
+            canvas = document.getElementById("original");
+            const ctx3 = canvas.getContext('2d');
+            ctx3.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById("fileInput").value = "";
+            var instruction = document.getElementById("instruction");
+            instruction.innerHTML = "Choose a pdf file."; 
+        }
+
+        function rotate(degrees) {
+            let bufferCanvas = document.getElementById('cropped');
+            let image = new Image();
+            image.src = bufferCanvas.toDataURL('image/png');
+            image.onload = function(){
+                let bufferContext = bufferCanvas.getContext('2d');
+                bufferContext.clearRect(0,0,image.width,image.height);
+                bufferContext.save();
+                bufferContext.translate(image.width/2, image.height/2); // sets scale and origin
+                bufferContext.rotate(degrees*Math.PI / 180);
+                bufferContext.drawImage(image, -image.width / 2, -image.height / 2);
+                bufferContext.restore();
+            }
+        }
+
+      </script>
+  </body>
+</html>

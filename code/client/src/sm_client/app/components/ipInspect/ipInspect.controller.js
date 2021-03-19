@@ -2262,7 +2262,7 @@ class IpInspectController extends ComponentController {
         let response = null;
         this.failedOpCodeList = [];
         if ( row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" ) {
-            let selectedRowIndex = gridData.indexOf( row );
+            let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
             for ( let i = 0;i < selectedRowIndex;i++ ) {
                 if (this.isIncompletePriorStepOrder(gridData[i], gridData) && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp)) {
                     response = gridData[i].operationCode;
@@ -2275,8 +2275,7 @@ class IpInspectController extends ComponentController {
     }
 
     isIncompletePriorStepOrder(operationStep, operationStepList) {
-        return (!(operationStep.preventIfPriorIncomplete == "T" && this.isAlternateGroupComplete(operationStep, operationStepList))
-            && (operationStep.operationStatus != "C" && operationStep.launchExternalType != "P"));
+        return (!this.isAlternateGroupComplete(operationStep, operationStepList) && (operationStep.operationStatus != "C" && operationStep.launchExternalType != "P"));
     }
 
     isAlternateGroupComplete(operationStep, operationStepList) {

@@ -5,7 +5,7 @@
                 <div class="col-sm-12">
                     <label class="wrap-lablel ng-binding" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" title="Operation Code">{{vm.vari[0].OPERATION_CODE}}</label>
                     <input type="text" class="form-control ng-pristine ng-valid ng-empty ng-valid-maxlength ng-touched" id="operationCode" style="text-transform:uppercase"
-                    ng-model="vm.operationCode" maxlength="15" name="operationCode" autocomplete="off"
+                    ng-model="vm.domain.queryObject.operationCode" maxlength="15" name="operationCode" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '9e6148bf9a1387d5c425bd0a6f4352762ae56405b64245f90bdba7c239af960c:0')">
                     <span ng-click="vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -15,7 +15,7 @@
             <div style="max-width:500px">
                 <div class="col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.operationDesc" ng-change="vm.updateField()" name="none" autocomplete="off"
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.operationDesc" ng-change="vm.updateField()" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '9e6148bf9a1387d5c425bd0a6f4352762ae56405b64245f90bdba7c239af960c:1')" >
                 </div>
             </div>

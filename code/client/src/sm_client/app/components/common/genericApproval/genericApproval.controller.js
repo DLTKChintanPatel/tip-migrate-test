@@ -1,4 +1,4 @@
-// LINT_TAG 126CDF493CD666E006EC2ACEF87DF89BC9835E1D4FF4463362B54129F95B4B87
+// LINT_TAG 1DA2A40876A16AE40045862E5996FD470026D3A8A1BAF7B5FF7352122C6037BB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -164,11 +164,15 @@ class GaApprovalsController extends ComponentController {
         this.dateCompleted = null;
         this.whoCompleted = null;
         if (this.parentObject && this.parentObject.planApprovalStatus && this.parentObject.planApprovalStatus != "NEW") {
-            if (this.parentObject.dateModifiedRouting && !this.fromMdWorkOrder) {
-                this.dateCompleted = new Date(this.parentObject.dateModifiedRouting);
-            }
-            if (this.parentObject.whoModifiedRouting && !this.fromMdWorkOrder) {
-                this.whoCompleted = this.parentObject.whoModifiedRouting;
+            if (this.planItem == 'ROUTING' || this.planItem == 'OPERATION CODE' || this.planItem == 'INSTRUCTIONS') {
+                this.setDateCompletedAndCompletedBy(this.parentObject);
+            } else {
+                if (this.parentObject.dateModifiedRouting && !this.fromMdWorkOrder) {
+                    this.dateCompleted = this.dateToFrmtDateDetailedWithoutAmPm(this.parentObject.dateModifiedRouting);
+                }
+                if (this.parentObject.whoModifiedRouting && !this.fromMdWorkOrder) {
+                    this.whoCompleted = this.parentObject.whoModifiedRouting;
+                }
             }
         }
     }
@@ -321,7 +325,7 @@ class GaApprovalsController extends ComponentController {
         }
         if (data.gWorkOrderResponse) {
             if (data.gWorkOrderResponse.dateModifiedRouting && !this.fromMdWorkOrder) {
-                this.dateCompleted = new Date(data.gWorkOrderResponse.dateModifiedRouting);
+                this.dateCompleted = this.dateToFrmtDateDetailedWithoutAmPm(data.gWorkOrderResponse.dateModifiedRouting);
             }
             if (data.gWorkOrderResponse.whoModifiedRouting && !this.fromMdWorkOrder) {
                 this.whoCompleted = data.gWorkOrderResponse.whoModifiedRouting;
@@ -681,6 +685,17 @@ class GaApprovalsController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    setDateCompletedAndCompletedBy(record) {
+        if (!this.fromMdWorkOrder) {
+            if (record.dateModified) {
+                this.dateCompleted = this.dateToFrmtDateDetailedWithoutAmPm(record.dateModified);
+            }
+            if (record.whoModified) {
+                this.whoCompleted = record.whoModified;
+            }
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6F707FD5A841D44D47460A29655046196E26D4E98C53DEA237C2B8393446325C
+// LINT_TAG F3BA50B4D0DBCD590059F68450F769F8BF75C0304FCD4197E4B9283C44659092
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
@@ -95,6 +95,7 @@ class mdRoutingQueryController extends mdRoutingController {
         let self = this;
         self.queryData = {};
         self.queryRouteType = {};
+        self.active = true;
     }
 
     queryRouteTypeChange(type) {
