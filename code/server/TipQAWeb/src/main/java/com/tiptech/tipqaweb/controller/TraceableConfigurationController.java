@@ -1,10 +1,9 @@
-// LINT_TAG 49C4102EA61EA436A0E93D79882D1A53D78D5C39C95C34E2016BEF44D67C4C5
+// LINT_TAG 459C6DE7BC419F8976E2E7907951AFD2A433C2316E86C0B1F4967E437D177C00
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
@@ -37,6 +36,7 @@ import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.TcCompletionApprovalRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
 import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
@@ -1132,7 +1132,7 @@ public class TraceableConfigurationController {
     }
 
     @RequestMapping(value = "tc/getTcCompletionApprovalRecords", method = RequestMethod.PUT)
-    public SnUpperLevelListRepsonseDTO traceableConfigurationList(@RequestBody BaseRequestDTO request) {
+    public SnUpperLevelListRepsonseDTO traceableConfigurationList(@RequestBody TcCompletionApprovalRecordsRequestDTO request) {
         SnUpperLevelListRepsonseDTO response = null;
         try {
             if (request != null && request.validate()) {

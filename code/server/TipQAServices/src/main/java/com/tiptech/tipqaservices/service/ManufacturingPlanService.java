@@ -1,4 +1,4 @@
-// LINT_TAG 7EC33706F3A41C260C01C588FD09D906EF9E1D0CF1EAABC5CDC3B5CEF3FCB5CE
+// LINT_TAG 7403E296A7F092F3FDCC504EB343ABEDBC341CF951758EC2ADF50A0091F32477
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -429,7 +429,7 @@ public class ManufacturingPlanService {
     public RoutingStepRelationResponseDTO getRouteCodeByManufacturingPlan(GetRouteCodeByPlanRequestDTO request) {
         RoutingStepRelationResponseDTO response = new RoutingStepRelationResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
+        GRouteCode routeCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, "A", request.getRouteCode());
         response.setgRouteCode(routeCode);
         if(routeCode != null) {
             List<GRouteOperationSteps> opSteps = gRouteCodeDAO.getRouteOperationDetail(routeCode.getRouteCode(), routeCode.getRouteRev(), routeCode.getRoutingSequenceId(), businessUnitList, routeCode.getRouteNumber(),
@@ -933,6 +933,13 @@ public class ManufacturingPlanService {
         GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
         Map<Long, SnSpecInstructions> newInstructionSnToOldInstructionMap = new HashMap<>();
 
+        Map<String, String> toDeleteStepsMap = new HashMap<>();
+        if (toDeleteSteps != null) {
+            for (GRouteOperationSteps step : toDeleteSteps) {
+                toDeleteStepsMap.put(step.getStepOrder() + "#" + step.getStepOrderSub(), step.getFromHost());
+            }
+        }
+
         //copy new step/substep
         for ( GRouteOperationSteps addstep : addsteps ) {
             
@@ -993,7 +1000,14 @@ public class ManufacturingPlanService {
             newstep.setPlanRevision(routeCode.getPlanRevision());
             newstep.setMrpRouteRev(routeCode.getMrpRouteRev());
             newstep.setAlternate(routeCode.getAlternate());
-            newstep.setFromHost("F");
+
+            String key = addstep.getStepOrder() + "#" + addstep.getStepOrderSub();
+            if (toDeleteStepsMap.get(key) != null) {
+                newstep.setFromHost(toDeleteStepsMap.get(key));
+            } else {
+                newstep.setFromHost("F");
+            }
+
 
             if (newop != null) {
                 newstep.setOperationCode(newop.getOperationCode());
@@ -3975,10 +3989,12 @@ public class ManufacturingPlanService {
         for (GWorkOrderOperationSteps oldStep: stepListToCopy) {
             GWorkOrderOperationSteps newStep = new GWorkOrderOperationSteps();
             copyProperties(oldStep, newStep);
+            newStep.setFromHost("F");
 
             for(GWorkOrderOperationSteps oldWoStep: oldWoSteps) {
                 if(newStep.getStepOrder() == oldWoStep.getStepOrder() && newStep.getStepOrderSub() == oldWoStep.getStepOrderSub()) {
                     newStep.setGroupId(oldWoStep.getGroupId());
+                    newStep.setFromHost(oldWoStep.getFromHost());
                     break;
                 }
             }
@@ -4001,7 +4017,6 @@ public class ManufacturingPlanService {
             newStep.setRouteRev(workOrder.getRouteRev());
             newStep.setChangeEventNum(workOrder.getChangeEventNum());
             newStep.setStepSn(0L);
-            newStep.setFromHost("F");
 
             newStep.setWorkOrder(workOrder.getWorkOrder());
             newStep.setBusinessUnit(workOrder.getBusinessUnit());
