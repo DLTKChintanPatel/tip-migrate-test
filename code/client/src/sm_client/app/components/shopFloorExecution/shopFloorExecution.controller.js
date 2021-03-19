@@ -1,4 +1,4 @@
-// LINT_TAG D17F0E2795087E7603021F94B95CDDAFCFFE269DE73F7A7D3C95B4E8199580A
+// LINT_TAG F9E8E9A69C5791D3F7FFBBD7CFE8A098FC236BBB1C751B4F83D031D2AFEEDC3C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3732,11 +3732,13 @@ class ShopFloorExecutionController extends ComponentController {
                         // Nonserializes WO
                         //Proceed
                         if (completeAll) {
-                            this.getCompletionQty(completeAll);
-                            if (!this.completeAllOpenQtyValidation(this.completionQty)) {
-                                return;
+                            if (!this.priorStepOrdersIncomplete(groupManagementInfo)) {
+                                this.getCompletionQty(completeAll);
+                                if (!this.completeAllOpenQtyValidation(this.completionQty)) {
+                                    return;
+                                }
+                                this.completePartialModalClickOK(completeAll);
                             }
-                            this.completePartialModalClickOK(completeAll);
                         } else {
                             if (!this.objectIsEmpty(groupManagementInfo)) {
                                 this.completePartialModalClickOK(completeAll, groupManagementInfo);
