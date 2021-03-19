@@ -513,7 +513,7 @@ class WOOpStepRelController extends MasterDataController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
-                    col.editCellTemplate = (cellElement, options) => {
+                    /*col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
@@ -539,7 +539,7 @@ class WOOpStepRelController extends MasterDataController {
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
-                    };
+                    };*/
                 }
                 if (col.dataField === 'deptCode') {
                     col.cellTemplate = (container, options) => {
