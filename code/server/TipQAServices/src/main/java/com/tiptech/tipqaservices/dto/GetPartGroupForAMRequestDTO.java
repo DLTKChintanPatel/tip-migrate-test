@@ -13,7 +13,9 @@ package com.tiptech.tipqaservices.dto;
 public class GetPartGroupForAMRequestDTO{
     private String partGroup;
     private String description;
+    private String businessUnit;
     private boolean usingChildren;
+
 
     public String getPartGroup() {
         return partGroup;
@@ -38,7 +40,15 @@ public class GetPartGroupForAMRequestDTO{
     public void setUsingChildren(boolean usingChildren) {
         this.usingChildren = usingChildren;
     }
-    
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
 //        if (this.getPartGroup() == null) {
@@ -48,5 +58,6 @@ public class GetPartGroupForAMRequestDTO{
         result = true;
         
         return result;
-    }    
+    }
+
 }

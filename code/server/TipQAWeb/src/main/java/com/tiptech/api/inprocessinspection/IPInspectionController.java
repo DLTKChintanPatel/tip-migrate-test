@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "IPInspectionControllerAPI")
@@ -32,6 +33,8 @@ public class IPInspectionController {
     @Autowired
     private ProcessCodeService processCodeService;
 
+
+    //API Method to save & update the InProcess Inspection Common Criteria
     @RequestMapping(value = "/api/ipMaintenance/saveIpCommonCriteria", method = RequestMethod.PUT)
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(@RequestBody SaveIpCommonCriteriaRequestDTO request)throws Throwable{
         SaveIpCommonCriteriaRequestDTO response = null;
@@ -47,7 +50,7 @@ public class IPInspectionController {
         }
         return response;
     }
-
+    //API Method to get the InProcess Inspection Specific Criteria
     @RequestMapping(value = "/api/ipMaintenance/getIpSpecificCrit", method = RequestMethod.PUT)
     public IpSpecificCriteriaResponseDTO getIpSpecificCriteriaQueryResult(@RequestBody IpSpecificCriteriaRequestDTO request){
         IpSpecificCriteriaResponseDTO response = null;
@@ -64,22 +67,24 @@ public class IPInspectionController {
         return response;
     }
 
+    //API Method to delete the InProcess Inspection Common Criteria
     @RequestMapping(value = "/api/ipMaintenance/deleteIpCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO deleteIpCommonCriteria(@RequestBody IpCommonCriteriaBaseRequestDTO request){
-        BaseDTO response = null;
+        BaseDTO response = new BaseDTO();
         try {
             if ( request != null && request.validate() ) {
                 inspectionService.deleteIpCommonCriteria(request);
+
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
 
+    //API Method to save & update the InProcess Inspection Specific Criteria
     @RequestMapping(value = "/api/ipMaintenance/saveIpCriteria", method = RequestMethod.PUT)
     public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(@RequestBody SaveIpCriteriaRequestDTO request) throws Throwable {
         SaveIpCriteriaRequestDTO response = null;
@@ -96,9 +101,10 @@ public class IPInspectionController {
         return response;
     }
 
+    //API Method to delete the InProcess Inspection Specific Criteria
     @RequestMapping(value = "/api/ipMaintenance/deleteIpCriteria", method = RequestMethod.PUT)
-    public BaseDTO deleteIpCriteria(@RequestBody IpCriteriaBaseRequestDTO request){
-        BaseDTO response = null;
+    public @ResponseBody BaseDTO deleteIpCriteria(@RequestBody IpCriteriaBaseRequestDTO request){
+        BaseDTO response = new BaseDTO();
         try {
             if ( request != null && request.validate() ) {
                 inspectionService.deleteIpCriteria(request);
@@ -112,6 +118,7 @@ public class IPInspectionController {
         return response;
     }
 
+    //API Method to insert/update the IP Process to Common Relation
     @RequestMapping(value = "/api/createOrUpdateIpProcessToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO createOrUpdateIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
@@ -126,6 +133,7 @@ public class IPInspectionController {
         return response;
     }
 
+    //API Method to delete the IP Process to Common Relation Record
     @RequestMapping(value = "/api/deleteIpProcessToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO deleteIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
         BaseDTO response = null;

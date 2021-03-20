@@ -110,6 +110,7 @@ import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAuditSpecificCriteriaListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -227,7 +228,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
@@ -2246,7 +2246,10 @@ public class AuditService {
     public GetPartGroupResponseDTO getPartGroupForPartGroupToCommonInAudit(GetPartGroupForAMRequestDTO request){
         GetPartGroupResponseDTO response = new GetPartGroupResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        GBusinessUnit gBusUnit =  businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        if(gBusUnit == null && !isNullorEmpty(request.getBusinessUnit())){
+            gBusUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        }
         List<String> businessUnitList = null;
         if ("T".equals(gBusUnit.getBuIsMasterBu())) {
             if(request.isUsingChildren()) {
@@ -2256,13 +2259,18 @@ public class AuditService {
                 businessUnitList.add(userInfo.getBusinessUnit());
             }
         } else {
-            businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+            if(!isNullorEmpty(request.getBusinessUnit())) {
+                businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            }
+            else {
+                businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+            }
         }
         List<GPartGroup> partGroupList = gPartGroupDAO.getPartGroupForPartGroupQuery(businessUnitList, request.getPartGroup(), request.getDescription());
         response.setPartGroupList(partGroupList);
         return response;
     }
-    
+
     public GetAmPartGroupToCommonCritListResponseDTO getActivatedAndOrDeactivatedPartGroupToCommonCritRelList(GetAmPartGroupToCommonCritListRequestDTO request){
         GetAmPartGroupToCommonCritListResponseDTO response = new GetAmPartGroupToCommonCritListResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();

@@ -7,7 +7,9 @@ import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiClauseToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCommodityToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPartGrpToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSpecCritListResponseDTO;
@@ -15,6 +17,7 @@ import com.tiptech.tipqaservices.dto.RiSpecCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionCodeMaintenanceService;
+import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,12 +25,16 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
+@RestController(value = "ReceivingInspectionCodeMaintenanceControllerAPI")
 public class ReceivingInspectionCodeMaintenanceController {
     final static Logger logger = LogManager.getLogger(NonconformanceController.class);
 
     @Autowired
     private ReceivingInspectionCodeMaintenanceService riCodeMaintenanceService;
+    @Autowired
+    private ReceivingInspectionService receivingInspectionService;
 
     @RequestMapping(value = "/api/ri/saveDeleteRiSpecificCriteria", method = RequestMethod.PUT)
     public @ResponseBody
@@ -93,6 +100,21 @@ public class ReceivingInspectionCodeMaintenanceController {
             response = new RiCommonCritListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/api/ri/getRiSetup", method = RequestMethod.PUT)
+    public RiSetupResponseDTO getRiSetup(@RequestBody BusinessUnitOnlyRequestDTO req) {
+        RiSetupResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getRiSetup(req);
+            }
+        } catch (Throwable e) {
+            response = new RiSetupResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }
