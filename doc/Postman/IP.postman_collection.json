@@ -21,7 +21,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n\"activeDeactive\": \"I\",\r\n\"approvedBy\": \"\",\r\n\"businessUnit\": \"PRD\",\r\n\"completedBy\": \"\",\r\n\"critCode\": \"\",\r\n\"critStatus\": \"\",\r\n\"customer\": \"\",\r\n\"dateApproved\": null,\r\n\"dateCompleted\": null,\r\n\"dateRevised\": null,\r\n\"defectLocation\": \"\",\r\n\"machineDataDeviceId\": \"\",\r\n\"operationCode\": \"\",\r\n\"partNumber\": \"\",\r\n\"partRevision\": \"\",\r\n\"processCode\": \"\",\r\n\"refrenceLocation\": \"\",\r\n\"revisedBy\": \"\",\r\n\"skillLevel\": \"\"\r\n}",
+							"raw": "{\r\n    \"critCode\": \"\",\r\n    \"operationCode\": \"\",\r\n    \"partNumber\": \"\",\r\n    \"defectLocation\": \"\",\r\n    \"customer\": \"\",\r\n    \"revisedBy\": \"\",\r\n    \"skillLevel\": \"\",\r\n    \"accountability\": \"\",\r\n    \"processCode\": \"\",\r\n    \"partRevision\": \"\",\r\n    \"refrenceLocation\": \"\",\r\n    \"approvedBy\": \"\",\r\n    \"completedBy\": \"\",\r\n    \"activeDeactive\": \"A\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"critStatus\": \"\",\r\n    \"dateRevised\": null,\r\n    \"dateApproved\": null,\r\n    \"dateCompleted\": null,\r\n    \"machineDataDeviceId\": \"\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -58,7 +58,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"critRecord\": {\r\n    \"operationCode\": null,\r\n    \"stepOrderSub\": null,\r\n    \"stepOrder\": null,\r\n    \"partNumber\": null,\r\n    \"measurementType\": \"A\",\r\n    \"planCode\": \"%\",\r\n    \"aql\": \"\",\r\n    \"inspectionLevel\": \"\",\r\n    \"units2\": \"\",\r\n    \"classification\": \"CRITICAL\",\r\n    \"firstarticle\": \"T\",\r\n    \"lotByLot\": \"T\",\r\n    \"rework\": \"T\",\r\n    \"engineering\": \"T\",\r\n    \"processCode\": null,\r\n    \"customerNumber\": null,\r\n    \"preloadQtyType\": \"1\",\r\n    \"forceCompReplacementCount\": 0,\r\n    \"attachmentGrpViewable\": 0,\r\n    \"attachmentGrp\": 0,\r\n    \"attachmentGrpTemplate\": 0,\r\n    \"toolNumbersRequired\": \"F\",\r\n    \"minimumNumberToolsRequired\": 0,\r\n    \"allowAttributeSpecs\": \"F\",\r\n    \"requireRevision\": \"F\",\r\n    \"isReviewTextRevised\": \"F\",\r\n    \"prvntIfPriorCritIncmp\": \"F\",\r\n    \"ipCriteriaPk\": 0,\r\n    \"critSn\": 0,\r\n    \"measurementReq\": \"F\",\r\n    \"periodType\": \"N\",\r\n    \"accountability\": \"C\",\r\n    \"critStatus\": \"N\",\r\n    \"toleranceType\": \"T\",\r\n    \"dateExpires\": null,\r\n    \"spcCritSn\": null,\r\n    \"businessUnit\": \"PRD\",\r\n    \"machineCapable\": \"F\",\r\n    \"machineDataRetrievalMethod\": \"S\",\r\n    \"validateAlphanumVal\": \"F\",\r\n    \"alphaNumericTarget\": null,\r\n    \"configurationReportable\": \"F\",\r\n    \"critDate\": null,\r\n    \"instText\": \"\",\r\n    \"quantity\": null,\r\n    \"quantityType\": \"\",\r\n    \"frequency\": null,\r\n    \"frequencyType\": \"\",\r\n    \"specMin\": null,\r\n    \"specMax\": null,\r\n    \"negativeTolerance\": null,\r\n    \"positiveTolerance\": null,\r\n    \"bilateralTolerance\": null,\r\n    \"target\": null,\r\n    \"critCode\": \"SCC11\",\r\n    \"critDesc\": \"Test Specific Code1\",\r\n    \"skillLevel\": \"ASSEMB\",\r\n    \"percentQty\": 5,\r\n    \"reviewText\": \"undefined\",\r\n    \"requiredToolsList\": [\r\n    ]\r\n  },\r\n  \"businessUnit\": \"PRD\",\r\n  \"isCreating\": true,\r\n  \"isUpdating\": false,\r\n  \"userAcceptedWarnings\": [\r\n  ],\r\n  \"customElement\": null\r\n}",
+							"raw": "{\r\n    \"critRecord\": {\r\n        \"operationCode\": null,\r\n        \"stepOrderSub\": null,\r\n        \"stepOrder\": null,\r\n        \"partNumber\": null,\r\n        \"measurementType\": \"A\",\r\n        \"planCode\": \"%\",\r\n        \"aql\": \"\",\r\n        \"inspectionLevel\": \"\",\r\n        \"units2\": \"\",\r\n        \"classification\": null,\r\n        \"firstarticle\": \"T\",\r\n        \"lotByLot\": \"T\",\r\n        \"rework\": \"T\",\r\n        \"engineering\": \"T\",\r\n        \"processCode\": null,\r\n        \"customerNumber\": null,\r\n        \"preloadQtyType\": \"1\",\r\n        \"forceCompReplacementCount\": 0,\r\n        \"attachmentGrpViewable\": 0,\r\n        \"attachmentGrp\": 0,\r\n        \"attachmentGrpTemplate\": 0,\r\n        \"toolNumbersRequired\": \"F\",\r\n        \"minimumNumberToolsRequired\": 0,\r\n        \"allowAttributeSpecs\": \"F\",\r\n        \"requireRevision\": \"F\",\r\n        \"isReviewTextRevised\": \"F\",\r\n        \"prvntIfPriorCritIncmp\": \"F\",\r\n        \"ipCriteriaPk\": 0,\r\n        \"critSn\": 0,\r\n        \"measurementReq\": \"F\",\r\n        \"periodType\": \"N\",\r\n        \"accountability\": \"C\",\r\n        \"critStatus\": \"N\",\r\n        \"toleranceType\":\"T\",\r\n        \"dateExpires\": null,\r\n        \"spcCritSn\": null,\r\n        \"businessUnit\": \"PRD\",\r\n        \"machineCapable\": \"F\",\r\n        \"machineDataRetrievalMethod\": null,\r\n        \"validateAlphanumVal\": \"F\",\r\n        \"alphaNumericTarget\": null,\r\n        \"configurationReportable\": \"F\",  \r\n        \"critDate\": null,\r\n        \"instText\": \"\",\r\n        \"quantity\": null,\r\n        \"quantityType\": \"\",\r\n        \"frequency\": null,\r\n        \"frequencyType\": \"\",\r\n        \"specMin\": null,\r\n        \"specMax\": null,\r\n        \"negativeTolerance\": null,\r\n        \"positiveTolerance\": null,\r\n        \"bilateralTolerance\": null,\r\n        \"target\": null,\r\n        \"critCode\": \"SPCRIC143\",\r\n        \"critDesc\": \"null\",\r\n        \"skillLevel\": null,\r\n        \"displayOrder\": null,\r\n        \"defectLocation\": null,\r\n        \"referenceLocation\": null,\r\n        \"componentPartNumber\": null,\r\n        \"percentQty\": null,\r\n        \"reviewText\": null,\r\n        \"requiredToolsList\": []\r\n    },\r\n    \"businessUnit\": \"PRD\",\r\n    \"isCreating\": true,\r\n    \"isUpdating\": null,\r\n    \"userAcceptedWarnings\": [],\r\n    \"customElement\": null\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -95,7 +95,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n   \"critRecord\":{\r\n      \"operationCode\":null,\r\n      \"stepOrderSub\":null,\r\n      \"stepOrder\":null,\r\n      \"partNumber\":null,\r\n      \"measurementType\":\"A\",\r\n      \"planCode\":\"%\",\r\n      \"aql\":\"\",\r\n      \"inspectionLevel\":\"\",\r\n      \"units2\":\"\",\r\n      \"classification\":\"\",\r\n      \"firstarticle\":\"T\",\r\n      \"lotByLot\":\"T\",\r\n      \"rework\":\"F\",\r\n      \"engineering\":\"F\",\r\n      \"processCode\":null,\r\n      \"customerNumber\":null,\r\n      \"preloadQtyType\":\"1\",\r\n      \"forceCompReplacementCount\":0,\r\n      \"attachmentGrpViewable\":0,\r\n      \"attachmentGrp\":0,\r\n      \"attachmentGrpTemplate\":0,\r\n      \"toolNumbersRequired\":\"F\",\r\n      \"minimumNumberToolsRequired\":0,\r\n      \"allowAttributeSpecs\":\"F\",\r\n      \"requireRevision\":\"F\",\r\n      \"isReviewTextRevised\":\"F\",\r\n      \"prvntIfPriorCritIncmp\":\"F\",\r\n      \"ipCriteriaPk\":0,\r\n      \"critSn\":0,\r\n      \"measurementReq\":\"F\",\r\n      \"periodType\":\"N\",\r\n      \"accountability\":\"C\",\r\n      \"critStatus\":\"A\",\r\n      \"toleranceType\":\"T\",\r\n      \"dateExpires\":null,\r\n      \"spcCritSn\":null,\r\n      \"businessUnit\":\"PRD\",\r\n      \"machineCapable\":\"F\",\r\n      \"machineDataRetrievalMethod\":\"S\",\r\n      \"validateAlphanumVal\":\"F\",\r\n      \"alphaNumericTarget\":null,\r\n      \"configurationReportable\":\"F\",\r\n      \"critDate\":null,\r\n      \"instText\":\"\",\r\n      \"quantity\":null,\r\n      \"quantityType\":\"\",\r\n      \"frequency\":null,\r\n      \"frequencyType\":\"\",\r\n      \"specMin\":null,\r\n      \"specMax\":null,\r\n      \"negativeTolerance\":null,\r\n      \"positiveTolerance\":null,\r\n      \"bilateralTolerance\":null,\r\n      \"target\":null,\r\n      \"skillLevel\":\"\",\r\n      \"reviewText\":\"undefined\",\r\n      \"critCode\":\"CR102\",\r\n      \"percentQty\":5,\r\n      \"requiredToolsList\":[\r\n         \r\n      ]\r\n   },\r\n   \"businessUnit\":\"PRD\",\r\n   \"isCreating\":true,\r\n   \"isUpdating\":false,\r\n   \"userAcceptedWarnings\":[\r\n      \r\n   ],\r\n   \"customElement\":null\r\n}",
+							"raw": "{\r\n    \"critSn\": 265,\r\n    \"businessUnit\": \"PRD\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -174,7 +174,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"businessUnit\": \"PRD\",\r\n    \"critCode\": null,\r\n    \"skillLevel\": null,\r\n    \"defectLocation\": null,\r\n    \"referenceLocation\": null,\r\n    \"critDate\": null,\r\n    \"whoModified\": null,\r\n    \"critStatus\": null\r\n}",
+							"raw": "{\r\n    \"critRecord\": {\r\n        \"measurementType\": \"A\",\r\n        \"planCode\": \"%\",\r\n        \"aql\": \"\",\r\n        \"inspectionLevel\": \"\",\r\n        \"units2\": \"\",\r\n        \"classification\": \"\",\r\n        \"firstarticle\": \"T\",\r\n        \"lotByLot\": \"T\",\r\n        \"rework\": \"T\",\r\n        \"engineering\": \"T\",\r\n        \"partNumber\": null,\r\n        \"operationCode\": null,\r\n        \"processCode\": null,\r\n        \"customerNumber\": null,\r\n        \"preloadQtyType\": \"1\",\r\n        \"forceCompReplacementCount\": 0,\r\n        \"attachmentGrpViewable\": 0,\r\n        \"attachmentGrp\": 0,\r\n        \"attachmentGrpTemplate\": 0,\r\n        \"toolNumbersRequired\": \"F\",\r\n        \"minimumNumberToolsRequired\": 0,\r\n        \"allowAttributeSpecs\": \"F\",\r\n        \"requireRevision\": \"F\",\r\n        \"isReviewTextRevised\": \"F\",\r\n        \"prvntIfPriorCritIncmp\": \"F\",\r\n        \"ipCriteriaPk\": 0,\r\n        \"critSn\": 0,\r\n        \"measurementReq\": \"F\",\r\n        \"businessUnit\": \"PRD\",\r\n        \"accountability\": \"C\",\r\n        \"critStatus\": \"N\",\r\n        \"toleranceType\": \"T\",\r\n        \"critDate\": null,\r\n        \"machineCapable\": \"F\",\r\n        \"machineDataRetrievalMethod\": \"S\",\r\n        \"instText\": \"\",\r\n        \"specMin\": null,\r\n        \"specMax\": null,\r\n        \"negativeTolerance\": null,\r\n        \"positiveTolerance\": null,\r\n        \"bilateralTolerance\": null,\r\n        \"target\": null,\r\n        \"critCode\": \"COMMONCR2\",\r\n        \"critDesc\": \"COMMON CRITERIA2\",\r\n        \"reviewText\": \"undefined\",\r\n        \"percentQty\": 5\r\n    },\r\n    \"businessUnit\": \"PRD\",\r\n    \"isCreating\": true,\r\n    \"isUpdating\": false,\r\n    \"userAcceptedWarnings\": [],\r\n    \"requiredToolsList\": [],\r\n    \"customElement\": null\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -211,7 +211,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"businessUnit\": \"PRD\",\r\n    \"critCode\": null,\r\n    \"skillLevel\": null,\r\n    \"defectLocation\": null,\r\n    \"referenceLocation\": null,\r\n    \"critDate\": null,\r\n    \"whoModified\": null,\r\n    \"critStatus\": null\r\n}",
+							"raw": "{\r\n    \"critCode\": \"COMMONCR2\",\r\n    \"businessUnit\": \"PRD\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -219,7 +219,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8080/TipQAWeb/api/ipMaintenance/saveIpCommonCriteria",
+							"raw": "http://localhost:8080/TipQAWeb/api/ipMaintenance/deleteIpCommonCriteria",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -229,7 +229,7 @@
 								"TipQAWeb",
 								"api",
 								"ipMaintenance",
-								"saveIpCommonCriteria"
+								"deleteIpCommonCriteria"
 							]
 						}
 					},
@@ -290,7 +290,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"businessUnit\": \"PRD\",\r\n    \"critCode\": null,\r\n    \"skillLevel\": null,\r\n    \"defectLocation\": null,\r\n    \"referenceLocation\": null,\r\n    \"critDate\": null,\r\n    \"whoModified\": null,\r\n    \"critStatus\": null\r\n}",
+							"raw": "{\r\n    \"ipCommToCritPk\": 0,\r\n    \"commRefNum\": \"002\",\r\n    \"operationCode\": \"\",\r\n    \"critCode\": \"CCC1\",\r\n    \"critCodeOrder\": null,\r\n    \"warehouse\": null,\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"\",\r\n    \"isNew\": true\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -298,7 +298,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8080/TipQAWeb/api/ipMaintenance/saveIpCommonCriteria",
+							"raw": "http://localhost:8080/TipQAWeb/api/createOrUpdateIpCommodityToCommonCriteria",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -307,8 +307,7 @@
 							"path": [
 								"TipQAWeb",
 								"api",
-								"ipMaintenance",
-								"saveIpCommonCriteria"
+								"createOrUpdateIpCommodityToCommonCriteria"
 							]
 						}
 					},
@@ -327,7 +326,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"commRefNum\": \"060.36\",\r\n    \"critCode\": \"VARIABLETEST-01\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\"\r\n}",
+							"raw": "{\r\n    \"commRefNum\": \"002\",\r\n    \"critCode\": \"CABLE2\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\"\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -368,7 +367,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"operationCode\": \"01032020\",\r\n    \"criteriaCode\": \"ORB_ATTRIBUTE\",\r\n    \"critCodeOrder\": null,\r\n    \"warehouse\": null,\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\",\r\n    \"ipOperationToCritPk\": 0,\r\n    \"isNew\": true\r\n}",
+							"raw": "{\r\n    \"operationCode\": \"04.02.2020_4027\",\r\n    \"criteriaCode\": \"SPECTEST11\",\r\n    \"critCodeOrder\": null,\r\n    \"warehouse\": null,\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": null,\r\n    \"ipOperationToCritPk\": 0,\r\n    \"isNew\": true\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -404,7 +403,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\"operationCode\":\"\",\"businessUnit\":\"PRD\",\"allowQueryLbuCodeMaint\":\"F\"}\r\n",
+							"raw": "{\r\n    \"operationCode\": \"\",\r\n    \"operationDesc\": \"\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"allowQueryLbuCodeMaint\": \"F\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -440,7 +439,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"operationCode\": \"01032020\",\r\n    \"criteriaCode\": \"SPC TEST 1104\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"warehouse\": \"M1\",\r\n    \"loginId\": \"admin\"\r\n}",
+							"raw": "{\r\n    \"operationCode\": \"ASDLVD\",\r\n    \"criteriaCode\": \"CC106\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"warehouse\": null,\r\n    \"loginId\": \"admin\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -481,7 +480,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\"partGroup\":\"TESTPARTGRP\",\"criteriaCode\":\"CC109\",\"critCodeOrder\":null,\"businessUnit\":\"PRD\",\"operationCode\":null,\"warehouse\":null,\"loginId\":\"admin\",\"isNew\":true}\r\n",
+							"raw": "{\r\n    \"partGroup\": \"22222222222222222222\",\r\n    \"criteriaCode\": \"CABLE2\",\r\n    \"critCodeOrder\": null,\r\n    \"businessUnit\": \"PRD\",\r\n    \"operationCode\": null,\r\n    \"warehouse\": null,\r\n    \"loginId\": \"admin\",\r\n    \"isNew\": true\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -517,7 +516,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"partGroup\": \"TESTPARTGRP\",\r\n    \"description\": \"Test Part Group\"\r\n}",
+							"raw": "{\r\n    \"partGroup\": \"\",\r\n    \"description\": \"\",\r\n    \"businessUnit\":\"PRD\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -554,7 +553,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"partGroup\": \"TESTPARTGRP\",\r\n    \"criteriaCode\": \"CC110\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\",\r\n    \"ipPgrpToCritPk\": 2\r\n}",
+							"raw": "{\r\n    \"partGroup\": \"TESTPARTGRP\",\r\n    \"criteriaCode\": \"CC110\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\",\r\n    \"ipPgrpToCritPk\": null\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -595,7 +594,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"partGroup\": \"TESTPARTGRP\",\r\n    \"criteriaCode\": \"CC110\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\",\r\n    \"ipPgrpToCritPk\": 2\r\n}",
+							"raw": "{\r\n    \"processCode\": \"100\",\r\n    \"criteriaCode\": \"CABLE2\",\r\n    \"critCodeOrder\": null,\r\n    \"operationCode\": null,\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": null,\r\n    \"isNew\": true,\r\n    \"ipProcessToCritPk\": 0,\r\n    \"warehouse\": null\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -603,7 +602,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8080/TipQAWeb/api/deletePartGroupToCommonCriteria",
+							"raw": "http://localhost:8080/TipQAWeb/api/createOrUpdateIpProcessToCommonCriteria",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -612,7 +611,7 @@
 							"path": [
 								"TipQAWeb",
 								"api",
-								"deletePartGroupToCommonCriteria"
+								"createOrUpdateIpProcessToCommonCriteria"
 							]
 						}
 					},
@@ -631,7 +630,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\"processCode\":\"\",\"description\":\"\",\"businessUnit\":\"PRD\"}",
+							"raw": "{\r\n    \"processCode\": \"\",\r\n    \"description\": \"\",\r\n    \"businessUnit\": \"PRD\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -668,7 +667,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"processCode\": \"PROCESS1\",\r\n    \"criteriaCode\": \"CC109\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\"\r\n}",
+							"raw": "{\r\n    \"processCode\": \"PROCESS1\",\r\n    \"criteriaCode\": \"CC109\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": null\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
