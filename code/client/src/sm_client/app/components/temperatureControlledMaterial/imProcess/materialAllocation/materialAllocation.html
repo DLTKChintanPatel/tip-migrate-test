@@ -182,7 +182,7 @@
         </div>
         <div class="col-md-2">
             <label class="ng-binding">{{vm.vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
-            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.totalQtyToAllocate" class="form-control" readonly ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_QTY_TO_ALLOCATE, 'Total', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:8')"/>
+            <input type="number" value = 0 min = 0 validate-number ng-model="vm.domain.totalQtyToAllocate" ng-change = "vm.assignQtyToAllocateValue()" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_QTY_TO_ALLOCATE, 'Total', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:8')"/>
         </div>
     </div>
     <div class="row margin-btn-rows">

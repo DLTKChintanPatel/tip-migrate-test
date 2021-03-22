@@ -1,4 +1,4 @@
-// LINT_TAG 48D657955410EF88C75B02044F62732CF2A57584A10101826DA26BC3C6F14A35
+// LINT_TAG 4B82DB88832B127648EF7EF6AFB9B35BA57D22B54EDA4E96ECDDFE5CF7E642B8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -37,6 +37,7 @@ class MaterialAllocationController extends ComponentController {
         this.duplicateInventoryForMatAllocGridContainer = this.enums.DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_CONTAINER;
         this.duplicateInventoryForMatAllocGridGenericName = this.enums.DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_GENERIC_NAME;
         this.duplicateInventoryModalGridData = [];
+        this.domain.totalQtyToAllocate = 0;
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -148,6 +149,22 @@ class MaterialAllocationController extends ComponentController {
         return !((this.domain.upperGridData && this.domain.upperGridData.length > 0) || (this.domain.lowerGridData && this.domain.lowerGridData.length > 0));
     }
 
+    assignQtyToAllocateValue() {
+        if (this.domain.currentLowerSelectedRecord) {
+            this.domain.currentLowerSelectedRecord.totalQtyToAllocate = angular.copy(this.domain.totalQtyToAllocate);
+        }
+    }
+
+    setTotalQtyToAllocate(currentUpperRecord, currentLowerData) {
+        if (!currentLowerData) {
+            this.domain.totalQtyToAllocate = 0;
+            return;
+        }
+        this.domain.totalQtyToAllocate = currentUpperRecord.workingQty *
+             ((currentLowerData && currentLowerData.snBomLower) ? currentLowerData.snBomLower.llQuantity : 0);
+        this.domain.currentLowerSelectedRecord.totalQtyToAllocate = angular.copy(this.domain.totalQtyToAllocate);
+    }
+
     getListUpperGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.materialAllocationService.getUpperGridColumns(this.vari[0]);
@@ -187,6 +204,8 @@ class MaterialAllocationController extends ComponentController {
             $log.info('onSelectionChanged', e);
             this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
             this.initWorkingQty();
+            this.domain.currentLowerSelectedRecord = null;
+            this.domain.totalQtyToAllocate = 0;
             if (this.domain.currentUpperSelectedRecord &&
                 this.domain.currentUpperSelectedRecord.lowerGridData &&
                 this.domain.currentUpperSelectedRecord.lowerGridData.length > 0) {
@@ -228,9 +247,8 @@ class MaterialAllocationController extends ComponentController {
             //filter causing rows to disappear
             //this.domain.lowerGridData = e.component.getVisibleRows().map(row => row.data);
             if (self.domain.lowerGridData.length > 0) {
-                var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.domain.currentLowerSelectedRecord;
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                if ((lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentLowerSelectedRecord = e.component.getSelectedRowsData()[0];
                 } else {
@@ -245,6 +263,7 @@ class MaterialAllocationController extends ComponentController {
             if (this.domain.currentLowerSelectedRecord && this.domain.currentLowerSelectedRecord.allocationStatus) {
                 this.submitData.allocationStatus = this.domain.currentLowerSelectedRecord.allocationStatus;
             }
+            this.setTotalQtyToAllocate(this.domain.currentUpperSelectedRecord, this.domain.currentLowerSelectedRecord);
 
             this.getExpireWarining(this.domain.currentLowerSelectedRecord);
         };
@@ -551,6 +570,7 @@ class MaterialAllocationController extends ComponentController {
             item.materialAllocation.totalQtyToAllocate = this.domain.currentUpperSelectedRecord.workingQty * item.materialAllocation.snBomLower.llQuantity;
             item.materialAllocation.transactionQuantity = this.domain.currentUpperSelectedRecord.workingQty * item.materialAllocation.snBomLower.llQuantity;
         }
+        this.domain.totalQtyToAllocate = angular.copy(item.materialAllocation.totalQtyToAllocate);
         item.materialAllocation.isNew = true;
         item.materialAllocation.key = this.domain.allocCount++;
         this.domain.lowerGridData.push(item.materialAllocation);
@@ -1117,6 +1137,7 @@ class MaterialAllocationController extends ComponentController {
         this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] = this.unassigned;
         this.workingQty = this.assigned.length;
         this.domain.currentUpperSelectedRecord.workingQty = this.workingQty;
+        this.setTotalQtyToAllocate(this.domain.currentUpperSelectedRecord, this.domain.currentLowerSelectedRecord);
     }
 
     getDuplicateInventoryWarningGridConfig() {
