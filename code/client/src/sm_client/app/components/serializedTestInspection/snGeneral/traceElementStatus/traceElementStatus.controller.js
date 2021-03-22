@@ -1,4 +1,4 @@
-// LINT_TAG 91BDD58078D3345BE2144741C569A3B18D62A59E2C4E92A96E701BFAD9402132
+// LINT_TAG EA872DBAA86145E19E53AE07255440B60FCC21CE8D8D8DF6B7A73AD051DA7551
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -46,7 +46,7 @@ class TraceElementStatusController extends ComponentController {
         return this.domain.saveDataDisable;
     }
 
-    setRecord ( record, scope ) {
+    setRecord(record, scope, doBroadcast = true) {
         // this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
@@ -56,7 +56,9 @@ class TraceElementStatusController extends ComponentController {
         this.domain.createNewDisable =  false;
         this.domain.saveDataDisable = true;
         // this.domain.headerDisable = false;
-        this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        if (doBroadcast) {
+            this.parentScope.$broadcast('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+        }
     }
 
     // Navigation
@@ -110,12 +112,12 @@ class TraceElementStatusController extends ComponentController {
         this.saveDataToDb(true);
     }
 
-    allowPrev () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTraceElementStatusRecordIndex > 0 ) ? true : false;
+    allowPrev() {
+        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTraceElementStatusRecordIndex > 0;
     }
 
-    allowNext () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTraceElementStatusRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+    allowNext() {
+        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTraceElementStatusRecordIndex < (this.domain.currentGridResults.length - 1);
     }
 
     isTraceElementStatusViewOnly() {

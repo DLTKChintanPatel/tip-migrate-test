@@ -1,4 +1,4 @@
-// LINT_TAG 507EB22CA68CDE64DD985EDF200F12C8E5398349D99EF085C8177788DAC57C95
+// LINT_TAG 65E54E3361CBBE02088403B4A4DD848669DD63C5E8249ED25AD8860CAD8CB376
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -25,6 +25,8 @@ class SnParamsHistListController extends SnParamsController {
         this.qyeryButton = false;
         this.repaintGrid = false;
         this.firstLoad = true;
+        this.filter = null;
+        this.sortOptions = null;
 
         var self = this;
 
@@ -130,20 +132,50 @@ class SnParamsHistListController extends SnParamsController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
-            if ( this.domain.snParamsGridData && this.domain.snParamsGridData.length > 0 && this.firstLoad) {
-                this.firstLoad = false;
-                var lastSelectedRow = self.domain.getSelectedListRow();
-                if (!lastSelectedRow  || !lastSelectedRow.businessUnit) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.snParamsRowData = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.setSelectedListRow( self.snParamsRowData );
-                    this.domain.currentSnParamsRecordIndex = this.domain.snParamsGridData.indexOf( self.snParamsRowData );
-                    this.domain.selectedListRow =   this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
-                    this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
-                    // self.updateHeaderInfo(self.ipGlobalRowData);
-                    this.resetFlags();
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
+            if (this.domain.snParamsGridData && this.domain.snParamsGridData.length > 0) {
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
+                    self.sortOptions = newSortOptions;
+                    self.filter = newFilter;
+                    if (self.mapSource) {
+                        self.mapSource.filter(self.filter ? self.filter : null);
+                        self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                        self.domain.setCurrentGridResults(self.mapSource.store()._array);
+                        let self_ = self;
+                        if (newFilter || newSortOptions) {
+                            self.mapSource.load()
+                                .done(function (items) {
+                                    $log.info('My filtered datasource', items);
+                                    self_.domain.setCurrentGridResults(items);
+                                    if (!self_.firstLoad) {
+                                        self_.domain.currentSnParamsRecordIndex = 0;
+                                        self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentSnParamsRecordIndex]));
+                                        self_.domain.createNewDisable = true;
+                                    }
+                                });
+                        } else if (self_.domain.selectedListRow) {
+                            self_.domain.currentSnParamsRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.selectedListRow);
+                            self_.changeSelectedRow();
+                        }
+                    }
+                }
+
+                if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.firstLoad) {
+                    this.firstLoad = false;
+                    var lastSelectedRow = self.domain.getSelectedListRow();
+                    if (!lastSelectedRow  || !lastSelectedRow.businessUnit) {
+                        e.component.selectRowsByIndexes( 0 );
+                        self.snParamsRowData = e.component.getSelectedRowsData( 0 )[0];
+                        self.domain.setSelectedListRow( self.snParamsRowData );
+                        this.domain.currentSnParamsRecordIndex = this.domain.snParamsGridData.indexOf( self.snParamsRowData );
+                        this.domain.selectedListRow =   this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
+                        this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
+                        // self.updateHeaderInfo(self.ipGlobalRowData);
+                        this.resetFlags();
+                    } else if ( lastSelectedRow ) {
+                        this.changeSelectedRow();
+                    }
                 }
 
                 // if ( self.repaintGrid ) { // grid isn't always loading showing all data

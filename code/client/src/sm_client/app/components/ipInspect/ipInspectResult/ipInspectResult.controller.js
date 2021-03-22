@@ -581,6 +581,7 @@ class IpInspectResultController extends IpInspectController {
                     },
                     {
                         "id":                "countryOrigin",
+                        "maxlength":         3,
                         "elementType":       "input",
                         "displayLabelID":    "COUNTRY_ORIGIN",
                         "isVisible":         true,
@@ -758,6 +759,7 @@ class IpInspectResultController extends IpInspectController {
                     {
                         "id":                "countryOrigin",
                         "elementType":       "input",
+                        "maxlength":         3,
                         "displayLabelID":    "COUNTRY_ORIGIN",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther,
@@ -1543,6 +1545,9 @@ class IpInspectResultController extends IpInspectController {
             "remarksUpdated":      this.inspectionData.ipRec.remarksUpdated == true ? true : false,
             "inspectorRemarks":    this.currentInspectorRemarks,
             "inspectorAttachment": this.inspectionData.ipRec.attachmentGrp,
+            "dateInsp":            this.inspectionData.ipRec.dateInsp ? this.dateToFrmtDateDetailed(new Date(this.inspectionData.ipRec.dateInsp)) : null,
+            "country":             this.inspectionData.ipRec.country,
+            "additionalChanges":   this.inspectionData.ipRec.additionalChanges
         };
         if ( this.saveFai ) {
             params.faiComplete = this.faiComplete ? "T" : "F";
@@ -1857,7 +1862,10 @@ class IpInspectResultController extends IpInspectController {
             "businessUnit":        this.userData.businessUnit,
             "remarksUpdated":      this.inspectionData.ipRec.remarksUpdated == true ? true : false,
             "inspectorRemarks":    this.currentInspectorRemarks,
-            "inspectorAttachment": this.inspectionData.ipRec.attachmentGrp
+            "inspectorAttachment": this.inspectionData.ipRec.attachmentGrp,
+            "dateInsp":            this.inspectionData.ipRec.dateInsp ? this.dateToFrmtDateDetailed(new Date(this.inspectionData.ipRec.dateInsp)) : null,
+            "country":             this.inspectionData.ipRec.country,
+            "additionalChanges":   this.inspectionData.ipRec.additionalChanges
         };
         if (this.inspByFlag) {
             params.inspBy = this.inspectionData.ipRec.inspBy;

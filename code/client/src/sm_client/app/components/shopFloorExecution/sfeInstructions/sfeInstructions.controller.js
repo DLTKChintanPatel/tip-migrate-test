@@ -1,4 +1,4 @@
-// LINT_TAG 5886F1F9F79A33CE0D9F88FFB976B3847CD88D6E52CC14DB94C9F3BEC013032A
+// LINT_TAG DFE2EA22B15366FF4169312B38F914BCF81F4D9F4ACD5057DE70F64897A19192
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -46,7 +46,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         var self = this;
         $scope.$on( 'OPERATION_CHANGED', function ( event, arg ) {
             $log.info( "specificInstructions OPERATION_CHANGED" );
-            self.getSpecificInstructions();
+            let doNotResetBatch = arg ? arg.doNotResetBatch : false;
+            self.getSpecificInstructions(doNotResetBatch);
         } );
 
         $scope.$on( 'SFE_RECORD_CHANGED', function ( event, arg ) {
@@ -103,14 +104,14 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         super.activate();
     }
 
-    getSpecificInstructions () {
+    getSpecificInstructions (doNotResetBatch) {
         this.customDataCaptureInstView = [];
         this.customElementInstData = {};
         this.domain.customElementsUpdated = false;
         this.domain.fromSfeInstruction = true;
         this.domain.isTimeLapseElementInStep = false;
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
-        this.domain.currentSelectedBatchIndex = 0;
+        this.domain.currentSelectedBatchIndex = (doNotResetBatch && this.domain.currentSelectedBatchIndex) ? this.domain.currentSelectedBatchIndex : 0;
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
         $log.info( "getSpecificInstructions enter" );
         if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
@@ -119,19 +120,21 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             || (this.domain.current.gridData[this.domain.current.recordIndex].planNumber
                 && this.domain.current.gridData[this.domain.current.recordIndex].planRevision))) {
             let request = {
-                "operationCode":        this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "opcodeRevision":       this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
-                "partNumber":           this.domain.selectedWorkOrderData.partNumber,
-                "partRevision":         this.domain.selectedWorkOrderData.partRevision,
-                "workOrder":            this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-                "stepOrder":            this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                "subStepOrder":         this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "routeCode":            this.domain.selectedWorkOrderData.templateRouterCodeUsed,
-                "routeNumber":          this.domain.selectedWorkOrderData.templateRouteNumberUsed,
-                "businessUnit":         this.userData.businessUnit,
-                'planNumber':           this.domain.currentOperationInfo.woOperationStepRecord.planNumber,
-                'planRevision':         this.domain.currentOperationInfo.woOperationStepRecord.planRevision,
-                'isFromSFEInstruction': true
+                "operationCode":          this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                "opcodeRevision":         this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
+                "partNumber":             this.domain.selectedWorkOrderData.partNumber,
+                "partRevision":           this.domain.selectedWorkOrderData.partRevision,
+                "workOrder":              this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+                "stepOrder":              this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                "subStepOrder":           this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                "routeCode":              this.domain.selectedWorkOrderData.templateRouterCodeUsed,
+                "routeNumber":            this.domain.selectedWorkOrderData.templateRouteNumberUsed,
+                "businessUnit":           this.userData.businessUnit,
+                'planNumber':             this.domain.currentOperationInfo.woOperationStepRecord.planNumber,
+                'planRevision':           this.domain.currentOperationInfo.woOperationStepRecord.planRevision,
+                'checkChangeEventNumber': this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(),
+                "changeEventNumber":      this.isCurrentSelectedWorkOrderInProcessOfChangeEvent() ? this.domain.selectedWorkOrderData.changeEventNum - 1 : this.domain.selectedWorkOrderData.changeEventNum,
+                'isFromSFEInstruction':   true
             };
 
             this.instructionService.getSFEInstructionData( request )

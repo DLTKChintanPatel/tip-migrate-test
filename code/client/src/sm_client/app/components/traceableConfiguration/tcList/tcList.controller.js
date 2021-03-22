@@ -1,4 +1,4 @@
-// LINT_TAG 9923CF3B9DC50696BB2D3C5D38D3696B5A667B6F8A6CE447FE9E2847717EBA87
+// LINT_TAG B15A1AFF33DAAAB2C76665B4A561DC921592D8B2131C84308B3BB9AE5A6D2909
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -24,6 +24,13 @@ class TcListController extends TraceableConfigurationController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.isScreenViewOnly = this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType != "E";
         this.traceableConfigurationService = traceableconfigurationservice;
+
+        if (this.domain.tcListLoadedFromSFE != this.domain.isShopFloorTc) {
+            this.domain.tcList = [];
+            this.domain.tcSelectedRow = null;
+            this.domain.allSelectedListRows = [];
+            this.domain.tcListLoadedFromSFE = this.domain.isShopFloorTc;
+        }
 
         var self = this;
 
@@ -186,7 +193,7 @@ class TcListController extends TraceableConfigurationController {
             "mode": 'row'
         };
         gridConfig.selection = {
-            "mode": 'single'
+            "mode": 'multiple'
         };
         gridConfig['paging'] = {
             "enabled": false,
@@ -201,7 +208,8 @@ class TcListController extends TraceableConfigurationController {
             $log.info('filter', filter);
             let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
             let selectedRows = e.component.getSelectedRowKeys();
-            if (selectedRows.length == 0 && !this.domain.tcSelectedRow) {
+            this.domain.currentRecordIndex = this.domain.tcSelectedRow ? e.component.getRowIndexByKey(this.domain.tcSelectedRow) : -1;
+            if (selectedRows.length == 0 && this.domain.currentRecordIndex == -1) {
                 e.component.selectRowsByIndexes(0);
                 this.domain.tcSelectedRow = e.component.getSelectedRowsData()[0];
                 this.domain.partNumberList = [];
@@ -217,8 +225,7 @@ class TcListController extends TraceableConfigurationController {
                     });
                 }
             } else {
-                e.component.selectRows(this.domain.tcSelectedRow, 1);
-                this.domain.currentRecordIndex = e.component.getRowIndexByKey(this.domain.tcSelectedRow);
+                e.component.selectRowsByIndexes(this.domain.currentRecordIndex);
             }
 
             if (self.mapSource) {
@@ -231,6 +238,16 @@ class TcListController extends TraceableConfigurationController {
                     self.mapSource.load().done(function (items) {
                         self.domain.currentGridResults = items;
                         self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.tcSelectedRow);
+                        if (self.domain.currentRecordIndex == -1) {
+                            if (self.domain.currentGridResults.length > 0) {
+                                self.domain.currentRecordIndex = 0;
+                                self.loadChangedTcRecord();
+                            } else {
+                                let keys = e.component.getSelectedRowKeys();
+                                e.component.deselectRows(keys);
+                                self.domain.tcSelectedRow = null;
+                            }
+                        }
                     });
                 }
             }
@@ -252,10 +269,15 @@ class TcListController extends TraceableConfigurationController {
                         "ulRev":    e.key.ulRev,
                         "partDesc": e.key.partDescription
                     });
-                    e.component.selectRows(e.key, false);
+                    e.component.selectRows(e.key, true);
                 }
             }
         };
+
+        gridConfig.onSelectionChanged = (e) => {
+            self.domain.allSelectedListRows = e.selectedRowsData;
+        };
+
         gridConfig.stateStoring = initGridStateStoring( this, this.tcListGridContainer, this.tcListConfigGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.tcListGridContainer, this.tcListConfigGenericName, this.gridConfigList, this.vari[0] );
@@ -517,9 +539,13 @@ class TcListController extends TraceableConfigurationController {
     }
 
     getTcCompletionApprovalGridData() {
+        let snUpperLevelPkList = this.domain.allSelectedListRows.map(row => row.snUpperLevelPk);
+
         let params = {
-            "businessUnit": this.userData.businessUnit
+            "businessUnit":       this.userData.businessUnit,
+            "snUpperLevelPkList": snUpperLevelPkList
         };
+
         this.tcListService.getTcCompletionApprovalRecords(params).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,4 +1,4 @@
-// LINT_TAG F6FF3205DABF04C14A71C728DAFBC0461105B695026BFAEE8C7986F4D37CBB80
+// LINT_TAG 2892FFCBBD9C5720945F02C4C0FC87C8FDD0C09C2EB0DA8DC31343B8ABEFBFCB
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -112,6 +112,9 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
                     self.domain.currentRecordIndex = self.domain.currentOperationToCommonGridResults.indexOf(self.domain.currentSelectedOperationRecord);
                     self.changeSelectedRow();
                 }
+            } else {
+                self.domain.currentOperationToCommonGridResults = [];
+                self.domain.currentSelectedOperationRecord = null;
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {

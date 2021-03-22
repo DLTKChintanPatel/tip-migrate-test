@@ -124,7 +124,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     }
 
     getInstructionText() {
-        if (this.domain.workInstructions.specificInstructions.specInstMtsn) {
+        if (this.domain.workInstructions.specificInstructions && this.domain.workInstructions.specificInstructions.specInstMtsn) {
             let memoTextReqDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",

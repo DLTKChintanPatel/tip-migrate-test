@@ -58,6 +58,21 @@
                     <button type="button" class="btn btn-default" ng-hide="vm.instructionsExpanded" ng-click="vm.expandInstructions();" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
                     <button type="button" class="btn btn-primary" ng-hide="!vm.instructionsExpanded" ng-click="vm.contractInstructions();" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
                 </div>
+                <!-- Result/Traceability No. -->
+                <div ng-hide="vm.ipType.activateFaiRslt == 'F' || vm.instructionsExpanded">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12" id="traceabilityContainer">
+                            <input type="text" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"
+                                ng-change="vm.dataModified()" ng-model="vm.selectedCriteria.faiResultTrace" class="form-control" id="resultTraceability"
+                                ng-focus="vm.helpModalListener(vm.vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:4')"></input>
+                        </div>
+                    </div>
+                </div>
                 <!-- Instructions -->
                 <div class="row">
                     <div class="col-sm-12">
@@ -92,22 +107,6 @@
                     <div class="col-sm-12">
                         <attachmentbar  settings="vm.resultRemarksAttachSettings" save-parent="vm.saveResultRemarksAttachments(attachmentGrp)"
                         ng-focus="vm.helpModalListener(vm.vari[0].RESULT_REMARKS, 'Results', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:3')" ></attachmentbar>
-                    </div>
-                </div>
-                <!-- Result/Traceability No. -->
-                <div ng-hide="vm.ipType.activateFaiRslt == 'F' || vm.instructionsExpanded">
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <label>{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12" id="traceabilityContainer">
-                            <input type="text" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"
-                            ng-change="vm.dataModified()" ng-model="vm.faiResultTrace"
-                            class="form-control" id="resultTraceability" 
-                            ng-focus="vm.helpModalListener(vm.vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:4')" ></input>
-                        </div>
                     </div>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 40DD942C5F15B2EE90E43BF7009837115AF52BC5FF3A81719833822927165D70
+// LINT_TAG BB4EF5E4C77379ACEB79A7C1BB3182F1D11FF552E0FDF66D5B61D2D342F86D7E
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -99,7 +99,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 "alignment": 'center',  //can edit
                 "dataField": 'operationCode',
                 "caption":   lang.OPERATION_CODE,
-                "cssClass":  'uppercase'
+                "cssClass":  'readonly'
             },
             {
                 "alignment":    'center',
@@ -841,7 +841,7 @@ class WOOpStepRelController extends WorkInstructionController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
-                    col.editCellTemplate = (cellElement, options) => {
+                    /*col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
@@ -869,7 +869,7 @@ class WOOpStepRelController extends WorkInstructionController {
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
-                    };
+                    };*/
                 }
                 if ( col.dataField === 'deptCode' ) {
                     col.cellTemplate = (container, options) => {
@@ -1611,24 +1611,36 @@ class WOOpStepRelController extends WorkInstructionController {
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlInspection',
-            "caption":      lang.INSPECTION,
-            "dataType":     'boolean',
+            "alignment":          'center',
+            "dataField":          'opControlInspection',
+            "caption":            lang.INSPECTION,
+            "dataType":           'boolean',
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlInspection == 'T';
+                return cellvalue;
+            },
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlManufacturing',
-            "caption":      lang.MANUFACTURING,
-            "dataType":     'boolean',
+            "alignment":          'center',
+            "dataField":          'opControlManufacturing',
+            "caption":            lang.MANUFACTURING,
+            "dataType":           'boolean',
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlManufacturing == 'T';
+                return cellvalue;
+            },
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlOsp',
-            "caption":      lang.OSP,
-            "dataType":     'boolean',
+            "alignment":          'center',
+            "dataField":          'opControlOsp',
+            "caption":            lang.OSP,
+            "dataType":           'boolean',
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlOsp == 'T';
+                return cellvalue;
+            },
             "allowEditing": false
         },
         {
