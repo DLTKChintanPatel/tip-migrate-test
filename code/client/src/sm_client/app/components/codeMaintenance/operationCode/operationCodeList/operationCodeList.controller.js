@@ -1,4 +1,4 @@
-// LINT_TAG BB7B6FA33C2B7663E7EFBAEA80D2EC4A336C5BAD6212071740E322DC34F780C6
+// LINT_TAG 213A5EE81698CD5EAEF7A58013ECF9698DA0F7476AE0A6B60AEDB67E3D2146C5
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -140,6 +140,7 @@ class OperationCodeListController extends OperationCodeController {
                     self.operationCodeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.operationCodeRowData) {
                         this.domain.currentSelectedOperationRecord = self.operationCodeRowData;
+                        this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
                         this.domain.currentRecordIndex = this.domain.operationCodeGridData.indexOf(this.domain.currentSelectedOperationRecord);
                     }
                 } else if (lastSelectedRow) {

@@ -41,8 +41,8 @@ class woOpStepRelService {
                 "caption":       lang.OPERATION_CODE,
                 //"cssClass":  'uppercase'
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
-                "allowEditing":  planNumber == 0,
-                "cssClass":      planNumber != 0 ? 'readonly' : null
+                "allowEditing":  false,
+                "cssClass":      'readonly'
             },
             {
                 "alignment":    'center',

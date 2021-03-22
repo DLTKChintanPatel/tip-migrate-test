@@ -1,4 +1,4 @@
-// LINT_TAG ED86E3209CE8DC3CF8790A57BF4F1D1BBA5847D81B60C553BAEFF1324ABBE455
+// LINT_TAG CC70738384B5106E11ED8F72D3937E8D4683FED167CB99B05ECD8C5FC70FCB6
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -150,7 +150,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         };
 
         if (param.planNumber && param.planRevision) {
-            this.gaApprovalsGridData = this.mdManufacturingPlanApprovalService.getGAApprovalsData(param)
+            this.mdManufacturingPlanApprovalService.getGAApprovalsData(param)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message) {
@@ -181,9 +181,9 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                         let dataGrid = getGridInstance(this.gaApprovalsGridContainer);
                         if (dataGrid && dataGrid.getCombinedFilter()) {
                             gridClearFilter(this.gaApprovalsGridContainer);
+                            dataGrid.option('selection.mode', this.isViewOnly() ? 'none' : 'multiple');
                         }
                         this.isAllApproved = this.doOtherApprovalsHasStatus();
-                        dataGrid.option('selection.mode', this.isViewOnly() ? 'none' : 'multiple');
                     }
                 });
         }
