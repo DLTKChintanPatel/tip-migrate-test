@@ -1,4 +1,4 @@
-// LINT_TAG 2500EA6EE4C65F08C21A72701EAE9BB4813E7D558FBD13068CDCDE3795F619C3
+// LINT_TAG 4A3ED80172143D5DE78B6021C29A3D22D5BFAF7781C7066869B12EFA04A03FF1
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -83,7 +83,9 @@ class SmRatingHistoryController extends SupplierMasterController {
 
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['scrolling'] = true;
+        gridConfig['scrolling'] = {
+            'mode': 'virtual'
+        };
 
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
