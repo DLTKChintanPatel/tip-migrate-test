@@ -1,4 +1,4 @@
-// LINT_TAG 7403E296A7F092F3FDCC504EB343ABEDBC341CF951758EC2ADF50A0091F32477
+// LINT_TAG 6AB369B474E28C243AC04A1BC3AD095941EE134F904BD695D440D8ACBAAAE7A9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1553,11 +1553,6 @@ public class ManufacturingPlanService {
             objectsToDelete.add(manufacturingPlanToCancel);
             objectsToDelete.addAll(manufacturingPlanAuditList);
             
-            GManufacturingPlan previousApprovedManufacturingPlan = manufacturingPlanDAO.getPreviousApprovedManufacturingPlan(
-                    manufacturingPlanToCancel.getPlanNumber(),
-                    manufacturingPlanToCancel.getPlanRevision(),
-                    manufacturingPlanToCancel.getBusinessUnit());
-            
             //RouteCode
             GRouteCode routeCodeToInactive = gRouteCodeDAO.getRouteCodeByManufacturingPlan(
                     manufacturingPlanToCancel.getPlanNumber(),
@@ -1639,19 +1634,6 @@ public class ManufacturingPlanService {
                 }
             }
             
-            if(previousApprovedManufacturingPlan != null) {
-                GRouteCode routeCodeToActive = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
-                        previousApprovedManufacturingPlan.getPlanNumber(),
-                        previousApprovedManufacturingPlan.getPlanRevision(),
-                        businessUnitList, null);
-
-                if(routeCodeToActive != null) {
-                    routeCodeToActive.setRStatus("A");
-                    objectsToSaveOrUpdate.add(routeCodeToActive);
-                }
-            }
-            //RouteCode
-            
             //Specific Instruction
             List<SnSpecInstructions> specificInstructionToDelete = gRouteCodeDAO.getSnSpecInstructionByPlan(
                     businessUnitList,
@@ -1670,26 +1652,6 @@ public class ManufacturingPlanService {
 
             if(specificInstructionExtToDelete != null && specificInstructionExtToDelete.size() > 0) {
                 objectsToDelete.addAll(specificInstructionExtToDelete);
-            }
-            
-            if(previousApprovedManufacturingPlan != null) {
-                List<SnSpecInstructions> specificInstructionToActivate = shopFloorDAO.getSpecificInstructionsByPlan(
-                        previousApprovedManufacturingPlan.getPlanNumber(),
-                        previousApprovedManufacturingPlan.getPlanRevision(),
-                        businessUnitList,
-                        "I");
-
-                if(specificInstructionToActivate != null && specificInstructionToActivate.size() > 0) {
-                    specificInstructionToActivate = specificInstructionToActivate.stream()
-                            .map(item -> {
-                                item.setRStatus("A");
-                                return item;
-                            })
-                            .collect(Collectors.toList());
-
-
-                    objectsToSaveOrUpdate.addAll(specificInstructionToActivate);
-                }
             }
             
             List<GManufacturingChangeRecord> manufacturingChangeRecordToDelete = new ArrayList<>();
@@ -2151,7 +2113,7 @@ public class ManufacturingPlanService {
         findWorkOrderReqDto.setCheckAlternate(true);
         findWorkOrderReqDto.setMrpRouteRev(plan.getMrpRouteRev());
         findWorkOrderReqDto.setCheckMrpRouteRev(true);
-        findWorkOrderReqDto.setExcludeWorkOrderOpSteps(!increment);
+        findWorkOrderReqDto.setExcludeWorkOrderOpSteps(true);
         SFEWorkOrderListResponseDTO findResponse = shopFloorService.findWorkOrderList(findWorkOrderReqDto);
         List<SFEWorkOrderDTO> findWorkList = findResponse.getList();
         List<String> workOrderStringList = findWorkList.stream().map( e -> e.getWorkOrder()).collect(Collectors.toList());
