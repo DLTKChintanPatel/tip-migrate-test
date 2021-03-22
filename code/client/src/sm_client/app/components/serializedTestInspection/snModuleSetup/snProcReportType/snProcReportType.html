@@ -13,10 +13,10 @@
         </div>
         <div class=" col-md-4 col-sm-12">
             <div id="navBar">
-                <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End"  ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType !='E' || !vm.domain.selectedListRow || vm.domain.selectedListRow.snDevHistRptPk == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-click="vm.saveDataToDb(false)" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>

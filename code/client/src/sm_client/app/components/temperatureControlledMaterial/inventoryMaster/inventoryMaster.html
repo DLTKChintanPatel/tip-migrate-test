@@ -130,7 +130,7 @@
                         <div class="form-group name2 col-md-6">
                             <label class="formText">{{vm.vari[0].DATE_OF_REQUALIFICATION}}</label>
                             <span class="required">*</span>
-                            <input id="newDateOfRequalification" type="date" ng-model="vm.domain.dateOfRequalification" class="form-control" ng-disabled="!vm.canEdit()" 
+                            <input id="newDateOfRequalification" type="date" max="9999-12-31" ng-model="vm.domain.dateOfRequalification" class="form-control" ng-disabled="!vm.canEdit()"
                                    style="width:80%">
                         </div>
                     </div>
@@ -143,13 +143,13 @@
                         <div class="col-md-3">
                             <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
                             <span class="required">*</span>
-                            <input id="newShelfLife" type="date" class="form-control" ng-disabled="!vm.canEdit()" 
+                            <input id="newShelfLife" type="date"  max="9999-12-31" class="form-control" ng-disabled="!vm.canEdit()"
                                     ng-model="vm.domain.newShelfLifeExpirationDate"
                                     style="width:80%">
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vm.vari[0].CURRENT_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                            <input type="date" ng-disabled="true"
+                            <input type="date" max="9999-12-31" ng-disabled="true"
                                    ng-model="vm.domain.currentSelectedIM.shelfLifeExpirationDate" class="form-control"
                                    style="width:80%">
                         </div>
@@ -170,13 +170,13 @@
                         <div class="col-md-3">
                             <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
                             <span class="required">*</span>
-                            <input id="newShelfLifeWip" type="date" class="form-control" ng-disabled="!vm.canEdit()" 
+                            <input id="newShelfLifeWip" type="date" max="9999-12-31" class="form-control" ng-disabled="!vm.canEdit()"
                                     ng-model="vm.domain.newShelfLifeWipExpirationDate"
                                     style="width:80%">
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vm.vari[0].CURRENT_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                            <input type="date" ng-disabled="true"
+                            <input type="date" max="9999-12-31" ng-disabled="true"
                                    ng-model="vm.domain.currentSelectedIM.shelfLifeWipExpirationDate" class="form-control"
                                    style="width:80%">
                         </div>
@@ -185,13 +185,13 @@
                         <div class="col-md-offset-6 col-md-3">
                             <label >{{vm.vari[0].NEW_LIFE_LIMIT_EXP_DATE}}</label>
                             <span class="required">*</span>
-                            <input id="newLifeLimitExpDate" type="date" class="form-control" ng-disabled="!vm.canEdit()" 
+                            <input id="newLifeLimitExpDate" type="date" max="9999-12-31" class="form-control" ng-disabled="!vm.canEdit()"
                                     ng-model="vm.domain.newLifeLimitExpDate"
                                     style="width:80%">
                         </div>
                         <div class="col-md-3">
                             <label >{{vm.vari[0].CURRENT_LIFE_LIMIT_EXP_DATE}}</label>
-                            <input id="currLifeLimitExpDate" type="date" class="form-control" ng-disabled="true" 
+                            <input id="currLifeLimitExpDate" type="date" max="9999-12-31" class="form-control" ng-disabled="true"
                                     ng-model="vm.domain.currentSelectedIM.lifeLimitExpDate"
                                     style="width:80%">
                         </div>

@@ -1,4 +1,4 @@
-// LINT_TAG F32B6BAB02F5CC2979044CF56ADDC3C7DA14549EC5AB835A0F991F546DC891AB
+// LINT_TAG 5B0015466C9E334BB1467E9BAEC8B3EB384E48B0DD5049DFAC055AF661B4C5B6
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -760,6 +760,7 @@ class inventoryController extends InventoryMasterController {
         const self = this;
         if (selectedRows && selectedRows[0].toolNum) {
             self.record.toolNum = selectedRows[0].toolNum;
+            self.dataChanged();
         }
         angular.element('#assetNumberQuery').modal('hide');
     }

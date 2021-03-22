@@ -1,4 +1,4 @@
-// LINT_TAG B29EF9F7F08976BC5DF07C418723B86BC227BE3338CCC10B86255487113563A6
+// LINT_TAG B15A1AFF33DAAAB2C76665B4A561DC921592D8B2131C84308B3BB9AE5A6D2909
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -208,7 +208,8 @@ class TcListController extends TraceableConfigurationController {
             $log.info('filter', filter);
             let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
             let selectedRows = e.component.getSelectedRowKeys();
-            if (selectedRows.length == 0 && !this.domain.tcSelectedRow) {
+            this.domain.currentRecordIndex = this.domain.tcSelectedRow ? e.component.getRowIndexByKey(this.domain.tcSelectedRow) : -1;
+            if (selectedRows.length == 0 && this.domain.currentRecordIndex == -1) {
                 e.component.selectRowsByIndexes(0);
                 this.domain.tcSelectedRow = e.component.getSelectedRowsData()[0];
                 this.domain.partNumberList = [];
@@ -224,8 +225,7 @@ class TcListController extends TraceableConfigurationController {
                     });
                 }
             } else {
-                e.component.selectRows(this.domain.tcSelectedRow, 1);
-                this.domain.currentRecordIndex = e.component.getRowIndexByKey(this.domain.tcSelectedRow);
+                e.component.selectRowsByIndexes(this.domain.currentRecordIndex);
             }
 
             if (self.mapSource) {
