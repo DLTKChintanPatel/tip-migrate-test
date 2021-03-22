@@ -1,4 +1,4 @@
-// LINT_TAG E9149D9CE7AF4758089D92D4FEE703CE6B2FFFE94CB10CAB78B937E72967B835
+// LINT_TAG 360DABD871C5195FB1993E4207D05C4406DD08AB4FB15A5BC520317D3F355392
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -48,7 +48,6 @@ import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
@@ -100,6 +99,7 @@ import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.TcCompletionApprovalRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterItemResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
@@ -4224,10 +4224,10 @@ public class TraceableConfigurationListService {
         return response;
     }
 
-    public SnUpperLevelListRepsonseDTO getTcCompletionApprovalRecords(BaseRequestDTO request) {
+    public SnUpperLevelListRepsonseDTO getTcCompletionApprovalRecords(TcCompletionApprovalRecordsRequestDTO request) {
         SnUpperLevelListRepsonseDTO response = new SnUpperLevelListRepsonseDTO();
         response.setSnUpperLevelHistList(traceableConfigurationListDAO.getNonCompletedOrNonApprovedTraceableConfigurationList(
-                request.getBusinessUnit()));
+                request.getBusinessUnit(), request.getSnUpperLevelPkList()));
         return response;
     }
 

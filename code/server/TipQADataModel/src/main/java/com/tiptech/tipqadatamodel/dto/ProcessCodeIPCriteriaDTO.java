@@ -7,6 +7,7 @@ public class ProcessCodeIPCriteriaDTO {
     private String processCategory;
     private String processCode;
     private String customerApproval;
+    private String specialProcess;
 
     public String getCritCode() {
         return critCode;
@@ -46,5 +47,13 @@ public class ProcessCodeIPCriteriaDTO {
 
     public void setCustomerApproval(String customerApproval) {
         this.customerApproval = customerApproval;
+    }
+
+    public String getSpecialProcess() {
+        return specialProcess;
+    }
+
+    public void setSpecialProcess(String specialProcess) {
+        this.specialProcess = specialProcess;
     }
 }
