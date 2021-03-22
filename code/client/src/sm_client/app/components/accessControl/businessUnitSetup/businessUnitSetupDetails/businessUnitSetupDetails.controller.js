@@ -1,4 +1,4 @@
-// LINT_TAG 332D5EA1E42FC7532F590173ABC00BDB348D0732D8E173C88557D8480A828C07
+// LINT_TAG 92889DEE2E9465F0A9E539A374201FFC24A349E4AB31B1812CCB0CBFE995A468
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -22,7 +22,7 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         super('businessUnitSetupDetails', dataService, businessUnitSetupDomain, businessUnitSetupDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         super.activate();
         this.dataService = dataService;
-        this.allowedFileTypes = [ "PNG", "JPG", "BMP", "JPEG", "GIF" ];
+        this.allowedFileTypes = [ "PNG", "BMP", "GIF" ];
         this.$scope = $scope;
         this.domain = businessUnitSetupDomain;
         this.businessUnitSetupDetailsService = businessUnitSetupDetailsService;
