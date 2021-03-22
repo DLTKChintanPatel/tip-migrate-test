@@ -1,4 +1,4 @@
-// LINT_TAG C94150C8947FE84D8154D18ABAEF2EB26D0F519FA130869438FE6E6E11C6E9DA
+// LINT_TAG AAFB5C7DF9657E0F2597D539EE02E0BE60FAD81177D98F986DE7F7A6A1C932F3
 'use strict';
 import $log from 'hlog';
 import SnProcReportTypeController from '../snProcReportType.controller';
@@ -154,6 +154,9 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
                                         self_.domain.createNewDisable = true;
                                     }
                                 });
+                        } else if (self_.domain.selectedListRow) {
+                            self_.domain.currentSnProcReportTypeRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.selectedListRow);
+                            self_.changeSelectedRow();
                         }
                     }
                 }

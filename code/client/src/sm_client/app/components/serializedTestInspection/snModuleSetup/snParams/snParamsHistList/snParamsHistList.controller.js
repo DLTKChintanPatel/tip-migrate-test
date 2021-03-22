@@ -1,4 +1,4 @@
-// LINT_TAG 4B4FCD344618EC65983AB76DC443AB4085A9FCD0E472AB969F8718AFC3211F05
+// LINT_TAG 65E54E3361CBBE02088403B4A4DD848669DD63C5E8249ED25AD8860CAD8CB376
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -154,6 +154,9 @@ class SnParamsHistListController extends SnParamsController {
                                         self_.domain.createNewDisable = true;
                                     }
                                 });
+                        } else if (self_.domain.selectedListRow) {
+                            self_.domain.currentSnParamsRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.selectedListRow);
+                            self_.changeSelectedRow();
                         }
                     }
                 }

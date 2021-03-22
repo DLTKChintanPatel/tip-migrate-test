@@ -1,4 +1,4 @@
-// LINT_TAG A9DF952141DE440CECF27DE5CC09F50329ABCE9B83603F6977E42FD5E65D1613
+// LINT_TAG F3BA05206DA97118140BB23B2CBB3FB2703C4410443D0088244CB6F965D805C9
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -129,6 +129,9 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
                                         self_.domain.createNewDisable = true;
                                     }
                                 });
+                        } else if (self_.domain.selectedListRow) {
+                            self_.domain.currentSerialNumAssignmentsRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.selectedListRow);
+                            self_.changeSelectedRow();
                         }
                     }
                 }

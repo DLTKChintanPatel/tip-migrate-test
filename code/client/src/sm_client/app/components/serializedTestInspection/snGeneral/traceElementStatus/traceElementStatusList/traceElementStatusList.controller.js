@@ -1,4 +1,4 @@
-// LINT_TAG BCB7597D540CFD3DFCEE082B3ECEB4592AA076A053AB1B6FA27EDF38A6718138
+// LINT_TAG 7A7BCA21FD3A12CFCC542F345A717CFBD8D01E9F0691CBFC49427D21BECBDBE
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -129,6 +129,9 @@ class TraceElementStatusListController extends TraceElementStatusController {
                                         self_.domain.createNewDisable = true;
                                     }
                                 });
+                        } else if (self_.domain.selectedListRow) {
+                            self_.domain.currentTraceElementStatusRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.selectedListRow);
+                            self_.changeSelectedRow();
                         }
                     }
                 }

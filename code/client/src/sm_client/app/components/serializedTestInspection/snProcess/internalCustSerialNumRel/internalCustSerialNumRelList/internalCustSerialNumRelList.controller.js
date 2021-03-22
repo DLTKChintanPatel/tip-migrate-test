@@ -1,4 +1,4 @@
-// LINT_TAG 22CDD3C9CD0FBF70795DDDE052AACFBBEE9BE7C0A1AA4809A5E241E7EB4FC558
+// LINT_TAG 8645CB321ECF229F92AB4339D1AC1C9B2CF934C03E6EEE1B49BD29798A9528B4
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRelController from '../internalCustSerialNumRel.controller';
@@ -129,6 +129,9 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
                                         self_.domain.createNewDisable = true;
                                     }
                                 });
+                        } else if (self_.domain.selectedListRow) {
+                            self_.domain.currentInternalCustSerialNumRelRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.selectedListRow);
+                            self_.changeSelectedRow();
                         }
                     }
                 }
