@@ -28,14 +28,23 @@ class IpMainSerialController extends IpMainController {
         $scope.$on('IP_RECORD_SAVE', function() {
             self.saveSerials();
         });
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "ipMainSerial tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
     }
 
     activate() {
         super.activate();
-    }
-
-    isReadOnly() {
-        return this.domain.inspectDetails.ipRec.ipsn == null || this.domain.inactiveList;
     }
 
     cancelChanges() {
@@ -347,7 +356,7 @@ class IpMainSerialController extends IpMainController {
 
         let params = {
             "ipRec":           this.domain.inspectDetails.ipRec,
-            "processCodeList": this.domain.inspectDetails.processCodeRel.map(obj => obj.processCode),
+            "processCodeList": this.domain.inspectDetails.processCodeRel ? this.domain.inspectDetails.processCodeRel.map(obj => obj.processCode) : null,
             "serialList":      this.domain.inspectDetails.serialList
         };
         this.ipSerialService.saveIpIdent(params).then(data => {

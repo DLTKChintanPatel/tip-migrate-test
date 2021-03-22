@@ -1,4 +1,4 @@
-// LINT_TAG 354A09C25D7B4EF210207CFCB14B9650108B1C1C0AAE40EB99AF3A77E7051394
+// LINT_TAG 4CF572BB099AC1DC0857A80A04E2E6A93847EAA0D0492DDA74ADA1D8C683B774
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -50,22 +50,23 @@ class RouteCodeFindFormController {
 
         this.routeCodeListGridData = [];
         let params = {
-            "routeCode":        this.findForm.routeCode,
-            "routingNumber":    this.findForm.routingNumber,
-            "description":      this.findForm.description,
-            "mrpRevision":      this.findForm.mrpRevision,
-            "alternate":        this.findForm.alternate,
-            "hostOrganization": this.findForm.hostOrganization,
-            "orgRouteCode":     this.findForm.originalRouteCode,
-            "ncNumber":         this.findForm.ncNumber,
-            "routingType":      this.findForm.routingType,
-            "routingReleased":  this.findForm.routingReleased == true ? 'T' : (this.findForm.routingReleased == false ? 'F' : this.findForm.routingReleased),
-            "businessUnit":     this.userData.businessUnit,
-            "planNumber":       this.findForm.planNumber,
-            "planRevision":     this.findForm.planRevision,
-            "partNumber":       this.findForm.partNumber,
-            "partRevision":     this.findForm.partRevision,
-            "parentPlanNumber": this.parentPlanNumber
+            "routeCode":          this.findForm.routeCode,
+            "routingNumber":      this.findForm.routingNumber,
+            "description":        this.findForm.description,
+            "mrpRevision":        this.findForm.mrpRevision,
+            "alternate":          this.findForm.alternate,
+            "hostOrganization":   this.findForm.hostOrganization,
+            "orgRouteCode":       this.findForm.originalRouteCode,
+            "ncNumber":           this.findForm.ncNumber,
+            "routingType":        this.findForm.routingType,
+            "routingReleased":    this.findForm.routingReleased == true ? 'T' : (this.findForm.routingReleased == false ? 'F' : this.findForm.routingReleased),
+            "businessUnit":       this.userData.businessUnit,
+            "planNumber":         this.findForm.planNumber,
+            "planRevision":       this.findForm.planRevision,
+            "partNumber":         this.findForm.partNumber,
+            "partRevision":       this.findForm.partRevision,
+            "parentPlanNumber":   this.parentPlanNumber,
+            "planApprovalStatus": this.planApprovalStatus
         };
 
         if (this.currentBusinessUnitOnly) {
@@ -441,7 +442,7 @@ class RouteCodeFindFormController {
     }
 }
 
-export function openRouteCodeFindForm(pageScope, multipleSelect, currentBusinessUnitOnly, parentPlanNumber) {
+export function openRouteCodeFindForm(pageScope, multipleSelect, currentBusinessUnitOnly, parentPlanNumber, planApprovalStatus) {
     angular.element('#routeCodeQueryTab').trigger('click');
     currentScope.multipleSelect = multipleSelect;
     currentScope.currentBusinessUnitOnly = currentBusinessUnitOnly;
@@ -453,6 +454,7 @@ export function openRouteCodeFindForm(pageScope, multipleSelect, currentBusiness
     }
 
     currentScope.parentPlanNumber = parentPlanNumber;
+    currentScope.planApprovalStatus = planApprovalStatus;
 
     parentScope = pageScope;
 }

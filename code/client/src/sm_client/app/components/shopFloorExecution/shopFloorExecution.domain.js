@@ -1,4 +1,4 @@
-// LINT_TAG 4F16019AC2248AF74572E1B7357153CC9814776FB542B17C1E393F9A86A10676
+// LINT_TAG 66BF30F8A78396D82242DDE69DA93F4069F63465F45B22BC521BB08C9939045A
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -87,6 +87,7 @@ class ShopFloorExecutionDomain {
         this.revisionChangeWarningInitializationInProgress = false;
         this.tcLowerLevelDataChanged = true;
         this.woNotificationSet = {};
+        this.reloadExistingGridData = false;
     }
 
     clear () {

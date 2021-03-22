@@ -1,4 +1,4 @@
-// LINT_TAG 5A2DBCE28C7AF50AB78FEF74061E151051071FA1D85188DF708A77125A1D16A5
+// LINT_TAG DFE2EA22B15366FF4169312B38F914BCF81F4D9F4ACD5057DE70F64897A19192
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -46,7 +46,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         var self = this;
         $scope.$on( 'OPERATION_CHANGED', function ( event, arg ) {
             $log.info( "specificInstructions OPERATION_CHANGED" );
-            self.getSpecificInstructions();
+            let doNotResetBatch = arg ? arg.doNotResetBatch : false;
+            self.getSpecificInstructions(doNotResetBatch);
         } );
 
         $scope.$on( 'SFE_RECORD_CHANGED', function ( event, arg ) {
@@ -103,19 +104,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         super.activate();
     }
 
-    getSpecificInstructions () {
+    getSpecificInstructions (doNotResetBatch) {
         this.customDataCaptureInstView = [];
         this.customElementInstData = {};
         this.domain.customElementsUpdated = false;
         this.domain.fromSfeInstruction = true;
         this.domain.isTimeLapseElementInStep = false;
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
-        this.domain.currentSelectedBatchIndex = 0;
+        this.domain.currentSelectedBatchIndex = (doNotResetBatch && this.domain.currentSelectedBatchIndex) ? this.domain.currentSelectedBatchIndex : 0;
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
-        if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord) {
-            this.domain.currentOperationInfo.isOperationReadOnly = this.domain.currentOperationInfo.isOperationReadOnly || (this.domain.currentOperationInfo.woOperationStepRecord.commonOperation == 'T' && this.domain.currentOperationInfo.woOperationStepRecord.cloneAssociatedSpecInst == 'F');
-            this.recordIsViewOnly = this.recordIsViewOnly || this.domain.currentOperationInfo.isOperationReadOnly;
-        }
         $log.info( "getSpecificInstructions enter" );
         if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
             && this.domain.current.gridData[this.domain.current.recordIndex] &&
@@ -123,19 +120,21 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             || (this.domain.current.gridData[this.domain.current.recordIndex].planNumber
                 && this.domain.current.gridData[this.domain.current.recordIndex].planRevision))) {
             let request = {
-                "operationCode":        this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "opcodeRevision":       this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
-                "partNumber":           this.domain.selectedWorkOrderData.partNumber,
-                "partRevision":         this.domain.selectedWorkOrderData.partRevision,
-                "workOrder":            this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-                "stepOrder":            this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                "subStepOrder":         this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "routeCode":            this.domain.selectedWorkOrderData.templateRouterCodeUsed,
-                "routeNumber":          this.domain.selectedWorkOrderData.templateRouteNumberUsed,
-                "businessUnit":         this.userData.businessUnit,
-                'planNumber':           this.domain.current.gridData[this.domain.current.recordIndex].planNumber ? this.domain.current.gridData[this.domain.current.recordIndex].planNumber : null,
-                'planRevision':         this.domain.current.gridData[this.domain.current.recordIndex].planRevision ? this.domain.current.gridData[this.domain.current.recordIndex].planRevision : null,
-                'isFromSFEInstruction': true
+                "operationCode":          this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                "opcodeRevision":         this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
+                "partNumber":             this.domain.selectedWorkOrderData.partNumber,
+                "partRevision":           this.domain.selectedWorkOrderData.partRevision,
+                "workOrder":              this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+                "stepOrder":              this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                "subStepOrder":           this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                "routeCode":              this.domain.selectedWorkOrderData.templateRouterCodeUsed,
+                "routeNumber":            this.domain.selectedWorkOrderData.templateRouteNumberUsed,
+                "businessUnit":           this.userData.businessUnit,
+                'planNumber':             this.domain.currentOperationInfo.woOperationStepRecord.planNumber,
+                'planRevision':           this.domain.currentOperationInfo.woOperationStepRecord.planRevision,
+                'checkChangeEventNumber': this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(),
+                "changeEventNumber":      this.isCurrentSelectedWorkOrderInProcessOfChangeEvent() ? this.domain.selectedWorkOrderData.changeEventNum - 1 : this.domain.selectedWorkOrderData.changeEventNum,
+                'isFromSFEInstruction':   true
             };
 
             this.instructionService.getSFEInstructionData( request )
@@ -143,21 +142,23 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
                         // this.$state.go( 'error', { "data": data.message } );
-                    } else {
-                        this.instructionData = data;
-                        if (this.instructionData.instructionData.length > 1) {
-                            this.currentIndex = -1;
-                        } else {
-                            this.currentIndex = 0;
-                        }
-                        this.domain.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
-                        this.domain.setSfeInstructionData( data );
-                        this.setSpecificInstructions();
-                        this.getSavedElementsInstData();
-                        this.loadSnTransHist();
                     }
+                    this.instructionData = data;
+                    if (this.instructionData.instructionData.length > 1) {
+                        this.currentIndex = -1;
+                    } else {
+                        this.currentIndex = 0;
+                    }
+                    this.domain.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
+                    this.domain.setSfeInstructionData( data );
+                    this.setSpecificInstructions();
+                    this.getSavedElementsInstData();
+                    this.loadSnTransHist();
                 } );
             this.setInstructionHeader();
+        } else {
+            this.instructionData = { "instructionData": [] };
+            this.setSpecificInstructions();
         }
     }
 
@@ -1259,10 +1260,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             batchNumber = batchRecord.batchNumber;
         }
         //this.customElementInstData = {};
+        let customDataCaptureInstViewIndexsThatHaveData = new Set();
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let j = 0; j < this.customDataCaptureInstView.length; j++) {
                     if (dataFromDb[i].elementId == this.customDataCaptureInstView[j].elementId && this.customDataCaptureInstView[j].dataCaptureLevel == 'O' && dataFromDb[i].batchNumber == batchNumber) { //Do this only for operation level elements
+                        customDataCaptureInstViewIndexsThatHaveData.add(j);
                         switch (this.customDataCaptureInstView[j].elementType) {
                             case 'input':
                             case 'checkbox':
@@ -1297,6 +1300,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                         this.customDataCaptureInstView[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
                                         this.customDataCaptureInstView[j].spcDataEntryList = fields.spcDataEntryList || [];
                                     });
+                                } else {
+                                    this.customDataCaptureInstView[j].showSpcDataEntryGrid = false;
+                                    this.customDataCaptureInstView[j].spcDataEntryList = [];
                                 }
                                 break;
                             }
@@ -1349,6 +1355,13 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 }
             }
         }
+
+        this.customDataCaptureInstView.forEach((dataCapture, j) => {
+            if (!customDataCaptureInstViewIndexsThatHaveData.has(j)) {
+                this.clearCustomDataCaptureElementValues(dataCapture);
+            }
+        });
+
         this.assignUILayoutDataSources(this.customDataCaptureInstView);
 
         if (this.customDataCaptureInstView.length > 0) {
@@ -1376,6 +1389,39 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         }
         this.customDataCalcIndex = 0;
         this.customDataCalc(snTransHistSn);
+    }
+
+    clearCustomDataCaptureElementValues(customDataCaptureInst) {
+        let elementId = customDataCaptureInst.elementId;
+        switch (customDataCaptureInst.elementType) {
+            case 'textarea':
+            case 'attachmentbarWithTextarea': {
+                customDataCaptureInst.memoTextOriginal = "";
+                customDataCaptureInst.attachmentSettings.attachmentGrp = 0;
+                break;
+            }
+            case 'spcDataEntry': {
+                customDataCaptureInst.memoTextOriginal = "";
+                customDataCaptureInst.showSpcDataEntryGrid = false;
+                customDataCaptureInst.spcDataEntryList = [];
+                break;
+            }
+            case 'timeControlled': {
+                // confused. What to clear? no data came for batch but element id
+                break;
+            }
+            case 'timeLapseEvent': {
+                this.populateTimeLapseSegmentFieldsWithSavedValue({ "elementId": elementId }, customDataCaptureInst, this.customElementInstData);
+                break;
+            }
+            case 'customDataCalculation': {
+                this.customDataCalculationElements[this.elementIdtoCustomElement[elementId]].gridGenerated = true;
+                break;
+            }
+            default: {
+                break;
+            }
+        }
     }
 
     allowPrevInstDataCapture () {

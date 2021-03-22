@@ -1,4 +1,4 @@
-// LINT_TAG D05B357A37BA65240106589191CE7E4A15BEBE37288407125B34679C63C6E61D
+// LINT_TAG 125F59C5D37E089B60AAD72EEB7CC53854000619BD920D164A6CE44ACC8574FB
 'use strict';
 import $log from 'hlog';
 import AssetClassificationController from '../AssetClassification.controller';
@@ -63,16 +63,6 @@ class AssetClassificationListController extends AssetClassificationController {
                 let filter = e.component.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes(0);
-                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
-                }
-
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
                 self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
@@ -84,6 +74,15 @@ class AssetClassificationListController extends AssetClassificationController {
                     });
                 } else {
                     self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                }
+
+                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
+                    e.component.selectRowsByIndexes(0);
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    e.component.selectRowsByIndexes(self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord));
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord)];
                 }
             }
         };

@@ -1,4 +1,4 @@
-// LINT_TAG 2024FF0A4A08FD3F759C5FBA8C0F5663EB4B8F8E8D965BF0943BE3E77730C66B
+// LINT_TAG 3F19E86AF7AC7B0263A3F353F283387DB13244B20CC69493ECECDD1D6C30417D
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -88,7 +88,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event, arg) {
             //$('#summernote').summernote('reset');
             setTimeout(() => {
-                this.customDataCaptureView = [];
+                self.customDataCaptureView = [];
                 self.setSpecificInstructionData();
             }, 50);
             self.visibleAttachSettings.isViewOnly = !self.canEditOrDeleteSpecificInstruction();
@@ -864,6 +864,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             return;
         }
         let self = this;
+        this.setFocusAtCursorPosition();
         let newElementToAdd = angular.copy( row[0] );
         if (newElementToAdd.elementType === 'recordAsset') {
             this.processRecordAssetGroupInfo(newElementToAdd);
@@ -931,7 +932,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             if (!existsInCapture) {
                 this.customDataCaptureView.push(elementToView);
             }
-            let htmlCode = '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp';
+            let htmlCode = '&nbsp<br><span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span><br>&nbsp';
             $('#summernote').summernote('pasteHTML', htmlCode);
             setTimeout(() => {
                 let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
@@ -1608,13 +1609,18 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
     }
 
     isDuplicateDataSegment(selectedElement) {
-        return this.customDataCaptureView.find(x => {
-            if (x.elementId === selectedElement.elementId) {
-                return true;
-            } else {
-                return false;
+        let duplicateElement = this.customDataCaptureView.find(elem => elem.elementId == selectedElement.elementId);
+        if (duplicateElement) {
+            //If the added segment being cleared by backspace instead of clicking the x button at the top
+            //then the segment will be removed from spec inst text but will still be in the data capture array
+            //therefore checking only in the array will not be enough, need to double check in spec inst text also
+            let elemIdStr = '<span id="' + duplicateElement.elementId + '"';
+            if (!this.domain.workInstructions.specificInstructionsHeaderText.includes(elemIdStr)) {
+                this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(duplicateElement), 1);
+                duplicateElement = null;
             }
-        });
+        }
+        return duplicateElement;
     }
 
     updateAssetValueInGrid(value) {
@@ -1801,6 +1807,12 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     this.updateSpecificInstructionText();
                 }
             });
+    }
+
+    setFocusAtCursorPosition() {
+        $('#summernote').summernote('editor.saveRange');
+        $('#summernote').summernote('editor.restoreRange');
+        $('#summernote').summernote('editor.focus');
     }
 }
 

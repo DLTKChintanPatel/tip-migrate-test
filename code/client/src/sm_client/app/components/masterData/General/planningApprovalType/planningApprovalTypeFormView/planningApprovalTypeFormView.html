@@ -3,7 +3,7 @@
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_TYPE}}">{{vm.vari[0].APPROVAL_TYPE}}</label>
             <input type="text" id="planningApprovalType" maxlength="50" class="form-control" ng-model="vm.record.planningApprovalType" ng-disabled="vm.disabledState.approvalType" ng-change="vm.valueChanged()" capitalize="true"
-            ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_TYPE),'Planning_Approval_Type', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:0')" >
+            ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_TYPE,'Planning_Approval_Type', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:0')" >
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>

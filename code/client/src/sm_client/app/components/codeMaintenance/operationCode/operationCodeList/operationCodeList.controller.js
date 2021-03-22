@@ -1,9 +1,9 @@
-// LINT_TAG AB5FB382FFA2F0D11FDA824E0CCE06FDD874F647742371529A706C49E457646C
+// LINT_TAG 213A5EE81698CD5EAEF7A58013ECF9698DA0F7476AE0A6B60AEDB67E3D2146C5
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, scrollToSelectedListRowByPageIndex } from '../../../grid/grid.controller';
 
 class OperationCodeListController extends OperationCodeController {
     constructor(operationCodeListService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, operationCodeQueryService, mdManufacturingPlanDomain, messageDialogBoxService ) {
@@ -117,6 +117,11 @@ class OperationCodeListController extends OperationCodeController {
         gridConfig['bindingOptions'] = {
             "dataSource": 'vm.results',
         };
+
+        gridConfig['paging'] = {
+            'pageSize': 10
+        };
+
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -135,6 +140,8 @@ class OperationCodeListController extends OperationCodeController {
                     self.operationCodeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.operationCodeRowData) {
                         this.domain.currentSelectedOperationRecord = self.operationCodeRowData;
+                        this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
+                        this.domain.currentRecordIndex = this.domain.operationCodeGridData.indexOf(this.domain.currentSelectedOperationRecord);
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -197,6 +204,7 @@ class OperationCodeListController extends OperationCodeController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.operationCodeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedOperationRecord, false);
+        scrollToSelectedListRowByPageIndex(dataGrid, this.domain.currentRecordIndex);
     }
 
     filterChange(self) {

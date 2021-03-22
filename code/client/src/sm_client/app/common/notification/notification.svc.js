@@ -1,4 +1,4 @@
-// LINT_TAG C14A187BB18C55257ECDDBA7D973D3EEA258719515ABB3C0B16890C64E116CE0
+// LINT_TAG 73364131148DB18A3CCAAFA53E16848EE81840945435893FDF2A7F91D1F07794
 export var protocol = 'ws';
 // export const baseURL = 'localhost:8080/TipQAWeb/connect';
 import Stomp from 'stompjs';
@@ -46,7 +46,7 @@ export class NotificationService {
         });
     }
 
-    isOpen() { 
+    isOpen() {
         return this.ws.ws.readyState === this.ws.ws.OPEN;
     }
 
@@ -58,6 +58,7 @@ export class NotificationService {
         } else {
             this.ws.connect({}, () => {
                 console.log("Websocket: connection success 2");
+                this.connected = true;
                 this.topicSubscribe(topic, scope);
             });
         }

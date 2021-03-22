@@ -1,4 +1,4 @@
-// LINT_TAG FE0544D9FD6975D31F33F964AB9B8BB49FB269B2C0ED16FE819FC19BC735DDF8
+// LINT_TAG 20435D18A9F60C4C8965B9458563B02A21574E5F6F73AF96DAB52AA9E6E342DF
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -260,7 +260,7 @@ class WOQueryController extends MasterDataController {
 
     openRouteCode() {
         angular.element("#routeCodeQuery").modal("show");
-        openRouteCodeFindForm(this);
+        openRouteCodeFindForm(this, null, null, null, "APPROVED");
     }
 
     routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
@@ -402,6 +402,10 @@ class WOQueryController extends MasterDataController {
         this.dataObject.lotCode = "";
         this.dataObject.groupNumber = "";
         this.dataObject.priority = "";
+        this.dataObject.projectPriorityRating = "";
+        this.dataObject.prioritySequence = "";
+        this.dataObject.hostWorkOrderPriority = "";
+        this.dataObject.mdActive = true;
     }
 
     selectAllOpenStatus() {

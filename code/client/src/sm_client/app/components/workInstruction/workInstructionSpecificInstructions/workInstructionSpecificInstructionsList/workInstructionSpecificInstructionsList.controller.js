@@ -109,7 +109,8 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "caption":   lang.OPERATION_CODE,
+                "cssClass":      'readonly'
             },
             {
                 "alignment": 'center',
@@ -177,7 +178,7 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
     }
 
     changeSeletedRow() {
-        if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
+        if (this.domain.workInstructions.specificInstructionsHeader && this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
             let dataGrid = getGridInstance(this.specificListGridContainer);
             if (this.domain.workInstructions.specificInstructionList.length > 0 ) {
                 if (!this.domain.workInstructions || !this.domain.workInstructions.specificInstructionsHeader || this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {

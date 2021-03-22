@@ -1,4 +1,4 @@
-// LINT_TAG 1BE07D22144CE15DCB77F490273BBDA0E008436934E1FDE7E514AD82E0FB7964
+// LINT_TAG 2BF51A06C0BD993D86AF3AB3B81431AF04E01DCFB21BEC71FE672BCD99431BAE
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -403,25 +403,37 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlInspection',
-            "caption":      lang.INSPECTION,
-            "dataType":     'boolean',
-            "allowEditing": false
+            "alignment":          'center',
+            "dataField":          'opControlInspection',
+            "caption":            lang.INSPECTION,
+            "dataType":           'boolean',
+            "allowEditing":       false,
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlInspection == 'T';
+                return cellvalue;
+            },
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlManufacturing',
-            "caption":      lang.MANUFACTURING,
-            "dataType":     'boolean',
-            "allowEditing": false
+            "alignment":          'center',
+            "dataField":          'opControlManufacturing',
+            "caption":            lang.MANUFACTURING,
+            "dataType":           'boolean',
+            "allowEditing":       false,
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlManufacturing == 'T';
+                return cellvalue;
+            },
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlOsp',
-            "caption":      lang.OSP,
-            "dataType":     'boolean',
-            "allowEditing": false
+            "alignment":          'center',
+            "dataField":          'opControlOsp',
+            "caption":            lang.OSP,
+            "dataType":           'boolean',
+            "allowEditing":       false,
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlOsp == 'T';
+                return cellvalue;
+            },
         },
         {
             "alignment":    'center',
@@ -565,6 +577,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 angular.element("#routeCodeQuery").modal('show');
                 this.fromCopyPlan = true;
+                this.currentSelectedIndex = null;
+                this.defaultSelectAll = true;
                 openRouteCodeFindForm(this, false, false);
             }
         });
@@ -596,6 +610,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             this.getRouteCodeData(routeCode).then(data => {
                 if (data) {
                     this.domain.routingData.operationSteps = data.operationSteps;
+                    this.domain.mfgPlanReportOpStepGridData = angular.copy(this.domain.routingData.operationSteps);
                     this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
                     this.scope.$broadcast('ROUTING_CHANGED');
                 }
@@ -777,14 +792,21 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
             if (e.column && !this.isNullOrEmptyString(e.column.dataField)) {
-                if (this.hasEditedSelectedStep == false && !e.component.hasEditData()) {
-                    let index = e.component.getVisibleRows().map(x => x.data).indexOf(e.data);
-                    e.component.selectRowsByIndexes(index, false);
-                    this.hasEditedSelectedStep = true;
-                    this.currentSelectedStep = e.data;
-                    this.enableEditOption = true;
-                } else {
-                    e.cancel = true;
+                this.currentSelectedIndex = e.component.getVisibleRows().map(vrow => vrow.data).indexOf(e.data);
+                e.component.selectRowsByIndexes(this.currentSelectedIndex, false);
+            }
+        };
+
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            if ( e.parentType == 'dataRow' ) {
+                if (e.dataField == 'stepOrder' || e.dataField == 'stepOrderDesc' || e.dataField == 'stepOrderSub') {
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.setValue(args.value);
+                        this.hasEditedSelectedStep = true;
+                        this.currentSelectedStep = e.row.data;
+                        this.enableEditOption = true;
+                    };
                 }
             }
         };
@@ -797,12 +819,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 }
             }
         };
-        gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
-            if (this.hasEditedSelectedStep == true && !angular.equals(e.data, this.currentSelectedStep)) {
-                e.cancel = true;
-            }
-        };
 
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -810,6 +826,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             if (this.defaultSelectAll) {
                 this.defaultSelectAll = false;
                 e.component.selectAll();
+            } else if (this.currentSelectedIndex != null) {
+                e.component.selectRowsByIndexes(this.currentSelectedIndex, false);
             }
         };
 
@@ -888,6 +906,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         this.hasEditedSelectedStep = false;
         this.currentSelectedStep = null;
         this.enableEditOption = false;
+        let dataGrid = getGridInstance(this.selectRouteStepsGridContainer);
+        dataGrid.refresh();
     }
 
     saveTempCopySteps() {
@@ -896,7 +916,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             this.saveCopyStepsGridData = angular.copy(this.selectRouteStepsGridData);
             this.clearSelectedStep();
         });
-        dataGrid.refresh();
     }
 
     cancelTempCopySteps() {
@@ -904,7 +923,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         dataGrid.cancelEditData();
         this.selectRouteStepsGridData = angular.copy(this.saveCopyStepsGridData);
         this.clearSelectedStep();
-        dataGrid.refresh();
     }
 }
 

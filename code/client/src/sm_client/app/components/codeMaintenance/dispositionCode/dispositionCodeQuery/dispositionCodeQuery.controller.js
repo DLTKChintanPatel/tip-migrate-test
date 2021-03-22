@@ -1,4 +1,4 @@
-// LINT_TAG 89F376BE7E71C166071F4A6EC8CFCA7E6AD8B81D9BD773A13B6D8465D6B06A0A
+// LINT_TAG C67D7D2B630FCF4EB0D022B510992B05FF85C4BDF7A4A65D4464DDB4FDC47258
 'use strict';
 import $log from 'hlog';
 import DispositionCodeController from '../dispositionCode.controller'
@@ -26,6 +26,7 @@ class DispositionCodeQueryController extends DispositionCodeController {
     clearQuery(){
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData(){

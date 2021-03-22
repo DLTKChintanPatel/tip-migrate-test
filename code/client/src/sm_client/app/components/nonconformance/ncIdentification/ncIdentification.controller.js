@@ -1,4 +1,4 @@
-// LINT_TAG 47B77A8AC600D07B223C6B1272EC06F143836637FE4F3D0AC365412B1FCBCCB7
+// LINT_TAG 2045B47F8AAB5B248C874834F70AF3001764095F25D69B726BC3B196EEA25B06
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2700,7 +2700,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.dueDate = (woData.schCompleteDate ? this.frmtDateToDate(woData.schCompleteDate) : null);
     }
 
-    loadPartNumberDetails(partNumber) {
+    loadPartNumberDetails(partNumber, modLink) {
         if (partNumber) {
             let params = {
                 "partNumber":   partNumber,
@@ -2708,7 +2708,7 @@ class NcIdentificationController extends NonconformanceController {
             };
             this.dataService.getItemMaster(params).then(data => {
                 if (data.data.itemMaster) {
-                    this.partInfoFromItemMaster(data.data.itemMaster);
+                    this.partInfoFromItemMaster(data.data.itemMaster, modLink);
                 }
             });
         }
@@ -5089,8 +5089,11 @@ class NcIdentificationController extends NonconformanceController {
         }, 0);
     }
 
-    partInfoFromItemMaster(rec) {
-        this.ncRecord.ncBuyer = rec.partBuyer;
+    partInfoFromItemMaster(rec, modlink) {
+        //dont fill buyer if coming from RI and buyer is already entered
+        if (!modlink || this.isNullOrEmpty(this.ncRecord.ncBuyer)) {
+            this.ncRecord.ncBuyer = rec.partBuyer;
+        }
         this.ncRecord.ncPn = rec.partNumber;
         this.ncRecord.ncPnDesc = rec.partDesc;
         this.ncRecord.planner = rec.partPlanner;
@@ -6792,7 +6795,7 @@ class NcIdentificationController extends NonconformanceController {
         this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
         this.loadCustomDataFromOtherModule = true;
         this.saveCustomDataFromOtherModule = true;
-        this.loadPartNumberDetails(this.ncRecord.ncPn);
+        this.loadPartNumberDetails(this.ncRecord.ncPn, true);
 
         if (this.stateParams.fromModule == "GT_REPAIR" && this.ncRecord.ncToolNum ) {
             this.getGtMasterRecord(this.ncRecord.ncToolNum);

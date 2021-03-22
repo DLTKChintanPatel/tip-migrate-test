@@ -1059,7 +1059,7 @@
 
 <!-- Custome data Warning Model -->
 <div class="modal3" id="customeDataWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog" style="width:50%;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.customeDatawarningMessage}}
@@ -2091,7 +2091,7 @@
                         <label>{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
                     </div>
                     <div class="col-md-8">
-                        <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" ng-model="vm.selectedInventoryItemNumber" ng-blur="vm.prepareTempInventoryItemDataOnBlur()" ng-keydown="vm.inventoryItemNumberBarcodEvent($event)" capitalize="true">
+                        <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" ng-model="vm.selectedInventoryItemNumber" ng-blur="vm.prepareTempInventoryItemDataOnBlur()" ng-keydown="vm.inventoryItemNumberBarcodEvent($event)" capitalize="true" autocomplete="off">
                     </div>
                 </div>
                 <div class="row" style="padding-top: 5px;">
@@ -2155,7 +2155,7 @@
 
                 <div class="row">
                     <div class="col-md-12">
-                        <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" ng-model="vm.selectedLotCode" capitalize="true">
+                        <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" ng-model="vm.selectedLotCode" capitalize="true" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -2187,7 +2187,7 @@
 
                 <div class="row">
                     <div class="col-md-12">
-                        <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" ng-change="vm.selectedSerialNumberChanged()" ng-model="vm.selectedSerialNumber" capitalize="true">
+                        <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" ng-change="vm.selectedSerialNumberChanged()" ng-model="vm.selectedSerialNumber" capitalize="true" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -2200,7 +2200,7 @@
 
                 <div class="row">
                     <div class="col-md-12">
-                        <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" ng-model="vm.selectedLotCode" ng-disabled="vm.selectedLotCodeDisabled" capitalize="true">
+                        <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" ng-model="vm.selectedLotCode" ng-disabled="vm.selectedLotCodeDisabled" capitalize="true" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -3027,9 +3027,14 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tipgrid 
-                            gridcontainer="vm.duplicateInventoryModalGridContainerForTcLower" 
+                            gridcontainer="vm.duplicateInventoryForTcLowerGridContainer" 
                             gridconfig="vm.duplicateInventoryModalGridConfig"
-                            results="vm.duplicateInventoryModalGridData" 
+                            results="vm.duplicateInventoryModalGridData"
+                            stategenericname="vm.duplicateInventoryForTcLowerGridGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.duplicateInventoryForTcLowerGridContainer]"
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick" 
                             lang="vm.vari[0]"
                             pagescope="vm">
                         </tipgrid>

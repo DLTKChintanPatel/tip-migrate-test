@@ -76,7 +76,7 @@ class SpecificCriteriaUsageController extends SpecificCriteriaController {
             self.scope.$parent.vm.scope.$parent.vm.opStepListGridData = self.workinstructiondomain.workInstructions.opListGridData;
         });
 
-        this.domain.createNewDisable = true;
+        // this.domain.createNewDisable = true;
         this.critRecord = {};
         //     // this.domain.deleteDisable = true;
         this.loadListData();

@@ -1,4 +1,4 @@
-// LINT_TAG 887AC897C450FCEFA4A8A132A2772BC78070732DB34C19596A5D142FF5A0F486
+// LINT_TAG D71538F9ED81DF313000E93B63C04371EB14FF6600A05BF3814CA6859C4F3119
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -31,7 +31,10 @@ import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderF
 import { openDMCategoryFindForm } from '../../common/dmCategoryFindForm/dmCategoryFindForm.controller';
 import { openkeywordFindForm } from '../../common/keywordFindForm/keywordFindForm.controller';
 import { openProductSubGroupFindForm } from '../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
-
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openAssetFamilyFindForm } from '../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
+import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
+import { openWorkShiftFindForm } from '../../common/workShiftFindForm/workShiftFindForm.controller';
 // var qbContext;
 var qbc;
 
@@ -114,7 +117,11 @@ class QueryBuilderController extends ComponentController {
         $log.info("Ready to receive prep_querybuilder");
         $log.info("Broadcast for SEND_QB_PREP");
         $scope.$emit("SEND_QB_PREP", "ready");
-        angular.element( '#queryFindTab' ).trigger( 'click' );
+        if (this.qbContext.disableQuickFind) {
+            angular.element( '#queryBuildTab' ).trigger( 'click' );
+        } else {
+            angular.element( '#queryFindTab' ).trigger( 'click' );
+        }
 
         this.allowedSecurityGroups = [];
         this.selectedSecurityGroups = [];
@@ -549,7 +556,11 @@ class QueryBuilderController extends ComponentController {
                 this.origsrc = angular.copy(this.valsrc);
             }
             this.$timeout(() => {
-                angular.element( '#queryFindTab' ).trigger( 'click' );
+                if (this.qbContext.disableQuickFind) {
+                    angular.element( '#queryBuildTab' ).trigger( 'click' );
+                } else {
+                    angular.element( '#queryFindTab' ).trigger( 'click' );
+                }
             }, 0);
         });
     }
@@ -678,8 +689,6 @@ class QueryBuilderController extends ComponentController {
             $log.info("defaultQueryId: " + this.defaultQueryId);
             if (this.defaultQuery) {
                 this.runQuery(this.defaultQuery, 'QB');
-            } else {
-                this.loadData();
             }
         }
     }
@@ -2603,6 +2612,97 @@ class QueryBuilderController extends ComponentController {
     productSubGroupFindFormClickCancel() {
         angular.element( '#productSubGroupQuery' ).modal( 'hide' );
         qbc.landCancel();
+    }
+
+    assetNumberFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.assetNumber = true;
+        qbc.$timeout( () => {
+            angular.element('#assetNumberQuery').modal('show');
+            openAssetNumberFindForm(qbc, multi);
+        });
+    }
+
+    assetNumberFindFormGridClickOK(rows, multi) {
+        angular.element( '#assetNumberQuery' ).modal('hide');
+        if (qbc.findElementMulti) {
+            let res = rows.map(item => {
+                return item.toolNum;
+            }).join();
+            qbc.setFindValue(res);
+        } else {
+            qbc.setFindValue(rows[0].toolNum);
+        }
+    }
+
+    assetNumberGridClickCancel() {
+        angular.element( '#assetNumberQuery' ).modal('hide');
+        qbc.landCancel();
+    }
+
+    assetFamilyFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.assetFamily = true;
+        qbc.$timeout( () => {
+            angular.element( '#assetFamilyQuery' ).modal( 'show' );
+            openAssetFamilyFindForm(qbc, multi);
+        });
+    }
+
+    assetFamilyFindFormGridClickOK(rows) {
+        angular.element( '#assetFamilyQuery' ).modal( 'hide' );
+        if (qbc.findElementMulti) {
+            let res = rows.map(item => {
+                return item.toolFamily;
+            }).join();
+            qbc.setFindValue(res);
+        } else {
+            qbc.setFindValue(rows[0].toolFamily);
+        }
+    }
+
+    operationFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.operationCode = true;
+        qbc.$timeout( () => {
+            openOperationFindForm(qbc, multi);
+        });
+    }
+
+    selectOperationFind(rows) {
+        if (qbc.findElementMulti) {
+            let res = rows.map(item => {
+                return item.operationCode;
+            }).join();
+            qbc.setFindValue(res);
+        } else {
+            qbc.setFindValue(rows[0].operationCode);
+        }
+    }
+
+    workShiftFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.workShift = true;
+        qbc.$timeout( () => {
+            angular.element("#workShiftFind").modal("show");
+            openWorkShiftFindForm(qbc, multi);
+        });
+    }
+
+    workShiftFindFormGridClickOK(rows) {
+        angular.element("#workShiftFind").modal("hide");
+        if (qbc.findElementMulti) {
+            let res = rows.map(item => {
+                return item.workShift;
+            }).join();
+            qbc.setFindValue(res);
+        } else {
+            qbc.setFindValue(rows[0].workShift);
+        }
     }
 }
 

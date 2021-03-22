@@ -1,4 +1,4 @@
-// LINT_TAG 4C3473DC7D26D504E5D11AD774FBC1F0EE33E0C753D34E1E25D7489586D7CA45
+// LINT_TAG E792E8FE8F9718F0D5F5544AE3A7E440D13D24B0A7AD08A64A9F78C32AA76E74
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -49,6 +49,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             self1.domain.operationStepsLoaded = false;
             this.getOperationStepsOfRoutingUnderMFGPlan();
             this.domain.createNewDisable =  !this.canCreateSpecificInstruction();
+            this.domain.deleteDisable = false;
         } else if (!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")) {
             this.domain.clearDomain();
         }
@@ -82,6 +83,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
 
         $scope.$on( 'OPERATION_STEP_SELECTION_CHANGED', function ( event, args ) {
             self1.domain.goToFormViewWithSingleInst = true;
+            self1.domain.specificInstructionListRefresh = true;
             self1.filterSpecInstGrid();
         });
 
@@ -191,17 +193,19 @@ class SpecificInstructionListController extends SpecificInstructionController {
 
                 let lastSelectedRow = self.domain.currentSelectedSpecificInstructionRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) && !this.isAllInstructionMismatchedWithOperationStep) {
+                if ( (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ||
+                        (this.domain.specificInstructionListRefresh && this.domain.showCurrentOperationSelected)) && !this.isAllInstructionMismatchedWithOperationStep) {
                     e.component.selectRowsByIndexes(0);
                     self.specificInstructionRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.specificInstructionRowData) {
                         self.domain.currentSelectedSpecificInstructionRecord = self.specificInstructionRowData;
-                        // self.domain.currentRecordIndex = 0;
+                        self.domain.currentRecordIndex = 0;
                     }
                 } else if ( lastSelectedRow ) {
                     // e.component.selectRows(this.domain.currentSelectedSpecificInstructionRecord, false);
                     self.changeSelectedRow();
                 }
+                this.domain.specificInstructionListRefresh = false;
 
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
@@ -236,7 +240,6 @@ class SpecificInstructionListController extends SpecificInstructionController {
                     self.domain.currentSelectedSpecificInstructionRecord = self.domain.currentSpecificInstructionGridResults[self.domain.currentRecordIndex];
                     e.component.selectRows(this.domain.currentSelectedSpecificInstructionRecord, false);
                 } else {
-                    self.domain.operationStepFromRouting = self.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep;
                     self.deselectAllRows();
                     self.domain.currentSelectedSpecificInstructionRecord = {};
                 }
@@ -337,18 +340,14 @@ class SpecificInstructionListController extends SpecificInstructionController {
             if (firstLoad) {
                 this.domain.firstLoad = true;
             }
-            if (this.specificInstructionGridData.length == 1) {
+            if (this.specificInstructionGridData.length >= 1) {
                 this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionGridData[0];
                 this.domain.currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0)
                     ? this.domain.currentSpecificInstructionGridResults.findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk)
                     : (this.domain.currentRecordIndex != null ? this.domain.currentRecordIndex : -1);
-                if (this.domain.goToFormViewWithSingleInst) {
+                if (this.domain.goToFormViewWithSingleInst && this.specificInstructionGridData.length == 1) {
                     document.getElementById("tab_2_spec").click();
                 }
-            } else if (this.specificInstructionGridData.length == 0 && this.domain.goToFormViewWithSingleInst) {
-                this.domain.currentSelectedSpecificInstructionRecord = {};
-                this.domain.currentRecordIndex = 0;
-                document.getElementById("tab_2_spec").click();
             }
         } else {
             this.specificInstructionGridData = angular.copy(this.domain.specificInstructionGridData);

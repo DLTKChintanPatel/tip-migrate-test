@@ -1,5 +1,5 @@
 
-// LINT_TAG 4F7CC982A114E43DA5ABB396099A0231A7309745FB0B09D6BDD44BAC19CF2593
+// LINT_TAG 36C2AB203F4FCA9A567EA6836AD85EBBAFD2CEDEB4EF3DD059031B59E693A737
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8427,6 +8427,10 @@ class DataService {
         return this.doPut("gd/updateManufacturingPlan", params);
     }
 
+    downloadMfgPlanReport(params) {
+        return this.doPut("gd/getManufacturingPlanReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     getSummaryChangesForPlan(params) {
         return this.doPut("gd/getSummaryChangesForPlan", params);
     }
@@ -9650,6 +9654,14 @@ class DataService {
 
     getLowerLevelListByUlsnList(params) {
         return this.doPut('tc/getLowerLevelListByUlsnList', params);
+    }
+
+    getDataSegmentExportListing(params) {
+        return this.doPut('sf/getDataSegmentExportListing', params);
+    }
+
+    getProcessCodeByOperationStep(params) {
+        return this.doPut('ip/getProcessCodeByOperationStep', params);
     }
 
     static factory($q, $http, restService) {

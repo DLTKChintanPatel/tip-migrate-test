@@ -1,4 +1,4 @@
-// LINT_TAG F1E2614484C8E965FF1DA7687AA271B7F51AB418B3C173A3FBA8D77330304A92
+// LINT_TAG BB4EF5E4C77379ACEB79A7C1BB3182F1D11FF552E0FDF66D5B61D2D342F86D7E
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -99,7 +99,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 "alignment": 'center',  //can edit
                 "dataField": 'operationCode',
                 "caption":   lang.OPERATION_CODE,
-                "cssClass":  'uppercase'
+                "cssClass":  'readonly'
             },
             {
                 "alignment":    'center',
@@ -331,22 +331,6 @@ class WOOpStepRelController extends WorkInstructionController {
             },
         ];
         return columns;
-    }
-
-    preventPriorCompleteForOperationSteps(operationStep) {
-        let preventEdit = false;
-        if (!this.opNewRecord
-            && !this.objectIsEmpty(this.opStepListGridData)
-            && !this.objectIsEmpty(operationStep)
-            && operationStep.stepOrder
-            && this.isTrueValue(operationStep.preventIfPriorIncomplete)) {
-            this.opStepListGridData.forEach(step => {
-                if (step.stepOrder < operationStep.stepOrder && step.operationStatus != 'C') {
-                    preventEdit = true;
-                }
-            });
-        }
-        return preventEdit;
     }
 
     isTrueValue(value) {
@@ -715,11 +699,7 @@ class WOOpStepRelController extends WorkInstructionController {
                     self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
                     self.domain.workInstructions.selectedOperationStepIndex = self.selectedStepIndex;
                     self.domain.workInstructions.selectedOperationStep = self.selectedStep;
-                    if (self.domain.workInstructions.selectedOperationStep) {
-                        self.domain.canEditCurrentOperationStep = !self.preventPriorCompleteForOperationSteps(self.domain.workInstructions.selectedOperationStep);
-                    } else {
-                        self.domain.canEditCurrentOperationStep = true;
-                    }
+                    self.domain.canEditCurrentOperationStep = true;
                     self.stepOrderAttachSettings.isViewOnly = (self.domain.workInstructions.selectedOperationStep
                         && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || !self.domain.canEditCurrentOperationStep))
                         || self.domain.workInstructions.header.approvalStatus !== 'NEW';
@@ -800,7 +780,7 @@ class WOOpStepRelController extends WorkInstructionController {
         ];
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && (e.data.operationStatus == 'C' || this.preventPriorCompleteForOperationSteps(e.data))) {
+            if (e.data && (e.data.operationStatus == 'C')) {
                 if (e.column && editableColumns.includes(e.column.dataField)) {
                     e.component.columnOption(e.column.dataField, "allowEditing", false);
                 }
@@ -861,7 +841,7 @@ class WOOpStepRelController extends WorkInstructionController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
-                    col.editCellTemplate = (cellElement, options) => {
+                    /*col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
@@ -889,7 +869,7 @@ class WOOpStepRelController extends WorkInstructionController {
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
-                    };
+                    };*/
                 }
                 if ( col.dataField === 'deptCode' ) {
                     col.cellTemplate = (container, options) => {
@@ -1071,9 +1051,7 @@ class WOOpStepRelController extends WorkInstructionController {
         let params = {
         };
         params.appliesTo = [ 'APPLIES_TO_MFG' ];
-        if (!this.preventPriorCompleteForOperationSteps(this.selectedStep)) {
-            openOperationFindForm(this, params, false);
-        }
+        openOperationFindForm(this, params, false);
     }
 
     selectOperationFind (rows) {
@@ -1278,12 +1256,10 @@ class WOOpStepRelController extends WorkInstructionController {
         this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
         this.domain.workInstructions.selectedOperationStep = this.selectedStep;
         datagrid.selectRows(this.selectedStep, false);
-        if (!this.preventPriorCompleteForOperationSteps(this.selectedStep)) {
-            this.findFormLoaded.workCenterFindForm = true;
-            this.timeout(() => {
-                openWorkCenterFindForm(this);
-            }, 0);
-        }
+        this.findFormLoaded.workCenterFindForm = true;
+        this.timeout(() => {
+            openWorkCenterFindForm(this);
+        }, 0);
     }
 
     workCenterFindFormGridClickOK(data) {
@@ -1310,12 +1286,10 @@ class WOOpStepRelController extends WorkInstructionController {
         this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
         this.domain.workInstructions.selectedOperationStep = this.selectedStep;
         datagrid.selectRows(this.selectedStep, false);
-        if (!this.preventPriorCompleteForOperationSteps(this.selectedStep)) {
-            this.findFormLoaded.departmentFindForm = true;
-            this.timeout(() => {
-                openDepartmentFindForm(this);
-            }, 0);
-        }
+        this.findFormLoaded.departmentFindForm = true;
+        this.timeout(() => {
+            openDepartmentFindForm(this);
+        }, 0);
     }
 
     departmentFindFormGridClickOK(rows) {
@@ -1403,6 +1377,8 @@ class WOOpStepRelController extends WorkInstructionController {
 
     chooseCopyStepsOption() {
         angular.element('#copyStepsOptionModal').modal('show');
+        this.currentSelectedIndex = null;
+        this.defaultSelectAll = true;
     }
 
     initCopySteps() {
@@ -1473,14 +1449,21 @@ class WOOpStepRelController extends WorkInstructionController {
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
             if (e.column && !this.isNullOrEmptyString(e.column.dataField)) {
-                if (this.hasEditedSelectedStep == false && !e.component.hasEditData()) {
-                    let index = e.component.getVisibleRows().map(x => x.data).indexOf(e.data);
-                    e.component.selectRowsByIndexes(index, false);
-                    this.hasEditedSelectedStep = true;
-                    this.currentSelectedStep = e.data;
-                    this.enableEditOption = true;
-                } else {
-                    e.cancel = true;
+                this.currentSelectedIndex = e.component.getVisibleRows().map(vrow => vrow.data).indexOf(e.data);
+                e.component.selectRowsByIndexes(this.currentSelectedIndex, false);
+            }
+        };
+
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            if ( e.parentType == 'dataRow' ) {
+                if (e.dataField == 'stepOrder' || e.dataField == 'stepOrderDesc' || e.dataField == 'stepOrderSub') {
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.setValue(args.value);
+                        this.hasEditedSelectedStep = true;
+                        this.currentSelectedStep = e.row.data;
+                        this.enableEditOption = true;
+                    };
                 }
             }
         };
@@ -1493,12 +1476,6 @@ class WOOpStepRelController extends WorkInstructionController {
                 }
             }
         };
-        gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
-            if (this.hasEditedSelectedStep == true && !angular.equals(e.data, this.currentSelectedStep)) {
-                e.cancel = true;
-            }
-        };
 
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -1506,6 +1483,8 @@ class WOOpStepRelController extends WorkInstructionController {
             if (this.defaultSelectAll) {
                 this.defaultSelectAll = false;
                 e.component.selectAll();
+            } else if (this.currentSelectedIndex != null) {
+                e.component.selectRowsByIndexes(this.currentSelectedIndex, false);
             }
         };
 
@@ -1632,24 +1611,36 @@ class WOOpStepRelController extends WorkInstructionController {
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlInspection',
-            "caption":      lang.INSPECTION,
-            "dataType":     'boolean',
+            "alignment":          'center',
+            "dataField":          'opControlInspection',
+            "caption":            lang.INSPECTION,
+            "dataType":           'boolean',
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlInspection == 'T';
+                return cellvalue;
+            },
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlManufacturing',
-            "caption":      lang.MANUFACTURING,
-            "dataType":     'boolean',
+            "alignment":          'center',
+            "dataField":          'opControlManufacturing',
+            "caption":            lang.MANUFACTURING,
+            "dataType":           'boolean',
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlManufacturing == 'T';
+                return cellvalue;
+            },
             "allowEditing": false
         },
         {
-            "alignment":    'center',
-            "dataField":    'opControlOsp',
-            "caption":      lang.OSP,
-            "dataType":     'boolean',
+            "alignment":          'center',
+            "dataField":          'opControlOsp',
+            "caption":            lang.OSP,
+            "dataType":           'boolean',
+            "calculateCellValue": function (data) {
+                let cellvalue = data.opControlOsp == 'T';
+                return cellvalue;
+            },
             "allowEditing": false
         },
         {
@@ -1832,6 +1823,8 @@ class WOOpStepRelController extends WorkInstructionController {
         this.hasEditedSelectedStep = false;
         this.currentSelectedStep = null;
         this.enableEditOption = false;
+        let dataGrid = getGridInstance(this.selectCopyStepsGridContainer);
+        dataGrid.refresh();
     }
 
     saveTempCopySteps() {
@@ -1840,7 +1833,6 @@ class WOOpStepRelController extends WorkInstructionController {
             this.saveCopyStepsGridData = angular.copy(this.selectCopyStepsGridData);
             this.clearSelectedStep();
         });
-        dataGrid.refresh();
     }
 
     cancelTempCopySteps() {
@@ -1848,7 +1840,6 @@ class WOOpStepRelController extends WorkInstructionController {
         dataGrid.cancelEditData();
         this.selectCopyStepsGridData = angular.copy(this.saveCopyStepsGridData);
         this.clearSelectedStep();
-        dataGrid.refresh();
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 49A59E8E971364AAE58127DEADF44E4BEE7B8E34BE6325B6D88BA1B9B8050D74
+// LINT_TAG C6DE459FACA7A0D205B06C922140013A7E472911F42431A7A974D5048F371794
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -139,9 +139,13 @@ class WOListController extends MasterDataController {
                             $log.info( 'My filtered datasource', items );
                             self_.domain.setCurrentGridResults( items );
                             if ( !self_.firstLoad ) {
-                                self_.domain.currentWoRecordIndex = 0;
-                                //self_.setRecord( ( self_.domain.getCurrentGridResults()[self_.domain.currentWoRecordIndex] ), self_.parentScope );
-                                self.changeSelectedRow();
+                                self_.domain.currentWoRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.getSelectedListRow());
+                                if (self_.domain.currentWoRecordIndex < 0) {
+                                    self_.domain.currentWoRecordIndex = 0;
+                                }
+                                let record = self_.domain.getCurrentGridResults()[self_.domain.currentWoRecordIndex];
+                                self_.domain.setSelectedListRow(record ? record : null);
+                                self_.changeSelectedRow();
                             } else {
                                 self_.firstLoad = false;
                             }

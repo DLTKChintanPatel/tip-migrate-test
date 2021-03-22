@@ -23,10 +23,10 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn" title="Refresh" ng-hide="vm.hideManufactureElements()" ng-disabled="vm.disabledRefreshBtn()" ng-click="vm.refreshList()"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
-            <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End" ng-disabled="!vm.allowNext()"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             <button class="btn" title="New" ng-disabled="(vm.domain.currentSelectedOperationRecord && vm.domain.currentSelectedOperationRecord.rstatus == 'I') || vm.domain.accessType != 'E' || vm.domain.createNewDisable || (vm.isFromMfgPlan 
             && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
             || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.createNewOperationCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
@@ -67,7 +67,7 @@
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
-                <div dx-check-box='{disabled: true}' ng-model="vm.domain.currentSelectedOperationRecord.commonOperation"></div><label>{{vm.vari[0].COMMON_OPERATION}}</label>
+                <div dx-check-box='{disabled: true}' ng-model="vm.domain.commonOperationCheckbox"></div><label>{{vm.vari[0].COMMON_OPERATION}}</label>
             </div>
             <div class="col-md-3 col-sm-3">
                 <div class="row">

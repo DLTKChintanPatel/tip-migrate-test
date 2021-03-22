@@ -1,4 +1,4 @@
-// LINT_TAG 6790B01C72B5A0637B42F0CD448AA7E045054572FF429691C6DA9CD4057607B7
+// LINT_TAG 329C96546260BF9D4376B650056872640922FB62D132D9571EC386CD2933A7C7
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -949,13 +949,22 @@ class WorkInstructionController extends ComponentController {
     }
 
     setWorkOrderMaxStepAndSubStep(opStepsList) {
+        this.domain.woMaxStepOrder = 0;
+        this.domain.woMaxStepOrderSub = 0;
         if (opStepsList && opStepsList.length > 0) {
-            let idx = opStepsList.length - 1;
-            this.domain.woMaxStepOrder = opStepsList[idx].stepOrder;
-            this.domain.woMaxStepOrderSub = opStepsList[idx].stepOrderSub;
-        } else {
-            this.domain.woMaxStepOrder = 0;
-            this.domain.woMaxStepOrderSub = 0;
+            let tmpOpStepsList = angular.copy(opStepsList);
+            tmpOpStepsList.sort((a, b) => {
+                if (a.stepOrder == b.stepOrder) {
+                    return a.stepOrderSub > b.stepOrderSub ? -1 : 1;
+                } else {
+                    return a.stepOrder > b.stepOrder ? -1 : 1;
+                }
+            });
+            let opStep = tmpOpStepsList.find(item => item.operationStatus != 'W' && item.operationStatus != 'A');
+            if (opStep) {
+                this.domain.woMaxStepOrder = opStep.stepOrder;
+                this.domain.woMaxStepOrderSub = opStep.stepOrderSub;
+            }
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 5EDB093A9191017FB5E0AC68C00E69FB7A2CFCAE56113285FB472CE75F51B6B3
+// LINT_TAG 882FD17CCB10B6ADCF0C285B655AEACA3954DEF8E4597AB5A8C54582FDBC2D32
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -200,7 +200,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "bindValue":         "typeCode",
                 "dropdownselection": "ipTypes",
                 "ngChangeEventName": "typeCodeShift",
-                "helpdoc_key": "IP_TYPE_USED_FOR_IP_INSP"
+                "helpdoc_key":       "IP_TYPE_USED_FOR_IP_INSP"
             },
             {
                 "id":             "lotQty",
@@ -214,7 +214,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "bindValue":      "lotQty",
                 "min":            1,
                 "max":            9999999999,
-                "helpdoc_key": "INSPECTION_QUANTITY"
+                "helpdoc_key":    "INSPECTION_QUANTITY"
             },
             {
                 "id":                "iptype",
@@ -228,7 +228,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "bindValue":         "iptype",
                 "dropdownselection": "enumTypes",
                 "ngChangeEventName": "iptypeChange",
-                "helpdoc_key": "INSPECTION_TYPE"
+                "helpdoc_key":       "INSPECTION_TYPE"
             },
             {
                 "id":             "hostOrderNumber",
@@ -241,7 +241,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "dataSourceName": "newRec",
                 "bindValue":      "hostOrderNumber",
                 "maxlength":      "130",
-                "helpdoc_key": "HOST_ORDER_NUMBER"
+                "helpdoc_key":    "HOST_ORDER_NUMBER"
             },
             {
                 "id":                "workOrder",
@@ -257,7 +257,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "maxlength":         "50",
                 "ngChangeEventName": "workOrderChanged",
                 "ngBlurEventName":   "getWorkOrderData",
-                "helpdoc_key": "WORK_ORDER"
+                "helpdoc_key":       "WORK_ORDER"
             },
             {
                 "id":               "partNumber",
@@ -272,7 +272,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "ngClickEventName": "openPartFind",
                 "ngBlurEventName":  "partSubLoad",
                 "maxlength":        "50",
-                "helpdoc_key": "PART_NUMBER"
+                "helpdoc_key":      "PART_NUMBER"
             },
             {
                 "id":             "partDesc",
@@ -284,7 +284,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "drawRedBorder":  false,
                 "dataSourceName": "newRec",
                 "bindValue":      "partDesc",
-                "helpdoc_key": "PART_DESCRIPTION"
+                "helpdoc_key":    "PART_DESCRIPTION"
             },
             {
                 "id":             "partRevision",
@@ -297,7 +297,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "dataSourceName": "newRec",
                 "bindValue":      "partRevision",
                 "maxlength":      "20",
-                "helpdoc_key": "PART_REVISION"
+                "helpdoc_key":    "PART_REVISION"
             },
             {
                 "id":                "operationCode",
@@ -305,7 +305,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "displayLabelID":    "OPERATION_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
-                "isRequired":        true,
+                "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "newRec",
                 "bindValue":         "operationCode",
@@ -313,7 +313,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "ngClickEventName":  "openOperationCodeFindForm",
                 "ngChangeEventName": "operationCodeChanged",
                 "maxlength":         "15",
-                "helpodc_key": "OPERATION_CODE"
+                "helpodc_key":       "OPERATION_CODE"
             },
             {
                 "id":               "stepOrder",
@@ -327,7 +327,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "bindValue":        "stepOrder",
                 "ngClickEventName": "openStepSubStepFindForm",
                 "maxlength":        "10",
-                "helpdoc": "STEP_ORDER_SUB_STEP_ORDER"
+                "helpdoc":          "STEP_ORDER_SUB_STEP_ORDER"
             },
             {
                 "id":               "stepOrderSub",
@@ -341,7 +341,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "bindValue":        "stepOrderSub",
                 "ngClickEventName": "openStepSubStepFindForm",
                 "maxlength":        "10",
-                "helpdoc_key": "STEP_ORDER_SUB_STEP_ORDER"
+                "helpdoc_key":      "STEP_ORDER_SUB_STEP_ORDER"
             },
             {
                 "id":               "project",
@@ -355,7 +355,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "bindValue":        "project",
                 "ngClickEventName": "openProjectFind",
                 "maxlength":        "50",
-                "helpdoc_key": "PROJECT"
+                "helpdoc_key":      "PROJECT"
             },
             {
                 "id":               "contract",
@@ -369,7 +369,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "bindValue":        "contract",
                 "ngClickEventName": "openContractFind",
                 "maxlength":        "130",
-                "helpdoc_key": "CONTRACT"
+                "helpdoc_key":      "CONTRACT"
             },
             {
                 "id":               "workCenter",
@@ -383,7 +383,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "bindValue":        "workCenter",
                 "ngClickEventName": "openWorkCenterFind",
                 "maxlength":        "30",
-                "helpdoc_key": "WORK_CENTER"
+                "helpdoc_key":      "WORK_CENTER"
             },
             {
                 "id":               "location",
@@ -397,7 +397,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "bindValue":        "location",
                 "ngClickEventName": "openLocationFind",
                 "maxlength":        "60",
-                "helpdoc_key": "LOCATION_CODE"
+                "helpdoc_key":      "LOCATION_CODE"
             },
             {
                 "id":             "drawingRev",
@@ -410,7 +410,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "dataSourceName": "newRec",
                 "bindValue":      "drawingRev",
                 "maxlength":      "10",
-                "helpdoc_key": "DRAWING_REVISION"
+                "helpdoc_key":    "DRAWING_REVISION"
             },
             {
                 "id":               "factoryCode",
@@ -424,7 +424,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "bindValue":        "factoryCode",
                 "ngClickEventName": "openFactoryFind",
                 "maxlength":        "10",
-                "helpdoc_key": "FACTORY_CODE"
+                "helpdoc_key":      "FACTORY_CODE"
             },
             {
                 "id":               "programCode",
@@ -438,7 +438,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "bindValue":        "programCode",
                 "ngClickEventName": "openProgramFind",
                 "maxlength":        "20",
-                "helpdoc_key": "PROGRAM_CODE"
+                "helpdoc_key":      "PROGRAM_CODE"
             },
             {
                 "id":               "warehouse",
@@ -452,7 +452,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "bindValue":        "warehouse",
                 "ngClickEventName": "openWarehouseFind",
                 "maxlength":        "8",
-                "helpdoc_key": "WAREHOUSE"
+                "helpdoc_key":      "WAREHOUSE"
             },
             {
                 "id":                "reinspect",
@@ -465,7 +465,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "dataSourceName":    "newRec",
                 "bindValue":         "reinspect",
                 "ngChangeEventName": "reinspectChanged",
-                "helpdoc_key": "REINSPECTION_CB"
+                "helpdoc_key":       "REINSPECTION_CB"
             },
             {
                 "id":             "salesOrderNumber",
@@ -478,7 +478,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "dataSourceName": "newRec",
                 "bindValue":      "salesOrderNumber",
                 "maxlength":      "20",
-                "helpdoc_key": "SALES_ORDER_NUMBER"
+                "helpdoc_key":    "SALES_ORDER_NUMBER"
             },
             {
                 "id":             "salesOrderLineNumber",
@@ -491,7 +491,7 @@ class IpInspectCreateUiController extends IpInspectController {
                 "dataSourceName": "newRec",
                 "bindValue":      "salesOrderLineNumber",
                 "maxlength":      "10",
-                "helpdoc_key": "SALES_ORDER_LINE_ITEM"
+                "helpdoc_key":    "SALES_ORDER_LINE_ITEM"
             },
         ];
 
