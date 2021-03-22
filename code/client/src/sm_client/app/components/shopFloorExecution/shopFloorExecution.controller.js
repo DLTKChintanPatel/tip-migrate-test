@@ -1,4 +1,4 @@
-// LINT_TAG 52CF03C7D51D9F2EC0C9EBD5D2A33D53F2C8D1EC56783C078EA5715F72DEDD3
+// LINT_TAG 2EBE0A6D0B16A4BC006EEAC137FE034CA293B9FFE2D0DDA562D48335F214348A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16727,7 +16727,7 @@ class ShopFloorExecutionController extends ComponentController {
         let row = this.domain.currentOperationInfo.woOperationStepRecord;
         let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
 
-        let latestStepOrder = -1, latestQty = 0;
+        let latestStepOrder = -1, latestQty = 0, currentQty = partialQty + row.qtyMfg;
         for (let i = selectedRowIndex - 1; i >= 0; i--) {
             if (gridData[i].operationStatus == 'S') {
                 latestStepOrder = gridData[i].stepOrder;
@@ -16736,8 +16736,8 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
 
-        if (latestStepOrder != -1 && partialQty > latestQty) {
-            let warningMessage = this.getVariMessage("COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY").replace("%1%", partialQty);
+        if (latestStepOrder != -1 && currentQty > latestQty) {
+            let warningMessage = this.getVariMessage("COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY").replace("%1%", currentQty);
             warningMessage = warningMessage.replace("%2%", latestQty);
             this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
