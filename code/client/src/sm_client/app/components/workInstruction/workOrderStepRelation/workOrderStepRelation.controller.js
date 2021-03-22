@@ -1,4 +1,4 @@
-// LINT_TAG BB4EF5E4C77379ACEB79A7C1BB3182F1D11FF552E0FDF66D5B61D2D342F86D7E
+// LINT_TAG 9F02B47A5502E6FC878C871AD8A6B13BEBA23D881ABFC78480EF2C1041181112
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -48,13 +48,13 @@ class WOOpStepRelController extends WorkInstructionController {
         //     }
         // });
 
-        // $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){
-        //     if(self.domain.recordEdited){
-        //         event.preventDefault();
-        //         self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-        //         angular.element('#generalRoutingOpWarningModal').modal('show');
-        //     }
-        //  })
+        $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
+            if (self.domain.recordEdited || self.opRecordedEdited) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#generalRoutingOpWarningModal').modal('show');
+            }
+        });
 
         $scope.$on('tip:logout', () => {
             $log.info("woOpStepRel tip:logout");
