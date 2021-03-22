@@ -303,10 +303,12 @@ public class CorrectiveActionReportService {
         Session session = sessionFactory.getCurrentSession();
 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session,
-                request.getBusinessUnit());
+                request.getCaBusinessUnit());
         //get report header dto
+        List<String> reportBusinessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session,
+                request.getReportBusinessUnit());
         CaProcessReportFullDTO reportType = correctiveActionDAO.getCaProcessReport(session, request.getReportType(),
-                businessUnitList);
+                reportBusinessUnitList);
         if ("T".equals(reportType.getAddPageHeader())) {
             reportType.setPageHeaderText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
                     new MemoRequestDTO("CA", "A",
@@ -405,7 +407,7 @@ public class CorrectiveActionReportService {
                 if (request.isUseEmail()) {
                     long casn = request.getCasnList().get(0);
                     reports.add(ImmutableTriple.of(casn, responsePdf, attachMgr));
-                    unsent = emailReport(session, reports, request.getBusinessUnit(), request.getReportType());
+                    unsent = emailReport(session, reports, request.getCaBusinessUnit(), request.getReportType());
                 } else {
                     unsent = reports;
                 }
@@ -445,7 +447,7 @@ public class CorrectiveActionReportService {
                     reports.add(Triple.of(casn, responsePdf, attachMgr));
                 }
                 if (request.isUseEmail()) {
-                    unsent = emailReport(session, reports, request.getBusinessUnit(), request.getReportType());
+                    unsent = emailReport(session, reports, request.getCaBusinessUnit(), request.getReportType());
                 } else {
                     unsent = reports;
                 }
@@ -565,14 +567,16 @@ public class CorrectiveActionReportService {
                                          CaProcessReportFullDTO reportType,
                                          AttachmentManager attachMgr) throws IOException, JRException,
                                           IllegalArgumentException, IllegalAccessException, SQLException {
-        Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getBusinessUnit(), request.getCasn());
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getCaBusinessUnit());
+        Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getCaBusinessUnit(), request.getCasn());
         CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
         request.setCaNumber(caRecord.getCanumber());
         String webAppContextPath = context.getRealPath("");
         String fileForLabels =
         webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
          "caProcessReport" + File.separator + "caProcessReport.properties";
+
         Map<String, String> reportLabels = reportService.getLabelsForReport(fileForLabels);
 
         // get assigned custom data elements
