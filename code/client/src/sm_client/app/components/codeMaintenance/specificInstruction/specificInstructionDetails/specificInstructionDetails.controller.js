@@ -136,7 +136,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 [ 'color', [ 'color' ] ],
                 [ 'alignment', [ 'ul', 'ol', 'paragraph', 'lineheight' ] ],
                 [ 'height', [ 'height' ] ],
-                [ 'table', [ 'table' ] ],
+                //[ 'table', [ 'table' ] ],
                 [ 'insert', [ 'link', 'picture', 'video', 'hr' ] ],
                 [ 'view', [ 'fullscreen' ] ]
             ],
