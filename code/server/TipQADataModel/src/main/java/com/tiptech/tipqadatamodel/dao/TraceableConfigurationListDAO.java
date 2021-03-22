@@ -1,4 +1,4 @@
-// LINT_TAG E3D01446BF6519B54E5C66FB9F88CA1D48A32FE083FCF1DDBEA77F8D63D2B263
+// LINT_TAG 48E445B2832927B0A04D8C02D40B4ABAE2772023373D20F9D890337F0B49B62B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -989,7 +989,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return result;
     }
 
-    public List<SnUpperLevel> getNonCompletedOrNonApprovedTraceableConfigurationList(String businessUnit) {
+    public List<SnUpperLevel> getNonCompletedOrNonApprovedTraceableConfigurationList(String businessUnit, List<String> snUpperLevelPkList) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_UPPER_LEVEL A\n");
         sql.append(" INNER JOIN\n");
@@ -1004,10 +1004,12 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append(" AND (A.IS_CONFIG_COMPLETE <> 'T' \n");
         sql.append("    OR A.DEVICE_APPROVED <> 'T') \n");
         sql.append(" AND A.R_STATUS = 'A' \n");
+        sql.append(" AND A.SN_UPPER_LEVEL_PK IN (:snUpperLevelPkList) \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnUpperLevel.class);
         query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("snUpperLevelPkList", snUpperLevelPkList);
         return query.list();
     }
 

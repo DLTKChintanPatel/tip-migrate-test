@@ -1,4 +1,4 @@
-// LINT_TAG 8F596A371CDE2FBEDF3D7BBA35E39F55F36D1F848DA55EC55DB81DD9E697A8FA
+// LINT_TAG E55A34C265DFB6DE652C1E25910B2A4477EFE0BFD774681E8DD90F2693F3E17A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -968,44 +968,46 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     item.getPlanRevision(),
                     item.getBusinessUnit()
             );
-            GOperationExt oldExt = operationDAO.getOperationCodeExtensionForPlanNumber(operation,session);
-            if(oldExt != null) {
-                BeanUtils.copyProperties(oldExt, operation, "GOperationPk");
+            if(operation != null) {
+                GOperationExt oldExt = operationDAO.getOperationCodeExtensionForPlanNumber(operation,session);
+                if(oldExt != null) {
+                    BeanUtils.copyProperties(oldExt, operation, "GOperationPk");
+                }
+                if(!"APPROVED".equals(operation.getPlanApprovalStatus())) {
+                    operation.setPlanApprovalStatus("APPROVED");
+                    GOperationExt ext = new GOperationExt();
+                    GOperationHist hist = new GOperationHist();
+
+                    operation.setRevision(operation.getRevision() + 1);
+                    item.setRevision(String.valueOf(operation.getRevision()));
+                    operation.setWhoModified(whoModified);
+                    operation.setDateModified(now);
+
+                    BeanUtils.copyProperties(operation, ext);
+                    BeanUtils.copyProperties(operation, hist);
+
+                    session.saveOrUpdate(operation);
+                    operation = operationDAO.getGOperationByPlanNumber(
+                            session,
+                            item.getItemValue(),
+                            item.getPlanNumber(),
+                            item.getPlanRevision(),
+                            item.getBusinessUnit()
+                    );
+                    ext.setGOperationPk(operation.getGOperationPk());
+                    session.save(ext);
+                    session.save(hist);
+                    updateRouteOperationStep(operation, session);
+                }
             }
-            if(!"APPROVED".equals(operation.getPlanApprovalStatus())) {
-                operation.setPlanApprovalStatus("APPROVED");
-                GOperationExt ext = new GOperationExt();
-                GOperationHist hist = new GOperationHist();
 
-                operation.setRevision(operation.getRevision() + 1);
-                item.setRevision(String.valueOf(operation.getRevision()));
-                operation.setWhoModified(whoModified);
-                operation.setDateModified(now);
-
-                BeanUtils.copyProperties(operation, ext);
-                BeanUtils.copyProperties(operation, hist);
-
-                session.saveOrUpdate(operation);
-                operation = operationDAO.getGOperationByPlanNumber(
-                        session,
-                        item.getItemValue(),
-                        item.getPlanNumber(),
-                        item.getPlanRevision(),
-                        item.getBusinessUnit()
-                );
-                ext.setGOperationPk(operation.getGOperationPk());
-                session.save(ext);
-                session.save(hist);
-                updateRouteOperationStep(operation, session);
-            }
-            
         } else if ("INSTRUCTIONS".equals(item.getPlanItem())) {
             SnSpecInstructions instruction = snSpecInstDAO.getSpecificInstructionDetails(
                     item.getSpecInstSn(),
                     item.getBusinessUnit(),
                     session
             );
-            if(!"APPROVED".equals(instruction.getPlanApprovalStatus())) {
+            if(instruction != null && !"APPROVED".equals(instruction.getPlanApprovalStatus())) {
                 SnSpecInstructions newInstruction = new SnSpecInstructions();
                 BeanUtils.copyProperties(instruction, newInstruction);
                 instruction.setRStatus("I");
@@ -1033,7 +1035,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(item.getBusinessUnit());
             GRouteCode routeCode = routeCodeDAO.getRouteCodeByManufacturingPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList, session);
-            if(!"APPROVED".equals(routeCode.getPlanApprovalStatus())) {
+            if(routeCode != null && !"APPROVED".equals(routeCode.getPlanApprovalStatus())) {
                 routeCode.setPlanApprovalStatus("APPROVED");
                 routeCode.setWhoModified(whoModified);
                 routeCode.setDateModified(now);

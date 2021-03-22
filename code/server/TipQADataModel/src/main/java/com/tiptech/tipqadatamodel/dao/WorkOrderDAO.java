@@ -1,4 +1,4 @@
-// LINT_TAG 9DE7FE3063F2B0ED42E270318A201A4BBC348CAB2E119470E647CBBF895C4AA8
+// LINT_TAG 2FFB567E74F0C970B61BFC51FAFD4FA5FD60F51E151482E6209D6DE809BC5BE0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1125,7 +1125,8 @@ public class WorkOrderDAO extends BaseDAO {
              request.getAllowQueryLbu().equals("T"),
              request.getPlanNumber(),
              request.getPlanRevision(),
-             0, showBatchOp);
+             0, showBatchOp,
+             (request.isCheckChangeEventNumber() && request.getChangeEventNumber() != null) ? request.getChangeEventNumber(): null);
  }
     public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(
             String workOrder, 
@@ -1137,6 +1138,27 @@ public class WorkOrderDAO extends BaseDAO {
             long planRevision,
             long stepOrder,
             String showBatchOp) {
+        return getWorkOrderOperationsItems(
+                workOrder,
+                businessUnit,
+                businessUnitList,
+                routeRev,
+                allowQueryLbu,
+                planNumber,
+                planRevision,
+                stepOrder, showBatchOp, null);
+    }
+    public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(
+            String workOrder,
+            String businessUnit,
+            List<String> businessUnitList,
+            long routeRev,
+            boolean allowQueryLbu,
+            long planNumber,
+            long planRevision,
+            long stepOrder,
+            String showBatchOp,
+            Long changeEventNumber) {
     
         StringBuffer sb = new StringBuffer(11000);
         sb.append("SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, \n");  //0
@@ -1305,6 +1327,9 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("            AND BUSINESS_UNIT = :businessUnit \n");
         }
         sb.append("            AND ROUTE_REV <= :routeRev \n");
+        if(changeEventNumber != null) {
+            sb.append("            AND CHANGE_EVENT_NUM <= :changeEventNumber \n");
+        }
         sb.append("            GROUP BY GROUP_ID) \n");
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder) \n");
         if (allowQueryLbu) {
@@ -1345,6 +1370,9 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("planRevision", planRevision);
         if(stepOrder != 0) {
             query.setParameter("stepOrder", stepOrder);
+        }
+        if(changeEventNumber != null) {
+            query.setParameter("changeEventNumber", changeEventNumber);
         }
         
         List<Object[]> queryResult = query.list();

@@ -1,4 +1,4 @@
-// LINT_TAG B564A9905B02AE3354C109131281214C24C6F806F478BE3CE107B18D84CAFF36
+// LINT_TAG B779520A2A243FC3821CAF0DAEFA58E40D8BC4963BDBB6AB79E9A343C0F8CB41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1037,9 +1037,14 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
         return queryList(GRouteCode.class, conditions);
     }
-    
+
     public GRouteCode getLatestRouteCodeByManufacturingPlan(Long planNumber, Long planRevision,
                                                             List<String> businessUnitList, String rStatus) {
+        return getLatestRouteCodeByManufacturingPlan(planNumber, planRevision, businessUnitList, rStatus, null);
+    }
+    
+    public GRouteCode getLatestRouteCodeByManufacturingPlan(Long planNumber, Long planRevision,
+                                                            List<String> businessUnitList, String rStatus, String routeCode) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT * FROM G_ROUTE_CODE");
         sql.append("        WHERE PLAN_NUMBER = :planNumber");
@@ -1047,6 +1052,9 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append("        AND BUSINESS_UNIT IN ( :businessUnitList )");
         if(!StringHelper.isNullorEmpty(rStatus)){
             sql.append("        AND R_STATUS = :rStatus");
+        }
+        if(!StringHelper.isNullorEmpty(routeCode)) {
+            sql.append("  AND ROUTE_CODE = :routeCode");
         }
         sql.append("        ORDER BY ROUTE_REV DESC");
         
@@ -1058,6 +1066,9 @@ public class GRouteCodeDAO extends BaseDAO{
         query.setParameter("businessUnitList", businessUnitList);
         if(!StringHelper.isNullorEmpty(rStatus)){
             query.setParameter("rStatus", rStatus);
+        }
+        if(!StringHelper.isNullorEmpty(routeCode)){
+            query.setParameter("routeCode", routeCode);
         }
         query.setFirstResult(0);
         query.setMaxResults(1);

@@ -66,7 +66,7 @@ mkdir dbupdater
 icacls domainXmlFiles /grant Everyone:F
 icacls dbupdater /grant Everyone:F 
 icacls TipQAWeb /grant Everyone:F 
-zip -r -p TipQAApplication.zip  TipQAWeb domainXmlFiles dbupdater DB-Updater.jar
+zip -r -p TipQAApplication.zip  TipQAWeb domainXmlFiles dbupdater DB-Updater.jar TipQAWeb.war
 RMDIR /S /Q  .\dbupdater .\domainXmlFiles .\TipQAWeb
 cd ..
 cd ..

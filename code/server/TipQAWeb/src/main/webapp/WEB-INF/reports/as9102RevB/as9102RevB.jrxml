@@ -30,7 +30,7 @@
 	<parameter name="reviewedByName" class="java.lang.String"/>
 	<parameter name="reviewedByDate" class="java.lang.String"/>
 	<parameter name="form1Source" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="f2Comment" class="java.lang.String"/>
+	<parameter name="f2Comments" class="java.lang.String"/>
 	<parameter name="form2Source" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="acceptReportNum" class="java.lang.String"/>
 	<parameter name="functionalTestNum" class="java.lang.String"/>
@@ -169,8 +169,8 @@
 				<subreportParameter name="completedByDate">
 					<subreportParameterExpression><![CDATA[$P{completedByDate}]]></subreportParameterExpression>
 				</subreportParameter>
-				<subreportParameter name="f2Comment">
-					<subreportParameterExpression><![CDATA[$P{f2Comment}]]></subreportParameterExpression>
+				<subreportParameter name="f2Comments">
+					<subreportParameterExpression><![CDATA[$P{f2Comments}]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="form2Source">
 					<subreportParameterExpression><![CDATA[$P{form2Source}]]></subreportParameterExpression>

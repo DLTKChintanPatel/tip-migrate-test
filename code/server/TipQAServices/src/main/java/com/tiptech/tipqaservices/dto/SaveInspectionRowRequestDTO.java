@@ -42,11 +42,17 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private boolean remarksUpdated;
     private Long inspectorAttachment;
 
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateInsp;
+    private String country;
+    private String additionalChanges;
+
     // if the operation step related to inspection is last step and step is going to complete for this save
     // and Work order close verification failed then it will contains the failure message
     private String woCloseVerificationMsg;
 
-    public SaveInspectionRowRequestDTO(long ipsn, boolean isCompleting, String inspStatus, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyMrb, String hostOrderNumber, List<SerialNumberSaveDTO> serialNumbers, String inspBy, boolean remarksUpdated, Long inspectorAttachment) {
+    public SaveInspectionRowRequestDTO(long ipsn, boolean isCompleting, String inspStatus, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyMrb, String hostOrderNumber, List<SerialNumberSaveDTO> serialNumbers, String inspBy, boolean remarksUpdated, Long inspectorAttachment, Date dateInsp, String country, String additionalChanges) {
         this.ipsn = ipsn;
         this.setCompleting(isCompleting);
         this.inspStatus = inspStatus;
@@ -58,6 +64,9 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
         this.inspBy = inspBy;
         this.remarksUpdated = remarksUpdated;
         this.inspectorAttachment = inspectorAttachment;
+        this.dateInsp = dateInsp;
+        this.country = country;
+        this.additionalChanges = additionalChanges;
     }
 
     public SaveInspectionRowRequestDTO() {
@@ -270,6 +279,30 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
 
     public void setFaiSerialNum ( String faiSerialNum ) {
         this.faiSerialNum = faiSerialNum;
+    }
+
+    public Date getDateInsp() {
+        return dateInsp;
+    }
+
+    public void setDateInsp(Date dateInsp) {
+        this.dateInsp = dateInsp;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public String getAdditionalChanges() {
+        return additionalChanges;
+    }
+
+    public void setAdditionalChanges(String additionalChanges) {
+        this.additionalChanges = additionalChanges;
     }
 
     @Override

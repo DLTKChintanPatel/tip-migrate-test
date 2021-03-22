@@ -3818,6 +3818,23 @@ public class InspectionDAO extends BaseDAO {
         return resultList;
     }
 
+    public IpFirstReceipt getIpFirstReceiptForAs9102(String partNumber, String partRevision, String serialNum, boolean useSerialNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpFirstReceipt.class );
+        cr.add( Restrictions.eq( "partNumber", partNumber ) );
+        cr.add( Restrictions.eq( "partRevision", partRevision ) );
+        if ( useSerialNumber) {
+            cr.add( Restrictions.eq( "serialNum", serialNum ) );
+        }
+        cr.addOrder(Order.desc("ipFirstReceiptPk"));
+        List<IpFirstReceipt> results= cr.list();
+        if(results.isEmpty()) {
+            return null;
+        } else {
+            return results.get(0);
+        }
+    }
+
     @Transactional
     public List<IpSampLevelHist> getIpSampLevelHistList(long ipMasterPk, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -4027,7 +4044,7 @@ public class InspectionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<ProcessCodeIPCriteriaDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(128);
-        sql.append(" SELECT c.crit_code, x.process_code, p.process_spec, p.process_category, p.customer_approval FROM  IP_COMM_CRIT  c , ip_process_to_crit x, g_process_codes p, ip_process_to_crit_ext x1  \n");
+        sql.append(" SELECT c.crit_code, x.process_code, p.process_spec, p.process_category, p.customer_approval, p.special_process FROM  IP_COMM_CRIT  c , ip_process_to_crit x, g_process_codes p, ip_process_to_crit_ext x1  \n");
         sql.append("WHERE (c.crit_code = x.crit_code)  \n");
         sql.append(" AND (x.process_code in (:PROCESS_CODE)) " );
         sql.append(" AND (x.process_code = p.process_code) " );
@@ -4049,6 +4066,7 @@ public class InspectionDAO extends BaseDAO {
                 dto.setProcessSpec((String)result[2]);
                 dto.setProcessCategory((String)result[3]);
                 dto.setCustomerApproval((String)result[4]);
+                dto.setSpecialProcess((String)result[5]);
                 response.add(dto);
             }
         }

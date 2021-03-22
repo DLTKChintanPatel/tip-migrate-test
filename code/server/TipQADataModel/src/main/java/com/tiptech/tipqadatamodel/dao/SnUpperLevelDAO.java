@@ -1,4 +1,4 @@
-// LINT_TAG 61BD692ED57EB593F8C0C77DB4219FDAEF0D93BC037E34A81AF419116C87CD3D
+// LINT_TAG 9C5A606E254D08CBA0AEF34CA61D9F7B482E695318F624F268586E2ECCFAEFDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -152,7 +152,7 @@ public class SnUpperLevelDAO extends BaseDAO {
         Root<SnUpperLevel> root = criteria.from(SnUpperLevel.class);
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        if (!isNullorEmpty(workOrder)) {
+        if (!isNullorEmpty(partRevision)) {
             predicates.add(builder.equal(root.get("ulPartRev"), partRevision));
         }
         if (!isNullorEmpty(workOrder)) {
