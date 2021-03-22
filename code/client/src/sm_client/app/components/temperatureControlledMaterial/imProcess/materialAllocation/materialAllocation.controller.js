@@ -1,4 +1,4 @@
-// LINT_TAG 4B82DB88832B127648EF7EF6AFB9B35BA57D22B54EDA4E96ECDDFE5CF7E642B8
+// LINT_TAG 68589BDCCE49BA5C46740F61D2A12A97BDCEC6867D4923402A6E926FCB9CB5C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -1053,6 +1053,7 @@ class MaterialAllocationController extends ComponentController {
             let currentRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
             this.domain.upperGridData[currentRecordIndex].workingQty = this.workingQty;
             this.domain.currentUpperSelectedRecord.workingQty = this.workingQty;
+            this.setTotalQtyToAllocate(this.domain.currentUpperSelectedRecord, this.domain.currentLowerSelectedRecord);
         }
     }
 
