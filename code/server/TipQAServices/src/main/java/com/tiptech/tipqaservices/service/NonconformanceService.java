@@ -7478,7 +7478,11 @@ public class NonconformanceService {
                 serialList,
                 ipResponse.getIpRec().getInspBy(),
                 false,
-                ipResponse.getIpRec().getAttachmentGrp());
+                ipResponse.getIpRec().getAttachmentGrp(),
+                ipResponse.getIpRec().getDateInsp(),
+                ipResponse.getIpRec().getCountry(),
+                ipResponse.getIpRec().getAdditionalChanges()
+                );
         inspectionRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
         SaveInspectionRowRequestDTO inspectionResponse = inspectionService.saveInspectionRow(inspectionRequest);
         if(!isNullorEmpty(inspectionResponse.getMessage())){

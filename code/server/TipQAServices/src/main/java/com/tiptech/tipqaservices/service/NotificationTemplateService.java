@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -72,6 +73,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -3220,8 +3222,17 @@ public class NotificationTemplateService {
         Map<String, String> emailByLogin = new HashMap<>();
         Map<String, String> nameByLogin = new HashMap<>();
         Set<String> primaryLogins = new HashSet<>();
-        AcIdsBum currentUser = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(),
-                userInfo.getBusinessUnit());
+        String userLoginId = "";
+        String userBusinessUnit = "";
+        try {
+            userLoginId = userInfo.getLoginId();
+            userBusinessUnit = userInfo.getBusinessUnit();
+        } catch(BeanCreationException ex) {
+            userLoginId = EnumTypes.LOG_MESSAGE.SYSTEM.getValue();
+            userBusinessUnit = oldSnUpperLevel.getBusinessUnit();
+        }
+        AcIdsBum currentUser = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userLoginId,
+                userBusinessUnit);
         lastSuccessfulEmailReceiver = getEmailReeceiver(oldSnUpperLevel, businessUnits, emailByLogin, nameByLogin,
                 primaryLogins, currentUser);
         String rtype = "U";

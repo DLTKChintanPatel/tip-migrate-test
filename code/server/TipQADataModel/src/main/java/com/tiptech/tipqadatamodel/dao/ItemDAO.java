@@ -462,7 +462,7 @@ public class ItemDAO extends BaseDAO {
 
     public List<as9102form1DTO> getSnLowerLevelAs9102(Session session, String busUnit, Long ulsn, BigDecimal ulRev, List<String> buList) {
         StringBuilder sb = new StringBuilder(2048);
-        sb.append("SELECT LL_PART_NUMBER, PART_DESC, LL_SERIAL_NUMBER \n");
+        sb.append("SELECT LL_PART_NUMBER, PART_DESC, LL_SERIAL_NUMBER, LL_PART_REVISION \n");
         sb.append("FROM SN_LOWER_LEVEL \n");
         sb.append("LEFT JOIN G_ITEM_MASTER ON SN_LOWER_LEVEL.LL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
 
@@ -488,6 +488,7 @@ public class ItemDAO extends BaseDAO {
             dto.setPartNumber((String) item[0]);
             dto.setPartDesc((String) item[1]);
             dto.setSerialNum((String) item[2]);
+            dto.setPartRevision((String) item[3]);
 
             response.add(dto);
         }
