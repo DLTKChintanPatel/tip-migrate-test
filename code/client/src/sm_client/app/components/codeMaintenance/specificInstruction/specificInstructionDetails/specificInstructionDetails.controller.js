@@ -1,4 +1,4 @@
-// LINT_TAG 653A15408C4CA840589D8414FB000B361F2E5191A015919FD4FE27606437EC46
+// LINT_TAG 19C696408AB31D3BB90CE66D1940D7F5ABBFE5C138C7E088B0F4285CBEACA82
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1787,7 +1787,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.isDataModified = true;
         };
 
-        gridConfig['height'] = 400;
+        gridConfig['height'] = 180;
         return gridConfig;
     }
 
