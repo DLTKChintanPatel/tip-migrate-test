@@ -1,4 +1,4 @@
-// LINT_TAG 1B5A75991493B2083EF43E71E92DA1B70B76CD65AD5235F30877BEAC84A10564
+// LINT_TAG 2947BE5DB0B66F64426761E9B078644858053795A934DB23BFEA91E44BE66B60
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -703,7 +703,7 @@ class SmReportSetupController extends SupplierMasterController {
                         }
                         angular.element('#warningMess').modal('show');
                     } else {
-                        this.saveCustomElementsData(this.smRecord).then(() => {
+                        this.saveCustomElementsData(data.data.smRecord).then(() => {
                             self.smRecord = data.data.smRecord;
                             self.updateOrCreate();
                             self.eraseRedBorders();

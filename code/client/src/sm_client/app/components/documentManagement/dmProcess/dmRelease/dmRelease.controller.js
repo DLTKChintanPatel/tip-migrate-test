@@ -1,4 +1,4 @@
-// LINT_TAG B5FD09DA860E519926EB1A4C2233008BBDA4A0AD731462E4959C2F9FF72798FB
+// LINT_TAG A1B6B8368261B8A1DFE68168749C3118ED067A5013339D3BB5B28019C8423899
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -519,7 +519,7 @@ class dmReleaseController extends dmProcessController {
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-            if ( e.dataField == "approvalGroup" ) {
+            if (e.parentType == 'dataRow' && e.dataField == "approvalGroup") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.approvalGroup = args.value;
                     self.notificationEdited = true;

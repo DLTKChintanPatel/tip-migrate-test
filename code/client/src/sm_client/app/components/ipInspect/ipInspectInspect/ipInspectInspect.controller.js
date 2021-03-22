@@ -1,4 +1,4 @@
-// LINT_TAG B833BA394D8084DDD8B9E48C4B0C207DD2A49BD86B7E927C25EB05F868290203
+// LINT_TAG 4D75E276E9383EEB78A144F2E8466CD4A22867F65A71908AE773F5920AE1E95D
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1019,6 +1019,61 @@ class IpInspectInspectController extends IpInspectController {
                 });
             } else if ( self.ipType.reqResultText == "P" && self.ipInspectInspectWarningData > 0 ) {
                 let message = self.vari[0].ENTER_RESULT_TEXT_FOR_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
+                reject( message );
+            } else {
+                resolve( true );
+            }
+        });
+    }
+
+    requirePassFailValidation (self, rows) {
+        //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
+        return new Promise( ( resolve, reject ) => {
+            if ( self.ipType.reqPassFail == "M" || self.ipType.reqPassFail == "P" ) {
+                self.ipInspectInspectWarningData = [];
+
+                for ( var i = 0; i < rows.length; i++) {
+                    if ( ( rows[i].passQty + rows[i].failQty ) < rows[i].sampleSize ) {
+                        self.ipInspectInspectWarningData = rows[i].critCode;
+                    }
+                }
+
+                if ( self.ipInspectInspectWarningData.length > 0 && self.ipType.reqPassFail == "M" ) {
+                    let message = self.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace( "%1%", self.ipInspectInspectWarningData );
+                    self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                            resolve( true );
+                        } else {
+                            reject("");
+                        }
+                    });
+                } else if ( self.ipInspectInspectWarningData.length > 0 && self.ipType.reqPassFail == "P" ) {
+                    let message = self.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace( "%1%", self.ipInspectInspectWarningData );
+                    reject( message );
+                } else {
+                    resolve( true );
+                }
+            } else {
+                resolve( true );
+            }
+        });
+    }
+
+    measurementsValidation (self, rows) {
+        //Suppress required Criteria Measurements when used
+        return new Promise( ( resolve, reject ) => {
+            self.ipInspectInspectWarningData = [];
+
+            for ( var i = 0; i < rows.length; i++) {
+                if ( rows[i].measurementRequired == true ) {
+                    if ( rows[i].measure == '' || rows[i].measure == null ) {
+                        self.ipInspectInspectWarningData = rows[i].critCode;
+                    }
+                }
+            }
+
+            if ( self.ipInspectInspectWarningData.length > 0 ) {
+                let message = self.vari[0].MEASUREMENT_REQUIRED.replace( "%1%", self.ipInspectInspectWarningData );
                 reject( message );
             } else {
                 resolve( true );

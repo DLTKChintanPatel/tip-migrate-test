@@ -1,4 +1,4 @@
-// LINT_TAG C77203965936BCD19A3F7DE3810E4800BED3CB80352893E01291A9EF0363E7
+// LINT_TAG FD655C9E054304570C7652896D1CF5616680733B77F5577BD6ED7D19816B0B0B
 'use strict';
 import $log from 'hlog';
 
@@ -17,7 +17,16 @@ class MdWorkOrderDomain {
         this.selectedListRow = selectedListRow;
     }
 
-    // Object that holds the current list grid data
+    // Object that holds the original list grid data
+    setOriginalGridData ( results ) {
+        this.originalGridData = results;
+    }
+
+    getOriginalGridData () {
+        return this.originalGridData;
+    }
+
+    // Object that holds the current sorted and filtered list grid data
     setCurrentGridResults ( results ) {
         this.currentGridResults = results;
     }
@@ -55,6 +64,7 @@ class MdWorkOrderDomain {
         this.mapSource = [];
         this.woData = {};
         this.currentWorkOrderData = {};
+        this.originalGridData = [];
         this.currentGridResults = [];
         this.selectedListRow = null;
         this.workOrderNotesData = null;

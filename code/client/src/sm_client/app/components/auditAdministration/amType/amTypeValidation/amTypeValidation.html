@@ -9,21 +9,6 @@
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
-                                ng-model="vm.domain.currentSelectedRecord.forceSummary"
-                                ng-change="vm.dataChanged()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_SUMMARY, 'Allow_Entry_of_Date', '79fdec469c5ffdd07842ef432c01915eece5edf42b5c07ea391eaf8e112939e2:0')" 
-                            />
-                            {{vm.vari[0].REQUIRE_SUMMARY}}
-                        </label>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-12">
-                        <label>
-                            <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
-                                ng-true-value="'T'" 
-                                ng-false-value="'F'"
                                 ng-model="vm.domain.currentSelectedRecord.alwDateInspEdit"
                                 ng-change="vm.dataChanged()"
                                 ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_ENTRY_OF_DATE_STARTED_FIELD, 'Allow_Entry_of_Date', '79fdec469c5ffdd07842ef432c01915eece5edf42b5c07ea391eaf8e112939e2:1')" 

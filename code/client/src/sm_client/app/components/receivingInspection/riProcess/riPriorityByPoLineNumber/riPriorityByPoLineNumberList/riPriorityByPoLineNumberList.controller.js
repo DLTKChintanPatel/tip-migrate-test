@@ -1,4 +1,4 @@
-// LINT_TAG 41DEBEC5D9B36FFD3FCD7DA88A2C4CC64F3E8184775E96C51151941ABDE2B772
+// LINT_TAG DD99A8CD43901CB0A21E83B81982F2ABD1AC18E42EE25D1C1653036B21E36866
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller';
@@ -111,7 +111,7 @@ class RiPriorityByPoLineNumberListController extends RiPriorityByPoLineNumberCon
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();
-                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
                     this.changeSelectedRow();
                 }
             }
