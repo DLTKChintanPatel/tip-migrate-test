@@ -1,4 +1,4 @@
-// LINT_TAG 488539674BE32BB9703179D7D31714A6598DCC91AE826F0F1FB031F848FF653C
+// LINT_TAG 36678851138E9707299BE35CE9D994456AA8687C1536C2455EED1B44F8CCBCC5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,13 +31,15 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
 @Repository(value = "StgRoutingDAO")
 @Transactional
-public class StgRoutingDAO {
+public class StgRoutingDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(StgCustomer.class);
     @Autowired
     private SessionFactory sessionFactory;
@@ -49,13 +51,22 @@ public class StgRoutingDAO {
     private DateUtils dateUtils;
     
     public List<StgRouting> getRoutingList(String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgRouting.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
-        String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgRouting> response = (List<StgRouting>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        List<String> transType = new ArrayList<>(Arrays.asList("A", "U", "D"));
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "routeCode"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "routingSequenceId"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "routeNumber"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "businessUnit"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "mrpRouteRev"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "alternate"));
+
+        List<StgRouting> response = queryList(StgRouting.class, conditions, orderConditions);
         return response;
     }
     
