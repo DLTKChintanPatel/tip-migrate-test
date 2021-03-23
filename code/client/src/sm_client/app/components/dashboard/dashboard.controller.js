@@ -1,4 +1,4 @@
-// LINT_TAG A60C25ECAB30752B5D42541ECAA1AEC8A2395037FFF3B33487A1678E51CDD80C
+// LINT_TAG 2326C10C80D0B65776F855093FE249B3473340B58AE7780155F3C02B55568274
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -359,7 +359,11 @@ class DashboardController extends ComponentController {
 
     openAddChartModal(event, query) {
         this.newChartId = null;
-        angular.element('#AddChartToDashboardModal').modal('show');
+        if (this.objectIsEmpty(this.allChartsAvailable)) {
+            this.messageDialogBoxService.show(this.getVariMessage("NO_CHARTS_ARE_AVAILABLE_TO_BE_ADDED"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            angular.element('#AddChartToDashboardModal').modal('show');
+        }
     }
 
     isChartAlreadyAddedToDashboard(selectedChart) {

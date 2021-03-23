@@ -2,16 +2,16 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="dashboardSummaryTab" role="presentation" class="tablinks active"
-                onclick="openTab(event, 'dashboardSummary')">
+                onclick="openTab(event, 'dashboardSummary')" style="height: 40px">
                 <a id="dashboardSummaryLink" ng-attr-title="{{vm.vari[0].SUMMARY}}" class="inner_tab wrap-lablel "
-                    aria-controls="">
+                    aria-controls="" style="height: 40px">
                     {{vm.vari[0].SUMMARY}}
                 </a>
             </li>
             <li id="dashboardChartingTab" role="presentation" class="tablinks"
-                onclick="openTab(event, 'dashboardCharting')" ng-click="vm.reRenderChart()">
+                onclick="openTab(event, 'dashboardCharting')" ng-click="vm.reRenderChart()" style="height: 40px">
                 <a id="dashboardChartingLink" ng-attr-title="{{vm.vari[0].CHARTING}}" class="inner_tab wrap-lablel "
-                    aria-controls="">
+                    aria-controls="" style="height: 40px">
                     {{vm.vari[0].CHARTING}}
                 </a>
             </li>
