@@ -1,4 +1,4 @@
-// LINT_TAG 944EB67C0490DD251907578AD123DC8A3BB3CCA67FCF3E7750896453A9824C3A
+// LINT_TAG 48D98EB3F26AEDE7B4F5EEE261A9E700ED7B62C5A839DC5418F53CDCB6BE4368
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
@@ -183,6 +184,11 @@ public class DeviceApprovalService {
                 newSnLowerLevel.setUlRev(newULRev);
                 newSnLowerLevel.setLlsn(llsn);
                 newSnLowerLevel.setSnLowerLevelPk(0);
+                SnLowerLevelExt newSnLowerLevelExt = new SnLowerLevelExt();
+                BeanUtils.copyProperties(newSnLowerLevelExt, newSnLowerLevel.getSnLowerLevelExt());
+                newSnLowerLevelExt.setSnLowerLevelPk(0);
+                newSnLowerLevel.setSnLowerLevelExt(newSnLowerLevelExt);
+                newSnLowerLevelExt.setSnLowerLevel(newSnLowerLevel);
                 traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
             }
 

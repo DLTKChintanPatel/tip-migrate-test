@@ -19,8 +19,9 @@ public class CaReportRequestDTO {
     private boolean includeSerials;
     private boolean includeNonSerials;
     private boolean onlySelectedLines;
-    private String businessUnit;
+    private String caBusinessUnit;
     private String caNumber;
+    private String reportBusinessUnit;
 
     public String getCaNumber() {
         return caNumber;
@@ -86,10 +87,6 @@ public class CaReportRequestDTO {
         this.onlySelectedLines = onlySelectedLines;
     }
 
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
-
     public long getCasn() {
         return casn;
     }
@@ -146,14 +143,26 @@ public class CaReportRequestDTO {
         return onlySelectedLines;
     }
 
-    public String getBusinessUnit() {
-        return businessUnit;
+    public String getCaBusinessUnit() {
+        return caBusinessUnit;
     }
-    
+
+    public void setCaBusinessUnit(String caBusinessUnit) {
+        this.caBusinessUnit = caBusinessUnit;
+    }
+
+    public String getReportBusinessUnit() {
+        return reportBusinessUnit;
+    }
+
+    public void setReportBusinessUnit(String reportBusinessUnit) {
+        this.reportBusinessUnit = reportBusinessUnit;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null) {
-            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+        if (this.getCaBusinessUnit() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getCaBusinessUnit();
             throw new IllegalArgumentException(message);
         }
        
