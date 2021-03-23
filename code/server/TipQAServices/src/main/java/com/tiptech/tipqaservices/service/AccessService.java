@@ -1,4 +1,4 @@
-// LINT_TAG 88881B57EEE3AA1C474A98ABCA1C6DD743DC1F7FD1E9C373253B26ADE486B04B
+// LINT_TAG 8C738F4704136447BE2B8C0C560FCFD40C44A1F1B756108E35638BB9386DCD03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.MdPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcPwadminExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
@@ -127,6 +128,13 @@ public class AccessService {
 
     public ncPwAdminResponseDTO saveOrUpdateNonConformanceModule(SaveNonConformanceModuleDTO request) {
         ncPwAdminResponseDTO response = new ncPwAdminResponseDTO();
+        NcPwadminExt ncPwadminExt = request.getNcPwadmin().getNcPwadminExt();
+        if(ncPwadminExt == null) {
+            ncPwadminExt = new NcPwadminExt();
+        }
+        ncPwadminExt.setNcPwadminPk(request.getNcPwadmin().getNcPwadminPk());
+        ncPwadminExt.setNcPwadmin(request.getNcPwadmin());
+        request.getNcPwadmin().setNcPwadminExt(ncPwadminExt);
         securityDAO.saveOrUpdate(request.getNcPwadmin());
         response.setNcPwAdmin(securityDAO.getNonConformanceModuleData(request.getNcPwadmin().getSecurityGroup(), request.getNcPwadmin().getBusinessUnit()));
         return response;

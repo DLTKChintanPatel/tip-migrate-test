@@ -1,4 +1,4 @@
-// LINT_TAG DF2AA33321E36802094AB0B2FA3157E0D8A8DFC8FE7D63F4E6BC87BB4FBFF918
+// LINT_TAG DF1F5872A0916A6E2F4D27DF5E159008C11227D0B778AA128866DA466810C77F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcPwadminExt;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
@@ -271,6 +272,12 @@ public class SecurityGroupService {
         caPwadmin.update(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "F", "T", "T", "F", "F", "T", "F", "T", "T", "F", "F", "T", "T", "T", "T", "F", "F", "F", "T", "F", "F", "F", "T", "F", "T", "T", "T");
         //        tcmPwadmin.update(securityGroup, businessUnit, 3, 0, "F", "T", "T", "T");
         apqPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F");
+
+        //setExtension Table properties
+        NcPwadminExt ncPwadminExt = new NcPwadminExt();
+        BeanUtils.copyProperties(ncPwadmin, ncPwadminExt);
+        ncPwadminExt.setNcPwadmin(ncPwadmin);
+        ncPwadmin.setNcPwadminExt(ncPwadminExt);
     }
     
     private void createPwadminRecords(String securityGroup, String businessUnit) throws Exception {
