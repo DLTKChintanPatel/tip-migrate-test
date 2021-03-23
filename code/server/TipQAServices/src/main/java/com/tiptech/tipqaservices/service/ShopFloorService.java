@@ -1,4 +1,4 @@
-// LINT_TAG AF7983E45FA41501777240365FC8E15F1854791C41D70190CF5BC508921774E8
+// LINT_TAG CF4A9180AB54322C5B78A5E96AF5CDD34268B920FD1430327A14B6D88A960378
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5827,17 +5827,21 @@ public class ShopFloorService {
                 dateTimeOpBatchReqDto.setWorkOrderSerializable(isWorkOrderSerializable);
                 dateTimeOpBatchReqDto.setBusinessUnit(businessUnit);
                 GetSfeBatchRecordsResponseDTO dateTimeRowBatchInfo = getSfeBatchRecords(dateTimeOpBatchReqDto);
+                OpTimeLapseBatchRel newTimeLapseBatchRel = new OpTimeLapseBatchRel();
+                newTimeLapseBatchRel.setBatchNumber("001");
+                newTimeLapseBatchRel.setOperationTimeLapseDataPk(dateTimeRow.getOperationTimeLapseDataPk());
+                newTimeLapseBatchRel.setSnsn(timeLapseElemInfo.getSnsn());
+                newTimeLapseBatchRel.setrStatus("A");
+                newTimeLapseBatchRel.setWhoModified(userInfo.getLoginId());
+                newTimeLapseBatchRel.setDateModified(dateUtils.getCurrentDBDate());
                 if(dateTimeRowBatchInfo != null && dateTimeRowBatchInfo.getBatchRecods() != null && dateTimeRowBatchInfo.getBatchRecods().size() > 0) {
-                    OpTimeLapseBatchRel newTimeLapseBatchRel = new OpTimeLapseBatchRel();
-                    newTimeLapseBatchRel.setOperationTimeLapseDataPk(dateTimeRow.getOperationTimeLapseDataPk());
-                    newTimeLapseBatchRel.setBatchNumber("001");
                     newTimeLapseBatchRel.setOpCollectionBatchNumber(dateTimeRowBatchInfo.getBatchRecods().get(0).getBatchReocord().getBatchNumber());
-                    newTimeLapseBatchRel.setSnsn(timeLapseElemInfo.getSnsn());
-                    newTimeLapseBatchRel.setrStatus("A");
-                    newTimeLapseBatchRel.setWhoModified(userInfo.getLoginId());
-                    newTimeLapseBatchRel.setDateModified(dateUtils.getCurrentDBDate());
-                    return newTimeLapseBatchRel;
+                } else {
+                    //This block will be effective when no batch is yet created for the dateTimeRow
+                    //As the work order is single quantity, the date time step can only have a single batch
+                    newTimeLapseBatchRel.setOpCollectionBatchNumber("001");
                 }
+                return newTimeLapseBatchRel;
             }
         }
         return null;
