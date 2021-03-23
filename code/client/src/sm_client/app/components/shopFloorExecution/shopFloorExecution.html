@@ -65,7 +65,7 @@
                 </div>
             </div>
             <div class="col-sm-2 pull-right">
-                <button class="btn btn-md bg-primary" type="button" ng-click="vm.printTraveler()" ng-disabled="!vm.isRecordSelected() || vm.isPrintDisabled">
+                <button class="btn btn-md bg-primary" type="button" ng-click="vm.printTraveler()" ng-disabled="!vm.isRecordSelected() || vm.isPrintDisabled || vm.isCurrentSelectedWorkOrderInProcessOfChangeEvent()">
                     <i class="glyphicon glyphicon-download-alt noMargin"></i>
                 </button>
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
@@ -2536,7 +2536,7 @@
 </div>
 
 <!-- Record Traceability Modal -->
-<div class="modal" id="recordTraceabilityModal" style="z-index: 1049;" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal modal-auto-scroll" id="recordTraceabilityModal" style="z-index: 1049;" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:100%;">
         <div class="modal-content">
             <div class="modal-header">
