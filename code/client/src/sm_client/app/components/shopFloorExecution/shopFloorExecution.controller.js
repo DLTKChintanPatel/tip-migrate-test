@@ -1,4 +1,4 @@
-// LINT_TAG 2EBE0A6D0B16A4BC006EEAC137FE034CA293B9FFE2D0DDA562D48335F214348A
+// LINT_TAG C159661E17A36B3FA958BB32A9F4105A56883BC0BA48E6A1D13DC688FB2B7512
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5494,7 +5494,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 "snsn":           minStepSn,
                                 "screenName":     "shopData"
                             };
-                            this.fetchTimeLapseGridInfoAndUpdateView(dataFetchParams, i);
+                            this.fetchTimeLapseGridInfoAndUpdateView(dataFetchParams, i, groupManagementInfo);
                         });
                     }
                     if (this.customDataCaptureView[i].elementType === 'customDataCalculation') {
@@ -12203,7 +12203,7 @@ class ShopFloorExecutionController extends ComponentController {
                             //Refresh time lapse data element to have datetime row fields populated correctly for shop data modal
                             //when batch are automatically created for singlw qty work order
                             if (this.orderQty && this.orderQty == 1 && this.timeLapseGridFetchInfon && this.timeLapseGridFetchInfo.screenName === "shopData") {
-                                this.fetchTimeLapseGridInfoAndUpdateView(this.timeLapseGridFetchInfo, this.timeLapseGridFetchInfo.timeLapseElemIdx);
+                                this.fetchTimeLapseGridInfoAndUpdateView(this.timeLapseGridFetchInfo, this.timeLapseGridFetchInfo.timeLapseElemIdx, groupManagementInfo);
                             }
                         }
                     }
@@ -12491,7 +12491,7 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#timeLapseSerializedBatchSelectPrompt').modal('show');
     }
 
-    updateTimeLapseView(customElements, saveDataFromDb, elementToSaveDataObject) {
+    updateTimeLapseView(customElements, saveDataFromDb, elementToSaveDataObject, groupManagemetnInfo) {
         let tempTimeLapseBatchData = null;
         if (this.domain.currentSelectedBatch && this.domain.currentSelectedBatch.batchNumber) {
             tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData.timeLapseOperationDataList.find(x => x.batchNumber === this.domain.currentSelectedBatch.batchNumber);
@@ -12510,7 +12510,17 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.currentSelectedTimeLapseBatchRecord = null;
         }
         this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData.attribute);
-        this.timeLapseInfoGridDataCollection[customElements[this.domain.timeLapseElementIndex].elementId] = tempTimeLapseBatchData.gridRows || [];
+        this.timeLapseInfoGridDataCollection[customElements[this.domain.timeLapseElementIndex].elementId] = [];
+
+        //if same operation code and same time lapse segment combination being used in multiple instructions, then there will be multiple
+        //opTimeLapseData record which needs to be filtered out
+        let currentOpStepRec = this.objectIsEmpty(groupManagemetnInfo) ? this.domain.currentOperationInfo.woOperationStepRecord : groupManagemetnInfo;
+        let timeLapseGridRow = tempTimeLapseBatchData.gridRows.find(record => record.stepOrder == currentOpStepRec.stepOrder
+            && record.subStepOrder == currentOpStepRec.stepOrderSub
+            && (this.isNullOrEmpty(record.batchNumber) || record.batchNumber == this.domain.currentSelectedBatch.batchNumber));
+        if (!this.objectIsEmpty(timeLapseGridRow)) {
+            this.timeLapseInfoGridDataCollection[customElements[this.domain.timeLapseElementIndex].elementId].push(timeLapseGridRow);
+        }
 
         //After rendering time lapse element, need to populate fields with already saved data value
         if (saveDataFromDb && this.domain.currentSelectedBatch
@@ -14804,6 +14814,7 @@ class ShopFloorExecutionController extends ComponentController {
 
             const div = document.createElement('div');
             div.className = 'col-md-12';
+            this.removeDeleteButtonFromSpecInst(this.memoText);
             div.innerHTML = this.memoText;
             if (document.getElementById('opInstDivGroupManagement')) {
                 document.getElementById('opInstDivGroupManagement').innerHTML = "";
@@ -14927,7 +14938,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     this.domain.timeLapseElementIndex = this.customDataCaptureInstView.indexOf(element);
                                     this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
                                     this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
-                                    this.updateTimeLapseView(this.customDataCaptureInstView, this.customInstElementsDataFromDb, this.customElementData);
+                                    this.updateTimeLapseView(this.customDataCaptureInstView, this.customInstElementsDataFromDb, this.customElementData, groupManagementInfo);
                                 }
                             }
                         });
@@ -16503,7 +16514,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    fetchTimeLapseGridInfoAndUpdateView(dataFetchParams, timeLapseElemIdx) {
+    fetchTimeLapseGridInfoAndUpdateView(dataFetchParams, timeLapseElemIdx, groupManagementInfo) {
         this.shopFloorExecutionService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -16515,7 +16526,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.domain.timeLapseElementIndex = timeLapseElemIdx;
                     this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
                     this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
-                    this.updateTimeLapseView(this.customDataCaptureView, this.customElementsDataFromDb, this.customElementData);
+                    this.updateTimeLapseView(this.customDataCaptureView, this.customElementsDataFromDb, this.customElementData, groupManagementInfo);
                 }
             }
         });
