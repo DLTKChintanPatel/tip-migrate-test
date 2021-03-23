@@ -3735,7 +3735,7 @@ class NonconformanceController extends ComponentController {
     }
 
     saveNcData(rec) {
-        this.validateNcWorkFlowHoldStatus(rec, this.serialMasterList).then(() => {
+        this.validateNcWorkFlowHoldStatus(rec, this.domain.ncData.serialMaster).then(() => {
             this.ncRecord = rec;
             if (this.ncRecord.ncPo) {
                 this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
@@ -3777,7 +3777,7 @@ class NonconformanceController extends ComponentController {
             ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
 
             //ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
-            ncRecordParams.serialMaster = this.serialMasterList;
+            ncRecordParams.serialMaster = this.domain.ncData.serialMaster;
 
             this.dataService.saveNcIdentification(ncRecordParams)
                 .then(data => {
