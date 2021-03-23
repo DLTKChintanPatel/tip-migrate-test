@@ -5234,6 +5234,7 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Routing");
             List<StgRouting> stgRoutingList = stgRoutingDAO.getRoutingList(businessUnit);
+            long currentRouteCodePk = -1L;
             if(stgRoutingList != null) {
                 agentRecordProcessCount = stgRoutingList.size();
             }
@@ -5295,14 +5296,13 @@ public class InterfaceToTipQaDataService {
                                 ROUTE_DESC, MRP_ROUTE_REV, ALTERNATE
                             are changed
                         */
-                        if (newRecord || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && "D".equals(stgRouting.getTransType()))||
-                                checkIfRoutingInfoChanged(stgRouting, gRouting)) {
+                        if (shouldUpdateRouting(newRecord, stgRouting, gRouting, agentInfo)) {
                             propertiesToSkip = getNullPropertyNames(stgRouting);
                             if (newRecord) {
                                 gRouting.setPlanApprovalStatus("APPROVED");
                                 gRouting.setRouteRev(1L);
                                 gRouting.setWorkOrder("N/A");
-                            } else {
+                            } else if(currentRouteCodePk != gRouting.getGRouteCodePk()){
 
                                 prevRouteRevision = gRouting.getRouteRev();
                                 gRouting.setRouteRev(gRouting.getRouteRev() + 1L);
@@ -5310,6 +5310,7 @@ public class InterfaceToTipQaDataService {
                                 isRouteRevisionChanged = true;
 
                             }
+                            currentRouteCodePk = gRouting.getGRouteCodePk();
                             String[] defaultProperties = {"routeRev", "workOrder"};
                             propertiesToSkip = Stream.concat(Arrays.stream(propertiesToSkip),
                                     Arrays.stream(defaultProperties)).toArray(String[]::new);
@@ -5340,10 +5341,7 @@ public class InterfaceToTipQaDataService {
 
                     if (processRO) {
                         for (GRouteOperationSteps op : gRouteOperationStepsList) {
-                            if (!newRecord && (stgRouting.getStepOrderDesc() != null && stgRouting.getStepOrderDesc().equals(
-                                    op.getStepOrderDesc()) && stgRouting.getOperationCode() != null && stgRouting.getOperationCode().equals(
-                                    op.getOperationCode()) && stgRouting.getDeptCode() != null && stgRouting.getDeptCode().equals(
-                                    op.getDeptCode()))) {
+                            if (shouldUpdateRouteOpStep(newRecord, stgRouting, op, agentInfo)) {
                                 continue;
                             }
 
@@ -5380,6 +5378,10 @@ public class InterfaceToTipQaDataService {
 
                             } else {
                                 op.setRouteRev(gRouting.getRouteRev());
+                                if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())){
+                                    op.setOperationCode(stgRouting.getOperationCode());
+                                    op.setFromHost("T");
+                                }
                             }
                             op.setDeptCode(stgRouting.getDeptCode());
                             op.setStepOrderDesc(stgRouting.getStepOrderDesc());
@@ -9730,5 +9732,18 @@ stgSpecificCriteria.getSiteCode() : null,
         query.setParameter("shipmentlineId", shipmentlineId);
         BigDecimal result = (BigDecimal) query.uniqueResult();
         return result;
+    }
+
+    private boolean shouldUpdateRouting(boolean newRecord, StgRouting stgRouting, GRouteCode gRouting, AgentInfoDTO agentInfo) {
+        return newRecord || EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())
+                || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && "D".equals(stgRouting.getTransType()))
+                || checkIfRoutingInfoChanged(stgRouting, gRouting) ;
+    }
+
+    private boolean shouldUpdateRouteOpStep(boolean newRecord, StgRouting stgRouting, GRouteOperationSteps op, AgentInfoDTO agentInfo){
+        return !newRecord && !EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())
+                && (stgRouting.getStepOrderDesc() != null && stgRouting.getStepOrderDesc().equals(op.getStepOrderDesc())
+                && stgRouting.getOperationCode() != null && stgRouting.getOperationCode().equals(op.getOperationCode())
+                && stgRouting.getDeptCode() != null && stgRouting.getDeptCode().equals(op.getDeptCode()));
     }
 }
