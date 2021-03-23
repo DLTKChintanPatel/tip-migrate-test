@@ -1,4 +1,4 @@
-// LINT_TAG C1C54F9694840D94984D241EAE4FF0A3783877B54F06EE4637E81B8408A3395A
+// LINT_TAG A3DF3571930F3E12C20304E88977D9177C96BAA7AEA30E7E9EE3EB45B25AF53C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -72,6 +72,8 @@ public class NcPwadmin  extends DomainBase implements Pwadmin {
      private String allowMarkDispInspectComp;
      private String allowViewPurchDetailsBtn;
      private String limitHoldOperations;
+
+     private NcPwadminExt ncPwadminExt;
      
     public NcPwadmin() {
         super();
@@ -567,5 +569,13 @@ public class NcPwadmin  extends DomainBase implements Pwadmin {
 
     public void setLimitHoldOperations(String limitHoldOperations) {
         this.limitHoldOperations = limitHoldOperations;
+    }
+
+    public NcPwadminExt getNcPwadminExt() {
+        return ncPwadminExt;
+    }
+
+    public void setNcPwadminExt(NcPwadminExt ncPwadminExt) {
+        this.ncPwadminExt = ncPwadminExt;
     }
 }
