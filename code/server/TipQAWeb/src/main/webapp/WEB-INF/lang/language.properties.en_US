@@ -10241,3 +10241,4 @@ WORK_INST_HAS_BEED_UPDATED = The Work Instruction of this Work Order (%wo%) has 
 INVALID_RECIVER_PN_COMBINATION=Please enter a matching Receiver Number and Part Number combination before continuingMODULE_SETUP_MISSING = The module setup for %s is not complete. Please complete the module setup.
 RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO=The Recorded value %1% is outside of the Minimum / Maximum Range %2%.
 INVALID_IMAGE_SIZE = Invalid Image Size. Image must be smaller or equal to 100 x 300 pixels.
+NO_CHARTS_ARE_AVAILABLE_TO_BE_ADDED = No Charts are available to be added
