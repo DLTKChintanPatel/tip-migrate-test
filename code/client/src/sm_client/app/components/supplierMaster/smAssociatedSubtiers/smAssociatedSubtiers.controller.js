@@ -1,4 +1,4 @@
-// LINT_TAG 3DB4AAD4DC40D39546720F91348038E0BAF8F3B4D3B23FB82903936D696798F4
+// LINT_TAG 73B2201F8792A7F485278ACE5A70BD90D75947F513B4978FE61202CABAFC0C41
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -127,7 +127,6 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         gridConfig['columns'] = this.smAssociatedSubtiersService.getListGridColumns(this.vari[0]);
         gridConfig['selection'] =  { "mode": 'single' };
         gridConfig['editing'] =  { "mode": 'row', "editEnabled": false };
-        gridConfig['sorting'] = { "mode": 'none' };
         gridConfig['bindingOptions'] =  {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridCanEdit',
