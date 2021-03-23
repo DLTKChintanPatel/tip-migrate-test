@@ -1,4 +1,4 @@
-// LINT_TAG AFAD6521844117CC62A35830FF4B7C03EC9B821A9EEA8DA882CCFAA063017559
+// LINT_TAG 73D4F306F81481933F0DBD0DF3D7F56810C0CEF7772FDFFADDACE160D589DEC6
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -925,7 +925,7 @@ class NonconformanceController extends ComponentController {
         }
 
         this.documentReversalNcStatus = this.targetNcStatusForPage();
-        
+
         this.isWorkflowManaged = (this.domain.ncData.serialMaster != null && this.domain.ncData.serialMaster.length > 0) &&
                     (!this.isNullOrEmpty(this.domain.ncData.holdOperationCode) || !this.isNullOrEmpty(this.domain.ncData.reworkOperationCode));
 
@@ -1314,8 +1314,8 @@ class NonconformanceController extends ComponentController {
         let result = false;
         let pwa = this.domain.getPwadmin();
 
-        if ( pwa && 
-                (pwa.allowSplitNcFromCreate == 'T' || pwa.allowSplitNcFromDisp == 'T') && 
+        if ( pwa &&
+                (pwa.allowSplitNcFromCreate == 'T' || pwa.allowSplitNcFromDisp == 'T') &&
                 this.domain.selectedListRow && this.domain.selectedListRow.ncStatus ) {
             switch (this.domain.selectedListRow.ncStatus) {
                 case 'WD':
@@ -3802,17 +3802,32 @@ class NonconformanceController extends ComponentController {
     }
 
     workFlowActive() {
+        let pwadminExt = this.getPwadminExt();
         if (this.domain.ncType && this.domain.ncType.enableNcHold && this.domain.ncData && this.domain.ncData.ncStatus) {
             this.isWorkflowEnabled = (this.domain.ncType.enableNcHold == "T" || this.domain.ncType.activateOutboundWorkflow == "T") ? true : false;
         } else {
             this.isWorkflowEnabled = false;
         }
         if (this.domain.ncData && this.domain.ncData.ncStatus) {
-            this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.domain.ncData.ncStatus == "WD" && this.domain.userHasEditAccess);
+            this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.domain.ncData.ncStatus == "WD" && this.domain.userHasEditAccess)
+                || ( !pwadminExt ||  pwadminExt.allowModifyNcWorkflow === "F");
         } else {
             this.isWorkflowReadOnly = true;
         }
         return this.isWorkflowEnabled;
+    }
+
+    getPwadminExt() {
+        let ncPwadmin = this.domain.getPwadmin();
+        if (!ncPwadmin) {
+            return null;
+        }
+        if (!ncPwadmin.ncPwadminExt) {
+            ncPwadmin.ncPwadminExt = {
+                'allowModifyNcWorkflow': "T"
+            };
+        }
+        return ncPwadmin.ncPwadminExt;
     }
 
     openWorkflowModal() {
