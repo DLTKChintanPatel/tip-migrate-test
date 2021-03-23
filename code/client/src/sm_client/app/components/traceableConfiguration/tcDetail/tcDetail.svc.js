@@ -1,4 +1,4 @@
-// LINT_TAG C34B6255E5662114436A574752302FAC2D9707D45ADB635FFBF3FB3498C8D48E
+// LINT_TAG 41485156859C7F06515F3210B70BEAC61BC6BFB47F711C8B1056F0B418CCD0D1
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1849,6 +1849,9 @@ class tcDetailService {
                     e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
+            }
+            if ( e.dataField == 'llDesignRevision' ) {
+                e.editorOptions.maxLength = 20;
             }
         }
     }
