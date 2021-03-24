@@ -1,4 +1,4 @@
-// LINT_TAG 906522521446945D78A4D49598E9F151632977A593F57CB05CBE0F995DA7C997
+// LINT_TAG F268FBB73234E05F24137F4D1C80229F6EFDDA0C3549CBB27CF535C7980585DA
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -973,7 +973,6 @@ class IpInspectResultController extends IpInspectController {
                         }
                     });
             }
-
         }
         return isValid;
     }
@@ -1156,7 +1155,6 @@ class IpInspectResultController extends IpInspectController {
 
         //Check for Req Pass Fail Validation
         if (("M" == this.inspectionData.ipTypeObj.reqPassFail) || ("P" == this.inspectionData.ipTypeObj.reqPassFail)) {
-
             let failedCritCodes = this.requirePassFailValidation(this.inspectionData.specificCriteriaDTOList);
             if (failedCritCodes.length > 0) {
                 if ("M" == this.inspectionData.ipTypeObj.reqPassFail) {
@@ -1289,7 +1287,7 @@ class IpInspectResultController extends IpInspectController {
                 }
             }
             // populate data
-            this.faiComplete = true;
+            this.faiComplete = hasFailedCriteria ? false : true;
             this.faiPartType = "D";
             this.faiFaiType = hasFailedCriteria ? "P" : "F";
             if ( this.inspectionData.ipRec.lotQty == 1 &&
