@@ -1,4 +1,4 @@
-// LINT_TAG 360DABD871C5195FB1993E4207D05C4406DD08AB4FB15A5BC520317D3F355392
+// LINT_TAG 9F776C84D3246D43F94F46A993691589E1216A4D904B386EE1800B51F67B4072
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1514,6 +1514,20 @@ public class TraceableConfigurationListService {
         parentTree.setParentId(0L);
         parentTree.setIndenturedData();
         tempTree.add(parentTree);
+        if(!isNullorEmpty(upperLevel.getUlPartNumber())) {
+            GItemMaster ulItemMaster = itemDAO.getItemMaster(upperLevel.getUlPartNumber(), upperLevel.getBusinessUnit());
+            if(ulItemMaster != null) {
+                GItemMasterExt ext = itemDAO.getItemMasterExt(ulItemMaster.getPartNumber(), ulItemMaster.getBusinessUnit());
+                parentTree.setTraceBySerialNumber(ulItemMaster.getTraceBySerialNumber());
+                parentTree.setTraceByLotCode(ulItemMaster.getTraceByLotCode());
+                parentTree.setTraceByDateCode(ulItemMaster.getTraceByDateCode());
+                parentTree.setTraceByHeatCode(ulItemMaster.getTraceByHeatCode());
+                parentTree.setTraceByReceiverNumber(ulItemMaster.getTraceByReceiverNumber());
+                if(ext != null) {
+                    parentTree.setTraceByInventoryItemNumber(ext.getTraceByInventoryItemNumber());
+                }
+            }
+        }
         tempResponse.setTraceableIndenturedTreeView(tempTree);
 
         response = tempResponse;
@@ -3270,6 +3284,7 @@ public class TraceableConfigurationListService {
                 +"_"
                 +request.getUpperLevelRecord().getUlLotCode()
                 +".pdf";
+        pdfName = reportService.removeSpecialCharacters(pdfName);
         reportService.exportToPdf(jasperPrint, reportResponse, pdfName);
         return reportResponse;
     }
@@ -3301,6 +3316,7 @@ public class TraceableConfigurationListService {
                 +"_"
                 +request.getUpperLevelRecord().getUlLotCode()
                 +".csv";
+            fileName = reportService.removeSpecialCharacters(fileName);
             reportResponse =  csvFileGenerateService.generateCSV(fileName, header, entries);
         }
         return reportResponse;
@@ -3651,7 +3667,7 @@ public class TraceableConfigurationListService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "generatedReports" + File.separator + "tracebleConfigReports";
-        String topLevelFolderName = prepareFolderName(request.getSelectedIndenturedRecord());
+        String topLevelFolderName = prepareZipFileNameForTcReport(request.getSelectedIndenturedRecord());
         String strDate = getCurrentLocalDateTimeStamp();
         String topLevelTempFolderPath = compiledReportFilePath + File.separator + topLevelFolderName + "_" + strDate;
         String topLevelFolderPath = topLevelTempFolderPath + File.separator + topLevelFolderName;
@@ -3929,6 +3945,37 @@ public class TraceableConfigurationListService {
         OutputStream pdfOutStream = new FileOutputStream(filePath);
         pdfOutStream.write(csvData);
         pdfOutStream.close();
+    }
+
+    private String prepareZipFileNameForTcReport(TraceableIndenturedTreeView treeItem) {
+        String partNumber;
+        String serialNumber;
+        String lotCode;
+        String inventoryNumber;
+        if(treeItem.getUlsn() > 0) {
+            partNumber = treeItem.getUlPartNumber();
+            serialNumber = treeItem.getUlSerialNumber();
+            lotCode = treeItem.getUlLotCode();
+            inventoryNumber = treeItem.getInventoryItemNumber();
+        } else {
+            partNumber = treeItem.getLlPartNumber();
+            serialNumber = treeItem.getLlSerialNumber();
+            lotCode = treeItem.getLotCode();
+            inventoryNumber = treeItem.getLlInventoryItemNumber();
+        }
+        String folderName = partNumber != null ? partNumber: "";
+        String traceability = "";
+        if("T".equals(treeItem.getTraceBySerialNumber())) {
+            traceability = serialNumber != null ? serialNumber : "";
+        } else if("T".equals(treeItem.getTraceByInventoryItemNumber())) {
+            traceability = inventoryNumber != null ? inventoryNumber : "";
+        } else if("T".equals(treeItem.getTraceByLotCode())) {
+            traceability = lotCode != null ? lotCode : "";
+        }
+        if(!isNullorEmpty(folderName) && !isNullorEmpty(traceability)) {
+            folderName += "-";
+        }
+        return reportService.removeSpecialCharacters(folderName + traceability);
     }
 
     private String prepareFolderName(TraceableIndenturedTreeView treeItem) {
