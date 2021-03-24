@@ -1,4 +1,4 @@
-// LINT_TAG 812FDE908644A8727F52988EDCDAAB64AE793F46C6E6D2DBE1CB31AD0D0AB212
+// LINT_TAG 3269F3361D653EB3FAEB933E03A3379B7A137EB0B8E3168AF979171DE0C2D0B8
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -744,14 +744,14 @@ class TcListController extends TraceableConfigurationController {
     getPartNumberAndTraceByInventorySetFromSelectedUpperLevels() {
         let partNumberSet = new Set();
         let traceByInventorySet = new Set();
-        if(!this.isNullOrUndefined(this.domain.allSelectedListRows)) {
+        if (!this.isNullOrUndefined(this.domain.allSelectedListRows)) {
             this.domain.allSelectedListRows.forEach(item => {
                 partNumberSet.add(item.ulPartNumber);
                 traceByInventorySet.add(item.traceByInventoryItemNumber);
             });
         }
         return {
-            "partNumberSet": partNumberSet,
+            "partNumberSet":       partNumberSet,
             "traceByInventorySet": traceByInventorySet
         };
     }

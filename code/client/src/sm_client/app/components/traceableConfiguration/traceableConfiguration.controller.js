@@ -1,4 +1,4 @@
-// LINT_TAG 8C77C52692A0EDABADD55B623B1D470C651D4F2FE6ED76F9EDDFC71B7EF85326
+// LINT_TAG 5A30FCB413688CF1EFE42B97F65D6D5F3A76D0B35C742BA073FFEA436E341F48
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -370,9 +370,9 @@ class TraceableConfigurationController extends ComponentController {
     setFieldsForShelfLifeUpdateModal(tcToCompleteList) {
         tcToCompleteList.forEach(item => {
             this.inventoryAndWorkOrderDtoList.push({
-                "workOrder": item.workOrder,
+                "workOrder":           item.workOrder,
                 "inventoryItemNumber": item.inventoryItemNumber,
-                "businessUnit": item.businessUnit
+                "businessUnit":        item.businessUnit
             });
             if (!this.isNullOrEmpty(item.inventoryItemNumber)) {
                 this.inventoryItems.add(item.inventoryItemNumber);
@@ -467,27 +467,27 @@ class TraceableConfigurationController extends ComponentController {
 
     shelfLifeUpdateModalClickOk() {
         this.validateInventoryUpdate()
-        .then(() => this.getTcmInventoryPks())
-        .then((inventoryPkList) => {
-            let params = {
-                "businessUnit":            this.userData.businessUnit,
-                "tcmInventoryPkList":      inventoryPkList,
-                "manufactureDate":         this.dateToFrmtDate(this.shelfLifeUpdateModalData.manufactureDate),
-                "shelfLifeExpirationDate": this.dateToFrmtDate(this.shelfLifeUpdateModalData.shelfLifeExpirationDate),
-                "remainingRoomMinutes":    this.shelfLifeUpdateModalData.remainingRoomMinutes,
-                "toolNum":                 this.shelfLifeUpdateModalData.toolNum
-            };
-            this.traceableConfigurationService.updateInventoryFromTC(params).then(data => {
-                if (data.message) {
-                    let warningMessage = this.getVariMessage(message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-                angular.element('#shelfLifeUpdateModal').modal('hide');
-                if (this.name == 'tcDetail') {
-                    this.scope.$broadcast('TRIGGER_DEVICE_APPROVAL');
-                }
+            .then(() => this.getTcmInventoryPks())
+            .then((inventoryPkList) => {
+                let params = {
+                    "businessUnit":            this.userData.businessUnit,
+                    "tcmInventoryPkList":      inventoryPkList,
+                    "manufactureDate":         this.dateToFrmtDate(this.shelfLifeUpdateModalData.manufactureDate),
+                    "shelfLifeExpirationDate": this.dateToFrmtDate(this.shelfLifeUpdateModalData.shelfLifeExpirationDate),
+                    "remainingRoomMinutes":    this.shelfLifeUpdateModalData.remainingRoomMinutes,
+                    "toolNum":                 this.shelfLifeUpdateModalData.toolNum
+                };
+                this.traceableConfigurationService.updateInventoryFromTC(params).then(data => {
+                    if (data.message) {
+                        let warningMessage = this.getVariMessage(message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    angular.element('#shelfLifeUpdateModal').modal('hide');
+                    if (this.name == 'tcDetail') {
+                        this.scope.$broadcast('TRIGGER_DEVICE_APPROVAL');
+                    }
+                });
             });
-        });
     }
 
     calculateShelfLifeExpirationDate() {
@@ -543,7 +543,7 @@ class TraceableConfigurationController extends ComponentController {
         if (this.isNullOrEmpty(this.shelfLifeUpdateModalData.tcmInventoryPk) && this.inventoryItems.size > 0) {
             let params = {
                 "inventoryWorkOrderDataDTOList": this.inventoryAndWorkOrderDtoList,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit":                  this.userData.businessUnit
             };
             this.traceableConfigurationService.getTcmInventoryListByInventories(params).then(data => {
                 if (data.message) {
@@ -551,7 +551,7 @@ class TraceableConfigurationController extends ComponentController {
                     deferred.resolve([]);
                 } else {
                     data.inventoryList.forEach(item => inventoryPkSet.add(item.tcmInventoryPk));
-                    inventoryPkList = [...inventoryPkSet];
+                    inventoryPkList = [ ...inventoryPkSet ];
                     deferred.resolve(inventoryPkList);
                 }
             });
