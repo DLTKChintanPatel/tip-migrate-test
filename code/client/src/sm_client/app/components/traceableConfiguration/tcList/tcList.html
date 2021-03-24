@@ -329,7 +329,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" ng-disabled="!vm.massCompleteEnabled()" ng-click="vm.massCompleteClicked()">{{vm.vari[0].COMPLETE}}</button>
                 <button type="button" class="btn btn-primary" ng-disabled="!vm.massApproveEnabled()" ng-click="vm.massApproveClicked()">{{vm.vari[0].APPROVE}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.tcCompletionApprovalModalOkClicked()" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

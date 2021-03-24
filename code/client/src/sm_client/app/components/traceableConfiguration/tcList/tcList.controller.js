@@ -1,4 +1,4 @@
-// LINT_TAG B15A1AFF33DAAAB2C76665B4A561DC921592D8B2131C84308B3BB9AE5A6D2909
+// LINT_TAG AD6B39FC03B24BA4E84E5C790E9B5D296B668C015119487295BBE1C2E4C9BD10
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -24,6 +24,7 @@ class TcListController extends TraceableConfigurationController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.isScreenViewOnly = this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType != "E";
         this.traceableConfigurationService = traceableconfigurationservice;
+        this.needListRefresh = false;
 
         if (this.domain.tcListLoadedFromSFE != this.domain.isShopFloorTc) {
             this.domain.tcList = [];
@@ -605,6 +606,7 @@ class TcListController extends TraceableConfigurationController {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.tcApproveList && data.tcApproveList.length > 0) {
+                        this.needListRefresh = true;
                         let message = this.getVariMessage("APPROVAL_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_APPROVED_INDIVIDUALLY");
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         data.tcApproveList.forEach(record => {
@@ -660,6 +662,7 @@ class TcListController extends TraceableConfigurationController {
                             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             if (data.tcApproveList && data.tcApproveList.length > 0) {
+                                this.needListRefresh = true;
                                 let message = this.getVariMessage("COMPLETION_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_COMPLETE_INDIVIDUALLY");
                                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 data.tcApproveList.forEach(record => {
@@ -708,6 +711,13 @@ class TcListController extends TraceableConfigurationController {
         this.domain.tcCompletionApprovalGridData.forEach(record => {
             record.passFail = null;
         });
+    }
+
+    tcCompletionApprovalModalOkClicked() {
+        if (this.needListRefresh) {
+            this.needListRefresh = false;
+            this.getTcList(this.domain.lastQuery);
+        }
     }
 }
 
