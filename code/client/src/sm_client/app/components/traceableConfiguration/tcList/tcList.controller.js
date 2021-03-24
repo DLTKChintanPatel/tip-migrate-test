@@ -1,4 +1,4 @@
-// LINT_TAG AD6B39FC03B24BA4E84E5C790E9B5D296B668C015119487295BBE1C2E4C9BD10
+// LINT_TAG 747CD13189A805CDBB9E1D1D11E379FC8A6CBB4520C77E2F02F6A836EE187422
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -540,7 +540,7 @@ class TcListController extends TraceableConfigurationController {
     }
 
     getTcCompletionApprovalGridData() {
-        let snUpperLevelPkList = this.domain.allSelectedListRows.map(row => row.snUpperLevelPk);
+        let snUpperLevelPkList = [ ...new Set(this.domain.allSelectedListRows.map(row => row.snUpperLevelPk)) ];
 
         let params = {
             "businessUnit":       this.userData.businessUnit,
