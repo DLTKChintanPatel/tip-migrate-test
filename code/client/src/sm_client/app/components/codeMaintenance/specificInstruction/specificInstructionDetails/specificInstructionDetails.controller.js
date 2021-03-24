@@ -1,4 +1,4 @@
-// LINT_TAG 19C696408AB31D3BB90CE66D1940D7F5ABBFE5C138C7E088B0F4285CBEACA82
+// LINT_TAG 320F0A1F201D175F27BF2DAB535A214C88C6A455FAF6C804CC6A595147A87F8
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -626,6 +626,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
                     .then( data => {
                         self.isSpecificInstructionCommentUpdated = false;
+                        data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
                         self.specificInstructionRecord.specificInstruction = angular.copy(data.memoHtml);
                         self.loadElements();
                         self.domain.cancelDataModified();
@@ -769,6 +770,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         saveHtml = saveHtml.replace(/<!--.*?-->/g, "");
         // remove unnecesary white spaces between the tags
         saveHtml = saveHtml.replace(/>[\s]*(&|<)/g, ">$1");
+        saveHtml = this.removeDeleteButtonFromSpecInst(saveHtml);
         return saveHtml;
     }
 
