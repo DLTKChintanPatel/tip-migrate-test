@@ -1,4 +1,4 @@
-// LINT_TAG 8A310A8CDDF74714E39990EF406ED0F7675C1449C331DD5AA3AB8D690008F633
+// LINT_TAG 4DC622892828F80D412D3CFF2628057C2BA493FA8D30F7D037BF7D1E6F2FCF40
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -432,8 +432,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 for (var i = 0; i < this.opStepListGridData.length; i++) {
                     if (
                         (this.opStepListGridData[i].stepOrder == data.stepOrder) &&
-                        (this.opStepListGridData[i].stepOrderSub == data.stepOrderSub) &&
-                        (this.opStepListGridData[i].changeEventNum == data.stepOrderSub.changeEventNum)) {
+                        (this.opStepListGridData[i].stepOrderSub == data.stepOrderSub)) {
                         duplicate++;
                     }
                 }
