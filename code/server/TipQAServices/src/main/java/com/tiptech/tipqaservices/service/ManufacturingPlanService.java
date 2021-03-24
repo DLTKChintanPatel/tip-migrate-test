@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
@@ -64,6 +65,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
@@ -268,6 +270,9 @@ public class ManufacturingPlanService {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private SnSetupDAO snSetUpDAO;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -1768,7 +1773,8 @@ public class ManufacturingPlanService {
     public GetSpecificInstructiosForPlanResponseDTO getSpecificInstructiosForPlan(GetSpecificInstructiosForPlanRequestDTO request) {
         GetSpecificInstructiosForPlanResponseDTO response = new GetSpecificInstructiosForPlanResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setSpecificInstructionList(manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList));
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
+        response.setSpecificInstructionList(manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, false, snSetup.getSubstWorkOrder()));
         return response;
     }
     
@@ -3494,8 +3500,8 @@ public class ManufacturingPlanService {
                 removeUnselectedActiveOperationSteps(routeOpStepData, request.getSelectedRouteOpSteps());
             }
 
-            if(isRoutingListData){
-                if(isRoutingListData && routeOpStepData.isEmpty()){
+            if(isRoutingListData || request.getIsWasReport()){
+                if((isRoutingListData || request.getIsWasReport()) && routeOpStepData.isEmpty()){
                     return null;
                 }
                 convertOperationStepDataForMFGReport(routeOpStepData);
@@ -3742,7 +3748,8 @@ public class ManufacturingPlanService {
             return null;
         }
         List<SnSpecInstructionsReportDTO> specificInstructionData = new ArrayList<>();
-        List<SnSpecInstructions> specificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
+        List<SnSpecInstructions> specificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits, true, snSetup.getSubstWorkOrder());
         Collections.sort(specificInstructionList, SnSpecInstructions.snSpecInstrucComparatorByStepSubStep);
         if (!request.getIsWasReport()) {
             specificInstructionData = populateSpecificInstructionDTO(specificInstructionList, null, false);
@@ -3760,7 +3767,8 @@ public class ManufacturingPlanService {
 
     private List<SnSpecInstructionsReportDTO> getSpecificInstructionDTOForIsWasReport(GetManufacturingPlanReportRequestDTO request,
                                                                                       List<SnSpecInstructions> currentSpecificInstructionList, List<String> businessUnits) throws SQLException {
-        List<SnSpecInstructions> previousSpecificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision() - 1, businessUnits);
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
+        List<SnSpecInstructions> previousSpecificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision() - 1, businessUnits, true, snSetup.getSubstWorkOrder());
         List<SnSpecInstructions> currentSpecificInstructionWithFirstRevision = manufacturingPlanDAO.getSpecificInstructionWithFirstRevisionForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
         List<SnSpecInstructionsReportDTO> specificInstructionList = new ArrayList<>();
         List<SnSpecInstructions> deletedSpecificInstruction = getDeleteSpecificInstructionList(currentSpecificInstructionList, currentSpecificInstructionWithFirstRevision, businessUnits);
@@ -4264,6 +4272,7 @@ public class ManufacturingPlanService {
             switch(routeOpRelList.get(idx).getAltOperation()){
                 case "Y":
                     routeOpRelList.get(idx).setAltOperation("Yes");
+                    break;
                 case "N":
                     routeOpRelList.get(idx).setAltOperation("No");
                 default:

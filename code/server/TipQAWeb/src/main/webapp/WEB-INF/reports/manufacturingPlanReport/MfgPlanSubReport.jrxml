@@ -48,11 +48,12 @@
 	<field name="dateModified" class="java.util.Date"/>
 	<field name="whoModified" class="java.lang.String"/>
 	<field name="auditRevision" class="java.lang.Long"/>
+	<field name="planApprovalStatus" class="java.lang.String"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
-		<band height="121" splitType="Stretch">
+		<band height="133" splitType="Stretch">
 			<staticText>
 				<reportElement x="63" y="7" width="61" height="15" uuid="65d9edfe-7a69-4d0b-adf7-98845f4cc680"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -221,6 +222,20 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{msdsNumber}]]></textFieldExpression>
 			</textField>
+			<staticText>
+				<reportElement x="44" y="110" width="80" height="14" uuid="64afb3f3-ac88-4943-859d-17b8263eb699"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Approval Status]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="128" y="110" width="100" height="15" uuid="1201b755-1fff-41d0-9995-d13363deffdb"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{planApprovalStatus}]]></textFieldExpression>
+			</textField>
 		</band>
 		<band height="95" splitType="Stretch">
 			<subreport>
@@ -351,15 +366,16 @@
 				<text><![CDATA[Date Revised]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="295" y="16" width="51" height="16" uuid="5f34f6df-77df-4f52-84c7-d5d645d7c4a7"/>
+				<reportElement x="580" y="15" width="51" height="16" uuid="5f34f6df-77df-4f52-84c7-d5d645d7c4a7"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Revised By]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="546" y="16" width="80" height="16" uuid="7bfbcc2d-f85e-4ebc-b419-f5883a9e5e36">
+				<reportElement x="292" y="16" width="80" height="16" uuid="7bfbcc2d-f85e-4ebc-b419-f5883a9e5e36">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean(false)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
@@ -374,14 +390,16 @@
 				<textFieldExpression><![CDATA[$F{dateModified}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="350" y="16" width="99" height="15" uuid="ecb7be6e-dbc4-448d-a519-69b364a27505"/>
+				<reportElement x="635" y="15" width="99" height="15" uuid="ecb7be6e-dbc4-448d-a519-69b364a27505"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{whoModified}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="630" y="16" width="100" height="15" uuid="24c6dbba-c3c9-4167-9bd9-2ef9729be945"/>
+				<reportElement x="376" y="16" width="100" height="15" uuid="24c6dbba-c3c9-4167-9bd9-2ef9729be945">
+					<printWhenExpression><![CDATA[new Boolean(false)]]></printWhenExpression>
+				</reportElement>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>

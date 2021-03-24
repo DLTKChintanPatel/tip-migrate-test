@@ -36,6 +36,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -181,7 +182,13 @@ public class UtilService {
             Long customElementId = isCustomElementTag(tag);
             if (isImage || customElementId != null) {
                 if(startIndex != matcher.start()) {
-                    memoTextForReportDTOList.add(new MemoTextForReportDTO(getSubHtmlText(htmlText, startIndex, matcher.start(), openedTagNames, prefix)));
+                    String text = getSubHtmlText(htmlText, startIndex, matcher.start(), openedTagNames, prefix);
+                    if(!StringHelper.isNullorEmpty(text) && text.contains("<table")) {
+                        List<MemoTextForReportDTO> htmlTables = splitHtmlTables(text);
+                        memoTextForReportDTOList.addAll(htmlTables);
+                    } else {
+                        memoTextForReportDTOList.add(new MemoTextForReportDTO(text));
+                    }
                 }
                 prefix = String.join("\n", openedTags);
             }
@@ -195,7 +202,6 @@ public class UtilService {
                     System.out.println("Error generating image from HTML : " + ex.getMessage());
                     logger.error("Error generating image from HTML : ", ex);
                 }
-                startIndex = matcher.end();
             } else if (customElementId != null) {
                 memoTextForReportDTOList.add(new MemoTextForReportDTO(customElementId));
                 startIndex = matcher.end();
@@ -207,12 +213,39 @@ public class UtilService {
         }
 
         if (startIndex < htmlText.length()) {
-            memoTextForReportDTOList.add(new MemoTextForReportDTO(getSubHtmlText(htmlText, startIndex, htmlText.length(), openedTagNames, prefix)));
+            String text = getSubHtmlText(htmlText, startIndex, htmlText.length(), openedTagNames, prefix);
+            if(!StringHelper.isNullorEmpty(text) && text.contains("<table")) {
+                List<MemoTextForReportDTO> htmlTables = splitHtmlTables(text);
+                memoTextForReportDTOList.addAll(htmlTables);
+            } else {
+                memoTextForReportDTOList.add(new MemoTextForReportDTO(text));
+            }
         }
-
         return memoTextForReportDTOList;
     }
 
+    public List<MemoTextForReportDTO> splitHtmlTables(String text) {
+        List<MemoTextForReportDTO> memoTextForReportDTOList = new ArrayList<>();
+        int n = 0;
+        while(n < text.length()) {
+            //find table
+            int index = text.indexOf("<table", n);
+            if(index >= 0) {
+                memoTextForReportDTOList.add(new MemoTextForReportDTO(text.substring(n, index)));
+                int closingTag = text.indexOf("/table>", index+7);
+                String tableText = text.substring(index, closingTag+7);
+                tableText = tableText.replace("class=\"table table-bordered\"", "border=\"1\" style=\"border-collapse:collapse\"");
+                MemoTextForReportDTO rptDto = new MemoTextForReportDTO();
+                rptDto.setHtmlTable(tableText);
+                memoTextForReportDTOList.add(rptDto);
+                n = closingTag+7;
+            } else {
+                memoTextForReportDTOList.add(new MemoTextForReportDTO(text.substring(n, text.length())));
+                break;
+            }
+        }
+        return memoTextForReportDTOList;
+    }
 
     public BufferedImage getImageFromHtml(String htmlImageSource) throws IOException {
         BufferedImage image = null;
