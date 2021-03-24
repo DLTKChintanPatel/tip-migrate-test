@@ -1,4 +1,4 @@
-// LINT_TAG 4D75E276E9383EEB78A144F2E8466CD4A22867F65A71908AE773F5920AE1E95D
+// LINT_TAG 61258F9A21198FF86817448C11DBB970C06AD6D5C310DE30F2E1F96163463CEE
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -821,7 +821,7 @@ class IpInspectInspectController extends IpInspectController {
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
-                if (this.ipInspectInspectionGridData[i].piece == piece && this.ipInspectInspectionGridData[i].piece != "" && this.ipInspectInspectionGridData[i].piece != null && piece != "" && piece != null && this.ipInspectInspectionGridData[i].serialNumber != serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && serialNumber != "") {
+                if (this.ipInspectInspectionGridData[i].piece == piece && this.ipInspectInspectionGridData[i].piece != "" && this.ipInspectInspectionGridData[i].piece != null && piece != "" && piece != null && this.ipInspectInspectionGridData[i].serialNumber != serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && serialNumber != "" && serialNumber != null && this.selectedRowIndex != i) {
                     result = false;
                     let message = this.vari[0].INVALID_SN_PIECE_COMBO;
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
