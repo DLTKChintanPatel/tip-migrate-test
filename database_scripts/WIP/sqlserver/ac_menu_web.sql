@@ -57,7 +57,7 @@ Begin
         INSERT INTO AC_MENU_WEB 
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM,             MENU_ITEM_DESC)
          VALUES 
-        (@menu_id, 'FME', @menu_seq, @process_menu_id, 'F', 'frmFmeFailureModeEffects', 'FAILURE_MODE_EFFECTS');
+        (@menu_id, 'FME', @menu_seq, @process_menu_id, 'F', 'frmFmeProcess', 'FAILURE_MODE_EFFECTS');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -171,7 +171,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'FME', @menu_seq, @general_menu_id, 'F', 'frmFmeVoidFme', 'VOID_FME');
+        (@menu_id, 'FME', @menu_seq, @general_menu_id, 'F', 'frmFmeVoid', 'VOID_FME');
     End;
 
     set @menu_id = @menu_id + 1;
