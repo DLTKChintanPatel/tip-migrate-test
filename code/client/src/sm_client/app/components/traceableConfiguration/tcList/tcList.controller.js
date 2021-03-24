@@ -1,4 +1,4 @@
-// LINT_TAG 3269F3361D653EB3FAEB933E03A3379B7A137EB0B8E3168AF979171DE0C2D0B8
+// LINT_TAG 371E7B9151C379167F55A688B4A6FE90932E45ACE546A9AA2373881AAC219CF7
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -735,10 +735,7 @@ class TcListController extends TraceableConfigurationController {
         let partNumberAndTraceByInventory = this.getPartNumberAndTraceByInventorySetFromSelectedUpperLevels();
         let partNumberSet = partNumberAndTraceByInventory.partNumberSet;
         let traceByInventorySet = partNumberAndTraceByInventory.traceByInventorySet;
-        return (
-            this.isAllSamePartAndAllTraceByInventory(partNumberSet, traceByInventorySet)
-            || this.isMixedPartAndAllNotTraceByInventory(partNumberSet, traceByInventorySet)
-        );
+        return this.isMixedPartAndAllNotTraceByInventory(partNumberSet, traceByInventorySet);
     }
 
     getPartNumberAndTraceByInventorySetFromSelectedUpperLevels() {
@@ -747,7 +744,7 @@ class TcListController extends TraceableConfigurationController {
         if (!this.isNullOrUndefined(this.domain.allSelectedListRows)) {
             this.domain.allSelectedListRows.forEach(item => {
                 partNumberSet.add(item.ulPartNumber);
-                traceByInventorySet.add(item.traceByInventoryItemNumber);
+                traceByInventorySet.add(item.traceByInventoryItemNumber ? item.traceByInventoryItemNumber : "F");
             });
         }
         return {
@@ -756,12 +753,9 @@ class TcListController extends TraceableConfigurationController {
         };
     }
 
-    isAllSamePartAndAllTraceByInventory(partNumberSet, traceByInventorySet) {
-        return (partNumberSet.size == 1 && traceByInventorySet.size == 1 && traceByInventorySet.has("T"));
-    }
-
     isMixedPartAndAllNotTraceByInventory(partNumberSet, traceByInventorySet) {
-        return (partNumberSet.size > 1 && traceByInventorySet.size == 1 && traceByInventorySet.has("F"));
+        let hasFalseTraceByInv = traceByInventorySet.has("F");
+        return partNumberSet.size == 1 || (partNumberSet.size > 1 && traceByInventorySet.size == 1 && hasFalseTraceByInv);
     }
 
     isTcCompleteListTraceByInventory(snUpperLevelPk) {
