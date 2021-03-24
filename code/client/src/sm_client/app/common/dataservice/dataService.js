@@ -1,5 +1,5 @@
 
-// LINT_TAG 36C2AB203F4FCA9A567EA6836AD85EBBAFD2CEDEB4EF3DD059031B59E693A737
+// LINT_TAG 3C1F688C4EBCFA46BAB83628EA5BF7A1E2DB4A7DC95239E25D18FE429FFDA999
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9664,6 +9664,10 @@ class DataService {
         return this.doPut('ip/getProcessCodeByOperationStep', params);
     }
 
+    getTcmInventoryListByInventories(params) {
+        return this.doPut('tcm/getTcmInventoryListMassCompletion', params);
+    }
+    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

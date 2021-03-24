@@ -1,10 +1,11 @@
-// LINT_TAG 747CD13189A805CDBB9E1D1D11E379FC8A6CBB4520C77E2F02F6A836EE187422
+// LINT_TAG 812FDE908644A8727F52988EDCDAAB64AE793F46C6E6D2DBE1CB31AD0D0AB212
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class TcListController extends TraceableConfigurationController {
     constructor ( tcListService, traceableconfigurationservice, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, messageDialogBoxService ) {
@@ -12,6 +13,7 @@ class TcListController extends TraceableConfigurationController {
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        this.$timeout = $timeout;
         this.domain.clear();
         this.findFormLoaded = {};
         // this.tcdomain = traceableconfigurationdomain;
@@ -676,6 +678,10 @@ class TcListController extends TraceableConfigurationController {
                                         }
                                     }
                                 });
+                                let passedTcToCompleteList = tcToCompleteList.filter(item => (item.passFail == "PASS" && item.isConfigComplete == "T"));
+                                if (passedTcToCompleteList.length > 0 && this.isTcCompleteListTraceByInventory(passedTcToCompleteList[0].snUpperLevelPk)) {
+                                    this.triggerShelfLifeUpdateFromTcList(passedTcToCompleteList);
+                                }
                             }
                         }
                     });
@@ -718,6 +724,78 @@ class TcListController extends TraceableConfigurationController {
             this.needListRefresh = false;
             this.getTcList(this.domain.lastQuery);
         }
+    }
+
+    disableMassCompletion() {
+        return (this.isScreenViewOnly || this.isNullOrUndefined(this.domain.allSelectedListRows) || this.domain.allSelectedListRows.length == 0
+            || !this.enableMassCompletionBasedOnPartNumAndTraceByInventory());
+    }
+
+    enableMassCompletionBasedOnPartNumAndTraceByInventory() {
+        let partNumberAndTraceByInventory = this.getPartNumberAndTraceByInventorySetFromSelectedUpperLevels();
+        let partNumberSet = partNumberAndTraceByInventory.partNumberSet;
+        let traceByInventorySet = partNumberAndTraceByInventory.traceByInventorySet;
+        return (
+            this.isAllSamePartAndAllTraceByInventory(partNumberSet, traceByInventorySet)
+            || this.isMixedPartAndAllNotTraceByInventory(partNumberSet, traceByInventorySet)
+        );
+    }
+
+    getPartNumberAndTraceByInventorySetFromSelectedUpperLevels() {
+        let partNumberSet = new Set();
+        let traceByInventorySet = new Set();
+        if(!this.isNullOrUndefined(this.domain.allSelectedListRows)) {
+            this.domain.allSelectedListRows.forEach(item => {
+                partNumberSet.add(item.ulPartNumber);
+                traceByInventorySet.add(item.traceByInventoryItemNumber);
+            });
+        }
+        return {
+            "partNumberSet": partNumberSet,
+            "traceByInventorySet": traceByInventorySet
+        };
+    }
+
+    isAllSamePartAndAllTraceByInventory(partNumberSet, traceByInventorySet) {
+        return (partNumberSet.size == 1 && traceByInventorySet.size == 1 && traceByInventorySet.has("T"));
+    }
+
+    isMixedPartAndAllNotTraceByInventory(partNumberSet, traceByInventorySet) {
+        return (partNumberSet.size > 1 && traceByInventorySet.size == 1 && traceByInventorySet.has("F"));
+    }
+
+    isTcCompleteListTraceByInventory(snUpperLevelPk) {
+        let traceByInventory = false;
+        this.domain.allSelectedListRows.forEach(item => {
+            if (item.snUpperLevelPk == snUpperLevelPk) {
+                traceByInventory = item.traceByInventoryItemNumber == "T";
+            }
+        });
+        return traceByInventory;
+    }
+
+    openAssetNumberFindForm() {
+        let gtData = {
+            "gtype":     this.imSetup.gtype,
+            "stockRoom": this.imSetup.stockRoom,
+            "readOnly":  false
+        };
+        this.findFormLoaded.assetNumber = true;
+        this.$timeout(() => {
+            openAssetNumberFindForm(this, false, gtData);
+            angular.element('#assetNumberQuery').modal('show');
+            // angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
+            //     angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
+            //     });
+            // });
+        }, 0);
+    }
+
+    assetNumberFindFormGridClickOK(selectedRows) {
+        if (selectedRows && selectedRows[0].toolNum) {
+            this.shelfLifeUpdateModalData.toolNum = selectedRows[0].toolNum;
+        }
+        angular.element('#assetNumberQuery').modal('hide');
     }
 }
 
