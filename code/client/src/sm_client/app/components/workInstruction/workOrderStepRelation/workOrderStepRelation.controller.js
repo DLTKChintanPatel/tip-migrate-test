@@ -1,4 +1,4 @@
-// LINT_TAG 9F02B47A5502E6FC878C871AD8A6B13BEBA23D881ABFC78480EF2C1041181112
+// LINT_TAG 8A310A8CDDF74714E39990EF406ED0F7675C1449C331DD5AA3AB8D690008F633
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -473,20 +473,23 @@ class WOOpStepRelController extends WorkInstructionController {
     }
 
     saveStepRelation() {
-        if (this.RowValidation(this.selectedStep, false)) {
-            this.newRec = this.selectedStepIndex;
+        let dataGrid = getGridInstance(this.workOrderStepGridContainer);
+        dataGrid.saveEditData().then(() => {
+            if (this.RowValidation(this.selectedStep, false)) {
+                this.newRec = this.selectedStepIndex;
 
-            //needed for only sending over edited records moving record edited and new rec checks to this method
-            this.selectedStep.operationStatus = this.selectedStep.altOperation == 'N' ? 'W' : 'A';
-            this.selectedStep.planApprovalStatus = this.domain.workInstructions.selectedWo.planNumber != 0 ? "NEW" : "APPROVED";
-            this.updateSaveStepsList(this.selectedStep);
+                //needed for only sending over edited records moving record edited and new rec checks to this method
+                this.selectedStep.operationStatus = this.selectedStep.altOperation == 'N' ? 'W' : 'A';
+                this.selectedStep.planApprovalStatus = this.domain.workInstructions.selectedWo.planNumber != 0 ? "NEW" : "APPROVED";
+                this.updateSaveStepsList(this.selectedStep);
 
-            // row edited. set approval status to NEW if PLAN NUMBER is populated
-            /*console.log(this.domain.workInstructions.selectedWo);
-            if (this.domain.workInstructions.selectedWo.planNumber) {
-                this.domain.workInstructions.header.approvalStatus = "NEW";
-            }*/
-        }
+                // row edited. set approval status to NEW if PLAN NUMBER is populated
+                /*console.log(this.domain.workInstructions.selectedWo);
+                if (this.domain.workInstructions.selectedWo.planNumber) {
+                    this.domain.workInstructions.header.approvalStatus = "NEW";
+                }*/
+            }
+        });
     }
 
     updateSaveStepsList(selectedStep) {

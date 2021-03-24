@@ -1,4 +1,4 @@
-// LINT_TAG 759C8D86E75ABF841C73714727BC7E2800AD7D17376E21073B4757B40D4574FC
+// LINT_TAG BC8D673D8BC9F3614B14A102668A1E0E49081C97C31AC1FE8BC6958790B06A2C
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -638,7 +638,8 @@ class MdManufacturingPlanController extends masterDataController {
         let params = {
             "planNumber":   this.domain.currentSelectedRecord.planNumber,
             "planRevision": this.domain.currentSelectedRecord.planRevision,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "routeCode":    this.domain.currentSelectedRecord.routeCode
         };
         if (params.planNumber && params.planRevision && params.businessUnit) {
             this.dataService.getManufacturingPlanRouteCode(params).then(data=> {

@@ -1,4 +1,4 @@
-// LINT_TAG BA9729D6A1C5C5F754B3306FDDB3AF7F725674F3022F57B74994C3C817502EEC
+// LINT_TAG 9581C038D11B45A2DF0C89714248805F2E8C0A7E4CD9E7C214907B2C3773E24A
 /**
  * Base controller class
  */
@@ -1139,10 +1139,10 @@ class ComponentController {
             }
         });
 
-        // self.gridConfigList[gridContainer].push({
-        //     "value": self.selectedGridLayoutConfig[gridContainer].configPk,
-        //     "text":  self.selectedGridLayoutConfig[gridContainer].configName
-        // });
+        self.gridConfigList[gridContainer].push({
+            "value": self.selectedGridLayoutConfig[gridContainer].configPk,
+            "text":  self.selectedGridLayoutConfig[gridContainer].configName
+        });
         //Update the selectbox datasource
         self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
         //Set current config as active in select box
@@ -2362,6 +2362,20 @@ class ComponentController {
             }
             return item[matchingKey] == currentObj[matchingKey];
         });
+    }
+
+    //This method will be used to prevent X button from saving to spec inst or from displaying to shop floor
+    // Used by spec inst scrrens and sfe instruction
+    removeDeleteButtonFromSpecInst(memoText) {
+        while (memoText.includes("glyphicon-remove")) {
+            let idx = memoText.indexOf("glyphicon-remove");
+            let firstPart = memoText.substring(0, idx);
+            let secondPart = memoText.substring(idx + 1);
+            let startingIndex = firstPart.lastIndexOf("<span");
+            let endingIdx = firstPart.length + secondPart.indexOf("</span") + 8;
+            memoText = memoText.replace(memoText.substring(startingIndex, endingIdx), "");
+        }
+        return memoText;
     }
 }
 

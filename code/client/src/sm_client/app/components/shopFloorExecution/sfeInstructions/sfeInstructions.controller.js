@@ -1,4 +1,4 @@
-// LINT_TAG DFE2EA22B15366FF4169312B38F914BCF81F4D9F4ACD5057DE70F64897A19192
+// LINT_TAG 9D9CDD18EB5BB00DDC5D48CBFD5A251AE89F90863B52DFCA64FF980F6A9D97A0
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -215,6 +215,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
             const div = document.createElement('div');
             div.className = 'col-md-12';
+            this.memoText = this.removeDeleteButtonFromSpecInst(this.memoText);
             div.innerHTML = this.memoText;
             if (document.getElementById('opInstDiv')) {
                 document.getElementById('opInstDiv').innerHTML = "";
@@ -552,7 +553,16 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.domain.currentSelectedTimeLapseBatchRecord = null;
         }
         this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData.attribute);
-        this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId] = tempTimeLapseBatchData.gridRows || [];
+        this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId] = [];
+
+        //if same operation code and same time lapse segment combination being used in multiple instructions, then there will be multiple
+        //opTimeLapseData record which needs to be filtered out
+        let timeLapseGridRow = tempTimeLapseBatchData.gridRows.find(record => record.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
+            && record.subStepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub
+            && (this.isNullOrEmpty(record.batchNumber) || record.batchNumber == this.domain.currentSelectedBatch.batchNumber));
+        if (!this.objectIsEmpty(timeLapseGridRow)) {
+            this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId].push(timeLapseGridRow);
+        }
 
         //After rendering time lapse element, need to populate fields with already saved data value
         if (this.domain.customElementsInstDataFromDb && this.domain.currentSelectedBatch
