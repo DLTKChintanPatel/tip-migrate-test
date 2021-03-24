@@ -1,4 +1,4 @@
-// LINT_TAG 1FE5F73595A96BC784791ED2094DDF37E49AF3EC83F1799F922CA11105AAAA47
+// LINT_TAG 87202C3FE52DEE119EDA95E787042315D18955BF03AE5328F2FD8B3382163C66
 'use strict';
 
 import $log from 'hlog';
@@ -32,12 +32,20 @@ class FmeTypeController extends ComponentController {
     }
 
     setScreenReadOnly() {
-        if (this.userData.menuAccessMap.FMEfrmFmeType1080 && this.userData.menuAccessMap.FMEfrmFmeType1080.accessType == 'E') {
-            this.domain.isScreenReadOnly = this.domain.showHistory;
-            this.domain.savedIsScreenReadOnly = false;
+        let menuAccess = this.getMenuAccess('FMEfrmFmeType');
+        if (menuAccess.accessType != 'N') {
+            if (menuAccess.accessType == 'E') {
+                this.domain.isScreenReadOnly = this.domain.showHistory;
+                this.domain.savedIsScreenReadOnly = false;
+            } else {
+                this.domain.isScreenReadOnly = true;
+                this.domain.savedIsScreenReadOnly = true;
+            }
         } else {
+            // access state error, you shouldn't have gotten here
             this.domain.isScreenReadOnly = true;
-            this.domain.savedIsScreenReadOnly = true;
+            this.warningMessage = "You are not authorized to access FME Type";
+            this.$state.go('error', { "data": this.warningMessage });
         }
     }
 

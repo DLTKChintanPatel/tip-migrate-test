@@ -1,4 +1,4 @@
-// LINT_TAG EAD9497E478CBB02E52C61FBE4F4B1943E1716EC2A23BBF126A560B7A719D9B6
+// LINT_TAG 83596173B4321E6568747FBA0173025D8485D9A30698D158B09CB963FF7BE8EB
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
@@ -19,11 +19,14 @@ class PreventionControlController extends MaintenanceController {
             this.initLanguage( $timeout );
         }
 
-        this.validateUnAuthorizedAccess("FMEfrmPreventionControl953", "NOT_AUTHORIZED");
-        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-            this.domain.viewOnly = false;
+        let menuAccess = this.getMenuAccess('FMEfrmPreventionControl');
+        if (menuAccess.accessType != 'N') {
+            this.domain.viewOnly = menuAccess.accessType != 'E';
         } else {
+            // access state error, you shouldn't have gotten here
             this.domain.viewOnly = true;
+            this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
+            this.$state.go('error', { "data": this.warningMessage });
         }
 
         super.activate();

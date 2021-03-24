@@ -1,4 +1,4 @@
-// LINT_TAG C58266AFCB9E2B7238C5F93FEA4CEB09CE94C40DFC815E3292203E96A0D4FAC0
+// LINT_TAG 1141AB41FEF2928A4B231362751B0DFAE9E65ED2CB7AA4CE8602C8BA57AA1650
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -21,9 +21,10 @@ class FMEEscalationController extends ComponentController {
             this.initLanguage($timeout);
         }
 
-        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.FMEfrmFmeEscalation1079
-            && this.userData.menuAccessMap.FMEfrmFmeEscalation1079.accessType != 'N') {
-            if (this.userData.menuAccessMap.FMEfrmFmeEscalation1079.accessType == 'E') {
+        let menuAccess = this.getMenuAccess('FMEfrmEmeEscalation');
+
+        if (menuAccess.accessType != 'N') {
+            if (menuAccess.accessType == 'E') {
                 this.domain.screenIsViewOnly = false;
             } else {
                 this.domain.screenIsViewOnly = true;
@@ -31,7 +32,7 @@ class FMEEscalationController extends ComponentController {
         } else {
             // access state error, you shouldn't have gotten here
             this.domain.screenIsViewOnly = true;
-            this.warningMessage = "You are not authorized to access FME Escalation";
+            this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
             this.$state.go('error', { "data": this.warningMessage });
         }
     }

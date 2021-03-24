@@ -1,4 +1,4 @@
-// LINT_TAG 36905D72CB490BF520DC8F1597647810903E4FB62A26F46946A6F9AA69AADBAF
+// LINT_TAG 541FC55A138FF234FAA69AA698E12E310BA34976325CBA6220A8815F0ED93F7C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -14,18 +14,13 @@ class FMEVoidController extends ComponentController {
         this.scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.FMEfrmFmeVoid1079
-            && this.userData.menuAccessMap.FMEfrmFmeVoid1079.accessType != 'N') {
-            let access = this.userData.menuAccessMap.FMEfrmFmeVoid1079.accessType;
-            if (access == 'E') {
-                this.domain.readOnly = false;
-            } else if (access == 'V') {
-                this.domain.readOnly = true;
-            }
+        let menuAccess = this.getMenuAccess('FMEfrmFmeVoid');
+        if (menuAccess.accessType != 'N') {
+            this.domain.readOnly = menuAccess.accessType != 'E';
         } else {
             // access state error, you shouldn't have gotten here
             this.domain.readOnly = true;
-            this.warningMessage = "You are not authorized to access FME Void";
+            this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
             this.$state.go('error', { "data": this.warningMessage });
         }
 

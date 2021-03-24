@@ -1,4 +1,4 @@
-// LINT_TAG 5E3FE0EF72E051E4A7FDEF3470B4CF7A9C1D04948B128C8222757730EE215E14
+// LINT_TAG DF0A93BEA2425B0D44E638026D959AC22EEB06B491DD0BDCAE45132B730095F3
 /**
  * Base controller class
  */
@@ -2310,6 +2310,19 @@ class ComponentController {
         const utc2 = Date.UTC(dateTo.getFullYear(), dateTo.getMonth(), dateTo.getDate());
 
         return Math.floor((utc2 - utc1) / _MS_PER_DAY);
+    }
+
+    getMenuAccess (match) {
+        if (this.userData && this.userData.menuAccessMap) {
+            let key = Object.keys(this.userData.menuAccessMap).find(name => name.includes(match));
+            if (key) {
+                return this.userData.menuAccessMap[key];
+            } else {
+                return { "accessType": 'N' };
+            }
+        } else {
+            return { "accessType": 'N' };
+        }
     }
 }
 

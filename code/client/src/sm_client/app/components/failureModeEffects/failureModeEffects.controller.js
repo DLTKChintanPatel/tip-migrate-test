@@ -1,4 +1,4 @@
-// LINT_TAG D232EE53C9B4A3F1F6062CBA2B92F371EBA0700A138E3E7DF9C6B4D3FA8E5014
+// LINT_TAG 1B461C898E4593E08D9881EB6DF7585EF787939DCBCC9FDA9838F935CDC9E45A
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -28,7 +28,15 @@ class FailureModeEffectsController extends ComponentController {
             "FME_RECORD_CHANGED":    'FME_RECORD_CHANGED',
             "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY"
         };
-        this.domain.userHasEditAccess = this.userData.menuAccessMap.FMEfrmFmeProcess1075.accessType == 'E';
+        let menuAccess = this.getMenuAccess('FMEfrmFmeProcess');
+        if (menuAccess != 'N') {
+            this.domain.userHasEditAccess = menuAccess.accessType == 'E';
+        } else {
+            // access state error, you shouldn't have gotten here
+            this.domain.userHasEditAccess = false;
+            this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
+            this.$state.go('error', { "data": this.warningMessage });
+        }
         this.findFormLoaded = {};
         this.getFmeAuxiliaryData();
         this.subscribeForRecordLockNotification();
