@@ -1,4 +1,4 @@
-// LINT_TAG 48E445B2832927B0A04D8C02D40B4ABAE2772023373D20F9D890337F0B49B62B
+// LINT_TAG CEDF341757A89950A072B3EEDDE15214FCC06A192EE287250AC01DC1FA61E2C3
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1003,13 +1003,12 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append(" WHERE  A.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" AND (A.IS_CONFIG_COMPLETE <> 'T' \n");
         sql.append("    OR A.DEVICE_APPROVED <> 'T') \n");
-        sql.append(" AND A.R_STATUS = 'A' \n");
-        sql.append(" AND A.SN_UPPER_LEVEL_PK IN (:snUpperLevelPkList) \n");
+        sql.append(" AND A.R_STATUS = 'A' AND \n");
+        sql.append(getInClause("A.SN_UPPER_LEVEL_PK", snUpperLevelPkList));
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnUpperLevel.class);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameterList("snUpperLevelPkList", snUpperLevelPkList);
         return query.list();
     }
 

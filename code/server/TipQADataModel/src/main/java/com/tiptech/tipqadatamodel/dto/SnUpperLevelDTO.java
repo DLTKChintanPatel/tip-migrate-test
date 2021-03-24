@@ -1,4 +1,4 @@
-// LINT_TAG C94DA97076B44375EF93F7802A237E03564E090FEB252ED725643BA915F99C1C
+// LINT_TAG 2127BDA538286122E82F12A89FF6BCF9AB1AC3064A2A2A31748085C6798C6A79
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -62,6 +62,8 @@ public class SnUpperLevelDTO {
     private String inventoryItemNumber;
     
     private List<CustomDataDTO> additionalFields;
+    //non DB fields
+    private String traceByInventoryItemNumber; //from G_ITEM_MASTER
 
     public SnUpperLevelDTO(Object[] record) {
         ulsn = ((BigDecimal) record[0]).longValue();
@@ -454,5 +456,13 @@ public class SnUpperLevelDTO {
 
     public void setInventoryItemNumber(String inventoryItemNumber) {
         this.inventoryItemNumber = inventoryItemNumber;
+    }
+
+    public String getTraceByInventoryItemNumber() {
+        return traceByInventoryItemNumber;
+    }
+
+    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
     }
 }
