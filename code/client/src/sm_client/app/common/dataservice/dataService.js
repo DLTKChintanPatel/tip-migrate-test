@@ -1,5 +1,5 @@
 
-// LINT_TAG 36C2AB203F4FCA9A567EA6836AD85EBBAFD2CEDEB4EF3DD059031B59E693A737
+// LINT_TAG DE33C778DC7EE760DD8C86B4FE01743E19ABAA1C4930AA60E0E0CBDF940EF7E5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9662,6 +9662,10 @@ class DataService {
 
     getProcessCodeByOperationStep(params) {
         return this.doPut('ip/getProcessCodeByOperationStep', params);
+    }
+
+    getTcmInventoryListByInventories(params) {
+        return this.doPut('tcm/getTcmInventoryListMassCompletion', params);
     }
 
     static factory($q, $http, restService) {

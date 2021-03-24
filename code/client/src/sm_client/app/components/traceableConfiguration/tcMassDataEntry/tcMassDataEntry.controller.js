@@ -1,4 +1,4 @@
-// LINT_TAG D5D6FC50CE035FDE6C9C490584F66910934E448A7EA5312E630DEAA037325B64
+// LINT_TAG 59EB727E5B8392F57108D0E73EC3641605223809A348EC3BDA9E811D3990BC82
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -540,6 +540,9 @@ class TcMassDataEntryController extends TraceableConfigurationController {
                     } else {
                         e.editorOptions.fieldEditEnabled = false;
                     }
+                }
+                if ( e.dataField == 'llDesignRevision' ) {
+                    e.editorOptions.maxLength = 20;
                 }
             }
         };

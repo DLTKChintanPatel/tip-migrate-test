@@ -1,4 +1,4 @@
-// LINT_TAG 47E2E8C1C81DDE0365C52EE34C4EDB9CE2AA3FEBA1A1BFE32067AD36CF95F5BB
+// LINT_TAG 9581C038D11B45A2DF0C89714248805F2E8C0A7E4CD9E7C214907B2C3773E24A
 /**
  * Base controller class
  */
@@ -2358,6 +2358,20 @@ class ComponentController {
             }
             return item[matchingKey] == currentObj[matchingKey];
         });
+    }
+
+    //This method will be used to prevent X button from saving to spec inst or from displaying to shop floor
+    // Used by spec inst scrrens and sfe instruction
+    removeDeleteButtonFromSpecInst(memoText) {
+        while (memoText.includes("glyphicon-remove")) {
+            let idx = memoText.indexOf("glyphicon-remove");
+            let firstPart = memoText.substring(0, idx);
+            let secondPart = memoText.substring(idx + 1);
+            let startingIndex = firstPart.lastIndexOf("<span");
+            let endingIdx = firstPart.length + secondPart.indexOf("</span") + 8;
+            memoText = memoText.replace(memoText.substring(startingIndex, endingIdx), "");
+        }
+        return memoText;
     }
 }
 

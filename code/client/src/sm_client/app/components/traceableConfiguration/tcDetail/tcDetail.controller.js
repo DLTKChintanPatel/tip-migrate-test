@@ -1,4 +1,4 @@
-// LINT_TAG BBD19C2C721DA9128A1DB713B17268028799E7BD91C46FCEB5828FA1BA8A40F4
+// LINT_TAG 7E846EB11C45D25441E37C752106E359E8D8783D76405CFC1179A25003EA732
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -256,6 +256,10 @@ class TcDetailController extends TraceableConfigurationController {
             if (this.$state.current.name.includes("sfetraceableconfiguration.sfetcdetail")) {
                 this.getTcLowerLevelList();
             }
+        });
+
+        $scope.$on('TRIGGER_DEVICE_APPROVAL', () => {
+            this.triggerDeviceApprovalAfterTcComplete();
         });
     }
 
@@ -2623,7 +2627,7 @@ class TcDetailController extends TraceableConfigurationController {
                             // this.deviceApproveClick();
                             if (!this.isNullOrEmpty(this.snUpperLevel.inventoryItemNumber) &&
                                 !this.isNullOrEmpty(this.snUpperLevel.ulPartNumber)) {
-                                this.triggerShelfLifeUpdate();
+                                this.triggerShelfLifeUpdateFromTcDetail(this.snUpperLevel);
                             } else {
                                 this.triggerDeviceApprovalAfterTcComplete();
                             }
@@ -4479,135 +4483,6 @@ class TcDetailController extends TraceableConfigurationController {
         } else {
             this.newTcRecord.inventoryItemNumber = data.inventoryItemNumber;
         }
-    }
-
-    triggerShelfLifeUpdate() {
-        this.getImSetup().then(() => {
-            let params = {
-                "businessUnit":        this.userData.businessUnit,
-                "workOrder":           this.snUpperLevel.workOrder,
-                "partNumber":          this.snUpperLevel.ulPartNumber,
-                "inventoryItemNumber": this.snUpperLevel.inventoryItemNumber
-            };
-            this.tcDetailService.getTcShelfLifeUpdateData(params).then(data => {
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(message);
-                    angular.element('#warningMessageTcMassDataEntry').modal( 'show' );
-                } else {
-                    this.shelfLifeUpdateModalData = data;
-                    this.shelfLifeUpdateModalData.manufactureDate = new Date();
-                    this.calculateShelfLifeExpirationDate();
-                    angular.element('#shelfLifeUpdateModal').modal('show');
-                }
-            });
-        });
-    }
-
-    shelfLifeUpdateModalClickUpdate() {
-        let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "workOrder":      this.snUpperLevel.workOrder,
-            "tcmInventoryPk": this.shelfLifeUpdateModalData.tcmInventoryPk
-        };
-        this.tcDetailService.getLatestInventoryShelfLifeData(params).then(data => {
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(message);
-                angular.element('#warningMessageTcMassDataEntry').modal('show');
-            } else if (data.latestFound) {
-                this.shelfLifeUpdateModalData.manufactureDate = this.frmtDateToDate(data.manufactureDate);
-                this.shelfLifeUpdateModalData.shelfLifeExpirationDate = this.frmtDateToDate(data.shelfLifeExpirationDate);
-                this.shelfLifeUpdateModalData.remainingRoomMinutes = data.remainingRoomMinutes;
-                this.shelfLifeUpdateModalData.toolNum = data.toolNum;
-            }
-        });
-    }
-
-    shelfLifeUpdateModalClickOk() {
-        this.validateInventoryUpdate().then(() => {
-            let params = {
-                "businessUnit":            this.userData.businessUnit,
-                "tcmInventoryPk":          this.shelfLifeUpdateModalData.tcmInventoryPk,
-                "manufactureDate":         this.dateToFrmtDate(this.shelfLifeUpdateModalData.manufactureDate),
-                "shelfLifeExpirationDate": this.dateToFrmtDate(this.shelfLifeUpdateModalData.shelfLifeExpirationDate),
-                "remainingRoomMinutes":    this.shelfLifeUpdateModalData.remainingRoomMinutes,
-                "toolNum":                 this.shelfLifeUpdateModalData.toolNum,
-            };
-            this.tcDetailService.updateInventoryFromTC(params).then(data => {
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(message);
-                    angular.element('#warningMessageTcMassDataEntry').modal('show');
-                }
-                angular.element('#shelfLifeUpdateModal').modal('hide');
-                this.triggerDeviceApprovalAfterTcComplete();
-            });
-        });
-    }
-
-    calculateShelfLifeExpirationDate() {
-        this.shelfLifeUpdateModalData.shelfLifeExpirationDate = angular.copy(this.shelfLifeUpdateModalData.manufactureDate);
-        this.shelfLifeUpdateModalData.shelfLifeExpirationDate.setDate(this.shelfLifeUpdateModalData.manufactureDate.getDate()
-                                                + this.shelfLifeUpdateModalData.shelfLife);
-    }
-
-    getImSetup() {
-        var deferred = this.$q.defer();
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
-        if (this.isNullOrEmpty(this.imSetup)) {
-            this.dataService.getTcmImSetup(params)
-                .then(data => {
-                    if (data.data.message) {
-                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.imSetup = data.data.imSetup;
-                    }
-                    deferred.resolve();
-                });
-        } else {
-            deferred.resolve();
-        }
-        return deferred.promise;
-    }
-
-    validateInventoryUpdate() {
-        let self = this;
-        var deferred = self.$q.defer();
-        if (!self.shelfLifeUpdateModalData.toolNum) {
-            if (self.imSetup.reqToolNum === 'T') {
-                self.messageDialogBoxService.show(self.getVariMessage("TOOL_NUM_REQUIRED"), self.enums.MESSAGE_DIALOG_BOX.OK);
-                deferred.reject();
-            } else {
-                deferred.resolve();
-            }
-        } else {
-            self.dataService.toolNumLookUp({
-                "toolNum":      self.shelfLifeUpdateModalData.toolNum,
-                "businessUnit": this.userData.businessUnit
-            }).then(data =>{
-                if (data.data.valid === false) {
-                    if (self.imSetup.toolNumValidate === 'V') {
-                        self.messageDialogBoxService.show(self.getVariMessage("ENTER_A_VALID_STORAGE_LOCATION"), self.enums.MESSAGE_DIALOG_BOX.OK);
-                        deferred.reject();
-                    } else if (self.imSetup.toolNumValidate === 'O') {
-                        deferred.resolve();
-                    } else {
-                        let warningMessage = self.getVariMessage("ENTER_A_VALID_STORAGE_LOCATION");
-                        return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then(response => {
-                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    deferred.resolve();
-                                } else {
-                                    deferred.reject();
-                                }
-                            });
-                    }
-                } else {
-                    deferred.resolve();
-                }
-            });
-        }
-        return deferred.promise;
     }
 
     openAssetNumberFindForm() {

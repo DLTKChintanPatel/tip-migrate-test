@@ -1,4 +1,4 @@
-// LINT_TAG 7DDB319484305EE68F630C229B79DFD05B4EDE0EEE837389478FBFE4FA6026CF
+// LINT_TAG 76816D42DED466764186F737D410311E6BEF20DA1C66EE124D097F3E44154D69
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -137,6 +137,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     .then(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.domain.workInstructions.recordEdited = false;
+                            data.data.memoHtml = this.removeDeleteButtonFromSpecInst(data.data.memoHtml);
                             this.domain.workInstructions.specificInstructionsText = data.data.memoHtml;
                             this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
                         }
@@ -387,6 +388,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         saveHtml = saveHtml.replace(/<!--.*?-->/g, "");
         // remove unnecesary white spaces between the tags
         saveHtml = saveHtml.replace(/>[\s]*(&|<)/g, ">$1");
+        saveHtml = this.removeDeleteButtonFromSpecInst(saveHtml);
         return saveHtml;
     }
 

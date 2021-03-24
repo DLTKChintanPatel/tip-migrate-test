@@ -1,10 +1,11 @@
-// LINT_TAG B15A1AFF33DAAAB2C76665B4A561DC921592D8B2131C84308B3BB9AE5A6D2909
+// LINT_TAG 3269F3361D653EB3FAEB933E03A3379B7A137EB0B8E3168AF979171DE0C2D0B8
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class TcListController extends TraceableConfigurationController {
     constructor ( tcListService, traceableconfigurationservice, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, messageDialogBoxService ) {
@@ -12,6 +13,7 @@ class TcListController extends TraceableConfigurationController {
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        this.$timeout = $timeout;
         this.domain.clear();
         this.findFormLoaded = {};
         // this.tcdomain = traceableconfigurationdomain;
@@ -24,6 +26,7 @@ class TcListController extends TraceableConfigurationController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.isScreenViewOnly = this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType != "E";
         this.traceableConfigurationService = traceableconfigurationservice;
+        this.needListRefresh = false;
 
         if (this.domain.tcListLoadedFromSFE != this.domain.isShopFloorTc) {
             this.domain.tcList = [];
@@ -539,7 +542,7 @@ class TcListController extends TraceableConfigurationController {
     }
 
     getTcCompletionApprovalGridData() {
-        let snUpperLevelPkList = this.domain.allSelectedListRows.map(row => row.snUpperLevelPk);
+        let snUpperLevelPkList = [ ...new Set(this.domain.allSelectedListRows.map(row => row.snUpperLevelPk)) ];
 
         let params = {
             "businessUnit":       this.userData.businessUnit,
@@ -605,6 +608,7 @@ class TcListController extends TraceableConfigurationController {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.tcApproveList && data.tcApproveList.length > 0) {
+                        this.needListRefresh = true;
                         let message = this.getVariMessage("APPROVAL_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_APPROVED_INDIVIDUALLY");
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         data.tcApproveList.forEach(record => {
@@ -660,6 +664,7 @@ class TcListController extends TraceableConfigurationController {
                             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             if (data.tcApproveList && data.tcApproveList.length > 0) {
+                                this.needListRefresh = true;
                                 let message = this.getVariMessage("COMPLETION_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_COMPLETE_INDIVIDUALLY");
                                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 data.tcApproveList.forEach(record => {
@@ -673,6 +678,10 @@ class TcListController extends TraceableConfigurationController {
                                         }
                                     }
                                 });
+                                let passedTcToCompleteList = tcToCompleteList.filter(item => (item.passFail == "PASS" && item.isConfigComplete == "T"));
+                                if (passedTcToCompleteList.length > 0 && this.isTcCompleteListTraceByInventory(passedTcToCompleteList[0].snUpperLevelPk)) {
+                                    this.triggerShelfLifeUpdateFromTcList(passedTcToCompleteList);
+                                }
                             }
                         }
                     });
@@ -708,6 +717,85 @@ class TcListController extends TraceableConfigurationController {
         this.domain.tcCompletionApprovalGridData.forEach(record => {
             record.passFail = null;
         });
+    }
+
+    tcCompletionApprovalModalOkClicked() {
+        if (this.needListRefresh) {
+            this.needListRefresh = false;
+            this.getTcList(this.domain.lastQuery);
+        }
+    }
+
+    disableMassCompletion() {
+        return (this.isScreenViewOnly || this.isNullOrUndefined(this.domain.allSelectedListRows) || this.domain.allSelectedListRows.length == 0
+            || !this.enableMassCompletionBasedOnPartNumAndTraceByInventory());
+    }
+
+    enableMassCompletionBasedOnPartNumAndTraceByInventory() {
+        let partNumberAndTraceByInventory = this.getPartNumberAndTraceByInventorySetFromSelectedUpperLevels();
+        let partNumberSet = partNumberAndTraceByInventory.partNumberSet;
+        let traceByInventorySet = partNumberAndTraceByInventory.traceByInventorySet;
+        return (
+            this.isAllSamePartAndAllTraceByInventory(partNumberSet, traceByInventorySet)
+            || this.isMixedPartAndAllNotTraceByInventory(partNumberSet, traceByInventorySet)
+        );
+    }
+
+    getPartNumberAndTraceByInventorySetFromSelectedUpperLevels() {
+        let partNumberSet = new Set();
+        let traceByInventorySet = new Set();
+        if (!this.isNullOrUndefined(this.domain.allSelectedListRows)) {
+            this.domain.allSelectedListRows.forEach(item => {
+                partNumberSet.add(item.ulPartNumber);
+                traceByInventorySet.add(item.traceByInventoryItemNumber);
+            });
+        }
+        return {
+            "partNumberSet":       partNumberSet,
+            "traceByInventorySet": traceByInventorySet
+        };
+    }
+
+    isAllSamePartAndAllTraceByInventory(partNumberSet, traceByInventorySet) {
+        return (partNumberSet.size == 1 && traceByInventorySet.size == 1 && traceByInventorySet.has("T"));
+    }
+
+    isMixedPartAndAllNotTraceByInventory(partNumberSet, traceByInventorySet) {
+        return (partNumberSet.size > 1 && traceByInventorySet.size == 1 && traceByInventorySet.has("F"));
+    }
+
+    isTcCompleteListTraceByInventory(snUpperLevelPk) {
+        let traceByInventory = false;
+        this.domain.allSelectedListRows.forEach(item => {
+            if (item.snUpperLevelPk == snUpperLevelPk) {
+                traceByInventory = item.traceByInventoryItemNumber == "T";
+            }
+        });
+        return traceByInventory;
+    }
+
+    openAssetNumberFindForm() {
+        let gtData = {
+            "gtype":     this.imSetup.gtype,
+            "stockRoom": this.imSetup.stockRoom,
+            "readOnly":  false
+        };
+        this.findFormLoaded.assetNumber = true;
+        this.$timeout(() => {
+            openAssetNumberFindForm(this, false, gtData);
+            angular.element('#assetNumberQuery').modal('show');
+            // angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
+            //     angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
+            //     });
+            // });
+        }, 0);
+    }
+
+    assetNumberFindFormGridClickOK(selectedRows) {
+        if (selectedRows && selectedRows[0].toolNum) {
+            this.shelfLifeUpdateModalData.toolNum = selectedRows[0].toolNum;
+        }
+        angular.element('#assetNumberQuery').modal('hide');
     }
 }
 
