@@ -1,4 +1,4 @@
-// LINT_TAG EE15B0ECC9D054E6340C29C0914FDC1EFC1C3EB67095055DB9B5523B3F34CD85
+// LINT_TAG 6ED51EEA50E89C04845899DD2F69854E71878898F7517FD6E3B478ADD32FA6D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2070,6 +2070,10 @@ public class TraceableConfigurationListService {
         if(tcTempList != null) {
             List<SnUpperLevelDTO> tcList = new ArrayList();
             for(SnUpperLevelDTO traceableConfigurationItem : tcTempList) {
+                GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(traceableConfigurationItem.getUlPartNumber(), traceableConfigurationItem.getBusinessUnit());
+                if (itemMasterExt != null) {
+                    traceableConfigurationItem.setTraceByInventoryItemNumber(itemMasterExt.getTraceByInventoryItemNumber());
+                }
                 if(!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", true)) {
                     tcList.add(traceableConfigurationItem);
                 }
