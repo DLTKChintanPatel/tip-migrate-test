@@ -1,4 +1,4 @@
-// LINT_TAG 360DABD871C5195FB1993E4207D05C4406DD08AB4FB15A5BC520317D3F355392
+// LINT_TAG EE15B0ECC9D054E6340C29C0914FDC1EFC1C3EB67095055DB9B5523B3F34CD85
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2024,6 +2024,10 @@ public class TraceableConfigurationListService {
         if(tcTempList != null) {
             List<SnUpperLevelDTO> tcList = new ArrayList();
             for(SnUpperLevelDTO traceableConfigurationItem : tcTempList) {
+                GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(traceableConfigurationItem.getUlPartNumber(), traceableConfigurationItem.getBusinessUnit());
+                if (itemMasterExt != null) {
+                    traceableConfigurationItem.setTraceByInventoryItemNumber(itemMasterExt.getTraceByInventoryItemNumber());
+                }
                 if(!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", true)) {
                     handleSnUpperLevelDTOConfigEffDate(traceableConfigurationItem);
                     tcList.add(traceableConfigurationItem);
@@ -4045,12 +4049,12 @@ public class TraceableConfigurationListService {
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
         TcmInventory inventory = null;
-        if (!isNullorEmpty(request.getWorkOrder())) {
+        if (!isNullorEmpty(request.getWorkOrder()) && !"N/A".equals(request.getWorkOrder())) {
             GWorkOrders workOrders = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
             inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, workOrders.getPartNumber(),
-                    request.getInventoryItemNumber());
+                    request.getInventoryItemNumber(), null);
         }
-        if (isNull(inventory)) {
+        if (isNull(inventory) && !isNullorEmpty(request.getInventoryItemNumber())) {
             inventory = tcmInventoryDAO.getTCMInventory(buList, request.getInventoryItemNumber());
         }
         if (!isNull(inventory)) {
@@ -4064,11 +4068,11 @@ public class TraceableConfigurationListService {
 
     public TcLatestInventoryShelfLifeDataResponseDTO getLatestInventoryShelfLifeData(TcLatestInventoryShelfLifeDataRequestDTO request) {
         TcLatestInventoryShelfLifeDataResponseDTO response = new TcLatestInventoryShelfLifeDataResponseDTO();
-        TcmInventory latestInventory = tcmInventoryDAO.getLatestInventoryByUpperLevelWorkOrder(request.getWorkOrder(),
+        TcmInventory latestInventory = tcmInventoryDAO.getLatestInventoryByUpperLevelWorkOrder(request.getWorkOrderList(),
                 request.getBusinessUnit());
         TcmInventory currentInventory = tcmInventoryDAO.getTCMInventory(request.getTcmInventoryPk());
-        if (!isNull(latestInventory) && !isNull(currentInventory)
-                && latestInventory.getDateRevised().compareTo(currentInventory.getDateRevised()) > 0) {
+        if ((!isNull(latestInventory) && !isNull(currentInventory)
+                && latestInventory.getDateRevised().compareTo(currentInventory.getDateRevised()) > 0) || request.getTcmInventoryPk() == 0) {
             response.setLatestFound(true);
             response.setManufactureDate(latestInventory.getManufactureDate());
             response.setRemainingRoomMinutes(latestInventory.getRemainingRoomMinutes());
@@ -4082,17 +4086,24 @@ public class TraceableConfigurationListService {
 
     public BaseDTO updateInventoryFromTC(TcInventoryUpdateRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-        TcmInventory inventory = tcmInventoryDAO.getTCMInventory(request.getTcmInventoryPk());
-        inventory.setShelfLifeExpirationDate(request.getShelfLifeExpirationDate());
-        inventory.setRemainingRoomMinutes(request.getRemainingRoomMinutes());
-        inventory.setManufactureDate(request.getManufactureDate());
-        inventory.setToolNum(request.getToolNum());
-        inventory.setDateRevised(dateUtils.getCurrentDBDate());
-        inventory.setRevisedBy(userInfo.getLoginId());
-        inventory.setRevision(inventory.getRevision() + 1);
-        tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
-        //transactionOut
-        processTransactionOut(inventory);
+        List<TcmInventory> inventoryList = null;
+        if (request.getTcmInventoryPkList().size() > 0) {
+            inventoryList = tcmInventoryDAO.getInventoryListByPks(request.getTcmInventoryPkList());
+        }
+        if (inventoryList != null) {
+            for (TcmInventory inventory : inventoryList) {
+                inventory.setShelfLifeExpirationDate(request.getShelfLifeExpirationDate());
+                inventory.setRemainingRoomMinutes(request.getRemainingRoomMinutes());
+                inventory.setManufactureDate(request.getManufactureDate());
+                inventory.setToolNum(request.getToolNum());
+                inventory.setDateRevised(dateUtils.getCurrentDBDate());
+                inventory.setRevisedBy(userInfo.getLoginId());
+                inventory.setRevision(inventory.getRevision() + 1);
+                tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
+                //transactionOut
+                processTransactionOut(inventory);
+            }
+        }
         return response;
     }
 
