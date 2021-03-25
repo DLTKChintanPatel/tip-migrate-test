@@ -1,7 +1,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 10px">
     <div id="" class="white-bk">
         <div class="pull-right" ng-if="!vm.massDataEntry">
-            <button class="btn btn-primary" ng-disabled="vm.isScreenViewOnly || !vm.domain.allSelectedListRows || vm.domain.allSelectedListRows.length == 0"
+            <button class="btn btn-primary" ng-disabled="vm.disableMassCompletion()"
                 ng-click="vm.massCompletionClicked()">
                 {{ vm.vari[0].MASS_COMPLETION }}
             </button>
@@ -329,9 +329,90 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" ng-disabled="!vm.massCompleteEnabled()" ng-click="vm.massCompleteClicked()">{{vm.vari[0].COMPLETE}}</button>
                 <button type="button" class="btn btn-primary" ng-disabled="!vm.massApproveEnabled()" ng-click="vm.massApproveClicked()">{{vm.vari[0].APPROVE}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.tcCompletionApprovalModalOkClicked()" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Shelf Life Expiration Update Modal -->
+<div class="modal" id="shelfLifeUpdateModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width:60%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].INVENTORY_ITEM_NUMBER_UPDATE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].INVENTORY_ITEM_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].ITEM_MASTER_SHELF_LIFE_DAYS}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control input-sm" ng-model="vm.shelfLifeUpdateModalData.inventoryItemNumber" readonly/>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" class="form-control input-sm" ng-model="vm.shelfLifeUpdateModalData.shelfLife" readonly/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].ITEM_MASTER_ROOM_LIFE_MINUTES }}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].REMAINING_ROOM_MINUTES }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control input-sm" ng-model="vm.shelfLifeUpdateModalData.roomLifeMinutes" readonly/>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" class="form-control input-sm required-field" ng-model="vm.shelfLifeUpdateModalData.remainingRoomMinutes"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].DATE_OF_MANUFACTURE }}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].SHELF_LIFE_EXPIRATION_DATE }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="date" class="form-control input-sm" ng-model="vm.shelfLifeUpdateModalData.manufactureDate" ng-change="vm.calculateShelfLifeExpirationDate()"/>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="date" class="form-control input-sm required-field" ng-model="vm.shelfLifeUpdateModalData.shelfLifeExpirationDate"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control uppercase" ng-model="vm.shelfLifeUpdateModalData.toolNum" ng-class="[{'required-field': vm.imSetup.reqToolNum == 'T' }]">
+                        <span ng-click="vm.openAssetNumberFindForm(true)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="col-md-6">
+                    <button type="button" class="btn btn-sm btn-primary pull-left" ng-click="vm.shelfLifeUpdateModalClickUpdate()" >{{vm.vari[0].UPDATE_FROM_LAST_RECORD}}</button>
+                </div>
+                <div class="col-md-6">
+                    <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.shelfLifeUpdateModalClickOk()">{{vm.vari[0].OK}}</button>
+                </div>
             </div>
         </div>
     </div>
 </div>
 <tippartnumberfindform ng-if="vm.findFormLoaded.partNumber" lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipassetnumberfindform ng-if="vm.findFormLoaded.assetNumber" lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>

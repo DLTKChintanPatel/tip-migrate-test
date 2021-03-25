@@ -1,4 +1,4 @@
-// LINT_TAG 1834BAB07B95ABD936A1E3EF922C72094ED928988FCA2A620A4F4BBE77CF098D
+// LINT_TAG 9965DF2BF208B5BC92334F89BEC965830507C582B85754B403906CDF3B6B9D39
 'use strict';
 
 class TraceableConfigurationService {
@@ -8,6 +8,22 @@ class TraceableConfigurationService {
 
     tcUlCompletionValidation ( params ) {
         return this.dataService.tcUlCompletionValidation( params ).then( result => result.data );
+    }
+
+    getTcShelfLifeUpdateData(params) {
+        return this.dataService.getTcShelfLifeUpdateData(params).then(result => result.data);
+    }
+
+    getLatestInventoryShelfLifeData(params) {
+        return this.dataService.getLatestInventoryShelfLifeData(params).then(result => result.data);
+    }
+
+    updateInventoryFromTC(params) {
+        return this.dataService.updateInventoryFromTC(params).then(result => result.data);
+    }
+
+    getTcmInventoryListByInventories(params) {
+        return this.dataService.getTcmInventoryListByInventories(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

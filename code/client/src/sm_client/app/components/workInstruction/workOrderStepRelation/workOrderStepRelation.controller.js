@@ -1,4 +1,4 @@
-// LINT_TAG 8A310A8CDDF74714E39990EF406ED0F7675C1449C331DD5AA3AB8D690008F633
+// LINT_TAG 42980D343C20F44249DDA0EE3EB3C8EED44688FED8EC37ACD92AC4CF96412D40
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -432,8 +432,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 for (var i = 0; i < this.opStepListGridData.length; i++) {
                     if (
                         (this.opStepListGridData[i].stepOrder == data.stepOrder) &&
-                        (this.opStepListGridData[i].stepOrderSub == data.stepOrderSub) &&
-                        (this.opStepListGridData[i].changeEventNum == data.stepOrderSub.changeEventNum)) {
+                        (this.opStepListGridData[i].stepOrderSub == data.stepOrderSub)) {
                         duplicate++;
                     }
                 }
@@ -548,6 +547,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.selectedStep.RStatus = 'I';
         this.deletedStepRelationList.push(this.selectedStep);
         this.updateSaveStepsList(this.selectedStep);
+        this.clearUpdatedOpStepsList(this.selectedStep);
         this.opStepListGridData.splice(this.selectedStepIndex, 1);
         if (this.opStepListGridData.length > 0) {
             if (this.selectedStepIndex == 0) {
@@ -1843,6 +1843,19 @@ class WOOpStepRelController extends WorkInstructionController {
         dataGrid.cancelEditData();
         this.selectCopyStepsGridData = angular.copy(this.saveCopyStepsGridData);
         this.clearSelectedStep();
+    }
+
+    // Clean up updatedOpSteps before saving when a setp is added and deleted before saving.
+    clearUpdatedOpStepsList(selectedStep) {
+        if (this.isNullOrEmpty(selectedStep.gworkOrderOperStepsPk)) {
+            for (var i = 0; i < this.updatedOpSteps.length; i++) {
+                if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder &&
+                    this.updatedOpSteps[i].stepOrderSub == selectedStep.stepOrderSub) {
+                    this.updatedOpSteps.splice(i, 1);
+                    break;
+                }
+            }
+        }
     }
 }
 

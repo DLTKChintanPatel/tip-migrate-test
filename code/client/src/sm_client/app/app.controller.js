@@ -3814,14 +3814,6 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isVisible":  true,
-                                        "name":       lang.CATEGORY_CODE,
-                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
-                                        "parentName": "app.codemaintenance.mdcategorycode",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
-                                        "module":     "CA"
-                                    },
-                                    {
                                         "isVisible":  this.userCanViewPage('CAfrmCaHumanFactorCategory168'),
                                         "name":       lang.HUMAN_FACTORY_CATEGORY,
                                         "url":        "app.cahumanfactorycategory.cahumanfactorycategoryquery",

@@ -1,4 +1,4 @@
-// LINT_TAG C159661E17A36B3FA958BB32A9F4105A56883BC0BA48E6A1D13DC688FB2B7512
+// LINT_TAG BFCD7321C0810983A9949D546E67D7178ACE7B54DB0A7C59CAF1302A109C70
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9782,11 +9782,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 let preventIfPriorIncomplete = (this.objectIsEmpty(groupManagementInfo)) ? self.domain.currentOperationInfo.operation.preventIfPriorIncomplete : groupManagementInfo.preventIfPriorIncomplete;
                 if (preventIfPriorIncomplete == "T" && data.data.failedOpList.length > 0) {
-                    for (let failedOp of data.data.failedOpList) {
-                        for (let serial of failedOp.serialList) {
-                            this.domain.failedOpSerialNumbers[serial.serialNumber] = true;
-                        }
-                    }
+                    this.setFailedOpSerialNumbers(data.data.failedOpList);
                 } else {
                     for (let serialNumber of data.data.openNcList) {
                         this.domain.openNcSerialNumbers[serialNumber] = true;
@@ -16754,6 +16750,38 @@ class ShopFloorExecutionController extends ComponentController {
             return false;
         }
         return true;
+    }
+
+    setFailedOpSerialNumbers(failedOpList) {
+        let latestStartedOperation = null;
+        let gridData = angular.copy(this.domain.originalOperationGridData);
+        let row = this.domain.currentOperationInfo.woOperationStepRecord;
+
+        gridData.sort((a, b) => {
+            if (a.stepOrder == b.stepOrder) {
+                return a.stepOrderSub < b.stepOrderSub ? -1 : 1;
+            } else {
+                return a.stepOrder < b.stepOrder ? -1 : 1;
+            }
+        });
+
+        let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
+
+        for (let i = selectedRowIndex - 1; i >= 0; i--) {
+            if (gridData[i].operationStatus == 'S') {
+                latestStartedOperation = gridData[i];
+                break;
+            }
+        }
+
+        if (latestStartedOperation != null) {
+            let latestFailedOp = failedOpList.find(element => element.stepOrder == latestStartedOperation.stepOrder && element.stepOrderSub == latestStartedOperation.stepOrderSub);
+            if (latestFailedOp != null) {
+                latestFailedOp.serialList.forEach(serial => {
+                    this.domain.failedOpSerialNumbers[serial.serialNumber] = true;
+                });
+            }
+        }
     }
 }
 
