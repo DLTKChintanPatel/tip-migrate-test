@@ -1,4 +1,4 @@
-// LINT_TAG 9F776C84D3246D43F94F46A993691589E1216A4D904B386EE1800B51F67B4072
+// LINT_TAG 386747AC530D863DCCD20D3C96784E48BEC281527A1A7F89113300E94CEFED94
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2038,6 +2038,10 @@ public class TraceableConfigurationListService {
         if(tcTempList != null) {
             List<SnUpperLevelDTO> tcList = new ArrayList();
             for(SnUpperLevelDTO traceableConfigurationItem : tcTempList) {
+                GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(traceableConfigurationItem.getUlPartNumber(), traceableConfigurationItem.getBusinessUnit());
+                if (itemMasterExt != null) {
+                    traceableConfigurationItem.setTraceByInventoryItemNumber(itemMasterExt.getTraceByInventoryItemNumber());
+                }
                 if(!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", true)) {
                     handleSnUpperLevelDTOConfigEffDate(traceableConfigurationItem);
                     tcList.add(traceableConfigurationItem);
@@ -2080,6 +2084,10 @@ public class TraceableConfigurationListService {
         if(tcTempList != null) {
             List<SnUpperLevelDTO> tcList = new ArrayList();
             for(SnUpperLevelDTO traceableConfigurationItem : tcTempList) {
+                GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(traceableConfigurationItem.getUlPartNumber(), traceableConfigurationItem.getBusinessUnit());
+                if (itemMasterExt != null) {
+                    traceableConfigurationItem.setTraceByInventoryItemNumber(itemMasterExt.getTraceByInventoryItemNumber());
+                }
                 if(!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", true)) {
                     tcList.add(traceableConfigurationItem);
                 }
@@ -4092,12 +4100,12 @@ public class TraceableConfigurationListService {
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
         TcmInventory inventory = null;
-        if (!isNullorEmpty(request.getWorkOrder())) {
+        if (!isNullorEmpty(request.getWorkOrder()) && !"N/A".equals(request.getWorkOrder())) {
             GWorkOrders workOrders = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
             inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, workOrders.getPartNumber(),
-                    request.getInventoryItemNumber());
+                    request.getInventoryItemNumber(), null);
         }
-        if (isNull(inventory)) {
+        if (isNull(inventory) && !isNullorEmpty(request.getInventoryItemNumber())) {
             inventory = tcmInventoryDAO.getTCMInventory(buList, request.getInventoryItemNumber());
         }
         if (!isNull(inventory)) {
@@ -4111,11 +4119,11 @@ public class TraceableConfigurationListService {
 
     public TcLatestInventoryShelfLifeDataResponseDTO getLatestInventoryShelfLifeData(TcLatestInventoryShelfLifeDataRequestDTO request) {
         TcLatestInventoryShelfLifeDataResponseDTO response = new TcLatestInventoryShelfLifeDataResponseDTO();
-        TcmInventory latestInventory = tcmInventoryDAO.getLatestInventoryByUpperLevelWorkOrder(request.getWorkOrder(),
+        TcmInventory latestInventory = tcmInventoryDAO.getLatestInventoryByUpperLevelWorkOrder(request.getWorkOrderList(),
                 request.getBusinessUnit());
         TcmInventory currentInventory = tcmInventoryDAO.getTCMInventory(request.getTcmInventoryPk());
-        if (!isNull(latestInventory) && !isNull(currentInventory)
-                && latestInventory.getDateRevised().compareTo(currentInventory.getDateRevised()) > 0) {
+        if ((!isNull(latestInventory) && !isNull(currentInventory)
+                && latestInventory.getDateRevised().compareTo(currentInventory.getDateRevised()) > 0) || request.getTcmInventoryPk() == 0) {
             response.setLatestFound(true);
             response.setManufactureDate(latestInventory.getManufactureDate());
             response.setRemainingRoomMinutes(latestInventory.getRemainingRoomMinutes());
@@ -4129,17 +4137,24 @@ public class TraceableConfigurationListService {
 
     public BaseDTO updateInventoryFromTC(TcInventoryUpdateRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-        TcmInventory inventory = tcmInventoryDAO.getTCMInventory(request.getTcmInventoryPk());
-        inventory.setShelfLifeExpirationDate(request.getShelfLifeExpirationDate());
-        inventory.setRemainingRoomMinutes(request.getRemainingRoomMinutes());
-        inventory.setManufactureDate(request.getManufactureDate());
-        inventory.setToolNum(request.getToolNum());
-        inventory.setDateRevised(dateUtils.getCurrentDBDate());
-        inventory.setRevisedBy(userInfo.getLoginId());
-        inventory.setRevision(inventory.getRevision() + 1);
-        tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
-        //transactionOut
-        processTransactionOut(inventory);
+        List<TcmInventory> inventoryList = null;
+        if (request.getTcmInventoryPkList().size() > 0) {
+            inventoryList = tcmInventoryDAO.getInventoryListByPks(request.getTcmInventoryPkList());
+        }
+        if (inventoryList != null) {
+            for (TcmInventory inventory : inventoryList) {
+                inventory.setShelfLifeExpirationDate(request.getShelfLifeExpirationDate());
+                inventory.setRemainingRoomMinutes(request.getRemainingRoomMinutes());
+                inventory.setManufactureDate(request.getManufactureDate());
+                inventory.setToolNum(request.getToolNum());
+                inventory.setDateRevised(dateUtils.getCurrentDBDate());
+                inventory.setRevisedBy(userInfo.getLoginId());
+                inventory.setRevision(inventory.getRevision() + 1);
+                tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
+                //transactionOut
+                processTransactionOut(inventory);
+            }
+        }
         return response;
     }
 

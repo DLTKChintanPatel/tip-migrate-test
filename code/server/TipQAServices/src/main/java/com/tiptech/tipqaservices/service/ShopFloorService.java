@@ -1,4 +1,4 @@
-// LINT_TAG CF4A9180AB54322C5B78A5E96AF5CDD34268B920FD1430327A14B6D88A960378
+// LINT_TAG 6371CBC19EEB58320E974213F0BB67BDB6C638DB27E45C3858E5F187A78AC95B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3876,7 +3876,32 @@ public class ShopFloorService {
             }
         }
         
-        response.setFailedOpList(failedOpList);
+        List<OperationCodeFailedDTO> filteredFailedOpList = new ArrayList<>();
+        for (OperationCodeFailedDTO failOp : failedOpList) {
+            WoOpStepResultDTO currentOpStep = null;
+            for (WoOpStepResultDTO op : woOpStepRelList) {
+                if (op.getStepOrder() == failOp.getStepOrder() && op.getStepOrderSub() == failOp.getStepOrderSub()) {
+                    currentOpStep = op;
+                    break;
+                }
+            }
+            if (isNull(currentOpStep.getAlternateGrp()) || ("C".equals(currentOpStep.getOperationStatus()) || "S".equals(currentOpStep.getOperationStatus()))) {
+                filteredFailedOpList.add(failOp);
+                continue;
+            }
+            boolean similarAlternateGroupAlreadyStartedOrCompleted = false;
+            for (WoOpStepResultDTO op : woOpStepRelList) {
+                if (isSameAlternateGroup(currentOpStep, op) && ("C".equals(op.getOperationStatus()) || "S".equals(op.getOperationStatus()))) {
+                    similarAlternateGroupAlreadyStartedOrCompleted = true;
+                    break;
+                }
+            }
+            if (!similarAlternateGroupAlreadyStartedOrCompleted) {
+                filteredFailedOpList.add(failOp);
+            }
+        }
+        response.setFailedOpList(filteredFailedOpList);
+
 //        response.setCompPriorSerial(compPriorSerial);
         return response;
     }

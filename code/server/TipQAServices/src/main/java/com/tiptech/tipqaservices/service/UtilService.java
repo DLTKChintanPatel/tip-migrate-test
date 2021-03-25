@@ -1,4 +1,4 @@
-// LINT_TAG 73AD6812B9B73B00E6E7D7C466B911FA9154FA8108FA8971BD5B4F4E977B39D1
+// LINT_TAG 828B9EF363C3F8D9EAC7CF569CD7F1310A4F5A587CFAA584756D8028E8CBDAA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -181,7 +181,13 @@ public class UtilService {
             Long customElementId = isCustomElementTag(tag);
             if (isImage || customElementId != null) {
                 if(startIndex != matcher.start()) {
-                    memoTextForReportDTOList.add(new MemoTextForReportDTO(getSubHtmlText(htmlText, startIndex, matcher.start(), openedTagNames, prefix)));
+                    String text = getSubHtmlText(htmlText, startIndex, matcher.start(), openedTagNames, prefix);
+                    if(!isNullorEmpty(text) && text.contains("<table")) {
+                        List<MemoTextForReportDTO> htmlTables = splitHtmlTables(text);
+                        memoTextForReportDTOList.addAll(htmlTables);
+                    } else {
+                        memoTextForReportDTOList.add(new MemoTextForReportDTO(text));
+                    }
                 }
                 prefix = String.join("\n", openedTags);
             }
@@ -195,7 +201,6 @@ public class UtilService {
                     System.out.println("Error generating image from HTML : " + ex.getMessage());
                     logger.error("Error generating image from HTML : ", ex);
                 }
-                startIndex = matcher.end();
             } else if (customElementId != null) {
                 memoTextForReportDTOList.add(new MemoTextForReportDTO(customElementId));
                 startIndex = matcher.end();
@@ -207,12 +212,39 @@ public class UtilService {
         }
 
         if (startIndex < htmlText.length()) {
-            memoTextForReportDTOList.add(new MemoTextForReportDTO(getSubHtmlText(htmlText, startIndex, htmlText.length(), openedTagNames, prefix)));
+            String text = getSubHtmlText(htmlText, startIndex, htmlText.length(), openedTagNames, prefix);
+            if(!isNullorEmpty(text) && text.contains("<table")) {
+                List<MemoTextForReportDTO> htmlTables = splitHtmlTables(text);
+                memoTextForReportDTOList.addAll(htmlTables);
+            } else {
+                memoTextForReportDTOList.add(new MemoTextForReportDTO(text));
+            }
         }
-
         return memoTextForReportDTOList;
     }
 
+    public List<MemoTextForReportDTO> splitHtmlTables(String text) {
+        List<MemoTextForReportDTO> memoTextForReportDTOList = new ArrayList<>();
+        int n = 0;
+        while(n < text.length()) {
+            //find table
+            int index = text.indexOf("<table", n);
+            if(index >= 0) {
+                memoTextForReportDTOList.add(new MemoTextForReportDTO(text.substring(n, index)));
+                int closingTag = text.indexOf("/table>", index+7);
+                String tableText = text.substring(index, closingTag+7);
+                tableText = tableText.replace("class=\"table table-bordered\"", "border=\"1\" style=\"border-collapse:collapse\"");
+                MemoTextForReportDTO rptDto = new MemoTextForReportDTO();
+                rptDto.setHtmlTable(tableText);
+                memoTextForReportDTOList.add(rptDto);
+                n = closingTag+7;
+            } else {
+                memoTextForReportDTOList.add(new MemoTextForReportDTO(text.substring(n, text.length())));
+                break;
+            }
+        }
+        return memoTextForReportDTOList;
+    }
 
     public BufferedImage getImageFromHtml(String htmlImageSource) throws IOException {
         BufferedImage image = null;

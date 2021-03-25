@@ -1,4 +1,4 @@
-// LINT_TAG 40735D2C7944D17C24979EAFBEF4696ED450F3A6AAA37D311BC27F2132077864
+// LINT_TAG D1B8B2A29B16CB2BB7ABF04D1D67E7DB4ACC337EF9EBF74C90AF524887B5E1F
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -8,9 +8,10 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
+import java.util.List;
 
 public class TcInventoryUpdateRequestDTO extends BaseRequestDTO {
-    private long tcmInventoryPk;
+    private List<Long> tcmInventoryPkList;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date manufactureDate;
@@ -20,12 +21,12 @@ public class TcInventoryUpdateRequestDTO extends BaseRequestDTO {
     private Long remainingRoomMinutes;
     private String toolNum;
 
-    public long getTcmInventoryPk() {
-        return tcmInventoryPk;
+    public List<Long> getTcmInventoryPkList() {
+        return tcmInventoryPkList;
     }
 
-    public void setTcmInventoryPk(long tcmInventoryPk) {
-        this.tcmInventoryPk = tcmInventoryPk;
+    public void setTcmInventoryPkList(List<Long> tcmInventoryPkList) {
+        this.tcmInventoryPkList = tcmInventoryPkList;
     }
 
     public Date getManufactureDate() {

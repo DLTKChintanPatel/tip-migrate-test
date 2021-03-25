@@ -192,6 +192,14 @@
 				</textElement>
 				<text><![CDATA[Maximum Duration]]></text>
 			</staticText>
+			<image onErrorType="Blank">
+				<reportElement x="180" y="44" width="20" height="18" uuid="d4ebc280-e43b-4a5d-9d82-d7c6ec8680a5"/>
+				<imageExpression><![CDATA["/image/datetime.png"]]></imageExpression>
+			</image>
+			<image onErrorType="Blank">
+				<reportElement x="180" y="22" width="20" height="18" uuid="5feb49d4-14bc-4058-90f4-9ad401448a06"/>
+				<imageExpression><![CDATA["/image/datetime.png"]]></imageExpression>
+			</image>
 		</band>
 	</detail>
 </jasperReport>

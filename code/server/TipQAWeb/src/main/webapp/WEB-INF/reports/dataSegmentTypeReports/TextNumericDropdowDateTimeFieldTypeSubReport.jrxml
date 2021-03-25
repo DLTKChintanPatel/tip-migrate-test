@@ -32,6 +32,7 @@
 	</queryString>
 	<field name="fieldValue" class="java.lang.String"/>
 	<field name="fieldLabel" class="java.lang.String"/>
+	<field name="fieldType" class="java.lang.String"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
@@ -61,6 +62,10 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fieldLabel}]]></textFieldExpression>
 			</textField>
+			<image onErrorType="Blank">
+				<reportElement x="686" y="1" width="20" height="18" uuid="88fae909-9cb9-425b-b98c-f9e51d20e1a8"/>
+				<imageExpression><![CDATA[$F{fieldType}.equals( "datetime" ) ? "/image/datetime.png" : ($F{fieldType}.equals( "date" ) ? "/image/date.png" : "")]]></imageExpression>
+			</image>
 		</band>
 	</detail>
 </jasperReport>

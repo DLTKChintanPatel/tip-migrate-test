@@ -1,4 +1,4 @@
-// LINT_TAG E55A34C265DFB6DE652C1E25910B2A4477EFE0BFD774681E8DD90F2693F3E17A
+// LINT_TAG A358CA5AD25DC27C0DAAE5FE7EB248304AFE2963103F371E84BA2FCBC56BE08C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -605,6 +605,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         sql.append("        AND EXT.SPEC_INST_REV = 1");
+        sql.append("        AND A.WORK_ORDER = 'N/A'");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
@@ -629,7 +630,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return specificInstructions;
     }
     
-    public List<SnSpecInstructions> getSpecificInstructiosForPlan(long planNumber, long planRevision, List<String> businessUnitList) {
+    public List<SnSpecInstructions> getSpecificInstructiosForPlan(long planNumber, long planRevision, List<String> businessUnitList, boolean filterWoAssociatedInstruction, String substituteWo) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
@@ -644,7 +645,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
-        sql.append("        AND A.R_STATUS = 'A'");
+        if(filterWoAssociatedInstruction) {
+            sql.append("        AND A.WORK_ORDER = '" + substituteWo +"'");    //Manufacturing plan report should not have work order specific instruction
+        }
+        sql.append("        AND A.R_STATUS = 'A' ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);

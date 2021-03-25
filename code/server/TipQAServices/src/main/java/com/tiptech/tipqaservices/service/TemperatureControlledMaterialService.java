@@ -1,4 +1,4 @@
-// LINT_TAG 731619BAB627044309BCD51AD736EAD9266C8CB26317D60317CC6D0D8B0B230B
+// LINT_TAG 695A6BCC459BF7085F5870B3A6A523BE354C8E68197CA3F45CFFFC1C0020A80F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -304,7 +304,10 @@ public class TemperatureControlledMaterialService {
                 if (transactionInRecord != null) {
                     Date outDate = dateUtils.getCurrentDBDate();
                     Date inDate = transactionInRecord.getInDate();
-                    long diffInMillies = Math.abs(outDate.getTime() - inDate.getTime());
+                    long diffInMillies = 0;
+                    if (outDate != null && inDate != null) {
+                        diffInMillies = Math.abs(outDate.getTime() - inDate.getTime());
+                    }
                     long diff = TimeUnit.MINUTES.convert(diffInMillies, TimeUnit.MILLISECONDS);
                     materialAllocation.setRemainingCoolerMinutes(diff);
                 }

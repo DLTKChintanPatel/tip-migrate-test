@@ -1,4 +1,4 @@
-// LINT_TAG 4DB0A8C3E607FF8B41FFE115B97223CE8AC09785C5B3978CEAA97054AA2F671D
+// LINT_TAG A3149189C451569E5B31D2DD0403127ACF2DBEC6441BA78866F247539353E65A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,6 +83,8 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmInventoryListMassCompeletionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcmInventoryWorkOrderDataDTO;
 import com.tiptech.tipqadatamodel.dto.TcmLabelDTO;
 import com.tiptech.tipqadatamodel.dto.TcmReQualificationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
@@ -113,6 +115,7 @@ import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryMassUpdateRespObj;
 import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberResponseDTO;
@@ -1850,6 +1853,32 @@ public class TCMInventoryMasterService {
         }
         response.setDuplicateInventoryForSingleUseItemNumberList(duplicateInventoryForMatAllocList);
 
+        return response;
+    }
+
+    public TcmInventoryListResponseDTO getTcmInventoryListMassCompletion(TcmInventoryListMassCompeletionRequestDTO request) {
+        TcmInventoryListResponseDTO response = new TcmInventoryListResponseDTO();
+        List<TcmInventory> inventoryList = new ArrayList<>();
+        if (request.getInventoryWorkOrderDataDTOList() != null && request.getInventoryWorkOrderDataDTOList().size() > 0) {
+            for (TcmInventoryWorkOrderDataDTO inventoryWorkOrderDataDTO : request.getInventoryWorkOrderDataDTOList()) {
+                List<String> buList = new ArrayList<>();
+                buList.add(inventoryWorkOrderDataDTO.getBusinessUnit());
+                TcmInventory inventory = null;
+                if (!StringHelper.isNullorEmpty(inventoryWorkOrderDataDTO.getWorkOrder()) && !"N/A".equals(inventoryWorkOrderDataDTO.getWorkOrder())) {
+                    GWorkOrders workOrders = workOrderDAO.getGWorkOrder(inventoryWorkOrderDataDTO.getWorkOrder(), inventoryWorkOrderDataDTO.getBusinessUnit());
+                    inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, workOrders.getPartNumber(),
+                            inventoryWorkOrderDataDTO.getInventoryItemNumber(), null);
+                }
+                if (isNull(inventory) && !StringHelper.isNullorEmpty(inventoryWorkOrderDataDTO.getInventoryItemNumber())) {
+                    inventory = tcmInventoryDAO.getTCMInventory(buList, inventoryWorkOrderDataDTO.getInventoryItemNumber());
+                }
+                if (inventory != null) {
+                    inventoryList.add(inventory);
+                }
+            }
+        }
+
+        response.setInventoryList(inventoryList);
         return response;
     }
 }
