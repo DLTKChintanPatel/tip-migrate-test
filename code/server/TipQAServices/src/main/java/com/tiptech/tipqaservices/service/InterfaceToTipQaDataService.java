@@ -6826,6 +6826,9 @@ public class InterfaceToTipQaDataService {
                     receiver.getReceiverNum(),
                     businessUnit, stgPoDistributions.getPoDistributionId());
 
+            RiPoDistributions riPoDistributionsbyPoDistId = riPoDistributionsDAO.getRiPodistributionsByPoDistId(
+                    businessUnit, stgPoDistributions.getPoDistributionId());
+
             if (isNull(riPoDistributions)) {
                 riPoDistributions = new RiPoDistributions();
                 newRecord = true;
@@ -6839,6 +6842,9 @@ public class InterfaceToTipQaDataService {
                 riPoDistributions.setPoLine(receiver.getLineNumber());
                 riPoDistributions.setQuantityOrdered(stgPoDistributions.getQuantityOrdered());
                 riPoDistributions.setProject(stgPoDistributions.getProject());
+                if (!isNull(riPoDistributionsbyPoDistId)) {
+                    riPoDistributions.setQtyOpen(riPoDistributionsbyPoDistId.getQtyOpen());
+                }
                 copyProperties(stgPoDistributions, riPoDistributions, getNullPropertyNames(stgPoDistributions));
                 if (newRecord) {
                     riPoDistributions.setTransactionType("RECEIVE");
@@ -7528,7 +7534,7 @@ public class InterfaceToTipQaDataService {
                 lotTransactions.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, lotTransactions);
                 stgLotTransactionsDAO.saveLotTransaction(lotTransactions, false, logId, agentInfo, logs);
-                
+
             }
             response = true;
         } catch (Exception e) {
@@ -9593,7 +9599,7 @@ stgSpecificCriteria.getSiteCode() : null,
         }
         return response;
     }
-    
+
     private String setErrorStatusInParentStgTable(long logId, List<AgentLogDTO> logs, StgBase base,
                                                   BaseDAO baseDAO, AgentInfoDTO agentInfo, String logMsg) {
         String errorMessage = null;

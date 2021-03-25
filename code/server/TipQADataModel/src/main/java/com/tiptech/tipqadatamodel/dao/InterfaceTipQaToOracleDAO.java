@@ -1767,8 +1767,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
         if(riPoDistributionsList != null && !riPoDistributionsList.isEmpty()) {
             BigDecimal deliveryQty = null;
+            boolean skipDelivery = false;
             for(RiPoDistributions riPoDistributions : riPoDistributionsList) {
-                if (BigDecimal.ZERO.compareTo(currentQty) >= 0) {
+                if (BigDecimal.ZERO.compareTo(currentQty) >= 0 || skipDelivery) {
                     break;
                 }
                 //
@@ -1805,10 +1806,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 if((BigDecimal.ZERO.compareTo(currentQty) < 0) &&
                         (BigDecimal.ZERO.compareTo(riPoDistributions.getQtyOpen()) < 0)) { //Nothing to deliver if these conditions are false
                     deliveryQty = ((riPoDistributions.getQtyOpen().compareTo(currentQty) > 0) ? currentQty : riPoDistributions.getQtyOpen());
-                    if(currentQty.compareTo(riPoDistributions.getQtyOpen()) > 0) {
+                    if(currentQty.compareTo(riPoDistributions.getQtyOpen()) >= 0) {
                         currentQty = bigDecimalAddOrSubstract(currentQty, riPoDistributions.getQtyOpen(), false);
                     } else {
                         currentQty = bigDecimalAddOrSubstract(riPoDistributions.getQtyOpen(), currentQty, false);
+                        skipDelivery = true;
                     }
                     resultMap.put(riPoDistributions.getPoDistributionId(), deliveryQty);
 //                    if (actualRemaining != null) {
