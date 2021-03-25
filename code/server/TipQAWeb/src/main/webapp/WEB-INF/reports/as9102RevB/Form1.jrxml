@@ -294,7 +294,7 @@
 				<textFieldExpression><![CDATA[$P{additionalChanges}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="62" width="199" height="15" backcolor="#FCFAA4" uuid="4438d505-8d45-40d7-88ff-3b2029ea9ed3">
+				<reportElement mode="Opaque" x="0" y="63" width="199" height="15" backcolor="#FCFAA4" uuid="4438d505-8d45-40d7-88ff-3b2029ea9ed3">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
