@@ -1679,6 +1679,7 @@ class IpInspectController extends ComponentController {
                 processCodeList.push( this.inspectionProcessCodeGridData[i].processCode );
             }
         }
+        this.setConditionalValues();
         this.domain.ipDto.processCodeList = processCodeList;
         this.domain.ipDto.isFromSfe = this.domain.locus == 'SFE' ? true : false;
         this.domain.ipDto.isInitiating = this.isInitiating;
