@@ -545,8 +545,8 @@ public class InterfaceCronsService extends InterfaceERPService {
                 EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                 "Started Agent EscalationForTm.",
                 logs);
-        if((tmSetup.getEscNotify() == null || tmSetup.getEscNotify() == 0)
-                && (tmSetup.getEscOverdue() == null || tmSetup.getEscOverdue() == 0)) {
+        if(tmSetup == null || ((tmSetup.getEscNotify() == null || tmSetup.getEscNotify() == 0)
+                && (tmSetup.getEscOverdue() == null || tmSetup.getEscOverdue() == 0))) {
             agentLog.addAgentLogDetails(agentInfo, logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Completed Agent EscalationForTm.",
