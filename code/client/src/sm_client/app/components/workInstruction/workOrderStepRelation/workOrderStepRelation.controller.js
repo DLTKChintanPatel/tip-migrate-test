@@ -1,4 +1,4 @@
-// LINT_TAG 9F02B47A5502E6FC878C871AD8A6B13BEBA23D881ABFC78480EF2C1041181112
+// LINT_TAG 42980D343C20F44249DDA0EE3EB3C8EED44688FED8EC37ACD92AC4CF96412D40
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -432,8 +432,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 for (var i = 0; i < this.opStepListGridData.length; i++) {
                     if (
                         (this.opStepListGridData[i].stepOrder == data.stepOrder) &&
-                        (this.opStepListGridData[i].stepOrderSub == data.stepOrderSub) &&
-                        (this.opStepListGridData[i].changeEventNum == data.stepOrderSub.changeEventNum)) {
+                        (this.opStepListGridData[i].stepOrderSub == data.stepOrderSub)) {
                         duplicate++;
                     }
                 }
@@ -473,20 +472,23 @@ class WOOpStepRelController extends WorkInstructionController {
     }
 
     saveStepRelation() {
-        if (this.RowValidation(this.selectedStep, false)) {
-            this.newRec = this.selectedStepIndex;
+        let dataGrid = getGridInstance(this.workOrderStepGridContainer);
+        dataGrid.saveEditData().then(() => {
+            if (this.RowValidation(this.selectedStep, false)) {
+                this.newRec = this.selectedStepIndex;
 
-            //needed for only sending over edited records moving record edited and new rec checks to this method
-            this.selectedStep.operationStatus = this.selectedStep.altOperation == 'N' ? 'W' : 'A';
-            this.selectedStep.planApprovalStatus = this.domain.workInstructions.selectedWo.planNumber != 0 ? "NEW" : "APPROVED";
-            this.updateSaveStepsList(this.selectedStep);
+                //needed for only sending over edited records moving record edited and new rec checks to this method
+                this.selectedStep.operationStatus = this.selectedStep.altOperation == 'N' ? 'W' : 'A';
+                this.selectedStep.planApprovalStatus = this.domain.workInstructions.selectedWo.planNumber != 0 ? "NEW" : "APPROVED";
+                this.updateSaveStepsList(this.selectedStep);
 
-            // row edited. set approval status to NEW if PLAN NUMBER is populated
-            /*console.log(this.domain.workInstructions.selectedWo);
-            if (this.domain.workInstructions.selectedWo.planNumber) {
-                this.domain.workInstructions.header.approvalStatus = "NEW";
-            }*/
-        }
+                // row edited. set approval status to NEW if PLAN NUMBER is populated
+                /*console.log(this.domain.workInstructions.selectedWo);
+                if (this.domain.workInstructions.selectedWo.planNumber) {
+                    this.domain.workInstructions.header.approvalStatus = "NEW";
+                }*/
+            }
+        });
     }
 
     updateSaveStepsList(selectedStep) {
@@ -545,6 +547,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.selectedStep.RStatus = 'I';
         this.deletedStepRelationList.push(this.selectedStep);
         this.updateSaveStepsList(this.selectedStep);
+        this.clearUpdatedOpStepsList(this.selectedStep);
         this.opStepListGridData.splice(this.selectedStepIndex, 1);
         if (this.opStepListGridData.length > 0) {
             if (this.selectedStepIndex == 0) {
@@ -1840,6 +1843,19 @@ class WOOpStepRelController extends WorkInstructionController {
         dataGrid.cancelEditData();
         this.selectCopyStepsGridData = angular.copy(this.saveCopyStepsGridData);
         this.clearSelectedStep();
+    }
+
+    // Clean up updatedOpSteps before saving when a setp is added and deleted before saving.
+    clearUpdatedOpStepsList(selectedStep) {
+        if (this.isNullOrEmpty(selectedStep.gworkOrderOperStepsPk)) {
+            for (var i = 0; i < this.updatedOpSteps.length; i++) {
+                if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder &&
+                    this.updatedOpSteps[i].stepOrderSub == selectedStep.stepOrderSub) {
+                    this.updatedOpSteps.splice(i, 1);
+                    break;
+                }
+            }
+        }
     }
 }
 

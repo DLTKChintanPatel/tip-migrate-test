@@ -1,4 +1,4 @@
-// LINT_TAG 2EBE0A6D0B16A4BC006EEAC137FE034CA293B9FFE2D0DDA562D48335F214348A
+// LINT_TAG A77AC986C1A2741A8ED21A4152AA7F33551785340BD0B706C7EA0DDDC815E2EF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3727,19 +3727,19 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         // Nonserializes WO
                         //Proceed
-                        if (completeAll) {
-                            if (!this.priorStepOrdersIncomplete(groupManagementInfo)) {
+                        if (!this.priorStepOrdersIncomplete(groupManagementInfo, completeAll)) {
+                            if (completeAll) {
                                 this.getCompletionQty(completeAll);
                                 if (!this.completeAllOpenQtyValidation(this.completionQty)) {
                                     return;
                                 }
                                 this.completePartialModalClickOK(completeAll);
-                            }
-                        } else {
-                            if (!this.objectIsEmpty(groupManagementInfo)) {
-                                this.completePartialModalClickOK(completeAll, groupManagementInfo);
                             } else {
-                                this.completePartialModalOpen();
+                                if (!this.objectIsEmpty(groupManagementInfo)) {
+                                    this.completePartialModalClickOK(completeAll, groupManagementInfo);
+                                } else {
+                                    this.completePartialModalOpen();
+                                }
                             }
                         }
                     }
@@ -5494,7 +5494,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 "snsn":           minStepSn,
                                 "screenName":     "shopData"
                             };
-                            this.fetchTimeLapseGridInfoAndUpdateView(dataFetchParams, i);
+                            this.fetchTimeLapseGridInfoAndUpdateView(dataFetchParams, i, groupManagementInfo);
                         });
                     }
                     if (this.customDataCaptureView[i].elementType === 'customDataCalculation') {
@@ -8531,20 +8531,26 @@ class ShopFloorExecutionController extends ComponentController {
         this.$state.reload();
     }
 
-    isIncompletePriorStepOrder(operationStep, operationStepList) {
-        return (!this.isAlternateGroupComplete(operationStep, operationStepList) && (operationStep.operationStatus != "C" && operationStep.launchExternalType != "P"));
+    isIncompletePriorStepOrder(operationStep, operationStepList, completeAll) {
+        let stepNotComplete = false;
+        if (completeAll) {
+            stepNotComplete = (operationStep.operationStatus != "C");
+        } else {
+            stepNotComplete = (operationStep.operationStatus != "C" && operationStep.operationStatus != "S");
+        }
+        return (!this.isAlternateGroupComplete(operationStep, operationStepList, completeAll) && stepNotComplete && operationStep.launchExternalType != "P");
     }
 
-    isAlternateGroupComplete(operationStep, operationStepList) {
+    isAlternateGroupComplete(operationStep, operationStepList, completeAll) {
         let alternateGrp = operationStep.alternateGrp;
         if (alternateGrp === null || alternateGrp === undefined) {
             return false;
         }
-        let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && operation.operationStatus === "C");
+        let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && (operation.operationStatus === "C" || (!completeAll && operation.operationStatus === "S")));
         return !!completedAlternateOperation;
     }
 
-    priorStepOrdersIncomplete(groupManagementInfo) {
+    priorStepOrdersIncomplete(groupManagementInfo, completeAll) {
         // let deferred = this.$q.defer();
         let row = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord : groupManagementInfo;
         let gridData = this.objectIsEmpty(groupManagementInfo) ? this.domain.originalOperationGridData : groupManagementInfo.allOpStepsForWo;
@@ -8553,7 +8559,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" && row.operationStatus != "C") {
             let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
             for (let i = 0; i < selectedRowIndex; i++) {
-                if (this.isIncompletePriorStepOrder(gridData[i], gridData) && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp)) {
+                if (this.isIncompletePriorStepOrder(gridData[i], gridData, completeAll) && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp)) {
                     incompleteOperation = gridData[i].operationCode;
                     failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
                     // break;
@@ -9782,11 +9788,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 let preventIfPriorIncomplete = (this.objectIsEmpty(groupManagementInfo)) ? self.domain.currentOperationInfo.operation.preventIfPriorIncomplete : groupManagementInfo.preventIfPriorIncomplete;
                 if (preventIfPriorIncomplete == "T" && data.data.failedOpList.length > 0) {
-                    for (let failedOp of data.data.failedOpList) {
-                        for (let serial of failedOp.serialList) {
-                            this.domain.failedOpSerialNumbers[serial.serialNumber] = true;
-                        }
-                    }
+                    this.setFailedOpSerialNumbers(data.data.failedOpList);
                 } else {
                     for (let serialNumber of data.data.openNcList) {
                         this.domain.openNcSerialNumbers[serialNumber] = true;
@@ -12203,7 +12205,7 @@ class ShopFloorExecutionController extends ComponentController {
                             //Refresh time lapse data element to have datetime row fields populated correctly for shop data modal
                             //when batch are automatically created for singlw qty work order
                             if (this.orderQty && this.orderQty == 1 && this.timeLapseGridFetchInfon && this.timeLapseGridFetchInfo.screenName === "shopData") {
-                                this.fetchTimeLapseGridInfoAndUpdateView(this.timeLapseGridFetchInfo, this.timeLapseGridFetchInfo.timeLapseElemIdx);
+                                this.fetchTimeLapseGridInfoAndUpdateView(this.timeLapseGridFetchInfo, this.timeLapseGridFetchInfo.timeLapseElemIdx, groupManagementInfo);
                             }
                         }
                     }
@@ -12491,7 +12493,7 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#timeLapseSerializedBatchSelectPrompt').modal('show');
     }
 
-    updateTimeLapseView(customElements, saveDataFromDb, elementToSaveDataObject) {
+    updateTimeLapseView(customElements, saveDataFromDb, elementToSaveDataObject, groupManagemetnInfo) {
         let tempTimeLapseBatchData = null;
         if (this.domain.currentSelectedBatch && this.domain.currentSelectedBatch.batchNumber) {
             tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData.timeLapseOperationDataList.find(x => x.batchNumber === this.domain.currentSelectedBatch.batchNumber);
@@ -12510,7 +12512,17 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.currentSelectedTimeLapseBatchRecord = null;
         }
         this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData.attribute);
-        this.timeLapseInfoGridDataCollection[customElements[this.domain.timeLapseElementIndex].elementId] = tempTimeLapseBatchData.gridRows || [];
+        this.timeLapseInfoGridDataCollection[customElements[this.domain.timeLapseElementIndex].elementId] = [];
+
+        //if same operation code and same time lapse segment combination being used in multiple instructions, then there will be multiple
+        //opTimeLapseData record which needs to be filtered out
+        let currentOpStepRec = this.objectIsEmpty(groupManagemetnInfo) ? this.domain.currentOperationInfo.woOperationStepRecord : groupManagemetnInfo;
+        let timeLapseGridRow = tempTimeLapseBatchData.gridRows.find(record => record.stepOrder == currentOpStepRec.stepOrder
+            && record.subStepOrder == currentOpStepRec.stepOrderSub
+            && (this.isNullOrEmpty(record.batchNumber) || record.batchNumber == this.domain.currentSelectedBatch.batchNumber));
+        if (!this.objectIsEmpty(timeLapseGridRow)) {
+            this.timeLapseInfoGridDataCollection[customElements[this.domain.timeLapseElementIndex].elementId].push(timeLapseGridRow);
+        }
 
         //After rendering time lapse element, need to populate fields with already saved data value
         if (saveDataFromDb && this.domain.currentSelectedBatch
@@ -14804,6 +14816,7 @@ class ShopFloorExecutionController extends ComponentController {
 
             const div = document.createElement('div');
             div.className = 'col-md-12';
+            this.removeDeleteButtonFromSpecInst(this.memoText);
             div.innerHTML = this.memoText;
             if (document.getElementById('opInstDivGroupManagement')) {
                 document.getElementById('opInstDivGroupManagement').innerHTML = "";
@@ -14927,7 +14940,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     this.domain.timeLapseElementIndex = this.customDataCaptureInstView.indexOf(element);
                                     this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
                                     this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
-                                    this.updateTimeLapseView(this.customDataCaptureInstView, this.customInstElementsDataFromDb, this.customElementData);
+                                    this.updateTimeLapseView(this.customDataCaptureInstView, this.customInstElementsDataFromDb, this.customElementData, groupManagementInfo);
                                 }
                             }
                         });
@@ -16503,7 +16516,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    fetchTimeLapseGridInfoAndUpdateView(dataFetchParams, timeLapseElemIdx) {
+    fetchTimeLapseGridInfoAndUpdateView(dataFetchParams, timeLapseElemIdx, groupManagementInfo) {
         this.shopFloorExecutionService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -16515,7 +16528,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.domain.timeLapseElementIndex = timeLapseElemIdx;
                     this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
                     this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
-                    this.updateTimeLapseView(this.customDataCaptureView, this.customElementsDataFromDb, this.customElementData);
+                    this.updateTimeLapseView(this.customDataCaptureView, this.customElementsDataFromDb, this.customElementData, groupManagementInfo);
                 }
             }
         });
@@ -16743,6 +16756,38 @@ class ShopFloorExecutionController extends ComponentController {
             return false;
         }
         return true;
+    }
+
+    setFailedOpSerialNumbers(failedOpList) {
+        let latestStartedOperation = null;
+        let gridData = angular.copy(this.domain.originalOperationGridData);
+        let row = this.domain.currentOperationInfo.woOperationStepRecord;
+
+        gridData.sort((a, b) => {
+            if (a.stepOrder == b.stepOrder) {
+                return a.stepOrderSub < b.stepOrderSub ? -1 : 1;
+            } else {
+                return a.stepOrder < b.stepOrder ? -1 : 1;
+            }
+        });
+
+        let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
+
+        for (let i = selectedRowIndex - 1; i >= 0; i--) {
+            if (gridData[i].operationStatus == 'S') {
+                latestStartedOperation = gridData[i];
+                break;
+            }
+        }
+
+        if (latestStartedOperation != null) {
+            let latestFailedOp = failedOpList.find(element => element.stepOrder == latestStartedOperation.stepOrder && element.stepOrderSub == latestStartedOperation.stepOrderSub);
+            if (latestFailedOp != null) {
+                latestFailedOp.serialList.forEach(serial => {
+                    this.domain.failedOpSerialNumbers[serial.serialNumber] = true;
+                });
+            }
+        }
     }
 }
 
