@@ -1,4 +1,4 @@
-// LINT_TAG 121C0DE403B4604239FE38DCC2DA599BBC655C910964D62362C0EEDFA8BAA395
+// LINT_TAG 19E0EC7C3E6F0947E13C03FCE603E043F164FF8AAEE6DEDA09B5E3C54B2F78BC
 'use strict';
 import $log from 'hlog';
 
@@ -120,12 +120,6 @@ class smRatingHistoryService {
                 "alignment": 'center',
                 "dataField": 'riDelivery',
                 "caption":   lang.RI_DELIVERY_RATING,
-                "minWidth":  100
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dpmo',
-                "caption":   lang.DPM_OVERALL_RATING,
                 "minWidth":  100
             },
             {
