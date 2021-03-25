@@ -698,8 +698,11 @@ public class ManufacturingPlanService {
 //            response.setMessage("A_PLAN_EXISTS_FOR_THIS_ROUTE");
 //            return response;
 //        }
-        
-        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
+
+        long planNumber = ((req.getPlanNumber() != null) ? req.getPlanNumber() : 0L);
+        long planRevision = ((req.getPlanRevision() != null) ? req.getPlanRevision() : 0L);
+
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
         if(req.isOverwritePlanAlternate()) {
             plan.setAlternate(routeCode.getAlternate());
         }
@@ -739,8 +742,6 @@ public class ManufacturingPlanService {
                 req.getRouteCode().getMrpRouteRev(),
                 req.getRouteCode().getAlternate());
         List<Object> saveObjectList = new ArrayList<>();
-        Long planNumber = req.getPlanNumber();
-        Long planRevision = req.getPlanRevision();
 
         for (GRouteOperationSteps step : steps) {
             if("N/A".equals(step.getOperationCode())) {
@@ -801,8 +802,8 @@ public class ManufacturingPlanService {
             step.setPlanRevision(planRevision);
         }
 
-        routeCode.setPlanNumber(req.getPlanNumber()== null ? 0: req.getPlanNumber().longValue());
-        routeCode.setPlanRevision(req.getPlanRevision()== null ? 0: req.getPlanRevision().longValue());
+        routeCode.setPlanNumber(planNumber);
+        routeCode.setPlanRevision(planRevision);
         routeCode.setPlanApprovalStatus("NEW");
         
         RoutingUpdateRequestDTO applyReqDto = new RoutingUpdateRequestDTO();
