@@ -12,7 +12,8 @@ package com.tiptech.tipqadatamodel.dto;
 public class LabelValuePairDTO {
     private String fieldLabel;
     private String fieldValue;
-    
+    private String fieldType;
+
     public  LabelValuePairDTO() {
 
     }
@@ -22,6 +23,11 @@ public class LabelValuePairDTO {
         this.fieldValue = fieldValue;
     }
 
+    public LabelValuePairDTO(String fieldLabel, String fieldValue, String fieldType) {
+        this.fieldLabel = fieldLabel;
+        this.fieldValue = fieldValue;
+        this.fieldType = fieldType;
+    }
 
     public String getFieldLabel() {
         return fieldLabel;
@@ -38,6 +44,12 @@ public class LabelValuePairDTO {
     public void setFieldValue(String fieldValue) {
         this.fieldValue = fieldValue;
     }
-    
-    
+
+    public String getFieldType() {
+        return fieldType;
+    }
+
+    public void setFieldType(String fieldType) {
+        this.fieldType = fieldType;
+    }
 }
