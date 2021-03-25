@@ -53,7 +53,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12">
-            <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || vm.preventPriorCompleteForOperationSteps(vm.domain.workInstructions.selectedOperationStep)))" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER_NOTES, 'Step_Order_Notes')"></textarea>
+            <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || vm.preventPriorCompleteForOperationSteps(vm.domain.workInstructions.selectedOperationStep))) || vm.isScreenReadOnly" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER_NOTES, 'Step_Order_Notes')"></textarea>
         </div>
     </div>
     <div class="row">
