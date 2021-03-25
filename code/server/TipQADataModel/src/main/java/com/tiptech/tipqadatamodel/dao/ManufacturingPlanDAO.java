@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -605,6 +606,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         sql.append("        AND EXT.SPEC_INST_REV = 1");
+        sql.append("        AND A.WORK_ORDER = 'N/A'");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
@@ -629,7 +631,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return specificInstructions;
     }
     
-    public List<SnSpecInstructions> getSpecificInstructiosForPlan(long planNumber, long planRevision, List<String> businessUnitList) {
+    public List<SnSpecInstructions> getSpecificInstructiosForPlan(long planNumber, long planRevision, List<String> businessUnitList, boolean filterWoAssociatedInstruction, String substituteWo) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
@@ -644,7 +646,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
-        sql.append("        AND A.R_STATUS = 'A'");
+        if(filterWoAssociatedInstruction) {
+            sql.append("        AND A.WORK_ORDER = '" + substituteWo +"'");    //Manufacturing plan report should not have work order specific instruction
+        }
+        sql.append("        AND A.R_STATUS = 'A' ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);

@@ -7,6 +7,7 @@ import java.util.List;
 public class SpecificInstructionEditorDTO {
 
     private String text;
+    private String htmlTable;
     private BufferedImage image;
     private List<DataSegmentTypeReportDTO> dataSegmentTypesDTO;
 
@@ -24,6 +25,14 @@ public class SpecificInstructionEditorDTO {
 
     public void setImage(BufferedImage image) {
         this.image = image;
+    }
+
+    public String getHtmlTable() {
+        return htmlTable;
+    }
+
+    public void setHtmlTable(String htmlTable) {
+        this.htmlTable = htmlTable;
     }
 
     public List<DataSegmentTypeReportDTO> getDataSegmentTypesDTO() {
