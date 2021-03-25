@@ -583,10 +583,12 @@ class IpInspectController extends ComponentController {
     setConditionalValues () {
         this.myType = this.getIPType( this.newRec.typeCode );
 
-        if ( this.myType && this.myType.defaultManProcRefToWo === 'T' ) {
-            this.newRec.mfgProcessRef = this.newRec.workOrder;
-        } else {
-            this.newRec.mfgProcessRef = "";
+        if ( this.newRec.mfgProcessRef == null ||  this.newRec.mfgProcessRef == "") {
+            if ( this.myType && this.myType.defaultManProcRefToWo === 'T' ) {
+                this.newRec.mfgProcessRef = this.newRec.workOrder;
+            } else {
+                this.newRec.mfgProcessRef = "";
+            }
         }
     }
 
