@@ -1,4 +1,4 @@
-// LINT_TAG BFCD7321C0810983A9949D546E67D7178ACE7B54DB0A7C59CAF1302A109C70
+// LINT_TAG A77AC986C1A2741A8ED21A4152AA7F33551785340BD0B706C7EA0DDDC815E2EF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3727,19 +3727,19 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         // Nonserializes WO
                         //Proceed
-                        if (completeAll) {
-                            if (!this.priorStepOrdersIncomplete(groupManagementInfo)) {
+                        if (!this.priorStepOrdersIncomplete(groupManagementInfo, completeAll)) {
+                            if (completeAll) {
                                 this.getCompletionQty(completeAll);
                                 if (!this.completeAllOpenQtyValidation(this.completionQty)) {
                                     return;
                                 }
                                 this.completePartialModalClickOK(completeAll);
-                            }
-                        } else {
-                            if (!this.objectIsEmpty(groupManagementInfo)) {
-                                this.completePartialModalClickOK(completeAll, groupManagementInfo);
                             } else {
-                                this.completePartialModalOpen();
+                                if (!this.objectIsEmpty(groupManagementInfo)) {
+                                    this.completePartialModalClickOK(completeAll, groupManagementInfo);
+                                } else {
+                                    this.completePartialModalOpen();
+                                }
                             }
                         }
                     }
@@ -8531,20 +8531,26 @@ class ShopFloorExecutionController extends ComponentController {
         this.$state.reload();
     }
 
-    isIncompletePriorStepOrder(operationStep, operationStepList) {
-        return (!this.isAlternateGroupComplete(operationStep, operationStepList) && (operationStep.operationStatus != "C" && operationStep.launchExternalType != "P"));
+    isIncompletePriorStepOrder(operationStep, operationStepList, completeAll) {
+        let stepNotComplete = false;
+        if (completeAll) {
+            stepNotComplete = (operationStep.operationStatus != "C");
+        } else {
+            stepNotComplete = (operationStep.operationStatus != "C" && operationStep.operationStatus != "S");
+        }
+        return (!this.isAlternateGroupComplete(operationStep, operationStepList, completeAll) && stepNotComplete && operationStep.launchExternalType != "P");
     }
 
-    isAlternateGroupComplete(operationStep, operationStepList) {
+    isAlternateGroupComplete(operationStep, operationStepList, completeAll) {
         let alternateGrp = operationStep.alternateGrp;
         if (alternateGrp === null || alternateGrp === undefined) {
             return false;
         }
-        let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && operation.operationStatus === "C");
+        let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && (operation.operationStatus === "C" || (!completeAll && operation.operationStatus === "S")));
         return !!completedAlternateOperation;
     }
 
-    priorStepOrdersIncomplete(groupManagementInfo) {
+    priorStepOrdersIncomplete(groupManagementInfo, completeAll) {
         // let deferred = this.$q.defer();
         let row = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord : groupManagementInfo;
         let gridData = this.objectIsEmpty(groupManagementInfo) ? this.domain.originalOperationGridData : groupManagementInfo.allOpStepsForWo;
@@ -8553,7 +8559,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" && row.operationStatus != "C") {
             let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
             for (let i = 0; i < selectedRowIndex; i++) {
-                if (this.isIncompletePriorStepOrder(gridData[i], gridData) && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp)) {
+                if (this.isIncompletePriorStepOrder(gridData[i], gridData, completeAll) && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp)) {
                     incompleteOperation = gridData[i].operationCode;
                     failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
                     // break;
