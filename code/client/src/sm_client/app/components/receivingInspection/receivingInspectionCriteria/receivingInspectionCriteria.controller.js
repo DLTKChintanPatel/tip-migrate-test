@@ -1,4 +1,4 @@
-// LINT_TAG 971533750C35B0EA10A7DD1537F8AB05D22A9CCFE5C5B42BC50CB9DD0FDBBB21
+// LINT_TAG 460903439D70F6D90D205F5003092089106082FC726627F3A36FD2ECCA64038A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -512,7 +512,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     getListGridConfig(self) {
         self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain, !(this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.inspStatus != 'W'));
+        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain, !(this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.inspStatus != 'W'), self);
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
             "mode": 'infinite'
@@ -3556,6 +3556,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     machineModalClickCancel() {
         this.isInPollingMode = false;
+    }
+
+    calculateCellValueForDefectCode(defectCode, businessUnit) {
+        if (!this.isNullOrUndefined(this.inspectionData.defectCodes)) {
+            let defectCodeData = this.inspectionData.defectCodes.filter(item => item.defectCode == defectCode && item.businessUnit == businessUnit);
+            return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
+        }
     }
 }
 

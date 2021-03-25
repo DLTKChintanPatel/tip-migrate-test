@@ -1,4 +1,4 @@
-// LINT_TAG 61258F9A21198FF86817448C11DBB970C06AD6D5C310DE30F2E1F96163463CEE
+// LINT_TAG E0B25CEC046C0E1074B921904E2A71C92FAA160BDAE57286BBE075E4C3D16B87
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -296,7 +296,7 @@ class IpInspectInspectController extends IpInspectController {
     getGridConfig ( lang ) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectService.getIpInspectInspectionColumns( lang, this.ipType, this.inspectionData.ipRec, this.domain.inspectDetails.ipPwadmin, this.$scope, this.$compile);
+        gridConfig.columns = this.ipInspectService.getIpInspectInspectionColumns( lang, this.ipType, this.inspectionData.ipRec, this.domain.inspectDetails.ipPwadmin, this.$scope, this.$compile, self);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
@@ -3372,6 +3372,13 @@ class IpInspectInspectController extends IpInspectController {
 
     machineModalClickCancel() {
         this.isInPollingMode = false;
+    }
+
+    calculateCellValueForDefectCode(defectCode, businessUnit) {
+        if (!this.isNullOrUndefined(this.inspectionData.defectCodeList)) {
+            let defectCodeData = this.inspectionData.defectCodeList.filter(item => item.defectCode == defectCode && item.businessUnit == businessUnit);
+            return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
+        }
     }
 }
 
