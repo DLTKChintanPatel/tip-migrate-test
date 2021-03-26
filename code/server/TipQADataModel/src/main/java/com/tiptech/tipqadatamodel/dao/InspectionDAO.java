@@ -1,4 +1,4 @@
-// LINT_TAG 7A3B8137C06372B16E810E8E2A00203452FE8F7F5F9F122C0D44BE7A4E823944
+// LINT_TAG ACCD5628A7D2A08EA201517FD016668680458B7EB5344EBC523BD0C92F1D9303
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -64,7 +64,6 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
@@ -4030,6 +4029,15 @@ public class InspectionDAO extends BaseDAO {
 
         int result = query.executeUpdate();
         return result;
+    }
+
+    public List<IpResult> getIpResultPerNcsn(Session session, long ncsn, String businessUnit) {
+        Criteria cr = session.createCriteria(IpResult.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("childNcsn", ncsn));
+
+        List<IpResult> ipResults = cr.list();
+        return ipResults;
     }
 
     public List<ProcessCodeIPCriteriaDTO> getProcessCodeIpCritria(String[] processCodes, List<String> buList) {

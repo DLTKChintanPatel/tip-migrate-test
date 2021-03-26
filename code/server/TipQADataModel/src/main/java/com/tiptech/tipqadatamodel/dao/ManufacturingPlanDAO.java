@@ -1,4 +1,4 @@
-// LINT_TAG E55A34C265DFB6DE652C1E25910B2A4477EFE0BFD774681E8DD90F2693F3E17A
+// LINT_TAG A358CA5AD25DC27C0DAAE5FE7EB248304AFE2963103F371E84BA2FCBC56BE08C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -20,7 +20,6 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
-import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

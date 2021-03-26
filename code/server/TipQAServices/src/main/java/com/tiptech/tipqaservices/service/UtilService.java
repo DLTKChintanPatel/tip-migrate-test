@@ -1,4 +1,4 @@
-// LINT_TAG 73AD6812B9B73B00E6E7D7C466B911FA9154FA8108FA8971BD5B4F4E977B39D1
+// LINT_TAG 828B9EF363C3F8D9EAC7CF569CD7F1310A4F5A587CFAA584756D8028E8CBDAA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,7 +36,6 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -183,7 +182,7 @@ public class UtilService {
             if (isImage || customElementId != null) {
                 if(startIndex != matcher.start()) {
                     String text = getSubHtmlText(htmlText, startIndex, matcher.start(), openedTagNames, prefix);
-                    if(!StringHelper.isNullorEmpty(text) && text.contains("<table")) {
+                    if(!isNullorEmpty(text) && text.contains("<table")) {
                         List<MemoTextForReportDTO> htmlTables = splitHtmlTables(text);
                         memoTextForReportDTOList.addAll(htmlTables);
                     } else {
@@ -214,7 +213,7 @@ public class UtilService {
 
         if (startIndex < htmlText.length()) {
             String text = getSubHtmlText(htmlText, startIndex, htmlText.length(), openedTagNames, prefix);
-            if(!StringHelper.isNullorEmpty(text) && text.contains("<table")) {
+            if(!isNullorEmpty(text) && text.contains("<table")) {
                 List<MemoTextForReportDTO> htmlTables = splitHtmlTables(text);
                 memoTextForReportDTOList.addAll(htmlTables);
             } else {

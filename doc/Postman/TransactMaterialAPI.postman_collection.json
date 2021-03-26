@@ -1,0 +1,46 @@
+{
+	"info": {
+		"_postman_id": "028278b9-9ec1-471f-99a1-152af5a6a5dc",
+		"name": "TransactMaterialAPI",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/tcm/saveOrUpdateInventory",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"inventory\": {\r\n        \"inventoryItemNumber\": \"M1-26467/2\",\r\n        \"lotCode\": \"M1-26467\",\r\n        \"container\": \"2\",\r\n        \"inventoryStatus\": \"INVENTORY STATUS IN\",\r\n        \"toolNum\": \"FLOOR\",\r\n        \"poNumber\": \"7753\",\r\n        \"dateOfInventory\": \"01/20/2021\",\r\n        \"receivedBy\": \"jmw\",\r\n        \"receiverNumber\": \"M1-26467-2\",\r\n        \"requalificationPerformed\": 0,\r\n        \"inspectedBy\": \"jmw\",       \r\n        \"attachmentGrp\": null,\r\n        \"revision\": 19,\r\n        \"revisedBy\": \"admin\",\r\n        \"dateRevised\": \"03/22/2021 17:44:26.000\",\r\n        \"receiverDisposition\": \"A\",\r\n        \"certificateNumber\": null,\r\n        \"preReleaseNumber\": \"\",\r\n        \"businessUnit\": \"PRD\",        \r\n        \"shelfLifeExpirationDate\": \"01/20/2022\",\r\n        \"poLine\": 1,\r\n        \"poReleaseNum\": 0,\r\n        \"dateReceiverCompleted\": \"01/20/2021 06:17:57.000\",\r\n        \"remainingRoomMinutes\": 400,        \r\n        \"workOrder\": null,\r\n        \"containerOpened\": \"F\",\r\n        \"dateContainerOpened\": null,\r\n        \"shelfLifeWipExpirationDate\": null,\r\n        \"partNumber\": \"10071807-050\",\r\n        \"partBuyer\": null,\r\n        \"partPlanner\": null,\r\n        \"roomLifeMinutes\": 400,\r\n        \"requalificationLimit\": 0,\r\n        \"mslLevel\": \"1\",\r\n        \"msdsNumber\": null,\r\n        \"shelfLifeDaysWip\": null,\r\n        \"shelfLifeWarningDays\": 100,\r\n        \"roomLifeWarningMinutes\": 100,\r\n        \"coolerLifeMinutes\": null,\r\n        \"coolerLifeWarningMinutes\": null,\r\n        \"contract\": null,\r\n        \"project\": null,\r\n        \"priorityRating\": null,\r\n        \"manufactureDate\": null,\r\n        \"supplier\": \"1014\",\r\n        \"lifeLimitDays\": 0,\r\n        \"lifeLimitExpDate\": null,\r\n        \"partDesc\": null,\r\n        \"supplierName\": null,\r\n        \"rStatus\": \"A\"\r\n    },\r\n    \"businessUnit\": \"PRD\",\r\n    \"isNew\": false\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/tcm/saveOrUpdateInventory",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"tcm",
+						"saveOrUpdateInventory"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

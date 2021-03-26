@@ -1,4 +1,4 @@
-// LINT_TAG AD65AD16B2F16E9C945D5176EE34806DB155EC83A7374FD733217B83CD802FAE
+// LINT_TAG 28147F417BDF0BEF792CFFF6341F5CD7FF91B0F3B08622766FF197707F204413
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -272,5 +272,13 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<GtPreventMaintenance> pmRecords = queryList(GtPreventMaintenance.class, conditions);
         return pmRecords;
+    }
+
+    public List<GtPreventMaintenance> getGtPreventMaintenancePerNcsn(Session session, long ncsn, String businessUnit) {
+        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        List <GtPreventMaintenance> list = cr.list();
+        return list;
     }
 }

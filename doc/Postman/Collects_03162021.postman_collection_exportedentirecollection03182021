@@ -1,0 +1,2732 @@
+{
+	"info": {
+		"_postman_id": "c18361be-c1b0-4e34-9562-006bb728a85d",
+		"name": "Collects_03162021",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "42098",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": ""
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/getVersionInfo",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/getVersionInfo",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"getVersionInfo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/login",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInVzZXJJZCI6IjEiLCJyb2xlIjoiVVNFUiJ9.lYD3xAikwbB-sOFESoKhNnHRKPyurrNyH7WPKSzhzZk",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"loginId\": \"njp\",\n\t\"password\" : \"njp\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/generateToken",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"loginId\" : \"njp\",\n\t\"expirationDate\" : \"05/08/2022\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/generateToken",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"generateToken"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/sfe/getClockData",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"workOrder\": \"10.3.19.3\",\n\t\"businessUnit\": \"ORA\",\n    \"startDate\": \"10/02/2019\",\n    \"endDate\": \"10/22/2019\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/sfe/getClockData",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"sfe",
+						"getClockData"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/tcm/saveTcmTransactionOutRecord",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwcmVkIn0.0WFErDFVWZzRmBzL4sfqQWhVI9TAZrR5HDIwVH60q30",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"allocationStatus\": \"\",\n\t\"businessUnit\": \"PRD\",\n\t\"containerTransacCB\": \"T\",\n\t\"transactionType\" : \"Inventory\",\n\t\"workOrder\": null,\n\t\"inventoryList\": [\n\t\t{\n\t\t\t\"inventoryItemNumber\": \"INV_LOT/1\",\n\t\t\t\"partNumber\": \"MK-LOT\"\n\t\t}\n\t],\n\t\"inventoryStatus\": \"OUT/OPEN\",\n\t\"locationCode\": \"LOCATION1\",\n\t\"loginId\": \"njp\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/tcm/saveTcmTransactionOutRecord",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"tcm",
+						"saveTcmTransactionOutRecord"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "JWTTest",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\n}"
+				},
+				"url": {
+					"raw": "http://10.0.1.41:8080/TipQAWeb/api/generateToken",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"41"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"generateToken"
+					]
+				},
+				"description": "Login"
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					},
+					{
+						"warning": "This is a duplicate header and will be overridden by the Authorization header generated by Postman.",
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInVzZXJJZCI6IjEiLCJyb2xlIjoiVVNFUiJ9.Mv8gAzNVhhjlXTKzBbmKXacbF4pTQ3YBRxbjy87mLtY",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"loginId\" : \"mlh\",\n\t\"password\" : \"mlh\"\n}"
+				},
+				"url": {
+					"raw": "http://10.0.1.41:8080/TipQAWeb/api/login",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"41"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"login"
+					]
+				},
+				"description": "Login"
+			},
+			"response": []
+		},
+		{
+			"name": "Create Or Update NC",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInVzZXJJZCI6IjEiLCJyb2xlIjoiVVNFUiJ9.Mv8gAzNVhhjlXTKzBbmKXacbF4pTQ3YBRxbjy87mLtY",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"nonconformance\":{\"supplierList\":[],\"docPriorityList\":[\"\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\"],\"fracasIdentifierList\":[\"\"],\"partCriticalityList\":[\"\"],\"ncInspector\":\"ajg\",\"ncDateCreat\":\"10/10/2018\",\"customerNumber\":null,\"ncStatus\":\"NEW\",\"dueDate\":null,\"releaseNum\":0,\"ncSummary\":\"Test NC Summary\",\"ncLotQty\":10,\"ncQtyNc\":10,\"businessUnit\":\"CP7\",\"ncType\":\"NC\",\"ncTypeRev\":2},\"loginId\":\"ajg\",\"businessUnit\":\"CP7\",\"isNcCreating\":true,\"isNcUpdating\":false,\"paDateCheckedStatus\":null,\"isPaCommentsUpdating\":false,\"ncsn\":0,\"isSerialized\":true,\"isLotControlled\":false,\"userAcceptedAllWarnings\":false,\"serialMaster\":[{\"businessUnit\":\"CP7\",\"transactSn\":0,\"serialNumber\":\"SNWO101018001\",\"dateCode\":null,\"heatCode\":null,\"lotCode\":null,\"quantity\":1,\"modLinkTransactSn\":null,\"modLinkFrom\":null},{\"businessUnit\":\"CP7\",\"transactSn\":0,\"serialNumber\":\"SNWO101018002\",\"dateCode\":null,\"heatCode\":null,\"lotCode\":null,\"quantity\":1,\"modLinkTransactSn\":null,\"modLinkFrom\":null},{\"businessUnit\":\"CP7\",\"transactSn\":0,\"serialNumber\":\"SNWO101018003\",\"dateCode\":null,\"heatCode\":null,\"lotCode\":null,\"quantity\":1,\"modLinkTransactSn\":null,\"modLinkFrom\":null},{\"businessUnit\":\"CP7\",\"transactSn\":0,\"serialNumber\":\"SNWO101018004\",\"dateCode\":null,\"heatCode\":null,\"lotCode\":null,\"quantity\":1,\"modLinkTransactSn\":null,\"modLinkFrom\":null},{\"businessUnit\":\"CP7\",\"transactSn\":0,\"serialNumber\":\"SNWO101018005\",\"dateCode\":null,\"heatCode\":null,\"lotCode\":null,\"quantity\":1,\"modLinkTransactSn\":null,\"modLinkFrom\":null},{\"businessUnit\":\"CP7\",\"transactSn\":0,\"serialNumber\":\"SNWO101018006\",\"dateCode\":null,\"heatCode\":null,\"lotCode\":null,\"quantity\":1,\"modLinkTransactSn\":null,\"modLinkFrom\":null},{\"businessUnit\":\"CP7\",\"transactSn\":0,\"serialNumber\":\"SNWO101018007\",\"dateCode\":null,\"heatCode\":null,\"lotCode\":null,\"quantity\":1,\"modLinkTransactSn\":null,\"modLinkFrom\":null},{\"businessUnit\":\"CP7\",\"transactSn\":0,\"serialNumber\":\"SNWO101018008\",\"dateCode\":null,\"heatCode\":null,\"lotCode\":null,\"quantity\":1,\"modLinkTransactSn\":null,\"modLinkFrom\":null},{\"businessUnit\":\"CP7\",\"transactSn\":0,\"serialNumber\":\"SNWO101018009\",\"dateCode\":null,\"heatCode\":null,\"lotCode\":null,\"quantity\":1,\"modLinkTransactSn\":null,\"modLinkFrom\":null},{\"businessUnit\":\"CP7\",\"transactSn\":0,\"serialNumber\":\"SNWO101018010\",\"dateCode\":null,\"heatCode\":null,\"lotCode\":null,\"quantity\":1,\"modLinkTransactSn\":null,\"modLinkFrom\":null}]}"
+				},
+				"url": {
+					"raw": "http://10.0.1.41:8080/TipQAWeb/api/nc/createOrUpdateNC",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"41"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"nc",
+						"createOrUpdateNC"
+					]
+				},
+				"description": "Create NC"
+			},
+			"response": [
+				{
+					"name": "createnc",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/views//index.spa.html?atRework= \"N\",&businessUnit= \"ORA\",\t&operation= \"ASSY\",&orderNum= \"287416\",&stepOrder= \"10\",&subStepOrder= \"2\",&serials=  ['AJG1-0001'],&lotQty= \"1\",&buyer= null,&commodity= null,&contract= null,&customerNum= null,&drawingNum= null,&drawingRev= null,&factory= \"FAC1\",&inspectionQty= null,&location= \"\",&loginID= \"ajg\",&ncQty= null,&ncType= 'GE',&partCost= null,&partNum= null,&partRev= null,&planner= null,&priority= null,&programCode= \"PROGRAM1\",&project= null,&summary= null,&supplierPart= null,&workCenter= \"WC100\"#/app/Nonconformances/Create?atRework= \"N\",&businessUnit= \"ORA\",\t&operation= \"ASSY\",&orderNum= \"287416\",&stepOrder= \"10\",&subStepOrder= \"2\",&serials=  ['AJG1-0001'],&lotQty= \"1\",&buyer= null,&commodity= null,&contract= null,&customerNum= null,&drawingNum= null,&drawingRev= null,&factory= \"FAC1\",&inspectionQty= null,&location= \"\",&loginID= \"ajg\",&ncQty= null,&ncType= 'GE',&partCost= null,&partNum= null,&partRev= null,&planner= null,&priority= null,&programCode= \"PROGRAM1\",&project= null,&summary= null,&supplierPart= null,&workCenter= \"WC100\"",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"views",
+								"",
+								"index.spa.html"
+							],
+							"query": [
+								{
+									"key": "atRework",
+									"value": " \"N\","
+								},
+								{
+									"key": "businessUnit",
+									"value": " \"ORA\",\t"
+								},
+								{
+									"key": "operation",
+									"value": " \"ASSY\","
+								},
+								{
+									"key": "orderNum",
+									"value": " \"287416\","
+								},
+								{
+									"key": "stepOrder",
+									"value": " \"10\","
+								},
+								{
+									"key": "subStepOrder",
+									"value": " \"2\","
+								},
+								{
+									"key": "serials",
+									"value": "  ['AJG1-0001'],"
+								},
+								{
+									"key": "lotQty",
+									"value": " \"1\","
+								},
+								{
+									"key": "buyer",
+									"value": " null,"
+								},
+								{
+									"key": "commodity",
+									"value": " null,"
+								},
+								{
+									"key": "contract",
+									"value": " null,"
+								},
+								{
+									"key": "customerNum",
+									"value": " null,"
+								},
+								{
+									"key": "drawingNum",
+									"value": " null,"
+								},
+								{
+									"key": "drawingRev",
+									"value": " null,"
+								},
+								{
+									"key": "factory",
+									"value": " \"FAC1\","
+								},
+								{
+									"key": "inspectionQty",
+									"value": " null,"
+								},
+								{
+									"key": "location",
+									"value": " \"\","
+								},
+								{
+									"key": "loginID",
+									"value": " \"ajg\","
+								},
+								{
+									"key": "ncQty",
+									"value": " null,"
+								},
+								{
+									"key": "ncType",
+									"value": " 'GE',"
+								},
+								{
+									"key": "partCost",
+									"value": " null,"
+								},
+								{
+									"key": "partNum",
+									"value": " null,"
+								},
+								{
+									"key": "partRev",
+									"value": " null,"
+								},
+								{
+									"key": "planner",
+									"value": " null,"
+								},
+								{
+									"key": "priority",
+									"value": " null,"
+								},
+								{
+									"key": "programCode",
+									"value": " \"PROGRAM1\","
+								},
+								{
+									"key": "project",
+									"value": " null,"
+								},
+								{
+									"key": "summary",
+									"value": " null,"
+								},
+								{
+									"key": "supplierPart",
+									"value": " null,"
+								},
+								{
+									"key": "workCenter",
+									"value": " \"WC100\""
+								}
+							],
+							"hash": "/app/Nonconformances/Create?atRework= \"N\",&businessUnit= \"ORA\",\t&operation= \"ASSY\",&orderNum= \"287416\",&stepOrder= \"10\",&subStepOrder= \"2\",&serials=  ['AJG1-0001'],&lotQty= \"1\",&buyer= null,&commodity= null,&contract= null,&customerNum= null,&drawingNum= null,&drawingRev= null,&factory= \"FAC1\",&inspectionQty= null,&location= \"\",&loginID= \"ajg\",&ncQty= null,&ncType= 'GE',&partCost= null,&partNum= null,&partRev= null,&planner= null,&priority= null,&programCode= \"PROGRAM1\",&project= null,&summary= null,&supplierPart= null,&workCenter= \"WC100\""
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "html",
+					"header": [
+						{
+							"key": "Accept-Ranges",
+							"value": "bytes"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"2897-1539105246628\""
+						},
+						{
+							"key": "Last-Modified",
+							"value": "Tue, 09 Oct 2018 17:14:06 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "text/html"
+						},
+						{
+							"key": "Content-Length",
+							"value": "2897"
+						},
+						{
+							"key": "Date",
+							"value": "Wed, 10 Oct 2018 11:55:07 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache TomEE"
+						}
+					],
+					"cookie": [],
+					"body": "<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"UTF-8\">\n        <title>TIPQA</title>\n        <link href=\"/TipQAWeb/views/images/icons/TIPSQM.ico\" rel=\"icon\" type=\"image/x-icon\" />\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <meta http-equiv='expires' content='0'>\n        <meta http-equiv='pragma' content='no-cache'>\n        <script src=\"scripts/jquery.js\"></script>\n        <script>\r\n\r\n        $.ajax('/TipQAWeb/authorize', {\r\n            method: 'PUT',\r\n            contentType: 'application/json',\r\n            processData: false,\r\n            data: JSON.stringify({\r\n            client: 'SFS'   \r\n            })\r\n        })\r\n        .then(\r\n            function success(propertyInfo) {\r\n                console.log(JSON.stringify(propertyInfo[0]));\r\n                if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].TIP_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact your administrator\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].TIP_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact your administrator\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact server administrator\");\r\n                }else if(propertyInfo[0].TIP_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact your administrator\");\r\n                }else if(propertyInfo[0].TIP_AUTHENTICATION == 'TRUE'){\r\n                    window.location.replace(\"login.html\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE'){\r\n                    if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL){\r\n                       window.location.replace(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL);\r\n                    }else{\r\n                       alert(\"Contact your administrator to set third partly authentication URL.\"); \r\n                    }\r\n                }else if(propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    window.location.replace(\"../saml/login\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'FALSE' && propertyInfo[0].TIP_AUTHENTICATION == 'FALSE' && propertyInfo[0].SAML_AUTHENTICATION == 'FALSE'){\r\n                    alert(\"Contact your administrator to set authentication provider.\"); \r\n                }else{\r\n                    alert(\"Security.properties is invalid. Please contact your administrator\");\r\n                }\r\n            }\r\n        );\r\n    </script>\n    </head>\n    <body>\r\n    \r\n    </body>\n</html>"
+				}
+			]
+		},
+		{
+			"name": "Get NC Defect Codes",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInVzZXJJZCI6IjEiLCJyb2xlIjoiVVNFUiJ9.Mv8gAzNVhhjlXTKzBbmKXacbF4pTQ3YBRxbjy87mLtY",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"businessUnit\" : \"CBU\"\n}"
+				},
+				"url": {
+					"raw": "http://10.0.1.41:8080/TipQAWeb/api/Nonconformances/NCDefectCodes",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"41"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"Nonconformances",
+						"NCDefectCodes"
+					]
+				},
+				"description": "Create NC"
+			},
+			"response": [
+				{
+					"name": "createnc",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/views//index.spa.html?atRework= \"N\",&businessUnit= \"ORA\",\t&operation= \"ASSY\",&orderNum= \"287416\",&stepOrder= \"10\",&subStepOrder= \"2\",&serials=  ['AJG1-0001'],&lotQty= \"1\",&buyer= null,&commodity= null,&contract= null,&customerNum= null,&drawingNum= null,&drawingRev= null,&factory= \"FAC1\",&inspectionQty= null,&location= \"\",&loginID= \"ajg\",&ncQty= null,&ncType= 'GE',&partCost= null,&partNum= null,&partRev= null,&planner= null,&priority= null,&programCode= \"PROGRAM1\",&project= null,&summary= null,&supplierPart= null,&workCenter= \"WC100\"#/app/Nonconformances/Create?atRework= \"N\",&businessUnit= \"ORA\",\t&operation= \"ASSY\",&orderNum= \"287416\",&stepOrder= \"10\",&subStepOrder= \"2\",&serials=  ['AJG1-0001'],&lotQty= \"1\",&buyer= null,&commodity= null,&contract= null,&customerNum= null,&drawingNum= null,&drawingRev= null,&factory= \"FAC1\",&inspectionQty= null,&location= \"\",&loginID= \"ajg\",&ncQty= null,&ncType= 'GE',&partCost= null,&partNum= null,&partRev= null,&planner= null,&priority= null,&programCode= \"PROGRAM1\",&project= null,&summary= null,&supplierPart= null,&workCenter= \"WC100\"",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"views",
+								"",
+								"index.spa.html"
+							],
+							"query": [
+								{
+									"key": "atRework",
+									"value": " \"N\","
+								},
+								{
+									"key": "businessUnit",
+									"value": " \"ORA\",\t"
+								},
+								{
+									"key": "operation",
+									"value": " \"ASSY\","
+								},
+								{
+									"key": "orderNum",
+									"value": " \"287416\","
+								},
+								{
+									"key": "stepOrder",
+									"value": " \"10\","
+								},
+								{
+									"key": "subStepOrder",
+									"value": " \"2\","
+								},
+								{
+									"key": "serials",
+									"value": "  ['AJG1-0001'],"
+								},
+								{
+									"key": "lotQty",
+									"value": " \"1\","
+								},
+								{
+									"key": "buyer",
+									"value": " null,"
+								},
+								{
+									"key": "commodity",
+									"value": " null,"
+								},
+								{
+									"key": "contract",
+									"value": " null,"
+								},
+								{
+									"key": "customerNum",
+									"value": " null,"
+								},
+								{
+									"key": "drawingNum",
+									"value": " null,"
+								},
+								{
+									"key": "drawingRev",
+									"value": " null,"
+								},
+								{
+									"key": "factory",
+									"value": " \"FAC1\","
+								},
+								{
+									"key": "inspectionQty",
+									"value": " null,"
+								},
+								{
+									"key": "location",
+									"value": " \"\","
+								},
+								{
+									"key": "loginID",
+									"value": " \"ajg\","
+								},
+								{
+									"key": "ncQty",
+									"value": " null,"
+								},
+								{
+									"key": "ncType",
+									"value": " 'GE',"
+								},
+								{
+									"key": "partCost",
+									"value": " null,"
+								},
+								{
+									"key": "partNum",
+									"value": " null,"
+								},
+								{
+									"key": "partRev",
+									"value": " null,"
+								},
+								{
+									"key": "planner",
+									"value": " null,"
+								},
+								{
+									"key": "priority",
+									"value": " null,"
+								},
+								{
+									"key": "programCode",
+									"value": " \"PROGRAM1\","
+								},
+								{
+									"key": "project",
+									"value": " null,"
+								},
+								{
+									"key": "summary",
+									"value": " null,"
+								},
+								{
+									"key": "supplierPart",
+									"value": " null,"
+								},
+								{
+									"key": "workCenter",
+									"value": " \"WC100\""
+								}
+							],
+							"hash": "/app/Nonconformances/Create?atRework= \"N\",&businessUnit= \"ORA\",\t&operation= \"ASSY\",&orderNum= \"287416\",&stepOrder= \"10\",&subStepOrder= \"2\",&serials=  ['AJG1-0001'],&lotQty= \"1\",&buyer= null,&commodity= null,&contract= null,&customerNum= null,&drawingNum= null,&drawingRev= null,&factory= \"FAC1\",&inspectionQty= null,&location= \"\",&loginID= \"ajg\",&ncQty= null,&ncType= 'GE',&partCost= null,&partNum= null,&partRev= null,&planner= null,&priority= null,&programCode= \"PROGRAM1\",&project= null,&summary= null,&supplierPart= null,&workCenter= \"WC100\""
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "html",
+					"header": [
+						{
+							"key": "Accept-Ranges",
+							"value": "bytes"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"2897-1539105246628\""
+						},
+						{
+							"key": "Last-Modified",
+							"value": "Tue, 09 Oct 2018 17:14:06 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "text/html"
+						},
+						{
+							"key": "Content-Length",
+							"value": "2897"
+						},
+						{
+							"key": "Date",
+							"value": "Wed, 10 Oct 2018 11:55:07 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache TomEE"
+						}
+					],
+					"cookie": [],
+					"body": "<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"UTF-8\">\n        <title>TIPQA</title>\n        <link href=\"/TipQAWeb/views/images/icons/TIPSQM.ico\" rel=\"icon\" type=\"image/x-icon\" />\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <meta http-equiv='expires' content='0'>\n        <meta http-equiv='pragma' content='no-cache'>\n        <script src=\"scripts/jquery.js\"></script>\n        <script>\r\n\r\n        $.ajax('/TipQAWeb/authorize', {\r\n            method: 'PUT',\r\n            contentType: 'application/json',\r\n            processData: false,\r\n            data: JSON.stringify({\r\n            client: 'SFS'   \r\n            })\r\n        })\r\n        .then(\r\n            function success(propertyInfo) {\r\n                console.log(JSON.stringify(propertyInfo[0]));\r\n                if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].TIP_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact your administrator\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].TIP_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact your administrator\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact server administrator\");\r\n                }else if(propertyInfo[0].TIP_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact your administrator\");\r\n                }else if(propertyInfo[0].TIP_AUTHENTICATION == 'TRUE'){\r\n                    window.location.replace(\"login.html\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE'){\r\n                    if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL){\r\n                       window.location.replace(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL);\r\n                    }else{\r\n                       alert(\"Contact your administrator to set third partly authentication URL.\"); \r\n                    }\r\n                }else if(propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    window.location.replace(\"../saml/login\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'FALSE' && propertyInfo[0].TIP_AUTHENTICATION == 'FALSE' && propertyInfo[0].SAML_AUTHENTICATION == 'FALSE'){\r\n                    alert(\"Contact your administrator to set authentication provider.\"); \r\n                }else{\r\n                    alert(\"Security.properties is invalid. Please contact your administrator\");\r\n                }\r\n            }\r\n        );\r\n    </script>\n    </head>\n    <body>\r\n    \r\n    </body>\n</html>"
+				}
+			]
+		},
+		{
+			"name": "Get List of NC doc details",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInVzZXJJZCI6IjEiLCJyb2xlIjoiVVNFUiJ9.Mv8gAzNVhhjlXTKzBbmKXacbF4pTQ3YBRxbjy87mLtY",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"businessUnit\"\t: \"CBU\",\n\t\"workOrder\"\t\t: \"36262.01.10.2019%\"\n}"
+				},
+				"url": {
+					"raw": "http://10.0.1.41:8080/TipQAWeb/api/find/getNonconformanceList",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"41"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"find",
+						"getNonconformanceList"
+					]
+				},
+				"description": "Create NC"
+			},
+			"response": [
+				{
+					"name": "createnc",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/views//index.spa.html?atRework= \"N\",&businessUnit= \"ORA\",\t&operation= \"ASSY\",&orderNum= \"287416\",&stepOrder= \"10\",&subStepOrder= \"2\",&serials=  ['AJG1-0001'],&lotQty= \"1\",&buyer= null,&commodity= null,&contract= null,&customerNum= null,&drawingNum= null,&drawingRev= null,&factory= \"FAC1\",&inspectionQty= null,&location= \"\",&loginID= \"ajg\",&ncQty= null,&ncType= 'GE',&partCost= null,&partNum= null,&partRev= null,&planner= null,&priority= null,&programCode= \"PROGRAM1\",&project= null,&summary= null,&supplierPart= null,&workCenter= \"WC100\"#/app/Nonconformances/Create?atRework= \"N\",&businessUnit= \"ORA\",\t&operation= \"ASSY\",&orderNum= \"287416\",&stepOrder= \"10\",&subStepOrder= \"2\",&serials=  ['AJG1-0001'],&lotQty= \"1\",&buyer= null,&commodity= null,&contract= null,&customerNum= null,&drawingNum= null,&drawingRev= null,&factory= \"FAC1\",&inspectionQty= null,&location= \"\",&loginID= \"ajg\",&ncQty= null,&ncType= 'GE',&partCost= null,&partNum= null,&partRev= null,&planner= null,&priority= null,&programCode= \"PROGRAM1\",&project= null,&summary= null,&supplierPart= null,&workCenter= \"WC100\"",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"views",
+								"",
+								"index.spa.html"
+							],
+							"query": [
+								{
+									"key": "atRework",
+									"value": " \"N\","
+								},
+								{
+									"key": "businessUnit",
+									"value": " \"ORA\",\t"
+								},
+								{
+									"key": "operation",
+									"value": " \"ASSY\","
+								},
+								{
+									"key": "orderNum",
+									"value": " \"287416\","
+								},
+								{
+									"key": "stepOrder",
+									"value": " \"10\","
+								},
+								{
+									"key": "subStepOrder",
+									"value": " \"2\","
+								},
+								{
+									"key": "serials",
+									"value": "  ['AJG1-0001'],"
+								},
+								{
+									"key": "lotQty",
+									"value": " \"1\","
+								},
+								{
+									"key": "buyer",
+									"value": " null,"
+								},
+								{
+									"key": "commodity",
+									"value": " null,"
+								},
+								{
+									"key": "contract",
+									"value": " null,"
+								},
+								{
+									"key": "customerNum",
+									"value": " null,"
+								},
+								{
+									"key": "drawingNum",
+									"value": " null,"
+								},
+								{
+									"key": "drawingRev",
+									"value": " null,"
+								},
+								{
+									"key": "factory",
+									"value": " \"FAC1\","
+								},
+								{
+									"key": "inspectionQty",
+									"value": " null,"
+								},
+								{
+									"key": "location",
+									"value": " \"\","
+								},
+								{
+									"key": "loginID",
+									"value": " \"ajg\","
+								},
+								{
+									"key": "ncQty",
+									"value": " null,"
+								},
+								{
+									"key": "ncType",
+									"value": " 'GE',"
+								},
+								{
+									"key": "partCost",
+									"value": " null,"
+								},
+								{
+									"key": "partNum",
+									"value": " null,"
+								},
+								{
+									"key": "partRev",
+									"value": " null,"
+								},
+								{
+									"key": "planner",
+									"value": " null,"
+								},
+								{
+									"key": "priority",
+									"value": " null,"
+								},
+								{
+									"key": "programCode",
+									"value": " \"PROGRAM1\","
+								},
+								{
+									"key": "project",
+									"value": " null,"
+								},
+								{
+									"key": "summary",
+									"value": " null,"
+								},
+								{
+									"key": "supplierPart",
+									"value": " null,"
+								},
+								{
+									"key": "workCenter",
+									"value": " \"WC100\""
+								}
+							],
+							"hash": "/app/Nonconformances/Create?atRework= \"N\",&businessUnit= \"ORA\",\t&operation= \"ASSY\",&orderNum= \"287416\",&stepOrder= \"10\",&subStepOrder= \"2\",&serials=  ['AJG1-0001'],&lotQty= \"1\",&buyer= null,&commodity= null,&contract= null,&customerNum= null,&drawingNum= null,&drawingRev= null,&factory= \"FAC1\",&inspectionQty= null,&location= \"\",&loginID= \"ajg\",&ncQty= null,&ncType= 'GE',&partCost= null,&partNum= null,&partRev= null,&planner= null,&priority= null,&programCode= \"PROGRAM1\",&project= null,&summary= null,&supplierPart= null,&workCenter= \"WC100\""
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "html",
+					"header": [
+						{
+							"key": "Accept-Ranges",
+							"value": "bytes"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"2897-1539105246628\""
+						},
+						{
+							"key": "Last-Modified",
+							"value": "Tue, 09 Oct 2018 17:14:06 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "text/html"
+						},
+						{
+							"key": "Content-Length",
+							"value": "2897"
+						},
+						{
+							"key": "Date",
+							"value": "Wed, 10 Oct 2018 11:55:07 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache TomEE"
+						}
+					],
+					"cookie": [],
+					"body": "<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"UTF-8\">\n        <title>TIPQA</title>\n        <link href=\"/TipQAWeb/views/images/icons/TIPSQM.ico\" rel=\"icon\" type=\"image/x-icon\" />\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <meta http-equiv='expires' content='0'>\n        <meta http-equiv='pragma' content='no-cache'>\n        <script src=\"scripts/jquery.js\"></script>\n        <script>\r\n\r\n        $.ajax('/TipQAWeb/authorize', {\r\n            method: 'PUT',\r\n            contentType: 'application/json',\r\n            processData: false,\r\n            data: JSON.stringify({\r\n            client: 'SFS'   \r\n            })\r\n        })\r\n        .then(\r\n            function success(propertyInfo) {\r\n                console.log(JSON.stringify(propertyInfo[0]));\r\n                if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].TIP_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact your administrator\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].TIP_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact your administrator\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact server administrator\");\r\n                }else if(propertyInfo[0].TIP_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact your administrator\");\r\n                }else if(propertyInfo[0].TIP_AUTHENTICATION == 'TRUE'){\r\n                    window.location.replace(\"login.html\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE'){\r\n                    if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL){\r\n                       window.location.replace(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL);\r\n                    }else{\r\n                       alert(\"Contact your administrator to set third partly authentication URL.\"); \r\n                    }\r\n                }else if(propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    window.location.replace(\"../saml/login\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'FALSE' && propertyInfo[0].TIP_AUTHENTICATION == 'FALSE' && propertyInfo[0].SAML_AUTHENTICATION == 'FALSE'){\r\n                    alert(\"Contact your administrator to set authentication provider.\"); \r\n                }else{\r\n                    alert(\"Security.properties is invalid. Please contact your administrator\");\r\n                }\r\n            }\r\n        );\r\n    </script>\n    </head>\n    <body>\r\n    \r\n    </body>\n</html>"
+				}
+			]
+		},
+		{
+			"name": "Get Work Center List",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInVzZXJJZCI6IjEiLCJyb2xlIjoiVVNFUiJ9.Mv8gAzNVhhjlXTKzBbmKXacbF4pTQ3YBRxbjy87mLtY",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"businessUnit\" : \"CBU\",\n\t\"description\" : \"MBU%\"\n}"
+				},
+				"url": {
+					"raw": "http://10.0.1.41:8080/TipQAWeb/api/find/getWorkCenterList",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"41"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"find",
+						"getWorkCenterList"
+					]
+				},
+				"description": "Create NC"
+			},
+			"response": [
+				{
+					"name": "createnc",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:8080/TipQAWeb/views//index.spa.html?atRework= \"N\",&businessUnit= \"ORA\",\t&operation= \"ASSY\",&orderNum= \"287416\",&stepOrder= \"10\",&subStepOrder= \"2\",&serials=  ['AJG1-0001'],&lotQty= \"1\",&buyer= null,&commodity= null,&contract= null,&customerNum= null,&drawingNum= null,&drawingRev= null,&factory= \"FAC1\",&inspectionQty= null,&location= \"\",&loginID= \"ajg\",&ncQty= null,&ncType= 'GE',&partCost= null,&partNum= null,&partRev= null,&planner= null,&priority= null,&programCode= \"PROGRAM1\",&project= null,&summary= null,&supplierPart= null,&workCenter= \"WC100\"#/app/Nonconformances/Create?atRework= \"N\",&businessUnit= \"ORA\",\t&operation= \"ASSY\",&orderNum= \"287416\",&stepOrder= \"10\",&subStepOrder= \"2\",&serials=  ['AJG1-0001'],&lotQty= \"1\",&buyer= null,&commodity= null,&contract= null,&customerNum= null,&drawingNum= null,&drawingRev= null,&factory= \"FAC1\",&inspectionQty= null,&location= \"\",&loginID= \"ajg\",&ncQty= null,&ncType= 'GE',&partCost= null,&partNum= null,&partRev= null,&planner= null,&priority= null,&programCode= \"PROGRAM1\",&project= null,&summary= null,&supplierPart= null,&workCenter= \"WC100\"",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"TipQAWeb",
+								"views",
+								"",
+								"index.spa.html"
+							],
+							"query": [
+								{
+									"key": "atRework",
+									"value": " \"N\","
+								},
+								{
+									"key": "businessUnit",
+									"value": " \"ORA\",\t"
+								},
+								{
+									"key": "operation",
+									"value": " \"ASSY\","
+								},
+								{
+									"key": "orderNum",
+									"value": " \"287416\","
+								},
+								{
+									"key": "stepOrder",
+									"value": " \"10\","
+								},
+								{
+									"key": "subStepOrder",
+									"value": " \"2\","
+								},
+								{
+									"key": "serials",
+									"value": "  ['AJG1-0001'],"
+								},
+								{
+									"key": "lotQty",
+									"value": " \"1\","
+								},
+								{
+									"key": "buyer",
+									"value": " null,"
+								},
+								{
+									"key": "commodity",
+									"value": " null,"
+								},
+								{
+									"key": "contract",
+									"value": " null,"
+								},
+								{
+									"key": "customerNum",
+									"value": " null,"
+								},
+								{
+									"key": "drawingNum",
+									"value": " null,"
+								},
+								{
+									"key": "drawingRev",
+									"value": " null,"
+								},
+								{
+									"key": "factory",
+									"value": " \"FAC1\","
+								},
+								{
+									"key": "inspectionQty",
+									"value": " null,"
+								},
+								{
+									"key": "location",
+									"value": " \"\","
+								},
+								{
+									"key": "loginID",
+									"value": " \"ajg\","
+								},
+								{
+									"key": "ncQty",
+									"value": " null,"
+								},
+								{
+									"key": "ncType",
+									"value": " 'GE',"
+								},
+								{
+									"key": "partCost",
+									"value": " null,"
+								},
+								{
+									"key": "partNum",
+									"value": " null,"
+								},
+								{
+									"key": "partRev",
+									"value": " null,"
+								},
+								{
+									"key": "planner",
+									"value": " null,"
+								},
+								{
+									"key": "priority",
+									"value": " null,"
+								},
+								{
+									"key": "programCode",
+									"value": " \"PROGRAM1\","
+								},
+								{
+									"key": "project",
+									"value": " null,"
+								},
+								{
+									"key": "summary",
+									"value": " null,"
+								},
+								{
+									"key": "supplierPart",
+									"value": " null,"
+								},
+								{
+									"key": "workCenter",
+									"value": " \"WC100\""
+								}
+							],
+							"hash": "/app/Nonconformances/Create?atRework= \"N\",&businessUnit= \"ORA\",\t&operation= \"ASSY\",&orderNum= \"287416\",&stepOrder= \"10\",&subStepOrder= \"2\",&serials=  ['AJG1-0001'],&lotQty= \"1\",&buyer= null,&commodity= null,&contract= null,&customerNum= null,&drawingNum= null,&drawingRev= null,&factory= \"FAC1\",&inspectionQty= null,&location= \"\",&loginID= \"ajg\",&ncQty= null,&ncType= 'GE',&partCost= null,&partNum= null,&partRev= null,&planner= null,&priority= null,&programCode= \"PROGRAM1\",&project= null,&summary= null,&supplierPart= null,&workCenter= \"WC100\""
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "html",
+					"header": [
+						{
+							"key": "Accept-Ranges",
+							"value": "bytes"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"2897-1539105246628\""
+						},
+						{
+							"key": "Last-Modified",
+							"value": "Tue, 09 Oct 2018 17:14:06 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "text/html"
+						},
+						{
+							"key": "Content-Length",
+							"value": "2897"
+						},
+						{
+							"key": "Date",
+							"value": "Wed, 10 Oct 2018 11:55:07 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache TomEE"
+						}
+					],
+					"cookie": [],
+					"body": "<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"UTF-8\">\n        <title>TIPQA</title>\n        <link href=\"/TipQAWeb/views/images/icons/TIPSQM.ico\" rel=\"icon\" type=\"image/x-icon\" />\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <meta http-equiv='expires' content='0'>\n        <meta http-equiv='pragma' content='no-cache'>\n        <script src=\"scripts/jquery.js\"></script>\n        <script>\r\n\r\n        $.ajax('/TipQAWeb/authorize', {\r\n            method: 'PUT',\r\n            contentType: 'application/json',\r\n            processData: false,\r\n            data: JSON.stringify({\r\n            client: 'SFS'   \r\n            })\r\n        })\r\n        .then(\r\n            function success(propertyInfo) {\r\n                console.log(JSON.stringify(propertyInfo[0]));\r\n                if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].TIP_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact your administrator\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].TIP_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact your administrator\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact server administrator\");\r\n                }else if(propertyInfo[0].TIP_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    alert(\"security.properties is invalid. Please contact your administrator\");\r\n                }else if(propertyInfo[0].TIP_AUTHENTICATION == 'TRUE'){\r\n                    window.location.replace(\"login.html\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE'){\r\n                    if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL){\r\n                       window.location.replace(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL);\r\n                    }else{\r\n                       alert(\"Contact your administrator to set third partly authentication URL.\"); \r\n                    }\r\n                }else if(propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){\r\n                    window.location.replace(\"../saml/login\");\r\n                }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'FALSE' && propertyInfo[0].TIP_AUTHENTICATION == 'FALSE' && propertyInfo[0].SAML_AUTHENTICATION == 'FALSE'){\r\n                    alert(\"Contact your administrator to set authentication provider.\"); \r\n                }else{\r\n                    alert(\"Security.properties is invalid. Please contact your administrator\");\r\n                }\r\n            }\r\n        );\r\n    </script>\n    </head>\n    <body>\r\n    \r\n    </body>\n</html>"
+				}
+			]
+		},
+		{
+			"name": "http://10.0.1.145:8080/TipQAWeb/api/generateToken \n \n",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"loginId\" : \"presql\",\r\n\t\"expirationDate\": \"05/08/2022\"\r\n} \r\n \r\n"
+				},
+				"url": {
+					"raw": "http://10.0.1.145:8080/TipQAWeb/api/generateToken",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"145"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"generateToken"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://10.0.1.146:8080/TipQAWebProficy/integration/WOComplete",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"businessUnit\": \"ERP\",\r\n  \"orderNum\": \"6.15.18\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://10.0.1.146:8080/TipQAWebProficy/integration/WOComplete",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"146"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWebProficy",
+						"integration",
+						"WOComplete"
+					]
+				},
+				"description": "update"
+			},
+			"response": []
+		},
+		{
+			"name": "http://10.0.1.145:8080/TipQAWeb/api/autoAssignCustSerialNumbers ",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k ",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"loginId\": \"presql\" ,  \r\n\"password\": \"presql\"\r\n} "
+				},
+				"url": {
+					"raw": "http://10.0.1.145:8080/TipQAWeb/api/login",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"145"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://10.0.1.145:8080/TipQAWeb/api/autoAssignCustSerialNumbers ",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k ",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\r\n} "
+				},
+				"url": {
+					"raw": "http://10.0.1.145:8080/TipQAWeb/api/getVersionInfo",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"145"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"getVersionInfo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://10.0.0.245:8080/TipQAWeb/serial/assignCustomerSerial ",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"workOrder\": \"7.26.19.18\",\r\n\t\"businessUnit\": \"ORA\"\r\n} \r\n \r\n"
+				},
+				"url": {
+					"raw": "http://10.0.0.245:8080/TipQAWeb/serial/assignCustomerSerial",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"0",
+						"245"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"serial",
+						"assignCustomerSerial"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://10.0.1.145:8080/TipQAWeb/migration/ncPopup32",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"businessUnits\" : [\"PRD\"]\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://10.0.1.145:8080/TipQAWeb/migration/caPopup",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"145"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"migration",
+						"caPopup"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eeyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInVzZXJJZCI6IjEiLCJyb2xlIjoiVVNFUiJ9.Mv8gAzNVhhjlXTKzBbmKXacbF4pTQ3YBRxbjy87mLtY"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"loginId\" : \"presql\",\n\t\"password\" : \"presql\"\n}"
+				},
+				"url": {
+					"raw": "http://10.0.1.145:8080/TipQAWeb/sm/login",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"145"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"sm",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://10.0.1.145:8080/TipQAWeb/migration/ncPopup21",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"businessUnits\" : [\"ORA\",\"PRD\"]\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://10.0.1.145:8080/TipQAWeb/migration/ncPopup32",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"145"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"migration",
+						"ncPopup32"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eeyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInVzZXJJZCI6IjEiLCJyb2xlIjoiVVNFUiJ9.Mv8gAzNVhhjlXTKzBbmKXacbF4pTQ3YBRxbjy87mLtY"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"loginId\" : \"pre\",\n\t\"password\" : \"pre\"\n}"
+				},
+				"url": {
+					"raw": "http://10.0.0.245:8080/TipQAWeb/sm/login",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"0",
+						"245"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"sm",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://10.0.1.145:8080/TipQAWeb/migration/ncPopup32",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"businessUnits\" : [\"PRD\"]\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://10.0.1.145:8080/TipQAWeb/migration/ncPopup32",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"145"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"migration",
+						"ncPopup32"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "https://10.0.1.145/TipQAWeb//api/sfe/getClockData",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"workOrder\":\"10.29.20\",\r\n    \"businessUnit\":\"ORA\",\r\n    \"startDate\":\"10/29/2020\",\r\n    \"endDate\":\"10/29/2020\"\r\n    }"
+				},
+				"url": {
+					"raw": "https://10.0.1.145/TipQAWeb//api/sfe/getClockData",
+					"protocol": "https",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"145"
+					],
+					"path": [
+						"TipQAWeb",
+						"",
+						"api",
+						"sfe",
+						"getClockData"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "JWTTest",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\n}"
+				},
+				"url": {
+					"raw": "http://10.0.1.41:8080/TipQAWeb/api/generateToken",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"41"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"generateToken"
+					]
+				},
+				"description": "Login"
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eeyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInVzZXJJZCI6IjEiLCJyb2xlIjoiVVNFUiJ9.Mv8gAzNVhhjlXTKzBbmKXacbF4pTQ3YBRxbjy87mLtY"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"loginId\" : \"presql\",\n\t\"password\" : \"presql\"\n}"
+				},
+				"url": {
+					"raw": "http://10.0.1.145:8080/TipQAWeb/sm/login",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"145"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"sm",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://10.0.1.145:8080/TipQAWeb/migration/ncPopup32",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"businessUnits\" : [\"PRD\"]\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://10.0.1.145:8080/TipQAWeb/migration/caPopup34",
+					"protocol": "http",
+					"host": [
+						"10",
+						"0",
+						"1",
+						"145"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"migration",
+						"caPopup34"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/ipMaintenance/getIpSpecificCrit",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"activeDeactive\": \"I\",\r\n\"approvedBy\": \"\",\r\n\"businessUnit\": \"PRD\",\r\n\"completedBy\": \"\",\r\n\"critCode\": \"\",\r\n\"critStatus\": \"\",\r\n\"customer\": \"\",\r\n\"dateApproved\": null,\r\n\"dateCompleted\": null,\r\n\"dateRevised\": null,\r\n\"defectLocation\": \"\",\r\n\"machineDataDeviceId\": \"\",\r\n\"operationCode\": \"\",\r\n\"partNumber\": \"\",\r\n\"partRevision\": \"\",\r\n\"processCode\": \"\",\r\n\"refrenceLocation\": \"\",\r\n\"revisedBy\": \"\",\r\n\"skillLevel\": \"\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ipMaintenance/getIpSpecificCrit",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ipMaintenance",
+						"getIpSpecificCrit"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/ipMaintenance/saveIpCriteria",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"critRecord\": {\r\n    \"operationCode\": null,\r\n    \"stepOrderSub\": null,\r\n    \"stepOrder\": null,\r\n    \"partNumber\": null,\r\n    \"measurementType\": \"A\",\r\n    \"planCode\": \"%\",\r\n    \"aql\": \"\",\r\n    \"inspectionLevel\": \"\",\r\n    \"units2\": \"\",\r\n    \"classification\": \"CRITICAL\",\r\n    \"firstarticle\": \"T\",\r\n    \"lotByLot\": \"T\",\r\n    \"rework\": \"T\",\r\n    \"engineering\": \"T\",\r\n    \"processCode\": null,\r\n    \"customerNumber\": null,\r\n    \"preloadQtyType\": \"1\",\r\n    \"forceCompReplacementCount\": 0,\r\n    \"attachmentGrpViewable\": 0,\r\n    \"attachmentGrp\": 0,\r\n    \"attachmentGrpTemplate\": 0,\r\n    \"toolNumbersRequired\": \"F\",\r\n    \"minimumNumberToolsRequired\": 0,\r\n    \"allowAttributeSpecs\": \"F\",\r\n    \"requireRevision\": \"F\",\r\n    \"isReviewTextRevised\": \"F\",\r\n    \"prvntIfPriorCritIncmp\": \"F\",\r\n    \"ipCriteriaPk\": 0,\r\n    \"critSn\": 0,\r\n    \"measurementReq\": \"F\",\r\n    \"periodType\": \"N\",\r\n    \"accountability\": \"C\",\r\n    \"critStatus\": \"N\",\r\n    \"toleranceType\": \"T\",\r\n    \"dateExpires\": null,\r\n    \"spcCritSn\": null,\r\n    \"businessUnit\": \"PRD\",\r\n    \"machineCapable\": \"F\",\r\n    \"machineDataRetrievalMethod\": \"S\",\r\n    \"validateAlphanumVal\": \"F\",\r\n    \"alphaNumericTarget\": null,\r\n    \"configurationReportable\": \"F\",\r\n    \"critDate\": null,\r\n    \"instText\": \"\",\r\n    \"quantity\": null,\r\n    \"quantityType\": \"\",\r\n    \"frequency\": null,\r\n    \"frequencyType\": \"\",\r\n    \"specMin\": null,\r\n    \"specMax\": null,\r\n    \"negativeTolerance\": null,\r\n    \"positiveTolerance\": null,\r\n    \"bilateralTolerance\": null,\r\n    \"target\": null,\r\n    \"critCode\": \"SCC11\",\r\n    \"critDesc\": \"Test Specific Code1\",\r\n    \"skillLevel\": \"ASSEMB\",\r\n    \"percentQty\": 5,\r\n    \"reviewText\": \"undefined\",\r\n    \"requiredToolsList\": [\r\n    ]\r\n  },\r\n  \"businessUnit\": \"PRD\",\r\n  \"isCreating\": true,\r\n  \"isUpdating\": false,\r\n  \"userAcceptedWarnings\": [\r\n  ],\r\n  \"customElement\": null\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ipMaintenance/saveIpCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ipMaintenance",
+						"saveIpCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/ipMaintenance/deleteIpCriteria",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"critRecord\":{\r\n      \"operationCode\":null,\r\n      \"stepOrderSub\":null,\r\n      \"stepOrder\":null,\r\n      \"partNumber\":null,\r\n      \"measurementType\":\"A\",\r\n      \"planCode\":\"%\",\r\n      \"aql\":\"\",\r\n      \"inspectionLevel\":\"\",\r\n      \"units2\":\"\",\r\n      \"classification\":\"\",\r\n      \"firstarticle\":\"T\",\r\n      \"lotByLot\":\"T\",\r\n      \"rework\":\"F\",\r\n      \"engineering\":\"F\",\r\n      \"processCode\":null,\r\n      \"customerNumber\":null,\r\n      \"preloadQtyType\":\"1\",\r\n      \"forceCompReplacementCount\":0,\r\n      \"attachmentGrpViewable\":0,\r\n      \"attachmentGrp\":0,\r\n      \"attachmentGrpTemplate\":0,\r\n      \"toolNumbersRequired\":\"F\",\r\n      \"minimumNumberToolsRequired\":0,\r\n      \"allowAttributeSpecs\":\"F\",\r\n      \"requireRevision\":\"F\",\r\n      \"isReviewTextRevised\":\"F\",\r\n      \"prvntIfPriorCritIncmp\":\"F\",\r\n      \"ipCriteriaPk\":0,\r\n      \"critSn\":0,\r\n      \"measurementReq\":\"F\",\r\n      \"periodType\":\"N\",\r\n      \"accountability\":\"C\",\r\n      \"critStatus\":\"A\",\r\n      \"toleranceType\":\"T\",\r\n      \"dateExpires\":null,\r\n      \"spcCritSn\":null,\r\n      \"businessUnit\":\"PRD\",\r\n      \"machineCapable\":\"F\",\r\n      \"machineDataRetrievalMethod\":\"S\",\r\n      \"validateAlphanumVal\":\"F\",\r\n      \"alphaNumericTarget\":null,\r\n      \"configurationReportable\":\"F\",\r\n      \"critDate\":null,\r\n      \"instText\":\"\",\r\n      \"quantity\":null,\r\n      \"quantityType\":\"\",\r\n      \"frequency\":null,\r\n      \"frequencyType\":\"\",\r\n      \"specMin\":null,\r\n      \"specMax\":null,\r\n      \"negativeTolerance\":null,\r\n      \"positiveTolerance\":null,\r\n      \"bilateralTolerance\":null,\r\n      \"target\":null,\r\n      \"skillLevel\":\"\",\r\n      \"reviewText\":\"undefined\",\r\n      \"critCode\":\"CR102\",\r\n      \"percentQty\":5,\r\n      \"requiredToolsList\":[\r\n         \r\n      ]\r\n   },\r\n   \"businessUnit\":\"PRD\",\r\n   \"isCreating\":true,\r\n   \"isUpdating\":false,\r\n   \"userAcceptedWarnings\":[\r\n      \r\n   ],\r\n   \"customElement\":null\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ipMaintenance/deleteIpCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ipMaintenance",
+						"deleteIpCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/find/queryIpCommonCriteriaList",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"businessUnit\": \"PRD\",\r\n    \"critCode\": null,\r\n    \"skillLevel\": null,\r\n    \"defectLocation\": null,\r\n    \"referenceLocation\": null,\r\n    \"critDate\": null,\r\n    \"whoModified\": null,\r\n    \"critStatus\": null\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/find/queryIpCommonCriteriaList",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"find",
+						"queryIpCommonCriteriaList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/ipMaintenance/saveIpCommonCriteria",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"businessUnit\": \"PRD\",\r\n    \"critCode\": null,\r\n    \"skillLevel\": null,\r\n    \"defectLocation\": null,\r\n    \"referenceLocation\": null,\r\n    \"critDate\": null,\r\n    \"whoModified\": null,\r\n    \"critStatus\": null\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ipMaintenance/saveIpCommonCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ipMaintenance",
+						"saveIpCommonCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/ipMaintenance/deleteIpCommonCriteria",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"businessUnit\": \"PRD\",\r\n    \"critCode\": null,\r\n    \"skillLevel\": null,\r\n    \"defectLocation\": null,\r\n    \"referenceLocation\": null,\r\n    \"critDate\": null,\r\n    \"whoModified\": null,\r\n    \"critStatus\": null\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ipMaintenance/saveIpCommonCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ipMaintenance",
+						"saveIpCommonCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/audit/getCommodityList",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"commodityCode\": \"\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"parentBusinessUnit\": \"\",\r\n    \"allowQueryLbuCodeMaint\": \"F\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/audit/getCommodityList",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"audit",
+						"getCommodityList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/createOrUpdateIpCommodityToCommonCriteria",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"businessUnit\": \"PRD\",\r\n    \"critCode\": null,\r\n    \"skillLevel\": null,\r\n    \"defectLocation\": null,\r\n    \"referenceLocation\": null,\r\n    \"critDate\": null,\r\n    \"whoModified\": null,\r\n    \"critStatus\": null\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ipMaintenance/saveIpCommonCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ipMaintenance",
+						"saveIpCommonCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/deleteIpCommodityToCommonCriteria",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"commRefNum\": \"060.36\",\r\n    \"critCode\": \"VARIABLETEST-01\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/deleteIpCommodityToCommonCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"deleteIpCommodityToCommonCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/createOrUpdateOperationToCommonCriteria",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"operationCode\": \"01032020\",\r\n    \"criteriaCode\": \"ORB_ATTRIBUTE\",\r\n    \"critCodeOrder\": null,\r\n    \"warehouse\": null,\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\",\r\n    \"ipOperationToCritPk\": 0,\r\n    \"isNew\": true\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/createOrUpdateOperationToCommonCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"createOrUpdateOperationToCommonCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/getOperationCodeQueryResult",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"operationCode\":\"\",\"businessUnit\":\"PRD\",\"allowQueryLbuCodeMaint\":\"F\"}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/getOperationCodeQueryResult",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"getOperationCodeQueryResult"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/deleteOperationToCommonCriteria",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"operationCode\": \"01032020\",\r\n    \"criteriaCode\": \"SPC TEST 1104\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"warehouse\": \"M1\",\r\n    \"loginId\": \"admin\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/deleteOperationToCommonCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"deleteOperationToCommonCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/createOrUpdatePartGroupToCommonCriteria",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"partGroup\":\"TESTPARTGRP\",\"criteriaCode\":\"CC109\",\"critCodeOrder\":null,\"businessUnit\":\"PRD\",\"operationCode\":null,\"warehouse\":null,\"loginId\":\"admin\",\"isNew\":true}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/createOrUpdatePartGroupToCommonCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"createOrUpdatePartGroupToCommonCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/audit/getPartGroupListForPartGroupToCommonCritRel",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"partGroup\": \"TESTPARTGRP\",\r\n    \"description\": \"Test Part Group\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/audit/getPartGroupListForPartGroupToCommonCritRel",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"audit",
+						"getPartGroupListForPartGroupToCommonCritRel"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/deletePartGroupToCommonCriteria",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"partGroup\": \"TESTPARTGRP\",\r\n    \"criteriaCode\": \"CC110\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\",\r\n    \"ipPgrpToCritPk\": 2\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/deletePartGroupToCommonCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"deletePartGroupToCommonCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/createOrUpdateIpProcessToCommonCriteria",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"partGroup\": \"TESTPARTGRP\",\r\n    \"criteriaCode\": \"CC110\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\",\r\n    \"ipPgrpToCritPk\": 2\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/deletePartGroupToCommonCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"deletePartGroupToCommonCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/find/getProcessCodeListPerModule",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"processCode\":\"\",\"description\":\"\",\"businessUnit\":\"PRD\"}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/find/getProcessCodeListPerModule",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"find",
+						"getProcessCodeListPerModule"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/deleteIpProcessToCommonCriteria",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"processCode\": \"PROCESS1\",\r\n    \"criteriaCode\": \"CC109\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/deleteIpProcessToCommonCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"deleteIpProcessToCommonCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/cm/listPartGroups",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"businessUnit\":\"PRD\"}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/cm/listClauseCodes",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"cm",
+						"listClauseCodes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/ri/riPartGrpToCommonCritSaveOrUpdate - Save",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"clauseToCommonCritList\": [\r\n        {\r\n            \"critCode\": \"COMMONCRITERIA1\",\r\n            \"critDesc\": \"Test Common Criteria\",\r\n            \"origBusinessUnit\": \"PRD\",\r\n            \"amCommToCritPk\": 0,\r\n            \"businessUnit\": \"PRD\",\r\n            \"clauseCode\": \"CLA1001\",\r\n            \"rStatus\": \"A\",\r\n            \"isCreating\": true\r\n        }\r\n    ],\r\n    \"clauseCode\": \"CLA1001\",\r\n    \"businessUnit\": \"PRD\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ri/riPartGrpToCommonCritSaveOrUpdate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ri",
+						"riPartGrpToCommonCritSaveOrUpdate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/ri/riPartGrpToCommonCritSaveOrUpdate - Delete",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"partGrpToCommCritList\":[{\"riPgrpToCritPk\":1,\"partGroup\":\"TESTPARTGRP\",\"critCode\":\"COMMONCRITERIA1\",\"critCodeOrder\":null,\"businessUnit\":\"PRD\",\"warehouse\":null,\"appliesToCertify\":\"F\",\"critDesc\":\"Test Common Criteria\",\"isDeleting\":true,\"revisedBy\":\"admin\",\"dateRevised\":\"03/17/2021\",\"isCreating\":false}],\"partGroup\":\"TESTPARTGRP\",\"businessUnit\":\"PRD\"}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ri/riPartGrpToCommonCritSaveOrUpdate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ri",
+						"riPartGrpToCommonCritSaveOrUpdate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/cm/listClauseCodes",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"businessUnit\":\"PRD\"}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/cm/listClauseCodes",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"cm",
+						"listClauseCodes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/ri/riCommodityToCommonCritSaveOrUpdate - Save",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"clauseToCommonCritList\": [\r\n        {\r\n            \"critCode\": \"COMMONCRITERIA1\",\r\n            \"critDesc\": \"Test Common Criteria\",\r\n            \"origBusinessUnit\": \"PRD\",\r\n            \"amCommToCritPk\": 0,\r\n            \"businessUnit\": \"PRD\",\r\n            \"clauseCode\": \"CLA1001\",\r\n            \"rStatus\": \"A\",\r\n            \"isCreating\": true\r\n        }\r\n    ],\r\n    \"clauseCode\": \"CLA1001\",\r\n    \"businessUnit\": \"PRD\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ri/riCommodityToCommonCritSaveOrUpdate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ri",
+						"riCommodityToCommonCritSaveOrUpdate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/ri/riCommodityToCommonCritSaveOrUpdate - Delete",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"clauseToCommonCritList\": [\r\n        {\r\n            \"critCode\": \"COMMONCRITERIA1\",\r\n            \"critDesc\": \"Test Common Criteria\",\r\n            \"origBusinessUnit\": \"PRD\",\r\n            \"amCommToCritPk\": 0,\r\n            \"businessUnit\": \"PRD\",\r\n            \"clauseCode\": \"CLA1001\",\r\n            \"rStatus\": \"A\",\r\n            \"isCreating\": true\r\n        }\r\n    ],\r\n    \"clauseCode\": \"CLA1001\",\r\n    \"businessUnit\": \"PRD\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ri/riCommodityToCommonCritSaveOrUpdate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ri",
+						"riCommodityToCommonCritSaveOrUpdate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/cm/listClauseCodes",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"RStatus\": \"A\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"parentBusinessUnit\": \"\",\r\n    \"allowQueryLbuCodeMaint\": \"F\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/cm/listClauseCodes",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"cm",
+						"listClauseCodes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/ri/riClauseToCommonCritSaveOrUpdate - Save",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"clauseToCommonCritList\": [\r\n        {\r\n            \"critCode\": \"COMMONCRITERIA1\",\r\n            \"critDesc\": \"Test Common Criteria\",\r\n            \"origBusinessUnit\": \"PRD\",\r\n            \"amCommToCritPk\": 0,\r\n            \"businessUnit\": \"PRD\",\r\n            \"clauseCode\": \"CLA1001\",\r\n            \"rStatus\": \"A\",\r\n            \"isCreating\": true\r\n        }\r\n    ],\r\n    \"clauseCode\": \"CLA1001\",\r\n    \"businessUnit\": \"PRD\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ri/riClauseToCommonCritSaveOrUpdate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ri",
+						"riClauseToCommonCritSaveOrUpdate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/ri/riClauseToCommonCritSaveOrUpdate - Delete",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"clauseToCommonCritList\": [\r\n        {\r\n            \"critCode\": \"COMMONCRITERIA1\",\r\n            \"critDesc\": \"Test Common Criteria\",\r\n            \"origBusinessUnit\": \"PRD\",\r\n            \"amCommToCritPk\": 0,\r\n            \"businessUnit\": \"PRD\",\r\n            \"clauseCode\": \"CLA1001\",\r\n            \"rStatus\": \"A\",\r\n            \"isCreating\": true\r\n        }\r\n    ],\r\n    \"clauseCode\": \"CLA1001\",\r\n    \"businessUnit\": \"PRD\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ri/riClauseToCommonCritSaveOrUpdate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ri",
+						"riClauseToCommonCritSaveOrUpdate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/ri/commonCriteriaQuery",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"critCode\": \"\",\r\n    \"critDesc\": \"\",\r\n    \"classification\": \"\",\r\n    \"revisedBy\": \"\",\r\n    \"skillLevel\": \"\",\r\n    \"accountabilityType\": \"\",\r\n    \"includeChildBu\": false,\r\n    \"businessUnit\": \"PRD\",\r\n    \"machineDataDeviceId\": null\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ri/commonCriteriaQuery",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ri",
+						"commonCriteriaQuery"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/ri/saveDeleteRiCommonCriteria-Save",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"critRecord\": {\r\n        \"measurementType\": \"A\",\r\n        \"planCode\": \"%\",\r\n        \"aql\": \"\",\r\n        \"inspectionLevel\": \"\",\r\n        \"units2\": \"EA\",\r\n        \"classification\": \"MAJOR\",\r\n        \"firstarticle\": \"T\",\r\n        \"lotByLot\": \"F\",\r\n        \"rework\": \"F\",\r\n        \"engineering\": \"F\",\r\n        \"accountability\": \"C\",\r\n        \"preloadQtyType\": \"1\",\r\n        \"forceCompReplacementCount\": 0,\r\n        \"attachmentGrpViewable\": 0,\r\n        \"attachmentGrp\": 0,\r\n        \"attachmentGrpTemplate\": 0,\r\n        \"toolNumbersRequired\": \"F\",\r\n        \"minimumNumberToolsRequired\": 0,\r\n        \"allowAttributeSpecs\": \"F\",\r\n        \"requireRevision\": \"F\",\r\n        \"prvntIfPriorCritIncmp\": \"F\",\r\n        \"riCommCritPk\": 0,\r\n        \"measurementReq\": \"F\",\r\n        \"periodicInsp\": \"F\",\r\n        \"appliesToCertify\": \"F\",\r\n        \"businessUnit\": \"PRD\",\r\n        \"periodType\": \"N\",\r\n        \"critStatus\": \"A\",\r\n        \"toleranceType\": \"T\",\r\n        \"sourceInsp\": \"F\",\r\n        \"dateExpires\": null,\r\n        \"instText\": \"<p>test</p>\",\r\n        \"machineCapable\": \"F\",\r\n        \"machineDataRetrievalMethod\": \"S\",\r\n        \"critDate\": null,\r\n        \"specMin\": null,\r\n        \"specMax\": null,\r\n        \"negativeTolerance\": null,\r\n        \"positiveTolerance\": null,\r\n        \"bilateralTolerance\": null,\r\n        \"target\": null,\r\n        \"machineDataTestName\": null,\r\n        \"machineDataDeviceId\": null,\r\n        \"critCode\": \"COMCRI1\",\r\n        \"critDesc\": \"CommonCriteria1\",\r\n        \"referenceLocation\": \"COMCRI1\",\r\n        \"defectLocation\": \"\",\r\n        \"skillLevel\": \"BEGINNER\",\r\n        \"isInstTextRevised\": \"T\",\r\n        \"percentQty\": 5\r\n    },\r\n    \"requiredToolsList\": [],\r\n    \"businessUnit\": \"PRD\",\r\n    \"isCreating\": true,\r\n    \"isUpdating\": false,\r\n    \"isDeleting\": false,\r\n    \"isReactivating\": false,\r\n    \"useHistory\": false,\r\n    \"customElement\": null\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ri/saveDeleteRiCommonCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ri",
+						"saveDeleteRiCommonCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/ri/saveDeleteRiCommonCriteria-Delete",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"message\": null,\r\n    \"messageType\": \"ERROR\",\r\n    \"critRecord\": {\r\n        \"riCommCritPk\": 1,\r\n        \"critCode\": \"COMCRI1\",\r\n        \"critRev\": 1,\r\n        \"critDesc\": \"CommonCriteria1\",\r\n        \"aql\": null,\r\n        \"measurementReq\": \"F\",\r\n        \"critDate\": \"03/17/2021\",\r\n        \"whoModified\": \"admin\",\r\n        \"specMin\": null,\r\n        \"specMax\": null,\r\n        \"target\": null,\r\n        \"planCode\": \"%\",\r\n        \"units2\": \"EA\",\r\n        \"firstarticle\": \"T\",\r\n        \"lotByLot\": \"F\",\r\n        \"classification\": \"MAJOR\",\r\n        \"inspectionLevel\": \"\",\r\n        \"periodicInsp\": \"F\",\r\n        \"percentQty\": 5,\r\n        \"skillLevel\": \"BEGINNER\",\r\n        \"instMtsn\": 38,\r\n        \"engineering\": \"F\",\r\n        \"appliesToCertify\": \"F\",\r\n        \"critSn\": 0,\r\n        \"sourceInsp\": \"F\",\r\n        \"spcCritSn\": null,\r\n        \"attachmentGrp\": 0,\r\n        \"businessUnit\": \"PRD\",\r\n        \"approvedBy\": \"system\",\r\n        \"dateApproved\": \"03/17/2021 11:50:07.000\",\r\n        \"critStatus\": \"A\",\r\n        \"accountability\": \"C\",\r\n        \"referenceLocation\": \"COMCRI1\",\r\n        \"attachmentGrpTemplate\": 0,\r\n        \"negativeTolerance\": null,\r\n        \"bilateralTolerance\": null,\r\n        \"positiveTolerance\": null,\r\n        \"measurementType\": \"A\",\r\n        \"toleranceType\": \"T\",\r\n        \"preloadQtyType\": \"1\",\r\n        \"numberRowsPerPiece\": null,\r\n        \"attachmentGrpViewable\": 0,\r\n        \"gdtPrimary\": null,\r\n        \"gdtDescription\": null,\r\n        \"toolNumbersRequired\": \"F\",\r\n        \"minimumNumberToolsRequired\": 0,\r\n        \"allowAttributeSpecs\": \"F\",\r\n        \"defectLocation\": \"\",\r\n        \"minimumDecimalPrecision\": null,\r\n        \"isApprovedByModified\": \"F\",\r\n        \"isInstTextRevised\": \"F\",\r\n        \"instText\": \"<p>test</p>\",\r\n        \"machineCapable\": \"F\",\r\n        \"machineDataRetrievalMethod\": \"S\",\r\n        \"machineDataDeviceId\": null,\r\n        \"machineDataTestName\": null,\r\n        \"pk\": 1\r\n    },\r\n    \"businessUnit\": \"PRD\",\r\n    \"isCreating\": true,\r\n    \"isUpdating\": false,\r\n    \"isDeleting\": false,\r\n    \"isReactivating\": false,\r\n    \"useHistory\": false,\r\n    \"userAcceptedWarnings\": null,\r\n    \"requiredToolsList\": [],\r\n    \"customElement\": null\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ri/saveDeleteRiCommonCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ri",
+						"saveDeleteRiCommonCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/createOrUpdateIpProcessToCommonCriteria Copy",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"partGroup\": \"TESTPARTGRP\",\r\n    \"criteriaCode\": \"CC110\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\",\r\n    \"ipPgrpToCritPk\": 2\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/deletePartGroupToCommonCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"deletePartGroupToCommonCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/createOrUpdateIpProcessToCommonCriteria-Delete",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"partGroup\": \"TESTPARTGRP\",\r\n    \"criteriaCode\": \"CC110\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"loginId\": \"admin\",\r\n    \"ipPgrpToCritPk\": 2\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/saveDeleteRiSpecificCriteria",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"saveDeleteRiSpecificCriteria"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/ri/specificCriteriaQuery",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"rStatus\": \"A\",\r\n    \"critCode\": \"\",\r\n    \"supplier\": \"\",\r\n    \"siteCode\": \"\",\r\n    \"manufacturer\": \"\",\r\n    \"poNumber\": \"\",\r\n    \"poLine\": null,\r\n    \"accountability\": \"\",\r\n    \"operationCode\": \"\",\r\n    \"partNumber\": \"\",\r\n    \"defectLocation\": \"\",\r\n    \"customer\": \"\",\r\n    \"revisedBy\": \"\",\r\n    \"skillLevel\": \"\",\r\n    \"processCode\": \"\",\r\n    \"partRevision\": \"\",\r\n    \"refrenceLocation\": \"\",\r\n    \"approvedBy\": \"\",\r\n    \"completedBy\": \"\",\r\n    \"businessUnit\": \"PRD\",\r\n    \"critStatus\": \"\",\r\n    \"dateRevisedFrom\": null,\r\n    \"dateRevisedTo\": null,\r\n    \"dateApproved\": null,\r\n    \"dateCompleted\": null,\r\n    \"machineDataDeviceId\": null\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ri/specificCriteriaQuery",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ri",
+						"specificCriteriaQuery"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

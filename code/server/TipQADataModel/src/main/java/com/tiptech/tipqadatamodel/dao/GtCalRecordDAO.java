@@ -1,4 +1,4 @@
-// LINT_TAG 932A4F7C732C3F0397EA10495E671BF489632A73994B9193489535C8A5946B5D
+// LINT_TAG 1C571777507C3A7D868BAD982C3EA7F86F1EC911972A837FBCD5D577628E9C63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,14 @@ public class GtCalRecordDAO extends BaseDAO{
             session.close();
             throw e;
         }
+    }
+
+    public List<GtCalRecord> getGtCalRecordListPerNcsn(Session session, long ncsn, String businessUnit) {
+        Criteria cr = session.createCriteria(GtCalRecord.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        List<GtCalRecord> gtMaster = cr.list();
+        return gtMaster;
     }
     
     public long saveUpdateGtCalRecord(GtCalRecord gtCalRecord) {

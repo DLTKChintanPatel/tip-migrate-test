@@ -266,6 +266,7 @@
     <property name="limitHoldOperations" type="string">
       <column length="1" name="LIMIT_HOLD_OPERATIONS" not-null="true" default="'F'"/>
     </property>
+    <one-to-one name="ncPwadminExt" cascade="all" />
   </class>
 
   <database-object>
