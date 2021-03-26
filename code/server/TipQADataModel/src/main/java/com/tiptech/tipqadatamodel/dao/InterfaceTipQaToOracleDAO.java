@@ -144,10 +144,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setLong("sourceLineId",1L); 
             query.setLong("processFlag",1L);
             query.setLong("transactionMode",3L); 
-            query.setLong("lastUpdatedBy",-1L);
+            query.setLong("lastUpdatedBy",8784L);
             query.setTimestamp("lastUpdateDate", now);
             query.setTimestamp("creationDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
-            query.setLong("createdBy",-1L);
+            query.setLong("createdBy",8784L);
             query.setTimestamp("transactionDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
             query.setLong("organizationId",Long.parseLong(gHostTrans.getWarehouse()));
             query.setBigDecimal("transactionQuantity", gHostTrans.getQtyAccepted());
@@ -213,10 +213,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("sourceCode","TIPQA");
             query.setParameter("sourceLineId",1L);
             query.setParameter("processFlag",1L);
-            query.setParameter("lastUpdatedBy",-1L);
+            query.setParameter("lastUpdatedBy",8784L);
             query.setParameter("lastUpdateDate",now);
             query.setParameter("creationDate", gHostTrans.getDateCompleted());
-            query.setParameter("createdBy",-1L);
+            query.setParameter("createdBy",8784L);
             query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
             query.setParameter("lotNumber",gHostTransDisp.getLotCode());
             query.setParameter("lotExpirationDate",gHostTransDisp.getShelfLifeExpire(), StandardBasicTypes.DATE);
@@ -252,10 +252,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("transactionInterfaceId",id);
             query.setParameter("sourceCode","TIPQA");
             query.setParameter("sourceLineId",1L);
-            query.setParameter("lastUpdatedBy",-1L);
+            query.setParameter("lastUpdatedBy",8784L);
             query.setParameter("lastUpdateDate",now);
             query.setParameter("creationDate",(Date)gHostTrans.getDateCompleted());
-            query.setParameter("createdBy",-1L);
+            query.setParameter("createdBy",8784L);
             query.setParameter("fmSerialNumber",gHostTransDisp.getSerialNum());
             query.executeUpdate();
             
@@ -1650,10 +1650,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             " 'DELIVER', " +
                             "'DELIVER', " +
                             " SYSDATE, " +  //5
-                            "-1, " +
+                            "8784, " +
                             "SYSDATE, " +
-                            "-1, " +
-                            "-1, " +
+                            "8784, " +
+                            "8784, " +
                             "SYSDATE, " +  //10
                             "'PENDING', " +
                             "'BATCH', " +
@@ -2449,9 +2449,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         addSqlValue(sql, nextSequence, true);
         addSqlValue(sql, orgId, true);
         sql.append("SYSDATE,");
-        sql.append("-1,");
+        sql.append("8784,");
         sql.append("SYSDATE,");
-        sql.append("-1,");
+        sql.append("8784,");
         addSqlValue(sql, "Locator " +concatSegments, true);
         addSqlValue(sql, subInvLoc, true);
 //        addSqlValue(sql, locationControlRecord == null ? null : (locationControlRecord[4] == null ? ((segments!= null && segments.length > 0) ? segments[0] : null) : locationControlRecord[4]), true);
@@ -2600,7 +2600,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     addSqlValue(sql, record.getHostOrderNumber(), true);
                     addSqlValue(sql, status, true);
                     addSqlValue(sql, status, true);
-                    sql.append(" SYSDATE, -1, SYSDATE, -1, -1, SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', ");
+                    sql.append(" SYSDATE, 8784, SYSDATE, 8784, 8784, SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', ");
                     addSqlValue(sql, orgId, true);
                     addSqlValue(sql, "PO", true);
                     addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[0] ,true);
@@ -2881,7 +2881,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" FM_SERIAL_NUMBER, TO_SERIAL_NUMBER )");
             sql.append(" VALUES( ");
             addSqlValue(sql, nextSequence, true);
-            sql.append(" SYSDATE, -1, SYSDATE, -1, -1, 'RCV', ");
+            sql.append(" SYSDATE, 8784, SYSDATE, 8784, 8784, 'RCV', ");
             addSqlValue(sql, intefaceTransactionId, true);
             addSqlValue(sql, gHostTransDisp.getSerialNum(), true);
             addSqlValue(sql, gHostTransDisp.getSerialNum(), false);
@@ -2948,7 +2948,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             } else {
                 addSqlValue(sql, null, true);
             }
-            sql.append(" SYSDATE, -1, SYSDATE, -1, -1, ");
+            sql.append(" SYSDATE, 8784, SYSDATE, 8784, 8784, ");
             addSqlValue(sql, gHostTransDisp.getQuantity(), true);
             addSqlValue(sql, gHostTransDisp.getQuantity(), true);
             sql.append(" 'RCV', ");
@@ -3245,7 +3245,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" VALUES ( ");
             addSqlValue(sql, nextSequence, true);
             addSqlValue(sql, gHostTrans.getHostOrderNumber(), true);
-            sql.append(" 'CORRECT', 'CORRECT', SYSDATE, -1, SYSDATE, -1, -1, SYSDATE, 'PENDING', 'BATCH', 'PENDING', ");
+            sql.append(" 'CORRECT', 'CORRECT', SYSDATE, 8784, SYSDATE, 8784, 8784, SYSDATE, 'PENDING', 'BATCH', 'PENDING', ");
             sql.append(" 'RCV', 'RECEIVE', 'VENDOR', ");
             addSqlValue(sql, orgId, true);
             sql.append(" 'PO', ");
@@ -3448,7 +3448,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             addSqlValue(sql, nextGHostTrans.getHostOrderNumber(), true);
             addSqlValue(sql, acceptReject, true);
             addSqlValue(sql, acceptReject, true);
-            sql.append(" SYSDATE, -1, SYSDATE, -1, -1, SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', ");
+            sql.append(" SYSDATE, 8784, SYSDATE, 8784, 8784, SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', ");
             /*header, line, location*/
             addSqlValue(sql, locationId, true);
             sql.append(" 'PO', ");
