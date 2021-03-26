@@ -12516,12 +12516,14 @@ class ShopFloorExecutionController extends ComponentController {
 
         //if same operation code and same time lapse segment combination being used in multiple instructions, then there will be multiple
         //opTimeLapseData record which needs to be filtered out
-        let currentOpStepRec = this.objectIsEmpty(groupManagemetnInfo) ? this.domain.currentOperationInfo.woOperationStepRecord : groupManagemetnInfo;
-        let timeLapseGridRow = tempTimeLapseBatchData.gridRows.find(record => record.stepOrder == currentOpStepRec.stepOrder
-            && record.subStepOrder == currentOpStepRec.stepOrderSub
-            && (this.isNullOrEmpty(record.batchNumber) || record.batchNumber == this.domain.currentSelectedBatch.batchNumber));
-        if (!this.objectIsEmpty(timeLapseGridRow)) {
-            this.timeLapseInfoGridDataCollection[customElements[this.domain.timeLapseElementIndex].elementId].push(timeLapseGridRow);
+        if(tempTimeLapseBatchData.gridRows) {
+            let currentOpStepRec = this.objectIsEmpty(groupManagemetnInfo) ? this.domain.currentOperationInfo.woOperationStepRecord : groupManagemetnInfo;
+            let timeLapseGridRow = tempTimeLapseBatchData.gridRows.find(record => record.stepOrder == currentOpStepRec.stepOrder
+                && record.subStepOrder == currentOpStepRec.stepOrderSub
+                && (this.isNullOrEmpty(record.batchNumber) || record.batchNumber == this.domain.currentSelectedBatch.batchNumber));
+            if (!this.objectIsEmpty(timeLapseGridRow)) {
+                this.timeLapseInfoGridDataCollection[customElements[this.domain.timeLapseElementIndex].elementId].push(timeLapseGridRow);
+            }
         }
 
         //After rendering time lapse element, need to populate fields with already saved data value

@@ -557,13 +557,14 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
         //if same operation code and same time lapse segment combination being used in multiple instructions, then there will be multiple
         //opTimeLapseData record which needs to be filtered out
-        let timeLapseGridRow = tempTimeLapseBatchData.gridRows.find(record => record.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
-            && record.subStepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub
-            && (this.isNullOrEmpty(record.batchNumber) || record.batchNumber == this.domain.currentSelectedBatch.batchNumber));
-        if (!this.objectIsEmpty(timeLapseGridRow)) {
-            this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId].push(timeLapseGridRow);
+        if(tempTimeLapseBatchData.gridRows) {
+            let timeLapseGridRow = tempTimeLapseBatchData.gridRows.find(record => record.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
+                && record.subStepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub
+                && (this.isNullOrEmpty(record.batchNumber) || record.batchNumber == this.domain.currentSelectedBatch.batchNumber));
+            if (!this.objectIsEmpty(timeLapseGridRow)) {
+                this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId].push(timeLapseGridRow);
+            }
         }
-
         //After rendering time lapse element, need to populate fields with already saved data value
         if (this.domain.customElementsInstDataFromDb && this.domain.currentSelectedBatch
             && this.domain.currentSelectedBatch.batchNumber && this.customElementInstData) {
