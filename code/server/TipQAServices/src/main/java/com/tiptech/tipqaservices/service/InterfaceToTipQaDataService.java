@@ -6820,21 +6820,10 @@ public class InterfaceToTipQaDataService {
             return;
         }
         for (StgPoDistributions stgPoDistributions : stgPoDistributionsList) {
-            Boolean newRecord = false;
-            
-            RiPoDistributions riPoDistributions = riPoDistributionsDAO.getRiPodistributions(
-                    receiver.getReceiverNum(),
-                    businessUnit, stgPoDistributions.getPoDistributionId());
-
             RiPoDistributions riPoDistributionsbyPoDistId = riPoDistributionsDAO.getRiPodistributionsByPoDistId(
                     businessUnit, stgPoDistributions.getPoDistributionId());
-
-            if (isNull(riPoDistributions)) {
-                riPoDistributions = new RiPoDistributions();
-                newRecord = true;
+                RiPoDistributions riPoDistributions = new RiPoDistributions();
                 riPoDistributions.setrStatus("A");
-            }
-            if ("A".equals(riPoDistributions.getrStatus())) {
                 riPoDistributions.setQtyOpen(stgPoDistributions.getQuantityOrdered());
                 riPoDistributions.setHostOrderNumber(receiver.getHostOrderNumber());
                 riPoDistributions.setHostOrganization(receiver.getHostOrganization());
@@ -6846,9 +6835,7 @@ public class InterfaceToTipQaDataService {
                     riPoDistributions.setQtyOpen(riPoDistributionsbyPoDistId.getQtyOpen());
                 }
                 copyProperties(stgPoDistributions, riPoDistributions, getNullPropertyNames(stgPoDistributions));
-                if (newRecord) {
-                    riPoDistributions.setTransactionType("RECEIVE");
-                }
+                riPoDistributions.setTransactionType("RECEIVE");
                 riPoDistributions.setBusinessUnit(businessUnit);
                 Boolean saveResult = true;
                 String errorMessage = null;
@@ -6863,7 +6850,6 @@ public class InterfaceToTipQaDataService {
                 stgPoDistributions.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoDistributions);
                 stgPoDistributionsDAO.savePoDistributions(stgPoDistributions, false, logId, agentInfo, logs);
-            }
         }
     }
 
