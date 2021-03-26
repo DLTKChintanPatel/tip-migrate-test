@@ -154,6 +154,10 @@
                                 <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.nonConformance.alwRvrsRvsCls"></div>
                                 {{vm.vari[0].ALLOW_REVERSE_REVISE_FOR_STATUS_OF_CLOSED}}
                             </label>
+                            <label>
+                                <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.nonConformance.allowModifyNcWorkflow"></div>
+                                {{vm.vari[0].ALLOW_USER_MODIFY_WORKFLOW}}
+                            </label>
 
                             <!-- <label>
                                 <div dx-check-box="{value: true}" ng-model="vm.nonConformance.alwClearIfRvrs"></div>

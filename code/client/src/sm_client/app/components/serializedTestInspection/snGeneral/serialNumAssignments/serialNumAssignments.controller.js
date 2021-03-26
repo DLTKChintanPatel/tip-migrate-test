@@ -1,4 +1,4 @@
-// LINT_TAG 6E16104E8D96C357ED991E870130F1DB63FA6C30ED7F838079DB0D15AA769E05
+// LINT_TAG F20C974E6E2551B5E45C6BB32B40D835F4799AC6903EADA4D8060C8E616B2955
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -124,12 +124,12 @@ class SerialNumAssignmentsController extends ComponentController {
         }
     }
 
-    allowPrev () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSerialNumAssignmentsRecordIndex > 0 ) ? true : false;
+    allowPrev() {
+        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSerialNumAssignmentsRecordIndex > 0;
     }
 
-    allowNext () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSerialNumAssignmentsRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+    allowNext() {
+        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSerialNumAssignmentsRecordIndex < (this.domain.currentGridResults.length - 1);
     }
 
     isSerialNumAssignmentsViewOnly() {

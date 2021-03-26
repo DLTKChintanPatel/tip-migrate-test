@@ -956,6 +956,10 @@ class ComponentController {
                     self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
                     delete self.configListMap[gridContainer][self.selectedGridLayoutConfig[gridContainer].configPk];
                     self.selectedGridLayoutConfig[gridContainer] = {};
+                    let dataGrid = getGridInstance(gridContainer);
+                    if (dataGrid) {
+                        dataGrid.clearFilter();
+                    }
                 }
             });
         }

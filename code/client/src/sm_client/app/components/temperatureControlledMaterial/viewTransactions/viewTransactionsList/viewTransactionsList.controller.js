@@ -248,6 +248,15 @@ class ViewTransactionsListController extends ViewTransactionsController {
             }
         };
 
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
+        };
+
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);

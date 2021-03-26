@@ -1,4 +1,4 @@
-// LINT_TAG AF807624C0C841388B19C948438390000950A14D6E210A7B12CDEEA377FD1729
+// LINT_TAG AE18EFBE7BF6B81156F079D5852C50698DBE3AC97DD9DDE1FE701690865409F0
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -27,7 +27,8 @@ class WOOpStepRelController extends MasterDataController {
         this.isScreenReadOnly = true;
         this.findFormLoaded = {};
 
-        if (this.domain.sfeSetup.alwEditWorkOrder == 'T' && this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS') {
+        if (this.domain.sfeSetup.alwEditWorkOrder == 'T' && this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS'
+                && this.domain.selectedListRow.manufacturingPlanRequired != 'T') {
             this.isScreenReadOnly = false;
         }
 
@@ -69,7 +70,7 @@ class WOOpStepRelController extends MasterDataController {
         // }
 
         this.stepOrderAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.isScreenReadOnly,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,

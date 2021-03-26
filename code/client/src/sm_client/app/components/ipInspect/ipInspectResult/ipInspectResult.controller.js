@@ -1,4 +1,4 @@
-// LINT_TAG FBF1CBD3B98B9962CE90BB93C38A013D28520F4715D2046B6B7ADEBF2AF64422
+// LINT_TAG F268FBB73234E05F24137F4D1C80229F6EFDDA0C3549CBB27CF535C7980585DA
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -357,7 +357,6 @@ class IpInspectResultController extends IpInspectController {
         return gridConfig;
     }
 
-    
     nonOpenAllowed () {
         let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
         if (dataGrid) {
@@ -974,7 +973,6 @@ class IpInspectResultController extends IpInspectController {
                         }
                     });
             }
-
         }
         return isValid;
     }
@@ -1151,20 +1149,34 @@ class IpInspectResultController extends IpInspectController {
         //validate Measurement
         let failedMeasurementCritCodes = this.measurementsValidation(this.inspectionData.specificCriteriaDTOList);
         if (failedMeasurementCritCodes.length > 0) {
-
             this.warningMessage = this.vari[0].MEASUREMENT_REQUIRED.replace("%1%", failedMeasurementCritCodes) + "\n\n" + this.warningMessage;
             ok = false;
-
         }
 
         //Check for Req Pass Fail Validation
-        if (("P" == this.inspectionData.ipTypeObj.reqPassFail)) {
+        if (("M" == this.inspectionData.ipTypeObj.reqPassFail) || ("P" == this.inspectionData.ipTypeObj.reqPassFail)) {
             let failedCritCodes = this.requirePassFailValidation(this.inspectionData.specificCriteriaDTOList);
             if (failedCritCodes.length > 0) {
+                if ("M" == this.inspectionData.ipTypeObj.reqPassFail) {
+                    let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCritCodes);
+                    ok = false;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            if (!this.warningMessage) {
+                                ok = true;
+                            } else {
+                                ok = false; //Previous messages exist. Hence need to account for them
+                            }
+                        } else {
+                            this.warningMessage = message + "\n\n" + this.warningMessage;
+                            ok = false;
+                        }
+                    });
+                } else if ("P" == this.inspectionData.ipTypeObj.reqPassFail) {
                     this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCritCodes) + "\n\n" + this.warningMessage;
                     ok = false;
+                }
             }
-
         }
 
         return ok;
@@ -1275,7 +1287,7 @@ class IpInspectResultController extends IpInspectController {
                 }
             }
             // populate data
-            this.faiComplete = true;
+            this.faiComplete = hasFailedCriteria ? false : true;
             this.faiPartType = "D";
             this.faiFaiType = hasFailedCriteria ? "P" : "F";
             if ( this.inspectionData.ipRec.lotQty == 1 &&
@@ -2565,13 +2577,13 @@ class IpInspectResultController extends IpInspectController {
             if (row.serialNum) {
                 transactSN = lodash.find( this.serialList, { 'serialNum': row.serialNum } );
             } else if (row.lotCode) {
-                transactSN = lodash.find( this.serialList, { 'lotCode': row.lotCode, 'ipTransactPk' : row.ipTransactPk } );
+                transactSN = lodash.find( this.serialList, { 'lotCode': row.lotCode, 'ipTransactPk': row.ipTransactPk } );
             } else if (row.dateCode) {
-                transactSN = lodash.find( this.serialList, { 'dateCode': row.dateCode, 'ipTransactPk' : row.ipTransactPk } );
+                transactSN = lodash.find( this.serialList, { 'dateCode': row.dateCode, 'ipTransactPk': row.ipTransactPk } );
             } else if (row.heatCode) {
-                transactSN = lodash.find( this.serialList, { 'heatCode': row.heatCode, 'ipTransactPk' : row.ipTransactPk } );
+                transactSN = lodash.find( this.serialList, { 'heatCode': row.heatCode, 'ipTransactPk': row.ipTransactPk } );
             } else if (row.traceCode) {
-                transactSN = lodash.find( this.serialList, { 'traceCode': row.traceCode, 'ipTransactPk' : row.ipTransactPk } );
+                transactSN = lodash.find( this.serialList, { 'traceCode': row.traceCode, 'ipTransactPk': row.ipTransactPk } );
             }
             if (transactSN) {
                 traceableElements.push( {

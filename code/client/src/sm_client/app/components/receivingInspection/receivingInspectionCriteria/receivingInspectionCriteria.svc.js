@@ -1,4 +1,4 @@
-// LINT_TAG 88A4049E6619782A4268F6D5F3333705B6F3902F24A9E68AC0158F28ED4CD04B
+// LINT_TAG 3F7953E7EAFA4F283353D24F4F2909DEFC1D873AB76137AEDBE6F457919D21B1
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -140,7 +140,7 @@ class ReceivingInspectionCriteriaService {
         return count;
     }
 
-    getListGridColumns(lang, riSetup, riRecord, domain, allowEdit) {
+    getListGridColumns(lang, riSetup, riRecord, domain, allowEdit, thisScope) {
         let self = this;
         let columns = [ {
             "alignment":    'center',
@@ -281,7 +281,7 @@ class ReceivingInspectionCriteriaService {
             "visible":      (riSetup.allowDefectCode == 'T') ? true : false,
             "cellTemplate": function (container, options) {
                 if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && self.countRIResultRows(options.data.riResultPk, domain.RICriteriaListData) == 1 && options.data.failQty > 0) || options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
-                    container[0].innerText = options.data.defectCode ? options.data.defectCode : "";
+                    container[0].innerText = options.data.defectCode ? thisScope.calculateCellValueForDefectCode(options.data.defectCode, options.data.businessUnit) : "";
                 } else {
                     container[0].innerText = '';
                 }
