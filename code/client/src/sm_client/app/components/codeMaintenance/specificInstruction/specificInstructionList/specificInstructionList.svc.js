@@ -105,6 +105,10 @@ class SpecificInstructionListService {
         return frmtDate;
     }
 
+    getSnSetup () {
+        return this.dataService.getSnSetup().then( result => result.data );
+    }
+
     getSpecificInstructiosForPlan(params) {
         return this.dataService.getSpecificInstructiosForPlan(params).then(result => result.data);
     }

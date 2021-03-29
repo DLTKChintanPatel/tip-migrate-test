@@ -43,7 +43,7 @@ class IpInspectIdentController extends IpInspectController {
 
         this.iptypeparamsdomain = iptypeparamsdomain;
         this.isFromIpUiConfig = false;
-        this.canEditIpUiConfig = this.userData.menuAccessMap.IPfrmIpType478.accessType === "E";
+        this.canEditIpUiConfig = (this.userData.menuAccessMap.IPfrmIpType478 && this.userData.menuAccessMap.IPfrmIpType478.accessType === "E");
         this.findFormLoaded = {};
         this.domain.setIsStateFromIpUIConfig( false );
         if (this.$state.previousState.name.includes("app.iptypeparams")) {
