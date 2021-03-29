@@ -1,4 +1,4 @@
-// LINT_TAG 5B0015466C9E334BB1467E9BAEC8B3EB384E48B0DD5049DFAC055AF661B4C5B6
+// LINT_TAG 40891602C58CF51C368EB2AFEE8D20AD903DA296DA166260BFA20C0C81C4CA26
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -1030,20 +1030,26 @@ class inventoryController extends InventoryMasterController {
     }
 
     insertPartNumber() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumber = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
-        this.record.partNumber = selectedRow[0].partNumber;
-        if (this.record.partNumber) {
-            this.getAdditionalPartData();
+        if (selectedRow && selectedRow.length > 0) {
+            this.record.partNumber = selectedRow[0].partNumber;
+            if (this.record.partNumber) {
+                this.getAdditionalPartData();
+            }
+            this.dataChanged();
         }
     }
 
     openWorkOrderFindForm () {
         this.findFormLoaded.workOrder = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#WorkOrderFind').modal('show');
             openWorkOrderFindForm(this);
         }, 0);
@@ -1051,18 +1057,20 @@ class inventoryController extends InventoryMasterController {
 
     selectWorkOrderFind ( selectedRow ) {
         angular.element("#WorkOrderFind").modal("hide");
-        this.record.workOrder = selectedRow.workOrder;
-        this.record.priorityRating = selectedRow.priorityRating;
-        this.record.partNumber = selectedRow.partNumber;
-        this.record.customerId = selectedRow.customerId;
-        this.record.project = selectedRow.project;
-        if (selectedRow.lotCode) {
-            this.record.lotCode = selectedRow.lotCode;
+        if (selectedRow) {
+            this.record.workOrder = selectedRow.workOrder;
+            this.record.priorityRating = selectedRow.priorityRating;
+            this.record.partNumber = selectedRow.partNumber;
+            this.record.customerId = selectedRow.customerId;
+            this.record.project = selectedRow.project;
+            if (selectedRow.lotCode) {
+                this.record.lotCode = selectedRow.lotCode;
+            }
+            if (this.record.partNumber) {
+                this.getAdditionalPartData();
+            }
+            this.dataChanged();
         }
-        if (this.record.partNumber) {
-            this.getAdditionalPartData();
-        }
-        this.dataChanged();
     }
 
     enableDisableWoRecFld() {
@@ -1107,7 +1115,7 @@ class inventoryController extends InventoryMasterController {
                 break;
         }
         this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(value, caption, type);
         }, 0);
     }
@@ -1160,7 +1168,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     clickNoOnSoftWarningForCreate() {
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             $('#containerInput').focus();
         }, 300);
     }
