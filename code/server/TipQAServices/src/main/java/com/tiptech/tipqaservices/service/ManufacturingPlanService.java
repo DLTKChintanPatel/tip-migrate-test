@@ -1775,7 +1775,7 @@ public class ManufacturingPlanService {
         GetSpecificInstructiosForPlanResponseDTO response = new GetSpecificInstructiosForPlanResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
-        response.setSpecificInstructionList(manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, false, snSetup.getSubstWorkOrder()));
+        response.setSpecificInstructionList(manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, true, snSetup.getSubstWorkOrder()));
         return response;
     }
     
