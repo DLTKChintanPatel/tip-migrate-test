@@ -1,4 +1,4 @@
-// LINT_TAG 3F93ECA6540413C05D184900CBA70F5ED42C69B6AA7F348E5DA9F0387C1A956A
+// LINT_TAG 332BF4245308DF8D28BB0121BE88C846DDD5A8D00605DCEC7567C6F94CB79CA4
 'use strict';
 import $log from 'hlog';
 import CriteriaClassificationController from '../criteriaClassification.controller';
@@ -48,7 +48,7 @@ class CriteriaClassificationListController extends CriteriaClassificationControl
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -115,6 +115,10 @@ class CriteriaClassificationListController extends CriteriaClassificationControl
                     this.changeSelectedRow();
                 }
             }
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
         };
 
         return gridConfig;

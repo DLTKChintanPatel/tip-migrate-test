@@ -1,4 +1,4 @@
-// LINT_TAG F6183A09DBEB157FA2AD3C1696C9EF54E2631E264B958A9CB5ABB25CD438E7B7
+// LINT_TAG 63FF4117AECD063318ACB79B4C4BB1B5667D45A3BD216F373B56695EB74B0017
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -54,31 +54,31 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
     }
 
     prevRecord() {
-        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
     }
 
     nextRecord() {
-        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridDataResults.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
-        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
-            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
+        this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+    }
+
+    allowNext() {
+        return ( this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && !this.domain.recordEdited && this.domain.currentRecordIndex < ( this.domain.originalGridDataResults.length - 1 ) ) ? true : false;
+    }
+
+    allowPrev() {
+        return ( this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && !this.domain.recordEdited && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     setRecord(record) {
