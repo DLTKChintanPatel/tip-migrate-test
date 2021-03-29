@@ -97,7 +97,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'FME', @menu_seq, @code_maint_menu_id, 'F', '', 'CATEGORY_CODE');
+        (@menu_id, 'FME', @menu_seq, @code_maint_menu_id, 'F', 'frmGCategoryCode', 'CATEGORY_CODE');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -147,7 +147,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'FME', @menu_seq, @admin_menu_id, 'M', '', 'GENERAL');
+        (@menu_id, 'FME', @menu_seq, 0, 'M', '', 'GENERAL');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -185,7 +185,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'FME', @menu_seq, @admin_menu_id, 'M', '', 'MODULE_SETUP');
+        (@menu_id, 'FME', @menu_seq, 0, 'M', '', 'MODULE_SETUP');
     End;
 
     set @menu_id = @menu_id + 1;

@@ -94,7 +94,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (@menuid, 'FME', @menu_seq, @code_maint_menuid, 'F', '', 'CATEGORY_CODE');
+                VALUES (@menuid, 'FME', @menu_seq, @code_maint_menuid, 'F', 'frmGCategoryCode', 'CATEGORY_CODE');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
@@ -146,7 +146,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (@menuid, 'FME', @menu_seq, @admin_menuid, 'M', '', 'GENERAL');
+                VALUES (@menuid, 'FME', @menu_seq, 0, 'M', '', 'GENERAL');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
@@ -170,6 +170,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
+                VALUES (@menuid, 'FME', @menu_seq, @general_menuid, 'F', 'frmFmeVoid', 'VOID_FME');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
@@ -183,7 +184,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (@menuid, 'FME', @menu_seq, @admin_menuid, 'M', '', 'MODULE_SETUP');
+                VALUES (@menuid, 'FME', @menu_seq, 0, 'M', '', 'MODULE_SETUP');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
