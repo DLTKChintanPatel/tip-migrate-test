@@ -1,4 +1,4 @@
-// LINT_TAG 7D90B12C814D0375904686C575A71D44E092AAF76DE4DCD8218FAA9377F63421
+// LINT_TAG 60A5A14BD06ECE207FF0B0E32B7B375CBE33ED09A337E502A09139150217BE2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -46,31 +46,31 @@ class InspectionLevelToLotQtyController extends ComponentController {
     }
 
     firstRecord() {
-        if (this.domain.inspectionLevelGridData && this.domain.inspectionLevelGridData.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.inspectionLevelGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.inspectionLevelGridResults[this.domain.currentRecordIndex]);
     }
 
     prevRecord() {
-        if (this.domain.inspectionLevelGridData && this.domain.inspectionLevelGridData.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.inspectionLevelGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.inspectionLevelGridResults[this.domain.currentRecordIndex]);
     }
 
     nextRecord() {
-        if (this.domain.inspectionLevelGridData && this.domain.inspectionLevelGridData.length > 1 && this.domain.currentRecordIndex < this.domain.inspectionLevelGridData.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.inspectionLevelGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.inspectionLevelGridResults[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        if (this.domain.inspectionLevelGridData && this.domain.inspectionLevelGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.inspectionLevelGridData.length - 1;
-            this.setRecord(this.domain.inspectionLevelGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.length - 1;
+        this.setRecord(this.domain.inspectionLevelGridResults[this.domain.currentRecordIndex]);
+    }
+
+    allowNext() {
+        return ( this.domain.inspectionLevelGridResults && this.domain.inspectionLevelGridResults.length > 1 && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.inspectionLevelGridResults.length - 1 ) ) ? true : false;
+    }
+
+    allowPrev() {
+        return ( this.domain.inspectionLevelGridResults && this.domain.inspectionLevelGridResults.length > 1 && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     loadInspectionLevelList() {

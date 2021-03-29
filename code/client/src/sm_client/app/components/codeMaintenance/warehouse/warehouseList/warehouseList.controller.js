@@ -1,4 +1,4 @@
-// LINT_TAG CE896E0352724D9D6E2D73F62F45D7E77BF4F3E81861F26E4982054EAEC9D935
+// LINT_TAG A4DE3CD4687661CF7A99188B1439D7662A8AA6745EFDC308669651C3856FE613
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -67,7 +67,7 @@ class WarehouseListController extends WarehouseController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -131,6 +131,11 @@ class WarehouseListController extends WarehouseController {
                     this.changeSelectedRow();
                 }
             }
+        };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
         };
 
         return gridConfig;
