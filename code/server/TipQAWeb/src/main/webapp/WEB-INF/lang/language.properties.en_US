@@ -10244,3 +10244,4 @@ RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO=The Recorded value %1% is outside of t
 INVALID_IMAGE_SIZE = Invalid Image Size. Image must be smaller or equal to 100 x 300 pixels.
 NO_CHARTS_ARE_AVAILABLE_TO_BE_ADDED = No Charts are available to be added
 ALLOW_USER_MODIFY_WORKFLOW = Allow user to modify NC Workflow
+TRACEABLE_NON_BULK_ITEMS_ONLY = Traceable/Non-Bulk Items Only
