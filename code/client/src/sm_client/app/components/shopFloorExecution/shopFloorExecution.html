@@ -2551,8 +2551,10 @@
                     <div class="col-md-4">
                         <div class="row">
                             <div class="col-md-5">
-                                <label style="padding-top: 20px; padding-left: 0px; width: auto;">
-                                    <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>{{vm.vari[0].TRACEABLE_BULK_ITEMS_ONLY}}
+                                <label ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}">{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}</label>
+                                <label class="switch">
+                                    <input id="showCurrentOp" id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>
+                                    <span class="slider round"></span>
                                 </label>
                             </div>
                             <div class="col-md-4" ng-if="vm.userData.businessUnitObj.materialTransaction != 'T'">
