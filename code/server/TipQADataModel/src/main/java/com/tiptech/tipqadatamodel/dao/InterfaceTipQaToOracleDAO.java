@@ -2573,11 +2573,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             try {
 
                 Long groupId = 0L;
-                if(groupIdByReceiverNumMap.containsKey(record.getQaOrderNumber())) {
-                    groupId = groupIdByReceiverNumMap.get(record.getQaOrderNumber());
+                if(groupIdByReceiverNumMap.containsKey(record.getHostOrderNumber())) {
+                    groupId = groupIdByReceiverNumMap.get(record.getHostOrderNumber());
                 } else {
                     groupId = getNextGroupIDForRcvInterface(agentInfo, session, logId, logs);
-                    groupIdByReceiverNumMap.put(record.getQaOrderNumber(), groupId);
+                    groupIdByReceiverNumMap.put(record.getHostOrderNumber(), groupId);
                 }
                 for (int iter = 0; iter < acceptReject.length; iter++) {
                     nextSequence = getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
