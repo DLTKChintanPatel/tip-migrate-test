@@ -3757,6 +3757,7 @@ public class ManufacturingPlanService {
         } else if(request.getPlanRevision() > 1){
             specificInstructionData = getSpecificInstructionDTOForIsWasReport(request, specificInstructionList, businessUnits);
         }
+        //specificInstructionData.get(2).getSpecInstructionEditorDTO().get(3).setText("");
         if(!isNull(request.getSelectedRouteOpSteps()) && !request.getSelectedRouteOpSteps().isEmpty()){
             removeUnselectedActiveSpecificInstructionData(specificInstructionData, request.getSelectedRouteOpSteps());
         }
