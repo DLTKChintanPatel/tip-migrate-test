@@ -1,4 +1,4 @@
-// LINT_TAG A77AC986C1A2741A8ED21A4152AA7F33551785340BD0B706C7EA0DDDC815E2EF
+// LINT_TAG 78A381192796AA5462E385ABEB588C44F7317E57F0DCE93F3A2A77C1D59A0A69
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8499,6 +8499,7 @@ class ShopFloorExecutionController extends ComponentController {
                 [ "traceByWorkOrder", true ]
             ];
             comboFilter.push(tiOnlyFilter);
+            comboFilter.push([ [ "llSupplyType", "<>", "Bulk"  ] ]);
         }
 
         if (dataGrid && comboFilter.length > 0) {
@@ -12516,7 +12517,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         //if same operation code and same time lapse segment combination being used in multiple instructions, then there will be multiple
         //opTimeLapseData record which needs to be filtered out
-        if(tempTimeLapseBatchData.gridRows) {
+        if (tempTimeLapseBatchData.gridRows) {
             let currentOpStepRec = this.objectIsEmpty(groupManagemetnInfo) ? this.domain.currentOperationInfo.woOperationStepRecord : groupManagemetnInfo;
             let timeLapseGridRow = tempTimeLapseBatchData.gridRows.find(record => record.stepOrder == currentOpStepRec.stepOrder
                 && record.subStepOrder == currentOpStepRec.stepOrderSub
@@ -12951,7 +12952,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.showCurrentOperationSelected = true;
         this.showOpenQuantityOnly = false;
         this.showTcmItemsOnly = false;
-        this.tiOnly = false;
+        this.tiOnly = true;
         this.isOperationalizedBom = false; //Initializing this flag
         this.gridCanEdit = !this.recordIsViewOnly;
         this.tcLowerLevelGridContainer = 'tcLowerLevelShopDataGridContainer';
@@ -12996,7 +12997,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.tcLowerLevelList = [];
             this.tcOldLowerLevelList = [];
             this.tcModifiedLowerLevelList = [];
-            this.tiOnly = false;
+            this.tiOnly = true;
             this.tcMultipleWorkOrders = [];
             this.tcWorkOrderMap = new Map();
             this.traceableItemSelected = null;
