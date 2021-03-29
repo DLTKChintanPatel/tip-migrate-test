@@ -1,4 +1,4 @@
-// LINT_TAG 4F42BD2252114F9D70722599CC30E39EF9B38B97B4ECAF214C52CA2148143137
+// LINT_TAG 4BCAA8A81818A5E817C14062B7609C7CFEC8AC0CD8A2F702B9E8292564A669BA
 'use strict';
 import $log from 'hlog';
 import StandardTextController from '../standardText.controller';
@@ -47,7 +47,7 @@ class StandardTextListController extends StandardTextController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -114,6 +114,10 @@ class StandardTextListController extends StandardTextController {
                     this.changeSelectedRow();
                 }
             }
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
         };
 
         return gridConfig;

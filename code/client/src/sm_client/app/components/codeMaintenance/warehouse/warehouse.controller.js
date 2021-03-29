@@ -1,4 +1,4 @@
-// LINT_TAG 71BCDB3BE8521BFECA9335DE4AA996D4FEDA8C086BC7ACAC9F528BF7DD75276D
+// LINT_TAG 872CEA7A38A563527482951A48B4DF83E8BF0FC1233563D3AF1C5AF81FA72244
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -45,37 +45,37 @@ class WarehouseController extends ComponentController {
     prevRecord() {
         if (this.checkNavigationValidity()) return;
 
-        if (this.domain.currentWarehouseGridResults && this.domain.currentWarehouseGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.currentWarehouseGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.currentWarehouseGridResults[this.domain.currentRecordIndex]);
     }
 
     nextRecord() {
         if (this.checkNavigationValidity()) return;
 
-        if (this.domain.currentWarehouseGridResults && this.domain.currentWarehouseGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentWarehouseGridResults.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.currentWarehouseGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.currentWarehouseGridResults[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
         if (this.checkNavigationValidity()) return;
 
-        if (this.domain.currentWarehouseGridResults && this.domain.currentWarehouseGridResults.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.currentWarehouseGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.currentWarehouseGridResults[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
         if (this.checkNavigationValidity()) return;
 
-        if (this.domain.currentWarehouseGridResults && this.domain.currentWarehouseGridResults.length > 1) {
-            this.domain.currentRecordIndex = this.domain.currentWarehouseGridResults.length - 1;
-            this.setRecord(this.domain.currentWarehouseGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = this.domain.currentWarehouseGridResults.length - 1;
+        this.setRecord(this.domain.currentWarehouseGridResults[this.domain.currentRecordIndex]);
+    }
+
+    allowNext () {
+        return ( this.domain.currentWarehouseGridResults && this.domain.currentWarehouseGridResults.length > 1 && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentWarehouseGridResults.length - 1 ) ) ? true : false;
+    }
+
+    allowPrev () {
+        return ( this.domain.currentWarehouseGridResults && this.domain.currentWarehouseGridResults.length > 1 && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     setRecord(record) {

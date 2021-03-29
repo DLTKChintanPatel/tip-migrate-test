@@ -1,4 +1,4 @@
-// LINT_TAG C5FCBB1124AD58E393CC65458A9E63678AA70949FDFFE049B5B19348DDBA0E51
+// LINT_TAG 6EF9A894E7650C93440FBEB34DB77B207EFFE9ECA8D8236D5062087F8EEC88E
 'use strict';
 import $log from 'hlog';
 import CriteriaStatusController from '../criteriaStatus.controller';
@@ -48,7 +48,7 @@ class CriteriaStatusListController extends CriteriaStatusController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -115,6 +115,10 @@ class CriteriaStatusListController extends CriteriaStatusController {
                     this.changeSelectedRow();
                 }
             }
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
         };
 
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 9581C038D11B45A2DF0C89714248805F2E8C0A7E4CD9E7C214907B2C3773E24A
+// LINT_TAG 28D790C8B63AF19C05A8C2DAA9C6D70A1F8709506F08D3D6CA9F7B88D1AD18A2
 /**
  * Base controller class
  */
@@ -2367,13 +2367,15 @@ class ComponentController {
     //This method will be used to prevent X button from saving to spec inst or from displaying to shop floor
     // Used by spec inst scrrens and sfe instruction
     removeDeleteButtonFromSpecInst(memoText) {
-        while (memoText.includes("glyphicon-remove")) {
-            let idx = memoText.indexOf("glyphicon-remove");
-            let firstPart = memoText.substring(0, idx);
-            let secondPart = memoText.substring(idx + 1);
-            let startingIndex = firstPart.lastIndexOf("<span");
-            let endingIdx = firstPart.length + secondPart.indexOf("</span") + 8;
-            memoText = memoText.replace(memoText.substring(startingIndex, endingIdx), "");
+        if (!this.isNullOrEmpty(memoText)) {
+            while (memoText.includes("glyphicon-remove")) {
+                let idx = memoText.indexOf("glyphicon-remove");
+                let firstPart = memoText.substring(0, idx);
+                let secondPart = memoText.substring(idx + 1);
+                let startingIndex = firstPart.lastIndexOf("<span");
+                let endingIdx = firstPart.length + secondPart.indexOf("</span") + 8;
+                memoText = memoText.replace(memoText.substring(startingIndex, endingIdx), "");
+            }
         }
         return memoText;
     }

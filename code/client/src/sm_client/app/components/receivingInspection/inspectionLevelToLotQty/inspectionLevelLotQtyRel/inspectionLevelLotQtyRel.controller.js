@@ -1,9 +1,9 @@
-// LINT_TAG 5AE5465A83D286AD67E40698CC02C1576629EE7626AC8FB55215E746A3B97152
+// LINT_TAG 59AB63A794E77DFA0EBC29001C1E13EEC1DEA98FAD5F77F2289ECD4E0F80D0CC
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, getToolBarConfig, initGridStateStoring, getAllSortOptions } from '../../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyController {
@@ -58,7 +58,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
 
     refreshMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.inspectionLevelLotQtyRelGridData.slice(),
+            "store":    this.originalGridData.slice(),
             "paginate": false
         });
     }
@@ -88,13 +88,13 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.inspectionLevelLotQtyRelListGridContainer);
 
-            if (this.domain.inspectionLevelLotQtyRelGridData.length > 0) {
+            if (this.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                let sortOptions = getAllSortOptions(dataGrid);
                 let lastSelectedRow = self.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                if (keys.length == 0 && self.objectIsEmpty(lastSelectedRow)) {
                     e.component.selectRowsByIndexes(0);
                     self.inspectionLevelRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.inspectionLevelRowData) {
@@ -105,22 +105,25 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
                     this.changeSelectedRow();
                 }
 
-                self.domain.mapSource.filter(filter ? filter : null);
-                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.inspectionLevelGridResults = self.domain.mapSource.store()._array;
+                self.domain.inspectionLevelLotQtyRelGridData = self.mapSource.store()._array;
 
-                if (filter || sortOptions) {
-                    self.domain.mapSource.load()
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
-                            self.domain.inspectionLevelGridResults = items;
+                            self.domain.inspectionLevelLotQtyRelGridData = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.currentSelectedRecord);
                                 if (newCurrentRecordIndex === -1) {
-                                    self.domain.currentRecordIndex = 0;
-                                    self.setRecord(self.domain.inspectionLevelGridResults[self.domain.currentRecordIndex]);
+                                    self.domain.currentLotQtyRelIndex = 0;
+                                    self.setLotQtyRelRecord(self.domain.inspectionLevelLotQtyRelGridData[self.domain.currentLotQtyRelIndex]);
                                     self.changeSelectedRow();
+                                } else {
+                                    self.domain.currentLotQtyRelIndex = newCurrentRecordIndex;
                                 }
                             } else {
                                 self.domain.firstLoad = false;
@@ -138,7 +141,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
                 if (!this.domain.relationDataEdited || this.currentSelectedRecord == e.data) {
                     this.currentSelectedRecord = e.data;
                     this.currentSelectedRecordOriginalData = angular.copy(this.currentSelectedRecord);
-                    this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
+                    this.domain.currentLotQtyRelIndex = this.domain.inspectionLevelLotQtyRelGridData.indexOf(e.data);
                 }
                 this.changeSelectedRow();
             }
@@ -147,7 +150,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
             if (!this.domain.relationDataEdited || this.currentSelectedRecord == e.data) {
                 this.currentSelectedRecord = e.data;
                 this.currentSelectedRecordOriginalData = angular.copy(this.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
+                this.domain.currentLotQtyRelIndex = this.domain.inspectionLevelLotQtyRelGridData.indexOf(e.data);
             }
             this.changeSelectedRow();
         };
@@ -173,20 +176,22 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
         };
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            if (e.dataField == "codeLetter") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.codeLetter = args.value;
-                    self.domain.relationDataEdited = true;
-                };
-                e.editorOptions.maxLength = 1;
-            }
-            if (e.dataField == "lotSize") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.lotSize = args.value;
-                    self.domain.relationDataEdited = true;
-                };
+            if (e.parentType == 'dataRow') {
+                if (e.dataField == "codeLetter") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        e.row.data.codeLetter = args.value;
+                        self.domain.relationDataEdited = true;
+                    };
+                    e.editorOptions.maxLength = 1;
+                }
+                if (e.dataField == "lotSize") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        e.row.data.lotSize = args.value;
+                        self.domain.relationDataEdited = true;
+                    };
+                }
             }
         };
 
@@ -322,6 +327,11 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
     rowCancelChanges() {
         this.domain.inspectionLevelLotQtyRelGridData = angular.copy(this.originalGridData);
         this.domain.relationDataEdited = false;
+    }
+
+    setLotQtyRelRecord(record) {
+        this.currentSelectedRecord = record;
+        this.currentSelectedRecordOriginalData = angular.copy(this.currentSelectedRecord);
     }
 }
 

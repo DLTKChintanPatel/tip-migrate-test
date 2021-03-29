@@ -1,4 +1,4 @@
-// LINT_TAG 25CDFE7E6657B7D4C68B9F4C46695ED7D8A6193CFB0B60731CC620C859921060
+// LINT_TAG D3A5D313831A8982D2753A5E6D4B4218A63F97711996C54C8E687437CE041D8E
 'use strict';
 import $log from 'hlog';
 import PartCriticalityCodeController from '../partCriticalityCode.controller';
@@ -47,7 +47,7 @@ class PartCriticalityCodeListController extends PartCriticalityCodeController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -114,6 +114,10 @@ class PartCriticalityCodeListController extends PartCriticalityCodeController {
                     this.changeSelectedRow();
                 }
             }
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
         };
 
         return gridConfig;
