@@ -1,4 +1,4 @@
-// LINT_TAG 6371CBC19EEB58320E974213F0BB67BDB6C638DB27E45C3858E5F187A78AC95B
+// LINT_TAG F74496317D25EBCFF0C71E66F108FF5F2FE5A57ECEBA6714972D3A8EFA1711C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1332,7 +1332,7 @@ public class ShopFloorService {
             
             //get custom element data
             //CustomElementGetSaveDataRequestDTO custElementRequest = new CustomElementGetSaveDataRequestDTO();
-            CustomElementGetRequestDTO custElementReq = new CustomElementGetRequestDTO(temp.getSnSpecInstructionsPk(), temp.getSpecInstRev(), "SN", null, 0L, temp.getBusinessUnit());
+            CustomElementGetRequestDTO custElementReq = new CustomElementGetRequestDTO(temp.getSnSpecInstructionsPk(), temp.getSpecInstRev(), "SNS", null, 0L, temp.getBusinessUnit());
             CustomElementGetResponseDTO customElementDetails = customDataCaptureService.getElementsByCustomRecord(custElementReq);
             if(customElementDetails != null) {
                 inst.setCustomElementsData(customElementDetails.getElements());
