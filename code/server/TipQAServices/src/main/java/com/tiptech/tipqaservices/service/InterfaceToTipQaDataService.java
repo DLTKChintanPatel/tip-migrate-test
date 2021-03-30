@@ -2521,81 +2521,101 @@ public class InterfaceToTipQaDataService {
             }
             for (StgItemMaster stgItemMaster : stgItemMasters) {
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Item Master record: " + stgItemMaster.getPartNumber() + "; Warehouse: " + stgItemMaster.getWarehouse(), logs);
+
 
                 Boolean saveResult = true;
-
-                String[] propertiesToSkip = null;
-
-                GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit,
-                        stgItemMaster.getPartNumber());
-                SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
-                Boolean newRecord = !(itemMaster.getGItemMasterPk() > 0L);
-                itemMaster.setRStatus("A");
-                if ("D".equals(stgItemMaster.getTransType()) && !newRecord) {
-                    itemMaster.setRStatus("I");  //Inactivate the itemMaster in main table
-                }
-
-                if (newRecord) {
-                    itemMaster.setAppliesToFracas("F");
-                    itemMaster.setClassKDefectLimit(0L);
-                    itemMaster.setExcessiveReworkLimit(0L);
-                    itemMaster.setExcessiveDeliddingLimit(1L);
-                    itemMaster.setAllowSnSpecialChars("F");
-                    itemMaster.setAllowDupLlForAQty("F");
-                    itemMaster.setAllowQtyGreaterThanOne("F");
-                    itemMaster.setSerialNumberUniqueness("P"); // based on snsetup
-                    if (!isNull(snSetup) && !isNullorEmpty(snSetup.getSnUniqueOrSnPn()) && "S".equals(
-                            snSetup.getSnUniqueOrSnPn())) {
-                        itemMaster.setSerialNumberUniqueness("S");
+                Boolean newRecord = null;
+                boolean updateItemMaster = true;
+                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
+                    updateItemMaster = false;
+                    OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+                    if(oracleAgentOptions != null) {
+                        if(isNullorEmpty(oracleAgentOptions.masterItemOrganization) ||
+                                oracleAgentOptions.masterItemOrganization.equals(stgItemMaster.getHostOrganization())) {
+                            updateItemMaster = true;
+                        } else {
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                    "Item Master record: " + stgItemMaster.getPartNumber() + "; Warehouse: " + stgItemMaster.getWarehouse()
+                                    + " does not match the master organization code." , logs);
+                        }
                     }
-                    itemMaster.setPartIsOnHold("F");
-                    itemMaster.setLineReplaceableUnit("F");
-                    itemMaster.setReleased("F");
-                    itemMaster.setPromptCustSnInfo("F");
-                    itemMaster.setManageByAssetNumber("F");
-                    itemMaster.setCustomerReportable("F");
-                } else {
-                    String[] defaultProperties = {"traceByHeatCode", "traceByTraceCode", "autoGenSerialNumber"
-                            , "itemCfeGfe", "proprietary", "traceByUid", "traceByWorkOrder", "configurationRequired",
-                            "timeControlledItem", "softwareRequired", "hazmatControlled",
-                            "itemType", "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
-                            "externallyManaged"};
-
-                    propertiesToSkip = defaultProperties;
                 }
+                if(updateItemMaster) {
 
-                StgItemMaster stgItemMasterToBeUsedForCopy = new StgItemMaster(); // for copy purpose only; do not save this object in DB
-                copyProperties(stgItemMaster, stgItemMasterToBeUsedForCopy);
-                if("T".equals(businessUnitObject.getUsePrvntWoDfltInInt())) {
-                    setPrvnWoClsFlagsForNewItemMaster(stgItemMasterToBeUsedForCopy, businessUnitObject);
-                }
-                applyOverwriteSettings(logId, agentInfo, stgItemMasterToBeUsedForCopy, itemMaster, newRecord, new HashMap<>(),
-                        propertiesToSkip);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Item Master record: " + stgItemMaster.getPartNumber() + "; Warehouse: " + stgItemMaster.getWarehouse(), logs);
+                    String[] propertiesToSkip = null;
 
-                itemMaster.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                itemMaster.setDateModified(dateUtils.getCurrentDBDate());
-                itemMaster.setDesignAuthority("F");
-                itemMaster.setReceivingOpportunityCount(1L);
-
-                try {
-                    itemDAO.saveOrUpdateItemMaster(itemMaster, newRecord);
-                    GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExtByPk(itemMaster.getGItemMasterPk());
-                    if (gItemMasterExt == null) {
-                        gItemMasterExt = getDefaultItemMasterExt();
-                        gItemMasterExt.setPartNumber(itemMaster.getPartNumber());
-                        gItemMasterExt.setBusinessUnit(businessUnit);
-                        gItemMasterExt.setgItemMasterPk(itemMaster.getGItemMasterPk());
-                        itemDAO.saveOrUpdate(gItemMasterExt);
+                    GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit,
+                            stgItemMaster.getPartNumber());
+                    SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
+                    newRecord = !(itemMaster.getGItemMasterPk() > 0L);
+                    itemMaster.setRStatus("A");
+                    if ("D".equals(stgItemMaster.getTransType()) && !newRecord) {
+                        itemMaster.setRStatus("I");  //Inactivate the itemMaster in main table
                     }
-                } catch (Exception e) {
-                    saveResult = false;
-                    errorMessage = e.getMessage();
-                    logger.error(e);
+
+                    if (newRecord) {
+                        itemMaster.setAppliesToFracas("F");
+                        itemMaster.setClassKDefectLimit(0L);
+                        itemMaster.setExcessiveReworkLimit(0L);
+                        itemMaster.setExcessiveDeliddingLimit(1L);
+                        itemMaster.setAllowSnSpecialChars("F");
+                        itemMaster.setAllowDupLlForAQty("F");
+                        itemMaster.setAllowQtyGreaterThanOne("F");
+                        itemMaster.setSerialNumberUniqueness("P"); // based on snsetup
+                        if (!isNull(snSetup) && !isNullorEmpty(snSetup.getSnUniqueOrSnPn()) && "S".equals(
+                                snSetup.getSnUniqueOrSnPn())) {
+                            itemMaster.setSerialNumberUniqueness("S");
+                        }
+                        itemMaster.setPartIsOnHold("F");
+                        itemMaster.setLineReplaceableUnit("F");
+                        itemMaster.setReleased("F");
+                        itemMaster.setPromptCustSnInfo("F");
+                        itemMaster.setManageByAssetNumber("F");
+                        itemMaster.setCustomerReportable("F");
+                    } else {
+                        String[] defaultProperties = {"traceByHeatCode", "traceByTraceCode", "autoGenSerialNumber"
+                                , "itemCfeGfe", "proprietary", "traceByUid", "traceByWorkOrder", "configurationRequired",
+                                "timeControlledItem", "softwareRequired", "hazmatControlled",
+                                "itemType", "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
+                                "externallyManaged"};
+
+                        propertiesToSkip = defaultProperties;
+                    }
+
+                    StgItemMaster stgItemMasterToBeUsedForCopy = new StgItemMaster(); // for copy purpose only; do not save this object in DB
+                    copyProperties(stgItemMaster, stgItemMasterToBeUsedForCopy);
+                    if ("T".equals(businessUnitObject.getUsePrvntWoDfltInInt())) {
+                        setPrvnWoClsFlagsForNewItemMaster(stgItemMasterToBeUsedForCopy, businessUnitObject);
+                    }
+                    applyOverwriteSettings(logId, agentInfo, stgItemMasterToBeUsedForCopy, itemMaster, newRecord, new HashMap<>(),
+                            propertiesToSkip);
+
+                    itemMaster.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    itemMaster.setDateModified(dateUtils.getCurrentDBDate());
+                    itemMaster.setDesignAuthority("F");
+                    itemMaster.setReceivingOpportunityCount(1L);
+
+                    try {
+                        itemDAO.saveOrUpdateItemMaster(itemMaster, newRecord);
+                        GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExtByPk(itemMaster.getGItemMasterPk());
+                        if (gItemMasterExt == null) {
+                            gItemMasterExt = getDefaultItemMasterExt();
+                            gItemMasterExt.setPartNumber(itemMaster.getPartNumber());
+                            gItemMasterExt.setBusinessUnit(businessUnit);
+                            gItemMasterExt.setgItemMasterPk(itemMaster.getGItemMasterPk());
+                            itemDAO.saveOrUpdate(gItemMasterExt);
+                        }
+                    } catch (Exception e) {
+                        saveResult = false;
+                        errorMessage = e.getMessage();
+                        logger.error(e);
+                    }
                 }
 
                 if ("T".equals(warehouseItemRelationEnabled)) {
+
                     GWarehouseToItemRel warehouseToItemRel = warehouseToItemRelDAO.getWarehouseToItemRel(businessUnit,
                             stgItemMaster.getPartNumber(), stgItemMaster.getWarehouse());
 

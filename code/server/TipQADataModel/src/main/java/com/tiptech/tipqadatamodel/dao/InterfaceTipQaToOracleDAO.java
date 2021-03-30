@@ -2182,13 +2182,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             if(isNullorEmpty(dfltSubInvAcceptLoc)) {
                 dfltSubInvAcceptLoc = subInvLoc;
             }
+            boolean useLocationControlRecord = ("ACCEPT".equalsIgnoreCase(acceptRejectType) && !locationEnteredInWarehouse) || restrictedSubInventoryExists;
                 Long locatorIdForProject = populateTaskProjectLocator(
                         session,
                         locationControlRecord,
                         now,
                         poDelimeter,
                         subInvLoc, useProjectTask,
-                        baseSubInv, riPoDistrbutions, subInventoryLocBin,
+                        baseSubInv, riPoDistrbutions, subInventoryLocBin, useLocationControlRecord,
                         orgId, agentInfo, logId, logs);
 
             if(locatorIdForProject != null && locatorIdForProject <= 0L) {
@@ -2262,26 +2263,26 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    private List<Object[]> getSpecificSubInvList(Session session, Object[] locationControlRecord, RiPoDistributions riPoDistributions, Date now, Long orgId, String subInvLoc, String[] segments) {
+    private List<Object[]> getSpecificSubInvList(Session session, Object[] locationControlRecord, RiPoDistributions riPoDistributions, Date now, Long orgId, String subInvLoc, String[] segments, boolean useLocationControlRecord) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append(" select INVENTORY_LOCATION_ID, PHYSICAL_LOCATION_ID ");
         sql.append(" from APPS.MTL_ITEM_LOCATIONS ");
         sql.append(" where ORGANIZATION_ID = :orgId ");
         sql.append(" and SUBINVENTORY_CODE = :subInvLoc ");
-        if(locationControlRecord[4] != null || (segments != null && segments.length > 0 && segments[0] != null)) {
+        if((locationControlRecord[4] != null && useLocationControlRecord) || (segments != null && segments.length > 0 && segments[0] != null)) {
             sql.append(" and SEGMENT1 = :segment1 ");
             sql.append(" and (DISABLE_DATE is null or DISABLE_DATE > :now) ");
         }
-        if(locationControlRecord[5] != null || ( segments != null && segments.length > 1 && segments[1] != null)) {
+        if((locationControlRecord[5] != null && useLocationControlRecord) || ( segments != null && segments.length > 1 && segments[1] != null)) {
             sql.append(" and SEGMENT2 = :segment2 ");
         }
-        if(locationControlRecord[6] != null || (segments != null && segments.length > 2 && segments[2] != null)) {
+        if((locationControlRecord[6] != null && useLocationControlRecord) || (segments != null && segments.length > 2 && segments[2] != null)) {
             sql.append(" and SEGMENT3 = :segment3 ");
         }
-        if(locationControlRecord[7] != null) {
+        if(locationControlRecord[7] != null && useLocationControlRecord) {
             sql.append(" and SEGMENT4 = :segment4 ");
         }
-        if(locationControlRecord[8] != null) {
+        if(locationControlRecord[8] != null && useLocationControlRecord) {
             sql.append(" and SEGMENT5 = :segment5 ");
         }
         if (riPoDistributions != null && riPoDistributions.getProjectId() != null && riPoDistributions.getProjectId() > 0L) {
@@ -2296,24 +2297,24 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         if (segments != null && segments.length > 0 && segments[0] != null) {
             query.setParameter("segment1", segments[0]);
             query.setParameter("now", now);
-        } else if(locationControlRecord[4] != null) {
+        } else if(locationControlRecord[4] != null && useLocationControlRecord) {
             query.setParameter("segment1", locationControlRecord[4]);
             query.setParameter("now", now);
         }
         if (segments != null && segments.length > 1 && segments[1] != null) {
             query.setParameter("segment2", segments[1]);
-        } else if(locationControlRecord[5] != null) {
+        } else if(locationControlRecord[5] != null && useLocationControlRecord) {
             query.setParameter("segment2", locationControlRecord[5]);
         }
         if (segments != null && segments.length > 2 && segments[2] != null) {
             query.setParameter("segment3", segments[2]);
-        } else if(locationControlRecord[6] != null) {
+        } else if(locationControlRecord[6] != null && useLocationControlRecord) {
             query.setParameter("segment3", locationControlRecord[6]);
         }
-        if(locationControlRecord[7] != null) {
+        if(locationControlRecord[7] != null && useLocationControlRecord) {
             query.setParameter("segment4", locationControlRecord[7]);
         }
-        if(locationControlRecord[8] != null) {
+        if(locationControlRecord[8] != null && useLocationControlRecord) {
             query.setParameter("segment5", locationControlRecord[8]);
         }
         if (riPoDistributions != null && riPoDistributions.getProjectId() != null && riPoDistributions.getProjectId() > 0L) {
@@ -2349,13 +2350,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
 
     private Long populateTaskProjectLocator(Session session, Object[] locationControlRecord, Date now, String pLocDelimiter, String subInvLoc, boolean useProjectTask,
-                                            Object[] baseSubInv, RiPoDistributions riPoDistributions, String subInventoryLocBin ,Long orgId, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+                                            Object[] baseSubInv, RiPoDistributions riPoDistributions, String subInventoryLocBin, boolean useLocationControlRecord, Long orgId, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
 //        BigDecimal locatorId = null;
         String [] segments = null;
         if (!isNullorEmpty(subInventoryLocBin)) {
             segments = subInventoryLocBin.split(";");
         }
-        List<Object[]> specificSubInv = getSpecificSubInvList(session, locationControlRecord, riPoDistributions, now, orgId, subInvLoc, segments);
+        List<Object[]> specificSubInv = getSpecificSubInvList(session, locationControlRecord, riPoDistributions, now, orgId, subInvLoc, segments, useLocationControlRecord);
         Long locatorIdForProject = 0L;
 //        if(!specificSubInv.isEmpty()) {
 //            locatorId = (BigDecimal) specificSubInv.get(0)[0];
@@ -2367,29 +2368,33 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     if("SEGMENT1".equals(segmentName)) {
                         if (segments != null && segments.length > 0 && segments[0] != null) {
                             concatSegments.append(segments[0]).append(pLocDelimiter);
-                        } else if (locationControlRecord[4] != null) {
+                        } else if (locationControlRecord[4] != null && useLocationControlRecord) {
                             concatSegments.append(locationControlRecord[4]).append(pLocDelimiter);
                         }
                     }
                     if("SEGMENT2".equals(segmentName)) {
                        if (segments != null && segments.length > 1 && segments[1] != null) {
                             concatSegments.append(segments[1]).append(pLocDelimiter);
-                        } else if (locationControlRecord[5] != null) {
+                        } else if (locationControlRecord[5] != null && useLocationControlRecord) {
                             concatSegments.append(locationControlRecord[5]).append(pLocDelimiter);
                         }
                     }
                     if("SEGMENT3".equals(segmentName)) {
                       if (segments != null && segments.length > 2 && segments[2] != null) {
                             concatSegments.append(segments[2]).append(pLocDelimiter);
-                      } else if (locationControlRecord[6] != null) {
+                      } else if (locationControlRecord[6] != null && useLocationControlRecord) {
                             concatSegments.append(locationControlRecord[6]).append(pLocDelimiter);
                       }
                     }
                     if("SEGMENT4".equals(segmentName)) {
-                        concatSegments.append(locationControlRecord[7]).append(pLocDelimiter);
+                        if (locationControlRecord[7] != null && useLocationControlRecord) {
+                            concatSegments.append(locationControlRecord[7]).append(pLocDelimiter);
+                        }
                     }
                     if("SEGMENT5".equals(segmentName)) {
-                        concatSegments.append(locationControlRecord[8]).append(pLocDelimiter);
+                        if (locationControlRecord[8] != null && useLocationControlRecord) {
+                            concatSegments.append(locationControlRecord[8]).append(pLocDelimiter);
+                        }
                     }
                 }
 
