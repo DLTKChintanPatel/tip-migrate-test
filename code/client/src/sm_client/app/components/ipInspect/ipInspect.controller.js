@@ -1,4 +1,4 @@
-// LINT_TAG AE8936E48E52DAA483068380A269C1B918360E57A7B9EBC328795C58E4BC885C
+// LINT_TAG 35AD2FC9B8C9EB77228FA17DB390A1937F0D8A6B1CF62FF13CFA121450C6F806
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1622,32 +1622,22 @@ class IpInspectController extends ComponentController {
 
     checkForWorkOrderLotCodeIntegration() {
         if (!this.isNullOrEmpty(this.newRec.workOrder)  && !this.isNullOrEmpty(this.newRec.lotCode) && this.domain.part.traceByLotCode == 'T') {
-            this.messageDialogBoxService.show(this.getVariMessage("LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_INSPECTION"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let element = {
-                        "lotCode":  this.newRec.lotCode,
-                        "quantity": this.newRec.lotQty
-                    };
-                    this.ipTraceGridData = [];
-                    if (this.domain.ipDto.serialList && this.domain.ipDto.serialList.length > 0) {
-                        this.domain.ipDto.serialList.forEach(serialRow => {
-                            serialRow.lotCode = element.lotCode;
-                            this.ipTraceGridData.push(serialRow);
-                        });
-                    } else {
-                        this.ipTraceGridData.push(element);
-                    }
-                    this.saveTraceable();
-                    this.workOrderLotInteg = true;
-                    this.traceability();
-                } else {
-                    if (this.domain.locus == "SFE") {
-                        this.saveNewIpRecord();
-                    } else {
-                        this.saveNewIpRecord();
-                    }
-                }
-            });
+            let element = {
+                "lotCode":  this.newRec.lotCode,
+                "quantity": this.newRec.lotQty
+            };
+            this.ipTraceGridData = [];
+            if (this.domain.ipDto.serialList && this.domain.ipDto.serialList.length > 0) {
+                this.domain.ipDto.serialList.forEach(serialRow => {
+                    serialRow.lotCode = element.lotCode;
+                    this.ipTraceGridData.push(serialRow);
+                });
+            } else {
+                this.ipTraceGridData.push(element);
+            }
+            this.saveTraceable();
+            this.workOrderLotInteg = true;
+            this.traceability();
         } else {
             if (this.domain.locus == "SFE") {
                 this.saveNewIpRecord();
