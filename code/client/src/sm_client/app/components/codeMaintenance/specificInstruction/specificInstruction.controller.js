@@ -1,4 +1,4 @@
-// LINT_TAG A177A4579CCA191EF1DACBA045C0051E102ED677412C137F21731ED66421489C
+// LINT_TAG DA8843C1C557907B7D4FB097807F1E9365E8A95A22AEC576EB420DCADC4D9939
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -514,6 +514,20 @@ class SpecificInstructionController extends ComponentController {
         let dataGrid = getGridInstance(this.operationStepsGridContainer);
         let keys = dataGrid.getSelectedRowKeys();
         dataGrid.deselectRows(keys);
+    }
+
+    isCreateButtonDisabled() {
+        return this.domain.accessType != 'E' || this.domain.createNewDisable || this.isDisabledFromMfgPlan();
+    }
+
+    isDeleteButtonDisabled() {
+        return this.domain.accessType != 'E' || this.domain.deleteDisable || this.isDisabledFromMfgPlan() || !this.canCurrentSelectedRecordBeDeleted();
+    }
+
+    isDisabledFromMfgPlan() {
+        return (this.isFromMfgPlan && (lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', null) != 'NEW'
+            || lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.rStatus', null) != 'A'
+            || lodash.get(this, 'userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType', null) != 'E'));
     }
 }
 
