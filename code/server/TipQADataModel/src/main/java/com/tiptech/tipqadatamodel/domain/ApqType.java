@@ -1,4 +1,4 @@
-// LINT_TAG 34C17F9631F8F3CEE71E05ED535BC2C8A9D235865870AD1DE6DE68D60E402CC
+// LINT_TAG F47A153854FFCD4CF8D2ABBDDDA31075BD5E5373013DEDCC8CEE95A7B3640A8F
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -80,6 +80,7 @@ public class ApqType extends DomainBase {
     private String autoAssignAuthorWa;
     private String autoAssignAuthorWcl;
     private String useEmailForApq;
+    private String scheduleAutomation;
 
     public long getApqTypePk() {
         return apqTypePk;
@@ -615,5 +616,13 @@ public class ApqType extends DomainBase {
 
     public void setUseEmailForApq(String useEmailForApq) {
         this.useEmailForApq = useEmailForApq;
+    }
+
+    public String getScheduleAutomation() {
+        return scheduleAutomation;
+    }
+
+    public void setScheduleAutomation(String scheduleAutomation) {
+        this.scheduleAutomation = scheduleAutomation;
     }
 }
