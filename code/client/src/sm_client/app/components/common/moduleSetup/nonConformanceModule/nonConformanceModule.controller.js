@@ -1,4 +1,4 @@
-// LINT_TAG BE379C37FAEBD9A8DD3BCC820377CC7D8D5D45EF076ABF5D97E46153AF13A839
+// LINT_TAG 69252A926D805E1FB2516004AA93125DE884403BC5FF463741E574EDA74A6E37
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -81,8 +81,10 @@ class NonConformanceModuleController {
         if (!data.ncPwadmin.allowTaskPlanWoSkill) data.ncPwadmin.allowTaskPlanWoSkill = 2;
         if (data.ncPwadmin.ncPwadminExt) {
             data.ncPwadmin.allowModifyNcWorkflow = data.ncPwadmin.ncPwadminExt.allowModifyNcWorkflow === 'T' ? true : false;
+            data.ncPwadmin.ncPwadminExtPk =  data.ncPwadmin.ncPwadminExt.ncPwadminPk;
         } else {
             data.ncPwadmin.allowModifyNcWorkflow = 'T';
+            data.ncPwadmin.ncPwadminExtPk = 0;
         }
         return data;
     }
@@ -148,7 +150,8 @@ class NonConformanceModuleController {
         nonConformance.ncPwadminExt = {
             'businessUnit':          nonConformance.businessUnit,
             'securityGroup':         nonConformance.securityGroup,
-            'allowModifyNcWorkflow': nonConformance.allowModifyNcWorkflow ? 'T' : 'F'
+            'allowModifyNcWorkflow': nonConformance.allowModifyNcWorkflow ? 'T' : 'F',
+            'ncPwadminPk':           nonConformance.ncPwadminExtPk
         };
         return nonConformance;
     }
