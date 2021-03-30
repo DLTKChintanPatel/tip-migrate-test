@@ -46,7 +46,7 @@ BEGIN
 				END IF;
 			END;
 		END LOOP;
-
+		CLOSE NcPwadminCursor; 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
